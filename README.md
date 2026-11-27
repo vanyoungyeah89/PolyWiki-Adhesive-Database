@@ -3,7 +3,9 @@
 > **Private Research Repository**｜胶粘剂文献结构化五实体数据库与导师官方 Skill 的最小胶粘剂特化衍生提案
 
 本仓库用于托管：
-1. **Batch003 正式归档数据库**（`database/Batch003_Failed4_Master_v1.0/`，共 27 个文件，经项目负责人自审批准正式归档）；
+1. **Batch003 正式归档数据库**：
+   - **当前推荐规范版**：`database/Batch003_Failed4_Master_v1.1/`（依据导师官方 `v0.8 / v0.8.1 / v1.0-rc2` 与 `unseen_demo26` 无损统一字段结构，补齐 28/31 `MechanismEvidence.support_list`、17/17 `Paper19 TestProtocol.technique`、彻底清除 `entities.json` 行号审计痕迹，全部 4 篇官方 `validate_current.py` 与 `validate_text_evidence.py` 均 `0 errors`）；
+   - **历史冻结初版**：`database/Batch003_Failed4_Master_v1.0/`（保留原貌作为 v1.0 审计基线）；
 2. **Batch003 实际抽取经验总结**（`docs/BATCH003_EXTRACTION_EXPERIENCE_2026-11-27.md`）；
 3. **导师官方 Skill 的最小必要衍生提案**（`skill/proposed/SKILL.md` 及 `skill/proposed/SKILL_PATCH.diff`，状态 `PROPOSED_NOT_APPROVED`）。
 
@@ -30,17 +32,20 @@ PolyWiki-Adhesive-Database/
 │       ├── SKILL.md                                     # 最小必要改进版衍生 Skill（PROPOSED_NOT_APPROVED）
 │       └── SKILL_PATCH.diff                             # 相对官方 SKILL.md (a5852abc...) 的标准 Unified Diff
 ├── database/
-│   └── Batch003_Failed4_Master_v1.0/                    # 经负责人自审批准的 27 个正式归档文件（哈希与主库一致）
-│       ├── IMPORT_MANIFEST.json
-│       ├── IMPORT_LOG.md
-│       ├── CROSS_PAPER_ENTITY_INDEX.csv
-│       ├── CROSS_PAPER_EVIDENCE_INDEX.csv
-│       ├── INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv
-│       └── papers/
-│           ├── Paper15/
-│           ├── Paper16/
-│           ├── Paper17/
-│           └── Paper19/
+│   ├── Batch003_Failed4_Master_v1.1/                    # 当前推荐：v0.8.1/v1.0-rc2 无损格式规范版（27 个文件，0 errors）
+│   │   ├── IMPORT_MANIFEST.json
+│   │   ├── README.md
+│   │   ├── V1_1_STANDARDIZATION_DIFF_REPORT.md
+│   │   ├── BATCH003_CROSS_PAPER_INDEX.csv
+│   │   ├── INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv
+│   │   ├── papers/                                      # 每篇严格仅含 5 个标准分层文件
+│   │   │   ├── Paper15/
+│   │   │   ├── Paper16/
+│   │   │   ├── Paper17/
+│   │   │   └── Paper19/
+│   │   └── reports/
+│   │       └── Paper19/
+│   └── Batch003_Failed4_Master_v1.0/                    # 历史冻结初版（27 个文件，保持原貌）
 └── docs/
     ├── BATCH003_EXTRACTION_EXPERIENCE_2026-11-27.md     # Batch003 四篇实际抽取经验总结
     ├── SKILL_IMPROVEMENT_PROPOSAL.md                    # 逐条对照官方 Skill 的最小改进提案

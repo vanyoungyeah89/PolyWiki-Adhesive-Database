@@ -1,6 +1,12 @@
 # Skill Changelog (`docs/SKILL_CHANGELOG.md`)
 
-## `v1.0-rc2-Batch003-Proposal`（2026-11-27｜Status: `PROPOSED_NOT_APPROVED`）
+## `v1.0-rc2-Batch003-Proposal` rev.2（2026-11-27｜Status: `PROPOSED_NOT_APPROVED`）
+
+- **上游基线**：保持锁定 `PolyFT/PolyWiki-Extraction-Skill` `v1.0-rc2`（Commit `a5852abc7457fa745e732d5116ff9274fdf849ba`），`active=0` 不变。
+- **新增澄清内容（配合 `Batch003_Failed4_Master_v1.1` 格式规范化）**：
+  5. 增补跨论文 `v0.8.1` 落盘字段一致性与科学层零审计泄漏约定：明确 `entities.json` 顶层 `source_doi`、单篇目录严格五文件、`ProcessCondition` / `TestProtocol` / `PropertyRecord` 统一收拢 `conditions`、`TestProtocol.technique` 必填、`MechanismEvidence.support_list` 按原文定量依据诚实建链（纯定性机理保留 `[]`），以及严禁将 `_L<行号>` 后缀或抽取过程注释写入 `entities.json`（依据：官方 `FIVE_ENTITY_FIELD_SCHEMA_REDESIGN_V081.md`、`JSON_DATA_LAYER_DESIGN_V08.md`、`unseen_demo_2026-11-15_26_epoxy_imogolite` 与 `Master_v1.0 → Master_v1.1` 实证体检）。
+
+## `v1.0-rc2-Batch003-Proposal` rev.1（2026-11-27｜Status: `PROPOSED_NOT_APPROVED`）
 
 - **上游基线**：`PolyFT/PolyWiki-Extraction-Skill` `v1.0-rc2`（分支 `main`，Commit `a5852abc7457fa745e732d5116ff9274fdf849ba`）。
 - **变更性质**：独立衍生文档最小文字澄清提案；未修改导师官方仓库，未改变五实体模型、字段骨架、五文件输出集合、官方 Validator、官方测试或经验库状态（`active=0`）。

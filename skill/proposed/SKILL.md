@@ -169,7 +169,7 @@ python scripts/extract_current.py paper.md --additional-source paper_SI.md --doi
 **新增表格边界规则**：在将文字表格建为PropertyRecord之前，先确认多层表头的列宽、样品与性质的行列方向及原始数据分母。列数不一致或样品在列的转置表格应在`review.json`给出警报，不能直接按统一“样品为行”猜测；对照组的“Pure/Neat”标签也不能覆盖表中真实固化剂和填料用量。只记录已给的值、单位、方法；指标相互矛盾或作者归纳性机理较强时独立审查而不改写原表。相应经验`ECORE-023`为未见论文来源核对实例，未自动激活。
 ## 胶粘剂批次实证澄清补充（`v1.0-rc2-Batch003-Proposal`｜`PROPOSED_NOT_APPROVED`）
 
-> 本小节仅对 Batch003 四篇胶粘剂文献主文文字抽取中反复出现的四处边界作最小文字澄清，**不新增第六实体、不改变五实体字段结构或五文件输出集合、不修改 Validator/测试、不激活经验库（`active=0`）、不放宽纯文字/禁读图/禁抓 SI 红线**。
+> 本小节仅对 Batch003 四篇胶粘剂文献主文文字抽取与格式规范化中反复出现的五处边界作最小文字澄清，**不新增第六实体、不改变五实体核心骨架或五文件输出集合、不修改 Validator/测试、不激活经验库（`active=0`）、不放宽纯文字/禁读图/禁抓 SI 红线**。
 
 1. **单文件 `source_file` 规范化审计边界**：单文件输入下若模型回写论文标题或目录短名并触发 `single_input_identity` 规范化，必须在 `review.json` 保留模型原始回写名与规范化原因，并逐条核查 `source_excerpt` 在实际输入文件中的精确行号与章节；**来源身份规范化绝不等同于科学证据核验通过**（实证：Paper19 `EV-000001`–`EV-000073`）。
 2. **逐字摘录连续性、疑似排版/单位错误与禁止反算边界**：
@@ -178,3 +178,10 @@ python scripts/extract_current.py paper.md --additional-source paper_SI.md --doi
    - 严禁由总能量与功率反算未报告的辐照时长（如 Paper17 `3000 J`），亦不得将实验总样本量擅自拆分赋给单配方（如 Paper19 总体 `9` 通道）。
 3. **Retired Evidence 生命周期与活跃层隔离**：当历史证据因摘录不合规或错绑被替代时，须保留原 `evidence_id`、原摘录、废弃原因及替代关系（如 `status="RETIRED"` / `superseded_by`），严禁静默删除；同时确保活跃实体不再引用已废弃证据，且永不重新激活（实证：Paper15 `EV-000005`、Paper16 `EV-000019`）。
 4. **跨论文主库汇总的外部命名空间与双轨隔离**：单篇五文件内的原始局部 ID（如 `TP-1H-NMR`、`TP-lap-shear`、`EV-000001`）保持原貌不改名；跨论文入库汇总仅在外部索引层使用 `<PaperID>::<LocalID>` 全局主键消除重名碰撞，并将合法缺链的不完整三元记录（`SOURCE_LINK_NOT_PROVIDED`）与暂定待科学核验记录（`PENDING_SCIENTIFIC_VERIFICATION`）分列隔离，禁止自动并入已确证完整三元知识图谱。
+5. **跨论文 `v0.8.1` 字段一致性与科学层零审计泄漏约定**（严格遵循官方 `docs/FIVE_ENTITY_FIELD_SCHEMA_REDESIGN_V081.md`、`docs/JSON_DATA_LAYER_DESIGN_V08.md` 及 `benchmarks/unseen_demo_2026-11-15_26_epoxy_imogolite/`，不新增第六实体、不引入旧版 `chemical_identity_v04` 或 `unknown` 占位）：
+   - `entities.json` 顶层统一使用 `schema`、`source_doi`、`entities`；单篇目录 `papers/<PaperID>/` 严格仅保留五层标准文件（`entities.json`、`evidence.jsonl`、`review.json`、`source_manifest.json`、`validation_report.json`），覆盖率统计等衍生报告外置于 `reports/`；
+   - `ProcessCondition` 统一使用 `id`、`name`、`material`（原文明确单一目标材料时填写）、`stage`、`description`、`inputs`、`operations`（结构化 `{order, operation}`，避免混用 `ordered_operations`）、`conditions`、`evidence_refs`；
+   - `TestProtocol` 统一使用 `id`、`name`、`technique`（必填，取自原文）、`standard`、`instrument`、`specimen`、`reported_repetitions`、`conditions`（将测试专属参数统一收拢进 `conditions`，避免在顶层散落大量自创键名）、`description`、`evidence_refs`；
+   - `PropertyRecord` 顶层仅保留核心科学骨架与统一 `conditions` 字典，不散落自定义上下文键名；
+   - `MechanismEvidence` 在存在对应定量 `PropertyRecord` 时按原文逐条填写 `support_list`（及有反例时填写 `contradict_list`），纯定性谱学/显微机理诚实保留 `support_list: []`，绝不强行凑链；
+   - 严禁将行号后缀（如 `_L53`、`_L101`）、“reported in L53 / qualifier preserved”等抽取过程注释、SI 指针或拼写异体行号备注写入 `entities.json` 字段名或字段值；原文多值冲突在 `conditions` 内以纯科学数组并列保留，完整行号与裁定说明写入 `review.json` 与 `evidence.jsonl`。

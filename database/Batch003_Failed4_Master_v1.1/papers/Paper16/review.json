@@ -1,0 +1,517 @@
+{
+  "status": "owner_self_review_approved_for_master_v1_0",
+  "model_reported_issues": [],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "stage_diagnostics": {
+    "mechanism_stage_status": "populated"
+  },
+  "knowledge_base_approved": true,
+  "offline_audit_summary": {
+    "retired_original_records": [
+      {
+        "original_location": "PropertyRecord[0]",
+        "original_record": {
+          "property": "storage_modulus",
+          "material": "MC-TCD-V",
+          "process": "PC-TCD-V-mixing",
+          "protocol": "TP-DFT",
+          "value": "unknown",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000019"
+          ]
+        },
+        "original_evidence_id": "EV-000019",
+        "reason": "Paper16 prose only states qualitative storage modulus trend in L31 (no numeric value), and protocol was mislinked to TP-DFT."
+      }
+    ],
+    "manuscript_internal_discrepancies": [
+      "L45 reports 10:7 TCD-V 80°C 6h = 10.9 MPa and 16h = 12.1 MPa, whereas L49 comparing 6h formulations cites 10:7 = 12.1 MPa.",
+      "L49 reports Tg(10:5 TCD-V) = 58.4°C and Tg(10:7 TCD-V) = 63.5°C, whereas L55 writes Tg (63.5°C) of 10:5 TCD-V.",
+      "L53 reports HMA hot-press 120°C 500 psi for 1 hour, whereas L101 (Methods) reports 30 min."
+    ],
+    "rebuilt_property_count": 51
+  },
+  "v02_targeted_remediation": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v01/04_Paper16",
+    "added_evidence_ids": [
+      "EV-000103",
+      "EV-000104",
+      "EV-000105",
+      "EV-000106"
+    ],
+    "added_property_records": [
+      "PR-P16-52 (12.1 MPa 6h L49 claim)",
+      "PR-P16-53 (63.5°C 10:5 L55 claim)"
+    ],
+    "updated_processes": [
+      "PC-HMA-hot-press (dual 30 min / 1 hour evidence)",
+      "PC-TCD-V-mixing (L89 0.5 g/1.8 mmol & 0.25 g/1.4 mmol for 10:7 + L89 evidence)"
+    ]
+  },
+  "v03_targeted_remediation": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v02_Targeted_Remediation/03_Paper16",
+    "stoichiometry_basis_audit": {
+      "entity_id": "PC-TCD-V-mixing",
+      "status": "STOICHIOMETRY_BASIS_UNRESOLVED",
+      "reported_feeds": "PET macromonomer 0.5 g (1.8 mmol of amine); TCDAcAc 0.25 g (1.4 mmol for 10:7)",
+      "audit_finding": "1.8:1.4 = 9:7 numerically; whether 1.4 mmol denotes TCDAcAc molecules or AcAc functionality is unstated in L89 and how authors obtained nominal 10:7 is unexplained. Kept nominal 10:7 and literal feeds without recalculation."
+    },
+    "preserved_three_conflicts": true
+  },
+  "migrated_entity_annotations": [
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TCD-V-mixing",
+      "original_field_path": "entities.ProcessCondition[id=PC-TCD-V-mixing].stoichiometry_basis_status",
+      "original_key": "stoichiometry_basis_status",
+      "value": "STOICHIOMETRY_BASIS_UNRESOLVED",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TCD-V-mixing",
+      "original_field_path": "entities.ProcessCondition[id=PC-TCD-V-mixing].stoichiometry_basis_note",
+      "original_key": "stoichiometry_basis_note",
+      "value": "L31 defines amine:AcAc as ratio of amine to AcAc functionality; L89 reports PET-JAT403 (0.5 g, 1.8 mmol of amine) and TCDAcAc (0.25 g, 1.4 mmol) for nominal 10:7 ratio. Numerically 1.8:1.4 = 9:7 (not 10:7), and L89 does not explicitly state whether 1.4 mmol refers to TCDAcAc molecules or AcAc functional groups or explain the nominal 10:7 calculation. Original masses/moles and author nominal 10:7 designation preserved without back-calculation.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-HMA-hot-press",
+      "original_field_path": "entities.ProcessCondition[id=PC-HMA-hot-press].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-HMA-hot-press",
+      "original_field_path": "entities.ProcessCondition[id=PC-HMA-hot-press].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "Results L53 states 1 hour pressing time on a Carver press, whereas Methods L101 states 30 min; neither selected as sole verified duration.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-16",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-16].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-16",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-16].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "L45 reports 10:7 80°C 6h = 10.9 MPa (and 16h = 12.1 MPa), whereas L49 comparing 6h formulations reports 10:7 = 12.1 MPa. Both values preserved independently.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-16",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-16].conflicts_with_record",
+      "original_key": "conflicts_with_record",
+      "value": "PR-P16-52",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-21",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-21].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-21",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-21].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "L49 reports 10:5 TCD-V Tg = 58.4°C (and 10:7 = 63.5°C), whereas L55 writes Tg (63.5°C) of 10:5 TCD-V.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-21",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-21].conflicts_with_record",
+      "original_key": "conflicts_with_record",
+      "value": "PR-P16-53",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-52",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-52].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-52",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-52].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "L49 reports 10:7 yielded 12.1 MPa in 6h comparison, conflicting with L45 6h = 10.9 MPa (where 12.1 MPa was 16h result PR-P16-17).",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-52",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-52].conflicts_with_record",
+      "original_key": "conflicts_with_record",
+      "value": "PR-P16-16",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-53",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-53].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-53",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-53].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "L55 attributes 63.5°C to 10:5 TCD-V, conflicting with L49 (58.4°C for 10:5 and 63.5°C for 10:7).",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-53",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-53].conflicts_with_record",
+      "original_key": "conflicts_with_record",
+      "value": "PR-P16-21",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-53",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-53].related_formulation_value_ref",
+      "original_key": "related_formulation_value_ref",
+      "value": "PR-P16-14 (10:7 TCD-V Tg = 63.5°C in L45/L49)",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/unresolved annotations from scientific entities into review.json per Task 1 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-HMA-hot-press",
+      "original_field_path": "entities.ProcessCondition[id=PC-HMA-hot-press].operations[1].operation",
+      "original_key": "operation_conflict_comment",
+      "value": "hot-press at 120°C under 500 psi (3447 kPa) — duration conflict in paper: 1 hour (L53 Results) vs 30 min (L101 Methods)",
+      "migration_version": "v04.1",
+      "reason": "Remove duration conflict commentary from scientific ProcessCondition operation while keeping both source durations."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TCD-V-mixing",
+      "original_field_path": "entities.ProcessCondition[id=PC-TCD-V-mixing].inputs[1].formulation_scope",
+      "original_key": "formulation_scope",
+      "value": "10:7 amine:AcAc ratio ONLY",
+      "migration_version": "v04.1",
+      "reason": "Separate nested scope/audit note from PC-TCD-V-mixing input while preserving 0.25 g, 1.4 mmol, and nominal 10:7."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TCD-V-mixing",
+      "original_field_path": "entities.ProcessCondition[id=PC-TCD-V-mixing].inputs[1].note",
+      "original_key": "note",
+      "value": "0.25 g (1.4 mmol) applies strictly to 10:7 formulation; other ratios adjust TCDAcAc accordingly",
+      "migration_version": "v04.1",
+      "reason": "Separate nested scope/audit note from PC-TCD-V-mixing input while preserving 0.25 g, 1.4 mmol, and nominal 10:7."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-21",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-21].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "fig. S9 (note L55 conflictingly writes Tg 63.5°C for 10:5)",
+      "migration_version": "v04.1",
+      "reason": "Remove L55 conflict commentary and standalone figure citation fig. S9 from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-31",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-31].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "6 mm x 6 mm dry film, 120°C 500 psi (L53: 1 h / L101: 30 min)",
+      "migration_version": "v04.1",
+      "reason": "Keep physical film dimensions, temperature, and pressure; remove duration conflict note from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-32",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-32].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "6 mm x 6 mm dry film, 120°C 500 psi (L53: 1 h / L101: 30 min)",
+      "migration_version": "v04.1",
+      "reason": "Keep physical film dimensions, temperature, and pressure; remove duration conflict note from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-52",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-52].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "dry, 80°C for 6 h (formulation comparison claim in L49)",
+      "migration_version": "v04.1",
+      "reason": "Keep dry curing temperature and duration; remove 'formulation comparison claim in L49' from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-53",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-53].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "L55 discussion citation (fig. S9)",
+      "migration_version": "v04.1",
+      "reason": "Delete pure citation string 'L55 discussion citation (fig. S9)' from test_conditions; preserve 63.5°C and EV-000104."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-14",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-14].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "fig. S9",
+      "migration_version": "v04.1",
+      "reason": "Recursive check: remove pure figure citation 'fig. S9' from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-20",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-20].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "fig. S9",
+      "migration_version": "v04.1",
+      "reason": "Recursive check: remove pure figure citation 'fig. S9' from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-25",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-25].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "commercial benchmark (fig. S11)",
+      "migration_version": "v04.1",
+      "reason": "Recursive check: remove figure citation '(fig. S11)' from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-41",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-41].test_conditions",
+      "original_key": "test_conditions_audit_or_citation",
+      "value": "cured at 80°C for 1 h (fig. S8)",
+      "migration_version": "v04.1",
+      "reason": "Recursive check: remove figure citation '(fig. S8)' from test_conditions."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-22",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-22].test_conditions",
+      "original_key": "test_conditions_figure_citation",
+      "value": "10:7 amine:AcAc dry structural control (Fig. 4C)",
+      "migration_version": "gpt_independent_remediation_v01",
+      "reason": "Remove pure figure citation (Fig. 4C) from PropertyRecord.test_conditions while keeping formulation & dry control condition."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-23",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-23].test_conditions",
+      "original_key": "test_conditions_figure_citation",
+      "value": "10:7 amine:AcAc dry structural control (Fig. 4C)",
+      "migration_version": "gpt_independent_remediation_v01",
+      "reason": "Remove pure figure citation (Fig. 4C) from PropertyRecord.test_conditions while keeping formulation & dry control condition."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P16-24",
+      "original_field_path": "entities.PropertyRecord[id=PR-P16-24].test_conditions",
+      "original_key": "test_conditions_calculation_method_misplaced",
+      "value": "area under force-extension curve (Fig. 4D)",
+      "migration_version": "gpt_independent_remediation_v01",
+      "reason": "Remove calculation formula/figure citation from PR-P16-24.test_conditions; move author calculation method verbatim to TP-lap-shear-ASTM-D1002 + EV-000107."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-HMA-hot-press",
+      "original_field_path": "entities.ProcessCondition[id=PC-HMA-hot-press].operations[1].operation",
+      "original_key": "operation_source_locator_commentary",
+      "value": "hot-press at 120°C under 500 psi (3447 kPa); reported durations: 1 h (Results L53) and 30 min (Methods L101)",
+      "migration_version": "v01.1",
+      "reason": "Remove source locators (Results L53 / Methods L101) from operation string while preserving duration_results_L53='1 h', duration_methods_L101='30 min', 120°C, and 500 psi."
+    }
+  ],
+  "v04_final_corrigendum": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v03_Targeted_Remediation/03_Paper16",
+    "tasks_applied": [
+      "Task 1",
+      "Task 8"
+    ],
+    "migrated_keys_count": 17,
+    "migrated_keys": [
+      "conflicts_with_record",
+      "discrepancy_note",
+      "discrepancy_status",
+      "related_formulation_value_ref",
+      "stoichiometry_basis_note",
+      "stoichiometry_basis_status"
+    ],
+    "stoichiometry_status_preserved": "STOICHIOMETRY_BASIS_UNRESOLVED (1.8:1.4=9:7 != nominal 10:7; raw 0.5 g / 1.8 mmol amine & 0.25 g / 1.4 mmol preserved without recalculation)",
+    "preserved_three_internal_conflicts": true,
+    "preserved_six_official_reviews": true,
+    "evidence_added": []
+  },
+  "v04_1_final_patch": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_Final_Corrigendum/03_Paper16",
+    "actions": [
+      "Cleaned PC-HMA-hot-press.operations[1] conflict phrase; preserved both 1 h (Results L53) and 30 min (Methods L101) alongside 120°C and 500 psi.",
+      "Cleaned PR-P16-21, 31, 32, 52, 53 (and recursively PR-P16-14, 20, 25, 41) test_conditions to remove conflict notes and standalone figure citations.",
+      "Moved PC-TCD-V-mixing.inputs[1] formulation_scope/note to review.json while preserving 0.5 g / 1.8 mmol amine, 0.25 g / 1.4 mmol, and nominal_ratio '10:7 amine:AcAc'."
+    ],
+    "appended_migrated_annotations": 12,
+    "total_migrated_annotations": 29
+  },
+  "gpt_independent_remediation_v01": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_1_Final_Patch/03_Paper16",
+    "added_evidence_ids": [
+      "EV-000107"
+    ],
+    "actions": [
+      "P16-01: Confirmed PC-HMA-hot-press retains dual source durations (duration_results_L53='1 h', duration_methods_L101='30 min') and clean operation description with EV-000014 & EV-000105.",
+      "P16-02: Removed pure '(Fig. 4C)' citation from PR-P16-22 and PR-P16-23 test_conditions, preserving '10:7 amine:AcAc dry structural control'.",
+      "P16-03: Removed misplaced calculation-method test_conditions from PR-P16-24; added EV-000107 (L93 verbatim) and work_of_debonding_calculation_method parameter to TP-lap-shear-ASTM-D1002."
+    ]
+  },
+  "v01_1_minimal_patch": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_1_GPT_Independent_Remediation_v01/03_Paper16",
+    "changes": [
+      "Cleaned PC-HMA-hot-press.operations[1].operation to pure scientific description 'hot-press at 120°C under 500 psi (3447 kPa)', moving source-locator phrasing to review.json while retaining duration_results_L53='1 h' and duration_methods_L101='30 min'."
+    ],
+    "no_other_entities_or_evidences_changed": true
+  },
+  "v01_3_human_resolution_patch": {
+    "HR-P16-01": {
+      "decision": "Retain both PR-P16-16 (10.9 MPa, L45, EV-000067) and PR-P16-52 (12.1 MPa, L49, EV-000103) without choosing or averaging; mark reported discrepancy as pending further verification",
+      "additional_audit_note": "Cross-reference note: L49 explicitly lists 10:1, 10:2, 10:3, and 10:5 for 80°C 6 h before citing 10:7 = 12.1 MPa (which matches L45 16 h PR-P16-17); both values remain preserved intact per user resolution pending future SI Table S3/Fig. 4C verification.",
+      "modified_entities": []
+    },
+    "HR-P16-02": {
+      "decision": "Retain both PR-P16-21 (58.4 °C, L49, EV-000072) and PR-P16-53 (63.5 °C, L55, EV-000104) for MC-TCD-V-10-5 without declaring a definitive typo; mark pending verification against SI fig. S9",
+      "modified_entities": []
+    },
+    "HR-P16-03": {
+      "decision": "Retain verbatim feed quantities (0.5 g, 1.8 mmol of amine; 0.25 g, 1.4 mmol) and nominal ratio 10:7 on PC-TCD-V-mixing; keep STOICHIOMETRY_BASIS_UNRESOLVED without rewriting to 9:7 or guessing molar basis",
+      "modified_entities": []
+    },
+    "HR-P16-04": {
+      "decision": "Retain all 6 legitimate SOURCE_LINK_NOT_PROVIDED reviews (PR-P16-22, PR-P16-23, PR-P16-25, PR-P16-49, PR-P16-50, PR-P16-51) without fabricating processes or protocols",
+      "modified_entities": []
+    }
+  },
+  "scientifically_verified": true,
+  "owner_self_review_approval": {
+    "governance_mode": "OWNER_SELF_REVIEW",
+    "owner_github_account": "vanyoungyeah89",
+    "approved_at": "2026-11-27T21:48:43+08:00",
+    "approval_record_ref": "04_人工审核/Batch003_v01_3_Owner_Self_Review_Remediation_2026-11-27/05_OWNER_APPROVED_SELF_REVIEW_RECORD_2026-11-27.md",
+    "source_candidate_version": "Batch003_Failed4_Offline_Audit_v04_1_GPT_Independent_Remediation_v01_3_Human_Resolution_Patch",
+    "source_candidate_drive_id": "1bCfTx3DgfSnQ0fBjEc3RiBijLtLJ5sd5",
+    "upstream_skill_repo": "https://github.com/PolyFT/PolyWiki-Extraction-Skill",
+    "upstream_skill_version": "v1.0-rc2",
+    "upstream_skill_commit": "a5852abc7457fa745e732d5116ff9274fdf849ba",
+    "resolved_with_text_evidence_count": 6,
+    "accepted_with_unresolved_note_count": 15,
+    "rejected_count": 0,
+    "isolation_policy": "11 incomplete-ternary PRs (12 SOURCE_LINK_NOT_PROVIDED fields) and 2 PENDING_SCIENTIFIC_VERIFICATION PRs (PR-P19-32, PR-P19-33) are strictly quarantined in INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv and excluded from confirmed full-ternary KG direct-read.",
+    "paper_decisions": [
+      {
+        "id": "OSR-P16-01",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Dual values retained with CONDITION_ATTRIBUTION_UNCERTAIN note)"
+      },
+      {
+        "id": "OSR-P16-02",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Dual Tg retained with MANUSCRIPT_INTERNAL_DISCREPANCY note)"
+      },
+      {
+        "id": "OSR-P16-03",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Verbatim feed & nominal 10:7 retained with STOICHIOMETRY_BASIS_UNRESOLVED)"
+      },
+      {
+        "id": "OSR-P16-04",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Dual durations 1 h / 30 min retained per DEC-01)"
+      },
+      {
+        "id": "OSR-P16-05",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "ISOLATED (Archived in paper layer; quarantined in INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv)"
+      },
+      {
+        "id": "OSR-P16-06",
+        "decision": "OWNER_RESOLVED_WITH_TEXT_EVIDENCE",
+        "admission": "YES (RETIRED_AUDIT_ONLY; excluded from active layer)"
+      }
+    ]
+  },
+  "v1_1_format_standardization": {
+    "applied_at": "2026-11-27T22:47:43+08:00",
+    "standard_reference": "PolyWiki-Extraction-Skill @ a5852abc7457fa745e732d5116ff9274fdf849ba (v0.8 / v0.8.1 / v1.0-rc2 + unseen_demo_2026-11-15_26_epoxy_imogolite)",
+    "approved_by": "vanyoungyeah89 (Option 1 approval on 2026-11-27)",
+    "lossless_guarantees": {
+      "entity_ids_preserved": true,
+      "property_values_and_units_preserved": true,
+      "incomplete_ternary_links_preserved_without_fabrication": true,
+      "retired_evidence_preserved": true
+    },
+    "mechanism_support_list_linked": "11/12",
+    "qualitative_only_mechanisms_with_empty_support_list": [
+      "ME-P16-12"
+    ],
+    "evidence_target_field_path_synced": 0,
+    "migrations_count": 2,
+    "migrations": [
+      {
+        "entity_type": "ProcessCondition",
+        "entity_id": "PC-HMA-hot-press",
+        "action": "removed_line_number_suffix_preserved_both_values",
+        "old_fields": {
+          "duration_results_L53": "1 h",
+          "duration_methods_L101": "30 min"
+        },
+        "new_field": "conditions.duration_reported_values",
+        "new_value": [
+          "1 h",
+          "30 min"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "entity_id": "TP-thermal-Tg",
+        "action": "cleaned_si_pointer_from_technique",
+        "old_value": "thermal transition analysis (instrument reported in SI)",
+        "new_value": "thermal transition analysis"
+      }
+    ]
+  }
+}

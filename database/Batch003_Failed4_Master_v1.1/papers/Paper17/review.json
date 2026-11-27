@@ -1,0 +1,329 @@
+{
+  "status": "owner_self_review_approved_for_master_v1_0",
+  "model_reported_issues": [],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "stage_diagnostics": {
+    "mechanism_stage_status": "populated"
+  },
+  "knowledge_base_approved": true,
+  "offline_audit_summary": {
+    "unit_ambiguities": [
+      {
+        "entity_id": "TP-swell-water",
+        "source_loc": "Experimental Section, Structural Analysis (L99)",
+        "original_candidate_text": "200 µm square specimens",
+        "verbatim_source_text": "200 µ inch^2 square specimens",
+        "action": "Preserved verbatim '200 µ inch^2' without unit conversion; flagged for human/author verification (likely typesetting/unit artifact in original JATS XML)."
+      }
+    ],
+    "manuscript_discrepancies": [
+      "Microwave power: Figure 3B caption (L53) states '7 W microwave irradiation', whereas Experimental Section Recycling (L131) states '10% of the microwave's maximum power (72 W, 2.45 GHz)' on a 720 W oven.",
+      "Co-initiator abbreviation: Results L47 spells triethanolamine as 'TEOA', whereas Experimental Section L87 and L109 spell it 'TOHA'.",
+      "Refractive index (1.62, L73) protocol is not reported in Experimental Section; unlinked bogus TP-UV-Vis.",
+      "L69 water-swelling (48h 2.8 ± 0.5%, 72h 3.3 ± 0.1%) occurs right after tap water discussion while L99 covers TDW and tap water; Table C in Figure S13 (SI, unprovided) disambiguates exact medium."
+    ]
+  },
+  "v02_targeted_remediation": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v01/05_Paper17",
+    "added_evidence_ids": [
+      "EV-000043",
+      "EV-000044"
+    ],
+    "microwave_power_conflict_preserved": [
+      "72 W (L131, EV-000007)",
+      "7 W (L53, EV-000043)"
+    ],
+    "water_swelling_medium_status": "UNRESOLVED (TDW vs tap water requires unprovided SI Table C)",
+    "teoa_toha_dual_evidence_attached": true,
+    "preserved_two_official_reviews": "PR-P17-10 (refractive_index) and PR-P17-12 (recyclability_cycles) intentionally lack fabricated TestProtocol links."
+  },
+  "v03_targeted_remediation": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v02_Targeted_Remediation/04_Paper17",
+    "added_evidence_ids": [
+      "EV-000045"
+    ],
+    "total_energy_3000J_provenance": "AUTHOR_DIRECTLY_REPORTED_CALCULATION_BASIS_UNSPECIFIED",
+    "stage_schema_compliance": "Confirmed only synthesis/processing/post-treatment allowed in specification/CURRENT.md §3; chemical recycling kept under synthesis with explicit annotation.",
+    "neutral_parameter_key": "specimen_area_literal -> specimen_size_literal ('200 µ inch^2')",
+    "retained_7W_72W_conflict": true,
+    "retained_water_medium_unresolved": true,
+    "retained_teoa_toha_and_2_reviews": true
+  },
+  "migrated_entity_annotations": [
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-photocuring",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-photocuring].note",
+      "original_key": "note",
+      "value": "Alternate wavelength-specific initiator systems used per wavelength (405 nm: BAPO; 470 nm: IR 784; 530/630 nm: ZnTPP + TEOA/TOHA + Ph2I+), not co-added simultaneously.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].discrepancy_status",
+      "original_key": "discrepancy_status",
+      "value": "MANUSCRIPT_INTERNAL_CONFLICT",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].discrepancy_note",
+      "original_key": "discrepancy_note",
+      "value": "Neither 72 W (L131) nor 7 W (L53) has been independently verified; both source claims retained.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].total_energy_J_provenance",
+      "original_key": "total_energy_J_provenance",
+      "value": "AUTHOR_DIRECTLY_REPORTED_DURATION_UNSPECIFIED",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].total_energy_J_note",
+      "original_key": "total_energy_J_note",
+      "value": "3000 J is verbatim author-reported in L131 ('Overall, the energy input was equal to 3000 J.'), NOT model-derived. L131 first states that pre-recycling photocured samples were irradiated in a silicone mold for 30 s (light curing), and then cured samples were microwave-heated 'for various durations' at 72 W (10 s on / 10 s off). Because 30 s in L131 sentence 1 belongs to prior photocuring rather than cumulative microwave heating duration, cumulative effective microwave irradiation time is unspecified in L131 and no energy-time calculation is derived.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].stage_classification_note",
+      "original_key": "stage_classification_note",
+      "value": "Per official PolyWiki specification/CURRENT.md Section 3, only three ProcessCondition stages exist ('synthesis', 'processing', 'post-treatment'); bond-breaking chemical depolymerization/recycling is explicitly assigned to stage='synthesis'.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P17-07",
+      "original_field_path": "entities.PropertyRecord[id=PR-P17-07].water_medium_resolution",
+      "original_key": "water_medium_resolution",
+      "value": "UNRESOLVED_WATER_MEDIUM: Main text L99 covers both tri-distilled water and tap water, while L69 cites 'only 2.8 ± 0.5% and 3.3 ± 0.1% swelling ... (Table C in Figure S13, Supporting Information)'. Exact water medium cannot be confirmed from main text alone; SI not provided.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "PropertyRecord",
+      "entity_id": "PR-P17-08",
+      "original_field_path": "entities.PropertyRecord[id=PR-P17-08].water_medium_resolution",
+      "original_key": "water_medium_resolution",
+      "value": "UNRESOLVED_WATER_MEDIUM: Main text L99 covers both tri-distilled water and tap water, while L69 cites 'only 2.8 ± 0.5% and 3.3 ± 0.1% swelling ... (Table C in Figure S13, Supporting Information)'. Exact water medium cannot be confirmed from main text alone; SI not provided.",
+      "migration_version": "v04",
+      "reason": "Separate scientific audit/conflict/provenance/stage annotations from scientific entities into review.json per Task 2 & Task 8."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].description",
+      "original_key": "description_audit_conflict_phrase",
+      "value": "Chemical recycling/depolymerization of cured TetraALA by microwave irradiation. Note manuscript power conflict: Experimental Section Recycling (L131) states 72 W (10% of 720 W Sauter oven, 2.45 GHz, 10 s on/10 s off, total 3000 J), whereas Figure 3B caption (L53) states 7 W microwave irradiation for 30 s.",
+      "migration_version": "v04.1",
+      "reason": "Remove 'Note manuscript power conflict' audit wording from ProcessCondition.description into review.json while preserving 72 W (L131), 7 W (L53), 2.45 GHz, 3000 J, and 10 s on/off conditions."
+    },
+    {
+      "entity_type": "TestProtocol",
+      "entity_id": "TP-swell-water",
+      "original_field_path": "entities.TestProtocol[id=TP-swell-water].description",
+      "original_key": "description_audit_wording",
+      "value": "Swell test in tri-distilled and tap water for 48 and 72 h using verbatim-reported '200 µ inch^2 square specimens'; weighed before, after swelling, and after drying (vacuum oven room temperature 2 h then desiccator 48 h).",
+      "migration_version": "gpt_independent_remediation_v01",
+      "reason": "Remove 'verbatim-reported' audit phrase from TestProtocol.description while retaining literal '200 µ inch^2'."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-microwave-recycling",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-microwave-recycling].description",
+      "original_key": "description_section_locator_commentary",
+      "value": "Chemical recycling/depolymerization of cured TetraALA thermoset by microwave irradiation at 2.45 GHz. Experimental Section Recycling (L131) reports heating pre-cured samples in a microwave oven (10% of 720 W = 72 W) for various durations with 10 s irradiation followed by 10 s cooling and overall energy input equal to 3000 J; Figure 3B caption (L53) reports 7 W microwave irradiation for 30 s.",
+      "migration_version": "v01.1",
+      "reason": "Remove Experimental Section L131 / Figure 3B L53 source-location & conflict commentary from description while preserving dual powers (72 W, 7 W), 2.45 GHz, 3000 J, and 10 s on/off cycles."
+    },
+    {
+      "entity_type": "ProcessCondition",
+      "entity_id": "PC-TetraALA-photocuring",
+      "original_field_path": "entities.ProcessCondition[id=PC-TetraALA-photocuring].description",
+      "original_key": "description_line_locator",
+      "value": "Photocuring (polymerization/crosslinking) of TetraALA monomer under visible LED irradiation for 30 s using wavelength-specific initiator systems (L47): 405 nm with BAPO; 470 nm with IR 784; 530 nm and 630 nm with ZnTPP (Norrish type II photoinitiator requiring TEOA as proton donor and Ph2I+ as proton acceptor).",
+      "migration_version": "v01.1",
+      "reason": "Remove '(L47)' line locator from ProcessCondition.description while preserving wavelength-photoinitiator mapping and 30 s curing with EV-000046."
+    }
+  ],
+  "v04_final_corrigendum": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v03_Targeted_Remediation/04_Paper17",
+    "tasks_applied": [
+      "Task 2",
+      "Task 8"
+    ],
+    "l131_3000J_corrigendum": {
+      "status": "CORRECTED_IN_V04",
+      "finding": "Per Paper17_full.md L131, 'irradiated in a silicone mold for 30 s' refers to prior light-curing sample preparation, whereas microwave recycling was conducted 'for various durations' with 'Overall, the energy input was equal to 3000 J.'",
+      "actions": [
+        "Removed v03 invalid (72 W microwave power × 30 s photocuring time) energy comparison and back-calculated duration note.",
+        "Retained verbatim author-reported 3000 J (EV-000045) and unspecified cumulative microwave irradiation duration.",
+        "Retained 72 W (L131) vs 7 W (L53) power conflict without resolving.",
+        "Retained stage='synthesis' and specimen_size_literal='200 µ inch^2'."
+      ]
+    },
+    "migrated_keys_count": 8,
+    "migrated_keys": [
+      "discrepancy_note",
+      "discrepancy_status",
+      "note",
+      "stage_classification_note",
+      "total_energy_J_note",
+      "total_energy_J_provenance",
+      "water_medium_resolution"
+    ],
+    "preserved_two_official_reviews": true,
+    "evidence_added": []
+  },
+  "v04_1_final_patch": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_Final_Corrigendum/04_Paper17",
+    "actions": [
+      "Added explicit L47 wavelength-to-photoinitiator mapping (405 nm->BAPO, 470 nm->IR 784, 530/630 nm->ZnTPP + TEOA proton donor + Ph2I+ proton acceptor) in PC-TetraALA-photocuring.",
+      "Removed 'Note manuscript power conflict' wording from PC-TetraALA-microwave-recycling.description into review.json; retained neutral description with 72 W (L131), 7 W (L53), 2.45 GHz, 3000 J, and 10 s on / 10 s off duty cycle.",
+      "Preserved stage='synthesis' and specimen_size_literal='200 µ inch^2'."
+    ],
+    "appended_migrated_annotations": 1,
+    "total_migrated_annotations": 9
+  },
+  "gpt_independent_remediation_v01": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_1_Final_Patch/04_Paper17",
+    "added_evidence_ids": [
+      "EV-000046"
+    ],
+    "actions": [
+      "P17-01: Added EV-000046 (Paper17_full.md L45 verbatim) to PC-TetraALA-photocuring to directly ground 30 s photocuring duration alongside L47 wavelength-photoinitiator mapping.",
+      "P17-02: Confirmed PC-TetraALA-microwave-recycling retains both 72 W (L131) and 7 W (L53), 2.45 GHz, 3000 J (EV-000045), and neutral description.",
+      "P17-03: Retained TEOA.alternate_spelling_in_source ('TOHA (L87, L109); TEOA (L47)') and dual evidences EV-000040 & EV-000044.",
+      "P17-04: Removed 'verbatim-reported' audit phrase from TP-swell-water.description into review.json while retaining '200 µ inch^2' untouched."
+    ]
+  },
+  "v01_1_minimal_patch": {
+    "base_version": "Batch003_Failed4_Offline_Audit_v04_1_GPT_Independent_Remediation_v01/04_Paper17",
+    "changes": [
+      "P17-01: Removed L131/L53 source-location/conflict commentary from PC-TetraALA-microwave-recycling.description into review.json while retaining 72 W (L131), 7 W (L53), 2.45 GHz, 3000 J, and 10 s on/off parameters.",
+      "P17-02: Removed '(L47)' locator from PC-TetraALA-photocuring.description while retaining wavelength-photoinitiator mapping, 30 s photocuring, and EV-000046.",
+      "P17-03: Preserved dual powers, TEOA.alternate_spelling_in_source, 200 µ inch^2, and EV-000046 unchanged."
+    ]
+  },
+  "v01_3_human_resolution_patch": {
+    "HR-P17-01": {
+      "decision": "Retain author-reported 3000 J (EV-000045) and dual microwave powers (72 W L131, 7 W L53) on PC-TetraALA-microwave-recycling; do not infer or populate unreported cumulative microwave irradiation duration",
+      "modified_entities": []
+    },
+    "HR-P17-02": {
+      "decision": "Retain literal '200 µ inch^2' (EV-000017) on TP-swell-water without converting to 200 µm; explicitly flag as SUSPECTED_UNIT_OR_TYPO_ERROR",
+      "flag": "SUSPECTED_UNIT_OR_TYPO_ERROR",
+      "modified_entities": []
+    },
+    "HR-P17-03": {
+      "decision": "Keep TDW vs tap water swelling medium unresolved for PR-P17-07 (48 h) and PR-P17-08 (72 h); do not guess or fabricate unprovided SI Figure S13 Table C",
+      "modified_entities": []
+    },
+    "HR-P17-04": {
+      "decision": "Retain PR-P17-10 (refractive index 1.62) and PR-P17-12 (4 cycles) with their 2 legitimate SOURCE_LINK_NOT_PROVIDED reviews without fabricating TestProtocol entities",
+      "modified_entities": []
+    }
+  },
+  "scientifically_verified": true,
+  "owner_self_review_approval": {
+    "governance_mode": "OWNER_SELF_REVIEW",
+    "owner_github_account": "vanyoungyeah89",
+    "approved_at": "2026-11-27T21:48:43+08:00",
+    "approval_record_ref": "04_人工审核/Batch003_v01_3_Owner_Self_Review_Remediation_2026-11-27/05_OWNER_APPROVED_SELF_REVIEW_RECORD_2026-11-27.md",
+    "source_candidate_version": "Batch003_Failed4_Offline_Audit_v04_1_GPT_Independent_Remediation_v01_3_Human_Resolution_Patch",
+    "source_candidate_drive_id": "1bCfTx3DgfSnQ0fBjEc3RiBijLtLJ5sd5",
+    "upstream_skill_repo": "https://github.com/PolyFT/PolyWiki-Extraction-Skill",
+    "upstream_skill_version": "v1.0-rc2",
+    "upstream_skill_commit": "a5852abc7457fa745e732d5116ff9274fdf849ba",
+    "resolved_with_text_evidence_count": 6,
+    "accepted_with_unresolved_note_count": 15,
+    "rejected_count": 0,
+    "isolation_policy": "11 incomplete-ternary PRs (12 SOURCE_LINK_NOT_PROVIDED fields) and 2 PENDING_SCIENTIFIC_VERIFICATION PRs (PR-P19-32, PR-P19-33) are strictly quarantined in INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv and excluded from confirmed full-ternary KG direct-read.",
+    "paper_decisions": [
+      {
+        "id": "OSR-P17-01",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (3000 J & dual 72 W / 7 W retained; duration unreported)"
+      },
+      {
+        "id": "OSR-P17-02",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Literal '200 µ inch^2' retained with SUSPECTED_UNIT_OR_TYPO_ERROR)"
+      },
+      {
+        "id": "OSR-P17-03",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "YES (Swelling values retained with UNRESOLVED_MEDIUM note)"
+      },
+      {
+        "id": "OSR-P17-04",
+        "decision": "OWNER_RESOLVED_WITH_TEXT_EVIDENCE",
+        "admission": "YES (TEOA/TOHA alternate spelling retained per DEC-03)"
+      },
+      {
+        "id": "OSR-P17-05",
+        "decision": "OWNER_ACCEPTED_WITH_UNRESOLVED_NOTE",
+        "admission": "ISOLATED (Archived in paper layer; quarantined in INCOMPLETE_TERNARY_AND_PENDING_INDEX.csv)"
+      }
+    ]
+  },
+  "v1_1_format_standardization": {
+    "applied_at": "2026-11-27T22:47:43+08:00",
+    "standard_reference": "PolyWiki-Extraction-Skill @ a5852abc7457fa745e732d5116ff9274fdf849ba (v0.8 / v0.8.1 / v1.0-rc2 + unseen_demo_2026-11-15_26_epoxy_imogolite)",
+    "approved_by": "vanyoungyeah89 (Option 1 approval on 2026-11-27)",
+    "lossless_guarantees": {
+      "entity_ids_preserved": true,
+      "property_values_and_units_preserved": true,
+      "incomplete_ternary_links_preserved_without_fabrication": true,
+      "retired_evidence_preserved": true
+    },
+    "mechanism_support_list_linked": "3/3",
+    "qualitative_only_mechanisms_with_empty_support_list": [],
+    "evidence_target_field_path_synced": 0,
+    "migrations_count": 3,
+    "migrations": [
+      {
+        "entity_type": "MaterialComposition",
+        "entity_id": "TEOA",
+        "action": "migrated_to_review",
+        "old_field": "alternate_spelling_in_source",
+        "old_value": "TOHA (L87, L109); TEOA (L47)"
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "entity_id": "PC-TetraALA-microwave-recycling",
+        "action": "removed_line_number_suffix_preserved_both_values",
+        "old_fields": {
+          "microwave_power_W_methods_L131": "72",
+          "microwave_power_W_fig3_caption_L53": "7"
+        },
+        "new_field": "conditions.microwave_power_reported_values",
+        "new_value": [
+          "72 W",
+          "7 W"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "entity_id": "PC-TetraALA-microwave-recycling",
+        "action": "removed_line_number_suffix",
+        "old_field": "parameters.irradiation_duty_cycle_methods_L131",
+        "new_field": "conditions.irradiation_duty_cycle"
+      }
+    ]
+  }
+}
