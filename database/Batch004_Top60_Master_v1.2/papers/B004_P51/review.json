@@ -1,0 +1,272 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "PropertyRecord process/protocol links for computed DFT quantities (dipole moments, HOMO/LUMO) use TP_DFT_binding_energy; no ProcessCondition is available for the free molecules (water), so process omitted.",
+        "detail": "HOMO/LUMO and dipole moment values are computational outputs, not paper-measured experimental properties; provenance should be treated as computed."
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "Tensile strength under high humidity (87.4 MPa at 80% RH and 78.8 MPa at 90% RH) references Supplementary Fig. 34 which is not among supplied text; values retained from body text only.",
+        "detail": "TestProtocol for RH-conditioned tensile not separately described beyond the general TP_tensile_mechanical."
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "v01_1_offline_remediation": {
+    "source_selected": "flash_v01",
+    "source_dir": "03_AI抽取候选/Batch004_Official_v01/B004_P51",
+    "applied_at": "2026-11-28T01:14:22+08:00",
+    "id_fixes": [],
+    "placeholder_removals": [],
+    "cycle_removals": [],
+    "protocol_observations_migrated": [],
+    "reference_fixes": [],
+    "auto_registered_text_components": [],
+    "retired_raw_excerpts": [
+      {
+        "evidence_id": "EV-000031",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "All molecular dynamic simulations were conducted using Materials Studio 2020 software in this work... Then, 140 ps dynamic simulation was performed under the constant-pressure, constant-temperature ensemble (NPT) at 0.0001 GPa and 298 K... The precise Nose-Hoover temperature control mode and Berendsen pressure control mode are used in the dynamic process.",
+        "old_loc": "Methods - Molecular dynamic simulation (MDS)"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "The binding energy was calculated using the DMol3 module of the Materials Studio software package, and two generalized functions, Perdew-Burke-Ernzerhof (PBE) was chosen for this study... The B3LYP method and the 6-311 G (d, p) basis set of Dmol3 module were used to calculate each molecule... a continuous solvation model (COSMO) using water as the solvent was applied.",
+        "old_loc": "Methods - Molecular dynamic simulation (MDS)"
+      },
+      {
+        "evidence_id": "EV-000065",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "The localized enrichment of TA groups is attributed to environmental polarity mismatch caused by dehydration. ... Consequently, the hydrophobic segments of TA extend from dense cellulose chains and form localized aggregation regions",
+        "old_loc": "Results and discussion - Molecular network rearrangement and S-S crosslinking during the process of establishing balance, paragraph 2"
+      }
+    ],
+    "regrounded_excerpts": 3,
+    "quarantined_records": [
+      {
+        "kind": "PropertyRecord",
+        "reason": "UNRESOLVED_MATERIAL",
+        "record": {
+          "id": "PR_water_HOMO_energy",
+          "material": "MC_water",
+          "protocol": "TP_DFT_binding_energy",
+          "property": "HOMO_energy",
+          "value": -6.7,
+          "unit": "eV",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000055"
+          ]
+        }
+      },
+      {
+        "kind": "PropertyRecord",
+        "reason": "UNRESOLVED_MATERIAL",
+        "record": {
+          "id": "PR_water_dipole_moment",
+          "material": "MC_water",
+          "protocol": "TP_DFT_binding_energy",
+          "property": "dipole_moment",
+          "value": 2.0,
+          "unit": "D",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000061"
+          ]
+        }
+      }
+    ],
+    "quarantined_count": 2,
+    "retired_raw_excerpts_count": 3
+  },
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:16:08+08:00",
+    "truncated_excerpts_expanded": 0,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 3,
+    "table_context_recovered": 0,
+    "pc_stage_fixes": [],
+    "me_support_links_added": 3,
+    "quarantined_derived_or_unverified_values": []
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:18:57+08:00",
+    "approval_instruction": "批准正式入库并推送 GitHub",
+    "audit_basis": "Batch004_v01_2_Scientific_Fidelity_Audit (60/60 official validate_current & validate_text_evidence 0 errors; 100% numeric literal verification; 16 suspected AI-derived values quarantined in review.json; 100% verified 2025 CAS 1区 Top + JCR Q1)"
+  },
+  "round4_open09_plan1_plus": {
+    "owner_decision": "APPROVED_PLAN_1_PLUS_BY_OWNER",
+    "approved_by": "vanyoungyeah89",
+    "timestamp": "2026-11-28T12:58:14+08:00",
+    "rolled_back_v01_2_lexical_links_count": 15,
+    "retained_v01_1_native_links_count": 0,
+    "retained_v01_1_native_links_tier": "LLM_NATIVE_UNVERIFIED",
+    "high_confidence_colocated_candidates_count": 3,
+    "high_confidence_colocated_candidates": [
+      {
+        "me_id": "ME_water_induced_reversible_adhesion",
+        "pr_id": "PR_CCMA_adhesion_max",
+        "evidence_id": "ME:EV-000067 | PR:EV-000044",
+        "source_location": "ME:L[84](Results and discussion - Water-induced adhesion tuned by pol) | PR:L[84](Results and discussion - Water-induced adhesion tuned by pol)",
+        "explicit_author_support": "YES_SAME_PARAGRAPH_VALUE_CITED",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "AMBIGUOUS_PENDING_OWNER_REVIEW"
+      },
+      {
+        "me_id": "ME_water_induced_reversible_adhesion",
+        "pr_id": "PR_CCMA_adhesion_repeated_cycles",
+        "evidence_id": "ME:EV-000067 | PR:EV-000045",
+        "source_location": "ME:L[84](Results and discussion - Water-induced adhesion tuned by pol) | PR:L[84](Results and discussion - Water-induced adhesion tuned by pol)",
+        "explicit_author_support": "YES_SAME_PARAGRAPH_VALUE_CITED",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "AMBIGUOUS_PENDING_OWNER_REVIEW"
+      },
+      {
+        "me_id": "ME_water_induced_reversible_adhesion",
+        "pr_id": "PR_CCMA_min_water_volume_fraction_adhesion",
+        "evidence_id": "ME:EV-000067 | PR:EV-000047",
+        "source_location": "ME:L[84](Results and discussion - Water-induced adhesion tuned by pol) | PR:L[84](Results and discussion - Water-induced adhesion tuned by pol)",
+        "explicit_author_support": "YES_SAME_PARAGRAPH_VALUE_CITED",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "AMBIGUOUS_PENDING_OWNER_REVIEW"
+      }
+    ],
+    "retired_lexical_heuristic_noise_count": 12,
+    "retired_lexical_heuristic_noise": [
+      {
+        "me_id": "ME_polarity_gradient_hydration_plasticization",
+        "pr_id": "PR_CCMA_min_water_volume_fraction_adhesion",
+        "evidence_id": "ME:EV-000063 | PR:EV-000047",
+        "source_location": "ME:L[48](Results and discussion - Water-induced plasticizing and dyna) | PR:L[84](Results and discussion - Water-induced adhesion tuned by pol)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "YES (distant_source_lines)",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_polarity_gradient_hydration_plasticization",
+        "pr_id": "PR_CCMA_water_contact_angle_range",
+        "evidence_id": "ME:EV-000063 | PR:EV-000048",
+        "source_location": "ME:L[48](Results and discussion - Water-induced plasticizing and dyna) | PR:L[38](Results and discussion - Water-induced plasticizing and dyna)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_polarity_gradient_hydration_plasticization",
+        "pr_id": "PR_CCMA_TA_energy_gap",
+        "evidence_id": "ME:EV-000063 | PR:EV-000053",
+        "source_location": "ME:L[48](Results and discussion - Water-induced plasticizing and dyna) | PR:L[44](Results and discussion - Water-induced plasticizing and dyna)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_polarity_gradient_hydration_plasticization",
+        "pr_id": "PR_cellulose_water_energy_gap",
+        "evidence_id": "ME:EV-000063 | PR:EV-000054",
+        "source_location": "ME:L[48](Results and discussion - Water-induced plasticizing and dyna) | PR:L[44](Results and discussion - Water-induced plasticizing and dyna)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_tensile_strength_pristine",
+        "evidence_id": "ME:EV-000066 | PR:EV-000037",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[68](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_tensile_strength_10_cycles",
+        "evidence_id": "ME:EV-000066 | PR:EV-000038",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[68](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_tensile_strength_after_14d_drying",
+        "evidence_id": "ME:EV-000066 | PR:EV-000039",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[72](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_tensile_strength_80RH",
+        "evidence_id": "ME:EV-000066 | PR:EV-000040",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[72](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_tensile_strength_90RH",
+        "evidence_id": "ME:EV-000066 | PR:EV-000041",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[72](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCM_wet_strength",
+        "evidence_id": "ME:EV-000066 | PR:EV-000042",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[72](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_network_densification_mechanical_enhancement",
+        "pr_id": "PR_CCMA_wet_strength_range",
+        "evidence_id": "ME:EV-000066 | PR:EV-000043",
+        "source_location": "ME:L[76](Results and discussion - Enhanced mechanical performance and) | PR:L[72](Results and discussion - Enhanced mechanical performance and)",
+        "explicit_author_support": "NO_DIFFERENT_PARAGRAPH_OR_SECTION",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "HIGH_RISK_LEXICAL_OVERLINK"
+      },
+      {
+        "me_id": "ME_water_induced_reversible_adhesion",
+        "pr_id": "PR_CCMA_adhesion_pH3_13_range",
+        "evidence_id": "ME:EV-000067 | PR:EV-000046",
+        "source_location": "ME:L[84](Results and discussion - Water-induced adhesion tuned by pol) | PR:L[84](Results and discussion - Water-induced adhesion tuned by pol)",
+        "explicit_author_support": "PARTIAL_SAME_PARAGRAPH_NEEDS_CHECK",
+        "potential_cross_condition_error": "NO",
+        "preliminary_assessment": "AMBIGUOUS_PENDING_OWNER_REVIEW"
+      }
+    ]
+  },
+  "remediation_history": [
+    {
+      "version": "v1.2",
+      "issue_id": "OPEN-09",
+      "target": "MechanismEvidence.support_list",
+      "action": "PLAN_1_PLUS_ROLLBACK_V01_2_LEXICAL_LINKS",
+      "rolled_back_count": 15,
+      "colocated_candidate_pool": 3,
+      "retired_noise_pool": 12,
+      "retained_native_v01_1_count": 0,
+      "owner_decision": "APPROVED_BY_OWNER",
+      "approved_by": "vanyoungyeah89",
+      "timestamp": "2026-11-28T12:58:14+08:00"
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1002/advs.202300793",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "BAP-copolymer",
+        "name": "bistable adhesive polymer (BAP)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "octadecyl-acrylate",
+            "role": "monomer",
+            "amount": 2,
+            "basis": "mass_ratio"
+          },
+          {
+            "ref": "tetradecyl-acrylate",
+            "role": "monomer",
+            "amount": 2,
+            "basis": "mass_ratio"
+          },
+          {
+            "ref": "urethane-diacrylate-oligomer",
+            "role": "oligomer_crosslinker",
+            "amount": 1,
+            "basis": "mass_ratio"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "octadecyl-acrylate",
+        "name": "octadecyl acrylate (SA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "tetradecyl-acrylate",
+        "name": "tetradecyl acrylate (TA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "urethane-diacrylate-oligomer",
+        "name": "urethane diacrylate (UDA) oligomer (CN9021NS)",
+        "material_type": "oligomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "DMPA",
+        "name": "2,2-dimethoxy-2-phenylacetophenone (DMPA) photoinitiator",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "AgNWs",
+        "name": "silver nanowires (AgNWs)",
+        "material_type": "inorganic_nanomaterial",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "BAP-electrode",
+        "name": "BAP electrode (AgNWs network on BAP substrate)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "BAP-copolymer",
+            "role": "substrate"
+          },
+          {
+            "ref": "AgNWs",
+            "role": "conductive_filler",
+            "amount": 67,
+            "unit": "µg cm^-2",
+            "basis": "areal_dosage"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "BAP-film-UV-curing",
+        "name": "BAP film preparation by UV curing",
+        "process_stage": "synthesis",
+        "description": "SA/TA/UDA (2:2:1) mixed with 0.5 wt% DMPA, ultrasonicated at 40 °C for 1 h, degassed in vacuum oven, poured into mold and UV cured for 3 min.",
+        "inputs": [
+          {
+            "ref": "octadecyl-acrylate"
+          },
+          {
+            "ref": "tetradecyl-acrylate"
+          },
+          {
+            "ref": "urethane-diacrylate-oligomer"
+          },
+          {
+            "ref": "DMPA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "BAP-copolymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "conditions": {
+          "SA:TA:UDA_mass_ratio": "2:2:1",
+          "DMPA": "0.5 wt%",
+          "ultrasound_temperature": "40 °C",
+          "ultrasound_time": "1 h",
+          "UV_curing_time": "3 min"
+        },
+        "stage": "synthesis"
+      },
+      {
+        "id": "BAP-electrode-fabrication",
+        "name": "BAP electrode fabrication by biaxial pre-strain transfer",
+        "process_stage": "processing",
+        "description": "AgNWs network formed on PTFE membrane by suction filtration; BAP film pasted on biaxially stretched Ecoflex film (50% pre-strain), AgNWs transferred to BAP, unloaded to create wrinkled microstructure; copper tape and silver paste contacts applied.",
+        "inputs": [
+          {
+            "ref": "AgNWs"
+          },
+          {
+            "ref": "BAP-copolymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "BAP-electrode"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "conditions": {
+          "pre_strain": "50%",
+          "process_temperature": "40 °C"
+        },
+        "stage": "processing"
+      },
+      {
+        "id": "BAP-thermal-phase-switch",
+        "name": "temperature-triggered crystalline-amorphous phase switch",
+        "process_stage": "post-treatment",
+        "description": "Electrode switched between crystalline (ice bag/cold water, T < Tm) and amorphous (skin heat, T > Tm) states; Tm ≈ 30 °C for 2:2:1 BAP.",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "conditions": {
+          "Tm": "30 °C"
+        },
+        "stage": "post-treatment"
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "DSC-phase-transition",
+        "name": "DSC phase transition measurement",
+        "technique": "differential scanning calorimetry",
+        "instrument": "DSC200F3, Netzsch, Germany",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "conditions": {
+          "temperature_range": "-25 to 70 °C",
+          "heating_rate": "15 °C min^-1"
+        }
+      },
+      {
+        "id": "rheology-storage-modulus",
+        "name": "temperature-scan oscillatory rheology",
+        "technique": "oscillatory rheometry",
+        "instrument": "Anton Paar, MCR301, Germany",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "conditions": {
+          "temperature_range": "0 to 60 °C",
+          "heating_rate": "1.8 °C min^-1",
+          "frequency": "1 Hz",
+          "strain": "1%"
+        }
+      },
+      {
+        "id": "tensile-stress-strain",
+        "name": "uniaxial tensile stress-strain test",
+        "technique": "tensile testing",
+        "instrument": "CMT6103, MTS Systems, China",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "conditions": {
+          "tensile_rate": "0.3 mm s^-1",
+          "standard_distance": "15 mm"
+        }
+      },
+      {
+        "id": "tensile-adhesion",
+        "name": "tensile adhesive strength test on pig skin",
+        "technique": "tensile adhesion test",
+        "instrument": "MARK-10 force gauge, USA",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "conditions": {
+          "moving_rate": "500 mm min^-1"
+        }
+      },
+      {
+        "id": "SEM-imaging",
+        "name": "field emission SEM characterization",
+        "technique": "field emission scanning electron microscopy",
+        "instrument": "SU8200, Hitachi, Japan",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "sheet-resistance",
+        "name": "sheet resistance measurement",
+        "technique": "surface impedance measurement",
+        "instrument": "MCP-T360, Japan",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "electrochemical-cycling-and-EIS",
+        "name": "electrochemical resistance and contact impedance measurement",
+        "technique": "electrochemical impedance spectroscopy",
+        "instrument": "Autolab, Germany",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "conditions": {
+          "cyclic_standard_distance": "5 cm",
+          "stretch_recovery_rate": "0.1 mm s^-1",
+          "cyclic_test_temperature": "32 °C",
+          "electrode_spacing": "4 cm",
+          "voltage": "0.01 V",
+          "frequency_range": "0.1 Hz–10^5 Hz"
+        }
+      },
+      {
+        "id": "multimeter-stability",
+        "name": "long-term electrical stability test",
+        "technique": "multimeter resistance measurement",
+        "instrument": "FLUKE 18B+, China",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "ECG-recording",
+        "name": "ECG signal recording",
+        "technique": "electrocardiography",
+        "instrument": "Heal Force PC-80B, China",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "conditions": {
+          "electrode_placement": "left wrist, right wrist, inside of left ankle"
+        }
+      },
+      {
+        "id": "sEMG-recording",
+        "name": "surface EMG signal recording",
+        "technique": "surface electromyography",
+        "instrument": "ZJE-II, China",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "conditions": {
+          "sampling_frequency": "1000 Hz"
+        }
+      },
+      {
+        "id": "cytocompatibility-live-dead",
+        "name": "in vitro live/dead cell staining",
+        "technique": "fluorescence live/dead staining",
+        "instrument": "Zeiss, Axio Vert.A1 fluorescence microscope",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "conditions": {
+          "electrode_diameter": "10 mm",
+          "sterilization": "121 °C for 20 min",
+          "cell_line": "NIH3T3",
+          "incubation": "24 h at 37 °C in 5% CO2",
+          "staining_time": "15 min"
+        }
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "BAP-electrode-sheet-resistance-67",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "sheet-resistance",
+        "property": "sheet_resistance",
+        "value": 0.473,
+        "unit": "Ω □^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "conditions": {
+          "table_column_context": "the sheet resistance ... reached as low as 0.473 Ω □−1 at 67 µg cm−2"
+        }
+      },
+      {
+        "id": "BAP-electrode-tensile-strain-drr-jump-0",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change_threshold_strain",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "conditions": {
+          "table_column_context": "0% pre-straining electrode: ΔR/R0 > 5 at 25% tensile strain"
+        }
+      },
+      {
+        "id": "BAP-electrode-tensile-strain-drr-jump-25",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change_threshold_strain",
+        "value": 35,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "conditions": {
+          "table_column_context": "25% pre-straining electrode: ΔR/R0 > 5 at 35% tensile strain"
+        }
+      },
+      {
+        "id": "BAP-electrode-tensile-strain-drr-jump-50",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change_threshold_strain",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "conditions": {
+          "table_column_context": "50% pre-straining electrode: ΔR/R0 > 5 at 70% tensile strain"
+        }
+      },
+      {
+        "id": "BAP-electrode-drr-at-50-strain-prestrain50",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change",
+        "value": 0.6,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "table_column_context": "At 50% tensile strain, the ΔR/R0 of the BAP electrode was only 0.6 when the pre-strain was 50%"
+        }
+      },
+      {
+        "id": "BAP-electrode-drr-at-50-strain-prestrain25",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change",
+        "value": 23.61,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "table_column_context": "ΔR/R0 of the BAP electrode was 23.61 when the pre-strain was 25%"
+        }
+      },
+      {
+        "id": "BAP-electrode-initial-resistance",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "electrical_resistance",
+        "value": 1.79,
+        "unit": "Ω",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "conditions": {
+          "table_column_context": "low initial resistance of the BAP electrode (1.79 Ω)"
+        }
+      },
+      {
+        "id": "BAP-electrode-resistance-after-2000-cycles",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "electrical_resistance",
+        "value": 3.56,
+        "unit": "Ω",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "conditions": {
+          "table_column_context": "resistance still kept at a low level of 3.56 Ω after 2000 cycles of stretching"
+        }
+      },
+      {
+        "id": "BAP-electrode-drr-after-2000-cycles",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "relative_resistance_change",
+        "value": 0.98,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "table_column_context": "ΔR/R0 = 0.98 after 2000 cycles of stretching"
+        }
+      },
+      {
+        "id": "BAP-electrode-drr-tape-test-50",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "multimeter-stability",
+        "property": "relative_resistance_change",
+        "value": 0.5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "conditions": {
+          "table_column_context": "ΔR/R0 of the BAP electrode was only 0.5 after pasted with tape for 50 times"
+        }
+      },
+      {
+        "id": "BAP-electrode-contact-impedance-dry-1Hz",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "skin_electrode_contact_impedance",
+        "value": 304.71,
+        "uncertainty": "± 18.02",
+        "unit": "kΩ cm^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "table_column_context": "BAP electrodes 304.71 ± 18.02 kΩ cm^2 @ 1 Hz dry state"
+        }
+      },
+      {
+        "id": "BAP-electrode-contact-impedance-sweaty-1Hz",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "electrochemical-cycling-and-EIS",
+        "property": "skin_electrode_contact_impedance",
+        "value": 147.7,
+        "uncertainty": "± 8.69",
+        "unit": "kΩ cm^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "conditions": {
+          "table_column_context": "BAP electrodes 147.70 ± 8.69 kΩ cm^2 @ 1 Hz sweaty state"
+        }
+      },
+      {
+        "id": "BAP-film-ECG-sensitivity-static",
+        "material": "BAP-copolymer",
+        "process": "BAP-film-UV-curing",
+        "protocol": "ECG-recording",
+        "property": "ecg_sensitivity_T_R_ratio",
+        "value": 0.25,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "conditions": {
+          "table_column_context": "sensitivity of the BAP electrodes was 0.25 during static ECG acquisition"
+        }
+      },
+      {
+        "id": "BAP-film-ECG-sensitivity-7day-RSD",
+        "material": "BAP-copolymer",
+        "process": "BAP-film-UV-curing",
+        "protocol": "ECG-recording",
+        "property": "ecg_sensitivity_relative_standard_deviation",
+        "value": 11.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "table_column_context": "low relative standard deviation of only 11.5% over 7-day ECG monitoring"
+        }
+      },
+      {
+        "id": "BAP-electrode-sEMG-SNR",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "sEMG-recording",
+        "property": "semg_signal_to_noise_ratio",
+        "value": 18.773,
+        "unit": "dB",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "conditions": {
+          "table_column_context": "SNR of the sEMG signals recorded by the BAP electrodes was 18.773 dB"
+        }
+      },
+      {
+        "id": "BAP-electrode-sEMG-baseline-RMS",
+        "material": "BAP-electrode",
+        "process": "BAP-electrode-fabrication",
+        "protocol": "sEMG-recording",
+        "property": "semg_baseline_potential_rms",
+        "value": 3.35,
+        "unit": "µV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "conditions": {
+          "table_column_context": "RMS of the baseline potential recorded by the BAP electrodes was only 3.35 µV"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-BAP-crystalline-amorphous-modulus-adhesion-switch",
+        "driver": "temperature-triggered crystalline-amorphous phase transformation of the alkyl side chains (SA and TA); at T > Tm steric hindrance of side chains is diminished giving high fluidity and dissipation, whereas at T < Tm side chains crystallize and stiffen the polymer chains",
+        "response_property": "modulus and adhesion (storage modulus, tensile adhesive strength)",
+        "direction": "switch (high modulus / low adhesion in crystalline state below Tm; low modulus / high adhesion in amorphous state above Tm)",
+        "material_family": "bistable adhesive polymer (BAP) based on octadecyl acrylate, tetradecyl acrylate and urethane diacrylate oligomer",
+        "scope_features": "requires Tm tuned slightly below skin temperature; body heat triggers the amorphous high-adhesion state, cold water/ice bag restores crystalline stiff low-adhesion state for detachment",
+        "mechanism_category": "author-documented empirical mechanism",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-BAP-fluidity-functional-group-adhesion",
+        "driver": "crystalline-to-amorphous transition of side chains above the phase transition temperature enhancing chain fluidity, high energy dissipation, and exposure of adhesive functional groups such as amino-ester bonds to form interactions with skin",
+        "response_property": "tensile adhesive strength",
+        "direction": "increase",
+        "material_family": "BAP films based on SA/TA/UDA copolymer network",
+        "scope_features": "above phase transition (skin temperature); the high hydrophobicity of BAP hinders water infiltration, so adhesion is maintained under sweaty/underwater conditions although slightly decreased",
+        "mechanism_category": "author-documented empirical mechanism",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "support_list": []
+      }
+    ]
+  }
+}

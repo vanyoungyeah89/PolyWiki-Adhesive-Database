@@ -1,0 +1,901 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1002/advs.202509542",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-P(ACMO-co-AAm)",
+        "name": "P(ACMO-co-AAm) supramolecular hydrogel",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "M-ACMO",
+            "role": "comonomer"
+          },
+          {
+            "ref": "M-AAm",
+            "role": "comonomer"
+          },
+          {
+            "ref": "M-ChCl",
+            "role": "hydrogen_bond_acceptor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "M-ACMO",
+        "name": "acrylomorpholine (ACMO)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "M-AAm",
+        "name": "acrylamide (AAm)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "M-ChCl",
+        "name": "choline chloride (ChCl)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "M-TPO",
+        "name": "diphenyl (2,4,6-trimethylbenzoyl)phosphine oxide (TPO)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-prep-P(ACMO-co-AAm)-3Dprint",
+        "name": "3D printing of P(ACMO-co-AAm) hydrogel from precursor solution",
+        "stage": "synthesis",
+        "process_type": "photopolymerization_3D_printing",
+        "inputs": [
+          {
+            "ref": "M-ACMO"
+          },
+          {
+            "ref": "M-AAm"
+          },
+          {
+            "ref": "M-ChCl"
+          },
+          {
+            "ref": "M-TPO"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-P(ACMO-co-AAm)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "operations": [
+          {
+            "step": 1,
+            "operation": "prepare precursor solution containing ACMO, AAm, ChCl, deionized water, TPO and Irgacure-184"
+          },
+          {
+            "step": 2,
+            "operation": "3D print and crosslink the precursor into hydrogel P(ACMO-co-AAm_x)"
+          }
+        ]
+      },
+      {
+        "id": "PC-water-immersion",
+        "name": "underwater immersion of hydrogel P(ACMO-co-AAm_x)",
+        "stage": "post-treatment",
+        "process_type": "water_immersion",
+        "inputs": [
+          {
+            "ref": "MC-P(ACMO-co-AAm)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-tensile",
+        "name": "tensile test on hydrogel",
+        "technique": "tensile_test",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "lap shear tensile adhesion test",
+        "technique": "lap_shear_test",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-swelling-size-change-max-30min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "property": "size_change_rate_after_water_immersion_30min",
+        "value_type": "numerical",
+        "value": 15,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "conditions": {
+          "value_qualifier": "did not exceed",
+          "property_scope": "hydrogels P(ACMO-co-AAm_x) X=3-7 after 30 min immersion in water"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X3-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 4.06,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_3)",
+          "property_scope": "X=3, immersion time 0 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X3-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 0.0971,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_3)",
+          "property_scope": "X=3, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X3-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 240,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_3)",
+          "property_scope": "X=3, initial (immersion time 0 min)"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X3-max",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 526,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_3)",
+          "property_scope": "X=3, maximum (intermediate immersion time)"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X3-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 238,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_3)",
+          "property_scope": "X=3, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X4-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 11.4,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_4)",
+          "property_scope": "X=4, immersion time 0 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X4-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 0.292,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_4)",
+          "property_scope": "X=4, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X4-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 5.47,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_4)",
+          "property_scope": "X=4, initial (immersion time 0 min)"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X4-max",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 417,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_4)",
+          "property_scope": "X=4, maximum (intermediate immersion time)"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X4-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 300,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_4)",
+          "property_scope": "X=4, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X5-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 21.4,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_5)",
+          "property_scope": "X=5, immersion time 0 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X5-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 0.911,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_5)",
+          "property_scope": "X=5, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X5-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 7,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_5)",
+          "property_scope": "X=5, initial (immersion time 0 min)"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X5-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 78,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_5)",
+          "property_scope": "X=5, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X6-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 29.8,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, immersion time 0 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X6-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 2.59,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X7-t0",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 32.4,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, immersion time 0 min"
+        }
+      },
+      {
+        "id": "PR-fracture-stress-X7-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value_type": "numerical",
+        "value": 4.0,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-fracture-strain-X6X7-t30",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-tensile",
+        "property": "fracture_strain",
+        "value_type": "numerical",
+        "value": 6,
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6) and P(ACMO-co-AAm_7)",
+          "value_qualifier": "around",
+          "property_scope": "X=6 and 7, immersion time 30 min"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X6-1min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 48.5,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, underwater adhesion time 1 min"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X6-20min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 493,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, underwater adhesion time 20 min"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X6-1min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 9.59,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, underwater adhesion time 1 min"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X6-20min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 98.5,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_6)",
+          "property_scope": "X=6, underwater adhesion time 20 min"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-1min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 69.6,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, underwater adhesion time 1 min"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-20min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 690,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, underwater adhesion time 20 min"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-1min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 13.9,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, underwater adhesion time 1 min"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-20min",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 138,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "specimen": "P(ACMO-co-AAm_7)",
+          "property_scope": "X=7, underwater adhesion time 20 min"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-glass",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 62.8,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "conditions": {
+          "substrate": "glass",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-metal",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 106,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "conditions": {
+          "substrate": "metal",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-PMMA",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 239,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "conditions": {
+          "substrate": "PMMA",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-adhesion-strength-X7-wood",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 366,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "substrate": "wood",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-glass",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 14.1,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "conditions": {
+          "substrate": "glass",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-metal",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 23.9,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "substrate": "metal",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-PMMA",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 53.8,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "conditions": {
+          "substrate": "PMMA",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-max-fracture-force-X7-wood",
+        "material": "MC-P(ACMO-co-AAm)",
+        "process": "PC-water-immersion",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_fracture_force",
+        "value_type": "numerical",
+        "value": 82.2,
+        "unit": "N",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "conditions": {
+          "substrate": "wood",
+          "specimen": "P(ACMO-co-AAm_7)"
+        }
+      },
+      {
+        "id": "PR-table1-tensile-strength-thiswork",
+        "material": "MC-P(ACMO-co-AAm)",
+        "property": "tensile_strength",
+        "value_type": "numerical",
+        "value": 4,
+        "unit": "MPa",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "conditions": {
+          "table_column_context": "Tensile strength [MPa]"
+        }
+      },
+      {
+        "id": "PR-table1-underwater-adhesion-thiswork",
+        "material": "MC-P(ACMO-co-AAm)",
+        "property": "underwater_adhesion_strength",
+        "value_type": "numerical",
+        "value": 366,
+        "unit": "kPa",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "conditions": {
+          "substrate": "glass",
+          "table_column_context": "Underwater adhesion strength [kPa]"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-high-density-Hbond-crosslinking-mechanics",
+        "driver": "high-density hydrogen-bonding crosslinking network formed through non-covalent interactions with increasing acrylamide content",
+        "response_property": "mechanical strength retained after water immersion",
+        "direction": "increase",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_x)",
+        "scope_features": "requires high acrylamide content (X = 6 and 7); sparse non-covalent networks (lower X) lose mechanical strength upon hydration",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "support_list": [
+          "PR-fracture-stress-X6-t30",
+          "PR-fracture-stress-X7-t30",
+          "PR-fracture-stress-X3-t30"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-acrylamide-content-water-diffusion",
+        "driver": "acrylamide content controlling non-covalent crosslink density and water diffusion rate into the hydrogel network",
+        "response_property": "water diffusion into hydrogel / resistance to swelling and hydration-induced deformation",
+        "direction": "decrease",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_x)",
+        "scope_features": "low acrylamide concentration gives sparse non-covalent network promoting water diffusion; high acrylamide gives high-density hydrogen-bonded network slowing water diffusion",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "support_list": [
+          "PR-swelling-size-change-max-30min"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-water-induced-surface-reconstruction-adhesion",
+        "driver": "water-induced disruption/reconstruction of surface hydrogen-bonding network exposing high-density hydrogen-bonding moieties",
+        "response_property": "underwater interfacial adhesion strength",
+        "direction": "increase",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_x)",
+        "scope_features": "requires immersion in water to disentangle the surface hydrogen-bonding network; initial (air) hydrogels are too rigid and exhibit almost no adhesiveness in air; adhesion strength is time-dependent",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "support_list": [
+          "PR-adhesion-strength-X7-1min",
+          "PR-adhesion-strength-X7-20min",
+          "PR-adhesion-strength-X6-20min"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-water-mediated-interfacial-fluidity-interdiffusion",
+        "driver": "water-mediated enhancement of interfacial fluidity promoting polymer chain migration and interdiffusion",
+        "response_property": "underwater adhesive performance",
+        "direction": "increase",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_x)",
+        "scope_features": "acts synergistically with interfacial hydrogen-bond reorganization; described for underwater adhesion of the hydrogel",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "support_list": [
+          "PR-adhesion-strength-X6-20min",
+          "PR-adhesion-strength-X7-20min"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-interfacial-adhesion-exceeds-cohesive-strength",
+        "driver": "prolonged underwater adhesion time increasing interfacial adhesion strength beyond the hydrogel's cohesive strength",
+        "response_property": "locus of fracture (bulk hydrogel fracture vs interfacial failure)",
+        "direction": "non-monotonic",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_6) and P(ACMO-co-AAm_7)",
+        "scope_features": "observed after 30 min of water immersion, where samples fractured at non-adhesive regions precluding direct measurement of adhesive strength",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-hydrogen-bonding-substrate-interactions",
+        "driver": "water-induced generation of abundant hydrogen-bonding groups on the hydrogel surface dynamically interacting with substrate interfacial layers",
+        "response_property": "underwater adhesion strength to diverse substrates",
+        "direction": "increase",
+        "material_family": "supramolecular hydrogels P(ACMO-co-AAm_x) on glass, metal, PMMA, and wood substrates",
+        "scope_features": "attributed to hydrogen-bonding interactions with substrate interfacial layers; substrate-dependent",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "support_list": [
+          "PR-adhesion-strength-X7-glass",
+          "PR-adhesion-strength-X7-metal",
+          "PR-adhesion-strength-X7-PMMA",
+          "PR-adhesion-strength-X7-wood"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-choline-chloride-hbond-acceptor-supramolecular-network",
+        "driver": "free choline chloride acting as a hydrogen bond acceptor forming a supramolecular network via hydrogen bonding with amino or carbonyl groups in the polymer chains",
+        "response_property": "supramolecular network formation / crosslinking",
+        "direction": "increase",
+        "material_family": "P(ACMO-co-AAm) supramolecular hydrogels",
+        "scope_features": "excessively high choline chloride content enhances deformability but lowers tensile strength and deteriorates underwater mechanical performance",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-reversible-interfacial-hydrogen-bond-adhesion",
+        "driver": "reversible interfacial hydrogen bonding between hydrogel module interfaces",
+        "response_property": "repeatable assembly-disassembly adhesion of hydrogel modules",
+        "direction": "increase",
+        "material_family": "hydrogel P(ACMO-co-AAm_7) modules",
+        "scope_features": "observed in underwater modular assembly; hydrogen bonds between hydrogel interfaces enable repeated assembly/disassembly",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "support_list": []
+      }
+    ]
+  }
+}

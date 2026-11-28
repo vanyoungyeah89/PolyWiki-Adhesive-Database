@@ -1,0 +1,600 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1002/advs.202407588",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PDMS-10to1",
+        "name": "10:1 PDMS stalk elastomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PDMS-25to1",
+        "name": "25:1 PDMS membrane elastomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-OSA",
+        "name": "Octopus-inspired switchable adhesive (OSA)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PDMS-10to1",
+            "role": "architectured stalk"
+          },
+          {
+            "ref": "MC-PDMS-25to1",
+            "role": "active membrane"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-HPC-water",
+        "name": "Hydroxylpropyl cellulose aqueous solution",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC-REF-HPC",
+            "role": "viscosity modifier",
+            "amount": 5,
+            "unit": "wt%",
+            "basis": "HPC 5 wt%"
+          },
+          {
+            "ref": "MC-REF-water",
+            "role": "solvent",
+            "amount": 95,
+            "unit": "wt%",
+            "basis": "remainder of HPC 5 wt% aqueous solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-REF-HPC",
+        "name": "HPC",
+        "material_type": "component",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "MC-REF-water",
+        "name": "water",
+        "material_type": "component",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "MC-REF-curved-substrate",
+        "name": "curved substrate",
+        "material_type": "component",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-StalkCast-Cure",
+        "name": "PDMS stalk casting and curing",
+        "stage": "processing",
+        "operations": [
+          "cast 10:1 PDMS into 3D printed mold",
+          "cure"
+        ],
+        "material_inputs": [
+          "MC-PDMS-10to1"
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-MembraneCast-Cure",
+        "name": "PDMS membrane casting and curing",
+        "stage": "processing",
+        "operations": [
+          "cast 25:1 PDMS on glass plate with thin film applicator",
+          "cure at 80 °C for 1 h in convection oven"
+        ],
+        "material_inputs": [
+          "MC-PDMS-25to1"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "conditions": {
+          "temperature": "80 °C",
+          "duration": "1 h"
+        }
+      },
+      {
+        "id": "PC-PlasmaBond-Assembly",
+        "name": "Oxygen plasma treatment and assembly of stalk and membrane",
+        "stage": "processing",
+        "operations": [
+          "oxygen plasma treatment of PDMS films and stalks (300 mTorr, 5 min)",
+          "attach films and stalks with thin layer of 10:1 PDMS at interface",
+          "cure at 80 °C for 30 min in convection oven"
+        ],
+        "material_inputs": [
+          "PDMS stalk",
+          "PDMS membrane",
+          "MC-PDMS-10to1"
+        ],
+        "products": [
+          {
+            "ref": "MC-OSA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "conditions": {
+          "temperature": "80 °C",
+          "duration": "30 min"
+        }
+      },
+      {
+        "id": "PC-RoughSubstrateFabrication",
+        "name": "Fabrication of rough epoxy substrates by sandpaper-imprint molding",
+        "stage": "processing",
+        "operations": [
+          "laser cut sandpaper to circular shape",
+          "attach to positive mold of stacked acrylic plates",
+          "pour Ecoflex 00-30 and cure 80 °C for 1 h to form negative mold",
+          "pour epoxy (J-B Weld) into negative mold",
+          "cure 1 h at room temperature",
+          "cure 80 °C for 24 h"
+        ],
+        "material_inputs": [
+          "sandpaper",
+          "Ecoflex 00-30",
+          "Epoxy (J-B Weld)"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "conditions": {
+          "temperature": "80 °C",
+          "duration": "24 h final cure"
+        }
+      },
+      {
+        "id": "PC-CurvedSubstrateFabrication",
+        "name": "Fabrication of curved resin substrates",
+        "stage": "processing",
+        "operations": [
+          "3D print curved surfaces (Anycubic Photon D2)",
+          "polish with 800 grit sandpaper",
+          "polish with 2000 grit sandpaper"
+        ],
+        "material_inputs": [
+          "photopolymer resin"
+        ],
+        "products": [
+          {
+            "ref": "MC-REF-curved-substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-AdhesionPulloff",
+        "name": "Custom adhesion pull-off test with pneumatic actuation",
+        "technique": "pull-off adhesion test with custom pneumatic control system and mechanical tester",
+        "instrument": "Instron 5944 mechanical tester; Proportion-Air pneumatic control system",
+        "specimen": "OSA (diameter 15 mm contacting surface) against substrate",
+        "calculation": "attachment strength from projected area of contact (diameter 15 mm)",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "conditions": {
+          "approach_speed": "1 mm s−1",
+          "preload": "1 N unless otherwise noted",
+          "pressure_hold": "5 s",
+          "activated_pressure": "ΔP ≤ −85 kPa unless otherwise noted",
+          "deactivated_pressure": "ΔP ≤ 0 kPa"
+        }
+      },
+      {
+        "id": "TP-ContactAreaFTIR",
+        "name": "Contact area imaging via frustrated total internal reflection",
+        "technique": "frustrated total internal reflection (FTIR) contact area imaging",
+        "instrument": "45° tilted mirror; LED strip light source; ImageJ version 1.53K",
+        "specimen": "OSA contact region on testing substrate",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "conditions": {
+          "mirror_angle": "45°"
+        }
+      },
+      {
+        "id": "TP-SurfaceRoughnessSa",
+        "name": "Surface roughness (Sa) determination",
+        "technique": "arithmetical mean height S_a reported for rough surfaces",
+        "specimen": "sandpaper-molded epoxy substrates",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-OSA-StalkModulus-10to1",
+        "material": "MC-PDMS-10to1",
+        "process": "PC-StalkCast-Cure",
+        "property": "elastic_modulus",
+        "value": 1.6,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PR-OSA-MembraneModulus-25to1",
+        "material": "MC-PDMS-25to1",
+        "process": "PC-MembraneCast-Cure",
+        "property": "elastic_modulus",
+        "value": 0.4,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-SmoothPristine-59.7",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "underwater_attachment_strength",
+        "value": 59.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "smooth/pristine surface, S_a = 0.7 µm, R* = 25 mm",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-Rough80Grit-50.8",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "underwater_attachment_strength",
+        "value": 50.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "roughest 80 Grit surface, S_a = 41.5 µm, R* = 25 mm",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-OSA-SurfaceRoughness-Pristine-0.7",
+        "material": "MC-OSA",
+        "process": "PC-RoughSubstrateFabrication",
+        "protocol": "TP-SurfaceRoughnessSa",
+        "property": "surface_roughness_Sa",
+        "value": 0.7,
+        "unit": "µm",
+        "value_type": "numerical",
+        "specimen_note": "smooth/pristine surface",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-OSA-SurfaceRoughness-80Grit-41.5",
+        "material": "MC-OSA",
+        "process": "PC-RoughSubstrateFabrication",
+        "protocol": "TP-SurfaceRoughnessSa",
+        "property": "surface_roughness_Sa",
+        "value": 41.5,
+        "unit": "µm",
+        "value_type": "numerical",
+        "specimen_note": "roughest 80 Grit surface",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-ViscousWater-60.0",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "underwater_attachment_strength",
+        "value": 60.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "pristine water, viscosity 1.0 mPa·s, R* = 25 mm",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-ViscousHPC5wt-56.6",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "underwater_attachment_strength",
+        "value": 56.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "HPC 5 wt% aqueous solution, viscosity 175.0 mPa·s, R* = 25 mm",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-HPC-SolutionViscosity-1.0",
+        "material": "MC-HPC-water",
+        "property": "fluid_viscosity",
+        "value": 1.0,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "specimen_note": "pristine water (0 wt% HPC)",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-HPC-SolutionViscosity-175.0",
+        "material": "MC-HPC-water",
+        "property": "fluid_viscosity",
+        "value": 175.0,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "specimen_note": "HPC 5 wt% aqueous solution",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-PreloadSpread-Flat-4.0",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "attachment_strength_preload_difference_deactivated",
+        "value": 4.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "flat stalk, deactivated state, difference between lowest and highest preload",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-PreloadSpread-R50-3.5",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "attachment_strength_preload_difference_deactivated",
+        "value": 3.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "R* = 50 mm stalk, deactivated state, difference between lowest and highest preload",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-PreloadSpread-R15-43.0",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "attachment_strength_preload_difference_deactivated",
+        "value": 43.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "R* = 15 mm stalk, deactivated state, difference between lowest and highest preload",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-OSA-AttachStrength-PreloadSpread-R25-0.8",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "attachment_strength_preload_difference_deactivated",
+        "value": 0.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_note": "R* = 25 mm stalk, deactivated state, difference between lowest and highest preload",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-OSA-RockHoldDuration-7days",
+        "material": "MC-OSA",
+        "process": "PC-PlasmaBond-Assembly",
+        "protocol": "TP-AdhesionPulloff",
+        "property": "underwater_hold_duration",
+        "value": 7,
+        "unit": "days",
+        "value_type": "numerical",
+        "specimen_note": "rock 452 g held over extended duration, R* = 25 mm",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "value_qualifier": "over"
+        }
+      },
+      {
+        "id": "PR-OSA-ContactDiameter-15mm",
+        "material": "MC-OSA",
+        "property": "contact_surface_diameter",
+        "value": 15,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-OSA-TotalHeight-10.5mm",
+        "material": "MC-OSA",
+        "property": "total_height",
+        "value": 10.5,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-OSA-StalkExternalAngle-30deg",
+        "material": "MC-OSA",
+        "property": "stalk_external_angle",
+        "value": 30,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-OSA-StalkThickness-3mm",
+        "material": "MC-OSA",
+        "property": "stalk_thickness",
+        "value": 3,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-OSA-CylindricalSectionLength-3mm",
+        "material": "MC-OSA",
+        "property": "initial_cylindrical_section_length",
+        "value": 3,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-OSA-CylindricalSectionDiameter-6.6mm",
+        "material": "MC-OSA",
+        "property": "initial_cylindrical_section_diameter",
+        "value": 6.6,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-StalkCurvature-ContactStress-Sealing",
+        "driver": "increased stalk contact curvature (smaller R*) producing higher effective contact stress around the stalk perimeter",
+        "response_property": "interfacial pressure / sealing for underwater attachment",
+        "direction": "non-monotonic",
+        "material_family": "octopus-inspired switchable adhesive (curved elastic stalk with active membrane)",
+        "mechanism_category": "empirical",
+        "description": "Stalk curvature increases effective contact stress which enhances sealing of interfacial pressure; however excessive curvature (R* = 15 mm) reduces contact area and internal chamber volume, making the seal defect-susceptible and causing smaller maximum interfacial pressure with decay, while R* = 25 mm balances high contact stress with enough defect-tolerant contact area and larger internal volume.",
+        "scope_features": "rough dry surface S_a = 41.5 µm; membrane actuated with ΔP ≤ −85 kPa; establishes non-monotonic optimum rather than simple monotonic increase",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-StalkCurvature-DeactivatedRelease",
+        "driver": "stalk contact curvature reducing contact area (and volume change) in the deactivated state",
+        "response_property": "attachment strength in deactivated state / switching ratio",
+        "direction": "↓",
+        "material_family": "octopus-inspired switchable adhesive",
+        "mechanism_category": "empirical",
+        "description": "In the deactivated state, adhesion decreases with increasing stalk curvature as the contact area between adhesive and substrate decreases; an exception occurs for R* = 15 mm where deformation forms negative interfacial pressure and increases strength at high preload (suction-cup-like volume change).",
+        "scope_features": "smooth flat surfaces; activated state strength remains ≈60 kPa independent of curvature; R* = 15 mm deviates due to deformation-induced negative interfacial pressure at high preloads",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-Preload-ContactArea-R25",
+        "driver": "low preload-induced change in contact area/volume owing to moderate curvature (R* = 25 mm)",
+        "response_property": "attachment strength increase with preload in deactivated state (switching ratio)",
+        "direction": "↓",
+        "material_family": "octopus-inspired switchable adhesive",
+        "mechanism_category": "empirical",
+        "description": "The R* = 25 mm sample is curved enough to maintain low contact area without large changes in volume during preloading, giving minimal increases in attachment strength in the deactivated state and thus the highest switching ratio; flat and R* = 50 mm show greater contact growth with preload, and R* = 15 mm shows dramatic increases attributed to stalk deformation generating suction-like volume change.",
+        "scope_features": "deactivated (neutral pressure) state; smooth surfaces",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-CurvedStalk-RoughnessConformability",
+        "driver": "curved stalk shape increasing conformal contact and percolated contact area",
+        "response_property": "attachment strength retention on rough surfaces",
+        "direction": "↑",
+        "material_family": "octopus-inspired switchable adhesive",
+        "mechanism_category": "empirical",
+        "description": "Stalk curvature enhances conformability on small-scale roughness, creating both greater contact area and a higher rate of percolated contact area that provides robust sealing, yielding consistent attachment strength over a wide range of surface roughness, in contrast to the usual dramatic decrease for soft materials as roughness increases.",
+        "scope_features": "underwater rough epoxy substrates molded from sandpaper (up to 80 Grit, S_a = 41.5 µm); percolated contact area provides sealing",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-CurvedStalk-LargeScaleCurvature",
+        "driver": "curved stalk geometry increasing conformal contact on large-scale substrate curvatures",
+        "response_property": "attachment strength on curved substrates",
+        "direction": "↑",
+        "material_family": "octopus-inspired switchable adhesive",
+        "mechanism_category": "empirical",
+        "description": "The curved stalk geometry allows higher tolerance on curved surfaces, keeping attachment strength consistent for substrate radii of curvature 25 to 150 mm, in contrast to a notable decrease in attachment strength for an OSA without stalk curvature.",
+        "scope_features": "substrate radius of curvature 25–150 mm; comparison to flat-stalk OSA",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-ActiveMembrane-InterfacialPressure",
+        "driver": "volume increase when the deformable membrane is actuated by negative pressure differential",
+        "response_property": "interfacial pressure for underwater attachment",
+        "direction": "↑",
+        "material_family": "octopus-inspired switchable adhesive",
+        "mechanism_category": "empirical",
+        "description": "The pressure differential at the interface results from the increase in volume when the membrane is actuated, which reduces interfacial pressure and creates a hydrostatic stress aiding attachment; the highly deformable membrane communicates the cavity pressure differential to the interface, and its active control overcomes issues of controlled release in passive systems.",
+        "scope_features": "pneumatic actuation with ΔP < 0 for activation, ΔP = 0 for release; requires maintaining seal on the substrate",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "support_list": []
+      }
+    ]
+  }
+}
