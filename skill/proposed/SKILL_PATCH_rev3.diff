@@ -1,0 +1,52 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,8 +1,10 @@
+ ---
+ name: polywiki-five-scientific-entities
+ description: 依照统一的五类科学实体和递归材料组成，忠实抽取、校验并审查高分子材料论文。
+-version: 1.0-rc2
+-status: current-working-release
++version: 1.0-rc2-Adhesive-Proposal-rev3.1
++status: PROPOSED_NOT_APPROVED
++upstream_repo: https://github.com/PolyFT/PolyWiki-Extraction-Skill
++upstream_commit: a5852abc7457fa745e732d5116ff9274fdf849ba
+ ---
+ 
+ # PolyWiki 科学信息提取与审查 Skill
+@@ -165,3 +167,36 @@
+ 独立输入论文DOI `10.3390/polym15061455`，纯文字主文及四张表冻结于`benchmarks/unseen_demo_2026-11-15_26_epoxy_imogolite/`。在五实体结构上形成7材料、3工艺、5测试、41性质、2机理的**GPT-6辅助候选**，39条表格性质单元逐值对照所保存的文字表格。注意：该结果并非本仓库DeepSeek API真实运行，不是模型泛化性能数值。
+ 
+ **新增表格边界规则**：在将文字表格建为PropertyRecord之前，先确认多层表头的列宽、样品与性质的行列方向及原始数据分母。列数不一致或样品在列的转置表格应在`review.json`给出警报，不能直接按统一“样品为行”猜测；对照组的“Pure/Neat”标签也不能覆盖表中真实固化剂和填料用量。只记录已给的值、单位、方法；指标相互矛盾或作者归纳性机理较强时独立审查而不改写原表。相应经验`ECORE-023`为未见论文来源核对实例，未自动激活。
++
++## 胶粘剂领域实证澄清补充草案（`v1.0-rc2-Adhesive-Proposal-rev3.1`｜`PROPOSED_NOT_APPROVED`）
++
++> 本小节基于 Batch003（4 篇）与 Batch004（60 篇中科院 1 区 Top / JCR Q1 胶粘剂论文，经 Round-2 缺陷修复 `v1.1` 复核）的纯文本实证提出最小化、可追溯澄清。**严格保持官方五实体与三阶段工艺模型（`synthesis`/`processing`/`post-treatment`）不变；不新增第六实体、第四阶段或无依据必填字段；不修改官方 `SKILL.md`/Validator/测试；不激活经验库（`active=0`）；严守 SUPPLIED-CORPUS TEXT ONLY 红线。**
++
++### A. 承接 Batch003 实证的 5 项最小澄清
++
++1. **单文件 `source_file` 规范化审计边界**：单文件输入触发 `single_input_identity` 规范化时，须在 `review.json` 保留原始回写名并逐条核查摘录行号；**来源身份规范化绝不等同于科学审核通过**（Paper19 `EV-000001`–`EV-000073`）。
++2. **逐字摘录连续性、疑似排版/单位错误与禁止跨步反算**：`source_excerpt` 须为原文连续逐字子串，禁止跨空行拼接不连续段落（Paper15 `EV-000005`）；疑似原文排版/单位错误（Paper17 `'200 µ inch^2'`）须保留原貌并记入 `review.json`；严禁由总能量反算未报辐照时长（Paper17 `3000 J`）或将实验总通道数拆给单配方（Paper19 `9` 通道）。
++3. **Retired Evidence 生命周期与活跃层隔离**：历史废弃证据须保留原 ID、原摘录、废弃原因及替代关系，严禁静默删除，并确保活跃实体不再引用且永不重新激活（Paper15 `EV-000005`、Paper16 `EV-000019`、Batch004 `B004_P58 EV-000023`）。
++4. **跨论文外部命名空间与双轨隔离**：单篇五文件局部 ID 保持原貌；跨篇外部索引层以 `<PaperID>::<LocalID>` 消除重名碰撞，并将合法 `SOURCE_LINK_NOT_PROVIDED` 与 `PENDING_SCIENTIFIC_VERIFICATION` 分列隔离。
++5. **科学层零审计泄漏**：`entities.json` 仅存五实体纯科学事实，严禁混入 `_L<行号>` 后缀、`review_flag`、`source_loc` 或过程备注（反例：`B004_P58 PR-2a-6a-yield` 曾泄漏 `review_flag`），审查状态一律独立存于 `review.json`。
++
++### B. 基于 Batch004（`v1.0 → v1.1`）实证的 5 项最小澄清
++
++6. **原文数值、范围、单位与比较符/限定词逐字忠实**：
++   - 严禁将范围算术平均为中点标量（`B004_P08` `59.7°–83.0°` ≠ `71.35`；`B004_P42` `0.3–0.4` ≠ `0.35`）；
++   - 严禁擅自换算单位或执行算术推导（`B004_P60` `kDa` 不可换算为 `Da`；`B004_P12` 降 `10%` 不可算 `90%`；`B004_P37` `150 times` 不可算 `15000%`；`B004_P60` `9 × 1.1` 不可算 `9.9`）；
++   - 必须完整保留比较符与复合限定词（`~`、`≈`、`∼`、`>`、`<`、`up to ∼`、`over`、`around`、`ca.` 等，Batch004 实测补回 145 处）及原文科学计数法表达，不将文献通用窗口（如 `B004_P31` Chang 窗口）冒充单样品实测值。
++7. **完整逐字摘录、表格多维上下文与严禁数字模糊重链**：
++   - `source_excerpt` 须覆盖目标数值及上下文的完整连续行/句，禁止截断宽表格数值列（`B004_P28` `EV-000054`–`EV-000059`）；表格 `PropertyRecord.conditions` 须保留样品行标签、表头条件/测试方法/单位及来源定位（`B004_P15` Table 1 等共补回 366 项）；
++   - **严禁仅凭单个相同数字跨段落/跨章节模糊重链 Evidence**：匹配必须限定于局部来源位置且满足物理量纲兼容（反例：`B004_P59` `and22 ± 10 MPa` 不得误链 `zein 22–24 kDa`；`B004_P07` `~2°` 接触角不得误链 `2 mm` 气环宽度；`B004_P58` `7.0%` 不得误匹配化合物编号 `homodimer 7`）。
++8. **`ProcessCondition.stage` 严格依官方 `specification/CURRENT.md` §三分类**：
++   - 化学转化（含聚合、交联、化学降解、甲醇解/化学回收、转酰胺化模型反应等形成/断裂/重排化学键的过程）归 `synthesis`（`B004_P15 PC-acidic-degradation`、`B004_P52 PC-MODEL-TRANSAMIDATION`、`B004_P28` 化学回收）；
++   - 物理混合、成型、组装及物理自组装（胶束、CDSA 片晶、热压、涂覆）归 `processing`（`B004_P60`）；
++   - 成型/合成后的退火、老化、室温储存、溶胀浸泡、烘箱去除残余单体等归 `post-treatment`（`B004_P03`、`B004_P27`）；
++   - 兼具化学与物理特征的边界工艺（如模内原位光聚合）必须保留人工审查状态，**严禁通过关键词启发式批量静默改写 `stage`**。
++9. **`MechanismEvidence` 严禁无证据关联（不强制非空、严禁词面自动建链）**：
++   - `support_list` / `contradict_list` 仅记录作者正文明确给出定量支撑/反对依据的 `PropertyRecord`；纯定性结构机理或仅指向无文本数值的附图曲线机理应诚实保留 `support_list: []`；
++   - **严禁通过词面相似性自动批量生成 `ME-PR` 关联**（反例：`B004_P44` 逐段复核将词面补链由 76 条剪枝为 7 条正文显式支撑链接，12/15 条 `ME` 保持 `[]`）；删改错误关联须在 `review.json` 保留原始关系、原因与证据。
++10. **程序解析问题、结构校验、证据存在性与科学认证严格分离**：
++    - 句末句号（`94.`、`1.19.`、`1.27.`、`>2000.`）、负号后空格（`− 11.56`）、Unicode 中点科学计数法（`·`/`·`）与 XML 粘连词（`and22`）引发的误判属于确定性程序解析层缺陷，不得归咎于模型提示词；
++    - 官方 `validate_current.py`（结构有效）与 `validate_text_evidence.py`（摘录存在）通过均不等同于科学正确或人工专家认证；未裁定记录禁止批量解除隔离或标为 Gold/已认证。

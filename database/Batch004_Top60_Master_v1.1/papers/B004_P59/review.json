@@ -1,0 +1,101 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "v01_1_offline_remediation": {
+    "source_selected": "flash_v01",
+    "source_dir": "03_AI抽取候选/Batch004_Official_v01/B004_P59",
+    "applied_at": "2026-11-28T01:14:22+08:00",
+    "id_fixes": [],
+    "placeholder_removals": [],
+    "cycle_removals": [],
+    "protocol_observations_migrated": [],
+    "reference_fixes": [
+      {
+        "owner": "PR-green-E-factor-50-lignin",
+        "omitted_unregistered_protocol": "green-metrics-calculation"
+      },
+      {
+        "owner": "PR-green-PMI-50-lignin",
+        "omitted_unregistered_protocol": "green-metrics-calculation"
+      },
+      {
+        "owner": "PR-green-PMP-50-lignin",
+        "omitted_unregistered_protocol": "green-metrics-calculation"
+      },
+      {
+        "owner": "PR-green-eco-scale",
+        "omitted_unregistered_protocol": "green-metrics-calculation"
+      }
+    ],
+    "auto_registered_text_components": [
+      {
+        "owner": "PC-particleboard-preparation",
+        "ref": "sawdust",
+        "new_id": "MC-REF-sawdust",
+        "ev": "EV-000059"
+      }
+    ],
+    "retired_raw_excerpts": [],
+    "regrounded_excerpts": 0,
+    "quarantined_records": [],
+    "quarantined_count": 0,
+    "retired_raw_excerpts_count": 0
+  },
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:16:08+08:00",
+    "truncated_excerpts_expanded": 1,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 0,
+    "table_context_recovered": 0,
+    "pc_stage_fixes": [],
+    "me_support_links_added": 5,
+    "quarantined_derived_or_unverified_values": [
+      {
+        "id": "PR-green-eco-scale",
+        "property": "eco_scale_score",
+        "value": 94,
+        "unit": null,
+        "material": "MC-lignin-zein-adhesive",
+        "excerpt": "Therefore, the total penalty was 6 points, giving an Eco-scale score of 94.",
+        "reason": "NUMERIC_VALUE_NOT_LITERAL_IN_PAPER_TEXT_SUSPECTED_AI_CALCULATION"
+      }
+    ]
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:18:57+08:00",
+    "approval_instruction": "批准正式入库并推送 GitHub",
+    "audit_basis": "Batch004_v01_2_Scientific_Fidelity_Audit (60/60 official validate_current & validate_text_evidence 0 errors; 100% numeric literal verification; 16 suspected AI-derived values quarantined in review.json; 100% verified 2025 CAS 1区 Top + JCR Q1)"
+  },
+  "round2_remediation": {
+    "open01_ev000037_restored": {
+      "evidence_id": "EV-000037",
+      "target_ref": "PR-particleboard-MOR-70-lignin",
+      "old_excerpt_v1_0_corrupted": "Sodium lignosulfonate (DS10, Domsjö, Sweden), softwood kraft lignin (SKL, BioPiva 100, UPM, Finland), zein (22–24 kDa, Sigma Aldrich), sulfuric acid (VWR, Sweden), sodium hydroxide (VWR, Sweden), wood veneers (1.5 mm thickness, Koskisen, Finland), wood specimens (1.5 mm thickness, Flying Tiger, Sweden), wood chips (Vitakraft, Bauhaus, Sweden). Detailed characterization data for the lignin components are provided in Table S5.",
+      "restored_excerpt_v1_1": "The modulus of rupture (MOR) values were 38 ± 7, 30.0 ± 7, and22 ± 10 MPa for the adhesive formulations containing 30, 50, and 70 lignin, respectively (Fig. 4g).",
+      "reason": "OPEN-01: v1.0 cross-document single-number fuzzy relinker mis-linked 'and22 ± 10 MPa' to Materials section 'zein (22–24 kDa)'. Restored verbatim L62 sentence and banned cross-section single-number relinking.",
+      "review_status": "PROGRAM_BUG_FIXED_PENDING_HUMAN_SIGNOFF"
+    },
+    "open04_readjudication": [
+      {
+        "idx": 13,
+        "paper_id": "B004_P59",
+        "doi": "10.1039/d6gc02129h",
+        "pr_id": "PR-green-eco-scale",
+        "ai_extracted_value": "94",
+        "ai_extracted_unit": "",
+        "parser_v2_local_match": true,
+        "parser_v2_comparator": "",
+        "root_cause_category": "REGEX_FALSE_POSITIVE",
+        "round2_adjudication": "VERIFIED_BY_PARSER_V2_HOLD_FOR_HUMAN_RESTORE",
+        "bulk_unquarantined": false,
+        "rationale": "Excerpt literally says 'giving an Eco-scale score of 94.'; v1.0 regex (?![0-9.]) rejected trailing period. Parser v2 passes; held pending human sign-off."
+      }
+    ]
+  }
+}
