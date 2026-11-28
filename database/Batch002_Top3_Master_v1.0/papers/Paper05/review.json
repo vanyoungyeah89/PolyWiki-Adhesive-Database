@@ -1,0 +1,503 @@
+{
+  "status": "candidate_scientific_review_required",
+  "method_version": "v2",
+  "model_reported_issues": [
+    {
+      "stage": "registry",
+      "issue": {
+        "issue": "Table 1 caption states total conversion was characterized by 1H-NMR (see Fig. S10†); SI was not supplied, so only the main-text methods statements are captured.",
+        "source_kind": "text_table",
+        "source_loc": "Table 1 caption",
+        "source_file": "Paper05_full.md",
+        "source_excerpt": "Total conversion of bulk polymerization (*α*<sub>t</sub>) was characterized by <sup>1</sup>H-NMR (see Fig. S10†)."
+      }
+    },
+    {
+      "stage": "registry",
+      "issue": {
+        "issue": "Several characterization details for lap shear, peel/tack, DMA and DSC are referred to the ESI (see the ESI† for details); the ESI was not supplied, so detailed protocol parameters (e.g., peel speed, load, gel fraction method) are not available and were omitted rather than inferred.",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion - Mechanical and PSA properties of the cured films",
+        "source_file": "Paper05_full.md",
+        "source_excerpt": "The characterization methods were detailed in the ESI.†"
+      }
+    },
+    {
+      "stage": "registry_repair",
+      "issue": {
+        "code": "OBSERVATION_AS_PROTOCOL_PARAMETER",
+        "location": "TestProtocol[TP_FTIR_ATR_film_conversion]",
+        "resolution": "Removed observed peak positions (C=C bending 830–795 cm-1 and C=O stretching 1760–1660 cm-1) from 'parameters'; these remain in the sourced evidence excerpt (body_text) for separate scientific classification. TestProtocol parameters now empty."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue_id": "RI_T1_001",
+        "source_cell_id": "T1-R01-C05",
+        "issue_type": "text_vs_table_discrepancy",
+        "description": "Table 1 control row reports M n = 665 kg mol−1, whereas body text (line 37) states 'high molecular weight (M n = 664 kg mol−1)'. Both literals preserved; record keeps table value 665.",
+        "source_loc": "Table 1, line 42; body text line 37"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue_id": "RI_T1_002",
+        "source_cell_id": "T1-R01-C02; T1-R03-C02; T1-R05-C02; T1-R07-C02; T1-R09-C02",
+        "issue_type": "unit_column_mismatch",
+        "description": "Checklist assigns unit_literal 'IBOA' for the [IBOA]:[NVP]:[PC] feed-ratio column; the printed unit label reflects the ratio composition rather than a physical unit. Preserved as given.",
+        "source_loc": "Table 1, line 40"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue_id": "RI_T1_003",
+        "source_cell_id": "T1-R01-C03; T1-R03-C03; T1-R05-C03; T1-R07-C03; T1-R09-C03",
+        "issue_type": "protocol_gap",
+        "description": "Polymerization time is a process outcome (time to reach reported conversion), not a property measured by 1H-NMR; the TP_1H_NMR_conversion protocol is bound only as the conversion assay reference. No dedicated time-monitoring protocol exists in the registry.",
+        "source_loc": "Table 1, line 40; Table 1 caption line 39"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue_id": "RI_T1_004",
+        "source_cell_id": "T1-R07-C01",
+        "issue_type": "non_numeric_cell",
+        "description": "Additive column cell reports the additive identity 'DBM' (diethyl 2-bromo-2-methylmalonate), recorded as a categorical formulation attribute rather than a measured property value.",
+        "source_loc": "Table 1, line 48; Table note line 64"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_C02_ratio_not_property",
+        "related_records": [
+          "PR_T1_R10_C02",
+          "PR_T1_R11_C02",
+          "PR_T1_R12_C02",
+          "PR_T1_R13_C02",
+          "PR_T1_R15_C02"
+        ],
+        "description": "The '[IBOA]: [NVP]: [PC]a' column is a monomer/PC feed ratio, not a measured property. The checklist designates these as target cells; they are recorded as categorical feed-ratio values, but strictly this is MaterialComposition/ProcessCondition input information rather than a PropertyRecord. The source_unit_literal 'IBOA' reported by the checklist is a header artifact, not a real unit."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_R10_R15_material_binding",
+        "related_records": [
+          "PR_T1_R10_C03",
+          "PR_T1_R10_C04",
+          "PR_T1_R10_C05",
+          "PR_T1_R10_C06",
+          "PR_T1_R11_C03",
+          "PR_T1_R11_C04",
+          "PR_T1_R11_C05",
+          "PR_T1_R11_C06",
+          "PR_T1_R12_C03",
+          "PR_T1_R12_C04",
+          "PR_T1_R12_C05",
+          "PR_T1_R12_C06",
+          "PR_T1_R13_C03",
+          "PR_T1_R13_C04",
+          "PR_T1_R13_C05",
+          "PR_T1_R13_C06",
+          "PR_T1_R15_C03",
+          "PR_T1_R15_C04"
+        ],
+        "description": "Entries 5-8 and 9c share the same nominal component set; registry provides only one 4DP-IPN/NVP copolymer composition (MC_PEHA_co_AA_co_IBOA_NVP_4DPIPN) and one synthesis process (PC_bulk_polymerization_4DPIPN). Per-entry feed ratios differ but no per-entry MaterialComposition/ProcessCondition IDs exist. Binding uses the generic nodes; exact per-entry feed ratios should be preserved in MaterialComposition components when dedicated nodes are created."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_R15_entry9c_no_argon",
+        "related_records": [
+          "PR_T1_R15_C02",
+          "PR_T1_R15_C03",
+          "PR_T1_R15_C04"
+        ],
+        "description": "Entry 9c has footnote c: 'Without argon bubbling.' This is a distinct process variant not represented by PC_bulk_polymerization_4DPIPN (which is specified under Ar). The protocol omission is not reflected in the bound process; flagged for review. Entry 9c also reports '—' for Mn and Đ which are not extracted as they are empty cells."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_time_protocol",
+        "related_records": [
+          "PR_T1_R10_C03",
+          "PR_T1_R11_C03",
+          "PR_T1_R12_C03",
+          "PR_T1_R13_C03",
+          "PR_T1_R15_C03"
+        ],
+        "description": "The polymerization 'Time (s)' column records the reaction duration (a process parameter), not an instrument-measured property. Binding to TP_1H_NMR_conversion is an approximation; time is the duration under which conversion was determined by 1H-NMR. No dedicated timing protocol exists."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_missing_protocol_details",
+        "related_records": [
+          "PR_T1_R10_C04",
+          "PR_T1_R11_C04",
+          "PR_T1_R12_C04",
+          "PR_T1_R13_C04",
+          "PR_T1_R15_C04",
+          "PR_T1_R10_C05",
+          "PR_T1_R11_C05",
+          "PR_T1_R12_C05",
+          "PR_T1_R13_C05",
+          "PR_T1_R10_C06",
+          "PR_T1_R11_C06",
+          "PR_T1_R12_C06",
+          "PR_T1_R13_C06"
+        ],
+        "description": "Table 1 caption states conversion characterized by 1H-NMR (Fig. S10) and Mn by SEC; instrument acquisition conditions (solvent, temperature, standards, flow rate) are not reported in the supplied text chunk, so TestProtocol parameters remain source-limited."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk3",
+      "issue": {
+        "issue": "column_literal_mapping_anomaly",
+        "source_cell_ids": [
+          "T1-R16-C02",
+          "T1-R18-C02",
+          "T1-R19-C02",
+          "T1-R21-C02"
+        ],
+        "detail": "Checklist property_literal for C02 cells is empty and condition_literal is ': [NVP]: [PC]a', while source_column_literal is '[IBOA]: [NVP]: [PC]a' and unit_literal is 'IBOA'. The C02 column is a monomer/photocatalyst feed-ratio (composition) column, not a measured property; recorded as categorical feed ratio. Per table note a, [EHA]:[AA] = 65:5 and IBOA:NVP:PC are specified together; the proportions are not normalized to wt%/mol%.",
+        "resolution": "retained_literal_feed_ratio_as_categorical"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk3",
+      "issue": {
+        "issue": "sample_13_NVC_not_NVP",
+        "source_cell_ids": [
+          "T1-R21-C02",
+          "T1-R21-C03",
+          "T1-R21-C04",
+          "T1-R21-C05",
+          "T1-R21-C06"
+        ],
+        "detail": "Table note e states N-Vinylcaprolactam (NVC) was used instead of NVP for entry 13. Bound to MC_PEHA_co_AA_co_IBOA_NVC_4DPIPN / PC_bulk_polymerization_4DPIPN_NVC rather than the NVP copolymer.",
+        "resolution": "bound_to_NVC_registry_entities"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk3",
+      "issue": {
+        "issue": "sample_10d_MEHQ_additive",
+        "source_cell_ids": [
+          "T1-R16-C02",
+          "T1-R16-C03",
+          "T1-R16-C04",
+          "T1-R16-C05",
+          "T1-R16-C06"
+        ],
+        "detail": "Table note d states entry 10 was run in the presence of 0.3 wt% MEHQ. Bound to MC_PEHA_co_AA_co_IBOA_NVP_4DPIPN_MEHQ / PC_bulk_polymerization_4DPIPN_MEHQ.",
+        "resolution": "bound_to_MEHQ_registry_entities"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk3",
+      "issue": {
+        "issue": "entries_11_and_12_differ_only_in_PC_loading",
+        "source_cell_ids": [
+          "T1-R18-C02",
+          "T1-R19-C02"
+        ],
+        "detail": "Entries 11 (20:10:0.0005) and 12 (20:10:0.05) differ only in PC loading (100x). The valid registry contains only one 4DP-IPN copolymer node (MC_PEHA_co_AA_co_IBOA_NVP_4DPIPN) and one 4DP-IPN bulk polymerization process; no distinct registry entities exist for PC loading variants, so both were bound to the same material/process with distinct feed-ratio records. A more granular ProcessCondition per PC loading is advisable.",
+        "resolution": "flagged_for_registry_granularity"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Tg,cal values are theoretical predictions computed via the Flory–Fox equation from initial monomer feed ratios, not experimental DSC measurements (Table 2 caption, line 104). TP_DSC_Tg was bound as the closest registered protocol, but these values should be considered predicted rather than measured; a dedicated computation provenance marker would be preferable.",
+        "affected_ids": [
+          "PR_T2_R01_C02",
+          "PR_T2_R02_C02",
+          "PR_T2_R03_C02"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Tg,exp values refer to the cured film (after film curing), but were bound to MC_PSA_entryN/PC_film_curing_PSAs; note the cured-film stage differs from the prepolymer stage relevant for Time/αt/Mn/Đ columns.",
+        "affected_ids": [
+          "PR_T2_R01_C03",
+          "PR_T2_R02_C03",
+          "PR_T2_R03_C03"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Time, αt, Mn, Đ columns pertain to the prepolymer mixture from bulk polymerization (per caption line 104 and body line 102), not the cured film; bound to PC_bulk_polymerization_4DPIPN as the single registered bulk polymerization process. Monomer feed columns annotated with table note a ([NVP]:[PC] = 10: 0.005, line 114) are transcribed verbatim as printed ratios without unit conversion.",
+        "affected_ids": [
+          "PR_T2_R01_C04",
+          "PR_T2_R01_C05",
+          "PR_T2_R01_C06",
+          "PR_T2_R01_C07",
+          "PR_T2_R02_C04",
+          "PR_T2_R02_C05",
+          "PR_T2_R02_C06",
+          "PR_T2_R02_C07",
+          "PR_T2_R03_C04",
+          "PR_T2_R03_C05",
+          "PR_T2_R03_C06",
+          "PR_T2_R03_C07"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Monomer feed ratio cells ([EHA]:[AA]:[IBOA]a) carry no native unit; the checklist unit_literal 'EHA' is a header fragment, so no composite unit was emitted for these ratio records.",
+        "affected_ids": [
+          "PR_T2_R01_C01",
+          "PR_T2_R02_C01",
+          "PR_T2_R03_C01"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue": "anomalous_source_unit_literal",
+        "target": "T2-R04-C01, T2-R05-C01, T2-R06-C01",
+        "detail": "Checklist reports source_unit_literal 'EHA' for the [EHA]:[AA]:[IBOA] ratio column, which is a header fragment of the column label, not a physical unit. Unit retained literally per instructions; the value is a monomer feed ratio, not a quantity in 'EHA' units."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue": "calculated_vs_experimental_Tg_separation",
+        "target": "PR_T2_R04_C02, PR_T2_R05_C02, PR_T2_R06_C02",
+        "detail": "Tg,cal values are Flory-Fox predicted values from the initial monomer feed (Table 2 caption, line 104), not DSC-measured cured-film values; recorded as distinct property from Tg,exp and no TP_DSC_Tg bound."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue": "not_observed_value_preserved",
+        "target": "PR_T2_R06_C03",
+        "detail": "Table 2 entry 6 Tg,exp printed '— (not observed)'; literal preserved verbatim as categorical value rather than being converted to a number or omitted."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue": "feed_ratio_vs_final_composition",
+        "target": "T2-R04-C01, T2-R05-C01, T2-R06-C01",
+        "detail": "Monomer ratios are formulation feed ratios ([NVP]:[PC] = 10:0.005 per Table note a), not measured chain composition; kept separate from PropertyRecords of measured conversion/Mn."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue": "protocol_binding_for_polymerization_time_and_conversion",
+        "target": "T2-R04-C04, T2-R05-C04, T2-R06-C04, T2-R04-C05, T2-R05-C05, T2-R06-C05",
+        "detail": "Time and αt in Table 2 are bulk-polymerization (prepolymer mixture) stage results per caption/body; no dedicated bulk-polymerization kinetics TestProtocol exists in the registry, so protocol omitted rather than borrowing an unrelated protocol."
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk1",
+      "issue": {
+        "issue_id": "RI_T3_UNIT_MM_PER_MM",
+        "target_refs": [
+          "PR_T3_R01_C02",
+          "PR_T3_R02_C02",
+          "PR_T3_R03_C02"
+        ],
+        "issue_type": "anomalous_unit_preserved",
+        "description": "Table 3 header prints elongation at break unit as 'mm mm−1' (dimensionless strain). Literal unit preserved unchanged in PropertyRecord.unit as required; not converted.",
+        "source_loc": "Table 3, line 123"
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk1",
+      "issue": {
+        "issue_id": "RI_T3_GEL_FRACTION_PROTOCOL_GAP",
+        "target_refs": [
+          "PR_T3_R01_C08",
+          "PR_T3_R02_C08",
+          "PR_T3_R03_C08"
+        ],
+        "issue_type": "missing_protocol_in_registry",
+        "description": "Gel fraction values are extracted, but no gel-fraction TestProtocol exists in the valid registry; 'protocol' omitted rather than binding an unrelated protocol. Table 3 caption states characterization methods were detailed in the ESI.",
+        "source_loc": "Table 3, line 122"
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk1",
+      "issue": {
+        "issue_id": "RI_T3_PEEL_STICK_SLIP_FOOTNOTE",
+        "target_refs": [
+          "PR_T3_R01_C03"
+        ],
+        "issue_type": "table_footnote",
+        "description": "Table note a: 'Stick-slip was observed in a debonding experiment.' Applies to the entry 1 stainless-steel peel strength value (9.90). Literal retained as '9.90a (±1.12)' in source_value_literal.",
+        "source_loc": "Table 3, line 132"
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk1",
+      "issue": {
+        "issue_id": "RI_T3_CURING_IRRADIATION_TIME",
+        "target_refs": [
+          "PR_T3_R01_C07",
+          "PR_T3_R01_C08",
+          "PR_T3_R02_C07",
+          "PR_T3_R02_C08",
+          "PR_T3_R03_C07",
+          "PR_T3_R03_C08"
+        ],
+        "issue_type": "condition_not_encoded",
+        "description": "Table 3 caption states the blue LED irradiation time for film curing was 60 min for all PSAs; this condition is not encoded as a structured field in the records.",
+        "source_loc": "Table 3, line 122"
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk2",
+      "issue": {
+        "issue": "No dedicated gel_fraction TestProtocol exists in the valid registry; PR_T3_R04_C08, PR_T3_R05_C08, PR_T3_R06_C08 recorded without protocol binding per method v2 omitting rule.",
+        "source_cell_ids": [
+          "T3-R04-C08",
+          "T3-R05-C08",
+          "T3-R06-C08"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk2",
+      "issue": {
+        "issue": "Film conversion protocol TP_FTIR_ATR_film_conversion is the closest registry match; the table does not itself name the measurement technique, only reference to ESI methods.",
+        "source_cell_ids": [
+          "T3-R04-C07",
+          "T3-R05-C07",
+          "T3-R06-C07"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table3_chunk2",
+      "issue": {
+        "issue": "Peel and loop tack protocol TP_peel_and_loop_tack does not specify the cross-head speed / conditions of the debonding test, but it is the only registry protocol covering 180° peel and loop tack on stainless steel and glass.",
+        "source_cell_ids": [
+          "T3-R04-C03",
+          "T3-R04-C04",
+          "T3-R04-C05",
+          "T3-R04-C06",
+          "T3-R05-C03",
+          "T3-R05-C04",
+          "T3-R05-C05",
+          "T3-R05-C06",
+          "T3-R06-C03",
+          "T3-R06-C04",
+          "T3-R06-C05",
+          "T3-R06-C06"
+        ]
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Text-only PropertyRecord scan: all explicit quantitative sample properties in the supplied text (monomer feed, polymerization time, conversion, Mn, dispersity, calculated/experimental Tg, lap shear strength, elongation at break, peel strength, loop tack, film conversion, gel fraction) appear already captured in the extracted table records (Tables 1-3).",
+        "note": "No additional non-table body/methods/figure-caption PropertyRecords were found that are not duplications."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Body-text statement 'a rather good conversion (αt = 9.9%) and molecular weight (Mn = 948 kg mol−1)' for 4DP-IPN bulk polymerization (Table 1 entry 2) duplicates the already extracted table cell PR_T1_R05_C04 (9.9 %) and PR_T1_R05_C05 (948 kg mol−1); not re-extracted to avoid duplication.",
+        "note": "Consistent table-body restatement."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Body-text statement control experiment 'Mn = 664 kg mol−1' conflicts with Table 1 control value '665 kg mol−1' (extracted as PR_T1_R01_C05 = 665). The body text says 664, the table says 665; the discrepancy is left recorded, not averaged.",
+        "note": "Textual mismatch: body '664 kg mol−1' vs Table 1 '665 kg mol−1'."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Manufacturer/commercial comparison values: 'duct tape (peel strength: 4 N cm−1; tack: 5 N cm−1)' and 'previously reported photoresponsive acrylic adhesives (0.150–0.341 MPa)' are literature/commercial comparator values, not measurements of a sample in this study; excluded from PropertyRecord per rules.",
+        "note": "External comparison values only."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Film thickness 'the final thickness of the film was set to ca. 120 μm' and PET backing film '50 μm' are process/formulation descriptors, not measured sample properties; treated as process/coating context, not PropertyRecord.",
+        "note": "Contextual descriptors."
+      }
+    },
+    {
+      "stage": "mechanisms",
+      "issue": {
+        "issue_type": "author_hypothesis_without_direct_experimental_verification",
+        "description": "Catalyst regeneration pathway in the photoredox cycle is explicitly stated by authors as 'still largely unclear', though catalyst preservation before and after bulk polymerization was observed (Fig. S3).",
+        "source_file": "Paper05_full.md",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion — Polymerization mechanism",
+        "source_excerpt": "Initiation can be reasonably predicted from the combined experiments and DFT calculations, whereas the catalyst regeneration process is still largely unclear although several pathways are shown in Fig. 1d."
+      }
+    },
+    {
+      "stage": "mechanisms",
+      "issue": {
+        "issue_type": "limited_metric_generalization",
+        "description": "Film cure rate with NVP was higher than without, but authors state it is still far below the conventional UV curing rate, attributed mainly to low power density of the light source (interpretation, not controlled verification).",
+        "source_file": "Paper05_full.md",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion — Curing of prepolymer mixture",
+        "source_excerpt": "Despite this rate enhancement, the cure rate is still far below the rate observed in the conventional UV curing system (Fig. S4a†). We attributed this mainly to the low power density of the light source (Fig. S4†); a highly reliable high-power-density light source is currently being setup."
+      }
+    },
+    {
+      "stage": "mechanisms",
+      "issue": {
+        "issue_type": "rate_enhancement_not_universal",
+        "description": "Authors note that although NVP was incorporated as a boosting monomer, the polymerization rate was still slow in certain compositions (Table 2, entry 6), so the NVP rate-enhancement effect is not uniform across all monomer compositions.",
+        "source_file": "Paper05_full.md",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion — Viscoelastic properties of the cured films",
+        "source_excerpt": "Although NVP was incorporated as a boosting monomer, the polymerization rate was still slow in certain compositions (Table 2, entry 6), which implies the necessity of further research on the mechanism of photoredox-mediated free radical polymerization."
+      }
+    }
+  ],
+  "inventory_detected_conflicts": [],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "quarantined_count": 0,
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:31:01+08:00",
+    "source_dir_rel": "03_AI抽取候选\\Batch002_CrossPaper_Val02_MethodV2\\Paper05_Photocatalytic_Acrylic_PSA\\GroupB_Prime_Addendum_v0_2",
+    "placeholder_removals": [],
+    "pc_stage_fixes": [],
+    "truncated_excerpts_expanded": 0,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 0,
+    "table_context_recovered": 65,
+    "me_support_links_added": 0,
+    "quarantined_records": []
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:28:08+08:00",
+    "approval_instruction": "选项2：Batch002(3篇)与Batch003(18篇一二区，永久剔除3区)统一质检并正式入库推送GitHub"
+  }
+}

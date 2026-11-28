@@ -1,0 +1,958 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1021/acsami.3c06999",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-net-NaPA-diaper",
+        "name": "crosslinked sodium polyacrylate from diapers (net-NaPA, P&G)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "NaPA",
+            "role": "network_polymer"
+          },
+          {
+            "ref": "PEGDA",
+            "role": "crosslinker",
+            "amount": "0.05",
+            "unit": "mol %"
+          }
+        ],
+        "notes": "75% neutralized (i.e., % sodium salt); contains ~0.5% moisture; extracted from commercial diapers (Procter and Gamble, purchased from Rossmann)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-net-NaPA-sigma",
+        "name": "crosslinked sodium polyacrylate from Sigma-Aldrich (net-NaPA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "NaPA",
+            "role": "network_polymer"
+          },
+          {
+            "ref": "PEODA",
+            "role": "crosslinker",
+            "amount": "0.05",
+            "unit": "mol %"
+          }
+        ],
+        "notes": "85% neutralized (i.e., % sodium salt)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "NaPA",
+        "name": "sodium polyacrylate",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "sodium-acrylate-unit",
+            "role": "repeat_unit"
+          }
+        ],
+        "notes": "linear, water-soluble sodium polyacrylate obtained by UV degradation of net-NaPA; sodium acrylate repeat unit indicated by paper description of sodium poly(acrylate)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "sodium-acrylate-unit",
+        "name": "sodium acrylate repeat unit",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PEGDA",
+        "name": "poly(ethylene glycol) diacrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PEODA",
+        "name": "poly(ethylene oxide) diacrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "n-butanol",
+        "name": "n-butanol",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "2-ethylhexanol",
+        "name": "2-ethylhexanol",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PBA",
+        "name": "poly(butyl acrylate)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "n-butanol",
+            "role": "esterifying_alcohol"
+          },
+          {
+            "ref": "NaPA",
+            "role": "polymer_precursor"
+          }
+        ],
+        "notes": "synthesized by esterification of degraded NaPA with n-butanol",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PEHA",
+        "name": "poly(2-ethylhexyl acrylate)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "2-ethylhexanol",
+            "role": "esterifying_alcohol"
+          },
+          {
+            "ref": "NaPA",
+            "role": "polymer_precursor"
+          }
+        ],
+        "notes": "synthesized by esterification of degraded NaPA with 2-ethylhexanol",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-net-NaPA-extraction",
+        "name": "extraction of net-NaPA from diapers",
+        "stage": "post-treatment",
+        "operations": [
+          "extraction of superabsorber from commercial diapers"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-net-NaPA-diaper"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-net-NaPA-diaper"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-net-NaPA-hydrogel",
+        "name": "swelling of net-NaPA into hydrogel",
+        "stage": "processing",
+        "operations": [
+          "infusion of net-NaPA with water to net-NaPA:H2O = 1:99 wt/wt %"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-net-NaPA-diaper"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-UV-degradation",
+        "name": "UV photodegradation of net-NaPA hydrogel",
+        "stage": "synthesis",
+        "operations": [
+          "UV irradiation at 15.0 mW cm-2 (1000 W Hg bulb) for 5 min (gel thickness ~5 mm)",
+          "degradation performed in a Buchner filter with cellulose filter, product solution flows into collection flask"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-net-NaPA-diaper"
+          },
+          {
+            "ref": "MC-net-NaPA-sigma"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "NaPA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-NaPA-drying-grinding",
+        "name": "drying and grinding of degraded NaPA",
+        "stage": "post-treatment",
+        "operations": [
+          "drying under reduced pressure (50 mbar) at 60 °C",
+          "grinding into powder"
+        ],
+        "inputs": [
+          {
+            "ref": "NaPA"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "NaPA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-esterification-PBA",
+        "name": "esterification of degraded NaPA with n-butanol",
+        "stage": "synthesis",
+        "operations": [
+          "esterification with n-butanol following McNeil procedure",
+          "addition of excess sulfuric acid (1.00 equivalent)"
+        ],
+        "inputs": [
+          {
+            "ref": "NaPA"
+          },
+          {
+            "ref": "n-butanol"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "PBA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-esterification-PEHA",
+        "name": "esterification of degraded NaPA with 2-ethylhexanol",
+        "stage": "synthesis",
+        "operations": [
+          "esterification with 2-ethylhexanol following McNeil procedure",
+          "addition of excess sulfuric acid (1.00 equivalent)"
+        ],
+        "inputs": [
+          {
+            "ref": "NaPA"
+          },
+          {
+            "ref": "2-ethylhexanol"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "PEHA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-PBA-coating",
+        "name": "coating of PBA on paper strips",
+        "stage": "processing",
+        "operations": [
+          "dissolution of PBA in dichloromethane",
+          "coating on one end of paper strip (3 × 5 cm)"
+        ],
+        "inputs": [
+          {
+            "ref": "PBA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-PEHA-coating",
+        "name": "coating of PEHA on paper strips",
+        "stage": "processing",
+        "operations": [
+          "direct coating of PEHA on one end of paper strip (3 × 5 cm)"
+        ],
+        "inputs": [
+          {
+            "ref": "PEHA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-aqueous-SEC",
+        "name": "aqueous size-exclusion chromatography with RI and UV detection",
+        "technique": "aqueous SEC",
+        "instrument": "SECcurity GPC System (PSS, Mainz) - Agilent Technologies 1260 Infinity",
+        "conditions": "eluent disodium hydrogen phosphate 0.07 M in water, room temperature, flow rate 1 mL/min; calibration with linear poly(acrylic acid) sodium salt standards 1250-1,484,000 g/mol; samples dissolved at 2 mg/mL in 0.07 M disodium hydrogen phosphate, filtered with 0.20 µm regenerated cellulose filters",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-SEC-THF",
+        "name": "size-exclusion chromatography in THF with RI detection",
+        "technique": "SEC",
+        "instrument": "TOSOH Eco-SEC HLC-8320 GPC System",
+        "conditions": "SDV 5 µm guard + three SDV 5 µm columns (100, 1000, 10^5 Å); THF eluent at 35 °C, flow rate 1 mL/min; PMMA standards 800-1.82×10^6 g/mol; samples 2 mg/mL filtered with 0.20 µm PTFE filters",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-DLS",
+        "name": "dynamic light scattering",
+        "technique": "DLS",
+        "instrument": "Zetasizer Nano ZS (Malvern, Kassel, Germany)",
+        "conditions": "degraded NaPA solution at 1 mg/mL measured directly after different UV irradiation times",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-UV-vis",
+        "name": "UV-vis spectroscopy",
+        "technique": "UV-vis spectroscopy",
+        "instrument": "Infinite M200 Pro (Tecan Trading AG, Switzerland) plate reader",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-NMR",
+        "name": "1H and 13C NMR spectroscopy",
+        "technique": "NMR",
+        "instrument": "Bruker Avance III 400 MHz spectrometer",
+        "conditions": "D2O solvent for net-NaPA and soluble NaPA; CDCl3 for PBA and PEHA; 16 scans for 1H, 2048 scans for 13C",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "attenuated total reflection Fourier transform infrared spectroscopy",
+        "technique": "ATR-FTIR",
+        "instrument": "Bruker Alpha II ATR-FTIR with diamond ATR plate",
+        "conditions": "400 to 4000 cm-1 at 4 cm-1, 25 °C; samples dried and ground into powder before measurement",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-rheology-SAOS",
+        "name": "small amplitude oscillatory shear rheometry",
+        "technique": "rotational rheometry",
+        "instrument": "ARES G2 rotational rheometer (TA Instruments) with parallel plate Invar geometry (13 mm diameter, gap ~1 mm)",
+        "conditions": "SAOS from 0.1 to 100 rad/s with strain amplitude 1%, temperature 25 °C (Advanced Peltier element), solvent trap to avoid water evaporation",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-peel-test",
+        "name": "peel adhesion test",
+        "technique": "peel test",
+        "instrument": "AGS-X Series Universal Electromechanical Test Frame (Shimadzu Inc., Japan)",
+        "conditions": "paper strips 5 × 10 cm, coating area 3 × 5 cm; press with 2 kg rubber roller; T-type peel on paper, 180-degree peel on i-PP, Al and glass; peel rate 300 mm/min",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-UV-irradiation",
+        "name": "UV irradiation procedure",
+        "technique": "UV irradiation (Hg lamp)",
+        "instrument": "UVAcube 2000 (Dr. Hönle AG, Gräfelfing, Germany) with 1000 W Hg bulb; OAI 306 UV power meter for calibration",
+        "conditions": "calibrated to 15 mW cm-2 at 260 nm; 15.0 mW cm-2 (1000 W) measured at 265 nm used unless otherwise specified",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-UVdeg-Gprime-455",
+        "material": "MC-net-NaPA-diaper",
+        "process": "PC-net-NaPA-hydrogel",
+        "protocol": "TP-rheology-SAOS",
+        "property": "shear_storage_modulus",
+        "value": 455,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "conditions_note": "at frequency 6.28 rad/s before UV irradiation",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-UVdeg-Gprime-1.7-2min",
+        "material": "MC-net-NaPA-diaper",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-rheology-SAOS",
+        "property": "shear_storage_modulus",
+        "value": 1.7,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "conditions_note": "at frequency 6.28 rad/s after 2 min UV irradiation",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-UVdeg-Gprime-0.004-5min",
+        "material": "MC-net-NaPA-diaper",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-rheology-SAOS",
+        "property": "shear_storage_modulus",
+        "value": 0.004,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "conditions_note": "after 5 min UV irradiation",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-NaPA-Mw-0.5wt",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-aqueous-SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 100.7,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "from net-NaPA hydrogel with 0.5 wt % net-NaPA",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-NaPA-Mw-1.0wt",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-aqueous-SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 143.1,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "from net-NaPA hydrogel with 1.0 wt % net-NaPA",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-NaPA-Mw-2.0wt",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-aqueous-SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 186.3,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "from net-NaPA hydrogel with 2.0 wt % net-NaPA",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-degradation-time-0.5wt-5min",
+        "material": "MC-net-NaPA-diaper",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-UV-irradiation",
+        "property": "degradation_time",
+        "value": 5,
+        "unit": "min",
+        "value_type": "numerical",
+        "conditions_note": "hydrogels with a mass fraction of 0.5 wt % net-NaPA",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-degradation-time-2.0wt-18min",
+        "material": "MC-net-NaPA-diaper",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-UV-irradiation",
+        "property": "degradation_time",
+        "value": 18,
+        "unit": "min",
+        "value_type": "numerical",
+        "conditions_note": "hydrogels with a mass fraction of 2.0 wt % net-NaPA",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-NaPA-yield-diaper-96.3",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-UV-irradiation",
+        "property": "recycled_NaPA_yield",
+        "value": 96.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions_note": "from net-NaPA extracted from diapers",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-NaPA-yield-sigma-98.4",
+        "material": "MC-net-NaPA-sigma",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-UV-irradiation",
+        "property": "recycled_NaPA_yield",
+        "value": 98.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions_note": "from Sigma-Aldrich net-NaPA",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-PBA-PEHA-Mw-220",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-SEC-THF",
+        "property": "weight_average_molecular_weight",
+        "value": 220,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "also reported for PEHA: 'increased from 140 to 220 kg mol-1 (both PBA and PEHA)'",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "note": "L41 reports Mw = 220 kg mol^-1 for both PBA and PEHA; split paired PEHA node into PR-PEHA-Mw-220."
+      },
+      {
+        "id": "PR-PBA-Mn-134",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-SEC-THF",
+        "property": "number_average_molecular_weight",
+        "value": 134,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-PEHA-Mn-73",
+        "material": "PEHA",
+        "process": "PC-esterification-PEHA",
+        "protocol": "TP-SEC-THF",
+        "property": "number_average_molecular_weight",
+        "value": 73,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-NaPA-Mw-precursor-140",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-aqueous-SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 140,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "degraded NaPA after 10 min UV exposure (precursor to esterification)",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-NaPA-Mn-precursor-27",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-aqueous-SEC",
+        "property": "number_average_molecular_weight",
+        "value": 27,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "degraded NaPA after 10 min UV exposure (precursor to esterification)",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-PBA-isolated-yield-79",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-NMR",
+        "property": "isolated_yield",
+        "value": 79,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-PEHA-isolated-yield-86",
+        "material": "PEHA",
+        "process": "PC-esterification-PEHA",
+        "protocol": "TP-NMR",
+        "property": "isolated_yield",
+        "value": 86,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-esterification-conversion-100",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-NMR",
+        "property": "esterification_conversion",
+        "value": "close to 100",
+        "unit": "%",
+        "value_type": "categorical",
+        "conditions_note": "peak integral ratio methine:side-chain methylene 1–2",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "note": "L41 NMR integral ratio indicates efficient esterification (close to 100%) for both PBA and PEHA routes."
+      },
+      {
+        "id": "PR-UVvis-lambda-max-275",
+        "material": "NaPA",
+        "process": "PC-UV-degradation",
+        "protocol": "TP-UV-vis",
+        "property": "absorption_maximum_wavelength",
+        "value": 275,
+        "unit": "nm",
+        "value_type": "numerical",
+        "conditions_note": "oxidized species formed after 10 min UV",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-zero-shear-viscosity-increase-dye",
+        "material": "NaPA",
+        "process": "PC-NaPA-drying-grinding",
+        "protocol": "TP-rheology-SAOS",
+        "property": "zero_shear_viscosity_increase_factor",
+        "value": "more than a factor of 2000",
+        "value_type": "categorical",
+        "conditions_note": "methylene blue aqueous solution (10 mg/mL) with vs without degraded NaPA (0.5 g/mL) at 25 °C",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-PBA-Gprime-range-1e3-1e5",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-rheology-SAOS",
+        "property": "shear_storage_modulus",
+        "value_range": "10^3-10^5",
+        "unit": "Pa",
+        "value_type": "numerical",
+        "conditions_note": "angular frequency 0.1–100 rad/s at 25 °C",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-PBA-crossover-0.5",
+        "material": "PBA",
+        "process": "PC-esterification-PBA",
+        "protocol": "TP-rheology-SAOS",
+        "property": "crossover_frequency",
+        "value": 0.5,
+        "unit": "rad/s",
+        "value_type": "numerical",
+        "conditions_note": "G′/G″ crossover at 25 °C",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-PEHA-Mw-220",
+        "material": "PEHA",
+        "process": "PC-esterification-PEHA",
+        "protocol": "TP-SEC-THF",
+        "property": "weight_average_molecular_weight",
+        "value": 220,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "conditions_note": "also reported for PEHA: 'increased from 140 to 220 kg mol-1 (both PBA and PEHA)'",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "note": "L41 reports Mw increased from 140 to 220 kg mol^-1 (both PBA and PEHA); dedicated PEHA record."
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-UV-photodegradation-scission",
+        "driver": "UV irradiation of swollen crosslinked sodium polyacrylate (net-NaPA), causing chain scission of the polymer network (main-chain and/or crosslink scission)",
+        "response_property": "crosslinked_network_to_soluble_polymer_conversion (gel-to-solution transition; shear storage modulus decrease)",
+        "direction": "decrease",
+        "material_family": "crosslinked sodium polyacrylate superabsorbers (net-NaPA hydrogels)",
+        "scope_features": "occurs in water-swollen net-NaPA hydrogels under UV illumination (Hg bulb, 15 mW cm-2); requires no additional chemicals besides water; gel thickness and degree of swelling affect degradation time",
+        "mechanism_category": "author-documented interpretation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-UVdeg-Gprime-455",
+          "PR-UVdeg-Gprime-1.7-2min",
+          "PR-UVdeg-Gprime-0.004-5min"
+        ],
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "ME-surface-erosion-degradation",
+        "driver": "UV light penetration depth (Lambert-Beer law) with surface-first degradation of the gel top layer",
+        "response_property": "degradation_progress_and_gradient (surface erosion, UV dose gradient from top to bottom)",
+        "direction": "non-monotonic",
+        "material_family": "net-NaPA hydrogels",
+        "scope_features": "the top layer degrades first into aqueous NaPA solution; continued UV exposure of already-solubilized polymer can cause overdegradation; mitigated by continuous removal of the degradation solution through a Buchner filter",
+        "mechanism_category": "author-documented interpretation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "support_list": [
+          "PR-degradation-time-0.5wt-5min",
+          "PR-degradation-time-2.0wt-18min"
+        ]
+      },
+      {
+        "id": "ME-swelling-degree-degradation-rate",
+        "driver": "degree of swelling / neutralization increasing water affinity and chain stretchability",
+        "response_property": "photodegradation_rate (degradation time)",
+        "direction": "increase",
+        "material_family": "net-NaPA hydrogels from different sources",
+        "scope_features": "Sigma-Aldrich net-NaPA (85% neutralized) degrades faster than diaper net-NaPA (75% neutralized) at the same mass fraction in water, attributed by authors to stronger water affinity and more stretchable chains",
+        "mechanism_category": "author-hypothesized",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "support_list": [
+          "PR-degradation-time-0.5wt-5min",
+          "PR-degradation-time-2.0wt-18min"
+        ]
+      },
+      {
+        "id": "ME-UV-dose-molecular-weight-control",
+        "driver": "UV irradiation time controlling chain scission extent",
+        "response_property": "molecular_weight_of_degraded_NaPA",
+        "direction": "decrease",
+        "material_family": "degraded sodium polyacrylate from net-NaPA hydrogels",
+        "scope_features": "increasing UV irradiation time progressively decreases molecular weight; molecular weight of NaPA from hydrogels of different net-NaPA content is similar when UV irradiation time per weight percent is comparable",
+        "mechanism_category": "author-documented empirical relation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-NaPA-Mw-0.5wt",
+          "PR-NaPA-Mw-1.0wt",
+          "PR-NaPA-Mw-2.0wt"
+        ],
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "ME-photooxidative-side-reactions",
+        "driver": "photooxidative pathways forming peroxyl radicals, hydroperoxyls, oxyl radicals and peroxides as side reactions during UV degradation",
+        "response_property": "formation_of_oxidized_species (UV-absorbing moieties, yellowing)",
+        "direction": "increase",
+        "material_family": "degraded NaPA / net-NaPA",
+        "scope_features": "oxidation detectable by UV-vis but not by ATR-FTIR; oxidized moieties such as aldehydes and ketones indicated by yellowing",
+        "mechanism_category": "author-proposed (likely)",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-UVvis-lambda-max-275"
+        ],
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-NaPA-viscosity-thickening",
+        "driver": "addition of degraded NaPA (carboxylate-containing polymer) to aqueous dye solution, binding dye and moisture to the polymer",
+        "response_property": "zero_shear_viscosity_of_dye_solution",
+        "direction": "increase",
+        "material_family": "linear sodium polyacrylate in aqueous dye solutions",
+        "scope_features": "proposed reason: dye and moisture tightly bound to polymer after NaPA addition, and carboxylate groups stably attach to paper fiber; prevents dye penetration into paper",
+        "mechanism_category": "author-hypothesized",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-zero-shear-viscosity-increase-dye"
+        ],
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-PSA-Dahlquist-modulus",
+        "driver": "shear elastic modulus (G′) of the adhesive layer at bonding frequency",
+        "response_property": "PSA_contact_formation / adhesion",
+        "direction": "decrease",
+        "material_family": "polyacrylate pressure-sensitive adhesives (PBA, PEHA)",
+        "scope_features": "Dahlquist criterion: G′ must be lower than 0.1 MPa at the bonding frequency for the layer to form good contact within the contact time; both PBA and PEHA meet this minimum condition",
+        "mechanism_category": "classical criterion (author-cited)",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-PBA-Gprime-range-1e3-1e5"
+        ],
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-PSA-carboxyl-tunable-adhesion",
+        "driver": "amount of free carboxy groups in the final esterified polyacrylate and crosslinker content",
+        "response_property": "adhesive properties (peel strength / polarity interactions with surfaces)",
+        "direction": "non-monotonic",
+        "material_family": "esterified polyacrylate PSAs",
+        "scope_features": "polar carboxylic acid groups can provide additional polar, hydrogen bonding, and/or charge interactions with surfaces; amount tunable by partial esterification, crosslinker content tuneable via UV intensity or irradiation time",
+        "mechanism_category": "author-documented interpretation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "support_list": []
+      },
+      {
+        "id": "ME-PSA-modulus-peel-strength",
+        "driver": "higher shear modulus of the PSA (PBA vs PEHA)",
+        "response_property": "maximum_peel_strength",
+        "direction": "increase",
+        "material_family": "polyacrylate PSAs (PBA, PEHA)",
+        "scope_features": "PBA with higher shear moduli shows much higher maximum peel strength on different materials than PEHA and commercial sticky notes",
+        "mechanism_category": "author-documented interpretation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-PBA-crossover-0.5"
+        ],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-esterification-conversion",
+        "driver": "acid-catalyzed esterification of degraded NaPA with n-butanol or 2-ethylhexanol with excess sulfuric acid",
+        "response_property": "carboxylate_to_ester_conversion",
+        "direction": "increase",
+        "material_family": "sodium polyacrylate precursors esterified to polyacrylates",
+        "scope_features": "excess sulfuric acid (1.00 equivalent) used to acidify sodium polyacrylate; efficient conversion approaching 100%; incomplete reaction and purification cause yield loss",
+        "mechanism_category": "author-documented reaction",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          }
+        ],
+        "support_list": [
+          "PR-esterification-conversion-100",
+          "PR-PBA-isolated-yield-79",
+          "PR-PEHA-isolated-yield-86"
+        ],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      }
+    ]
+  }
+}

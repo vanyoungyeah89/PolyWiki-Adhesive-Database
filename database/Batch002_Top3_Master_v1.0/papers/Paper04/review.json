@@ -1,0 +1,552 @@
+{
+  "status": "candidate_scientific_review_required",
+  "method_version": "v2",
+  "model_reported_issues": [
+    {
+      "stage": "registry",
+      "issue": {
+        "issue_id": "RI_001",
+        "description": "Table 1 reports SWC = 40% for PSA6 with footnote f noting this value was reached after water evaporation from a batch-polymerised latex, whereas PSA1-PSA5 were synthesised via seeded semi-batch. ProcessCondition PC_Psa6_Synthesis differs from the others and the reported SWC is not directly comparable.",
+        "source_kind": "table_note",
+        "source_loc": "Table 1 note f",
+        "source_file": "Paper04_full.md",
+        "source_excerpt": "An SWC of 40% was reached after water evaporation from the latex synthesised *via* batch emulsion polymerisation."
+      }
+    },
+    {
+      "stage": "registry",
+      "issue": {
+        "issue_id": "RI_002",
+        "description": "The paper text does not specify exact instrument acquisition parameters (heating rate for TGA/DSC, DLS settings, peel/tack testing speed) for most characterisations; only technique names are reported. TestProtocol entities are therefore limited to technique-level descriptions.",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion",
+        "source_file": "Paper04_full.md",
+        "source_excerpt": "The obtained results are summarised in Table 2."
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue": "Tg values in Table 1 carry no stated measurement technique; no DSC protocol is registered, so protocol was omitted for Tg records (R01_C06, R02_C06, R03_C06).",
+        "affected_ids": [
+          "PR_T1_R01_C06",
+          "PR_T1_R02_C06",
+          "PR_T1_R03_C06"
+        ],
+        "type": "protocol_gap"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue": "Monomer formulation and weight ratio cells are compositional descriptors rather than measured properties; recorded as categorical to preserve 1-to-1 cell coverage.",
+        "affected_ids": [
+          "PR_T1_R01_C01",
+          "PR_T1_R01_C02",
+          "PR_T1_R02_C01",
+          "PR_T1_R02_C02",
+          "PR_T1_R03_C01",
+          "PR_T1_R03_C02"
+        ],
+        "type": "classification_note"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue": "RCC values per Table note e were calculated assuming 100% biobased iBnMA, MMA and AA; they are calculated rather than directly measured, and Table note f states SWC of 40% after water evaporation for the batch-polymerised latex.",
+        "affected_ids": [
+          "PR_T1_R01_C08",
+          "PR_T1_R02_C08",
+          "PR_T1_R03_C08"
+        ],
+        "type": "derived_value_note"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk1",
+      "issue": {
+        "issue": "Anomalous '± 0' uncertainty printed for gel content of samples 1 and 3; preserved literally as printed.",
+        "affected_ids": [
+          "PR_T1_R01_C05",
+          "PR_T1_R03_C05"
+        ],
+        "type": "unit_anomaly_note"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_Tg_NO_PROTOCOL",
+        "source_cell_ids": [
+          "T1-R04-C06",
+          "T1-R05-C06",
+          "T1-R06-C06"
+        ],
+        "description": "Table 1 glass transition temperature (Tg) column values have no matching TestProtocol in the valid registry (no DSC/DMA protocol registered); protocol omitted rather than binding an unrelated protocol.",
+        "severity": "medium"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_RCC_CALC",
+        "source_cell_ids": [
+          "T1-R04-C08",
+          "T1-R05-C08",
+          "T1-R06-C08"
+        ],
+        "description": "Renewable carbon content (RCC) is a calculated quantity (Table note e, considering 100% biobased iBnMA, MMA and AA), not an instrument-measured result; no protocol bound.",
+        "severity": "low"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_R06_SWC_FOOTNOTE",
+        "source_cell_ids": [
+          "T1-R06-C04"
+        ],
+        "description": "SWC value for sample 6 carries footnote marker f in source ('40<sup>f</sup>'): 'An SWC of 40% was reached after water evaporation from the latex synthesised via batch emulsion polymerisation.' Value recorded as 40 with unit %; footnote marker preserved in source_value_literal.",
+        "severity": "low"
+      }
+    },
+    {
+      "stage": "properties_Table1_chunk2",
+      "issue": {
+        "issue_id": "RI_T1_FORMULATION_AS_PROPERTY",
+        "source_cell_ids": [
+          "T1-R04-C01",
+          "T1-R04-C02",
+          "T1-R05-C01",
+          "T1-R05-C02",
+          "T1-R06-C01",
+          "T1-R06-C02"
+        ],
+        "description": "Monomer formulation and weight-ratio columns are composition descriptors (feed formulation) rather than measured properties; they are emitted as required target cells but strictly belong to MaterialComposition components per entity definitions.",
+        "severity": "medium"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "unit_literal 'm−2' contains Unicode minus sign (U+2212) as printed in 'J m−2'; preserved verbatim without conversion",
+        "affected": [
+          "PR_T2_R01_C05",
+          "PR_T2_R02_C05",
+          "PR_T2_R03_C05"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Column header prints 'W A a' with split superscripts (W_A^a); source_column_literal flattened; property recorded as 'work of adhesion' per Table note a ('Work of adhesion, calculated as the area under the curve in a loop tack test')",
+        "affected": [
+          "PR_T2_R01_C05",
+          "PR_T2_R02_C05",
+          "PR_T2_R03_C05"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "SAFT values '220+' and shear failure times '10 000+' are reported with a '+' suffix; per Table note c measurements were stopped after 10 000 min without cohesive failure, so these are treated as lower bounds, not exact values",
+        "affected": [
+          "PR_T2_R01_C06",
+          "PR_T2_R01_C07",
+          "PR_T2_R02_C06",
+          "PR_T2_R02_C07",
+          "PR_T2_R03_C07"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Tack column does not state loop vs probe tack in the table; body text reports both probe and loop tack tests. Loop tack (TP_LoopTack) bound because Table note a ties work of adhesion to the loop tack curve; ambiguous assignment flagged",
+        "affected": [
+          "PR_T2_R01_C04",
+          "PR_T2_R02_C04",
+          "PR_T2_R03_C04"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk1",
+      "issue": {
+        "issue": "Substrate 'Steel^d' footnoted as stainless steel; recorded as condition substrate 'stainless steel'",
+        "affected": [
+          "PR_T2_R01_C01",
+          "PR_T2_R02_C01",
+          "PR_T2_R03_C01"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "lower_bound_censored_value",
+        "detail": "Tabulated shear resistance failure time values are reported as '10 000+' min, and Table 2 note c states SAFT measurements 'were stopped after 10 000 min without a cohesive failure'. Recorded as value_type lower_bound with literal '10 000+'; the '10 000' is a test-termination time, not a measured failure time.",
+        "source_loc": "Table 2, lines 97-99; Table note line 115"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "substrate_binding_not_expressible",
+        "detail": "Table 2 substrate column reads 'Steel<sup>d</sup>' with footnote d = 'Stainless steel'. No stainless-steel laminated substrate MaterialComposition or steel-specific bonding ProcessCondition exists in the registry; records bind to the PSA material/synthesis only, so the substrate dimension is not captured in material/process.",
+        "source_loc": "Table 2, line 92-99; Table note line 115"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "protocol_not_discriminated",
+        "detail": "Text states both probe and loop tack testing were performed but does not attribute Table 2 'Tack' column to either method; TP_ProbeTack was bound. Similarly 'Peel resistance' is bound to TP_Peel_180 per the stated 180° peel setup.",
+        "source_loc": "Table 2, line 89"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "unit_literal_preserved",
+        "detail": "Anomalous/unusual unit literals preserved from header: 'W A a (J m−2)' kept as 'J m−2'; column header contains subscript/superscript markup 'W <sub>A</sub> <sup>a</sup>' and 'SAFT<sup>b</sup>', 'Shear resistance failure time<sup>c</sup>' retained as literal column labels.",
+        "source_loc": "Table 2, line 92"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "redundant_categorical_cells",
+        "detail": "Cells T2-R04-C01/R05-C01/R06-C01 (PSA identifier) and C02 (Formulation string) are composition identifiers not physical properties; they duplicate information already held in MaterialComposition and are emitted only to satisfy 1-to-1 cell coverage.",
+        "source_loc": "Table 2, lines 97-99"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk2",
+      "issue": {
+        "issue_type": "work_of_adhesion_footnote",
+        "detail": "'W A a' is defined in Table note a as 'Work of adhesion, calculated as the area under the curve in a loop tack test', i.e. a derived quantity from loop tack, not a directly measured force.",
+        "source_loc": "Table note line 115"
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R08-C01",
+        "issue": "PSA column value '1' is a sample identifier, not a measured property; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R08-C02",
+        "issue": "Formulation column value is a compositional descriptor; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule. Cross-reference to MC_PSA1 components."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R08-C05",
+        "issue": "Column header 'W A a (J m−2)' uses capital W with subscript A; table note a defines it as work of adhesion calculated as area under the loop tack curve. Unit 'J m−2' preserved literally including unicode minus."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R08-C06",
+        "issue": "Column header 'SAFTb (°C)' includes footnote marker b; table note b defines SAFT as shear adhesion failure temperature. Unit °C preserved."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R09-C01",
+        "issue": "PSA column value '2' is a sample identifier, not a measured property; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R09-C02",
+        "issue": "Formulation column value is a compositional descriptor; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule. Cross-reference to MC_PSA2 components."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R10-C01",
+        "issue": "PSA column value '3' is a sample identifier, not a measured property; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R10-C02",
+        "issue": "Formulation column value is a compositional descriptor; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule. Cross-reference to MC_PSA3 components."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R11-C01",
+        "issue": "PSA column value '4' is a sample identifier, not a measured property; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R11-C02",
+        "issue": "Formulation column value is a compositional descriptor; emitted as categorical PropertyRecord per 1-to-1 cell coverage rule. Cross-reference to MC_PSA4 components."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "T2-R11-C06",
+        "issue": "No exact TP_SAFT registry object found matching the 160 ± 4 °C cell for this row; protocol omitted. Table note b indicates SAFT is shear adhesion failure temperature; note c indicates SAFT measurements performed as static shear were stopped after 10000 min without cohesive failure."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "GLOBAL",
+        "issue": "Shear resistance failure time column (col 8) is empty for all four glass rows; no PropertyRecord emitted for those empty cells. Table note c states SAFT measurements on glass/PE were stopped after 10000 min without cohesive failure, consistent with empty cells."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "GLOBAL",
+        "issue": "Unit literals 'J m−2' contain unicode minus sign U+2212; preserved literally without conversion. No unit conversion or silent fixing applied."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "GLOBAL",
+        "issue": "Table 2 header row line 92 lists columns: Col 1, PSA, Formulation, Peel resistance (N/25 mm), Tack (N/25 mm), W_A^a (J m−2), SAFT^b (°C), Shear resistance failure time^c (min). The blank cell at end of each data row is the Shear resistance failure time column."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk3",
+      "issue": {
+        "source_cell_id": "GLOBAL",
+        "issue": "Blank / empty cells for shear resistance failure time on glass substrate are not represented as PropertyRecords; this is consistent with the rule to not fabricate records for empty cells."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk4",
+      "issue": {
+        "issue_id": "RI_T2_SUBSTRATE_NOT_LINKED",
+        "source_cell_id": "T2-R12-C01, T2-R12-C02, T2-R12-C03, T2-R12-C04, T2-R12-C05, T2-R12-C06, T2-R13-C01, T2-R13-C02, T2-R13-C03, T2-R13-C04, T2-R13-C05, T2-R13-C06, T2-R15-C01, T2-R15-C02, T2-R15-C03, T2-R15-C04, T2-R15-C05, T2-R15-C06, T2-R16-C01, T2-R16-C02, T2-R16-C03, T2-R16-C04, T2-R16-C05, T2-R16-C06",
+        "description": "Table 2 rows are measured on specific substrates (Glass for PSA5/PSA6; PE for PSA1/PSA2), but the supplied registry contains no substrate material (glass, polyethylene) and no bonded-laminate composite/process node. PropertyRecords bind to the bulk PSA composition/process only; the substrate-specific test context is not representable with the given registry and is left unbound rather than faked."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk4",
+      "issue": {
+        "issue_id": "RI_T2_TACK_PROTOCOL_AMBIGUOUS",
+        "source_cell_id": "T2-R12-C04, T2-R13-C04, T2-R15-C04, T2-R16-C04",
+        "description": "Table note/body (line 89) states both probe and loop tack testing were performed, but the table does not specify which method produced the single 'Tack (N/25 mm)' column. 'Tack' records are bound to TP_ProbeTack as the closest single protocol; this choice is not explicitly confirmed by the table text and warrants review. Work of adhesion (W_A) is bound to TP_LoopTack per table note a (area under loop tack curve)."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk4",
+      "issue": {
+        "issue_id": "RI_T2_PSA_AND_FORMULATION_COLUMNS_NOT_PROPERTIES",
+        "source_cell_id": "T2-R12-C01, T2-R12-C02, T2-R13-C01, T2-R13-C02, T2-R15-C01, T2-R15-C02, T2-R16-C01, T2-R16-C02",
+        "description": "Target cells C01 (PSA identifier) and C02 (Formulation string) are sample-identity/descriptive columns, not measured material properties. They are recorded as categorical descriptive records (psa_sample_identifier / reported_formulation_composition) to satisfy 1-to-1 checklist coverage; they should not be treated as quantitative PropertyRecords downstream."
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "Substrate column (Col 1) value 'PE' (polyethylene) is not available as a registered MaterialComposition; PE surface-substrate binding to the tape/laminate could not be expressed. Material bound to PSA only.",
+        "affected_records": [
+          "PR_T2_R17_C03",
+          "PR_T2_R17_C04",
+          "PR_T2_R17_C05",
+          "PR_T2_R17_C06",
+          "PR_T2_R18_C03",
+          "PR_T2_R18_C04",
+          "PR_T2_R18_C05",
+          "PR_T2_R18_C06",
+          "PR_T2_R19_C03",
+          "PR_T2_R19_C04",
+          "PR_T2_R19_C05",
+          "PR_T2_R19_C06",
+          "PR_T2_R20_C03",
+          "PR_T2_R20_C04",
+          "PR_T2_R20_C05",
+          "PR_T2_R20_C06"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "Table 2 does not state which tack method (loop vs probe) produced the 'Tack (N/25 mm)' column; TP_LoopTack was bound as the closest registered tack protocol, but this is an inference, not a verbatim table statement.",
+        "affected_records": [
+          "PR_T2_R17_C04",
+          "PR_T2_R18_C04",
+          "PR_T2_R19_C04",
+          "PR_T2_R20_C04"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "SAFT column header carries superscript footnote marker 'b' (SAFTb) and peel group header 'W A a' mixes the symbol W_A with footnote marker 'a'; markers preserved in source_column_literal.",
+        "affected_records": [
+          "PR_T2_R17_C06",
+          "PR_T2_R18_C06",
+          "PR_T2_R19_C06",
+          "PR_T2_R20_C06",
+          "PR_T2_R17_C05",
+          "PR_T2_R18_C05",
+          "PR_T2_R19_C05",
+          "PR_T2_R20_C05"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "PSA and Formulation columns report sample identity and monomer feed formulation, not measured properties; recorded as categorical values (value_type=categorical) per 1-to-1 cell coverage requirement.",
+        "affected_records": [
+          "PR_T2_R17_C01",
+          "PR_T2_R17_C02",
+          "PR_T2_R18_C01",
+          "PR_T2_R18_C02",
+          "PR_T2_R19_C01",
+          "PR_T2_R19_C02",
+          "PR_T2_R20_C01",
+          "PR_T2_R20_C02"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "SAFT values '100+' are censored (lower bound) values reporting test termination above 100 °C; recorded as value_type=lower_bound, not numerical.",
+        "affected_records": [
+          "PR_T2_R17_C06",
+          "PR_T2_R18_C06",
+          "PR_T2_R19_C06"
+        ]
+      }
+    },
+    {
+      "stage": "properties_Table2_chunk5",
+      "issue": {
+        "issue": "Empty shear resistance failure time cells (last column) in lines 110-113 are not covered as target cells and were not extracted.",
+        "affected_records": []
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "PR_TEXT_003 (40% instantaneous conversion) and PR_TEXT_004 (SWC = 19%) describe intermediate process states of PSA6; these are process-stage values, not final sample properties. Use with care when attaching to property predictions.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "The reason for this low conversion is discussed in the ESI."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "PR_TEXT_001 (instantaneous conversion above 80%) is a batch-level lower bound covering PSA1-PSA5 collectively, not an individual sample measure; sample attribution is approximate.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "Even though full conversion was not obtained, GC analysis confirmed an equal introduction of each monomer in the final PSA polymer."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Body text reports that pTHGA and p2EHA Tg values were adopted from literature/homopolymer reference (−73 °C for pTHGA and −50 °C for p2EHA), not measured by the authors on the final PSA samples; these are literature reference values, not sample PropertyRecords.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "−73 °C for pTHGA and −50 °C for p2EHA"
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Body text cites literature Tg values for hard-monomer homopolymers (piBnMA = 155 °C, pMnMA = 76 °C) attributed to refs 64 and Fig. S1; these are literature/non-measured reference values, not sample PropertyRecords.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "isobornyl methacrylate (*T*<sub>g</sub>(piBnMA) = 155 °C)<sup>64</sup>"
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Dahlquist criterion (G′ < 3.3 × 10^5 Pa) is a literature/industry acceptance threshold, not a sample PropertyRecord; it is mentioned in body text as an empirical criterion.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "investigate if the materials meet the Dahlquist criterion (*G*′ < 3.3 × 10<sup>5</sup> Pa) at room temperature (25 °C)"
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "The statement that PSA3 and PSA5 did not meet the Dahlquist criterion is a qualitative categorical observation without reported numerical G′ values in body text; no PropertyRecord created.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "Only **PSA3** and **PSA5** did not meet this empiric criterion with slightly higher *G*′ values."
+      }
+    },
+    {
+      "stage": "properties_body_text",
+      "issue": {
+        "issue": "Surface energy values for glass (>60 mN m−1) and steel (35–46 mN m−1) are literature substrate reference values (refs 82, 83), not sample PropertyRecords.",
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_excerpt": "the difference in surface energy between glass (>60 mN m<sup>−1</sup>) and steel (35–46 mN m<sup>−1</sup>)"
+      }
+    },
+    {
+      "stage": "mechanisms",
+      "issue": {
+        "issue": "Mixed/irregular experimental outcome for PSA4: G′ fell below the Dahlquist criterion (favouring adhesion) yet tack and peel decreased. Authors label this an 'irregularity' and only tentatively attribute it to lower G′/wetting; not a verified causal mechanism.",
+        "related_ids": [
+          "ME_GprimeDoublePrimeWettingPSA4",
+          "ME_CrosslinkAdhesionCohesionBalance"
+        ],
+        "source_file": "Paper04_full.md",
+        "source_kind": "body_text",
+        "source_loc": "Results and discussion, paragraph beginning 'The strong interplay between adhesion and cohesion properties'",
+        "source_excerpt": "However, in rheology, the opposite effect is observed. The storage modulus *G*′ dropped below the Dahlquist criterion (Fig. S16<sup>†</sup>), which would mean a better adhesion and better tack and peel properties, while the inverse effect is observed herein. This irregularity could be linked to the effect of *G*′′."
+      }
+    }
+  ],
+  "inventory_detected_conflicts": [],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "quarantined_count": 0,
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:31:01+08:00",
+    "source_dir_rel": "03_AI抽取候选\\Batch002_CrossPaper_Val02_MethodV2\\Paper04_Terpenoid_Acrylic_PSA\\GroupB_Prime_Addendum_v0_2",
+    "placeholder_removals": [],
+    "pc_stage_fixes": [],
+    "truncated_excerpts_expanded": 0,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 0,
+    "table_context_recovered": 84,
+    "me_support_links_added": 0,
+    "quarantined_records": []
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:28:08+08:00",
+    "approval_instruction": "选项2：Batch002(3篇)与Batch003(18篇一二区，永久剔除3区)统一质检并正式入库推送GitHub"
+  }
+}

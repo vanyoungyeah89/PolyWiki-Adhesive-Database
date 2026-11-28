@@ -1,0 +1,394 @@
+{
+  "status": "remediated_v02_patch01_human_review_ready",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "material_id_mismatch",
+        "description": "J-B Weld epoxy-based glue work of debonding (226.4 Nm−1) was assigned to existing material MC_Bpin_Phenyl as placeholder; no registered MC for J-B Weld commercial epoxy exists. Also Table 1 commercial adhesives (Loctite, Gorilla Glue, Elmer's) have no registered MaterialComposition IDs and are recorded without material links. These are vendor-sourced commercial products measured by the authors.",
+        "source_loc": "RESULTS, Tough adhesive behavior, paragraph 6; Table 1"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "table_vs_text_consistency_check",
+        "description": "Text reports SiNP S-Bpin 20 wt% dry-film Al lap shear as 25.01 MPa (Fig. 5E) and Table 1 reports 25.01 ± 0.92 MPa; consistent. Text wet-adhesive 20 wt% Al value 9.38 MPa appears only in Table 1 (paragraph text earlier gives ~2.5 MPa for as-prepared 10 wt%, different sample).",
+        "source_loc": "Table 1; RESULTS, Tough adhesive behavior, paragraphs 3 and 9"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "source_attribution_note",
+        "description": "DFT binding energies (70, 72, 16, 17 kJ/mol) are computed values and marked provenance=inferred; they are not experimental measurements.",
+        "source_loc": "RESULTS paragraphs 3 and Tough adhesive behavior paragraph 1"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "remediation_v01": {
+    "remediated_at_utc": "2026-11-24T15:04:51Z",
+    "llm_calls_performed": 0,
+    "changes_count": 98,
+    "pending_human_decisions": [
+      {
+        "item_id": "P10-HR-01",
+        "location": "L73, L79-L87",
+        "issue": "确认 Table 1 四种商业胶对照仅绑定商业材料节点及测试协议、不继承自制 S-Bpin 合成/固化工艺；确认 L79 空白格（20 wt% SiNPs wet, 23 °C, Glass）及 L84-87 'Not tested' 均未写成 0"
+      },
+      {
+        "item_id": "P10-HR-02",
+        "location": "L39, L57, L125-127",
+        "issue": "确认 4 条 DFT 结合能计算（PR_DFT_binding_energy_*）归属至计算模型节点 MC_DFT_BoronEster_OxideModels 与 TP_DFT，且因 SI 未提供计算细节而保留边界"
+      }
+    ],
+    "removed_ungrounded_records": []
+  },
+  "remediation_v02": {
+    "remediated_at_utc": "2026-11-24T15:48:09Z",
+    "based_on": "Batch003_Offline_Remediation_v01",
+    "llm_calls_performed": 0,
+    "changes_count": 26,
+    "changes": [
+      [
+        "PC_adhesive_bonding_dry_melt",
+        "ProcessCondition",
+        "added dry/melt lap-shear hot-press bonding process (215 °C, 2 h, 1.38 MPa, L67/L119) separate from bulk film reprocessing"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_glass",
+        "process/note",
+        "rebound L67 9 mm^2 dry film test from composite_prep to PC_adhesive_bonding_dry_melt and annotated overlap with Table 1 L80"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_film9",
+        "process/note",
+        "rebound L67 9 mm^2 dry film test from composite_prep to PC_adhesive_bonding_dry_melt and annotated overlap with Table 1 L80"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_film9",
+        "process/note",
+        "rebound L67 9 mm^2 dry film test from composite_prep to PC_adhesive_bonding_dry_melt and annotated overlap with Table 1 L80"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_wet23C",
+        "conditions/evidence",
+        "verified Table 1 L79 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_wet23C",
+        "conditions/evidence",
+        "verified Table 1 L79 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry23C",
+        "process/conditions",
+        "fixed Table 1 L80 process PC_reprocessing -> PC_adhesive_bonding_dry_melt; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry23C",
+        "process/conditions",
+        "fixed Table 1 L80 process PC_reprocessing -> PC_adhesive_bonding_dry_melt; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_glass_dry23C",
+        "process/conditions",
+        "fixed Table 1 L80 process PC_reprocessing -> PC_adhesive_bonding_dry_melt; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_cyanoacrylate_Al",
+        "conditions/evidence",
+        "verified Table 1 L81 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_cyanoacrylate_steel",
+        "conditions/evidence",
+        "verified Table 1 L81 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_cyanoacrylate_glass",
+        "conditions/evidence",
+        "verified Table 1 L81 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_epoxy_JBWeld_Al_23C",
+        "conditions/evidence",
+        "verified Table 1 L82 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_epoxy_JBWeld_steel_23C",
+        "conditions/evidence",
+        "verified Table 1 L82 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_epoxy_JBWeld_glass_23C",
+        "conditions/evidence",
+        "verified Table 1 L82 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_gorilla_Al",
+        "conditions/evidence",
+        "verified Table 1 L83 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_gorilla_steel",
+        "conditions/evidence",
+        "verified Table 1 L83 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_gorilla_glass",
+        "conditions/evidence",
+        "verified Table 1 L83 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_elmers_Al",
+        "conditions/evidence",
+        "verified Table 1 L84 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_elmers_steel",
+        "conditions/evidence",
+        "verified Table 1 L84 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_wet95C",
+        "process/conditions",
+        "fixed Table 1 L85 process PC_SiNP_S-Bpin_composite_prep -> PC_adhesive_curing; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_wet95C",
+        "process/conditions",
+        "fixed Table 1 L85 process PC_SiNP_S-Bpin_composite_prep -> PC_adhesive_curing; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry95C",
+        "process/conditions",
+        "fixed Table 1 L86 process PC_SiNP_S-Bpin_composite_prep -> PC_adhesive_bonding_dry_melt; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry95C",
+        "process/conditions",
+        "fixed Table 1 L86 process PC_SiNP_S-Bpin_composite_prep -> PC_adhesive_bonding_dry_melt; added substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_epoxy_JBWeld_Al_95C",
+        "conditions/evidence",
+        "verified Table 1 L87 substrate/T/form conditions"
+      ],
+      [
+        "PR_lap_shear_epoxy_JBWeld_steel_95C",
+        "conditions/evidence",
+        "verified Table 1 L87 substrate/T/form conditions"
+      ]
+    ],
+    "backfill_summary": {
+      "added_pr": 0,
+      "added_mc": 0,
+      "added_pc": 1
+    },
+    "pending_human_decisions": [
+      {
+        "item_id": "P10-HR-01",
+        "location": "Table 1 L79-L87 vs Text L67",
+        "issue": "L67 报道的 dry 9 mm^2 (25.01/28.54/39.6 MPa) 与 Table 1 L80 干态 23 °C 实为同一组测定在正文与主表双处呈现；已分别注解来源且均绑至干态热压工艺 PC_adhesive_bonding_dry_melt，需人工确认是否合并去重或保留双入口。"
+      },
+      {
+        "item_id": "P10-HR-02",
+        "location": "Table 1 L79, L84-L87",
+        "issue": "确认 L79 湿态 23 °C 玻璃空白格与 L84–L87 `Not tested` 保持不补录；确认 DFT 结合能 4 条仅保留正文与 L127 计算边界（未读 SI）。"
+      }
+    ]
+  },
+  "remediation_v02_patch01": {
+    "remediated_at_utc": "2026-11-24T16:21:16Z",
+    "based_on": "Batch003_Offline_Remediation_v02",
+    "llm_calls_performed": 0,
+    "changes_count": 14,
+    "changes": [
+      [
+        "TP_lap_shear_Al_steel_dry_film",
+        "TestProtocol",
+        "created dry-film protocol (9 or 36 mm^2) to resolve 144 mm^2 area conflict with wet TP_lap_shear_Al_steel"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_glass",
+        "PropertyRecord (removed duplicate)",
+        "deduplicated L67 prose duplicate into canonical PR_lap_shear_SiNP_S-Bpin_20wt_glass_dry23C"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_film9",
+        "PropertyRecord (removed duplicate)",
+        "deduplicated L67 prose duplicate into canonical PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry23C"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_film9",
+        "PropertyRecord (removed duplicate)",
+        "deduplicated L67 prose duplicate into canonical PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry23C"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry23C",
+        "protocol",
+        "rebound dry film test from 144 mm^2 TP_lap_shear_Al_steel to TP_lap_shear_Al_steel_dry_film"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry23C",
+        "conditions/evidence_refs",
+        "merged L67 9 mm^2 area and prose evidence into canonical Table 1 L80 record"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry23C",
+        "protocol",
+        "rebound dry film test from 144 mm^2 TP_lap_shear_Al_steel to TP_lap_shear_Al_steel_dry_film"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry23C",
+        "conditions/evidence_refs",
+        "merged L67 9 mm^2 area and prose evidence into canonical Table 1 L80 record"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_glass_dry23C",
+        "conditions/evidence_refs",
+        "merged L67 9 mm^2 area and prose evidence into canonical Table 1 L80 record"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_Al_dry95C",
+        "protocol",
+        "rebound dry film test from 144 mm^2 TP_lap_shear_Al_steel to TP_lap_shear_Al_steel_dry_film"
+      ],
+      [
+        "PR_lap_shear_SiNP_S-Bpin_20wt_steel_dry95C",
+        "protocol",
+        "rebound dry film test from 144 mm^2 TP_lap_shear_Al_steel to TP_lap_shear_Al_steel_dry_film"
+      ],
+      [
+        "ME_modulus_lap_shear",
+        "support_list",
+        "updated duplicate PR refs to canonical dry23C IDs"
+      ],
+      [
+        "ME_interface_dynamic_bonding_adhesion",
+        "support_list",
+        "updated duplicate PR refs to canonical dry23C IDs"
+      ],
+      [
+        "ME_glass_hydroxyl_density_adhesion",
+        "support_list",
+        "updated duplicate PR refs to canonical dry23C IDs"
+      ]
+    ],
+    "pending_human_decisions": [
+      {
+        "item_id": "P10-HR-02",
+        "location": "Table 1 L79, L84-L87, L127",
+        "issue": "确认 Table 1 L79 湿态玻璃空白格、L84–L87 `Not tested` 不补录，以及 DFT 4 项仅保留正文与 L127 计算边界（未读 SI）。"
+      }
+    ]
+  },
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:31:01+08:00",
+    "source_dir_rel": "04_人工审核\\Batch003_Offline_Remediation_v02_patch01\\Paper10_Dynamic_Thermoplastic_Adhesive",
+    "placeholder_removals": [],
+    "pc_stage_fixes": [],
+    "truncated_excerpts_expanded": 2,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 5,
+    "table_context_recovered": 0,
+    "me_support_links_added": 1,
+    "quarantined_records": [
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_toughness_SEBS",
+        "value": 56.5,
+        "unit": "MJ m^-3",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_tensile_strength_SiNP_S-Bpin_10wt",
+        "value": 40,
+        "unit": "MPa",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_toughness_SiNP_S-Bpin_10wt",
+        "value": 91.5,
+        "unit": "MJ m^-3",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_tensile_strength_SiNP_S-Bpin_20wt",
+        "value": 32,
+        "unit": "MPa",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_toughness_SiNP_S-Bpin_20wt",
+        "value": 62.6,
+        "unit": "MJ m^-3",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_tensile_strength_SiNP_S-Bpin_30wt",
+        "value": 26,
+        "unit": "MPa",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_toughness_SiNP_S-Bpin_30wt",
+        "value": 40.01,
+        "unit": "MJ m^-3",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_work_of_debonding_SEBS_Al",
+        "value": 157.25,
+        "unit": "N m^-1",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_work_of_debonding_SiNP_SEBS_20wt_Al",
+        "value": 211,
+        "unit": "N m^-1",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_work_of_debonding_SiNP_S-Bpin_20wt_Al",
+        "value": 733.96,
+        "unit": "N m^-1",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_work_of_debonding_JBWeld_Al",
+        "value": 226.4,
+        "unit": "N m^-1",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR_work_of_debonding_SiNP_S-Bpin_20wt_steel",
+        "value": 1103,
+        "unit": "N m^-1",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      }
+    ]
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:28:08+08:00",
+    "approval_instruction": "选项2：Batch002(3篇)与Batch003(18篇一二区，永久剔除3区)统一质检并正式入库推送GitHub"
+  }
+}

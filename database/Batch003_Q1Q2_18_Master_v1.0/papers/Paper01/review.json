@@ -1,0 +1,243 @@
+{
+  "status": "remediated_v02_patch01_human_review_ready",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "Table 3 reports AZ-17 gel fraction of 9 wt % before UV radiation, while the text in the 'UV Cross-Linking' paragraph states 'A gel fraction of 32 wt % was attained for the AZ-0.3 copolymer, and 75 wt % for the AZ-17 copolymer following irradiation' and later 'presence of the gel (ϕ_gel = 9 wt %) in Table 3' for AZ-17 attributing it to light cross-linking. Both the pre-UV 9 wt% table value and post-UV 75 wt% are preserved as separate records.",
+        "source_loc": "Table 3; UV Cross-Linking of the Azide-Modified Poly(PFBA-co-BA); Adhesive Properties of PSAs with a High Azide Content"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "Table 4 commercial PSA peel adhesion (P1 28.9 N/25 mm) and Table 5 (P1 shear 3495 min, P2 530 min) are supplier-grade benchmark values from Synthomer plc; records are tagged to commercial PSA materials and not attributed as paper-measured synthesis. No ProcessCondition beyond film casting is textually described for P1/P2.",
+        "source_loc": "Table 4; Table 5; Materials"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "Table 1 feed equiv values (BA 100 equiv, PFBA 0.1-20 equiv) are nominal feeds, not measured copolymer composition; measured PFBA content (mol %, NMR) is recorded separately as PropertyRecord.",
+        "source_loc": "Table 1"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "remediation_v01": {
+    "remediated_at_utc": "2026-11-24T15:04:52Z",
+    "llm_calls_performed": 0,
+    "changes_count": 121,
+    "pending_human_decisions": [
+      {
+        "item_id": "P01-HR-01",
+        "location": "L117-L157, L174-L186, L222-L234",
+        "issue": "确认 7 组 PFBA 与 7 组 AZ 材料拆核、投料比与 19F NMR 实测共聚物组成区分、UV 302 nm 交联前后工艺区分，以及 P1/P2 商业对照片断链去除 PC-film-casting"
+      }
+    ],
+    "removed_ungrounded_records": []
+  },
+  "remediation_v02": {
+    "remediated_at_utc": "2026-11-24T15:48:09Z",
+    "based_on": "Batch003_Offline_Remediation_v01",
+    "llm_calls_performed": 0,
+    "changes_count": 22,
+    "changes": [
+      [
+        "PC-UV-crosslinking",
+        "split",
+        "split into PC-UV-crosslinking-302nm (gel/Mc/static shear, L75/L93/L174/L222) and PC-UV-crosslinking-365nm (peel after UV, L89/L206/L242)"
+      ],
+      [
+        "PR-T3-PFBA03-gel-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T3-AZ03-gel-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T3-PFBA17-gel-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T3-AZ17-gel-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T5-PFBA03-shear-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T5-PFBA17-shear-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T5-AZ03-shear-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T5-AZ17-shear-after",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-text-AZ03-Mc",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-text-AZ17-Mc",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-text-AZ17-G-estimated",
+        "process",
+        "rebound PC-UV-crosslinking -> PC-UV-crosslinking-302nm"
+      ],
+      [
+        "PR-T1-PFBA9-PFBA-conv",
+        "PropertyRecord (backfill)",
+        "backfilled missing Table 1 L123 PFBA conversion '>95 %'"
+      ],
+      [
+        "PR-T1-PFBA1-PFBA-conv",
+        "PropertyRecord (backfill)",
+        "backfilled missing Table 1 L125 PFBA conversion '>95 %'"
+      ],
+      [
+        "PR-T1-PFBA05-PFBA-conv",
+        "PropertyRecord (backfill)",
+        "backfilled missing Table 1 L127 PFBA conversion '>95 %'"
+      ],
+      [
+        "PR-T1-PFBA03-PFBA-conv",
+        "PropertyRecord (backfill)",
+        "backfilled missing Table 1 L128 PFBA conversion '>95 %'"
+      ],
+      [
+        "PR-T1-PFBA01-PFBA-conv",
+        "PropertyRecord (backfill)",
+        "backfilled missing Table 1 L129 PFBA conversion '>95 %'"
+      ],
+      [
+        "PR-text-PBA-peel-after-365nm",
+        "PropertyRecord (backfill)",
+        "added L204 post-365nm UV peel value (4 N/25 mm)"
+      ],
+      [
+        "PR-text-PFBA9-peel-after-365nm",
+        "PropertyRecord (backfill)",
+        "added L204 post-365nm UV peel value (11 N/25 mm)"
+      ],
+      [
+        "PR-text-AZ5-peel-after-365nm",
+        "PropertyRecord (backfill)",
+        "added L214 post-365nm UV peel value (<1 N/25 mm)"
+      ],
+      [
+        "PR-text-AZ9-peel-after-365nm",
+        "PropertyRecord (backfill)",
+        "added L214 post-365nm UV peel value (<1 N/25 mm)"
+      ],
+      [
+        "PR-text-AZ17-peel-after-365nm",
+        "PropertyRecord (backfill)",
+        "added L214 post-365nm UV peel value (<1 N/25 mm)"
+      ]
+    ],
+    "backfill_summary": {
+      "added_pr": 10,
+      "added_mc": 0,
+      "added_pc": 1
+    },
+    "pending_human_decisions": [
+      {
+        "item_id": "P01-HR-01",
+        "location": "Table 1 L122-129, L204/L214",
+        "issue": "已补齐 Table 1 缺失的 5 个 PFBA 转化率 `>95%`，并按 L75/L89/L93/L206/L222 拆分为 `302 nm`（凝胶/Mc/持粘）与 `365 nm`（剥离），同时补入 L204/L214 正文定性/界值剥离数据；请复核 `MC-AZ-*` 后修饰与商业对标 `P1/P2` 边界。"
+      }
+    ]
+  },
+  "remediation_v02_patch01": {
+    "remediated_at_utc": "2026-11-24T16:21:16Z",
+    "based_on": "Batch003_Offline_Remediation_v02",
+    "llm_calls_performed": 0,
+    "changes_count": 3,
+    "changes": [
+      [
+        "PC-film-casting",
+        "inputs",
+        "expanded solvent-casting inputs to PBA, PFBA copolymers, and AZ copolymers (L71, T3-T5)"
+      ],
+      [
+        "PC-UV-crosslinking-302nm",
+        "inputs",
+        "updated inputs to cover both poly(PFBA-co-BA) and azide-modified copolymers (excl. commercial P1/P2)"
+      ],
+      [
+        "PC-UV-crosslinking-365nm",
+        "inputs",
+        "updated inputs to include PBA homopolymer, PFBA copolymers, and AZ copolymers"
+      ]
+    ],
+    "pending_human_decisions": [
+      {
+        "item_id": "P01-HR-01",
+        "location": "Table 1 L122-129, L204/L214",
+        "issue": "已补齐 Table 1 缺失的 5 个 PFBA 转化率 `>95%`，并按 L75/L89/L93/L206/L222 拆分为 `302 nm`（凝胶/Mc/持粘）与 `365 nm`（剥离），同时补入 L204/L214 正文定性/界值剥离数据；请复核 `MC-AZ-*` 后修饰与商业对标 `P1/P2` 边界。"
+      }
+    ]
+  },
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:31:01+08:00",
+    "source_dir_rel": "04_人工审核\\Batch003_Offline_Remediation_v02_patch01\\Paper01_Azide_Acrylic_PSA",
+    "placeholder_removals": [],
+    "pc_stage_fixes": [],
+    "truncated_excerpts_expanded": 0,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 0,
+    "table_context_recovered": 0,
+    "me_support_links_added": 0,
+    "quarantined_records": [
+      {
+        "kind": "PropertyRecord",
+        "id": "PR-text-AZ03-Mc",
+        "value": 156,
+        "unit": "kg/mol",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR-text-AZ17-Mc",
+        "value": 53,
+        "unit": "kg/mol",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      },
+      {
+        "kind": "PropertyRecord",
+        "id": "PR-text-AZ17-G-estimated",
+        "value": 175,
+        "unit": "kPa",
+        "reason": "SUSPECTED_AI_DERIVED_NOT_IN_MD"
+      }
+    ]
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:28:08+08:00",
+    "approval_instruction": "选项2：Batch002(3篇)与Batch003(18篇一二区，永久剔除3区)统一质检并正式入库推送GitHub"
+  }
+}
