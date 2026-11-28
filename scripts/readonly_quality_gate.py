@@ -1,0 +1,386 @@
+"""
+Gates 2 & 3: Strictly Read-Only 6-Check Anti-Contamination Quality Gate.
+
+ARCHITECTURAL GUARANTEE (Gate 2):
+- This script is PHYSICALLY READ-ONLY on all paper input directories.
+- It NEVER writes, modifies, or deletes `entities.json`, `evidence.jsonl`, `review.json`, or `source_manifest.json`.
+- It ONLY writes audit reports into the user-specified external `--report-dir`:
+  1. GATE_SUMMARY.md
+  2. ONE_PAGE_OWNER_DECISION_QUEUE.csv (blank Owner_Decision column for human sign-off)
+  3. GATE_FINDINGS_DETAIL.json
+
+Six Deterministic Checks (Zero LLM API calls):
+  1. Audit-key / line-number leak check in entities.json (review_flag, source_loc, _L53, etc.)
+  2. Numeric literal + physical-dimension fidelity check (via round2_fidelity_audit_lib)
+  3. Table row/column collision check (identical material+property+empty conditions -> multiple distinct values)
+  4. Range midpoint fabrication, 10^k unit conversion, and dropped comparator check
+  5. ProcessCondition.stage missing/advisory check + ME.support_list broadcast fan-out check (>= 3 MEs sharing same PR)
+  6. Official validate_current.py (+ optional validate_text_evidence.py) + privacy / local-path leak scan
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR))
+import round2_fidelity_audit_lib as audit_lib  # noqa: E402
+
+FORBIDDEN_ENTITY_KEYS = {
+    "review_flag", "review_level", "review_decision",
+    "source_loc", "source_column_literal", "chemical_identity_v04",
+}
+LINE_SUFFIX_RE = re.compile(r"_L\d+\b")
+
+UNIT_SCALE_PAIRS = [
+    ("Da", "kDa", 1e-3), ("kDa", "Da", 1e3),
+    ("Pa", "kPa", 1e-3), ("kPa", "MPa", 1e-3), ("MPa", "GPa", 1e-3),
+    ("GPa", "MPa", 1e3), ("MPa", "kPa", 1e3),
+    ("nm", "μm", 1e-3), ("nm", "µm", 1e-3), ("µm", "mm", 1e-3), ("μm", "mm", 1e-3),
+    ("mg", "g", 1e-3), ("g", "kg", 1e-3), ("kg", "g", 1e3),
+    ("mN", "N", 1e-3), ("mJ", "J", 1e-3), ("mW", "W", 1e-3),
+]
+
+PRIVACY_PATTERNS = [
+    ("WIN_USERS_PATH", re.compile(r"[A-Za-z]:\\Users\\|[A-Za-z]:/Users/", re.I)),
+    ("WIN_LOCAL_WORKSPACE", re.compile(r"[A-Za-z]:\\(?:study|work|Users)\\|[A-Za-z]:/(?:study|work|Users)/", re.I)),
+    ("ADMIN_USER", re.compile(r"Administrator", re.I)),
+    ("GDRIVE_CN_SYNC", re.compile("\u6211\u7684\u4e91\u7aef\u786c\u76d8")),
+    ("API_KEY", re.compile(r"sk-[A-Za-z0-9]{16,}")),
+]
+
+
+def _load_ev_map(ev_path: Path) -> dict[str, dict[str, Any]]:
+    res: dict[str, dict[str, Any]] = {}
+    if not ev_path.exists():
+        return res
+    for ln in ev_path.read_text(encoding="utf-8").splitlines():
+        if ln.strip():
+            o = json.loads(ln)
+            res[o.get("evidence_id") or o.get("id")] = o
+    return res
+
+
+def _detect_midpoint(target_f: float, text: str) -> tuple[float, float] | None:
+    t = audit_lib.normalize_math_text(text)
+    for m in re.finditer(r"(-?\d+(?:\.\d+)?)\s*(?:°|%|nm|µm|μm|mm|kPa|MPa|°C|K|h|min|s)?\s*[-~to]+\s*(-?\d+(?:\.\d+)?)", t):
+        try:
+            a, b = float(m.group(1)), float(m.group(2))
+            if a != b and math.isclose(target_f, (a + b) / 2.0, rel_tol=1e-3, abs_tol=1e-6):
+                return (a, b)
+        except Exception:
+            pass
+    return None
+
+
+def _detect_unit_conversion(target_f: float, unit: str | None, text: str) -> tuple[float, str, str] | None:
+    if not unit:
+        return None
+    t = audit_lib.normalize_math_text(text)
+    u_clean = audit_lib.normalize_math_text(unit).strip().lower()
+    for from_u, to_u, factor in UNIT_SCALE_PAIRS:
+        if u_clean == audit_lib.normalize_math_text(from_u).lower():
+            scaled = target_f * factor
+            pat_u = re.escape(audit_lib.normalize_math_text(to_u))
+            for m in re.finditer(rf"(-?\d+(?:\.\d+)?)\s*{pat_u}(?![A-Za-z])", t, re.I):
+                try:
+                    lit_v = float(m.group(1))
+                    if math.isclose(scaled, lit_v, rel_tol=1e-3, abs_tol=1e-9):
+                        return (lit_v, to_u, m.group(0))
+                except Exception:
+                    pass
+    return None
+
+
+def audit_single_paper_readonly(
+    paper_dir: Path,
+    official_repo: Path | None = None,
+    md_file: Path | None = None,
+    me_fanout_threshold: int = 3,
+) -> list[dict[str, Any]]:
+    """Run all 6 deterministic anti-contamination checks on one paper directory (100% read-only)."""
+    pid = paper_dir.name
+    findings: list[dict[str, Any]] = []
+    ent_path = paper_dir / "entities.json"
+    ev_path = paper_dir / "evidence.jsonl"
+    if not ent_path.exists():
+        findings.append({"paper_id": pid, "check": "CHECK6_STRUCTURE", "severity": "ERROR", "target": "entities.json", "detail": "Missing entities.json"})
+        return findings
+
+    ent = json.loads(ent_path.read_text(encoding="utf-8"))
+    evs = _load_ev_map(ev_path)
+    entities = ent.get("entities", {})
+
+    # -------------------------------------------------------------------------
+    # CHECK 1: Audit-key & line-number suffix leak in entities.json
+    # -------------------------------------------------------------------------
+    for kind, lst in entities.items():
+        for obj in lst:
+            oid = obj.get("id", "UNKNOWN")
+            bad_keys = [k for k in obj if k in FORBIDDEN_ENTITY_KEYS or LINE_SUFFIX_RE.search(k)]
+            if bad_keys:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK1_AUDIT_KEY_LEAK", "severity": "ERROR",
+                    "target": f"{kind}::{oid}", "detail": f"Forbidden audit/line keys in entities.json: {bad_keys}",
+                })
+            cond = obj.get("conditions")
+            if isinstance(cond, dict):
+                bad_ck = [k for k in cond if LINE_SUFFIX_RE.search(k)]
+                if bad_ck:
+                    findings.append({
+                        "paper_id": pid, "check": "CHECK1_AUDIT_KEY_LEAK", "severity": "WARN",
+                        "target": f"{kind}::{oid}.conditions", "detail": f"Line-number suffix leaked into condition keys: {bad_ck}",
+                    })
+
+    # -------------------------------------------------------------------------
+    # CHECK 2, 3, 4: PropertyRecord numeric fidelity, midpoint, unit conversion, dropped comparator, table collision
+    # -------------------------------------------------------------------------
+    collision_buckets: dict[tuple[str, str, str], list[tuple[str, Any]]] = defaultdict(list)
+
+    for pr in entities.get("PropertyRecord", []):
+        pr_id = pr.get("id", "UNKNOWN")
+        refs = pr.get("evidence_refs") or []
+        ev_objs = [evs[r] for r in refs if r in evs]
+        ev_text = " ".join(e.get("source_excerpt", "") for e in ev_objs)
+
+        # CHECK 3: Track identical (material, property, conditions) buckets for table-context collision
+        cond = pr.get("conditions")
+        cond_key = json.dumps(cond, sort_keys=True, ensure_ascii=False) if cond else ""
+        val_repr = pr.get("value") if "value" in pr else pr.get("value_range")
+        if not cond_key and ev_objs and any("table" in str(e.get("source_loc", "")).lower() for e in ev_objs):
+            collision_buckets[(str(pr.get("material", "")), str(pr.get("property", "")), cond_key)].append((pr_id, val_repr))
+
+        # CHECK 4A: Simultaneous value and value_range
+        if "value" in pr and "value_range" in pr and pr.get("value") is not None and pr.get("value_range") is not None:
+            findings.append({
+                "paper_id": pid, "check": "CHECK4_VALUE_AND_RANGE_BOTH_SET", "severity": "WARN",
+                "target": f"PropertyRecord::{pr_id}",
+                "detail": f"Both value={pr.get('value')} and value_range={pr.get('value_range')} present; check for fabricated midpoint.",
+            })
+
+        if "value" not in pr or pr.get("value") is None:
+            continue
+
+        val_raw = pr.get("value")
+        unit_raw = pr.get("unit")
+        num_f, val_comp = audit_lib.parse_target_value_and_comparator(val_raw)
+        if num_f is None:
+            continue
+
+        match_res = audit_lib.match_value_in_local_excerpt(val_raw, unit_raw, ev_text)
+        if match_res["matched"]:
+            # CHECK 4C: Dropped comparator/qualifier check
+            ex_comp = match_res.get("comparator_in_excerpt")
+            has_qual = bool(val_comp) or (isinstance(cond, dict) and bool(cond.get("value_qualifier")))
+            if ex_comp and not has_qual:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK4_DROPPED_COMPARATOR", "severity": "REVIEW",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Excerpt has comparator '{ex_comp}' before '{match_res['matched_literal']}', missing in value/conditions.value_qualifier.",
+                })
+        else:
+            # Diagnose WHY local unit-compatible literal match failed: midpoint vs unit conversion vs suspected derivation/truncation
+            mid = _detect_midpoint(num_f, ev_text)
+            uconv = _detect_unit_conversion(num_f, unit_raw, ev_text)
+            if mid:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK4_RANGE_MIDPOINT_FABRICATED", "severity": "ERROR",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Scalar value={val_raw} equals midpoint of printed range {mid[0]}–{mid[1]} in excerpt.",
+                })
+            elif uconv:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK4_UNIT_CONVERSION", "severity": "ERROR",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Value {val_raw} {unit_raw} appears to be a 10^k conversion of literal '{uconv[2]}' in excerpt.",
+                })
+            else:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK2_NUMERIC_MISMATCH_OR_TRUNCATED", "severity": "ERROR",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Value '{val_raw}' ({unit_raw or 'unitless'}) has no unit-compatible literal match in local excerpt: {ev_text[:140]}",
+                })
+
+    for (mat, prop, _), items in collision_buckets.items():
+        distinct_vals = {json.dumps(v, ensure_ascii=False) for _, v in items}
+        if len(distinct_vals) >= 2:
+            findings.append({
+                "paper_id": pid, "check": "CHECK3_TABLE_CONTEXT_COLLISION", "severity": "WARN",
+                "target": f"Material::{mat} / Property::{prop}",
+                "detail": f"{len(items)} table PRs share identical empty conditions with distinct values: {items[:5]}",
+            })
+
+    # -------------------------------------------------------------------------
+    # CHECK 5: ProcessCondition.stage missing/advisory & ME.support_list broadcast fan-out
+    # -------------------------------------------------------------------------
+    for pc in entities.get("ProcessCondition", []):
+        pc_id = pc.get("id", "UNKNOWN")
+        cur_stage = pc.get("stage")
+        adv = audit_lib.suggest_stage_for_review(pc)
+        if not cur_stage:
+            findings.append({
+                "paper_id": pid, "check": "CHECK5_STAGE_MISSING", "severity": "REVIEW",
+                "target": f"ProcessCondition::{pc_id}",
+                "detail": f"Missing stage; advisory={adv['suggested_stage']} ({adv['status']}).",
+            })
+        elif adv["status"] == "ADVISORY_ONLY" and adv["suggested_stage"] and adv["suggested_stage"] != cur_stage:
+            findings.append({
+                "paper_id": pid, "check": "CHECK5_STAGE_ADVISORY_MISMATCH", "severity": "REVIEW",
+                "target": f"ProcessCondition::{pc_id}",
+                "detail": f"Current stage='{cur_stage}' differs from CURRENT.md advisory='{adv['suggested_stage']}' ({adv['basis']}).",
+            })
+
+    pr_fanout: Counter[str] = Counter()
+    pr_to_mes: dict[str, list[str]] = defaultdict(list)
+    for me in entities.get("MechanismEvidence", []):
+        me_id = me.get("id", "UNKNOWN")
+        for pr_id in me.get("support_list") or []:
+            pr_fanout[pr_id] += 1
+            pr_to_mes[pr_id].append(me_id)
+    for pr_id, cnt in pr_fanout.items():
+        if cnt >= me_fanout_threshold:
+            findings.append({
+                "paper_id": pid, "check": "CHECK5_ME_BROADCAST_FANOUT", "severity": "WARN",
+                "target": f"PropertyRecord::{pr_id}",
+                "detail": f"Attached to {cnt} distinct MechanismEvidence entries ({pr_to_mes[pr_id][:5]}); inspect for lexical over-linking.",
+            })
+
+    # -------------------------------------------------------------------------
+    # CHECK 6: Privacy scan + Official validate_current.py (+ optional validate_text_evidence.py)
+    # -------------------------------------------------------------------------
+    for fpath in sorted(paper_dir.glob("*")):
+        if fpath.is_file():
+            txt = fpath.read_text(encoding="utf-8", errors="ignore")
+            for pname, rx in PRIVACY_PATTERNS:
+                if rx.search(txt):
+                    findings.append({
+                        "paper_id": pid, "check": "CHECK6_PRIVACY_PATH_LEAK", "severity": "ERROR",
+                        "target": fpath.name, "detail": f"Matched local privacy pattern {pname}",
+                    })
+
+    if official_repo is not None:
+        env = dict(os.environ)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env["PYTHONUTF8"] = "1"
+        vres = subprocess.run(
+            [sys.executable, str(official_repo / "scripts" / "validate_current.py"), str(ent_path)],
+            env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        v_errs = -1
+        if vres.stdout.strip().startswith("{"):
+            vj = json.loads(vres.stdout)
+            v_errs = vj.get("structural_errors", 0)
+        if vres.returncode != 0 or v_errs != 0:
+            findings.append({
+                "paper_id": pid, "check": "CHECK6_OFFICIAL_VALIDATOR", "severity": "ERROR",
+                "target": "entities.json", "detail": f"validate_current.py failed: rc={vres.returncode}, structural_errors={v_errs}",
+            })
+        if md_file is not None and md_file.exists() and ev_path.exists():
+            teres = subprocess.run(
+                [sys.executable, str(official_repo / "scripts" / "validate_text_evidence.py"), str(ent_path), str(ev_path), str(md_file)],
+                env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            te_errs = 0
+            if teres.stdout.strip().startswith("{"):
+                tj = json.loads(teres.stdout)
+                te_errs = tj.get("error_count", len(tj.get("errors", [])))
+            if teres.returncode != 0 or te_errs != 0:
+                findings.append({
+                    "paper_id": pid, "check": "CHECK6_TEXT_EVIDENCE_VALIDATOR", "severity": "ERROR",
+                    "target": "evidence.jsonl", "detail": f"validate_text_evidence.py failed: rc={teres.returncode}, errors={te_errs}",
+                })
+
+    return findings
+
+
+def run_batch_gate(
+    papers_root: Path,
+    report_dir: Path,
+    official_repo: Path | None = None,
+    md_root: Path | None = None,
+) -> dict[str, Any]:
+    """Run read-only 6-check gate over a whole batch of paper directories and emit external reports."""
+    paper_dirs = sorted([p for p in papers_root.iterdir() if p.is_dir() and (p / "entities.json").exists()])
+    all_findings: list[dict[str, Any]] = []
+    for pdir in paper_dirs:
+        md_file = None
+        if md_root is not None:
+            cands = list((md_root / pdir.name).glob("*.md"))
+            if cands:
+                md_file = cands[0]
+        all_findings.extend(audit_single_paper_readonly(pdir, official_repo=official_repo, md_file=md_file))
+
+    report_dir.mkdir(parents=True, exist_ok=True)
+    by_check = Counter(f["check"] for f in all_findings)
+    by_sev = Counter(f["severity"] for f in all_findings)
+
+    # Write ONE_PAGE_OWNER_DECISION_QUEUE.csv (blank Owner_Decision for human sign-off)
+    queue_rows = [
+        {**f, "Owner_Decision": "", "Owner_Note": ""}
+        for f in all_findings
+    ]
+    csv_path = report_dir / "ONE_PAGE_OWNER_DECISION_QUEUE.csv"
+    fieldnames = ["paper_id", "check", "severity", "target", "detail", "Owner_Decision", "Owner_Note"]
+    with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(queue_rows)
+
+    summary_obj = {
+        "generated_at": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
+        "readonly_guarantee": True,
+        "papers_scanned": len(paper_dirs),
+        "total_findings": len(all_findings),
+        "by_severity": dict(by_sev),
+        "by_check": dict(by_check),
+    }
+    (report_dir / "GATE_FINDINGS_DETAIL.json").write_text(
+        json.dumps({"summary": summary_obj, "findings": all_findings}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8", newline="\n",
+    )
+
+    rows_md = "\n".join(f"| `{k}` | {v} |" for k, v in sorted(by_check.items())) or "| *(none)* | 0 |"
+    md_text = f"""# Anti-Contamination Quality Gate Report (Read-Only)
+
+- **Generated At**: `{summary_obj['generated_at']}`
+- **Read-Only Guarantee**: `True` (0 input files modified)
+- **Papers Scanned**: **{len(paper_dirs)}**
+- **Total Findings**: **{len(all_findings)}** (`ERROR={by_sev.get('ERROR', 0)}`, `WARN={by_sev.get('WARN', 0)}`, `REVIEW={by_sev.get('REVIEW', 0)}`)
+
+## Breakdown by Check
+
+| Gate Check | Findings Count |
+| :--- | ---: |
+{rows_md}
+
+## Next Step
+Review `ONE_PAGE_OWNER_DECISION_QUEUE.csv`, fill `Owner_Decision` for approved fixes, and apply via `scripts/apply_owner_decisions.py` into a NEW output directory.
+"""
+    (report_dir / "GATE_SUMMARY.md").write_text(md_text, encoding="utf-8", newline="\n")
+    return summary_obj
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Gates 2 & 3: Strictly Read-Only 6-Check Quality Gate")
+    ap.add_argument("--papers-root", type=Path, required=True, help="Directory containing <PaperID>/entities.json subdirs")
+    ap.add_argument("--report-dir", type=Path, required=True, help="External directory for read-only gate reports")
+    ap.add_argument("--official-repo", type=Path, default=None, help="Optional path to official PolyWiki-Extraction-Skill repo")
+    ap.add_argument("--md-root", type=Path, default=None, help="Optional root of original Markdown files for validate_text_evidence.py")
+    args = ap.parse_args()
+    summary = run_batch_gate(args.papers_root, args.report_dir, official_repo=args.official_repo, md_root=args.md_root)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
