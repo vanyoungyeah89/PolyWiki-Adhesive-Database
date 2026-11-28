@@ -1,0 +1,917 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1002/advs.202510512",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PFSA-ionomer",
+        "name": "perfluoro-sulfonic acid (PFSA) ionomer",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PFSA-copper-adhesive",
+        "name": "PFSA ionomer-copper electrochemical adhesive assembly",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PFSA-ionomer",
+            "role": "adhesive_ionomer"
+          },
+          {
+            "ref": "MC-REF-copper",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-REF-gold",
+            "role": "electrode",
+            "amount": 50,
+            "unit": "nm",
+            "basis": "deposition thickness"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-REF-copper",
+        "name": "copper",
+        "material_type": "component",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "MC-REF-gold",
+        "name": "gold",
+        "material_type": "component",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-Au-deposition-PFSA",
+        "name": "thermal deposition of gold electrode on PFSA ionomer film",
+        "process_stage": "processing",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "sonication and overnight soaking of PFSA ionomer films in DI water"
+          },
+          {
+            "step": 2,
+            "operation": "drying"
+          },
+          {
+            "step": 3,
+            "operation": "thermal evaporation deposition of gold electrode",
+            "parameters": [
+              {
+                "name": "deposition_speed",
+                "value": "0.1-1",
+                "unit": "nm/s"
+              },
+              {
+                "name": "deposition_thickness",
+                "value": "50",
+                "unit": "nm"
+              }
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "stage": "processing"
+      },
+      {
+        "id": "PC-electrochemical-activation-PFSA-Cu",
+        "name": "electrochemical activation of PFSA ionomer-copper lap shear assembly",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "galvanostatic application of constant current across PFSA/copper assembly",
+            "parameters": [
+              {
+                "name": "applied_current",
+                "value": 0.1,
+                "unit": "mA"
+              },
+              {
+                "name": "duration_range",
+                "value": "0-90",
+                "unit": "s"
+              },
+              {
+                "name": "contact_area",
+                "value": "1",
+                "unit": "cm^2"
+              }
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "stage": "processing"
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-lap-shear-Fc",
+        "name": "lap shear test for force capacity (F_c)",
+        "technique": "lap shear test",
+        "instrument": "texture analyzer (Stable Micro Systems, TA.XT Plus)",
+        "specimen": {
+          "backing_substrate": "PET",
+          "backing_thickness": "0.132",
+          "backing_thickness_unit": "mm",
+          "backing_width": "1",
+          "backing_width_unit": "cm",
+          "backing_length": "4.8",
+          "backing_length_unit": "cm",
+          "free_length": "3.5",
+          "free_length_unit": "cm",
+          "overlap_width": "1",
+          "overlap_width_unit": "cm",
+          "overlap_length": "1",
+          "overlap_length_unit": "cm",
+          "pfssa_ionomer_thickness": "0.146",
+          "pfssa_ionomer_thickness_unit": "mm",
+          "copper_foil_thickness": "0.022",
+          "copper_foil_thickness_unit": "mm"
+        },
+        "conditions": {
+          "test_speed": "0.02",
+          "test_speed_unit": "mm/s",
+          "loading_mode": "unidirectional tension"
+        },
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "TP-XPS-O1s",
+        "name": "X-ray photoelectron spectroscopy (XPS) O 1s analysis",
+        "technique": "XPS",
+        "instrument": "Kratos Axis Supra ESCAII",
+        "data_processing": "CasaXPS",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "attenuated total reflectance FT-IR surface analysis",
+        "technique": "ATR FT-IR",
+        "instrument": "Jasco FT/IR-6X",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "TP-CV",
+        "name": "cyclic voltammetry of electrochemical cell",
+        "technique": "cyclic voltammetry",
+        "instrument": "potentiostat/galvanostat EIS (Gamry, reference 620)",
+        "conditions": {
+          "scan_rate": "100",
+          "scan_rate_unit": "mV/s",
+          "electrolyte": "0.1 m [TBA][PF_6] acetonitrile solution",
+          "working_electrode": "glassy carbon",
+          "reference_electrode": "Ag/Ag+ in 0.1 m [TBA][PF_6] acetonitrile",
+          "counter_electrode": "Pt mesh",
+          "cycles_measured": 5,
+          "cycle_used": 2
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "TP-chronoamperometry",
+        "name": "chronoamperometry for XPS sample preparation",
+        "technique": "chronoamperometry",
+        "instrument": "potentiostat/galvanostat EIS (Gamry, reference 620)",
+        "conditions": {
+          "working_electrode": "copper foil",
+          "potential_EMIM": "3.2",
+          "potential_EMIM_unit": "V",
+          "duration_EMIM": "60",
+          "duration_EMIM_unit": "s",
+          "potential_PFSA": "3.35",
+          "potential_PFSA_unit": "V",
+          "duration_PFSA": "60",
+          "duration_PFSA_unit": "s"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-Fc-initial-0s-1cm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity",
+        "value": 1.1,
+        "unit": "N",
+        "value_type": "numerical",
+        "specimen_scope": "1 cm^2 square overlap geometry, 0 s charging (q = 0)",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PR-Fc-60s-6mC-1cm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity",
+        "value": 4.81,
+        "unit": "N",
+        "value_type": "numerical",
+        "specimen_scope": "1 cm^2 square overlap geometry, 0.1 mA applied for 60 s (q = 6 mC cm^-2)",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PR-Fc-0.1mA-60s",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity",
+        "value": 4.1,
+        "unit": "N",
+        "value_type": "numerical",
+        "specimen_scope": "1 cm^2 contact area, current 0.1 mA, charging time 60 s",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PR-Fc-0.3mA-60s",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity",
+        "value": 8.4,
+        "unit": "N",
+        "value_type": "numerical",
+        "specimen_scope": "1 cm^2 contact area, current 0.3 mA, charging time 60 s",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PR-Gc-slope-per-charge",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "critical_energy_release_rate_per_charge_density",
+        "value": 0.032,
+        "unit": "J C^-1",
+        "value_type": "numerical",
+        "specimen_scope": "linear fit of G_c versus applied charge density q, charging time 60 s",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PR-Gc-slope-per-time",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "critical_energy_release_rate_per_charging_time",
+        "value": 0.033,
+        "unit": "J s m^-2",
+        "value_type": "numerical",
+        "specimen_scope": "linear fit of G_c versus charging time at constant current density of 0.1 mA cm^-2",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-Fc-q-const-current",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_q",
+        "value": 0.98,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "F_c vs charging time/charge under constant current",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-Fc-q-varied-current",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_q",
+        "value": 0.97,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "F_c vs applied q at varied current levels, 60 s charging",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-temperature-change-60s",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "temperature_change_during_charging",
+        "value": 1,
+        "unit": "°C",
+        "value_type": "upper_bound",
+        "specimen_scope": "during 60 s charging period",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "id": "PR-Gc-3mCcm2-widthdep",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "critical_energy_release_rate",
+        "value": 1.07,
+        "uncertainty": "± 0.06",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "specimen_scope": "2 cm^2 fixed contact area, overlap width 1-2 cm, q = 3 mC cm^-2",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-Gc-6mCcm2-widthdep",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "critical_energy_release_rate",
+        "value": 2.02,
+        "uncertainty": "± 0.12",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "specimen_scope": "2 cm^2 fixed contact area, overlap width 1-2 cm, q = 6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-Gc-12mCcm2-widthdep",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "critical_energy_release_rate",
+        "value": 3.92,
+        "uncertainty": "± 0.24",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "specimen_scope": "2 cm^2 fixed contact area, overlap width 1-2 cm, q = 12 mC cm^-2",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-width-3mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_width_variation",
+        "value": 0.82,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlap width variation at q = 3 mC cm^-2",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-width-6mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_width_variation",
+        "value": 0.92,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlap width variation at q = 6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-width-12mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_width_variation",
+        "value": 0.96,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlap width variation at q = 12 mC cm^-2",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-area-3mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_area_variation",
+        "value": 0.95,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlapping area variation at fixed W/L ratio, q = 3 mC cm^-2",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-area-6mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_area_variation",
+        "value": 0.99,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlapping area variation at fixed W/L ratio, q = 6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-Rsquare-area-12mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "fitting_r_square_Fc_vs_model_area_variation",
+        "value": 0.94,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "overlapping area variation at fixed W/L ratio, q = 12 mC cm^-2",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-XPS-O1s-pristine-SO3",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-Au-deposition-PFSA",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_binding_energy_sulfonate",
+        "value": 535.5,
+        "unit": "eV",
+        "value_type": "numerical",
+        "specimen_scope": "pristine PFSA ionomer film",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-XPS-O1s-pristine-COC",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-Au-deposition-PFSA",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_binding_energy_ether",
+        "value": 532.7,
+        "unit": "eV",
+        "value_type": "numerical",
+        "specimen_scope": "pristine PFSA ionomer film",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-XPS-O1s-PFSA-side-shifted",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_binding_energy_dominant_peak",
+        "value": 532.1,
+        "unit": "eV",
+        "value_type": "numerical",
+        "specimen_scope": "PFSA side after activation at 327 mC cm^-2, mechanically detached",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-XPS-O1s-Cu-side-CuSO3R",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_binding_energy_copper_sulfonate",
+        "value": 531.8,
+        "unit": "eV",
+        "value_type": "numerical",
+        "specimen_scope": "copper substrate side after activation at 327 mC cm^-2, mechanically detached",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-XPS-O1s-model-CuSO3CF3",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-chronoamperometry",
+        "property": "xps_O1s_binding_energy_copper_sulfonate_model",
+        "value": 531.8,
+        "unit": "eV",
+        "value_type": "numerical",
+        "specimen_scope": "fresh copper after reaction with [EMIM][CF_3SO_3] at 3.2 V for 60 s",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-XPS-ratio-pristine",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-Au-deposition-PFSA",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_integrated_area_ratio_sulfonate_to_ether",
+        "value": "3:2",
+        "value_type": "categorical",
+        "specimen_scope": "pristine PFSA ionomer before applying current",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-XPS-COC-fraction-stable",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_ether_fraction_of_total_oxygen",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_scope": "throughout charging process, 3-327 mC cm^-2",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-FTIR-OH-bend-shift",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-ATR-FTIR",
+        "property": "ftir_OH_bending_band_position",
+        "value": "1600-1670",
+        "unit": "cm^-1",
+        "value_range": "1600-1670 cm^-1",
+        "value_type": "numerical",
+        "specimen_scope": "PFSA ionomer surface after electrochemical activation (shifted from 1750 cm^-1)",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-Fc-activated-clutch",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area",
+        "value": 10,
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "clutch device, 1 cm^2 overlap, activated at 10 mA cm^-2 for 10 min",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-shear-stress-activated-clutch",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "shear_stress",
+        "value": 100,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_scope": "clutch device, 1 cm^2 overlap, activated at 10 mA cm^-2 for 10 min",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-static-load-retained",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "static_load_supported",
+        "value": 500,
+        "unit": "g",
+        "value_type": "numerical",
+        "specimen_scope": "activated clutch device without power input, >10 days",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-Fc-2month-storage",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area_after_storage",
+        "value": 11,
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "≈2 months ambient storage after activation, no power input",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-Fc-on-state-plus6mCcm2-cycles",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area_on_state",
+        "value": 6.1,
+        "uncertainty": "± 0.80",
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "over 50 on/off cycles at +6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-Fc-off-state-minus6mCcm2-cycles",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area_off_state",
+        "value": 0.7,
+        "uncertainty": "± 0.36",
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "over 50 on/off cycles at -6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-XPS-CuSO3R-99th-plus6",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_copper_sulfonate_fraction",
+        "value": 18,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_scope": "99th sample from 50-cycle test, +6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-XPS-SO3-99th-plus6",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_sulfonate_fraction",
+        "value": 38,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_scope": "99th sample from 50-cycle test, +6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-XPS-SO3-100th-minus6",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_sulfonate_fraction",
+        "value": 46,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_scope": "100th sample from 50-cycle test, -6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-XPS-CuSO3R-100th-minus6",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-XPS-O1s",
+        "property": "xps_O1s_copper_sulfonate_fraction",
+        "value": 13,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_scope": "100th sample from 50-cycle test, -6 mC cm^-2",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-CV-oxidation-potential-model",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-CV",
+        "property": "cyclic_voltammetry_oxidation_peak_potential",
+        "value": 3.2,
+        "unit": "V",
+        "value_type": "numerical",
+        "specimen_scope": "[EMIM][CF_3SO_3] in 0.1 m [TBA][PF_6] acetonitrile, glassy carbon working electrode",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-CV-oxidation-range-PFSA",
+        "material": "MC-PFSA-ionomer",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-CV",
+        "property": "cyclic_voltammetry_oxidation_peak_potential_range",
+        "value_range": "3.1-3.7",
+        "unit": "V",
+        "value_type": "numerical",
+        "specimen_scope": "PFSA solutions, oxidation peaks",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-Fc-off-state-pad",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area_off_state",
+        "value": 0.44,
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "double lap shear pad, glass/copper stiff supports, 0 mC cm^-2 (off)",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-Fc-on-state-pad-322mCcm2",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "force_capacity_per_area_on_state",
+        "value": 200,
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "specimen_scope": "double lap shear pad, stiff supports, total charge density 322 mC cm^-2",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-onoff-ratio-pad",
+        "material": "MC-PFSA-copper-adhesive",
+        "process": "PC-electrochemical-activation-PFSA-Cu",
+        "protocol": "TP-lap-shear-Fc",
+        "property": "adhesion_on_off_ratio",
+        "value": 462,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen_scope": "double lap shear pad, 322 mC cm^-2 on / 0 mC cm^-2 off",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-sulfonate-copper-coordination-adhesion",
+        "driver": "positive potential applied to the copper substrate promotes sulfonate-copper coordination at the PFSA/copper interface",
+        "response_property": "adhesion (interfacial adhesion strength / force capacity between PFSA ionomer and copper)",
+        "direction": "↑",
+        "material_family": "perfluorinated sulfonic acid (PFSA) ionomer electrochemically adhered to copper substrate",
+        "scope_features": "positive bias at the copper electrode; a negative bias triggers detachment, indicating reversibility of the coordination interaction; authors state the precise mechanism remains to be elucidated and attribute reversible adhesion more to reversible coordination between ─SO_3^− groups and Cu^2+ ions than to classical electron transfer processes",
+        "mechanism_category": "author-proposed empirical mechanism",
+        "support_list": [
+          "PR-XPS-O1s-PFSA-side-shifted",
+          "PR-XPS-O1s-Cu-side-CuSO3R",
+          "PR-XPS-O1s-model-CuSO3CF3",
+          "PR-XPS-SO3-99th-plus6",
+          "PR-XPS-CuSO3R-99th-plus6",
+          "PR-XPS-SO3-100th-minus6",
+          "PR-XPS-CuSO3R-100th-minus6"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-SO3-to-CuSO3R-conversion-governs-Gc",
+        "driver": "electrochemical conversion of ─SO_3^− sulfonate groups into Cu─SO_3R species at the interface, driven by applied charge density",
+        "response_property": "critical energy release rate G_c (and associated force capacity F_c)",
+        "direction": "↑",
+        "material_family": "PFSA ionomer–copper electrochemical adhesive",
+        "scope_features": "applied charge density q controls the extent of conversion; authors assume electrochemical reactions primarily influence the thermodynamic component G_0 of G_c while the dissipation factor remains unaffected; a 1:1 conversion of ─SO_3^− to Cu─SO_3R is cited as evidence that this chemical transformation underlies the observed electrochemical adhesion",
+        "mechanism_category": "author-interpreted mechanism",
+        "support_list": [
+          "PR-Gc-slope-per-charge",
+          "PR-Gc-slope-per-time",
+          "PR-XPS-COC-fraction-stable"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-Gc-linear-with-charge-density",
+        "driver": "applied charge density q (electrochemical reaction extent)",
+        "response_property": "critical energy release rate G_c",
+        "direction": "linear ↑",
+        "material_family": "PFSA ionomer–copper electrochemical adhesive",
+        "scope_features": "linear correlation between G_c and applied charge density q; authors state adhesion can be precisely tuned by controlling applied charge density and that electrochemical reactions govern adhesion; thermal effects considered negligible (<1 °C during 60 s charging)",
+        "mechanism_category": "author-proposed mechanism / fracture-mechanics model interpretation",
+        "support_list": [
+          "PR-Gc-slope-per-charge",
+          "PR-Gc-slope-per-time",
+          "PR-temperature-change-60s",
+          "PR-Rsquare-Fc-q-const-current",
+          "PR-Rsquare-Fc-q-varied-current"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-substrate-compliance-enhances-Fc",
+        "driver": "reduction of mechanical compliance of the substrate (low-compliance device architecture, e.g., glass and copper supports / higher W-L ratio)",
+        "response_property": "force capacity F_c per unit area",
+        "direction": "↑",
+        "material_family": "PFSA ionomer electrochemical adhesive lap-shear devices",
+        "scope_features": "fracture-mechanics framework in which F_c depends on G_c and the ratio of contact area to total compliance (C_total); reducing C_total via stiffer backing increases F_c; requires interfacial adhesion to remain the failure mode",
+        "mechanism_category": "fracture-mechanics model interpretation",
+        "support_list": [
+          "PR-Fc-on-state-pad-322mCcm2",
+          "PR-onoff-ratio-pad",
+          "PR-Fc-off-state-pad"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-reversible-coordination-molecular-basis-switching",
+        "driver": "reversible coordination reaction between ─SO_3^− groups and Cu─SO_3R (reversible coordination interactions between ─SO_3^− groups and Cu^2+ ions)",
+        "response_property": "reversible on/off adhesion switching over repeated cycles",
+        "direction": "reversible ↑/↓",
+        "material_family": "PFSA ionomer–copper electrochemical adhesive",
+        "scope_features": "positive charge restores Cu─SO_3R (on state) and negative charge restores ─SO_3^− (off state); constant C─O─C fraction indicates no side-chain degradation; authors note the precise mechanism remains to be elucidated; for substrates other than copper and gold, on-state F_c decreased with cycling, suggesting recyclability depends on substrate-specific interfacial chemistry",
+        "mechanism_category": "author-proposed empirical mechanism",
+        "support_list": [
+          "PR-Fc-on-state-plus6mCcm2-cycles",
+          "PR-Fc-off-state-minus6mCcm2-cycles",
+          "PR-XPS-SO3-99th-plus6",
+          "PR-XPS-CuSO3R-99th-plus6",
+          "PR-XPS-SO3-100th-minus6",
+          "PR-XPS-CuSO3R-100th-minus6"
+        ],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-negligible-thermal-contribution",
+        "driver": "Joule/thermal heating during charging",
+        "response_property": "adhesion enhancement (G_c increase)",
+        "direction": "negligible (no measurable thermal contribution)",
+        "material_family": "PFSA ionomer–copper electrochemical adhesive",
+        "scope_features": "60 s charging period; authors state thermal effects are negligible, supporting an electrochemical rather than thermal origin of the adhesion enhancement",
+        "mechanism_category": "author interpretation (exclusion of thermal artifact)",
+        "support_list": [
+          "PR-temperature-change-60s"
+        ],
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      }
+    ]
+  }
+}

@@ -2,12 +2,14 @@
 
 > **Private Research Repository**｜胶粘剂文献结构化五实体数据库与导师官方 Skill 的最小胶粘剂特化衍生提案
 
-本仓库用于托管：
-1. **Batch003 正式归档数据库**：
-   - **当前推荐规范版**：`database/Batch003_Failed4_Master_v1.1/`（依据导师官方 `v0.8 / v0.8.1 / v1.0-rc2` 与 `unseen_demo26` 无损统一字段结构，补齐 28/31 `MechanismEvidence.support_list`、17/17 `Paper19 TestProtocol.technique`、彻底清除 `entities.json` 行号审计痕迹，全部 4 篇官方 `validate_current.py` 与 `validate_text_evidence.py` 均 `0 errors`）；
+本仓库用于托管（当前正式库合计 **64 篇全中科院一区 Top + JCR Q1 顶刊胶粘剂论文**）：
+1. **Batch004 顶刊正式归档数据库（60 篇）**：
+   - **`database/Batch004_Top60_Master_v1.0/`**：60 篇实证核验 **2025 中科院一区 Top + JCR Q1** 开源顶刊（覆盖水下/湿态、可回收/动态脱粘、PSA/OCA、导电/柔性电子、高性能结构/极端环境 5 大方向，每方向 12 篇），经 `v01_2` 科学忠实度深度质检（60/60 官方双校验 `0 errors`、100.00% 数值逐字出处命中、16 条疑似 AI 自算值隔离）并获负责人 `vanyoungyeah89` 批准正式入库，共 **3,862 条五实体**（含 1,953 条性能数据）与 **3,888 条逐字原文证据**；
+2. **Batch003 正式归档数据库（4 篇）**：
+   - **当前推荐规范版**：`database/Batch003_Failed4_Master_v1.1/`（依据导师官方 `v0.8 / v0.8.1 / v1.0-rc2` 与 `unseen_demo26` 无损统一字段结构，全部 4 篇官方双校验均 `0 errors`）；
    - **历史冻结初版**：`database/Batch003_Failed4_Master_v1.0/`（保留原貌作为 v1.0 审计基线）；
-2. **Batch003 实际抽取经验总结**（`docs/BATCH003_EXTRACTION_EXPERIENCE_2026-11-27.md`）；
-3. **导师官方 Skill 的最小必要衍生提案**（`skill/proposed/SKILL.md` 及 `skill/proposed/SKILL_PATCH.diff`，状态 `PROPOSED_NOT_APPROVED`）。
+3. **Batch003 实际抽取经验总结**（`docs/BATCH003_EXTRACTION_EXPERIENCE_2026-11-27.md`）；
+4. **导师官方 Skill 的最小必要衍生提案**（`skill/proposed/SKILL.md` 及 `skill/proposed/SKILL_PATCH.diff`，状态 `PROPOSED_NOT_APPROVED`）。
 
 ---
 
@@ -32,7 +34,17 @@ PolyWiki-Adhesive-Database/
 │       ├── SKILL.md                                     # 最小必要改进版衍生 Skill（PROPOSED_NOT_APPROVED）
 │       └── SKILL_PATCH.diff                             # 相对官方 SKILL.md (a5852abc...) 的标准 Unified Diff
 ├── database/
-│   ├── Batch003_Failed4_Master_v1.1/                    # 当前推荐：v0.8.1/v1.0-rc2 无损格式规范版（27 个文件，0 errors）
+│   ├── Batch004_Top60_Master_v1.0/                      # 新增：60 篇 2025 中科院一区 Top 顶刊正式库（308 文件，60/60 0 errors）
+│   │   ├── IMPORT_MANIFEST.json
+│   │   ├── README.md
+│   │   ├── Batch004_Top60_Tier_Verification.csv
+│   │   ├── Batch004_Top60_Scorecard.csv
+│   │   ├── Batch004_Scientific_Fidelity_Audit_Report.md
+│   │   ├── BATCH004_CROSS_PAPER_ENTITY_INDEX.csv
+│   │   ├── BATCH004_INCOMPLETE_TERNARY_INDEX.csv
+│   │   ├── BATCH004_SUSPECTED_DERIVED_VALUES_REVIEW.csv
+│   │   └── papers/                                      # B004_P01 .. B004_P60，每篇严格仅含 5 个标准分层文件
+│   ├── Batch003_Failed4_Master_v1.1/                    # Batch003 推荐规范版（27 个文件，4/4 0 errors）
 │   │   ├── IMPORT_MANIFEST.json
 │   │   ├── README.md
 │   │   ├── V1_1_STANDARDIZATION_DIFF_REPORT.md

@@ -1,0 +1,577 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "source_doi": "10.1038/s41467-025-60220-7",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-SMP-EPOXY",
+        "material_type": "crosslinked",
+        "name": "epoxy shape memory polymer (EPON 826 / E1075 / Jeffamine D230 network)",
+        "architecture": "covalent_crosslinked",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-NANOTIPPED-SMP",
+        "material_type": "composite",
+        "name": "nanotipped shape memory polymer surface",
+        "components": [
+          {
+            "ref": "MC-SMP-EPOXY",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-SMP-PRECURSOR",
+        "stage": "synthesis",
+        "name": "SMP precursor mixing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "EPON 826 pre-heated to 120 °C for 10 min to remove crystals"
+          },
+          {
+            "order": 2,
+            "operation": "E1075 and EPON 826 mixed and heated to 120 °C for 30 min in a glass vial"
+          },
+          {
+            "order": 3,
+            "operation": "Jeffamine D230 added at room temperature to the epoxy mixture"
+          },
+          {
+            "order": 4,
+            "operation": "SMP precursor poured on PDMS or H-PDMS negative mold on hot plate and degassed 2 min"
+          },
+          {
+            "order": 5,
+            "operation": "cured at 120 °C for 1 h"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-SMP-EPOXY"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "PC-SI-MASTER-MOLD",
+        "stage": "synthesis",
+        "name": "KOH wet etching of Si master mold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "bare Si (100) wet etched in KOH/DI water/IPA solution (IPA 20 % of total volume)"
+          },
+          {
+            "order": 2,
+            "operation": "etching at 70 °C for 20 min with 1 wt% KOH"
+          },
+          {
+            "order": 3,
+            "operation": "etched Si coated with trichloro(1H,1H,2H,2H-perfluorooctyl)silane"
+          },
+          {
+            "order": 4,
+            "operation": "H-PDMS precursor poured over Si, degassed, cured at 120 °C for 20 min to form negative mold"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PC-NANOTIPPED-SMP-CURE",
+        "stage": "synthesis",
+        "name": "soft lithography of nanotipped SMP from H-PDMS negative mold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "SMP precursor poured into H-PDMS negative mold"
+          },
+          {
+            "order": 2,
+            "operation": "cured at 150 °C for 10 min"
+          },
+          {
+            "order": 3,
+            "operation": "demolded from negative mold"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-SMP-EPOXY"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-NANOTIPPED-SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-SI-INK-FAB",
+        "stage": "synthesis",
+        "name": "fabrication of Si ink array from SOI wafer",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "photoresist (AZ GXR 601) patterned on SOI wafer"
+          },
+          {
+            "order": 2,
+            "operation": "deep reactive ion etching (Multiplex Lite ASE-SR) of exposed Si layer"
+          },
+          {
+            "order": 3,
+            "operation": "HF (49 %) wet etching to remove buried oxide and form undercut trench"
+          },
+          {
+            "order": 4,
+            "operation": "photoresist re-applied; photoresist anchors patterned on Si inks"
+          },
+          {
+            "order": 5,
+            "operation": "further HF etching to suspend Si inks on photoresist anchors"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-MICROLED-DISPLAY",
+        "stage": "processing",
+        "name": "fabrication of transparent/flexible microLED display",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "microLED chips transferred from carrier tape onto PDMS substrate in letter P pattern using nanotipped SMP surface"
+          },
+          {
+            "order": 2,
+            "operation": "PDMS precursor spin-coated and cured at 65 °C for 3 h to planarize"
+          },
+          {
+            "order": 3,
+            "operation": "scotch magic tape applied to remove PDMS covering microLEDs, exposing P and N poles"
+          },
+          {
+            "order": 4,
+            "operation": "Ni/Au electrodes sputtered (Q300D; Quorum Technologies)"
+          },
+          {
+            "order": 5,
+            "operation": "positive photoresist (AZ P4620) patterned on metal layer"
+          },
+          {
+            "order": 6,
+            "operation": "sequential etching of Au and Ni layers; photoresist removed with acetone"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-NANOTIPPED-SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-ADHESION-R2G-CYCLE",
+        "stage": "post-treatment",
+        "name": "rubbery-to-glassy (R2G) adhesion switching cycle on nanotipped SMP surface",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "SMP surface heated above T_g (80 °C) via Joule heating through ITO glass"
+          },
+          {
+            "order": 2,
+            "operation": "probe contacted at specified preload, dwell 10 s"
+          },
+          {
+            "order": 3,
+            "operation": "current cut off to ITO; surface cooled below T_g by natural convection"
+          },
+          {
+            "order": 4,
+            "operation": "probe retracted at controlled speed"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-NANOTIPPED-SMP"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-NANOTIPPED-SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-ADHESION-LOAD-CELL",
+        "name": "adhesion test with glass hemisphere probe and load cell",
+        "technique": "adhesion (pull-off) force measurement",
+        "instrument": "load cell (GS0-25; Transducer Techniques, USA) with glass hemisphere probe on mechanical stage (VT-80 Linear Stage; Physik Instrumente, Germany)",
+        "specimen": {
+          "geometry": "nanotipped SMP surface attached to ITO-deposited glass slide (Omniscience, Korea); sample 15 mm × 15 mm × 0.7 mm; also 10 mm × 10 mm × 1 mm"
+        },
+        "environment": "rubbery state (above T_g) and R2G state (cooled below T_g)",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "TP-3D-CONFOCAL-ROUGHNESS",
+        "name": "3D confocal scanning microscopy of surface roughness",
+        "technique": "surface roughness / 3D optical profiling",
+        "instrument": "3D confocal scanning microscope (Optelics hybrid C3, Lasertec, Japan)",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-MICROLED-IV",
+        "name": "electrical characterization of transfer-printed microLED",
+        "technique": "current-voltage (I-V) measurement",
+        "instrument": "source/measurement unit (B2902B; Keysight, USA) connected to probe station (APX-6B; WIT, Korea)",
+        "specimen": "microLED on donor and receiver substrates",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "pull_off_force",
+        "value": 483.036,
+        "unit": "mN",
+        "value_type": "numerical",
+        "conditions": "surface cooled to 25 °C (R2G state below T_g), preload 300 mN, retraction speed 50 μm/sec, R_q ~ 200 nm",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "id": "PR-B004_P20-002"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "adhesion_switchability",
+        "value": "over 1000-fold",
+        "value_type": "categorical",
+        "conditions": "R_q ~ 200 nm; 80 °C rubbery vs 25 °C R2G; preload 300 mN; retraction 50 μm/sec",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "id": "PR-B004_P20-003"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "adhesion_switchability",
+        "value": "12-fold",
+        "value_type": "categorical",
+        "conditions": "flat SMP surface, varying retraction speed",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "id": "PR-B004_P20-004"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "adhesion_repeatability",
+        "value": "no significant loss after more than 20 adhesion tests",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "id": "PR-B004_P20-005",
+        "conditions": {
+          "value_qualifier": "more than"
+        }
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "protocol": "TP-3D-CONFOCAL-ROUGHNESS",
+        "property": "surface_roughness_Rq",
+        "value": 227.1,
+        "unit": "nm",
+        "value_type": "numerical",
+        "conditions": "original nanotipped SMP surface, 3D optical profiling",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "id": "PR-B004_P20-006"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "protocol": "TP-3D-CONFOCAL-ROUGHNESS",
+        "property": "surface_roughness_Rq",
+        "value": 44.7,
+        "unit": "nm",
+        "value_type": "numerical",
+        "conditions": "flattened nanotipped SMP surface, 3D optical profiling",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "id": "PR-B004_P20-007"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "protocol": "TP-3D-CONFOCAL-ROUGHNESS",
+        "property": "contact_area_reduction_at_half_peak_to_peak",
+        "value": "about 40",
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "roughness from 1.0 wt.% to 10 wt.% KOH; x-axis value 0.5",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-B004_P20-008"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "protocol": "TP-3D-CONFOCAL-ROUGHNESS",
+        "property": "contact_area_reduction_at_half_peak_to_peak",
+        "value": "about 2",
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "roughness from 0.1 wt.% to 0.3 wt.% KOH; x-axis value 0.5",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-B004_P20-009"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "work_of_adhesion",
+        "value": 0.2556,
+        "unit": "μJ",
+        "value_type": "numerical",
+        "conditions": "FEA simulation, rubbery state, R_q approximately 200 nm",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-B004_P20-010"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "work_of_adhesion",
+        "value": 34.2697,
+        "unit": "μJ",
+        "value_type": "numerical",
+        "conditions": "FEA simulation, R2G state, R_q approximately 200 nm",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-B004_P20-011"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "protocol": "TP-ADHESION-LOAD-CELL",
+        "property": "work_of_adhesion_ratio_R2G_to_rubbery",
+        "value": "134-fold",
+        "value_type": "categorical",
+        "conditions": "FEA simulation, R_q approximately 200 nm",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-B004_P20-012"
+      },
+      {
+        "material": "MC-NANOTIPPED-SMP",
+        "process": "PC-ADHESION-R2G-CYCLE",
+        "property": "adhesion_switchability",
+        "value": "over a 1000-fold increase",
+        "value_type": "categorical",
+        "conditions": "10 mm × 10 mm × 1 mm nanotipped SMP sample on glass, acrylic, Si wafer, and wood",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-B004_P20-013"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "driver": "shape fixing of the SMP nanotips upon heating, pressing and cooling, which reduces surface roughness at the contact area and increases true contact area",
+        "response_property": "pull_off_force / dry adhesion strength",
+        "direction": "increase",
+        "material_family": "nanotipped epoxy shape memory polymer surface",
+        "scope_features": "macro-scale adhesion; requires heating above Tg, contact/preload, then cooling below Tg (R2G transition) to lock the flattened conformation",
+        "mechanism_category": "empirical/semi-empirical adhesion mechanism",
+        "support_list": [
+          "PR-B004_P20-002",
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "ME-B004_P20-001"
+      },
+      {
+        "driver": "shape recovery of the SMP nanotips upon reheating above Tg, restoring the original high surface roughness and reducing contact area",
+        "response_property": "pull_off_force / dry adhesion strength",
+        "direction": "decrease",
+        "material_family": "nanotipped epoxy shape memory polymer surface",
+        "scope_features": "requires reheating above Tg to trigger shape recovery; enables near-zero adhesion in the on/off switching cycle",
+        "mechanism_category": "empirical/semi-empirical adhesion mechanism",
+        "support_list": [
+          "PR-B004_P20-002",
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "ME-B004_P20-002"
+      },
+      {
+        "driver": "original nanotip surface roughness causing the adhesion paradox (reduced van der Waals contact at the macro-scale)",
+        "response_property": "pull_off_force / dry adhesion strength",
+        "direction": "decrease",
+        "material_family": "nanotipped and flat SMP surfaces",
+        "scope_features": "macro-scale; roughness disrupts adhesion; near-zero adhesion observed at Rq above ~200 nm in the rubbery state",
+        "mechanism_category": "empirical/classical adhesion (adhesion paradox)",
+        "support_list": [
+          "PR-B004_P20-002",
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "ME-B004_P20-003"
+      },
+      {
+        "driver": "increasing surface roughness (increasing KOH concentration) reducing the normalized true contact area",
+        "response_property": "contact area (normalized)",
+        "direction": "decrease",
+        "material_family": "nanotipped SMP surface",
+        "scope_features": "as surface position moves toward detachment; larger effect at higher KOH concentration",
+        "mechanism_category": "contact mechanics relationship",
+        "support_list": [
+          "PR-B004_P20-008",
+          "PR-B004_P20-009"
+        ],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "ME-B004_P20-004"
+      },
+      {
+        "driver": "thermal-response stiffness change of the SMP combined with increased contact area (compliance-stiffness decoupling)",
+        "response_property": "pull_off_force / dry adhesion strength and switchability",
+        "direction": "increase",
+        "material_family": "epoxy shape memory polymer adhesives",
+        "scope_features": "SMP soft state forms large contact area; stiffening then yields stronger adhesion; described via F ~ sqrt(A/C)",
+        "mechanism_category": "classical adhesion model",
+        "support_list": [
+          "PR-B004_P20-002",
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "ME-B004_P20-005"
+      },
+      {
+        "driver": "stored elastic energy in the rubbery nanotips generating and recovering strain (breaking contact) versus being locked in the R2G state (shape fixing)",
+        "response_property": "work of adhesion and contact area",
+        "direction": "increase",
+        "material_family": "nanotipped SMP surface (FEA)",
+        "scope_features": "rubbery state recovers strain and loses tip contact; R2G state locks stored energy with temporary shape fixing and larger contact area",
+        "mechanism_category": "empirical/simulation-supported mechanism",
+        "support_list": [
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-008",
+          "PR-B004_P20-009",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "ME-B004_P20-006"
+      },
+      {
+        "driver": "rough nanotip structure preventing viscoelastic adhesion increase with retraction speed, allowing adhesion energy to dissipate",
+        "response_property": "adhesion strength dependence on retraction speed (switchability)",
+        "direction": "non-monotonic/limited increase",
+        "material_family": "flat vs nanotipped SMP surfaces",
+        "scope_features": "flat SMP retains viscoelastic adhesion rising with retraction speed; nanotipped surface suppresses this, giving superior switchability",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR-B004_P20-003",
+          "PR-B004_P20-004",
+          "PR-B004_P20-005",
+          "PR-B004_P20-010",
+          "PR-B004_P20-011",
+          "PR-B004_P20-012",
+          "PR-B004_P20-013"
+        ],
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "ME-B004_P20-007"
+      }
+    ]
+  }
+}

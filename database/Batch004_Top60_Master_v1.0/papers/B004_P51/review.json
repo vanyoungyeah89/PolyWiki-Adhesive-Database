@@ -1,0 +1,108 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "PropertyRecord process/protocol links for computed DFT quantities (dipole moments, HOMO/LUMO) use TP_DFT_binding_energy; no ProcessCondition is available for the free molecules (water), so process omitted.",
+        "detail": "HOMO/LUMO and dipole moment values are computational outputs, not paper-measured experimental properties; provenance should be treated as computed."
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue": "Tensile strength under high humidity (87.4 MPa at 80% RH and 78.8 MPa at 90% RH) references Supplementary Fig. 34 which is not among supplied text; values retained from body text only.",
+        "detail": "TestProtocol for RH-conditioned tensile not separately described beyond the general TP_tensile_mechanical."
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": true,
+  "scientifically_verified": true,
+  "v01_1_offline_remediation": {
+    "source_selected": "flash_v01",
+    "source_dir": "03_AI抽取候选/Batch004_Official_v01/B004_P51",
+    "applied_at": "2026-11-28T01:14:22+08:00",
+    "id_fixes": [],
+    "placeholder_removals": [],
+    "cycle_removals": [],
+    "protocol_observations_migrated": [],
+    "reference_fixes": [],
+    "auto_registered_text_components": [],
+    "retired_raw_excerpts": [
+      {
+        "evidence_id": "EV-000031",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "All molecular dynamic simulations were conducted using Materials Studio 2020 software in this work... Then, 140 ps dynamic simulation was performed under the constant-pressure, constant-temperature ensemble (NPT) at 0.0001 GPa and 298 K... The precise Nose-Hoover temperature control mode and Berendsen pressure control mode are used in the dynamic process.",
+        "old_loc": "Methods - Molecular dynamic simulation (MDS)"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "The binding energy was calculated using the DMol3 module of the Materials Studio software package, and two generalized functions, Perdew-Burke-Ernzerhof (PBE) was chosen for this study... The B3LYP method and the 6-311 G (d, p) basis set of Dmol3 module were used to calculate each molecule... a continuous solvation model (COSMO) using water as the solvent was applied.",
+        "old_loc": "Methods - Molecular dynamic simulation (MDS)"
+      },
+      {
+        "evidence_id": "EV-000065",
+        "reason": "EXCERPT_REGROUNDED_TO_VERBATIM_MD",
+        "old_excerpt": "The localized enrichment of TA groups is attributed to environmental polarity mismatch caused by dehydration. ... Consequently, the hydrophobic segments of TA extend from dense cellulose chains and form localized aggregation regions",
+        "old_loc": "Results and discussion - Molecular network rearrangement and S-S crosslinking during the process of establishing balance, paragraph 2"
+      }
+    ],
+    "regrounded_excerpts": 3,
+    "quarantined_records": [
+      {
+        "kind": "PropertyRecord",
+        "reason": "UNRESOLVED_MATERIAL",
+        "record": {
+          "id": "PR_water_HOMO_energy",
+          "material": "MC_water",
+          "protocol": "TP_DFT_binding_energy",
+          "property": "HOMO_energy",
+          "value": -6.7,
+          "unit": "eV",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000055"
+          ]
+        }
+      },
+      {
+        "kind": "PropertyRecord",
+        "reason": "UNRESOLVED_MATERIAL",
+        "record": {
+          "id": "PR_water_dipole_moment",
+          "material": "MC_water",
+          "protocol": "TP_DFT_binding_energy",
+          "property": "dipole_moment",
+          "value": 2.0,
+          "unit": "D",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000061"
+          ]
+        }
+      }
+    ],
+    "quarantined_count": 2,
+    "retired_raw_excerpts_count": 3
+  },
+  "v01_2_scientific_fidelity_audit": {
+    "applied_at": "2026-11-28T09:16:08+08:00",
+    "truncated_excerpts_expanded": 0,
+    "midpoint_ranges_restored": [],
+    "unit_conversions_restored": [],
+    "qualifiers_recovered": 3,
+    "table_context_recovered": 0,
+    "pc_stage_fixes": [],
+    "me_support_links_added": 3,
+    "quarantined_derived_or_unverified_values": []
+  },
+  "owner_formal_import_approval": {
+    "approved_by": "vanyoungyeah89",
+    "approved_at": "2026-11-28T09:18:57+08:00",
+    "approval_instruction": "批准正式入库并推送 GitHub",
+    "audit_basis": "Batch004_v01_2_Scientific_Fidelity_Audit (60/60 official validate_current & validate_text_evidence 0 errors; 100% numeric literal verification; 16 suspected AI-derived values quarantined in review.json; 100% verified 2025 CAS 1区 Top + JCR Q1)"
+  }
+}
