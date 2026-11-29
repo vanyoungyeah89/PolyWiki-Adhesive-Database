@@ -1,0 +1,792 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GG",
+        "name": "gellan gum (GG)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-MA",
+        "name": "methacrylic anhydride (MA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-MeGG",
+        "name": "methacrylate gellan gum (MeGG)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-GG",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-MA",
+            "role": "grafting_agent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-borax",
+        "name": "borax",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-BMeGG",
+        "name": "borate-diol complexed MeGG (BMeGG)",
+        "material_type": "polymer_complex",
+        "components": [
+          {
+            "ref": "MC-MeGG",
+            "role": "base_polymer"
+          },
+          {
+            "ref": "MC-borax",
+            "role": "complexing_agent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-I2959",
+        "name": "2-hydroxy-4′-(2-hydroxyethoxy)-2-methylacetophenone (I2959)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-BMeGG-H",
+        "name": "BMeGG-H hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-MeGG",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "MC-borax",
+            "role": "dynamic_crosslinker"
+          },
+          {
+            "ref": "MC-I2959",
+            "role": "photoinitiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-MeGG-synthesis",
+        "name": "Methacrylation of GG with MA",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-GG"
+          },
+          {
+            "ref": "MC-MA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-MeGG"
+          }
+        ],
+        "description": "Grafting of methacrylic anhydride onto β-D-glucose of gellan gum; degree of grafting reported as 7.39–25.33% in different samples, 10% selected.",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-BMeGG-complexation",
+        "name": "Borax complexation of MeGG to form BMeGG",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-MeGG"
+          },
+          {
+            "ref": "MC-borax"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-BMeGG"
+          }
+        ],
+        "description": "Borate-diol complexation giving dynamic crosslinking; optimal borate-diol grafting degree 1.0%.",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-BMeGG-H-photocrosslinking",
+        "name": "Light (365 nm)-induced crosslinking of BMeGG with I2959",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-BMeGG"
+          },
+          {
+            "ref": "MC-I2959"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-BMeGG-H"
+          }
+        ],
+        "parameters": {
+          "wavelength": "365 nm",
+          "irradiation_density": "7.14 mW cm−2",
+          "gelation_time": "17 ± 2 s"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-BMeGG-H-tissue-adhesion",
+        "name": "In situ photo-crosslinking of pre-hydrogel on tissue interface",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-BMeGG"
+          }
+        ],
+        "description": "Photo-initiated radical grafting/Thiol-Ene bonding between BMeGG alkenyl groups and tissue interface molecules; self-leveling layer of 1-2 mm thickness.",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-rheology-inversion-G-G",
+        "name": "Inversion test and G'/G'' rheological measurement",
+        "description": "Inversion test plus oscillatory rheology (G', G'') of GG, MeGG, BMeGG and BMeGG-H at varying temperature.",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-strain-amplitude-sweep",
+        "name": "Strain amplitude sweep rheology",
+        "description": "Strain amplitude sweep at 25 °C on BMeGG with different MA grafting degrees; alternate strain tests at 400% strain.",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FT-IR spectroscopy",
+        "description": "FT-IR characterization of GG, MeGG, BMeGG and BMeGG-H.",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-NMR-H1",
+        "name": "1H NMR spectroscopy",
+        "description": "1H NMR used to determine the degree of grafting of MA on GG.",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-XRD",
+        "name": "X-ray diffraction (XRD)",
+        "description": "XRD of MeGG with MA grafting degrees of 0%, 10%, 25%.",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy (SEM)",
+        "description": "SEM of freeze-dried samples and pore size analysis.",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "Lap shear adhesion test",
+        "description": "Overlapping shear (lap shear) test of adhesive strength between hydrogel and appendix tissue; n = 4.",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-swelling",
+        "name": "In vitro swelling test in PBS",
+        "description": "Swelling capacity measured in PBS.",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "Cell Counting Kit-8 (CCK-8) cytotoxicity assay",
+        "description": "CCK-8 viability assay of L929 cells after 24 h co-incubation with hydrogels.",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-live-dead",
+        "name": "Live/dead staining of L929 cells",
+        "description": "Live/dead fluorescence staining after 24 h co-incubation.",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-hemolysis",
+        "name": "Hemolysis test",
+        "description": "Hemolytic activity of different hydrogels (n = 3).",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-qPCR",
+        "name": "RT-qPCR",
+        "description": "RT-qPCR of PAI-1, t-PA, Col-1 and tight junction proteins in injured tissues.",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-ELISA",
+        "name": "ELISA",
+        "description": "ELISA of PAI-1 and t-PA protein levels in injured tissues.",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-western-blot",
+        "name": "Western blot",
+        "description": "Western blot of tight junction proteins (ZO-1, Occludin, Claudin-1) and p65, Smad3, Smad7, normalized to GAPDH (n = 4).",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-histology-H&E",
+        "name": "H&E staining",
+        "description": "Histological H&E staining of implantation-site and adhesion tissues.",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-masson",
+        "name": "Masson's trichrome staining",
+        "description": "Masson's trichrome staining for collagen deposition.",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence",
+        "name": "Immunofluorescence staining",
+        "description": "Immunofluorescence of DAPI, t-PA, PAI-1, Col-1, F4/80, CD86, CD206 in injured tissues.",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-BMeGG-H",
+        "process": "PC-BMeGG-H-photocrosslinking",
+        "protocol": "TP-rheology-inversion-G-G",
+        "property": "gelation_time",
+        "value": 17,
+        "uncertainty": "± 2",
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-MeGG",
+        "property": "degree_of_grafting_MA",
+        "value_range": "7.39–25.33%",
+        "unit": "%",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-BMeGG",
+        "process": "PC-BMeGG-complexation",
+        "property": "critical_shear_thinning_strain",
+        "value": 3.37,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-BMeGG",
+        "process": "PC-BMeGG-complexation",
+        "property": "critical_shear_thinning_strain",
+        "value": 112.65,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-BMeGG",
+        "process": "PC-BMeGG-complexation",
+        "property": "self_leveling_time_over_4cm2",
+        "value": 31,
+        "uncertainty": "± 4",
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-BMeGG",
+        "process": "PC-BMeGG-complexation",
+        "property": "self_leveling_fill_time_circular_surface",
+        "value": 10,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-BMeGG",
+        "process": "PC-BMeGG-H-tissue-adhesion",
+        "property": "transmittance_at_365nm_2mm_thickness",
+        "value": 74.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-BMeGG-H",
+        "process": "PC-BMeGG-H-tissue-adhesion",
+        "protocol": "TP-lap-shear",
+        "property": "adhesive_strength_to_appendix_tissue",
+        "value": 11.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-BMeGG",
+        "protocol": "TP-lap-shear",
+        "property": "tissue_adhesion_capacity",
+        "value": 0.35,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-009",
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "material": "MC-BMeGG-H",
+        "process": "PC-BMeGG-H-photocrosslinking",
+        "protocol": "TP-swelling",
+        "property": "swelling_capacity_in_PBS",
+        "value": 73.43,
+        "uncertainty": "± 1.23",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-BMeGG-H",
+        "process": "PC-BMeGG-H-photocrosslinking",
+        "property": "complete_degradation_time_in_vivo",
+        "value": 28,
+        "unit": "days",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-BMeGG-H",
+        "process": "PC-BMeGG-H-photocrosslinking",
+        "property": "complete_degradation_time_in_vivo",
+        "value": 14,
+        "unit": "days",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-012"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-MA-hydrogen-bond-perturbation",
+        "name": "MA grafting perturbs intra- and intermolecular hydrogen bonds of GG",
+        "driver": "Methacrylic anhydride (MA) grafting as a hydrogen-bond perturbator with spatial steric hindrance",
+        "response_property": "intra- and inter-molecular hydrogen bonding of GG (gelation temperature constraint)",
+        "direction": "↓",
+        "material_family": "gellan gum based polysaccharide hydrogels",
+        "scope_features": "Grafting of MA onto β-D-glucose of GG; effect positively correlated with degree of MA grafting due to steric hindrance; stronger hindrance effect on intramolecular hydrogen bonds",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-hydrogen-bond-self-leveling",
+        "name": "Reduced hydrogen bonding regulates shear thinning and self-leveling",
+        "driver": "Modulation of intrinsic intra- and intermolecular hydrogen bonds in GG by MA grafting",
+        "response_property": "rheological self-leveling / shear-thinning capacity of BMeGG pre-hydrogel",
+        "direction": "non_monotonic",
+        "material_family": "gellan gum based polysaccharide hydrogels",
+        "scope_features": "Borate ester bond content constant across BMeGG with different MA grafting degrees; self-leveling ability tied to critical shear-thinning point at 1 rad/s",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-borate-dynamic-recovery",
+        "name": "Dynamic borate ester cross-linking enables network recovery after injection",
+        "driver": "Dynamic cross-linking properties of borate ester bonds",
+        "response_property": "recoverability of the crosslinked network after high-strain collapse",
+        "direction": "↑",
+        "material_family": "borate-diol complexed polysaccharide hydrogels",
+        "scope_features": "Explains continuity of crosslinked network in BMeGG hydrogel after injection and self-leveling during cyclic loading at high strain",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-light-operated-unilateral-adhesion",
+        "name": "Photo-initiated radical/thiol-ene bonding produces unilateral tissue adhesion",
+        "driver": "UV-initiated radical polymerization of double bonds on the BMeGG pre-hydrogel surface with intrinsic double bonds and thiol groups in tissue proteins, polysaccharides and lipids",
+        "response_property": "unilateral (transient) tissue adhesiveness of BMeGG-H",
+        "direction": "↑",
+        "material_family": "methacrylated polysaccharide hydrogel barriers",
+        "scope_features": "Adhesion only occurs under light irradiation and only toward damaged tissue at the tight-fitting interface; after irradiation stops no additional crosslinks form; Sub-BMeGG-H (photo-crosslinked before contact) has no tissue adhesion",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000044",
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-pre-hydrogel-hydrogen-bond-tissue-adhesion",
+        "name": "Hydrogen bonding gives pre-hydrogel temporary tissue adhesion",
+        "driver": "Formation of hydrogen bonds between hydroxyl groups in MeGG and macromolecules within tissues",
+        "response_property": "temporary adhesion stability of BMeGG pre-hydrogel on tissue before photo-crosslinking",
+        "direction": "↑",
+        "material_family": "methacrylated gellan gum pre-hydrogels",
+        "scope_features": "Explains limited (creep) adhesion capacity of BMeGG pre-hydrogel; main adhesion capacity of BMeGG-H is attributed to photo-crosslinking at the adhesive interface",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-negative-charge-nonspecific-antifouling",
+        "name": "Anionic, hydrated surface prevents non-specific protein/tissue adhesion",
+        "driver": "Negatively charged BMeGG-H rich in hydroxyl groups establishing a protective hydration layer through hydrogen bonding and ionic solvation, plus anionic carboxyl groups on glucuronic acid residues",
+        "response_property": "non-specific protein, blood cell and cell adhesion resistance (anti-adhesion)",
+        "direction": "↓",
+        "material_family": "anionic polysaccharide (gellan gum) hydrogels",
+        "scope_features": "Inherent to GG; photo-crosslinking densifies network and restricts active adhesion groups; hydrophobic grafted MA groups and reduced exposed active groups further enhance resistance",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000047",
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-crosslinking-density-antifouling",
+        "name": "Higher crosslinking density and hydrophobic MA restrict active adhesion groups",
+        "driver": "Photo-crosslinking-induced denser crosslinking structure and inherent hydrophobicity of grafted MA groups",
+        "response_property": "anti-fibrin/cell adhesion of MeGG and BMeGG-H versus GG",
+        "direction": "↑",
+        "material_family": "methacrylated gellan gum hydrogels",
+        "scope_features": "Explains stronger anti-adhesion of MeGG than GG and strongest anti-adhesion of BMeGG-H; BMeGG slightly weaker than MeGG attributed to exposed active adhesion groups from stronger rheology",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-anion-trap-anti-inflammatory",
+        "name": "Polyanionic GG acts as anion trap and physical barrier to regulate inflammation and fibrinolysis",
+        "driver": "Polyanionic ligands of GG neutralizing scavenger receptors and acting as a physical barrier",
+        "response_property": "tissue inflammation and t-PA/PAI-1 balance",
+        "direction": "↓ (inflammation) / balance shift",
+        "material_family": "polyanionic natural polysaccharide hydrogels",
+        "scope_features": "GG intrinsically anti-inflammatory; macrophage capture via anion trap; retention-dependent efficacy (GG limited by displacement, BMeGG limited by rapid dissolution)",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000050",
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-NF-kB-TNF-alpha-pathway",
+        "name": "TNF-alpha/NF-kB (p65) pathway drives inflammation-promoted adhesion",
+        "driver": "TNF-α-activated p65 via NF-κB signaling pathway",
+        "response_property": "inflammation and adhesion formation",
+        "direction": "↑",
+        "material_family": "postoperative adhesion tissue (in vivo rat model)",
+        "scope_features": "Attenuated by BMeGG-H treatment proportionate to therapeutic effectiveness",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-TGF-beta1-Smad-pathway",
+        "name": "TGF-beta1/Smad3 vs Smad7 balance controls fibrous deposition",
+        "driver": "TGF-β1-mediated phosphorylation of Smad3 inducing extracellular matrix synthesis; Smad7 competitively binding TGF-β type I receptor preventing Smad3 phosphorylation",
+        "response_property": "fibrous (collagen) deposition and adhesion",
+        "direction": "Smad3 ↑ → deposition ↑; Smad7 ↑ → deposition ↓",
+        "material_family": "postoperative adhesion tissue (in vivo rat model)",
+        "scope_features": "BMeGG-H inhibits TGF-β1/Smad3 and activates Smad7; p65 and Smad3 attenuated in all treatment groups correlated with therapeutic effectiveness",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-macrophage-polarization-immunomodulation",
+        "name": "Reduced M1/M2 macrophage polarization lowers inflammation and fibrous deposition",
+        "driver": "Decreased M1 (CD86+) macrophages and decreased M2 (CD206+) macrophages after BMeGG-H treatment",
+        "response_property": "inflammatory response and fibrous collagen deposition",
+        "direction": "M1 ↓ → inflammation ↓; M2 ↓ → fibrous deposition ↓",
+        "material_family": "postoperative adhesion tissue (in vivo rat model)",
+        "scope_features": "Attributed to sustained barrier properties of BMeGG-H ensuring intestinal integrity repair and fibrinolysis balance; authors describe a positive feedback immune modulation",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-tight-junction-barrier-restoration",
+        "name": "Tight junction protein upregulation restores intestinal barrier and blocks inflammation-related deposition",
+        "driver": "Upregulation of tight junction proteins Claudin-1, ZO-1 and Occludin plus mechanical coverage and light-operated bonding of injured cecum",
+        "response_property": "intestinal wall integrity and inflammation-related fiber deposition",
+        "direction": "↑ tight junction expression → integrity ↑ → adhesion ↓",
+        "material_family": "gellan gum based hydrogel barrier (in vivo rat model)",
+        "scope_features": "Part of protective action is mechanical covering and mechanical pulling/reinforcement of injured cecum; efficacy depends on in situ retention capacity",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-degradation-barrier-duration",
+        "name": "Crosslinking-dependent degradation determines duration of physical barrier",
+        "driver": "Covalent photo-crosslinking density of the hydrogel network",
+        "response_property": "in vivo retention duration of the anti-adhesion physical barrier",
+        "direction": "↑ crosslinking → slower degradation → longer barrier retention",
+        "material_family": "gellan gum based injectable hydrogels",
+        "scope_features": "BMeGG (only sparse hydrogen and borate bonds, no covalent crosslinking) disintegrates rapidly; BMeGG-H maintains stable barrier during critical 7-14 day adhesion period; loss of barrier via displacement or rapid swelling/dilution limits efficacy of GG and BMeGG",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000056",
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-hydrophobic-MA-swelling-resistance",
+        "name": "Hydrophobic MA groups reduce hydrogel swelling",
+        "driver": "Repulsion of water molecules by grafted hydrophobic MA groups",
+        "response_property": "swelling capacity of BMeGG-H in PBS",
+        "direction": "↓",
+        "material_family": "methacrylated gellan gum hydrogels",
+        "scope_features": "Authors attribute the low swelling capacity of BMeGG-H in PBS to this effect",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-cytokine-driven-fibrinolysis-imbalance",
+        "name": "M1/M2 cytokine expression drives fibrinolysis imbalance and adhesion progression",
+        "driver": "Overexpression of IL-6, TNF-α and Smad3 with downregulation of TGF-β1 and Smad7, and release of PAI-1 inhibiting t-PA",
+        "response_property": "fibrinolysis balance (t-PA/PAI-1) and postoperative adhesion progression",
+        "direction": "shift toward fibrous deposition and adhesion",
+        "material_family": "postoperative abdominal/intestinal tissue (rat model)",
+        "scope_features": "BMeGG-H suppresses IL-6 overexpression, alleviates local inflammation, suppresses TNF-α, reduces t-PA release and promotes PAI-1 production, tilting fibrinolytic balance toward non-adhesion",
+        "evidence": [
+          {
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          },
+          {
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000059",
+          "EV-000060"
+        ]
+      }
+    ]
+  }
+}

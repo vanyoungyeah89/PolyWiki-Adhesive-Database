@@ -1,0 +1,707 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-CSMA",
+        "name": "chitosan methacrylate (CSMA)",
+        "material_type": "polymer_derivative",
+        "components": [
+          {
+            "ref": "CS-chitosan",
+            "role": "backbone"
+          },
+          {
+            "ref": "MA-methacrylic-anhydride",
+            "role": "methacryloyl_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GelNB",
+        "name": "o-nitrosobenzaldehyde-modified gelatin (GelNB)",
+        "material_type": "polymer_derivative",
+        "components": [
+          {
+            "ref": "GEL-gelatin",
+            "role": "backbone"
+          },
+          {
+            "ref": "NB-nitrosobenzaldehyde-butanamide",
+            "role": "graft_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-CM-GN",
+        "name": "CSMA/GelNB (CM/GN) double cross-linked hydrogel",
+        "material_type": "crosslinked_network",
+        "components": [
+          {
+            "ref": "MC-CSMA",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "MC-GelNB",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "LAP-photoinitiator",
+            "role": "photoinitiator",
+            "amount": 0.5,
+            "unit": "wt%",
+            "basis": "final concentration"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "CS-chitosan",
+        "name": "chitosan (CS)",
+        "material_type": "natural_polysaccharide",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "GEL-gelatin",
+        "name": "gelatin",
+        "material_type": "natural_protein",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MA-methacrylic-anhydride",
+        "name": "methacrylic anhydride (MA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "NB-nitrosobenzaldehyde-butanamide",
+        "name": "N-(2-aminoethyl)-4-(4-hydroxymethyl)-2-methoxy-5-nitrosophenoxy) butanamide (NB)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "LAP-photoinitiator",
+        "name": "lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CSMA-synthesis",
+        "name": "CSMA synthesis by amidation of chitosan with MA",
+        "stage": "synthesis",
+        "inputs": [
+          "CS-chitosan",
+          "MA-methacrylic-anhydride"
+        ],
+        "products": [
+          "MC-CSMA"
+        ],
+        "operations": [
+          "CS dissolved in acetic acid to 1 wt% aqueous solution",
+          "MA added (anhydride:amino = 1:1)",
+          "stirred at 60°C for 6 h",
+          "neutralized with 10 wt% NaHCO3",
+          "dialyzed against deionized water for 4 days",
+          "lyophilization"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-GelNB-synthesis",
+        "name": "GelNB synthesis by EDC/NHS amidation of gelatin with NB",
+        "stage": "synthesis",
+        "inputs": [
+          "GEL-gelatin",
+          "NB-nitrosobenzaldehyde-butanamide"
+        ],
+        "products": [
+          "MC-GelNB"
+        ],
+        "operations": [
+          "EDC/NHS and NB dissolved in DMSO",
+          "mixture added slowly into homogeneous gelatin solution",
+          "kept at 45°C and stirred for 4 h",
+          "purified by deionized water dialysis for 3 days",
+          "freeze-dried"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-fabrication",
+        "name": "photo-triggered double cross-linking of CM/GN hydrogels",
+        "stage": "synthesis",
+        "inputs": [
+          "MC-CSMA",
+          "MC-GelNB",
+          "LAP-photoinitiator"
+        ],
+        "products": [
+          "MC-CM-GN"
+        ],
+        "operations": [
+          "GelNB dissolved in 2 wt% CSMA solution at 55°C",
+          "LAP added at 0.5 wt% final concentration",
+          "precursor mixture transferred into PDMS mold (Ф10 mm × 2 mm)",
+          "irradiated under UV light for 5–20 s"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H-NMR spectroscopy of CSMA and GelNB",
+        "technique": "1H nuclear magnetic resonance spectroscopy",
+        "instrument": "AV-300 NMR spectrometer (Bruker, 400 MHz)",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FT-IR spectroscopy of freeze-dried hydrogels",
+        "technique": "Fourier transform infrared spectroscopy",
+        "instrument": "NICOLET IS 10 spectrometer",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM microstructure observation",
+        "technique": "scanning electron microscopy",
+        "instrument": "ZEISS SIGMA 500 scanning electron microscope",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-rheology",
+        "name": "rheology test of hydrogel samples",
+        "technique": "rheometry",
+        "instrument": "Anton Paar MCR302 rheometer",
+        "parameters": {
+          "angular_frequency_range": "0.1-100 rad/s"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "name": "coaxial compressive test of CM/GN hydrogels",
+        "technique": "uniaxial compression test",
+        "instrument": "MTS C41 electronic testing machine with 50 N load cell",
+        "specimen": {
+          "geometry": "PDMS mold, 10 mm diameter, 2 mm depth"
+        },
+        "parameters": {
+          "compressive_rate": "1 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "lap shear adhesive test (modified ASTM F2255-05)",
+        "technique": "lap shear test",
+        "standard": "modified ASTM F2255-05",
+        "instrument": "MTS C41 testing machine",
+        "specimen": {
+          "substrates": "glass slides covered by collagen sausage casing",
+          "overlap_area": "25 × 10 mm",
+          "adhesive_volume": "10 μL"
+        },
+        "parameters": {
+          "test_speed": "5 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-water-content",
+        "name": "water content determination by lyophilization gravimetry",
+        "technique": "gravimetric water content",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-swelling-kinetics",
+        "name": "swelling kinetics in deionized water",
+        "technique": "gravimetric swelling ratio",
+        "parameters": {
+          "medium": "10 mL deionized water",
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-deswelling-kinetics",
+        "name": "deswelling kinetics in air",
+        "technique": "gravimetric deswelling ratio",
+        "parameters": {
+          "environment": "air",
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-antibacterial",
+        "name": "antibacterial assay against E. coli",
+        "technique": "agar plate inhibition area and OD-based liquid culture assay",
+        "parameters": {
+          "bacterial_strain": "Escherichia coli",
+          "initial_OD": "0.03",
+          "temperature": "37°C"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-cell-viability",
+        "name": "BMSC Live/Dead and CCK-8 assays",
+        "technique": "Live/Dead fluorescence assay and CCK-8 assay",
+        "parameters": {
+          "cell_type": "rat BMSCs",
+          "extract_immersion": "DMEM for 12 h",
+          "culture_temperature": "37°C",
+          "CO2": "5%"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-in-vivo-wound",
+        "name": "rat full-thickness skin defect wound healing model",
+        "technique": "in vivo wound healing assay",
+        "specimen": {
+          "animal": "adult male Sprague Dawley rat, 6-8 weeks, 200-300 g",
+          "wound": "full thickness skin round wound 10 mm diameter"
+        },
+        "parameters": {
+          "UV_irradiance": "30 mW/cm^2",
+          "UV_duration": "20 s",
+          "control_treatment": "40 μL PBS"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-histology",
+        "name": "H&E histological analysis",
+        "technique": "hematoxylin-eosin staining and slide scanning",
+        "parameters": {
+          "fixation": "4% (v/v) paraformaldehyde for 1 h",
+          "section_thickness": "4 μm"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence",
+        "name": "IF staining for VEGFA and TNFA",
+        "technique": "immunofluorescence staining",
+        "parameters": {
+          "primary_antibodies": "Anti-VEGFA, Anti-TNFA",
+          "secondary_antibodies": "CoraLite488-conjugated goat anti-mouse IgG, CoraLite594-conjugated goat anti-rabbit IgG",
+          "nuclei_stain": "DAPI"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-CMGN-equilibrium-swelling-ratio-CM2GN0",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-swelling-kinetics",
+        "property": "equilibrium_swelling_ratio",
+        "value": 160,
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN0 hydrogel",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-CMGN-water-content-CM2GN0",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-water-content",
+        "property": "water_content",
+        "value": 97.87,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN0 hydrogel",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-CMGN-equilibrium-swelling-ratio-CMGN-generic",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-swelling-kinetics",
+        "property": "equilibrium_swelling_ratio",
+        "value": 40,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "comparison": "less_than",
+        "specimen_detail": "CM/GN hydrogels (GelNB-containing series)",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "id": "PR-CMGN-compressive-modulus-CM2GN0",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-compression",
+        "property": "compressive_modulus",
+        "value": 3.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN0 hydrogel",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-CMGN-compressive-modulus-CM2GN5",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-compression",
+        "property": "compressive_modulus",
+        "value": 49.52,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN5 hydrogel",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-CMGN-compressive-modulus-CM2GN7.5",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-compression",
+        "property": "compressive_modulus",
+        "value": 64.18,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN7.5 hydrogel",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-CMGN-compressive-modulus-CM2GN10",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-compression",
+        "property": "compressive_modulus",
+        "value": 85.72,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN10 hydrogel",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-CMGN-max-compressive-strain",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-compression",
+        "property": "compressive_strain_at_fracture",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "all tested CM/GN hydrogel samples with different GelNB content",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-CMGN-antibacterial-effect-CM2GN0",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-antibacterial",
+        "property": "antibacterial_effect_area_ratio",
+        "value": 177.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN0 hydrogel",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-CMGN-antibacterial-effect-CM2GN5",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-antibacterial",
+        "property": "antibacterial_effect_area_ratio",
+        "value": 277.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN5 hydrogel",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-CMGN-antibacterial-effect-CM2GN7.5",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-antibacterial",
+        "property": "antibacterial_effect_area_ratio",
+        "value": 336.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN7.5 hydrogel",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-CMGN-antibacterial-effect-CM2GN10",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-antibacterial",
+        "property": "antibacterial_effect_area_ratio",
+        "value": 469.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM2/GN10 hydrogel",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-CMGN10-wound-area-reduction-vs-control-day14",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-in-vivo-wound",
+        "property": "wound_area_reduction_relative_to_control",
+        "value": 62.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_detail": "CM/GN10 hydrogel group vs PBS control at day 14",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-CMGN10-granulation-tissue-thickness-difference-day14",
+        "material": "MC-CM-GN",
+        "process": "PC-hydrogel-fabrication",
+        "protocol": "TP-histology",
+        "property": "granulation_tissue_thickness_difference_vs_control",
+        "value": 494,
+        "unit": "μm",
+        "value_type": "numerical",
+        "specimen_detail": "CM/GN10 hydrogel group vs control at day 14",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-photoinitiated-CSMA-polymerization",
+        "name": "UV cleavage of LAP generates radicals initiating CSMA polymerization forming the first network",
+        "driver": "UV light cleavage of photo-initiator LAP into free radicals",
+        "response_property": "double cross-linked hydrogel network formation (first CSMA network)",
+        "direction": "increase",
+        "material_family": "CSMA/GelNB (CM/GN) photo-triggered hydrogels",
+        "scope_features": "requires UV light irradiation and LAP photo-initiator",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-UV-NB-aldehyde-Schiff-base-secondary-network",
+        "name": "UV-triggered conversion of grafted NB benzyl alcohol to benzaldehyde enables Schiff base bonding with CSMA amino groups forming secondary network",
+        "driver": "UV-triggered formation of aldehyde groups from grafted NB",
+        "response_property": "formation of secondary cross-linked network via Schiff base reaction with CSMA amino groups",
+        "direction": "increase",
+        "material_family": "CSMA/GelNB (CM/GN) photo-triggered hydrogels",
+        "scope_features": "requires UV light and presence of GelNB (NB-modified gelatin) along with CSMA amino groups",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-UV-GelNB-tissue-adhesion",
+        "name": "UV-triggered GelNB binds tissue surface via similar aldehyde-amine mechanism providing wet tissue adhesion",
+        "driver": "UV-triggered aldehyde groups of GelNB reacting with amino groups on tissue surface",
+        "response_property": "tissue adhesive property",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "requires UV activation of NB and amino groups on tissue surface",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-GelNB-content-crosslinking-adhesion",
+        "name": "Higher GelNB content provides more aldehyde groups yielding stronger cross-linking and more imine bonds to collagen casing, increasing adhesion",
+        "driver": "increased aldehyde group content from higher GelNB loading",
+        "response_property": "adhesion strength and cross-linking degree",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "applies to the GelNB content series from CM2/GN0 to CM2/GN10 with CSMA amino groups and collagen substrate",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-crosslinking-density-water-content",
+        "name": "Stronger cross-linking yields higher polymer density and smaller pores restricting water penetration, lowering water content",
+        "driver": "stronger cross-linking from increasing GelNB during fabrication",
+        "response_property": "water content",
+        "direction": "decrease",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "observed for increasing GelNB content in CM/GN fabrication series",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-solid-content-dual-network-mechanical-strength",
+        "name": "Increased solid content and GelNB network cross-linking with double polymer networks improve mechanical strength",
+        "driver": "increased solid content and GelNB network cross-linking forming double polymer networks",
+        "response_property": "compressive modulus / mechanical strength",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "applies to the CM2/GN0 to CM2/GN10 composition series",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-NB-nitric-oxide-aldehyde-antibacterial",
+        "name": "Nitric oxide and aldehyde groups formed by NB contribute to antibacterial property of the hydrogel system",
+        "driver": "nitric oxide and aldehyde groups formed by NB",
+        "response_property": "antibacterial activity against E. coli",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "attributed to NB-derived groups in the hydrogel system",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-gelatin-degradation-nutrients-cell-proliferation",
+        "name": "Gelatin released as nutrient substance during degradation accelerates BMSC proliferation",
+        "driver": "release of nutrient substance from gelatin (GelNB raw material) during degradation",
+        "response_property": "BMSC proliferation",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "promoting effect increased with GelNB content; observed on days 4 and 7",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-chitosan-anti-inflammatory-healing",
+        "name": "Inherent low immunogenicity, antioxidant, antimicrobial, and anti-inflammatory properties of chitosan contribute to wound healing and reduced inflammatory cells",
+        "driver": "inherent low immunogenicity, antioxidant, antimicrobial, and anti-inflammatory properties of chitosan",
+        "response_property": "wound healing / reduced inflammatory response",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels (chitosan-containing)",
+        "scope_features": "attributed to chitosan in the hydrogel",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-antibacterial-TNFa-downregulation",
+        "name": "Antibacterial property of CM/GN hydrogels results in lower TNF-alpha expression",
+        "driver": "antibacterial property of CM/GN hydrogels",
+        "response_property": "TNF-alpha expression",
+        "direction": "decrease",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "observed in regenerated tissue at day 14 in rat model",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-CMGN-accelerate-healing-TNFa-VEGF",
+        "name": "CM/GN hydrogels accelerate wound healing by downregulating TNF-alpha and enhancing VEGF expression",
+        "driver": "downregulation of TNF-alpha production and enhancement of VEGF expression",
+        "response_property": "wound healing acceleration",
+        "direction": "increase",
+        "material_family": "CM/GN hydrogels",
+        "scope_features": "rat full-thickness skin defect model over regeneration period",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      }
+    ]
+  }
+}

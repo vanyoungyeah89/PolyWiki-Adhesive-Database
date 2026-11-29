@@ -1,0 +1,706 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GS-HYDROGEL",
+        "name": "GelMA/SM-5% (GS) hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "network_precursor",
+            "amount": 95,
+            "unit": "% w/w",
+            "basis": "GelMA/SM feed ratio (SM at 5% w/w of GelMA solution)"
+          },
+          {
+            "ref": "MC-SNAIL-MUCUS",
+            "role": "bioadhesive_additive",
+            "amount": 5,
+            "unit": "% w/w",
+            "basis": "GelMA/SM feed ratio"
+          },
+          {
+            "ref": "MC-LAP",
+            "role": "photoinitiator",
+            "amount": 0.25,
+            "unit": "%",
+            "basis": "final concentration in precursor solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GELMA",
+        "name": "Gelatin methacrylate (GelMA), 60% substitution",
+        "material_type": "macromonomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-SNAIL-MUCUS",
+        "name": "Snail mucus (SM)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-LAP",
+        "name": "Lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-DSPE-PEG-NH2",
+        "name": "DSPE-PEG-NH2",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-FOLIC-ACID",
+        "name": "Folic acid (FA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-FA-EVS",
+        "name": "FA-modified extracellular vesicles (FA-EVs)",
+        "material_type": "vesicle_conjugate",
+        "components": [
+          {
+            "ref": "MC-BMSC-EVS",
+            "role": "vesicle_core",
+            "amount": 1,
+            "unit": "mass ratio",
+            "basis": "DSPE-PEG-FA : EVs = 1:1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-BMSC-EVS",
+        "name": "BMSC-derived extracellular vesicles (EVs)",
+        "material_type": "natural_vesicle",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-SIRNA-FA-EVS-GS",
+        "name": "siRNA@FA-EVs/GS hydrogel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-GS-HYDROGEL",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "MC-SIRNA-EVS-GS",
+        "name": "siRNA@EVs/GS hydrogel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-GS-HYDROGEL",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-DSPE-PEG-FA-SYNTHESIS",
+        "name": "DSPE-PEG-FA conjugation",
+        "stage": "synthesis",
+        "description": "Activation of FA carboxyl group by pyridine/EDCI in DMSO, reaction with DSPE-PEG-NH2 overnight, rotary evaporation, dialysis (MWCO 3000 Da) and vacuum freeze-drying.",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "dissolve FA in DMSO and activate carboxy group with pyridine and EDCI, stir 2 h at room temperature"
+          },
+          {
+            "step": 2,
+            "operation": "add DSPE-PEG-NH2 dissolved in DMSO and stir overnight"
+          },
+          {
+            "step": 3,
+            "operation": "remove pyridine by rotary evaporation"
+          },
+          {
+            "step": 4,
+            "operation": "dialyze (MWCO = 3000 Da) against double-distilled water"
+          },
+          {
+            "step": 5,
+            "operation": "vacuum freeze-drying"
+          }
+        ],
+        "inputs": [
+          "MC-FOLIC-ACID",
+          "MC-DSPE-PEG-NH2"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-EV-EXTRACTION",
+        "name": "BMSC-derived EV isolation",
+        "stage": "synthesis",
+        "description": "Gradient ultracentrifugation of BMSC culture supernatant.",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "collect EV-free serum culture medium after 48 h"
+          },
+          {
+            "step": 2,
+            "operation": "centrifuge 300 × g 10 min; 2000 × g 20 min; 4 °C 10 000 × g 30 min"
+          },
+          {
+            "step": 3,
+            "operation": "ultracentrifuge supernatant at 100 000 × g for 70 min"
+          },
+          {
+            "step": 4,
+            "operation": "resuspend EV pellet in sterile PBS"
+          }
+        ],
+        "products": [
+          "MC-BMSC-EVS"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-GS-HYDROGEL-CURING",
+        "name": "GS hydrogel formation by UV curing",
+        "stage": "synthesis",
+        "description": "GelMA dissolved in PBS, SM added, LAP at 0.25%, UV curing at 405 nm, 30 mW cm^-2.",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "dissolve GelMA (60% substitution) in PBS"
+          },
+          {
+            "step": 2,
+            "operation": "add snail mucus (0/1/5/10% w/w) to GelMA solution"
+          },
+          {
+            "step": 3,
+            "operation": "add LAP to final concentration 0.25%"
+          },
+          {
+            "step": 4,
+            "operation": "UV curing at 405 nm, 30 mW cm^-2"
+          }
+        ],
+        "inputs": [
+          "MC-GELMA",
+          "MC-SNAIL-MUCUS",
+          "MC-LAP"
+        ],
+        "products": [
+          "MC-GS-HYDROGEL"
+        ],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PC-SIRNA-FA-EVS-GS-CURING",
+        "name": "siRNA@FA-EVs/GS hydrogel formation",
+        "stage": "synthesis",
+        "description": "siRNA@FA-EVs added into pre-hydrogel before UV light-curing.",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "add 20 µg siRNA@FA-EVs into 5 mL GS solution before UV curing"
+          },
+          {
+            "step": 2,
+            "operation": "UV irradiation to cure"
+          }
+        ],
+        "inputs": [
+          "MC-GS-HYDROGEL"
+        ],
+        "products": [
+          "MC-SIRNA-FA-EVS-GS"
+        ],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-DLS-SIZE-ZETA",
+        "name": "DLS particle size and zeta potential",
+        "technique": "dynamic light scattering",
+        "instrument": "Malvern Zetasizer Nano ZS90",
+        "parameters": {
+          "zeta_potential": "measured"
+        },
+        "sample_preparation": "EVs, FA-EVs and siRNA@FA-EVs dispersed in PBS",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-TEM-EV",
+        "name": "TEM imaging of EVs",
+        "technique": "transmission electron microscopy",
+        "instrument": "Talos F200X G2, Thermo Fisher, USA",
+        "sample_preparation": "EVs fixed in glutaraldehyde solution, negative staining with phosphotungstic acid on copper net",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR-DSPE-PEG-FA",
+        "name": "1H NMR of DSPE-PEG-FA",
+        "technique": "1H nuclear magnetic resonance",
+        "sample_preparation": "product dissolved in deuterated DMSO",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-WESTERN-BLOT",
+        "name": "Western blot",
+        "technique": "western blotting",
+        "parameters": {
+          "SDS-PAGE": "100 V constant voltage",
+          "transfer": "300 mA constant current to PVDF",
+          "blocking": "5% BSA",
+          "primary_antibody_incubation": "overnight at 4 °C"
+        },
+        "sample_preparation": "RIPA lysis, BCA quantification, 5X SDS loading buffer, boiled at 100 °C for 5 min",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-180-PEEL",
+        "name": "180° peeling adhesion resistance test",
+        "technique": "180° peel test",
+        "parameters": {
+          "overlapping_area": "20 mm × 10 mm",
+          "peeling_rate": "100 mm min^-1",
+          "substrate": "porcine skin"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "Rheological measurement",
+        "technique": "rheometry",
+        "instrument": "rheometer (TA Instruments, USA)",
+        "sample_preparation": "aged hydrogels fabricated by reciprocating sliding friction (ball-on-disk tribometer UMT-TriboLab, Teflon ball 8 mm, path 3 mm, 20 min, 1 N, 4 Hz)",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-COMPRESSION-CYCLIC",
+        "name": "Compression test",
+        "technique": "compression test",
+        "instrument": "Instron, USA",
+        "parameters": {
+          "specimen": "cylindrical d = 10 mm, h = 5 mm",
+          "maximum_strain": "50%",
+          "cycles": "100"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR spectroscopy",
+        "technique": "Fourier transform infrared spectroscopy",
+        "instrument": "Nicolet Avtar 360, USA",
+        "sample_preparation": "lyophilized GelMA, SM and GS ground into powders and mixed with KBr pellet",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-SEM-HYDROGEL",
+        "name": "SEM imaging of hydrogels",
+        "technique": "scanning electron microscopy",
+        "instrument": "Sirion 200, FEI, USA",
+        "sample_preparation": "freeze-dried hydrogels",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-RELEASE",
+        "name": "In vitro cumulative release test",
+        "technique": "fluorescence quantification of released EVs/siRNA",
+        "parameters": {
+          "medium": "20 mL PBS at 37 °C",
+          "time_points": "0, 6, 12, 24, 48, 72, 96, 120, 144, 168 h",
+          "replenishment": "1 mL supernatant removed, equal PBS replenished",
+          "FAM_siRNA_detection": "microplate reader at 488 nm"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cytocompatibility assay",
+        "technique": "CCK-8 assay",
+        "parameters": {
+          "absorbance": "450 nm"
+        },
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "TP-FLOW-CYTOMETRY",
+        "name": "Flow cytometry",
+        "technique": "flow cytometry",
+        "instrument": "CytoFLEX S (Beckman, Norway)",
+        "parameters": {
+          "cell_number": "1 × 10^5",
+          "antibody_labeling": "30 min"
+        },
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-RT-PCR",
+        "name": "Real-time PCR",
+        "technique": "real-time PCR",
+        "instrument": "ABI PRISM 7500 Sequence Detection System (Applied Biosystems Inc.)",
+        "parameters": {
+          "chemistry": "SYBR Green",
+          "normalization": "GAPDH",
+          "quantification": "2^-ΔΔCT"
+        },
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "TP-IHC-IF",
+        "name": "Immunohistochemical and immunofluorescence analysis",
+        "technique": "immunohistochemistry / immunofluorescence",
+        "instrument": "DMi8 fluorescence microscope (Leica Microsystems)",
+        "parameters": {
+          "permeabilization": "0.5% Triton X-100",
+          "blocking": "5% goat serum",
+          "primary_antibody": "overnight at 4 °C",
+          "secondary_antibody": "1 h at 37 °C",
+          "fields_of_view": "six random fields"
+        },
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "TP-HISTOLOGY-HE-MASSON",
+        "name": "H&E and Masson trichrome staining",
+        "technique": "histological staining",
+        "sample_preparation": "uterus segments fixed in 4% paraformaldehyde, dehydrated in gradient alcohol, embedded in paraffin",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "TP-RNA-SEQ",
+        "name": "RNA sequencing",
+        "technique": "RNA-seq",
+        "instrument": "Illumina sequencing platform (XuRan Biotechnology)",
+        "sample_preparation": "total RNA extraction from IUA tissues, ribosomal RNA removal, reverse transcription, cDNA library by PCR",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-EV-PARTICLE-SIZE",
+        "material": "MC-BMSC-EVS",
+        "process": "PC-EV-EXTRACTION",
+        "protocol": "TP-DLS-SIZE-ZETA",
+        "property": "particle_size",
+        "value": 208.4,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-FA-EV-PARTICLE-SIZE",
+        "material": "MC-FA-EVS",
+        "protocol": "TP-DLS-SIZE-ZETA",
+        "property": "particle_size",
+        "value": 220.3,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-EV-ZETA-POTENTIAL",
+        "material": "MC-BMSC-EVS",
+        "process": "PC-EV-EXTRACTION",
+        "protocol": "TP-DLS-SIZE-ZETA",
+        "property": "zeta_potential",
+        "value": 21.6,
+        "uncertainty": "± 2.50",
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-FA-EV-ZETA-POTENTIAL",
+        "material": "MC-FA-EVS",
+        "protocol": "TP-DLS-SIZE-ZETA",
+        "property": "zeta_potential",
+        "value": 22.7,
+        "uncertainty": "± 3.40",
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-STRENGTH-GS-0",
+        "material": "MC-GS-HYDROGEL",
+        "process": "PC-GS-HYDROGEL-CURING",
+        "property": "adhesive_strength",
+        "value": 3.31,
+        "uncertainty": "± 0.46",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "GelMA/SM-0%",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-STRENGTH-GS-1",
+        "material": "MC-GS-HYDROGEL",
+        "process": "PC-GS-HYDROGEL-CURING",
+        "property": "adhesive_strength",
+        "value": 14.86,
+        "uncertainty": "± 0.45",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "GelMA/SM-1%",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-STRENGTH-GS-5",
+        "material": "MC-GS-HYDROGEL",
+        "process": "PC-GS-HYDROGEL-CURING",
+        "property": "adhesive_strength",
+        "value": 16.69,
+        "uncertainty": "± 0.62",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "GelMA/SM-5%",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-STRENGTH-GS-10",
+        "material": "MC-GS-HYDROGEL",
+        "process": "PC-GS-HYDROGEL-CURING",
+        "property": "adhesive_strength",
+        "value": 8.1,
+        "uncertainty": "± 0.80",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "GelMA/SM-10%",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-PEEL-ENERGY-GS-5",
+        "material": "MC-GS-HYDROGEL",
+        "process": "PC-GS-HYDROGEL-CURING",
+        "protocol": "TP-180-PEEL",
+        "property": "peel_energy",
+        "value": 163.4,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "value_qualifier": "GelMA/SM-5%",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-CUMULATIVE-RELEASE-EVS",
+        "material": "MC-SIRNA-FA-EVS-GS",
+        "process": "PC-SIRNA-FA-EVS-GS-CURING",
+        "protocol": "TP-RELEASE",
+        "property": "cumulative_release",
+        "value": 86.07,
+        "uncertainty": "± 2.36",
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "Dio-labeled siRNA@FA-EVs over 10 days",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-ALPHA-SMA-POSITIVE-RATE",
+        "material": "MC-SIRNA-FA-EVS-GS",
+        "process": "PC-SIRNA-FA-EVS-GS-CURING",
+        "protocol": "TP-IHC-IF",
+        "property": "alpha_SMA_positive_cell_percentage",
+        "value": 13.74,
+        "uncertainty": "± 3.04",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-STAT1-M1-POLARIZATION",
+        "name": "STAT1 phosphorylation drives macrophage M1 polarization and pro-inflammatory cytokine release",
+        "driver": "STAT1 phosphorylation (pSTAT1) acting as positive transcription regulator of IL-1β and TNF-α downstream pathways",
+        "response_property": "macrophage M1 polarization and pro-inflammatory cytokine (IL-1β, TNF-α) release",
+        "direction": "increase",
+        "material_family": "macrophage-mediated inflammatory disease models (IUA tissue microenvironment); GelMA/snail mucus hydrogel-delivered STAT1-siRNA system",
+        "scope_features": "Observed in IUA after intrauterine injury; pSTAT1 localized mainly in M1 (CD86-labeled) rather than M2 (Arg1-labeled) macrophages; STAT1-siRNA delivery reverses the effect",
+        "mechanism_category": "author interpretation from multi-omics prediction and in vitro/in vivo correlation",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-STAT1-SIRNA-INHIBITION",
+        "name": "STAT1-siRNA delivery suppresses STAT1 phosphorylation and downstream M1 inflammatory cascade",
+        "driver": "intracellular delivery of STAT1-siRNA by FA-modified EVs into M1 macrophages, silencing STAT1 and inhibiting its phosphorylation",
+        "response_property": "M1 macrophage polarization, pro-inflammatory cytokine release, and downstream myofibroblast activation/collagen deposition",
+        "direction": "decrease",
+        "material_family": "GelMA/snail mucus (GS) adhesive hydrogel loaded with siRNA@FA-EVs applied to injured endometrium",
+        "scope_features": "Requires M1 macrophage targeting via folate receptor; effect observed in LPS-induced inflammatory microenvironment in vitro and in rat IUA model at day 3 and day 28; FA-EVs group stronger than unmodified siRNA@EVs",
+        "mechanism_category": "author-documented causal chain (gene therapy mechanism)",
+        "support_list": [
+          "PR-ALPHA-SMA-POSITIVE-RATE"
+        ],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-FA-TARGETING-UPTAKE",
+        "name": "Folic acid modification confers M1 macrophage targeting via folate receptor binding",
+        "driver": "specific binding of folic acid on DSPE-PEG-FA-modified EV membrane to folate receptor overexpressed on activated M1 macrophages",
+        "response_property": "macrophage subtype-selective cellular uptake of siRNA@FA-EVs",
+        "direction": "non-monotonic (selective increase in M1 versus M0/M2 subtypes)",
+        "material_family": "engineered extracellular vesicles (FA-EVs) in macrophage cultures",
+        "scope_features": "Folate receptor mainly distributed on membrane surface of M1 polarized macrophages; effect demonstrated comparing M1 vs M0 and M2 subtypes and versus unmodified EVs/Lipo 2000",
+        "mechanism_category": "author interpretation from receptor-ligand literature and uptake experiments",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-SM-ADHESION",
+        "name": "Snail mucus incorporation enhances hydrogel bio-adhesion through hydrogen and ionic bonding",
+        "driver": "abundant hydroxyl, amine and carbonyl groups in snail mucus forming hydrogen bonds and ionic interactions with tissue substrates within a 3D double network",
+        "response_property": "bio-adhesion of the hydrogel (adhesive strength and peel energy)",
+        "direction": "increase up to an optimum SM content, then decrease at higher SM content",
+        "material_family": "GelMA/snail mucus (GS) hybrid hydrogels with 0-10% w/w SM",
+        "scope_features": "Optimum at 5% w/w SM; higher SM (10%) reduces adhesion; evaluated on porcine skin in lap shear and 180° peel tests",
+        "mechanism_category": "author-proposed mechanism supported by FTIR chemical composition evidence and adhesion tests",
+        "support_list": [
+          "PR-ADHESIVE-STRENGTH-GS-0",
+          "PR-ADHESIVE-STRENGTH-GS-1",
+          "PR-ADHESIVE-STRENGTH-GS-5",
+          "PR-ADHESIVE-STRENGTH-GS-10",
+          "PR-PEEL-ENERGY-GS-5"
+        ],
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-M1-ESC-MYOFIBROBLAST",
+        "name": "M1 macrophage pro-inflammatory cytokines drive ESC-to-myofibroblast transformation and collagen deposition",
+        "driver": "pro-inflammatory cytokines (IL-1β and TNF-α) secreted by M1 macrophages in the injury-triggered inflammatory microenvironment",
+        "response_property": "transformation of endometrial stromal cells into myofibroblasts and extracellular matrix (Col III, FN1, α-SMA) deposition",
+        "direction": "increase",
+        "material_family": "endometrial stromal cells co-cultured with macrophage supernatant; rat IUA model",
+        "scope_features": "Observed in LPS-stimulated macrophage/ESC co-culture and in IUA tissue; suppressed when STAT1 phosphorylation is inhibited by siRNA@FA-EVs/GS",
+        "mechanism_category": "author-documented intercellular causal chain",
+        "support_list": [
+          "PR-ALPHA-SMA-POSITIVE-RATE"
+        ],
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-SIRNA-EV-CONTROLLED-RELEASE",
+        "name": "GelMA 3D network sustains EV/siRNA release from the hydrogel",
+        "driver": "porous crosslinked 3D hydrogel network encapsulating siRNA@FA-EVs formed by UV curing",
+        "response_property": "cumulative release of siRNA@FA-EVs/siRNA",
+        "direction": "burst release followed by sustained release",
+        "material_family": "GelMA/snail mucus hydrogels loaded with engineered EVs",
+        "scope_features": "Burst release in first 3 days followed by sustained release over subsequent 7 days in PBS at 37 °C",
+        "mechanism_category": "author interpretation of controlled-release behavior",
+        "support_list": [
+          "PR-CUMULATIVE-RELEASE-EVS"
+        ],
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      }
+    ]
+  }
+}

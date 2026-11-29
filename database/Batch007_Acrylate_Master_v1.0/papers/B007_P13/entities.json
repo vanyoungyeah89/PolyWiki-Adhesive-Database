@@ -1,0 +1,669 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PDMA-adhesive",
+        "name": "PDMA adhesive copolymer (poly(DMA-co-C18A-co-C12M))",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MON-DMA",
+            "role": "monomer",
+            "amount": 60,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-C18A",
+            "role": "monomer",
+            "amount": 25,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-C12M",
+            "role": "monomer",
+            "amount": 15,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-2959",
+            "role": "photoinitiator",
+            "amount": 1,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          }
+        ],
+        "notes": "Soluble linear copolymer polymerized without crosslinker; monomer feed molar ratio 60:25:15:1 (DMA:C18A:C12M:2959).",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MON-DMA",
+        "name": "N,N-dimethylacrylamide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MON-C18A",
+        "name": "n-octadecyl acrylate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MON-C12M",
+        "name": "lauryl methacrylate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MON-2959",
+        "name": "2-hydroxy-4'-(2-hydroxyethoxy)-2-methylpropiophenone",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-SIS-CB-sensing",
+        "name": "SIS/CB composite sensing layer",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-SIS",
+            "role": "matrix"
+          },
+          {
+            "ref": "ADD-CB",
+            "role": "conductor"
+          }
+        ],
+        "notes": "Carbon black nanosheets composited into electrospun SIS fiber network.",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-SIS",
+        "name": "styrene-isoprene block copolymer rubber (SIS)",
+        "material_type": "copolymer",
+        "notes": "Styrene-isoprene block copolymer rubber purchased from SINOPEC Baling Petrochemical; composition ratio not reported.",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "ADD-CB",
+        "name": "carbon black nanosheets",
+        "material_type": "small_molecule",
+        "notes": "Conductive carbon black nanosheets; concentration 0.02 g/ml in EA/DMF (1:1 volume).",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-PDSC",
+        "name": "PDSC E-skin (Janus bilayer fibrous patch)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-SIS-CB-sensing",
+            "role": "sensing_layer"
+          },
+          {
+            "ref": "MC-PDMA-adhesive",
+            "role": "adhesive_layer"
+          },
+          {
+            "ref": "COMP-CuNi-cloth",
+            "role": "electrode"
+          }
+        ],
+        "notes": "Janus two-layer fibrous E-skin; Cu-Ni cloth electrode sandwiched between sensing and adhesive layers.",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "COMP-CuNi-cloth",
+        "name": "Cu-Ni cloth electrode",
+        "material_type": "composite",
+        "notes": "Conductive cloth tape used as electrode.",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PDMA-polymerization",
+        "name": "UV photopolymerization of DMA/C18A/C12M",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MON-DMA",
+            "amount": 60,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-C18A",
+            "amount": 25,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-C12M",
+            "amount": 15,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          },
+          {
+            "ref": "MON-2959",
+            "amount": 1,
+            "unit": "mole_ratio",
+            "basis": "feed"
+          }
+        ],
+        "conditions": {
+          "wavelength_nm": 365,
+          "wavelength_unit": "nm",
+          "duration_h": 12,
+          "solvent": "ethyl acetate",
+          "concentration": "50% in volume"
+        },
+        "products": [
+          {
+            "ref": "MC-PDMA-adhesive"
+          }
+        ],
+        "ordered_operations": [
+          "mix monomers and photoinitiator in ethyl acetate",
+          "UV irradiation at 365 nm for 12 h"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-SIS-CB-electrospinning",
+        "name": "co-electrospinning of SIS and CB solutions",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-SIS",
+            "amount": 0.25,
+            "unit": "g/ml",
+            "basis": "solution_concentration"
+          },
+          {
+            "ref": "ADD-CB",
+            "amount": 0.02,
+            "unit": "g/ml",
+            "basis": "solution_concentration"
+          }
+        ],
+        "conditions": {
+          "SIS_voltage": "-2/13 kV",
+          "SIS_feed_rate": "4 ml/h",
+          "SIS_needle_distance_mm": 100,
+          "SIS_scan_rate": "20 mm/s",
+          "CB_voltage": "-5/10 kV",
+          "CB_feed_rate": "1 ml/h",
+          "CB_needle_distance_mm": 150,
+          "CB_scan_rate": "20 mm/s",
+          "needle": "14G",
+          "substrate": "silicone paper",
+          "solvent": "ethyl acetate (SIS); EA/DMF 1:1 (CB)"
+        },
+        "products": [
+          {
+            "ref": "MC-SIS-CB-sensing"
+          }
+        ],
+        "ordered_operations": [
+          "dissolve SIS in EA",
+          "disperse CB in EA/DMF 1:1",
+          "electrospin both solutions simultaneously onto silicone paper"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-SIS-CB-drying",
+        "name": "drying of SIS/CB film and electrode attachment",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-SIS-CB-sensing"
+          }
+        ],
+        "conditions": {
+          "temperature_C": 60,
+          "duration_h": 12
+        },
+        "products": [
+          {
+            "ref": "MC-SIS-CB-sensing"
+          }
+        ],
+        "ordered_operations": [
+          "dry in oven at 60 °C for 12 h",
+          "attach conductive cloth tape as electrode"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-PDMA-electrospinning",
+        "name": "electrospinning of PDMA adhesive layer onto SIS/CB",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-PDMA-adhesive"
+          },
+          {
+            "ref": "MC-SIS-CB-sensing"
+          }
+        ],
+        "conditions": {
+          "voltage": "-2/13 kV",
+          "feed_rate": "3 ml/h",
+          "needle_distance_mm": 150,
+          "scan_rate": "20 mm/s"
+        },
+        "products": [
+          {
+            "ref": "MC-PDSC"
+          }
+        ],
+        "ordered_operations": [
+          "electrospin PDMA solution on the SIS/CB layer"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-PDSC-drying",
+        "name": "drying of PDSC E-skin",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-PDSC"
+          }
+        ],
+        "conditions": {
+          "temperature_C": 50
+        },
+        "products": [
+          {
+            "ref": "MC-PDSC"
+          }
+        ],
+        "ordered_operations": [
+          "dry in oven at 50 °C"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-shear-adhesion",
+        "name": "Shear adhesion test",
+        "technique": "lap-shear adhesion test on universal testing machine",
+        "specimen": "20 mm × 10 mm PDMA adhesive layer sandwiched between two metal plates",
+        "conditions": {
+          "temperature_on_C": 22,
+          "temperature_off_C": 50,
+          "shearing_speed": "1 mm/s",
+          "load_cell_kN": 50,
+          "heater": "semiconductor heater at 50 °C"
+        },
+        "procedure": "Adhesive heated to 50 °C and pressed on metal plate; shear tested after cooling to RT (on) and at 50 °C (off).",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-peeling-adhesion",
+        "name": "Peeling adhesion test",
+        "technique": "peel adhesion test on universal testing machine",
+        "specimen": "10 mm × 120 mm strips of PDSC E-skin with aluminum foil on sensing layer and 3M medical tape, on PET film",
+        "conditions": {
+          "temperature_on_C": 22,
+          "temperature_off_C": 50,
+          "peeling_speed": "1 mm/s",
+          "load_cell_kN": 50,
+          "substrate": "PET film",
+          "heater": "electric heater"
+        },
+        "procedure": "PET heated to 50 °C; samples applied, then peeled after cooling to RT (on) and at 50 °C (off).",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-strain-sensing",
+        "name": "Resistance strain sensing test",
+        "technique": "tensile strain sensing with universal testing machine and multimeter",
+        "conditions": {
+          "strain_range_percent": "1-50",
+          "frequency_range_Hz": "0.008-0.5",
+          "durability_cycles": 2000,
+          "durability_strain_percent": 20
+        },
+        "procedure": "Different strains from 1% to 50% applied while recording relative resistance; frequencies 0.008-0.5 Hz for response speed; 2000 cycles at 20% strain for durability.",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-air-permeability",
+        "name": "Air permeability test",
+        "technique": "Air Permeability Tester (SDL International M021S)",
+        "conditions": {
+          "pressure_Pa": 125
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-water-permeability",
+        "name": "Water permeability test",
+        "technique": "water permeability per GB/T 12704.2-2009",
+        "specimen": "sample covering 100 ml beaker with ~50 ml water",
+        "conditions": {
+          "temperature_C": 20,
+          "RH_percent": 65,
+          "duration_h": 12
+        },
+        "procedure": "Device weighed as m0, placed in chamber ~20 °C/~65% RH for 12 h, weighed as m1; WP = (m0-m1)/(A×t).",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "DSC scan",
+        "technique": "DSC 8000, PerkinElmer",
+        "specimen": "PDSC E-skin patch",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-SAXS",
+        "name": "Small-angle X-ray scattering",
+        "technique": "X-ray Diffractometer (Rigaku SmartLab 9 kW)",
+        "specimen": "PDSC E-skin",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-water-contact-angle",
+        "name": "Water contact angle measurement",
+        "technique": "SDC-350, Dynetech",
+        "specimen": "sensor layer and adhesion layer surfaces",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-PDMA-adhesive",
+        "process": "PC-PDMA-electrospinning",
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 135.4,
+        "unit": "°",
+        "uncertainty": "± 1.5 °",
+        "value_type": "numerical",
+        "notes": "Contact angle of adhesion layer surface.",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-DSC",
+        "property": "melting_temperature",
+        "value": 37.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "notes": "Reported as ≈; C18A component melting.",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-002",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-DSC",
+        "property": "crystallization_temperature",
+        "value": 17.0,
+        "unit": "°C",
+        "value_type": "numerical",
+        "notes": "Reported as ≈; C18A component crystallization.",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-003",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-SAXS",
+        "property": "lattice_spacing",
+        "value": 5.3,
+        "unit": "nm",
+        "value_type": "numerical",
+        "notes": "Reported as ≈; derived lattice spacing of C18A side chain crystals.",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-004",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDMA-adhesive",
+        "process": "PC-PDMA-electrospinning",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 520.9,
+        "unit": "kPa",
+        "uncertainty": "± 37.9 kPa",
+        "value_type": "numerical",
+        "notes": "On steel substrate at RT (22 °C).",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-PDMA-adhesive",
+        "process": "PC-PDMA-electrospinning",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 100,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Approximate (≈) value at 50 °C, switch-off state.",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-006",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-peeling-adhesion",
+        "property": "peeling_adhesion_strength",
+        "value": 700,
+        "unit": "N/m",
+        "value_type": "numerical",
+        "notes": "Approximate (≈) value at RT on PET.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-peeling-adhesion",
+        "property": "peeling_adhesion_strength",
+        "value": 85,
+        "unit": "N m^−1",
+        "value_type": "numerical",
+        "notes": "Approximate (≈) value at 50 °C, switch-off state.",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-008",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-strain-sensing",
+        "property": "tensile_strength",
+        "value": 2000,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Approximate (≈) value.",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-009",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-strain-sensing",
+        "property": "elongation_at_break",
+        "value": 300,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Approximate (≈) value.",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-010",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 4.53,
+        "value_type": "numerical",
+        "notes": "Gauge factor in linear strain range 1-40%.",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-strain-sensing",
+        "property": "response_time",
+        "value": 160,
+        "unit": "ms",
+        "value_type": "numerical",
+        "notes": "Upper bound (less than 160 ms).",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-012",
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-air-permeability",
+        "property": "air_permeability",
+        "value": 173.3,
+        "unit": "mm s^−1",
+        "uncertainty": "± 8.3 mm s^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-water-permeability",
+        "property": "water_permeability",
+        "value": 965.0,
+        "unit": "g/m^2▪24 h",
+        "uncertainty": "± 153.9 g/m^2▪24 h",
+        "value_type": "numerical",
+        "notes": "Sensing layer on top orientation.",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-PDSC",
+        "process": "PC-PDSC-drying",
+        "protocol": "TP-water-permeability",
+        "property": "water_permeability",
+        "value": 815.2,
+        "unit": "g/m^2▪24 h",
+        "uncertainty": "± 132.9 g/m^2▪24 h",
+        "value_type": "numerical",
+        "notes": "Adhesive layer on top orientation.",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-015"
+      }
+    ],
+    "MechanismEvidence": []
+  }
+}
