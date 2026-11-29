@@ -132,6 +132,54 @@ class TestGates2And3ReadOnlyQualityGate(unittest.TestCase):
             self.assertEqual(hashlib.sha256(ent_p.read_bytes()).hexdigest(), h_ent_before)
             self.assertEqual(hashlib.sha256(ev_p.read_bytes()).hexdigest(), h_ev_before)
 
+    def test_inprocess_official_text_evidence_validator_catches_evidence_only_errors(self):
+        official_repo = REPO_ROOT.parent / "PolyWiki-Extraction-Skill_official"
+        if not (official_repo / "scripts" / "validate_text_evidence.py").exists():
+            self.skipTest("Official PolyWiki-Extraction-Skill_official repo not present")
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            pdir = tmp / "papers" / "P_EV_ONLY"
+            md_dir = tmp / "mds" / "P_EV_ONLY"
+            pdir.mkdir(parents=True)
+            md_dir.mkdir(parents=True)
+            report_dir = tmp / "gate_report"
+
+            md_path = md_dir / "P_EV_ONLY.md"
+            md_path.write_text("# Test Paper\n\nAdhesive A showed lap shear strength of 5.2 MPa.\n", encoding="utf-8")
+
+            # Structurally valid entities.json (0 structural errors), but EV-1 has a non-verbatim excerpt.
+            ent = {
+                "schema": "polywiki.five_entities.v0.8.1",
+                "source_doi": "10.1000/test-ev-only",
+                "entities": {
+                    "MaterialComposition": [{"id": "MC-1", "name": "Adhesive A", "material_type": "adhesive", "evidence_refs": ["EV-1"]}],
+                    "ProcessCondition": [],
+                    "TestProtocol": [],
+                    "PropertyRecord": [],
+                    "MechanismEvidence": [],
+                },
+            }
+            evs = [
+                {
+                    "evidence_id": "EV-1",
+                    "source_file": "P_EV_ONLY.md",
+                    "source_kind": "body_text",
+                    "source_loc": "Results",
+                    "source_excerpt": "This fabricated sentence is NOT in the markdown source.",
+                }
+            ]
+            (pdir / "entities.json").write_text(json.dumps(ent, ensure_ascii=False), encoding="utf-8")
+            (pdir / "evidence.jsonl").write_text(json.dumps(evs[0], ensure_ascii=False) + "\n", encoding="utf-8")
+
+            summary = gate23.run_batch_gate(
+                tmp / "papers", report_dir, official_repo=official_repo, md_root=tmp / "mds"
+            )
+            self.assertNotIn("CHECK6_OFFICIAL_VALIDATOR", summary["by_check"])
+            self.assertEqual(summary["by_check"].get("CHECK6_TEXT_EVIDENCE_VALIDATOR"), 1)
+            detail = json.loads((report_dir / "GATE_FINDINGS_DETAIL.json").read_text(encoding="utf-8"))
+            te_finding = [f for f in detail["findings"] if f["check"] == "CHECK6_TEXT_EVIDENCE_VALIDATOR"][0]
+            self.assertIn("TEXT_EXCERPT_NOT_IN_INPUT", te_finding["detail"])
+
 
 class TestGate4ControlledApplier(unittest.TestCase):
     def test_refuses_inplace_and_applies_only_approved_decisions(self):

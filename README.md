@@ -12,14 +12,15 @@ Structured five-entity scientific database for polymer adhesives built strictly 
 | :--- | :---: | :--- | :--- |
 | `database/Batch002_Top3_Master_v1.0/` | 3 | 3 CAS 1区 Top (*Green Chem.*) | `SPOT_CHECKED_OWNER_ARCHIVED` |
 | `database/Batch003_Q1Q2_18_Master_v1.0/` | 18 | 12 CAS 1区 Top + 6 CAS 2区 | 4 `OWNER_21_ITEM_SELF_REVIEWED_V1_1` + 14 `OWNER_ARCHIVED` |
-| `database/Batch004_Top60_Master_v1.2/` | 60 | 60 CAS 1区 Top + JCR Q1 (5 directions × 12) | **Latest Active** (`OWNER_TARGETED_REMEDIATED_PROVISIONAL`, Round-4 Plan 1+ clean) |
-| `database/Batch004_Top60_Master_v1.0/` | 60 | Frozen historical baseline | Frozen baseline (`3B782E66...`; Round-2 `v1.1` archived at tag `archive/batch004-v1.1-round2`) |
+| `database/Batch004_Top60_Master_v1.2/` | 60 | 60 CAS 1区 Top + JCR Q1 (5 directions × 12) | **Final Active** (`OWNER_TARGETED_REMEDIATED_PROVISIONAL`, Round-4 Plan 1+ clean; earlier `v1.0` preserved in git history) |
 
-## Key Engineering & Skill Governance Assets
+## Key Engineering & Quality-Gate Assets
 
-- **Unified 81-Paper Indexes**: `database/ALL_81_PAPERS_MASTER_INDEX.csv` & `database/ALL_81_ENTITIES_UNIFIED_INDEX.csv` (includes explicit `scientific_review_tier` column)
-- **Deterministic Audit Library & Regression Suite**: `scripts/round2_fidelity_audit_lib.py` & `tests/test_batch004_round2_remediation.py` (`17/17 OK`)
-- **Adhesive Skill Clarification Proposals** (never overwriting upstream `main`):
-  - rev.2 (frozen): `skill/proposed/SKILL.md`, `skill/proposed/SKILL_PATCH.diff`
-  - rev.3.1 (latest): `skill/proposed/SKILL_rev3.md`, `skill/proposed/SKILL_PATCH_rev3.diff`, `docs/SKILL_REV3_BATCH004_AUDIT.md`
-- **Owner Review Trail**: `review_materials/Batch004_Round3_Owner_Review/`
+- **Strict Upstream Skill Lock**: `UPSTREAM_SKILL_LOCK.md` & `skill/upstream/UPSTREAM_REFERENCE.md` — strictly follows unmodified official `PolyWiki-Extraction-Skill` (`v1.0-rc2`, Commit `a5852ab`) with no custom prompt/rule overrides.
+- **Unified 81-Paper Indexes**: `database/ALL_81_PAPERS_MASTER_INDEX.csv` & `database/ALL_81_ENTITIES_UNIFIED_INDEX.csv` (includes explicit `scientific_review_tier` column).
+- **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `21/21 OK`):
+  - `scripts/pmc_xml_to_clean_md.py` — Gate 1 clean text-only XML-to-Markdown converter
+  - `scripts/readonly_quality_gate.py` — Gates 2 & 3 strictly read-only 6-check anti-contamination gate (with in-process official `validate_text_evidence()` parity)
+  - `scripts/apply_owner_decisions.py` — Gate 4 controlled non-destructive Owner decision applier
+  - `scripts/round2_fidelity_audit_lib.py` — deterministic numeric/unit/stage fidelity audit library
+- **Owner Review Trail & Experience Notes**: `review_materials/Batch004_Round3_Owner_Review/`, `docs/BATCH003_EXTRACTION_EXPERIENCE_2026-11-27.md`, `docs/SKILL_REV3_BATCH004_AUDIT.md`

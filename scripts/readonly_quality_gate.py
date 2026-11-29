@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
 import math
 import os
@@ -32,6 +33,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
+
+_OFFICIAL_TE_VALIDATOR_CACHE: dict[Path, Any] = {}
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -61,15 +64,44 @@ PRIVACY_PATTERNS = [
 ]
 
 
-def _load_ev_map(ev_path: Path) -> dict[str, dict[str, Any]]:
-    res: dict[str, dict[str, Any]] = {}
+def _load_ev_list(ev_path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
     if not ev_path.exists():
-        return res
+        return rows
     for ln in ev_path.read_text(encoding="utf-8").splitlines():
         if ln.strip():
-            o = json.loads(ln)
-            res[o.get("evidence_id") or o.get("id")] = o
+            rows.append(json.loads(ln))
+    return rows
+
+
+def _load_ev_map(ev_path: Path) -> dict[str, dict[str, Any]]:
+    res: dict[str, dict[str, Any]] = {}
+    for o in _load_ev_list(ev_path):
+        res[o.get("evidence_id") or o.get("id")] = o
     return res
+
+
+def _load_official_text_evidence_validator(official_repo: Path):
+    """Load official validate_text_evidence() in-process without writing __pycache__."""
+    resolved = official_repo.resolve()
+    if resolved in _OFFICIAL_TE_VALIDATOR_CACHE:
+        return _OFFICIAL_TE_VALIDATOR_CACHE[resolved]
+    mod_path = resolved / "scripts" / "validate_text_evidence.py"
+    if not mod_path.exists():
+        raise FileNotFoundError(f"Official validate_text_evidence.py not found: {mod_path}")
+    prev_dont_write = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec = importlib.util.spec_from_file_location("_official_validate_text_evidence", mod_path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot create module spec for {mod_path}")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        fn = getattr(mod, "validate_text_evidence")
+    finally:
+        sys.dont_write_bytecode = prev_dont_write
+    _OFFICIAL_TE_VALIDATOR_CACHE[resolved] = fn
+    return fn
 
 
 def _detect_midpoint(target_f: float, text: str) -> tuple[float, float] | None:
@@ -287,18 +319,29 @@ def audit_single_paper_readonly(
                 "target": "entities.json", "detail": f"validate_current.py failed: rc={vres.returncode}, structural_errors={v_errs}",
             })
         if md_file is not None and md_file.exists() and ev_path.exists():
-            teres = subprocess.run(
-                [sys.executable, str(official_repo / "scripts" / "validate_text_evidence.py"), str(ent_path), str(ev_path), str(md_file)],
-                env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
-            )
-            te_errs = 0
-            if teres.stdout.strip().startswith("{"):
-                tj = json.loads(teres.stdout)
-                te_errs = tj.get("error_count", len(tj.get("errors", [])))
-            if teres.returncode != 0 or te_errs != 0:
+            try:
+                validate_te_fn = _load_official_text_evidence_validator(official_repo)
+                ev_list = _load_ev_list(ev_path)
+                source_evidence = {md_file.name: md_file.read_text(encoding="utf-8")}
+                te_issues = validate_te_fn(ent, ev_list, source_evidence)
+                te_errors = [x for x in te_issues if x.get("severity") == "error"]
+                if te_errors:
+                    code_counts = Counter(x.get("code", "UNKNOWN") for x in te_errors)
+                    code_summary = ", ".join(f"{k}: {v}" for k, v in code_counts.most_common(5))
+                    findings.append({
+                        "paper_id": pid,
+                        "check": "CHECK6_TEXT_EVIDENCE_VALIDATOR",
+                        "severity": "ERROR",
+                        "target": "evidence.jsonl",
+                        "detail": f"validate_text_evidence failed: errors={len(te_errors)} ({code_summary})",
+                    })
+            except Exception as exc:
                 findings.append({
-                    "paper_id": pid, "check": "CHECK6_TEXT_EVIDENCE_VALIDATOR", "severity": "ERROR",
-                    "target": "evidence.jsonl", "detail": f"validate_text_evidence.py failed: rc={teres.returncode}, errors={te_errs}",
+                    "paper_id": pid,
+                    "check": "CHECK6_TEXT_EVIDENCE_VALIDATOR",
+                    "severity": "ERROR",
+                    "target": "evidence.jsonl",
+                    "detail": f"validate_text_evidence raised {type(exc).__name__}: {exc}",
                 })
 
     return findings
