@@ -1,0 +1,908 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-CECT",
+        "name": "carboxyethyl chitin (CECT)",
+        "material_type": "natural_derivative",
+        "components": [
+          {
+            "ref": "MC-chitin",
+            "role": "backbone_feedstock"
+          },
+          {
+            "ref": "MC-acrylamide",
+            "role": "carboxyethyl_grafting_reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-chitin",
+        "name": "chitin",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-acrylamide",
+        "name": "acrylamide (AAm)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PAAm",
+        "name": "polyacrylamide (PAAm)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC-acrylamide",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-CTA-C11T4A20",
+        "name": "C_11T_4A_20 carboxyethyl chitin/polyacrylamide hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PAAm",
+            "role": "main_network"
+          },
+          {
+            "ref": "MC-CECT",
+            "role": "rigid_skeleton_physical_crosslinker",
+            "amount": 4.0,
+            "unit": "wt%",
+            "basis": "pre-polymerization solution"
+          },
+          {
+            "ref": "MC-acrylamide",
+            "role": "monomer_feed",
+            "amount": 20,
+            "unit": "wt%",
+            "basis": "pre-polymerization solution"
+          },
+          {
+            "ref": "MC-MBAA",
+            "role": "chemical_crosslinker",
+            "amount": 0.05,
+            "unit": "wt%",
+            "basis": "AAm"
+          },
+          {
+            "ref": "MC-APS",
+            "role": "initiator",
+            "amount": 2.0,
+            "unit": "wt%",
+            "basis": "AAm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-MBAA",
+        "name": "N,N'-methylenebis(acrylamide) (MBAA)",
+        "material_type": "crosslinker",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-APS",
+        "name": "ammonium persulfate (APS)",
+        "material_type": "initiator",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-chitin-purification",
+        "stage": "preparation_of_raw_material",
+        "operations": [
+          "NaOH treatment",
+          "filtration and water wash",
+          "HCl treatment",
+          "filtration and rinse",
+          "NaOH treatment",
+          "H2O2 treatment",
+          "water wash",
+          "vacuum drying"
+        ],
+        "inputs": [
+          "MC-chitin"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-CECT-synthesis",
+        "stage": "synthesis",
+        "operations": [
+          "dissolution of chitin in KOH/urea at -20 C",
+          "centrifugation",
+          "dropwise acrylamide addition at 15 C",
+          "reaction 15 C 12 h",
+          "HCl neutralization",
+          "dialysis",
+          "freeze-drying to CMCT",
+          "NaOH hydrolysis 12 h",
+          "HCl neutralization",
+          "dialysis",
+          "freeze-drying to CECT"
+        ],
+        "inputs": [
+          "MC-chitin",
+          "MC-acrylamide"
+        ],
+        "products": [
+          "MC-CECT"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-CTA-hydrogel-polymerization",
+        "stage": "synthesis",
+        "operations": [
+          "mixing CECT-11, AAm, MBAA, APS in water 1 h",
+          "pouring into glass mold",
+          "heating at 60 C for 3 h"
+        ],
+        "inputs": [
+          "MC-CECT",
+          "MC-acrylamide",
+          "MC-MBAA",
+          "MC-APS"
+        ],
+        "products": [
+          "MC-CTA-C11T4A20"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-CTA-TENG-assembly",
+        "stage": "processing",
+        "operations": [
+          "sandwiching hydrogel electrode between two VHB films",
+          "attaching Ag foil as electric connector"
+        ],
+        "inputs": [
+          "MC-CTA-C11T4A20"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-electronic-skin-array",
+        "stage": "processing",
+        "operations": [
+          "assembling 10x10 pixel array of C_11T_4A_15 press sensor units in VHB encapsulate layer",
+          "printing silver paste electrodes on polyimide substrates"
+        ],
+        "inputs": [
+          "MC-CTA-C11T4A20"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-tensile-test",
+        "method": "tensile stress-strain test",
+        "specimen": "CTA hydrogel samples",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-compression-test",
+        "method": "compressive stress-strain test",
+        "specimen": "CTA hydrogel samples",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-cyclic-tensile-test",
+        "method": "cyclic tensile loading-unloading test",
+        "specimen": "C_11T_4A_20 hydrogel",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-cyclic-compression-test",
+        "method": "cyclic compressive loading-unloading test",
+        "specimen": "C_11T_4A_15 hydrogel",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-lap-shear-adhesion",
+        "method": "lap shear adhesion test",
+        "specimen": "C_11T_4A_20 hydrogel sandwiched between substrates",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-equilibrium-swelling",
+        "method": "equilibrium swelling ratio measurement in distilled water",
+        "specimen": "CTA hydrogel samples",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-EIS-conductivity",
+        "method": "electrochemical impedance spectroscopy (EIS)",
+        "specimen": "CTA hydrogel samples",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-strain-sensor-test",
+        "method": "relative resistance measurement versus tensile strain",
+        "specimen": "C_11T_4A_20 hydrogel-based sensor",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-pressure-sensor-test",
+        "method": "relative capacitance measurement versus applied pressure",
+        "specimen": "C_11T_4A_15 hydrogel-based sensor",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-TENG-electrical-output",
+        "instrument": "Keithley electrometer 6514; linear motor (P01_37X120_C_C1100, LinMot)",
+        "method": "open-circuit voltage, short-circuit charge and current measurement under periodic vertical pressing",
+        "specimen": "CTA-TENG (20 x 30 mm^2)",
+        "conditions": "1 Hz contact-separation",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-transmittance",
+        "method": "optical transmittance measurement in visible wavelength range 400-900 nm",
+        "specimen": "CTA hydrogel, thickness 2 mm",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "method": "FT-IR spectroscopy",
+        "specimen": "C_0T_0A_20 and C_11T_4A_20 hydrogels",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "method": "X-ray photoelectron spectroscopy (XPS)",
+        "specimen": "C_0T_0A_20 and C_11T_4A_20 hydrogels",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-Raman-mapping",
+        "method": "3D Raman spectroscopic imaging with multivariate curve resolution (MCR)",
+        "specimen": "C_11T_4A_20 hydrogel",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "method": "scanning electron microscopy (SEM)",
+        "specimen": "CTA hydrogels",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-viscosity",
+        "method": "viscosity versus shear rate measurement",
+        "specimen": "C_11T_4A_0, C_0T_0A_20 and C_11T_4A_20 mixtures",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR",
+        "method": "1H NMR spectroscopy in D2O",
+        "specimen": "CECT",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-CTA-strain-max",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "maximum_tensile_strain",
+        "value": 1585.77,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-CTA-strain-min",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "maximum_tensile_strain",
+        "value": 1157.73,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-CTA-tensile-stress-min",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "maximum_tensile_stress",
+        "value": 186.41,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-CTA-tensile-stress-max",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "maximum_tensile_stress",
+        "value": 213.93,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-CTA-toughness-min",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "toughness",
+        "value": 739.7,
+        "unit": "kJ m^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-CTA-toughness-max",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-tensile-test",
+        "property": "toughness",
+        "value": 1299.71,
+        "unit": "kJ m^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-CTA-compressive-stress-min",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-compression-test",
+        "property": "maximum_compressive_stress",
+        "value": 0.38,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-CTA-compressive-stress-max",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-compression-test",
+        "property": "maximum_compressive_stress",
+        "value": 3.32,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-CTA-conductivity-min",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-EIS-conductivity",
+        "property": "ionic_conductivity",
+        "value": 0.38,
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-CTA-conductivity-max",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-EIS-conductivity",
+        "property": "ionic_conductivity",
+        "value": 0.62,
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-CTA-transmittance",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-transmittance",
+        "property": "transmittance_at_550_nm",
+        "value": 92.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-CTA-GF-low",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-strain-sensor-test",
+        "property": "gauge_factor",
+        "value": 4.69,
+        "unit": "",
+        "value_type": "numerical",
+        "source_range": "0–300% strain",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-CTA-GF-mid",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-strain-sensor-test",
+        "property": "gauge_factor",
+        "value": 13.24,
+        "unit": "",
+        "value_type": "numerical",
+        "source_range": "300–700% strain",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-CTA-GF-high",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-strain-sensor-test",
+        "property": "gauge_factor",
+        "value": 18.54,
+        "unit": "",
+        "value_type": "numerical",
+        "source_range": "700–1248% strain",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-CTA-response-time",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-strain-sensor-test",
+        "property": "response_time",
+        "value": 61,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-CTA-recovery-time",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-strain-sensor-test",
+        "property": "recovery_time",
+        "value": 89,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-CTA-pressure-sensitivity-S1",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-pressure-sensor-test",
+        "property": "pressure_sensitivity",
+        "value": 0.27,
+        "unit": "kPa^-1",
+        "value_type": "numerical",
+        "source_range": "0–47 kPa",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-CTA-pressure-sensitivity-S2",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-pressure-sensor-test",
+        "property": "pressure_sensitivity",
+        "value": 0.13,
+        "unit": "kPa^-1",
+        "value_type": "numerical",
+        "source_range": "47–180 kPa",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-CTA-pressure-sensitivity-S3",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-pressure-sensor-test",
+        "property": "pressure_sensitivity",
+        "value": 0.06,
+        "unit": "kPa^-1",
+        "value_type": "numerical",
+        "source_range": "180–600 kPa",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-CTA-adhesion-glass",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-lap-shear-adhesion",
+        "property": "adhesion_strength",
+        "value": 86.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_substrate": "glass",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-CTA-adhesion-wood",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-lap-shear-adhesion",
+        "property": "adhesion_strength",
+        "value": 75.2,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_substrate": "wood",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-CTA-adhesion-plastic",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-lap-shear-adhesion",
+        "property": "adhesion_strength",
+        "value": 115.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_substrate": "plastic",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-CTA-adhesion-pigskin",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-lap-shear-adhesion",
+        "property": "adhesion_strength",
+        "value": 113.2,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_substrate": "pigskin",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-CTA-adhesion-Al",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-hydrogel-polymerization",
+        "protocol": "TP-lap-shear-adhesion",
+        "property": "adhesion_strength",
+        "value": 124.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_substrate": "Al",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-CTA-TENG-VOC",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-TENG-assembly",
+        "protocol": "TP-TENG-electrical-output",
+        "property": "open_circuit_voltage",
+        "value": 158,
+        "unit": "V",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-CTA-TENG-QSC",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-TENG-assembly",
+        "protocol": "TP-TENG-electrical-output",
+        "property": "short_circuit_charge",
+        "value": 52,
+        "unit": "nC",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-CTA-TENG-ISC",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-TENG-assembly",
+        "protocol": "TP-TENG-electrical-output",
+        "property": "short_circuit_current",
+        "value": 1.2,
+        "unit": "μA",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-CTA-TENG-Pmax",
+        "material": "MC-CTA-C11T4A20",
+        "process": "PC-CTA-TENG-assembly",
+        "protocol": "TP-TENG-electrical-output",
+        "property": "maximum_output_power_density",
+        "value": 1.17,
+        "unit": "W m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-noncovalent-crosslinking-mechanical",
+        "driver": "abundant noncovalent interactions (hydrogen bonds and hydrophobic interactions) forming a densely noncovalent crosslinked network between CECT and PAAm",
+        "response_property": "mechanical strength and toughness (tensile stress, tensile strain, toughness, compressive stress)",
+        "direction": "increase",
+        "material_family": "carboxyethyl chitin/polyacrylamide (CTA) physical hydrogels",
+        "scope_features": "attributed to formation of a densely noncovalent network; enhanced by increased CECT and AAm leading to enhanced noncovalent crosslinking interaction and dense hydrogel network",
+        "mechanism_category": "author explanation (empirical)",
+        "support_list": [
+          "PR-CTA-tensile-stress-max",
+          "PR-CTA-toughness-max",
+          "PR-CTA-compressive-stress-max"
+        ],
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "ME-CECT-physical-crosslinker-network",
+        "driver": "CECT acting as rigid skeleton supplying physical crosslinking junctions (noncovalent crosslinking sites)",
+        "response_property": "crosslinking density and mechanical damage resistance",
+        "direction": "increase",
+        "material_family": "CECT/PAAm hydrogels",
+        "scope_features": "CECT participation narrows pore distribution and increases crosslinking density versus PAAm-only hydrogel",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "ME-hydrogen-bonding-CECT-PAAm",
+        "driver": "hydrogen bonding between hydroxyl/amino/carboxyl groups of CECT and amino groups of PAAm (-C=O...H-O- and -C=O...H-N-)",
+        "response_property": "noncovalent crosslinking interaction within the hydrogel network",
+        "direction": "increase",
+        "material_family": "CECT/PAAm hydrogels",
+        "scope_features": "evidenced by red-shift of amide absorption band and broadening/shifting of N-H stretching peaks and XPS binding-energy shifts after CECT addition",
+        "mechanism_category": "author interpretation of spectroscopic observations",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "ME-energy-dissipation-noncovalent",
+        "driver": "partial breaking of abundant noncovalent interactions (hydrogen bonding and hydrophobic interactions) in the hydrogel under deformation",
+        "response_property": "hysteresis, energy dissipation and residual strain in loading-unloading cycles",
+        "direction": "increase",
+        "material_family": "CTA hydrogels with noncovalent interactions",
+        "scope_features": "dissipated energy increases with strain; phenomenon commonly observed in gels with noncovalent interactions",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-self-recovery-reversible-noncovalent",
+        "driver": "reversible noncovalent interaction between CECT and PAAm chains",
+        "response_property": "self-recovery of dissipated energy and maximum stress after stretching",
+        "direction": "increase",
+        "material_family": "CTA hydrogels",
+        "scope_features": "mechanism similar to ionic hydrogels due to reversible interaction within the network; recovery increases with time interval",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "ME-fatigue-resistance-network-reconstruction",
+        "driver": "reconstruction of damaged network during tensile cycles",
+        "response_property": "fatigue resistance (overlapping cyclic loading-unloading curves, constant dissipation energy after third lap)",
+        "direction": "increase",
+        "material_family": "CTA hydrogels",
+        "scope_features": "observed in consecutive tensile tests without resting interval",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "ME-unbroken-noncovalent-compressive-recovery",
+        "driver": "unbroken noncovalent interaction driving the network back to the unpressed state",
+        "response_property": "compressive shape recovery after unloading",
+        "direction": "increase",
+        "material_family": "CTA hydrogels",
+        "scope_features": "at 50% compressive strain a 25-min rest interval resulted in 87% recovery",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-adhesion-functional-group-interactions",
+        "driver": "interaction of hydrogel functional groups (hydroxyl, amino, carboxyl) with substrate surfaces forming hydrogen bonding and metal coordination",
+        "response_property": "self-adhesive strength on various substrates",
+        "direction": "increase",
+        "material_family": "CTA hydrogels on hydrophilic and hydrophobic substrates",
+        "scope_features": "applicable to substrates bearing hydroxyl groups/oxygen atoms and skin; universal adhesion to both hydrophilic and hydrophobic surfaces",
+        "mechanism_category": "author explanation (empirical)",
+        "support_list": [
+          "PR-CTA-adhesion-glass",
+          "PR-CTA-adhesion-wood",
+          "PR-CTA-adhesion-Al"
+        ],
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-adhesion-reusability-reversible-bonds",
+        "driver": "reversible hydrogen bonds and complexation interactions between exposed hydroxyl/amino/carboxyl groups and substrate surface",
+        "response_property": "repeatable adhesive ability after detachment-reattachment cycles",
+        "direction": "increase",
+        "material_family": "CTA hydrogels",
+        "scope_features": "42-83% of original adhesive strength retained after five detachment-reattachment cycles",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-strain-resistance-effect",
+        "driver": "variation in 3D network structure for electron transport and change of porous microstructure for ion conduction during deformation (decrease in cross-sectional area, changed ion concentration per unit volume)",
+        "response_property": "relative resistance change (Delta R/R0) with tensile strain",
+        "direction": "increase",
+        "material_family": "CTA hydrogel-based strain sensors",
+        "scope_features": "monotonic increase over whole stretching process; split into three linear response sections with increasing gauge factor",
+        "mechanism_category": "author explanation (empirical)",
+        "support_list": [
+          "PR-CTA-GF-low",
+          "PR-CTA-GF-mid",
+          "PR-CTA-GF-high"
+        ],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-TENG-stretched-output-surface-area",
+        "driver": "increase in the surface area of the VHB layer and thus the contacting area for electrification at stretched states",
+        "response_property": "open-circuit voltage and short-circuit charge of the CTA-TENG",
+        "direction": "increase",
+        "material_family": "CTA hydrogel-based single-electrode TENG",
+        "scope_features": "output continuously improved with uniaxial stretch (lambda = 3 and 9); Q_SC follows similar trend with increasing contacting area",
+        "mechanism_category": "author explanation (empirical)",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-TENG-working-principle",
+        "driver": "coupling between triboelectrification and electrostatic induction: contact electrification at latex/VHB interface, separation inducing ion movement in hydrogel and electrical double-layer formation with transient charge transfer",
+        "response_property": "generation of alternating electrical output (voltage/current) in CTA-TENG",
+        "direction": "non-monotonic (reverses direction between contact and separation)",
+        "material_family": "CTA hydrogel-based single-electrode TENG",
+        "scope_features": "single-electrode mode; electrical signal generated during contact-separation motion via external circuit",
+        "mechanism_category": "author explanation of device working principle",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-conductivity-ionic-KOH-NaOH",
+        "driver": "KOH and NaOH employed in preparing CECT to introduce ionic conductive behavior (Na and K uniformly dispersed)",
+        "response_property": "ionic conductivity of CTA hydrogels",
+        "direction": "increase",
+        "material_family": "CTA hydrogels",
+        "scope_features": "Na and K elements uniformly dispersed in CTA system per EDS mapping",
+        "mechanism_category": "author explanation (empirical)",
+        "support_list": [
+          "PR-CTA-conductivity-min",
+          "PR-CTA-conductivity-max"
+        ],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      }
+    ]
+  }
+}

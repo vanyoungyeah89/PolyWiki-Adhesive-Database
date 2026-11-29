@@ -1,0 +1,507 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PAMAM-G5",
+        "material_type": "dendrimer",
+        "name": "PAMAM dendrimer, generation 5",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-aryl-diazirine",
+        "material_type": "small_molecule",
+        "name": "3-[4-(bromomethyl)phenyl]-3-(trifluoromethyl)-diazirine (aryl-diazirine)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PAMAM-g-diazirine",
+        "material_type": "graft_copolymer",
+        "name": "PAMAM-g-diazirine conjugate",
+        "components": [
+          {
+            "ref": "MC-PAMAM-G5",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-aryl-diazirine",
+            "role": "grafted_side_group"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PAMAM-g-diazirine-5",
+        "material_type": "graft_copolymer",
+        "name": "PAMAM-g-diazirine, 5% conjugation",
+        "components": [
+          {
+            "ref": "MC-PAMAM-g-diazirine",
+            "amount": 5,
+            "unit": "mol%",
+            "basis": "diazirine per PAMAM NH2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-PAMAM-g-diazirine-10",
+        "material_type": "graft_copolymer",
+        "name": "PAMAM-g-diazirine, 10% conjugation",
+        "components": [
+          {
+            "ref": "MC-PAMAM-g-diazirine",
+            "amount": 10,
+            "unit": "mol%",
+            "basis": "diazirine per PAMAM NH2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-PAMAM-g-diazirine-15",
+        "material_type": "graft_copolymer",
+        "name": "PAMAM-g-diazirine, 15% conjugation",
+        "components": [
+          {
+            "ref": "MC-PAMAM-g-diazirine",
+            "amount": 15,
+            "unit": "mol%",
+            "basis": "diazirine per PAMAM NH2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synthesis-PAMAM-g-diazirine",
+        "stage": "synthesis",
+        "name": "Grafting of aryl-diazirine onto PAMAM dendrimer via bromine-primary amine Michael addition",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dilute PAMAM to 0.5% w/w in methanol",
+            "details": "137 μM PAMAM, 17.6 mM NH2"
+          },
+          {
+            "order": 2,
+            "operation": "add aryl-diazirine aliquots directly to 5 ml of PAMAM/methanol solution",
+            "details": "15.5 mg (55.6 μmol), 31.0 mg (111 μmol), or 46.5 mg (167 μmol) for 5%, 10%, 15% targeted conjugation"
+          },
+          {
+            "order": 3,
+            "operation": "vigorously stir reaction 36 h at room temperature"
+          },
+          {
+            "order": 4,
+            "operation": "evaporate under vacuum",
+            "products": "pale yellow viscous liquid"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PAMAM-G5"
+          },
+          {
+            "ref": "MC-aryl-diazirine"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PAMAM-g-diazirine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-formation",
+        "stage": "processing",
+        "name": "Dissolution of PAMAM-g-diazirine in aqueous solvent to form viscous gel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve PAMAM-g-diazirine in PBS (pH 7.4, 0.1 M) at 25 wt%"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PAMAM-g-diazirine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-electrocuring",
+        "stage": "post-treatment",
+        "name": "Electrocuring by low-voltage activation (-2 V) crosslinking of PAMAM-g-diazirine",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "apply -2 V potential across electrodes",
+            "details": "crosslinking onset above -1.6 V; crosslinking terminates when voltage discontinued"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PAMAM-g-diazirine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-LC-MSMS",
+        "technique": "Liquid chromatography tandem mass spectrometry (LC-MS/MS)",
+        "instrument": "Shimadzu Series LC-MS/MS 8030 system with degasser (DGU-20A3), binary pump (LC-20AD), autosampler (SIL-20A HT), column oven (CTO-20AC); tandem quadrupole mass spectrometer with electrospray ionization",
+        "sample_preparation": "Samples 10-μl injection; analysed by MS under full scan mode (m/z 50–500)",
+        "acquisition_conditions": "C18 polar reversed-phase column (Synergi Fusion-RP, 4 μm, 150 mm × 2.0 mm) with precolumn 4 × 2.0 mm C18 guard; column oven 25 °C; mobile phase methanol with 0.1% formic acid (B) and deionized water with 0.1% formic acid (A); gradient holding 10% B 2 min, increase to 90% B in 38 min, hold 10 min, drop to 10% B hold 10 min; flow rate 0.2 ml min−1",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-SEC-MALLS-UV",
+        "technique": "Size exclusion chromatography with online multiangle laser light-scattering and ultraviolet detectors (SEC-MALLS-UV)",
+        "instrument": "Wyatt MiniDawn three-angle light-scattering detector; Shimadzu 20A/20AV UV-vis detector; Agilent 1100 refractive index detector; Agilent 1100 series HPLC pump; PLGel aqueous 50 column",
+        "sample_preparation": "PAMAM samples dissolved in eluent buffer (1% w/v glacial acetic acid (166.7 mM) with 0.2% (w/v) NaN3 (30.8 mM)); injected 50 μl at 2 mg ml−1",
+        "acquisition_conditions": "35 °C oven; flow rate 1 ml min−1; molar mass and conjugation degree calculated with Wyatt ASTRA v5.19.1; PAMAM dn/dc=0.185; UV extinction coefficient 1,009.5 ml cm−1 g−1 at 350 nm",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-cyclic-voltammetry",
+        "technique": "Cyclic voltammetry and chronopotentiometry",
+        "instrument": "Autolab instrument (Metrohm); standard three-electrode system: Ag/AgCl reference (saturated KCl), platinum wire counter, glassy carbon working electrode (3 mm diameter for CV, 6 mm for chronopotentiometry)",
+        "sample_preparation": "Aryl-diazirine (1.0 mM) in acetonitrile with 0.1 M tetraethylammonium perchlorate electrolyte; acetic acid (0.1 wt%, 16.7 mM) added as proton donor in subsequent experiments; PAMAM-g-diazirine dissolved in PBS (pH 7.4, 0.1 M) at 30.3 μM",
+        "acquisition_conditions": "Scan rates from 0.1 to 1 V s−1",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-oscillatory-rheometry",
+        "technique": "Oscillatory dynamic rheometry (parallel-plate)",
+        "instrument": "Physica MCR 501 Rheometer with 8-mm diameter stainless steel probe (PP08/150, Anton PAAR); disposable Zensor chip with three screen-printed electrodes; portable potentiostat (pocketSTAT, Ivium Technologies)",
+        "sample_preparation": "PAMAM-g-diazirine (100 μl in PBS at 25 wt%) pipetted onto Zensor chip; probe maintained 100-μm gap from chip surface",
+        "acquisition_conditions": "1% amplitude at 1 Hz; temperature controlled at 25 °C; amplitude sweep 0.01–30% strain at 1 Hz; applied potential −2 V",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-shear-adhesion",
+        "technique": "Shear adhesive strength measurement (ASTM F2255-05)",
+        "instrument": "ITO glass plates; TCD110 Series Force Measurement System (Chatillon); portable potentiostat",
+        "sample_preparation": "ITO plates cut to 100 × 150 mm, ultrasonically cleaned 15 min each in acetone, ethanol, deionized water; two ends covered with dielectric PTFE tape (20 × 110 mm, 90-μm thick) for thickness control; PAMAM-g-diazirine (20 μl in PBS at 25 wt%, 7.6 mM) pipetted onto ITO plate and covered by second ITO plate",
+        "acquisition_conditions": "Stimulation under −2 V from 0 to 10 min; shear stresses recorded at controlled strain rate of 3 mm min−1",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-shear-adhesion-nonconductive",
+        "technique": "Shear adhesive strength measurement on non-conductive substrates (Zensor chip to PET/glass)",
+        "instrument": "Zensor TE100 electrode; TCD110 Series Force Measurement System; portable potentiostat",
+        "sample_preparation": "PET film (80 μm) and glass coverslip (25.4 × 76.2 mm, 1–1.2-mm thick) cut to 0.7 × 1.0 cm, ultrasonically cleaned with Zensor electrode 1 min in deionized water; PAMAM-g-diazirine (20 μl in PBS at 25 wt%, 7.6 mM) between Zensor electrode and PET/glass slide with 0.15 (0.06)-mm gap",
+        "acquisition_conditions": "Stimulation under −2 V for 10 min; shear stresses recorded at controlled strain rate of 3 mm min−1",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-storage-modulus-5pct-20min",
+        "material": "MC-PAMAM-g-diazirine-5",
+        "process": "PC-electrocuring",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "storage_modulus",
+        "value": 0.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; −2 V applied potential; 20-min activation; 1 Hz, 1% amplitude, 25 °C",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-storage-modulus-10pct-20min",
+        "material": "MC-PAMAM-g-diazirine-10",
+        "process": "PC-electrocuring",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "storage_modulus",
+        "value": 0.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; −2 V applied potential; 20-min activation; 1 Hz, 1% amplitude, 25 °C",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-storage-modulus-15pct-20min",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "storage_modulus",
+        "value": 1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; −2 V applied potential; 20-min activation; 1 Hz, 1% amplitude, 25 °C",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR-resistance-5pct",
+        "material": "MC-PAMAM-g-diazirine-5",
+        "process": "PC-hydrogel-formation",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "hydrogel_electrical_resistance",
+        "value": 76,
+        "unit": "kOhm",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; resistance derived via Ohm's law",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-resistance-10pct",
+        "material": "MC-PAMAM-g-diazirine-10",
+        "process": "PC-hydrogel-formation",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "hydrogel_electrical_resistance",
+        "value": 6.9,
+        "unit": "kOhm",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; resistance derived via Ohm's law",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-resistance-15pct",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-hydrogel-formation",
+        "protocol": "TP-oscillatory-rheometry",
+        "property": "hydrogel_electrical_resistance",
+        "value": 2.9,
+        "unit": "kOhm",
+        "value_type": "numerical",
+        "conditions": "25% w/v in PBS; resistance derived via Ohm's law",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-shear-modulus-15pct-2min",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-shear-adhesion",
+        "property": "maximum_shear_modulus",
+        "value": 4.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "2-min electrocuring at −2 V; measured at 12 shear strain; ITO glass sandwich",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-shear-modulus-15pct-5min",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-shear-adhesion",
+        "property": "maximum_shear_modulus",
+        "value": 25,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "5-min electrocuring at −2 V; measured at 5.4 shear strain; ITO glass sandwich",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-shear-modulus-15pct-10min",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-shear-adhesion",
+        "property": "maximum_shear_modulus",
+        "value": 53,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "10-min electrocuring at −2 V; measured at 4 shear strain; ITO glass sandwich",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-adhesion-strength-tunable-range",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-shear-adhesion",
+        "property": "adhesion_strength",
+        "value_range": "1-8",
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "conditions": "−2 V across ITO glass plates; electrocuring time varied",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-adhesion-strength-nonconductive-15pct-10min",
+        "material": "MC-PAMAM-g-diazirine-15",
+        "process": "PC-electrocuring",
+        "protocol": "TP-shear-adhesion-nonconductive",
+        "property": "maximum_shear_strength_nonconductive_substrates",
+        "value_range": "2-2.5",
+        "unit": "N cm^-2",
+        "value_type": "numerical",
+        "conditions": "25 wt% in PBS; 10-min electrocuring at −2 V; Zensor chip against PET/borosilicate glass; cohesive failure",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-electrocuring-carbene-crosslinking",
+        "driver": "Low-voltage (−2 V) electrochemical activation of grafted aryl-diazirine carbene precursor groups generating reactive carbene/radical species",
+        "response_property": "crosslinking of dendrimer matrix and electrode surfaces (gelation, storage modulus increase, adhesion strength)",
+        "direction": "increase",
+        "material_family": "PAMAM-g-diazirine electrocuring adhesive (dendrimer with aryl-diazirine carbene precursors in aqueous PBS)",
+        "scope_features": "Requires applied voltage exceeding the −1.6 V diazirine activation threshold; crosslinking initiation and propagation are both voltage- and time-dependent and terminate when voltage is discontinued; carbene-mediated crosslinking is the authors' proposed mechanism while other electroreductive mechanisms cannot be ruled out",
+        "mechanism_category": "作者提出的机理（proposed mechanism）",
+        "description": "Authors propose that low-voltage activation triggers carbene groups to crosslink electrode surfaces and neighbouring dendrimers; diazirine is reduced at the cathode to diaziridine and diaziridine is oxidized at the anode to carbene, with electron hopping/tunneling through the PAMAM branches enabling propagation across the immobilized dendrimer, giving bulk and surface crosslinking.",
+        "support_list": [
+          "PR-storage-modulus-5pct-20min",
+          "PR-storage-modulus-10pct-20min",
+          "PR-storage-modulus-15pct-20min",
+          "PR-shear-modulus-15pct-2min",
+          "PR-shear-modulus-15pct-5min",
+          "PR-shear-modulus-15pct-10min",
+          "PR-adhesion-strength-tunable-range"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "ME-voltage-threshold-crosslinking",
+        "driver": "Applied potential exceeding the diazirine reduction/activation threshold (above −1.6 V)",
+        "response_property": "crosslinking onset / storage modulus increase",
+        "direction": "increase",
+        "material_family": "PAMAM-g-diazirine electrocuring adhesive",
+        "scope_features": "No change in properties observed under −1 V; only slight modulus shift at −1.5 V without crosslinking; instantaneous crosslinking observed once voltage exceeds −1.6 V; crosslinking halts under OFF conditions",
+        "mechanism_category": "经验规律",
+        "description": "Crosslinking of the electrocuring adhesive is gated by an applied-voltage threshold; below the diazirine activation potential no crosslinking occurs, and above it crosslinking proceeds, indicating the process is electrochemically driven rather than due to polarization or resistive heating.",
+        "support_list": [
+          "PR-storage-modulus-5pct-20min",
+          "PR-storage-modulus-10pct-20min",
+          "PR-storage-modulus-15pct-20min"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "ME-conjugation-degree-kinetics",
+        "driver": "Higher density of grafted aryl-diazirine (diazirine conjugation degree)",
+        "response_property": "storage modulus and crosslinking kinetics (G′/time, gelation time)",
+        "direction": "increase",
+        "material_family": "PAMAM-g-diazirine electrocuring adhesive",
+        "scope_features": "Observed across 5%, 10% and 15% conjugation in 25% w/v PBS under −2 V; authors attribute higher aryl density to increased current and faster crosslinking kinetics with electron hopping/tunneling",
+        "mechanism_category": "经验规律",
+        "description": "Conjugates with higher amounts of grafted diazirine undergo faster changes in G′/time and attain higher storage modulus for a given activation time, and gelation time decreases with increasing grafted diazirine; authors relate increased aryl group density to increased current and crosslinking kinetics via electron hopping/tunneling through the PAMAM dendrimer.",
+        "support_list": [
+          "PR-storage-modulus-5pct-20min",
+          "PR-storage-modulus-10pct-20min",
+          "PR-storage-modulus-15pct-20min"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "ME-electrocuring-time-adhesion",
+        "driver": "Electrocuring time (duration of −2 V stimulation)",
+        "response_property": "shear modulus and adhesion strength",
+        "direction": "increase",
+        "material_family": "PAMAM-g-diazirine electrocuring adhesive on conductive (ITO) and non-conductive substrates",
+        "scope_features": "Shear modulus vs electrocuring time and adhesion strength vs electrocuring time show strong linear correlations for the tested ITO glass sandwich configuration; cohesive failure noted for all formulations",
+        "mechanism_category": "经验规律",
+        "description": "Shear modulus and adhesion strength increase with electrocuring time in a strongly linear manner across diazirine conjugates, allowing adhesion strength to be tuned (ca. 1–8 N cm^−2) and predicted at specific electrocuring timepoints.",
+        "support_list": [
+          "PR-shear-modulus-15pct-2min",
+          "PR-shear-modulus-15pct-5min",
+          "PR-shear-modulus-15pct-10min",
+          "PR-adhesion-strength-tunable-range"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "ME-proton-donor-diaziridine",
+        "driver": "Presence of a proton donor (e.g., acetic acid) and acidic/aprotic electrochemical conditions",
+        "response_property": "reduction pathway of aryl-diazirine (reversibility to diaziridine versus radical)",
+        "direction": "non-monotonic",
+        "material_family": "aryl-diazirine and diazirine/diaziridine functional groups",
+        "scope_features": "Under aprotic conditions single-electron reduction yields a stable reversible diazirinyl radical; in the presence of a proton donor diazirine is quickly and irreversibly reduced to diaziridine; in strongly acidic environments diazirine is completely reduced to gem-diamine and acetophenone (avoided in this system)",
+        "mechanism_category": "经验规律",
+        "description": "The electrochemical reduction route of aryl-diazirine depends on proton availability: aprotic conditions give a stable reversible diazirinyl radical, while proton donors lead to quick irreversible reduction to diaziridine, which the authors propose is subsequently activated toward carbene formation for crosslinking.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "ME-electron-hopping-propagation",
+        "driver": "Homogeneous electron exchange (electron hopping) and/or tunneling through the peptide branches of the PAMAM dendrimer",
+        "response_property": "propagation of reduction/oxidation across the immobilized dendrimer enabling simultaneous cathode and anode crosslinking",
+        "direction": "increase",
+        "material_family": "PAMAM-g-diazirine electrocuring adhesive",
+        "scope_features": "Proposed to explain how immobile conjugates (viscosity 50–150 Pa s, molar mass ≥30 kDa, ~100-μm electrode gap) contact both electrodes; higher aryl functional group densities increase current and crosslinking kinetics; exact nature of radical oxidizer in PBS remains speculative",
+        "mechanism_category": "作者提出的机理（proposed mechanism）",
+        "description": "Authors propose that electron hopping across the grafted aryl functional groups and the mostly immobilized PAMAM dendrimer, and/or tunneling through the intramolecular peptide branches, propagates reduction and subsequent diaziridine oxidation across the bulk medium, allowing crosslinking at both cathode and anode as well as in the bulk.",
+        "support_list": [
+          "PR-storage-modulus-5pct-20min",
+          "PR-storage-modulus-10pct-20min",
+          "PR-storage-modulus-15pct-20min"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      }
+    ]
+  }
+}

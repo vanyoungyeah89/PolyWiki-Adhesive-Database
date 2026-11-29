@@ -1,0 +1,383 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-1N",
+        "material_type": "small_molecule",
+        "name": "TEG bis(4-nitrobenzalcyanoacrylate) (1N)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-1H",
+        "material_type": "small_molecule",
+        "name": "TEG bis(benzalcyanoacrylate) (1H)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-1M",
+        "material_type": "small_molecule",
+        "name": "TEG bis(4-methoxybenzalcyanoacrylate) (1M)",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-2N100",
+        "material_type": "crosslinked",
+        "name": "tM network 2N100",
+        "components": [
+          {
+            "ref": "MC-1N",
+            "role": "Michael_acceptor",
+            "amount": 100,
+            "unit": "mol%",
+            "basis": "relative to total thiol"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-2N50H50",
+        "material_type": "crosslinked",
+        "name": "tM network 2N50H50",
+        "components": [
+          {
+            "ref": "MC-1N",
+            "role": "Michael_acceptor",
+            "amount": 50,
+            "unit": "mol%",
+            "basis": "relative to total thiol"
+          },
+          {
+            "ref": "MC-1H",
+            "role": "Michael_acceptor",
+            "amount": 50,
+            "unit": "mol%",
+            "basis": "relative to total thiol"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-2N50M50",
+        "material_type": "crosslinked",
+        "name": "tM network 2N50M50",
+        "components": [
+          {
+            "ref": "MC-1N",
+            "role": "Michael_acceptor",
+            "amount": 50,
+            "unit": "mol%",
+            "basis": "relative to total thiol"
+          },
+          {
+            "ref": "MC-1M",
+            "role": "Michael_acceptor",
+            "amount": 50,
+            "unit": "mol%",
+            "basis": "relative to total thiol"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synth-1N",
+        "stage": "synthesis",
+        "name": "Knoevenagel condensation to 1N",
+        "solvent": "DCM (130 mL)",
+        "atmosphere": "nitrogen",
+        "operations": [
+          "dissolve TEG bis(cyanoacetate) and 4-nitrobenzaldehyde in DCM with catalytic TEA",
+          "stir under nitrogen overnight",
+          "remove DCM by rotary evaporation",
+          "triturate oil in MeOH 2 h, filter solid",
+          "repeat trituration until filtrate clear and colorless"
+        ],
+        "products": [
+          {
+            "ref": "MC-1N",
+            "yield": "45% by mass"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-synth-1H",
+        "stage": "synthesis",
+        "name": "Knoevenagel condensation to 1H",
+        "solvent": "DCM (130 mL)",
+        "atmosphere": "nitrogen",
+        "operations": [
+          "dissolve TEG bis(cyanoacetate) and benzaldehyde in DCM with catalytic TEA",
+          "stir under nitrogen overnight",
+          "remove DCM by rotary evaporation",
+          "triturate oil in MeOH 2 h, filter solid",
+          "repeat trituration until filtrate clear and colorless"
+        ],
+        "products": [
+          {
+            "ref": "MC-1H",
+            "yield": "51% by mass"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-synth-tM-networks",
+        "stage": "synthesis",
+        "name": "Thia-Michael network formation and film curing (2N100, 2N50H50, 2N50M50)",
+        "inputs": [
+          {
+            "ref": "MC-1N",
+            "role": "Michael_acceptor"
+          },
+          {
+            "ref": "MC-1H",
+            "role": "Michael_acceptor"
+          },
+          {
+            "ref": "MC-1M",
+            "role": "Michael_acceptor"
+          }
+        ],
+        "solvent": "chloroform",
+        "temperature": "50 °C (stirring); 60 °C vacuum drying; 200 °C isothermal",
+        "duration": "2 h stir; overnight room-temperature drying; 24 h vacuum; 30 min at 200 °C",
+        "operations": [
+          "dissolve ditopic Michael acceptors and PMMS in chloroform, stir 2 h at 50 °C",
+          "cast onto Teflon drying dishes",
+          "dry overnight at room temperature",
+          "transfer to vacuum oven at 60 °C, dry under reduced pressure 24 h",
+          "heat to 200 °C isothermally under reduced pressure 30 min",
+          "compression mold"
+        ],
+        "products": [
+          {
+            "ref": "MC-2N100"
+          },
+          {
+            "ref": "MC-2N50H50"
+          },
+          {
+            "ref": "MC-2N50M50"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-compression-molding",
+        "stage": "processing",
+        "name": "Compression molding of PMMS films",
+        "temperature": "70 °C (90−120 °C for films containing only 1N)",
+        "duration": "10 min",
+        "pressure": "10 kpsi",
+        "operations": [
+          "press PMMS films at 70 °C for 10 min under 10 kpsi; films containing only 1N pressed at 90−120 °C"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TGA",
+        "technique": "Thermogravimetric analysis (TGA)",
+        "instrument": "TA Instruments Discovery thermogravimetric analyzer",
+        "atmosphere": "nitrogen",
+        "pan": "platinum pans",
+        "heating_rate": "10 °C/min",
+        "temperature_range": "ca. 35 °C to 600 °C",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-NMR",
+        "technique": "Nuclear magnetic resonance (NMR)",
+        "instrument": "Bruker AVANCE II+ 500 11.7 T NMR or Bruker AVANCE III HD 500 11.7 T NMR",
+        "frequency": "500 MHz",
+        "temperature_range": "25−45 °C (plastic spinner); ≥55 °C (ceramic spinner)",
+        "temperature_calibration": "ethylene glycol standard",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "technique": "Differential scanning calorimetry (DSC)",
+        "instrument": "TA Instruments Discovery 2500 differential scanning calorimeter",
+        "pan": "aluminum hermetic pans, hermetically sealed",
+        "heating_rate": "10 °C/min",
+        "temperature_program": "(−20 °C/200 °C/−80 °C/200 °C)",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-peel-tests",
+        "technique": "180° peel tests",
+        "instrument": "Zwick-Roell zwickiLine Z0.5 with 100 N load cell",
+        "sample": "adhesive tape strip ca. 5 mm wide and 70 mm long",
+        "substrate": "glass microscope slide with aluminum foil (approx. 10 mm wide, 200 mm long) adhered by 1 kg roller",
+        "travel_distance": "50 mm",
+        "strain_rate": "10 mm/min",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-01",
+        "material": "MC-2N50H50",
+        "process": "PC-synth-tM-networks",
+        "property": "thermomechanical_glass_transition_temperature_tan_delta_peak",
+        "value": 15,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-02",
+        "material": "MC-2N50M50",
+        "process": "PC-synth-tM-networks",
+        "property": "thermomechanical_glass_transition_temperature_tan_delta_peak",
+        "value": 16,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-03",
+        "material": "MC-2N100",
+        "process": "PC-synth-tM-networks",
+        "property": "thermomechanical_glass_transition_temperature_tan_delta_peak",
+        "value": 40,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-04",
+        "material": "MC-2N50H50",
+        "process": "PC-synth-tM-networks",
+        "property": "rubbery_plateau_modulus",
+        "value_range": "2.8 × 10^5 to 5.8 × 10^5 Pa",
+        "unit": "Pa",
+        "value_type": "range",
+        "measurement_scope": "two hybrid samples (2N50H50 and 2N50M50)",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-07",
+        "material": "MC-2N100",
+        "process": "PC-synth-tM-networks",
+        "property": "adhesive_strength",
+        "value": 0.8,
+        "uncertainty": "± 0.07",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "measurement_scope": "binding two aluminum substrates",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-08",
+        "material": "MC-2N50H50",
+        "process": "PC-synth-tM-networks",
+        "property": "adhesive_strength",
+        "value": 0.81,
+        "uncertainty": "± 0.1",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "measurement_scope": "binding two aluminum substrates",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-13",
+        "material": "MC-1H",
+        "process": "PC-synth-1H",
+        "property": "yield_by_mass",
+        "value": 51,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-14",
+        "material": "MC-1M",
+        "property": "yield_by_mass",
+        "value": 51,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-07",
+        "name": "Lower continuous-phase modulus and small hard-phase domains improve PSA flow and peel performance",
+        "driver": "lower modulus of the continuous phase and relatively small domains of the hard phase",
+        "response_property": "flow under brief low-pressure forces and overall PSA (peel) performance",
+        "direction": "increase",
+        "material_family": "2N50M50 hybrid dynamic thia-Michael network",
+        "scope_features": "proposed explanation for better general-purpose rebondable PSA performance of 2N50M50 relative to 2N50H50",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-10",
+        "name": "Incorporation of electron-donating cross-linkers lowers Tg and plateau modulus",
+        "driver": "incorporation of more electron-donating cross-linkers (1H and 1M) with strongly withdrawing cross-linker (1N)",
+        "response_property": "glass transition temperature and rubbery plateau modulus",
+        "direction": "decrease",
+        "material_family": "hybrid dynamic thia-Michael networks vs 2N100 parent film",
+        "scope_features": "yields materials more suitable for pressure-sensitive adhesion",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      }
+    ]
+  }
+}

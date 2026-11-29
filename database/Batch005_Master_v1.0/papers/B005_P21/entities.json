@@ -1,0 +1,1228 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-geckus-pdms",
+        "name": "Geckus adhesive patch (PDMS)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC-pdms",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-pdms",
+        "name": "Polydimethylsiloxane (PDMS, Dow Corning Sylgard 184)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-photoresist-az-p4620",
+        "name": "Photoresist AZ P4620",
+        "material_type": "formulation",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-skin-device",
+        "name": "Skin-attachable electronic device (Geckus/SiO2/Cr/Au/PDMS)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-geckus-pdms",
+            "role": "adhesion_layer"
+          },
+          {
+            "ref": "MC-sio2",
+            "role": "interfacial_layer"
+          },
+          {
+            "ref": "MC-cr",
+            "role": "metal_sensor_layer"
+          },
+          {
+            "ref": "MC-au",
+            "role": "metal_sensor_layer"
+          },
+          {
+            "ref": "MC-pdms",
+            "role": "packaging"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-sio2",
+        "name": "Silicon dioxide (SiO2)",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-cr",
+        "name": "Chromium (Cr)",
+        "material_type": "elemental_metal",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-au",
+        "name": "Gold (Au)",
+        "material_type": "elemental_metal",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-si-wafer",
+        "name": "Silicon wafer substrate",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-glass-cr-coated",
+        "name": "Cr-sputtered transparent glass substrate",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-glass",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-cr",
+            "role": "coating",
+            "amount": 10,
+            "unit": "nm",
+            "basis": "thickness"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-glass",
+        "name": "Transparent glass",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-geckus-fabrication",
+        "name": "Geckus array fabrication by imprinting and backside photolithography",
+        "process_stage": "synthesis",
+        "description": "Five-step double patterning of AZ P4620 photoresist: imprinting with flexible template, curing, backside exposure, development, then PDMS molding.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "imprinting of the photoresist using a rolling press with a flexible template"
+          },
+          {
+            "order": 2,
+            "operation": "curing of the patterned photoresist"
+          },
+          {
+            "order": 3,
+            "operation": "backside exposure of the cured photoresist"
+          },
+          {
+            "order": 4,
+            "operation": "development"
+          },
+          {
+            "order": 5,
+            "operation": "molding with polydimethylsiloxane (PDMS)"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-photoresist-az-p4620"
+          },
+          {
+            "ref": "MC-pdms"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-geckus-pdms"
+          }
+        ],
+        "form": "large-area array patch (3.1 cm × 3.1 cm)",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-pdms-spin-coat-fill",
+        "name": "PDMS filling of Geckus photoresist template by spin coating",
+        "process_stage": "processing",
+        "description": "Photoresist template filled with PDMS; PDMS layer thickness controlled at 100 μm by two-step spin coating.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fill photoresist template with PDMS"
+          },
+          {
+            "order": 2,
+            "operation": "spin coating at 500 rpm for 9 s"
+          },
+          {
+            "order": 3,
+            "operation": "spin coating at 1,500 rpm for 40 s"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-pdms"
+          },
+          {
+            "ref": "MC-photoresist-az-p4620"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-geckus-pdms"
+          }
+        ],
+        "approximate_thickness": "100 μm",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-device-fabrication",
+        "name": "Skin-attachable electronic device fabrication (SiO2/Cr/Au deposition and PDMS packaging)",
+        "process_stage": "processing",
+        "description": "Masked sputtering of SiO2, Cr and Au on back of Geckus array, conductive tape attachment, and PDMS packaging by spin coating.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "paste cured Geckus array on Teflon film; attach Teflon mask with rectangular window (1 cm × 2.5 cm)"
+          },
+          {
+            "order": 2,
+            "operation": "sputter SiO2 (30 nm) and Cr (20 nm) via the window"
+          },
+          {
+            "order": 3,
+            "operation": "deposit Au (100 nm)"
+          },
+          {
+            "order": 4,
+            "operation": "remove Teflon mask; attach conductive tape to extremities of Au layer"
+          },
+          {
+            "order": 5,
+            "operation": "package with thin PDMS via spin coating at 500 rpm for 9 s then 2,000 rpm for 40 s"
+          },
+          {
+            "order": 6,
+            "operation": "cure packaged PDMS and strip device from Teflon film"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-geckus-pdms"
+          },
+          {
+            "ref": "MC-sio2"
+          },
+          {
+            "ref": "MC-cr"
+          },
+          {
+            "ref": "MC-au"
+          },
+          {
+            "ref": "MC-pdms"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-skin-device"
+          }
+        ],
+        "form": "device 1 cm by 2.5 cm, thickness 200 μm",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-scaled-up-geckus",
+        "name": "Scaled-up Geckus inverse-template molding (40× geometric scaling)",
+        "process_stage": "synthesis",
+        "description": "Micro-nano 3D printing of inverse-template architecture with 40× geometric scaling, then molding to obtain scaled-up Geckus patch.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fabricate inverse-template architecture by micro–nano 3D printing (40× geometric scaling)"
+          },
+          {
+            "order": 2,
+            "operation": "molding of scaled-up Geckus patch"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-eoms-matched-tip",
+        "name": "Fabrication of EOMS with terminal size matched to Geckus (5–75 μm)",
+        "process_stage": "synthesis",
+        "description": "EOMS structure prepared with terminal inner/outer diameters of 5 and 75 μm to match the Geckus structure for contact-area-controlled comparison.",
+        "operations": [],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-normal-adhesion-load-pull",
+        "name": "Normal adhesion load–pull test (tension machine, 1 mm/min, 50 kPa preload)",
+        "technique": "load–pull normal adhesion test",
+        "description": "Probe 3 mm × 3 mm fixed on pull rod; sample on adjustable platform; probe descends at 1 mm/min to set preload, holds 5 s, then retracts at 1 mm/min until detachment. Normal adhesion taken as maximum tensile force. Each measurement repeated 3 times.",
+        "parameters": [
+          {
+            "name": "probe area",
+            "value": "3 mm × 3 mm"
+          },
+          {
+            "name": "approach speed",
+            "value": "1",
+            "unit": "mm/min"
+          },
+          {
+            "name": "retract speed",
+            "value": "1",
+            "unit": "mm/min"
+          },
+          {
+            "name": "preload hold time",
+            "value": "5",
+            "unit": "s"
+          },
+          {
+            "name": "preload",
+            "value": "50",
+            "unit": "kPa"
+          },
+          {
+            "name": "replicates",
+            "value": "3"
+          }
+        ],
+        "environment": "vacuum (5 kPa), dry (atmospheric, RH 50%), moist (RH 98%), underwater",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-normal-adhesion-vacuum",
+        "name": "Normal adhesion in vacuum (5 kPa) using vacuum tension machine PT-1176",
+        "technique": "vacuum load–pull normal adhesion test",
+        "instrument": "vacuum tension machine PT-1176 (Baoda, China)",
+        "environment": "vacuum, pressure 5 kPa",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-normal-adhesion-dry",
+        "name": "Normal adhesion in dry environment using servo pull pressure test machine PT-1176",
+        "technique": "load–pull normal adhesion test",
+        "instrument": "computer servo pull pressure test machine PT-1176 (Baoda, China)",
+        "environment": "dry, atmospheric pressure, RH 50%",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-normal-adhesion-moist",
+        "name": "Normal adhesion in moist environment (RH 98%) using humidity tension machine PT-1176HWHS",
+        "technique": "load–pull normal adhesion test",
+        "instrument": "humidity tension machine PT-1176HWHS (Baoda, China)",
+        "environment": "moist, relative humidity 98%",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-normal-adhesion-underwater",
+        "name": "Normal adhesion underwater (submerged in deionized water)",
+        "technique": "load–pull normal adhesion test",
+        "instrument": "computer servo pull pressure test machine PT-1176",
+        "environment": "underwater, sample submerged in deionized water",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-shear-adhesion",
+        "name": "Shear adhesion test (two parallel cantilever beams, 5 mm/min, 20 kPa preload)",
+        "technique": "shear adhesion test",
+        "description": "Two parallel cantilever beams vertically fixed top and bottom of tensile machine; silicon wafer on inner side of one beam, sample (5 mm × 5 mm) on inner side of other; 20 kPa normal preload applied; beam with silicon wafer pulled upward at 5 mm/min until separation.",
+        "parameters": [
+          {
+            "name": "sample area",
+            "value": "5 mm × 5 mm"
+          },
+          {
+            "name": "normal preload",
+            "value": "20",
+            "unit": "kPa"
+          },
+          {
+            "name": "pull speed",
+            "value": "5",
+            "unit": "mm/min"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-peel-force",
+        "name": "Peeling force test (60 mm/min, 20 kPa preload, 3 cm × 3 cm sample)",
+        "technique": "peeling force test",
+        "description": "Silicon wafer fixed on test bench; 20 kPa preload applied to adhere sample (3 cm × 3 cm) to silicon surface; sample pulled upward at 60 mm/min until complete peel.",
+        "parameters": [
+          {
+            "name": "sample area",
+            "value": "3 cm × 3 cm"
+          },
+          {
+            "name": "preload",
+            "value": "20",
+            "unit": "kPa"
+          },
+          {
+            "name": "pull speed",
+            "value": "60",
+            "unit": "mm/min"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-clsm-goatskin-roughness",
+        "name": "Confocal laser scanning microscopy of goatskin surface roughness",
+        "technique": "confocal laser scanning microscopy",
+        "description": "Microscale topography of goat skin characterized by confocal laser scanning microscopy, obtaining Ra ≈ 4.3 μm and Rz ≈ 43 μm.",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-afm-goatskin",
+        "name": "Atomic force microscopy of goatskin surface (5 μm × 5 μm scan)",
+        "technique": "atomic force microscopy",
+        "description": "Nanoscale topography measured over 5 μm × 5 μm scan area; height variation −322.8 to +317.3 nm, Rq 92.7 nm.",
+        "parameters": [
+          {
+            "name": "scan area",
+            "value": "5 μm × 5 μm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-in-situ-optical-detachment",
+        "name": "In situ optical microscopy of interfacial detachment on smooth glass",
+        "technique": "in situ optical microscopy",
+        "description": "Detachment of Geckus, EOMS and MSAM from smooth glass observed in situ under dry and underwater conditions at 50 kPa preload.",
+        "parameters": [
+          {
+            "name": "preload",
+            "value": "50",
+            "unit": "kPa"
+          }
+        ],
+        "environment": "dry and underwater",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-sensing-low-pressure",
+        "name": "Sensing measurements in low-pressure acrylic chamber (30 kPa)",
+        "technique": "strain-sensor resistance measurement in low-pressure chamber",
+        "description": "Remote-controlled manipulator with goatskin-wrapped finger placed in airtight acrylic chamber evacuated by vacuum pump to 30 kPa; sensor attached to wet goatskin; resistance changes recorded by signal generator.",
+        "environment": "low pressure, 30 kPa",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-gauge-factor-tensile",
+        "name": "Gauge factor and response/recovery time measurement (2 mm/s tensile)",
+        "technique": "strain-induced resistance measurement",
+        "description": "Device fixed on lead screw, stretched at 2 mm/s and returned at same speed; relative resistance change vs strain over 0%–5%; response time 130 ms and recovery time 210 ms observed.",
+        "parameters": [
+          {
+            "name": "strain rate",
+            "value": "2",
+            "unit": "mm/s"
+          },
+          {
+            "name": "strain range",
+            "value": "0% to 5%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-geckus-normal-silicon-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 120,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Optimized Geckus tip size 5-75 μm on silicon surface with 50 kPa preload.",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-silicon-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 201,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-silicon-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-moist",
+        "property": "normal_adhesion_strength",
+        "value": 173,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-silicon-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-underwater",
+        "property": "normal_adhesion_strength",
+        "value": 165,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-geckus-shear-silicon-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 204,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-geckus-shear-silicon-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 247,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-geckus-shear-silicon-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 201,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-geckus-shear-silicon-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-shear-adhesion",
+        "property": "shear_adhesion_strength",
+        "value": 145,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-glass-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 107,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: glass.",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-glass-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 185,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: glass.",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-glass-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-moist",
+        "property": "normal_adhesion_strength",
+        "value": 161,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: glass.",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-glass-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-underwater",
+        "property": "normal_adhesion_strength",
+        "value": 153,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: glass.",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-chromium-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 99,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: chromium metal.",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-chromium-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 176,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: chromium metal.",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-chromium-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-moist",
+        "property": "normal_adhesion_strength",
+        "value": 152,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: chromium metal.",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-geckus-normal-chromium-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-underwater",
+        "property": "normal_adhesion_strength",
+        "value": 147,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: chromium metal.",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-geckus-goatskin-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 26.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: rough goat skin (skin replica).",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-geckus-goatskin-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 29.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: rough goat skin (skin replica).",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-geckus-goatskin-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-moist",
+        "property": "normal_adhesion_strength",
+        "value": 23.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: rough goat skin (skin replica).",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-geckus-goatskin-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-underwater",
+        "property": "normal_adhesion_strength",
+        "value": 17.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Substrate: rough goat skin (skin replica).",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-eoms-matched-vacuum-30kpa",
+        "material": "MC-geckus-pdms",
+        "process": "PC-eoms-matched-tip",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 30,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Comparison EOMS patch with terminal size 5-75 μm matched to Geckus. Value reported as 30 kPa under vacuum conditions.",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-scaledup-geckus-vacuum",
+        "material": "MC-geckus-pdms",
+        "process": "PC-scaled-up-geckus",
+        "protocol": "TP-normal-adhesion-vacuum",
+        "property": "normal_adhesion_strength",
+        "value": 61,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Scaled-up Geckus (40× geometric scaling), thickness 200 μm; after 100 cycles.",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-scaledup-geckus-dry",
+        "material": "MC-geckus-pdms",
+        "process": "PC-scaled-up-geckus",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 86,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-scaledup-geckus-moist",
+        "material": "MC-geckus-pdms",
+        "process": "PC-scaled-up-geckus",
+        "protocol": "TP-normal-adhesion-moist",
+        "property": "normal_adhesion_strength",
+        "value": 79,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-scaledup-geckus-underwater",
+        "material": "MC-geckus-pdms",
+        "process": "PC-scaled-up-geckus",
+        "protocol": "TP-normal-adhesion-underwater",
+        "property": "normal_adhesion_strength",
+        "value": 74,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-geckus-si-temperature-150C-silicon",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 178,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Measured at 150 °C; within 25-150 °C adhesion decreases with increasing temperature.",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-geckus-glass-temperature-150C",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 163,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Measured at 150 °C; substrate glass.",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-geckus-peel-moist-goatskin-ambient",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-peel-force",
+        "property": "peeling_force",
+        "value": 0.53,
+        "unit": "N",
+        "value_type": "numerical",
+        "notes": "Moist goat skin; ambient pressure.",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-geckus-peel-moist-goatskin-lowpressure",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-peel-force",
+        "property": "peeling_force",
+        "value": 0.44,
+        "unit": "N",
+        "value_type": "numerical",
+        "notes": "Moist goat skin; low pressure 30 kPa.",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-goatskin-Ra",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-clsm-goatskin-roughness",
+        "property": "surface_roughness_Ra",
+        "value": 4.3,
+        "unit": "μm",
+        "value_type": "numerical",
+        "notes": "Goatskin microscale topography (skin replica), approximate value.",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-goatskin-Rz",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-clsm-goatskin-roughness",
+        "property": "surface_roughness_Rz",
+        "value": 43,
+        "unit": "μm",
+        "value_type": "numerical",
+        "notes": "Goatskin microscale topography, approximate value.",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-goatskin-Rq-afm",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-afm-goatskin",
+        "property": "surface_roughness_Rq",
+        "value": 92.7,
+        "unit": "nm",
+        "value_type": "numerical",
+        "notes": "Goatskin nanoscale topography, 5 μm × 5 μm AFM scan.",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-goatskin-height-min",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-afm-goatskin",
+        "property": "surface_height_variation_minimum",
+        "value": -322.8,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-goatskin-height-max",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-afm-goatskin",
+        "property": "surface_height_variation_maximum",
+        "value": 317.3,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-device-gauge-factor",
+        "material": "MC-skin-device",
+        "process": "PC-device-fabrication",
+        "protocol": "TP-gauge-factor-tensile",
+        "property": "gauge_factor",
+        "value": 157,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "notes": "Relative resistance change vs strain over 0%-5%.",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-device-response-time",
+        "material": "MC-skin-device",
+        "process": "PC-device-fabrication",
+        "protocol": "TP-gauge-factor-tensile",
+        "property": "sensor_response_time",
+        "value": 130,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-device-recovery-time",
+        "material": "MC-skin-device",
+        "process": "PC-device-fabrication",
+        "protocol": "TP-gauge-factor-tensile",
+        "property": "sensor_recovery_time",
+        "value": 210,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-device-bending-cycle-resistance-change",
+        "material": "MC-skin-device",
+        "process": "PC-device-fabrication",
+        "protocol": "TP-sensing-low-pressure",
+        "property": "resistance_change_rate_after_bending_cycles",
+        "value": 2.7,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "notes": "After 1,000 repeated bending deformations; reported as approximately 2.7.",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-geckus-adhesion-comparison-OIA",
+        "material": "MC-geckus-pdms",
+        "process": "PC-geckus-fabrication",
+        "protocol": "TP-normal-adhesion-dry",
+        "property": "normal_adhesion_strength",
+        "value": 25,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Literature comparison value for OIAs, not measured in this work.",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-crack-reentry",
+        "name": "Crack reentry suppresses crack propagation and raises detachment threshold",
+        "driver": "Central crack nucleation at the toroidal stalk combined with inner-to-outer crack redirection (crack reentry), enabled by plate–plane contact and differential inner/outer brim pressure from negative cavity pressure",
+        "response_property": "normal adhesion strength",
+        "direction": "increase",
+        "material_family": "bioinspired microstructured PDMS adhesives (gecko/octopus-inspired dry adhesives)",
+        "scope_features": "Requires tip width L_t greater than about 15 μm and moderate tip thickness; fails when tip thickness increases to 11 μm (edge-initiated detachment) or tip width falls to 15/13 μm",
+        "mechanism_category": "author interpretation supported by in situ observation and finite element simulation",
+        "support_list": [
+          "PR-eoms-matched-vacuum-30kpa",
+          "PR-geckus-normal-silicon-vacuum"
+        ],
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-vdw-suction-dry-synergy",
+        "name": "Dry-environment adhesion from van der Waals forces plus cavity suction",
+        "driver": "Van der Waals forces from intimate solid–solid contact plus suction from negative pressure generated by cavity volume change (difference between dry and vacuum adhesion taken as suction)",
+        "response_property": "normal adhesion strength",
+        "direction": "increase",
+        "material_family": "bioinspired microstructured PDMS adhesives",
+        "scope_features": "In dry environments; suction approaches zero in vacuum (5 kPa), leaving van der Waals forces only; both contributions grow with tip size",
+        "mechanism_category": "author interpretation consistent with supplementary comparison",
+        "support_list": [
+          "PR-geckus-normal-silicon-dry",
+          "PR-geckus-normal-silicon-vacuum"
+        ],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-capillary-suction-underwater",
+        "name": "Underwater adhesion from capillary bridges replacing van der Waals forces plus suction",
+        "driver": "Capillary forces from capillary bridges plus suction maintained by dual sealing of inner and outer annular thin-plate tips, with cavity storing excess interfacial liquid",
+        "response_property": "normal adhesion strength",
+        "direction": "increase",
+        "material_family": "bioinspired microstructured PDMS adhesives (octopus-inspired cavity structures)",
+        "scope_features": "In underwater/wet environments; requires the microdome cavity and sealing tips; superhydrophobic PDMS avoids swelling",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-geckus-normal-silicon-underwater",
+          "PR-geckus-normal-silicon-dry"
+        ],
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-tip-size-sealing-suction",
+        "name": "Larger tip size improves sealing and cavity-volume-driven negative pressure",
+        "driver": "Enlarged terminal tip enabling superior sealing, synergistically coupled with amplified suction from larger cavity volume variations",
+        "response_property": "normal adhesion strength",
+        "direction": "increase",
+        "material_family": "bioinspired microstructured PDMS adhesives",
+        "scope_features": "For ring-shaped tip sizes from 20-60 to 5-75 μm; maximum normal adhesion at 5-75 μm tip",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-geckus-normal-silicon-vacuum",
+          "PR-geckus-normal-silicon-dry",
+          "PR-geckus-normal-silicon-moist",
+          "PR-geckus-normal-silicon-underwater"
+        ],
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-wet-interface-vdw-loss",
+        "name": "Interfacial liquid weakens van der Waals adhesion in wet conditions",
+        "driver": "Interfacial wetting and substitution of liquid molecules between contact interfaces",
+        "response_property": "normal adhesion strength",
+        "direction": "decrease",
+        "material_family": "dry gecko-inspired mushroom-shaped microstructured adhesives (MSAM)",
+        "scope_features": "In moist or underwater conditions; liquid film separation and precrack formation at nonporous flat tips",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME-vacuum-suction-loss",
+        "name": "Low ambient pressure removes suction contribution",
+        "driver": "Ultralow ambient pressure (5 kPa) causing suction forces to drop to nearly zero",
+        "response_property": "normal adhesion strength",
+        "direction": "decrease",
+        "material_family": "bioinspired microstructured PDMS adhesives",
+        "scope_features": "Under vacuum environments; adhesion then governed solely by van der Waals forces from interfacial contact",
+        "mechanism_category": "author interpretation (speculation stated)",
+        "support_list": [
+          "PR-geckus-normal-silicon-vacuum",
+          "PR-geckus-normal-silicon-dry"
+        ],
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "ME-vacuum-reduced-compressive-stiffness",
+        "name": "Vacuum lowers structural compressive stiffness by removing air damping",
+        "driver": "Evacuation of air within PDMS in vacuum, removing air damping that compression must overcome at ambient pressure",
+        "response_property": "structural compressive stiffness (press slope of force curve)",
+        "direction": "decrease",
+        "material_family": "porous/air-containing PDMS microstructured adhesives",
+        "scope_features": "Under vacuum (5 kPa) versus ambient; author speculates relation to slower detachment affecting adhesion",
+        "mechanism_category": "author interpretation (speculation stated)",
+        "support_list": [
+          "PR-geckus-normal-silicon-vacuum"
+        ],
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "ME-edge-crack-eoms-msam",
+        "name": "Edge stress concentration causes earlier detachment for stalk–plane structures",
+        "driver": "Considerable stress concentration at structural edge due to stalk–plane contact mode (EOMS) or nonporous flat tip with droplet enrichment (MSAM wet)",
+        "response_property": "normal adhesion strength",
+        "direction": "decrease",
+        "material_family": "microsucker (EOMS) and mushroom-shaped (MSAM) bioinspired adhesives",
+        "scope_features": "EOMS under dry conditions by crack initiation at edge; MSAM under wet conditions by precracks from liquid enrichment",
+        "mechanism_category": "author interpretation supported by in situ optical observation",
+        "support_list": [
+          "PR-eoms-matched-vacuum-30kpa"
+        ],
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-preload-contact-crack-efficiency",
+        "name": "Higher preload improves interfacial contact and contact-splitting efficiency",
+        "driver": "Increased preload forcing closer interfacial contact and larger volumetric change of compressible cavities",
+        "response_property": "normal adhesion strength",
+        "direction": "increase",
+        "material_family": "bioinspired microstructured PDMS adhesives",
+        "scope_features": "All environments; under vacuum, increased preload ensures reliable contact of inner and outer brims and amplifies van der Waals interactions",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-rough-skin-contact-area",
+        "name": "Nanoscale skin roughness reduces actual contact area and van der Waals forces",
+        "driver": "Nanoscale undulations of goatskin surface reducing actual contact area",
+        "response_property": "normal adhesion strength",
+        "direction": "decrease",
+        "material_family": "bioinspired microstructured PDMS adhesives on rough biological surfaces",
+        "scope_features": "On rough goatskin (skin replica) with micro/nanoscale roughness; liquid entrapment in valleys further promotes wet detachment",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-geckus-goatskin-dry",
+          "PR-goatskin-Rq-afm"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-scale-contact-splitting",
+        "name": "Geometric scaling-up reduces contact efficiency and adhesion",
+        "driver": "Increased structural thickness (200 μm) from 40× scaling inducing inefficient contact",
+        "response_property": "normal adhesion strength",
+        "direction": "decrease",
+        "material_family": "bioinspired microstructured PDMS adhesives",
+        "scope_features": "Scaled-up Geckus versus initial scale; aligns with contact splitting size-effect theory",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-scaledup-geckus-vacuum",
+          "PR-geckus-normal-silicon-vacuum"
+        ],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      }
+    ]
+  }
+}

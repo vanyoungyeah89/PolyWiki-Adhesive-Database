@@ -1,0 +1,768 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-SL",
+        "material_type": "natural",
+        "name": "sodium lignosulfonate (SL)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-LA",
+        "material_type": "natural",
+        "name": "lignosulfonic acid (LA)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-CA",
+        "material_type": "small_molecule",
+        "name": "citric acid (CA)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PVA",
+        "material_type": "homopolymer",
+        "name": "polyvinyl alcohol 1788 (PVA)",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-LA-CA-adhesive",
+        "material_type": "blend",
+        "name": "LA/CA adhesive",
+        "components": [
+          {
+            "ref": "MC-LA",
+            "role": "copolymer backbone and intrinsic macromolecular catalyst"
+          },
+          {
+            "ref": "MC-CA",
+            "role": "cross-linker/co-monomer"
+          },
+          {
+            "ref": "MC-PVA",
+            "role": "cohesion enhancer",
+            "amount": 0.5,
+            "unit": "wt%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-SL-CA-adhesive",
+        "material_type": "blend",
+        "name": "SL/CA adhesive",
+        "components": [
+          {
+            "ref": "MC-SL"
+          },
+          {
+            "ref": "MC-CA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-ion-exchange",
+        "stage": "synthesis",
+        "name": "Ion-exchange conversion of SL to LA",
+        "inputs": [
+          {
+            "ref": "MC-SL",
+            "amount": 21,
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "dissolve SL in distilled water",
+          "pass solution through Amberlite 732 cation-exchange resin column at 10 ml/min at room temperature"
+        ],
+        "products": [
+          {
+            "ref": "MC-LA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-LA-CA-prep",
+        "stage": "synthesis",
+        "name": "Preparation of LA/CA adhesive",
+        "inputs": [
+          {
+            "ref": "MC-LA"
+          },
+          {
+            "ref": "MC-CA",
+            "amount": 40.0,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-PVA",
+            "amount": 0.5,
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "gradually add CA (and PVA) to LA solution under stirring"
+        ],
+        "products": [
+          {
+            "ref": "MC-LA-CA-adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-SL-CA-prep",
+        "stage": "processing",
+        "name": "Preparation of SL/CA adhesive",
+        "inputs": [
+          {
+            "ref": "MC-SL",
+            "amount": 20,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-CA",
+            "amount": 40,
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "gradually add SL and CA to distilled water",
+          "blend"
+        ],
+        "products": [
+          {
+            "ref": "MC-SL-CA-adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-hot-press-lap",
+        "stage": "processing",
+        "name": "Hot pressing of lap shear specimens",
+        "inputs": [
+          {
+            "ref": "MC-LA-CA-adhesive"
+          }
+        ],
+        "operations": [
+          "load adhesive on poplar veneers at 160 g·m−2",
+          "hot-press at 155 to 185 °C for 5 to 15 min at 2 MPa"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-plywood-hot-press",
+        "stage": "processing",
+        "name": "Hot pressing of 3-layer and 7-layer plywood",
+        "inputs": [
+          {
+            "ref": "MC-LA-CA-adhesive"
+          }
+        ],
+        "operations": [
+          "apply adhesive at ~160 g·m−2 to both sides of middle veneer",
+          "assemble veneers perpendicular to grain",
+          "hot-press at 175 °C under 2 MPa for 7 min"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-lap-shear",
+        "name": "Lap shear strength test (GB/T 17657-2022)",
+        "specimen": "poplar veneers 100 × 25 × 2 mm, bonded area 25 × 25 mm², 160 g·m−2 adhesive loading",
+        "pretreatment": "Type I: soak in boiling water 4 h, dry at 63 °C 20 h, soak in boiling water 4 h, soak in room-temperature water 1 h",
+        "instrument": "universal testing machine (SUNS, UTM2503)",
+        "replicates": "three identically prepared samples averaged",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-ftir",
+        "name": "FTIR spectroscopy",
+        "instrument": "Thermo Scientific Nicolet iS 50 FTIR spectrometer with attenuated total reflectance module",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-xps",
+        "name": "XPS analysis",
+        "instrument": "Thermo Scientific K-Alpha, USA",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-nmr",
+        "name": "2D HSQC NMR spectroscopy",
+        "specimen": "lignin sample 30 mg dissolved in 600 μl D2O",
+        "instrument": "Bruker standard pulse sequence",
+        "parameters": "spectral widths 5,000 and 20,000 Hz for 1H and 13C; 1,024 points for 1H; recycle delay 1.5 s; 64 and 256 transients for 13C",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-gpc",
+        "name": "GPC analysis",
+        "specimen": "dried lignin dissolved in distilled water (2 mg/ml), filtered through 0.22-μm PTFE filters",
+        "instrument": "Agilent PL-GPC 50 system with Agilent 1260 diode array detector",
+        "parameters": "eluent distilled water 1 ml/min; detection at 280 ± 4 nm; PLgel columns; injection volume 20 μl; polystyrene standards M_w 640–27,500 g/mol",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-tga-dsc",
+        "name": "TGA and DSC analysis",
+        "instrument": "NETZSCH STA 449 F5 thermogravimetric analyzer",
+        "parameters": "heating rate 10 °C/min from 20 to 800 °C; balance and sample purge rates 20 ml/min; nitrogen",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-sem",
+        "name": "SEM analysis",
+        "specimen": "plywood pieces 4 × 4 × 4 mm cut with blade, gold coated",
+        "instrument": "Phenom SEM (JSM-7500F), resolution 30 nm",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-viscosity",
+        "name": "Viscosity test",
+        "instrument": "rotational viscosimeter (NDJ-1B, Shanghai Changji)",
+        "replicates": "3 times averaged",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-contact-angle",
+        "name": "Contact angle test",
+        "instrument": "contact angle meter (Attension Theta, Biolin Scientific, Sweden)",
+        "specimen": "adhesive deposited on wood surface",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-formaldehyde",
+        "name": "Formaldehyde emission test",
+        "standard": "GB/T 17657-2022 desiccator method",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-so3h",
+        "name": "Measurement of –SO3H group content",
+        "specimen": "0.10 g LA in 20 ml 0.05 mol/l NaCl aqueous solution, stirred 30 min at room temperature",
+        "procedure": "titrate with 0.1 mol/l aqueous NaOH using phenolphthalein indicator",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-SL-pH",
+        "property": "pH",
+        "value": 9.03,
+        "unit": "pH",
+        "value_type": "numerical",
+        "material": "MC-SL",
+        "process": "PC-ion-exchange",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-LA-pH",
+        "property": "pH",
+        "value": 1.1,
+        "unit": "pH",
+        "value_type": "numerical",
+        "material": "MC-LA",
+        "process": "PC-ion-exchange",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-LA-solution-pH-ions",
+        "property": "pH",
+        "value": 2.0,
+        "unit": "pH",
+        "value_type": "numerical",
+        "material": "MC-LA",
+        "process": "PC-ion-exchange",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-LACA-viscosity-ratio",
+        "property": "viscosity_ratio_vs_neat_CA",
+        "value": 9.5,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-LA-CA-prep",
+        "protocol": "TP-viscosity",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-CA-viscosity-range-55-70wt",
+        "property": "viscosity",
+        "value_range": "17.1-68.6",
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": "PC-LA-CA-prep",
+        "protocol": "TP-viscosity",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-LACA-viscosity-range-solids",
+        "property": "viscosity",
+        "value_range": "62.4-8393",
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-LA-CA-prep",
+        "protocol": "TP-viscosity",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-CA-initial-contact-angle",
+        "property": "initial_contact_angle",
+        "value": 45,
+        "unit": "°",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": "PC-LA-CA-prep",
+        "protocol": "TP-contact-angle",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-LACA-initial-contact-angle",
+        "property": "initial_contact_angle",
+        "value": 48,
+        "unit": "°",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-LA-CA-prep",
+        "protocol": "TP-contact-angle",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-CA-melting-endotherm",
+        "property": "dsc_endothermic_peak_temperature",
+        "value": 160,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": null,
+        "protocol": "TP-tga-dsc",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-CA-decomposition-temp",
+        "property": "thermal_decomposition_temperature",
+        "value": 216,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": null,
+        "protocol": "TP-tga-dsc",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-LACA-endotherm-onset-crosslinking",
+        "property": "dsc_endothermic_peak_temperature_crosslinking_onset",
+        "value": 141,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": "TP-tga-dsc",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-LACA-endotherm-further-esterification",
+        "property": "dsc_endothermic_peak_temperature_further_esterification",
+        "value": 183,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": "TP-tga-dsc",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-LACA-optimal-dry-shear-range",
+        "property": "dry_shear_strength",
+        "value_range": "2.20-2.44",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-LACA-optimal-wet-shear-range",
+        "property": "wet_shear_strength",
+        "value_range": "0.75-0.83",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-LACA-wet-shear-175C",
+        "property": "wet_shear_strength",
+        "value_range": "0.81-1.13",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-LACA-dry-threshold-comparison",
+        "property": "dry_shear_strength_threshold",
+        "value": 0.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-LACA-wet-strength-typeI-ratio",
+        "property": "wet_shear_strength_relative_to_Type_I",
+        "value": 1.6,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-LACA-wood-failure",
+        "property": "wood_failure",
+        "value": 100,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-hot-press-lap",
+        "protocol": "TP-lap-shear",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-LACA-conversion-12min",
+        "property": "conversion_rate",
+        "value": 96,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-LACA-conversion-4min",
+        "property": "conversion_rate",
+        "value": 75,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-CA-conversion-12min",
+        "property": "conversion_rate",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-CA-conversion-4min",
+        "property": "conversion_rate",
+        "value": 5,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "less than",
+        "material": "MC-CA",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "id": "PR-LACA-cost",
+        "property": "production_cost",
+        "value": 279.32,
+        "unit": "€/ton",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-LACA-cost-reduction-vs-UF",
+        "property": "production_cost_reduction_vs_UF",
+        "value": 19.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-LACA-cost-reduction-vs-PF",
+        "property": "production_cost_reduction_vs_PF",
+        "value": 46.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-LACA-cost-reduction-vs-MDI",
+        "property": "production_cost_reduction_vs_MDI",
+        "value": 69.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-LACA-formaldehyde-emission",
+        "property": "formaldehyde_emission",
+        "value": 0.11,
+        "unit": "mg·l−1",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-plywood-hot-press",
+        "protocol": "TP-formaldehyde",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-LACA-cured-pH",
+        "property": "cured_adhesive_layer_pH",
+        "value": 4.74,
+        "unit": "pH",
+        "value_type": "numerical",
+        "material": "MC-LA-CA-adhesive",
+        "process": "PC-plywood-hot-press",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-TsOH-cost-increase",
+        "property": "production_cost_increase",
+        "value_range": "70.80-88.50",
+        "unit": "€/ton",
+        "value_type": "numerical",
+        "material": "MC-CA",
+        "process": null,
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-LA-self-catalytic-esterification",
+        "name": "Sulfonic acid self-catalyzed esterification by lignosulfonic acid",
+        "driver": "Proton-donating sulfonic acid groups (–SO3H) of lignosulfonic acid protonate the carbonyl oxygen of citric acid or its anhydride, increasing carbonyl carbon electrophilicity",
+        "response_property": "curing reaction rate / conversion rate",
+        "direction": "increase",
+        "mechanism_category": "empirical_rule",
+        "material_family": "lignosulfonic acid/citric acid bio-based wood adhesive",
+        "scope_features": "Requires proton-donating –SO3H groups; sodium sulfonate groups in sodium lignosulfonate and kraft/alkali lignin lacking –SO3H do not catalyze the esterification",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-LA-covalent-crosslinking",
+        "name": "Self-catalytic covalent cross-linking yields wet strength and boiling-water resistance",
+        "driver": "In situ LA-catalyzed esterification forming covalent ester cross-links within the adhesive matrix and with wood hydroxyl groups during hot pressing and curing",
+        "response_property": "wet shear strength and boiling-water resistance",
+        "direction": "increase",
+        "mechanism_category": "empirical_rule",
+        "material_family": "lignosulfonic acid/citric acid bio-based wood adhesive",
+        "scope_features": "Full curing requires hot-pressing temperature of at least 165 °C; higher temperature or longer time accelerate esterification and reinforce cross-linking; adhesives lacking covalent bonding (e.g., SL/CA) show poor water resistance",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-LA-mechanical-interlock-and-covalent-interface",
+        "name": "Combined physical interlock and chemical (covalent) interfacial bonding govern bond strength",
+        "driver": "Adhesive penetration and filling of veneer vessel pores forming mechanical interlocks, together with covalent esterification reactions between adhesive and wood hydroxyl groups",
+        "response_property": "bonding strength of wood adhesive",
+        "direction": "increase",
+        "mechanism_category": "empirical_rule",
+        "material_family": "wood adhesives",
+        "scope_features": "Governing for wood adhesive bonding; chemical covalent interactions enhance bonding performance and water resistance; a continuous adhesive layer in pores remains intact after boiling-water immersion",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-LA-viscosity-penetration-control",
+        "name": "LA-built aromatic network raises viscosity and controls wetting/penetration",
+        "driver": "High molecular weight and three-dimensional aromatic polymer network formed by LA and CA",
+        "response_property": "viscosity and wetting/penetration behavior",
+        "direction": "increase",
+        "mechanism_category": "empirical_rule",
+        "material_family": "LA/CA bio-based adhesive",
+        "scope_features": "Positive correlation between LA content and viscosity confirms role of LA in constructing intermolecular network; controlled wetting prevents excessive penetration",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-sulfonate-content-crosslink-density",
+        "name": "Sulfonic acid density correlates with cross-linking density and bond strength",
+        "driver": "–SO3H content of the lignin-based adhesive",
+        "response_property": "cross-linking density and bonding strength",
+        "direction": "increase",
+        "mechanism_category": "empirical_rule",
+        "material_family": "sulfonated lignin/citric acid adhesives",
+        "scope_features": "Positive correlation with –SO3H density; sulfonated kraft lignin and sulfonated alkali lignin adhesives match LA/CA performance; TsOH-doped systems meet Type I but lag LA/CA overall performance",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-corrosion-inhibition",
+        "name": "Nonoxidizing organic sulfonic acid and lignosulfonate adsorption inhibit metal corrosion",
+        "driver": "Nonoxidizing character of the organic sulfonic acid and adsorption of lignosulfonate onto metal surfaces forming a protective layer",
+        "response_property": "steel corrosion",
+        "direction": "decrease",
+        "mechanism_category": "empirical_rule",
+        "material_family": "LA/CA adhesive",
+        "scope_features": "Steel corrosion tests showed no detectable corrosion; esterification upon curing consumes free protons raising adhesive-layer pH, reducing acid-mediated wood fiber degradation",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      }
+    ]
+  }
+}

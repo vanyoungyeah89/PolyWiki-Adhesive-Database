@@ -1,0 +1,740 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-CSSP-ADHESIVE",
+        "name": "SiW12-based solvent-free polymer (CSSP) adhesive",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PTA",
+            "role": "polymer matrix",
+            "amount": "1",
+            "unit": "g",
+            "basis": "feed",
+            "note": "thioctic acid (1 g) ring-opening polymerized to PTA"
+          },
+          {
+            "ref": "MC-SIW12",
+            "role": "assembly agent",
+            "amount": "2",
+            "unit": "g",
+            "basis": "feed",
+            "note": "mass ratio TA:SiW12 = 1:2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PTA",
+        "name": "poly(thioctic acid) (PTA)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC-TA",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-SIW12",
+        "name": "H4SiW12O40 (SiW12) polyoxometalate",
+        "material_type": "inorganic_compound",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-TA",
+        "name": "thioctic acid (TA) monomer",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-CPSP-ADHESIVE",
+        "name": "PW12-based solvent-free polymer (CPSP) adhesive",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PTA",
+            "role": "polymer matrix"
+          },
+          {
+            "ref": "MC-PW12",
+            "role": "assembly agent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-PW12",
+        "name": "H3PW12O40 (PW12) polyoxometalate",
+        "material_type": "inorganic_compound",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CSSP-SYNTHESIS",
+        "name": "Solvent-free in-situ ROP and assembly of CSSP adhesive",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing",
+            "description": "evenly mix TA and SiW12"
+          },
+          {
+            "order": 2,
+            "operation": "heating",
+            "description": "heat at 90 °C for 2 h"
+          },
+          {
+            "order": 3,
+            "operation": "cooling",
+            "description": "cool to room temperature"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-TA",
+            "role": "monomer"
+          },
+          {
+            "ref": "MC-SIW12",
+            "role": "assembly agent"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CSSP-ADHESIVE",
+            "role": "adhesive product"
+          }
+        ],
+        "temperature": "90 °C",
+        "duration": "2 h",
+        "atmosphere": "solvent-free",
+        "form": "solvent-free adhesive mass",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-CSSP-KILOGRAM",
+        "name": "Kilogram-scale solvent-free preparation of CSSP adhesive",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "scaled mixing and heating",
+            "description": "increasing raw materials in equal proportions; heat-assisted in-situ assembly"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CSSP-ADHESIVE",
+            "role": "adhesive product"
+          }
+        ],
+        "scale": "kilogram",
+        "atmosphere": "solvent-free",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-CPSP-SYNTHESIS",
+        "name": "Solvent-free in-situ assembly of CPSP adhesive",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing and heating",
+            "description": "mixing TA and PW12 with heat-assisted in-situ assembly"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-TA",
+            "role": "monomer"
+          },
+          {
+            "ref": "MC-PW12",
+            "role": "assembly agent"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CPSP-ADHESIVE",
+            "role": "adhesive product"
+          }
+        ],
+        "atmosphere": "solvent-free",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-SSAA-SYNTHESIS",
+        "name": "Solvent-assisted preparation of SiW12-based adhesive (SSAA)",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heating in methyl alcohol",
+            "description": "heat mixture of SiW12 and TA in methyl alcohol at 90 °C for 30 min"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-TA",
+            "role": "monomer"
+          },
+          {
+            "ref": "MC-SIW12",
+            "role": "assembly agent"
+          }
+        ],
+        "temperature": "90 °C",
+        "duration": "30 min",
+        "solvent": "methyl alcohol",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-CSSP-FIBER-DRAWING",
+        "name": "Heat-assisted drawing of CSSP adhesive into fibers and cobweb",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heat-assisted drawing",
+            "description": "draw adhesive into longer fibers"
+          },
+          {
+            "order": 2,
+            "operation": "weaving",
+            "description": "weave fibers into a cobweb-like structure"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CSSP-ADHESIVE",
+            "role": "bulk adhesive"
+          }
+        ],
+        "form": "fibers/cobweb",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-CSSP-INJECTION",
+        "name": "Injection of CSSP adhesive into tiny glass tube models",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "injection",
+            "description": "inject adhesive into tiny glass tubes of various models"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CSSP-ADHESIVE",
+            "role": "adhesive"
+          }
+        ],
+        "form": "injected into glass tubes",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-LAP-SHEAR",
+        "name": "Lap-shear joint adhesion strength test",
+        "technique": "lap-shear joint method",
+        "specimen": "bonded substrate joints",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "Rheological characterization (viscosity/moduli vs temperature)",
+        "technique": "rheological characterization",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY-LOWT",
+        "name": "Low-temperature rheology from -60 to 90 °C",
+        "technique": "rheology measurements",
+        "temperature_range": "-60 to 90 °C",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "Thermogravimetric analysis (TGA)",
+        "technique": "TGA",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "Differential scanning calorimetry (DSC)",
+        "technique": "DSC",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "Fourier-transform infrared (FT-IR) spectroscopy",
+        "technique": "FT-IR spectroscopy",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-FTIR-TEMPDEP",
+        "name": "Temperature-dependent FT-IR from -196 to 90 °C",
+        "technique": "temperature-dependent FT-IR",
+        "temperature_range": "-196 to 90 °C",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-PXRD",
+        "name": "Powder X-ray diffraction (PXRD)",
+        "technique": "PXRD",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-NMR-1H",
+        "name": "1H NMR in DMSO-d6 (500 MHz)",
+        "technique": "1H NMR",
+        "solvent": "DMSO-d6",
+        "frequency": "500 MHz",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-NMR-13C",
+        "name": "13C NMR spectroscopy",
+        "technique": "13C NMR",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-NMR-29Si",
+        "name": "32Si NMR in DMSO-d6 (500 MHz)",
+        "technique": "32Si NMR",
+        "solvent": "DMSO-d6",
+        "frequency": "500 MHz",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-RAMAN",
+        "name": "Raman spectroscopy",
+        "technique": "Raman spectroscopy",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-MALDI-TOF",
+        "name": "Matrix-assisted laser desorption ionization time-of-flight mass spectrometry (MALDI-TOF-MS)",
+        "technique": "MALDI-TOF-MS",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy (XPS)",
+        "technique": "XPS",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-UV-VIS-DRS",
+        "name": "Diffuse reflectance UV-vis absorption spectroscopy",
+        "technique": "diffuse reflectance UV-vis absorption",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-SEM-EDS",
+        "name": "Scanning electron microscopy with energy-dispersive X-ray spectroscopy (SEM/EDS) mapping",
+        "technique": "SEM and EDS element mapping",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-DFT",
+        "name": "Density functional theory (DFT) calculations",
+        "technique": "DFT calculations",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-MD",
+        "name": "Molecular dynamics (MD) simulation of temperature-dependent interaction energy",
+        "technique": "molecular dynamics simulation",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 3.5,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive (TA:SiW12 = 1:2) bonded to stainless steel (SS) substrate",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 3.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive (TA:SiW12 = 1:2) bonded to aluminum (Al) substrate",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 2.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive (TA:SiW12 = 1:2) bonded to glass substrate",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 2.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive with mass ratio TA:SiW12 = 1:1 on SS substrate",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 1.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive with mass ratio TA:SiW12 = 1:3 on SS substrate",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive on SS substrate at 50 °C",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 3.9,
+        "unit": "MPa",
+        "uncertainty": "~",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive on SS substrate at 0 °C (maximum value)",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-007",
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 2.3,
+        "unit": "MPa",
+        "uncertainty": "~",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive on SS substrate at −196 °C",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-008",
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "property": "glass_transition_temperature",
+        "material": "MC-CSSP-ADHESIVE",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-DSC",
+        "value": -2.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "specimen": "CSSP adhesive (Tg)",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "glass_transition_temperature",
+        "material": "MC-TA",
+        "process": "",
+        "protocol": "TP-DSC",
+        "value": 61.9,
+        "unit": "°C",
+        "value_type": "numerical",
+        "specimen": "TA monomer (Tg)",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "glass_transition_temperature",
+        "material": "MC-PTA",
+        "process": "",
+        "protocol": "TP-DSC",
+        "value": 53.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "specimen": "PTA (Tg)",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "number_average_molecular_weight",
+        "material": "MC-PTA",
+        "process": "PC-CSSP-SYNTHESIS",
+        "protocol": "TP-MALDI-TOF",
+        "value": 3032,
+        "unit": "g/mol",
+        "uncertainty": "~",
+        "value_type": "numerical",
+        "specimen": "linear polymer in CSSP adhesive",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-CPSP-ADHESIVE",
+        "process": "PC-CPSP-SYNTHESIS",
+        "protocol": "TP-LAP-SHEAR",
+        "value": 1.93,
+        "unit": "MPa",
+        "uncertainty": "~",
+        "value_type": "numerical",
+        "specimen": "commercial solvent-based 3M instant adhesive (vendor-sourced comparison)",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-013",
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-CSSP-HBOND-ASSEMBLY",
+        "name": "Hydrogen-bonding interaction between PTA and SiW12 stabilizes the CSSP adhesive network",
+        "driver": "hydrogen-bonding interaction between PTA and SiW12 (abundant hydrogen protons and oxygen-rich surface of SiW12 interacting with PTA)",
+        "response_property": "binding stability / cohesion of the assembled CSSP adhesive network",
+        "direction": "↑",
+        "material_family": "polyoxometalate-based disulfide polymer (poly(thioctic acid)/Keggin POM) solvent-free adhesives",
+        "mechanism_category": "author interpretation supported by theoretical calculation and spectroscopy discussion",
+        "scope_features": "assembled CSSP adhesive system; authors state strong hydrogen-bonding interaction endows cohesion; the mechanism statement is used to explain adhesion and flexibility performance",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-CSSP-LOWT-INTERACTION",
+        "name": "Enhanced PTA-SiW12 interaction energy at low temperature sustains adhesion and flexibility",
+        "driver": "strengthened interfacial/cohesive interaction energy between PTA and SiW12 at low temperature arising from strong hydrogen bonding",
+        "response_property": "adhesion and flexibility at ultra-low temperature (mechanical force transmission and energy dissipation)",
+        "direction": "↑",
+        "material_family": "polyoxometalate-based disulfide polymer solvent-free adhesives",
+        "mechanism_category": "author interpretation supported by MD simulation",
+        "scope_features": "CSSP adhesive under ultra-low temperature; authors propose high interaction energy gives large energy dissipation when dragging the adhesive",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-CSSP-PROTON-CROSSLINK",
+        "name": "Protons in POM govern formation of adhesive and cross-linked sites",
+        "driver": "protons supplied by the polyoxometalate (SiW12 more protons than PW12; absence of protons with Na3PW12O40 or Na-TA)",
+        "response_property": "formation of the solvent-free adhesive and cross-linked sites in assembly (adhesion strength)",
+        "direction": "↑",
+        "material_family": "polyoxometalate/poly(thioctic acid) adhesives (CSSP vs CPSP)",
+        "mechanism_category": "author interpretation from comparative experiments",
+        "scope_features": "comparison of SiW12, PW12, Na3PW12O40 and Na-TA systems; authors state dominating role of protons",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-CSSP-DISULFIDE-ROLE",
+        "name": "Disulfide bonds promote formation of the adhesive",
+        "driver": "presence of disulfide bonds (TA replaced by octanoic acid gives no adhesive)",
+        "response_property": "formation of adhesive",
+        "direction": "↑",
+        "material_family": "disulfide bond-based polymer adhesives",
+        "mechanism_category": "author interpretation from comparative experiment",
+        "scope_features": "replacement of TA with octanoic acid abolishes adhesive formation; authors conclude disulfide bonds play a vital role",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-CSSP-INTERFACIAL-BONDS",
+        "name": "Strong chemical bonds and mechanical interlocking raise adhesion on high-surface-energy substrates",
+        "driver": "strong chemical bonds and mechanical interlocking with substrate (higher free energy and roughness of SS vs PTFE)",
+        "response_property": "shear adhesion strength and adhesion failure mode",
+        "direction": "↑",
+        "material_family": "solvent-free polyoxometalate-based adhesives on metal/glass versus low-surface-energy polymer substrates",
+        "mechanism_category": "author interpretation",
+        "scope_features": "higher free energy and roughness substrates (SS) show cohesive failure and higher strength; PTFE low-surface-energy substrate shows interfacial adhesion failure",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-CSSP-SOLVENT-HBOND",
+        "name": "Water or ethanol disrupts and rebuilds hydrogen-bonded networks causing softening",
+        "driver": "interaction of water or ethanol molecules with the adhesive collapsing and rebuilding parts of the hydrogen-bonded networks",
+        "response_property": "adhesive softness / partial transformation to solvent-assisted adhesive state",
+        "direction": "↑ (softness) via disruption of hydrogen-bonded network",
+        "material_family": "solvent-free hydrogen-bonded polyoxometalate-polymer adhesives",
+        "mechanism_category": "author interpretation",
+        "scope_features": "polar solvent (water, ethanol) immersion at room temperature for 1 day",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-CSSP-RHEOLOGY-HBOND",
+        "name": "Reversible hydrogen-bonding interaction gives reversible rheological behavior with temperature",
+        "driver": "reversible hydrogen-bonding interaction in the solvent-free system",
+        "response_property": "reversible storage modulus, loss modulus and complex viscosity upon cyclic temperature changes",
+        "direction": "non-monotonic (reversible)",
+        "material_family": "solvent-free polyoxometalate/disulfide-polymer adhesives",
+        "mechanism_category": "author interpretation",
+        "scope_features": "temperature cycling between 20 and 90 °C",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-CSSP-POM-ROTATION-BARRIER",
+        "name": "Insertion of spatial POMs lowers cross-linking density and internal rotation barrier, increasing flexibility",
+        "driver": "insertion of spatial POMs reducing cross-linking density and internal rotation barrier of chemical bonds, and low rotation barrier around S-S axis",
+        "response_property": "flexibility of the rubber polymer and chain relaxation with weakened residual stress",
+        "direction": "↑ (flexibility)",
+        "material_family": "disulfide bond-containing rubber polymers with POM functional agents",
+        "mechanism_category": "author rationale / hypothesis (Introduction)",
+        "scope_features": "design rationale for CSSP adhesive; stated as a hypothesized design principle",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      }
+    ]
+  }
+}

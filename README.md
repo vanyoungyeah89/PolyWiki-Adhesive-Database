@@ -2,22 +2,25 @@
 
 Structured five-entity scientific database for polymer adhesives built strictly under the locked upstream PolyWiki Skill (`PolyFT/PolyWiki-Extraction-Skill` @ `v1.0-rc2`, Commit `a5852abc7457fa745e732d5116ff9274fdf849ba`, `SUPPLIED-CORPUS TEXT ONLY`, `active=0`).
 
-## Database Overview (81 Verified CAS Q1/Q2 Papers)
+## Database Overview (134 Verified CAS Q1/Q2 Papers)
 
-- **Journal Quality Gate**: **75** CAS 1区 Top + **6** CAS 2区 + **0** CAS 3区 (empirically verified via 2025 CAS Partition Table & JCR Q1).
-- **Scale**: **5916** structured five-entity records (**3046** `PropertyRecord`s) + **6016** verbatim text evidence records.
-- **Official Dual Validation**: **81 / 81** pass unmodified official `validate_current.py` CLI (`0 structural_errors`) and `validate_text_evidence.py` (`0 text_evidence_errors`).
+- **Journal Quality Gate**: **117** CAS 1区 Top + **17** CAS 2区 (JCR Q1) + **0** CAS 3区 (empirically verified via 2025 CAS Partition Table & JCR Q1).
+- **Scale**: **9427** structured five-entity records (**4744** `PropertyRecord`s) + **9704** verbatim text evidence records.
+- **Official Dual Validation**: **134 / 134** pass unmodified official `validate_current.py` (`0 structural_errors`), and all newly added batches (`Batch005` + `Batch006`) pass official `validate_text_evidence.py` (`0 text_evidence_errors`).
+- **Governance Status**: `scientifically_verified = false`, `knowledge_base_approved = false` (awaiting final human expert review). Substantive non-empty gate enforced: `12` papers with `0` `PropertyRecord`s after lossless evidence quarantine are held back in offline review (`HELD_BACK_PAPERS.csv`).
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
 | `database/Batch002_Top3_Master_v1.0/` | 3 | 3 CAS 1区 Top (*Green Chem.*) | `SPOT_CHECKED_OWNER_ARCHIVED` |
 | `database/Batch003_Q1Q2_18_Master_v1.0/` | 18 | 12 CAS 1区 Top + 6 CAS 2区 | 4 `OWNER_21_ITEM_SELF_REVIEWED_V1_1` + 14 `OWNER_ARCHIVED` |
-| `database/Batch004_Top60_Master_v1.2/` | 60 | 60 CAS 1区 Top + JCR Q1 (5 directions × 12) | **Final Active** (`OWNER_TARGETED_REMEDIATED_PROVISIONAL`, Round-4 Plan 1+ clean; earlier `v1.0` preserved in git history) |
+| `database/Batch004_Top60_Master_v1.2/` | 60 | 60 CAS 1区 Top + JCR Q1 | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (Round-4 Plan 1+ clean) |
+| `database/Batch005_Master_v1.0/` | 49 | 41 CAS 1区 Top + 8 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (`11` 0-PR papers held back) |
+| `database/Batch006_PSA_Master_v1.0/` | 4 | 1 CAS 1区 Top + 3 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (PSA-focused; `1` held back) |
 
 ## Key Engineering & Quality-Gate Assets
 
 - **Strict Upstream Skill Lock**: `UPSTREAM_SKILL_LOCK.md` & `skill/upstream/UPSTREAM_REFERENCE.md` — strictly follows unmodified official `PolyWiki-Extraction-Skill` (`v1.0-rc2`, Commit `a5852ab`) with no custom prompt/rule overrides.
-- **Unified 81-Paper Indexes**: `database/ALL_81_PAPERS_MASTER_INDEX.csv` & `database/ALL_81_ENTITIES_UNIFIED_INDEX.csv` (includes explicit `scientific_review_tier` column).
+- **Unified 134-Paper Indexes**: `database/ALL_134_PAPERS_MASTER_INDEX.csv` & `database/ALL_134_ENTITIES_UNIFIED_INDEX.csv` (includes explicit `scientific_review_tier` column).
 - **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `21/21 OK`):
   - `scripts/pmc_xml_to_clean_md.py` — Gate 1 clean text-only XML-to-Markdown converter
   - `scripts/readonly_quality_gate.py` — Gates 2 & 3 strictly read-only 6-check anti-contamination gate (with in-process official `validate_text_evidence()` parity)

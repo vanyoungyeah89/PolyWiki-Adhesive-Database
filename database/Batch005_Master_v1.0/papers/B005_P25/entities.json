@@ -1,0 +1,838 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_E44_SMP",
+        "name": "E44-SMP (thermally-controlled E44 shape-memory polymer)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "SM_E44_monomer"
+          },
+          {
+            "ref": "SM_PPG_bis_2_aminopropylether",
+            "role": "crosslinker",
+            "basis": "mass ratio 81:46 monomer:crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "SM_E44_monomer",
+        "name": "E44 monomer",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "SM_PPG_bis_2_aminopropylether",
+        "name": "Poly(propyleneglycol)bis(2-aminopropylether)",
+        "material_type": "oligomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_E44_SMP_synthesis",
+        "name": "E44-SMP synthesis (mixing, degassing, precure, post-cure)",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing",
+            "description": "mixing the liquid crosslinker Poly(propyleneglycol)bis(2-aminopropylether) into the liquid E44 monomer at a mass ratio of 81:46"
+          },
+          {
+            "order": 2,
+            "operation": "degassing",
+            "description": "degassed in a vacuum chamber for 30 minutes"
+          },
+          {
+            "order": 3,
+            "operation": "pouring",
+            "description": "poured into molds"
+          },
+          {
+            "order": 4,
+            "operation": "precuring",
+            "temperature": "100 °C",
+            "duration": "1 h",
+            "description": "precured in an oven for one hour at 100°C"
+          },
+          {
+            "order": 5,
+            "operation": "post-curing",
+            "temperature": "130 °C",
+            "duration": "1 h",
+            "description": "post-curing for another hour at 130°C"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "SM_E44_monomer",
+            "role": "monomer",
+            "amount": 81,
+            "basis": "mass ratio"
+          },
+          {
+            "ref": "SM_PPG_bis_2_aminopropylether",
+            "role": "crosslinker",
+            "amount": 46,
+            "basis": "mass ratio"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_E44_SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PC_fibril_molding",
+        "name": "Molding of E44-SMP adhesive fibrils and fibril arrays",
+        "process_stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "molding",
+            "description": "single fibrils with different radii and aspect ratios fabricated using molding methods; fibril arrays arranged in hexagonal structure"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_E44_SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC_R2G_heating",
+        "name": "R2G condition: contact at 90 °C rubber-phase, detach at 30 °C glass-phase",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heating to rubber-phase",
+            "temperature": "90 °C"
+          },
+          {
+            "order": 2,
+            "operation": "contact with glass substrate at 10 µm/s until preload plateau"
+          },
+          {
+            "order": 3,
+            "operation": "dwell",
+            "duration": "5 min"
+          },
+          {
+            "order": 4,
+            "operation": "cooling to glass-phase",
+            "temperature": "30 °C"
+          },
+          {
+            "order": 5,
+            "operation": "pull-off detachment at 30 °C"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_E44_SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC_rubber_phase_test",
+        "name": "Rubber-phase adhesion: contact and detach at 90 °C",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heating to rubber-phase",
+            "temperature": "90 °C"
+          },
+          {
+            "order": 2,
+            "operation": "contact with glass substrate at 10 µm/s until preload plateau"
+          },
+          {
+            "order": 3,
+            "operation": "dwell",
+            "duration": "5 min"
+          },
+          {
+            "order": 4,
+            "operation": "pull-off detachment at 90 °C"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_E44_SMP"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_DMA_storage_modulus",
+        "name": "DMA storage modulus (film tension mode)",
+        "technique": "Dynamic Mechanical Analysis",
+        "mode": "film tension mode",
+        "measured_quantity": "storage modulus vs temperature",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "TP_tensile_modulus",
+        "name": "Tensile Young's modulus at 30 °C and 90 °C (Instron 5566 with furnace)",
+        "technique": "tensile test",
+        "instrument": "Instron 5566 with furnace",
+        "loading": "quasi-static 10 mm/min",
+        "conditions": "glass-phase 30°C and rubber-phase 90°C",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "TP_tensile_stress_strain",
+        "name": "Tensile stress-strain curves at 30 °C and 90 °C, tension speed 10 mm/min",
+        "technique": "tensile test",
+        "tension_speed": "10 mm/min",
+        "conditions": "glass-phase 30°C and rubber-phase 90°C",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP_pull_off_flat_punch",
+        "name": "Pull-off test with flat punch (R = 10 mm) on SMP discs of various thicknesses",
+        "technique": "pull-off test",
+        "punch_radius": "10 mm",
+        "sample": "E44-SMP discs, diameter 100 mm, various thicknesses",
+        "analysis": "non-linear fitting of pull-off force vs sample thickness",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP_adhesion_pull_off_fibrils",
+        "name": "Pull-off adhesion test on E44-SMP fibrils and fibril arrays",
+        "technique": "pull-off test",
+        "contact_speed": "10 µm/s",
+        "dwell": "5 min",
+        "detach_temperatures": "90 °C (rubber-phase) or 30 °C (R2G)",
+        "substrate": "glass",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP_stability_repeatability",
+        "name": "Stability and repeatability contact-detach cycling test",
+        "technique": "repeated contact-detach test",
+        "samples": "macro-sized (R = 2.5 mm, h/R = 5) and micro-sized (R = 250 µm, h/R = 10, 20, 30) fibril arrays",
+        "conditions": "rubber-phase",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_single_fibril_adhesion_strength_1p893MPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_strength",
+        "value": 1.893,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PR_single_fibril_adhesion_strength_R2G_1p893MPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_pull_off_flat_punch",
+        "property": "theoretical_adhesion_strength_R2G",
+        "value": 1.893,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR_theoretical_adhesion_strength_rubber_phase_0p4202MPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_pull_off_flat_punch",
+        "property": "theoretical_adhesion_strength_rubber_phase",
+        "value": 0.4202,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR_work_of_adhesion_glass_phase_1p61",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_pull_off_flat_punch",
+        "property": "work_of_adhesion_glass_phase",
+        "value": 1.61,
+        "unit": "J/m^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR_work_of_adhesion_rubber_phase_20p27",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_pull_off_flat_punch",
+        "property": "work_of_adhesion_rubber_phase",
+        "value": 20.27,
+        "unit": "J/m^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR_elastic_modulus_25_30C_2GPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_E44_SMP_synthesis",
+        "protocol": "TP_tensile_modulus",
+        "property": "elastic_modulus_at_room_temperature",
+        "value": 2,
+        "unit": "GPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR_elastic_modulus_90C_1MPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_tensile_modulus",
+        "property": "elastic_modulus_at_90C",
+        "value": 1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR_max_DMT_radius_R2G_fibril_2p5mm",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "maximum_DMT_like_fibril_radius",
+        "value": 2.5,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_single_fibril_switchability_R2G_20",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_switchability",
+        "value": 20,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR_single_fibril_switchability_buckling_2000",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_switchability_with_preload_buckling",
+        "value": 2000,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR_single_fibril_max_R2G_3p2mm",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "DMT_like_upper_fibril_radius_bound_R2G",
+        "value": 3.2,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR_single_fibril_min_JKR_475um",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "JKR_like_lower_fibril_radius_bound_rubber_phase",
+        "value": 475,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR_work_window_radius_0p5_3p0mm",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "work_window_fibril_radius_range",
+        "value_range": "0.5-3.0 mm",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR_fibril_R2G_strength_matches_up_to_2p7mm",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "fibril_radius_up_to_which_measured_adhesion_matches_theoretical",
+        "value": 2.7,
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR_rubber_phase_fibril_strength_below_100kPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_strength_rubber_phase",
+        "value": 100,
+        "unit": "kPa",
+        "value_type": "categorical_bound",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR_theoretical_strength_rubber_phase_420p2kPa",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_pull_off_flat_punch",
+        "property": "theoretical_adhesion_strength_rubber_phase",
+        "value": 420.2,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR_fibril_switchability_exceed_20",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_switchability_via_regime_switching",
+        "value": 20,
+        "unit": "dimensionless",
+        "value_type": "categorical_bound",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR_repeatability_DMT_variation_4pct",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_stability_repeatability",
+        "property": "adhesion_strength_variation_over_30_cycles_DMT",
+        "value": 4,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR_rubber_phase_strength_independent_of_aspect_ratio",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "R2G_adhesion_strength_dependence_on_aspect_ratio",
+        "value": "independent of aspect ratio",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR_buckled_switchability_order_2000",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "adhesion_switchability_buckled_fibrils",
+        "value": 2000,
+        "unit": "dimensionless",
+        "value_type": "categorical_order",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR_array_switchability_1000",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_adhesion_switchability_with_buckling",
+        "value": 1000,
+        "unit": "dimensionless",
+        "value_type": "categorical_bound",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "conditions": {
+          "value_qualifier": ">"
+        }
+      },
+      {
+        "id": "PR_array_switchability_nonbuckled_20",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_adhesion_switchability_rubber_phase",
+        "value": 20,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_array_adhesion_efficiency_57p8pct",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_adhesion_efficiency",
+        "value": 57.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR_array_load_capacity_1000mm2_ratio_single",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_load_capability_ratio_to_single_fibril",
+        "value": 1.4,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR_array_load_capacity_1000mm2_ratio_elastomer",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_load_capability_ratio_to_elastomeric_arrays",
+        "value": 23.89,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR_array_largest_37fibrils_load_60kg",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_load_capacity",
+        "value": 60,
+        "unit": "kg",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR_array_largest_37fibrils_to_own_weight_2307",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "load_capacity_to_own_weight_ratio",
+        "value": 2307,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_single_fibril_device_cross_section_19p6mm2",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "single_fibril_cross_sectional_area",
+        "value": 19.6,
+        "unit": "mm^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR_single_fibril_device_load_0p3_1p56kg",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "single_fibril_device_load_capacity",
+        "value_range": "0.3-1.56 kg",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR_19fibril_array_load_40kg",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_load_capacity_19_fibrils",
+        "value": 40,
+        "unit": "kg",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR_37fibril_array_effective_area_1091mm2",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "array_effective_contact_area_37_fibrils",
+        "value": 1091,
+        "unit": "mm^2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR_array_durability_degradation_lt10pct",
+        "material": "MC_E44_SMP",
+        "process": "PC_rubber_phase_test",
+        "protocol": "TP_stability_repeatability",
+        "property": "adhesion_force_degradation_after_100_cycles",
+        "value": 10,
+        "unit": "%",
+        "value_type": "categorical_bound",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "conditions": {
+          "value_qualifier": "<"
+        }
+      },
+      {
+        "id": "PR_soft_gripper_hold_weight_1p66kg",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "single_fibril_gripper_max_load",
+        "value": 1.66,
+        "unit": "kg",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR_array_heating_to_60C_time_lt1min",
+        "material": "MC_E44_SMP",
+        "process": "PC_R2G_heating",
+        "protocol": "TP_adhesion_pull_off_fibrils",
+        "property": "time_to_reach_60C_by_hairdryer",
+        "value": 1,
+        "unit": "min",
+        "value_type": "categorical_bound",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_R2G_regime_switch",
+        "driver": "Rubber-to-glass (R2G) phase transition of the shape memory polymer fibril, switching the adhesion regime between DMT-like (contact/load in glass-phase) and JKR-like (detachment in rubber-phase) governed by the dimensionless parameter χ_f relative to 0.5",
+        "response_property": "adhesion strength and adhesion switchability of single fibrils",
+        "direction": "non-monotonic; strong adhesion in DMT-like glass-phase (χ_f < 0.5), weak adhesion in JKR-like rubber-phase (χ_f > 0.5)",
+        "material_family": "R2G phase-change smart adhesives (shape memory polymers), exemplified by E44-SMP",
+        "scope_features": "For an elastomeric fibril on a rigid substrate, adhesion regime is DMT-like when χ_f < 0.5 and JKR-like when χ_f > 0.5; DMT-like requires uniform stress at the contact interface and equal load sharing.",
+        "mechanism_category": "classic theory / empirical rule",
+        "support_list": [
+          "PR_single_fibril_adhesion_strength_1p893MPa",
+          "PR_theoretical_adhesion_strength_rubber_phase_0p4202MPa",
+          "PR_single_fibril_switchability_R2G_20"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME_shape_locking",
+        "driver": "Shape-locking during adhesion enabled by the R2G transition",
+        "response_property": "adhesion enhancement and preload dependence in SMP adhesives",
+        "direction": "up (shape-locking plays a pivotal role in notable adhesion enhancement)",
+        "material_family": "shape memory polymer adhesives",
+        "scope_features": "Existing reports based on conventional elasticity theory fall short of explaining the adhesion enhancement and unique preload dependence; recent contact mechanics of R2G adhesion reveal the pivotal role of shape-locking.",
+        "mechanism_category": "empirical rule",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME_DMT_uniform_stress",
+        "driver": "DMT-like adhesion regime (χ_f < 0.5) with uniform normal stress distribution at the fibril-adherend contact interface",
+        "response_property": "adhesion strength and load scalability at single-fibril and array level",
+        "direction": "up (uniform stress and equal load sharing give strong, scalable adhesion)",
+        "material_family": "R2G SMP fibrillar adhesives",
+        "scope_features": "In the DMT-like regime the fibril detaches uniformly at the contact interface with uniform stress; in the JKR-like regime detachment initiates at the periphery and propagates inwards with concentrated edge stress, giving weak adhesion.",
+        "mechanism_category": "classic theory",
+        "support_list": [
+          "PR_fibril_R2G_strength_matches_up_to_2p7mm",
+          "PR_single_fibril_max_R2G_3p2mm",
+          "PR_array_adhesion_efficiency_57p8pct"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME_equal_load_sharing_arrays",
+        "driver": "Dividing a large single fibril into smaller fibrils within the work window (DMT-like regime, equal load sharing among fibrils)",
+        "response_property": "R2G load capability and array adhesion efficiency",
+        "direction": "up (increased R2G load capability; slow decay of R2G adhesion strength with increasing apparent contact area)",
+        "material_family": "R2G SMP fibrillar adhesive arrays",
+        "scope_features": "Both adhesion strength and switchability are maintained by using fibril arrays with each fibril below the DMT-limit in radius; under R2G conditions larger single fibrils show edge stress concentration.",
+        "mechanism_category": "classic theory",
+        "support_list": [
+          "PR_array_adhesion_efficiency_57p8pct",
+          "PR_array_load_capacity_1000mm2_ratio_single",
+          "PR_array_switchability_nonbuckled_20"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME_buckling_switchability",
+        "driver": "Preload-induced buckling/bulging of fibrils in the rubber-phase (controlled buckling)",
+        "response_property": "adhesion switchability",
+        "direction": "up (switchability increases to the order of ~2000 for single buckled fibrils; >1000 for arrays)",
+        "material_family": "R2G SMP fibrillar adhesives",
+        "scope_features": "The rubber-phase adhesion strength of fibrils is highly sensitive to aspect ratio when it is below 4, giving rapid increase of switchability; above aspect ratio 4 switchability increases slowly. Controlled buckling of fibril arrays further increases switchability by two orders of magnitude.",
+        "mechanism_category": "empirical rule",
+        "support_list": [
+          "PR_single_fibril_switchability_buckling_2000",
+          "PR_buckled_switchability_order_2000",
+          "PR_array_switchability_1000"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME_Dahlquist_criterion",
+        "driver": "Elastic modulus E_f < 1 MPa in the rubber-phase (Dahlquist criterion)",
+        "response_property": "stickiness / attachment to rough surfaces",
+        "direction": "up (sufficient stickiness for sticky attachment when E_f < 1 MPa)",
+        "material_family": "R2G SMP and elastomeric fibrillar adhesives",
+        "scope_features": "Requirement for R2G fibrils to adhere to rough surfaces according to Dahlquist criterion; E44-SMP modulus ranges from 2 GPa at room temperature to 1 MPa at 90°C.",
+        "mechanism_category": "classic theory",
+        "support_list": [
+          "PR_elastic_modulus_90C_1MPa",
+          "PR_elastic_modulus_25_30C_2GPa"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME_work_window_size_effect",
+        "driver": "Ratio between cohesive zone length l_cz and fibril radius R (geometric, elastic and interfacial parameters)",
+        "response_property": "fibril radius range for strong adhesion and easy detachment",
+        "direction": "non-monotonic; viable fibril size window of 0.5–3.0 mm",
+        "material_family": "R2G SMP fibrillar adhesives",
+        "scope_features": "Large fibrils (R > 3.2 mm) show decreased adhesion strength due to JKR-like detachment; small fibrils (R < 475 µm) remain DMT-like with limited switchability.",
+        "mechanism_category": "classic theory",
+        "support_list": [
+          "PR_work_window_radius_0p5_3p0mm",
+          "PR_single_fibril_max_R2G_3p2mm",
+          "PR_single_fibril_min_JKR_475um"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      }
+    ]
+  }
+}

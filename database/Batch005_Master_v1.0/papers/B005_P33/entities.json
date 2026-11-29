@@ -1,0 +1,1061 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PULP-2360",
+        "material_type": "natural",
+        "name": "bleached kraft pulp (viscosity-average DP 2360)",
+        "components": [
+          {
+            "ref": "MC-CELLULOSE",
+            "role": "cellulose_component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-CELLULOSE",
+        "material_type": "natural",
+        "name": "cellulose",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-EMIM-OAC",
+        "material_type": "small_molecule",
+        "name": "1-ethyl-3-methylimidazolium acetate [emim][OAc]",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-CELLULOSE-IL",
+        "material_type": "solution",
+        "name": "cellulose-[emim][OAc] solution (5 wt.% cellulose)",
+        "components": [
+          {
+            "ref": "MC-CELLULOSE",
+            "role": "solute",
+            "amount": 5,
+            "unit": "wt%",
+            "basis": "solution"
+          },
+          {
+            "ref": "MC-EMIM-OAC",
+            "role": "solvent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-MCC",
+        "material_type": "natural",
+        "name": "microcrystalline cellulose (Avicel PH-101), DP_v 180",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-MFC",
+        "material_type": "natural",
+        "name": "microfibrillated cellulose, DP_v 1470",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-CATIONIC-PULP",
+        "material_type": "natural",
+        "name": "cationic pulp (trimethylammonium chloride-modified bleached kraft pulp)",
+        "components": [
+          {
+            "ref": "MC-PULP-2360",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-GTMAC",
+            "role": "modifier",
+            "amount": 12.5,
+            "unit": "mol/mol",
+            "basis": "total cellulose anhydroglucose unit hydroxyl groups"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-GTMAC",
+        "material_type": "small_molecule",
+        "name": "glycidyl trimethylammonium chloride",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-PINE-WOOD",
+        "material_type": "natural",
+        "name": "Scots pine (Pinus sylvestris) sapwood, oven-dry density 480 kg m^-3",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-BIRCH-VENEER",
+        "material_type": "natural",
+        "name": "silver birch (Betula pendula) veneers, 1.5 mm thickness, 520 kg m^-3",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "MC-PF-RESIN",
+        "material_type": "polymer",
+        "name": "commercial phenol formaldehyde resin",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "MC-NORWAY-SPRUCE",
+        "material_type": "natural",
+        "name": "Norway spruce (Picea Abies), density 320 kg m^-3",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CELLULOSE-DISSOLUTION",
+        "stage": "synthesis",
+        "name": "cellulose dissolution in [emim][OAc]",
+        "inputs": [
+          "MC-CELLULOSE",
+          "MC-EMIM-OAC"
+        ],
+        "products": [
+          "MC-CELLULOSE-IL"
+        ],
+        "operations": [
+          "freeze-drying 72 h (-45 °C, 0.1 mbar)",
+          "vacuum drying of cellulose and IL at 70 °C, 200 mbar for 24 h",
+          "dissolution in vertical kneader at 85 °C for 2 h"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-CATIONIC-PULP-SYNTHESIS",
+        "stage": "synthesis",
+        "name": "cationic modification of pulp with GTMAC",
+        "inputs": [
+          "MC-PULP-2360",
+          "MC-GTMAC"
+        ],
+        "products": [
+          "MC-CATIONIC-PULP"
+        ],
+        "operations": [
+          "mixing pulp with NaOH (7.5 wt.% pulp, 5 wt.% NaOH)",
+          "GTMAC addition at 12.5:1 molar ratio to AGU hydroxyls",
+          "reaction at 65 °C for 6 h with stirring",
+          "neutralization with HCl",
+          "filtration and washing with deionized water",
+          "freeze-drying"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-WOOD-BONDING",
+        "stage": "processing",
+        "name": "wood bonding with cellulose-IL solution",
+        "inputs": [
+          "MC-CELLULOSE-IL",
+          "MC-PINE-WOOD"
+        ],
+        "operations": [
+          "application at solid spread rate 9 g m^-2",
+          "preheating 5 min at 140 °C in hydraulic hot press",
+          "compression at 1.5 MPa for 25 min",
+          "rinsing with deionized water for cellulose regeneration",
+          "air-drying at 20 °C, 30 % RH",
+          "conditioning at 65 % RH, 20 °C"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-PLYWOOD-PULP-IL",
+        "stage": "processing",
+        "name": "3-layer birch plywood bonding with pulp-IL",
+        "inputs": [
+          "MC-BIRCH-VENEER",
+          "MC-CELLULOSE-IL"
+        ],
+        "operations": [
+          "same procedure as solid wood bonding"
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-PLYWOOD-PF",
+        "stage": "processing",
+        "name": "3-layer birch plywood bonding with commercial PF film",
+        "inputs": [
+          "MC-BIRCH-VENEER",
+          "MC-PF-RESIN"
+        ],
+        "operations": [
+          "hot-pressed under the same conditions"
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-HOT-PRESSING-ONLY",
+        "stage": "processing",
+        "name": "MCC-IL bonding without regeneration (hot-pressing only control)",
+        "inputs": [
+          "MC-MCC",
+          "MC-EMIM-OAC",
+          "MC-PINE-WOOD"
+        ],
+        "operations": [
+          "hot pressing without rinsing step"
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PC-BOILING-TEST-TREATMENT",
+        "stage": "post-treatment",
+        "name": "boiling/water-soaking exposure of pulp-bonded wood",
+        "operations": [
+          "submerged in boiling water 6 h",
+          "soaking in 20 °C water 2 h"
+        ],
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TENSILE-SHEAR",
+        "name": "tensile shear test of lap-joint wood (EN 302-1:2023 type A1, modified)",
+        "specimen": "150 × 15 × 20 mm^3 lap-joint specimens",
+        "conditions": "5 mm min^-1; dry state after one-week conditioning at 20 °C, 65% RH",
+        "instrument": "Zwick 1475 universal testing device",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-SHEAR-STIFFNESS-VIDEO",
+        "name": "shear stiffness determination by video point tracking",
+        "instrument": "EOS R8 frame (Canon) with RF 24–105 mm F4L IS USM lens",
+        "conditions": "slope of stress-strain curve within linear elastic region (0-1% strain)",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-WAXS",
+        "name": "wide-angle X-ray scattering",
+        "instrument": "Xeuss 3.0 C SAXS/WAXS (Xenocs, France), Cu Kα radiation (1.542 Å)",
+        "specimen": "radial-longitudinal sections ~0.7 mm thickness",
+        "conditions": "beam ~0.4 mm × 0.4 mm; samples in vacuum; data normalized and azimuthally averaged (XSACT 2.7)",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "instrument": "Spectrum Two FT-IR Spectrometer with LiTaO_3 detector (PerkinElmer, USA)",
+        "conditions": "resolution 4 cm^-1; 32 scans; range 600–3800 cm^-1",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-CONFOCAL-RAMAN",
+        "name": "confocal Raman microscopy and mapping",
+        "specimen": "25 μm transverse sections; delignified for mapping",
+        "conditions": "532 nm laser; 64× water-immersion objective; 2400 lines mm^-1 grating; mapping 349 lines × 226 points, 0.4 μm step; integration 0.5 s at 100% laser intensity",
+        "instrument": "Renishaw inVia Qontor confocal Raman microscope",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-DPV",
+        "name": "viscosity-average degree of polymerization (intrinsic viscosity)",
+        "conditions": "according to SCAN-CM 15:88 standard",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "viscosity of cellulose-IL solutions",
+        "instrument": "Anton Paar MCR302 stress-controlled rheometer, plate-plate 25 mm, Peltier temperature control",
+        "conditions": "20 °C and 140 °C; logarithmic shear rate ramp 0.01 to 10 s^-1; 23 data points; dwell 10 s per point",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-WIESNER-STAINING",
+        "name": "Wiesner staining and light microscopy",
+        "specimen": "25 μm transverse sections",
+        "conditions": "2% phloroglucinol in 95% ethanol 5 min, mounted with 6 M HCl",
+        "instrument": "Olympus BX53M light microscope",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "scanning electron microscopy",
+        "instrument": "ZEISS Sigma VP SEM",
+        "specimen": "trimmed surface sputtered with Au/Pt (80:20)",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-FLUORESCENCE-MICROSCOPY",
+        "name": "fluorescence microscopy with calcofluor white",
+        "specimen": "25 μm transverse sections stained with calcofluor white",
+        "conditions": "blue light λ_EX = 420 nm; 20× objective, 1.6× tube lens",
+        "instrument": "Axio Observer Z1 microscope (Carl Zeiss) with Axiocam 503 camera",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-CELL-WALL-SWELLING",
+        "name": "cell wall swelling observation by light microscopy",
+        "specimen": "30 μm transverse section of solid pine wood covered with cellulose-IL solution between glass slides",
+        "conditions": "incubation at 20 °C or 60 °C, up to 30–60 min",
+        "instrument": "Olympus BX53M microscope",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-SOLIDWOOD-SHEAR-STRENGTH",
+        "material": "MC-PINE-WOOD",
+        "property": "shear_strength",
+        "value": 12.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-SOLIDWOOD-STRAIN-FAILURE",
+        "material": "MC-PINE-WOOD",
+        "property": "strain_to_failure",
+        "value": 3.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-SOLIDWOOD-SHEAR-STIFFNESS",
+        "material": "MC-PINE-WOOD",
+        "property": "shear_stiffness",
+        "value": 392,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-PULP-IL-SHEAR-STIFFNESS",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-SHEAR-STIFFNESS-VIDEO",
+        "property": "shear_stiffness",
+        "value": 496,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-MFC-IL-SHEAR-STIFFNESS",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-SHEAR-STIFFNESS-VIDEO",
+        "property": "shear_stiffness",
+        "value": 508,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-MCC-IL-SHEAR-STIFFNESS",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-SHEAR-STIFFNESS-VIDEO",
+        "property": "shear_stiffness",
+        "value": 527,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-MCC-IL-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 15.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-MFC-IL-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 17.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-PULP-IL-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 19.6,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-MCC-IL-STRAIN-FAILURE",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "property": "strain_to_failure",
+        "value": 4.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-MFC-IL-STRAIN-FAILURE",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "property": "strain_to_failure",
+        "value": 4.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-HOTPRESS-ONLY-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-HOT-PRESSING-ONLY",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 11.9,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-PULP-IL-BOILED-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-BOILING-TEST-TREATMENT",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 17.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-PULP-IL-BOILED-RETENTION",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-BOILING-TEST-TREATMENT",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength_retention",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-PLYWOOD-PULP-IL-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-PLYWOOD-PULP-IL",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 4.9,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-PLYWOOD-PF-SHEAR-STRENGTH",
+        "material": "MC-PF-RESIN",
+        "process": "PC-PLYWOOD-PF",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 2.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-PLYWOOD-PULP-IL-WET-SHEAR-STRENGTH",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-PLYWOOD-PULP-IL",
+        "property": "wet_shear_strength",
+        "value": 1.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-NORWAY-SPRUCE-PULP-IL-SHEAR-STRENGTH",
+        "material": "MC-NORWAY-SPRUCE",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-TENSILE-SHEAR",
+        "property": "shear_strength",
+        "value": 14.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-PULP-DPV",
+        "material": "MC-PULP-2360",
+        "protocol": "TP-DPV",
+        "property": "viscosity_average_degree_of_polymerization",
+        "value": 2360,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-MFC-DPV",
+        "material": "MC-MFC",
+        "protocol": "TP-DPV",
+        "property": "viscosity_average_degree_of_polymerization",
+        "value": 1470,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-MCC-DPV",
+        "material": "MC-MCC",
+        "protocol": "TP-DPV",
+        "property": "viscosity_average_degree_of_polymerization",
+        "value": 180,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-MCC-IL-BONDING-THICKNESS",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "property": "bonding_interface_thickness",
+        "value": 88,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-MFC-PULP-IL-BONDING-THICKNESS",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "property": "bonding_interface_thickness",
+        "value": 120,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-IL-PENETRATION-DISTANCE",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "property": "ionic_liquid_penetration_distance",
+        "value": 450,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-EARLYWOOD-CELLWALL-THICKNESS-INITIAL",
+        "material": "MC-PINE-WOOD",
+        "property": "earlywood_tracheid_compound_cell_wall_thickness",
+        "value": 6.1,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-LATEWOOD-CELLWALL-THICKNESS-INITIAL",
+        "material": "MC-PINE-WOOD",
+        "property": "latewood_tracheid_compound_cell_wall_thickness",
+        "value": 10.6,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-EARLYWOOD-CELLWALL-THICKNESS-60C-10MIN",
+        "material": "MC-PINE-WOOD",
+        "protocol": "TP-CELL-WALL-SWELLING",
+        "property": "earlywood_tracheid_compound_cell_wall_thickness",
+        "value": 12.6,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-CELLWALL-THICKNESS-INCREASE-AFTER-RINSING",
+        "material": "MC-PINE-WOOD",
+        "process": "PC-WOOD-BONDING",
+        "property": "cell_wall_thickness_increase_after_water_rinsing",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-WAXS-BULK-PEAK-1",
+        "material": "MC-PINE-WOOD",
+        "protocol": "TP-WAXS",
+        "property": "waxs_scattering_peak_position",
+        "value": 14.6,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-WAXS-BULK-PEAK-2",
+        "material": "MC-PINE-WOOD",
+        "protocol": "TP-WAXS",
+        "property": "waxs_scattering_peak_position",
+        "value": 16.2,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-WAXS-BULK-PEAK-3",
+        "material": "MC-PINE-WOOD",
+        "protocol": "TP-WAXS",
+        "property": "waxs_scattering_peak_position",
+        "value": 21.7,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-FTIR-BULK-OH-PEAK",
+        "material": "MC-PINE-WOOD",
+        "protocol": "TP-ATR-FTIR",
+        "property": "ftir_oh_stretch_peak_position",
+        "value": 3354,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-FTIR-INTERFACE-OH-PEAK",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-ATR-FTIR",
+        "property": "ftir_oh_stretch_peak_position",
+        "value": 3335,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-FTIR-CATIONIC-PULP-TMAC-PEAK",
+        "material": "MC-CATIONIC-PULP",
+        "protocol": "TP-ATR-FTIR",
+        "property": "ftir_trimethylammonium_absorption_band_position",
+        "value": 1478,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "PR-CATIONIC-PULP-SEDIMENTATION-STABILITY",
+        "material": "MC-CATIONIC-PULP",
+        "property": "colloidal_stability_in_sedimentation_test",
+        "value": "colloidally stable after standing 5 min",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-CATIONIC-INTERFACE-CN-PEAK",
+        "material": "MC-CATIONIC-PULP",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_cn_stretch_peak_position",
+        "value": 764,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-CATIONIC-INTERFACE-CELLULOSE-II-PEAK",
+        "material": "MC-CATIONIC-PULP",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_cellulose_II_peak_position",
+        "value": 576,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-BONDING-LINE-LIGNIN-PEAK",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_lignin_phenolic_ring_peak_position",
+        "value": 1600,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-BONDING-INTERFACE-CONIFERYL-ALDEHYDE-PEAK-1",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_coniferyl_aldehyde_peak_position",
+        "value": 1656,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-BONDING-INTERFACE-CONIFERYL-ALDEHYDE-PEAK-2",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_coniferyl_aldehyde_peak_position",
+        "value": 1137,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "PR-RAMAN-BONDING-INTERFACE-STILBENE-PEAK",
+        "material": "MC-CELLULOSE-IL",
+        "process": "PC-WOOD-BONDING",
+        "protocol": "TP-CONFOCAL-RAMAN",
+        "property": "raman_stilbene_cc_stretch_peak_position",
+        "value": 1630,
+        "unit": "cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-CELLULOSE-IL-PENETRATION-PIT-FILTER",
+        "name": "Cell-wall pits act as a molecular-weight-selective filter during hot-pressing penetration",
+        "driver": "pore/pit size of the wood cell wall acting as a filter while hot-pressing pushes cellulose-IL solution through pits, combined with cellulose molecular weight (hydrodynamic size of dissolved cellulose)",
+        "response_property": "distribution and penetration depth of regenerated cellulose within the wood cellular structure at the bonding interface",
+        "direction": "non-monotonic",
+        "material_family": "cellulose-ionic liquid bonded wood (pulp, MFC, MCC in [emim][OAc])",
+        "scope_features": "Established for hot-pressing at 140 °C with 5 wt.% cellulose-IL solutions; low-MW MCC penetrates through pits into more cells but fails to form an entangled network and is partly washed out on rinsing, whereas high-MW pulp/MFC become jammed near the interface and regenerate there",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "ME-CELLULOSE-MW-STRESS-TRANSFER",
+        "name": "Higher cellulose molecular weight yields an entangled regenerated network enabling stress transfer and strong bonding",
+        "driver": "cellulose molecular weight of the bonding agent (chain entanglement ability of the regenerated cellulose network)",
+        "response_property": "shear strength of bonded wood",
+        "direction": "↑",
+        "material_family": "cellulose-ionic liquid bonded wood (pulp > MFC > MCC molecular weight series)",
+        "scope_features": "Authors state higher molecular weight cellulose enables a regenerated cellulose matrix inside cells with possible physical entanglement with cell wall polymers, interconnecting adjacent tracheids; both interlocked cell structure and lumen filling with regenerated cellulose required, since hot-pressing without regeneration gave low strength",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-PULP-IL-SHEAR-STRENGTH",
+          "PR-MFC-IL-SHEAR-STRENGTH",
+          "PR-MCC-IL-SHEAR-STRENGTH",
+          "PR-HOTPRESS-ONLY-SHEAR-STRENGTH"
+        ],
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-MULTISCALE-BONDING-INTERFACE",
+        "name": "Multiscale interface (mechanical interlocking + regenerated cellulose network + compatibilized interface) enables strong, water-resistant bonding",
+        "driver": "combination of micrometer-scale mechanical interlocking of densified wood cells, an interconnecting regenerated cellulose network filling lumina, and a compatibilized interface between regenerated cellulose and wood cell wall",
+        "response_property": "shear strength / stress transfer at the bonded interface",
+        "direction": "↑",
+        "material_family": "cellulose-ionic liquid bonded wood assemblies",
+        "scope_features": "Authors attribute bulk-wood fracture at stress above nominal solid-wood shear strength to efficient stress transfer from the bonding interface; both interlocked structure and lumen filling with regenerated cellulose are required",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-PULP-IL-SHEAR-STRENGTH",
+          "PR-MFC-IL-SHEAR-STRENGTH",
+          "PR-MCC-IL-SHEAR-STRENGTH"
+        ],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-IL-PULP-SOLUTION-SWELLING",
+        "name": "Pulp-IL solution disrupts cellulose I-beta intermolecular interactions, swelling the wood cell wall",
+        "driver": "ionic liquid dissolution of cellulose and native wood cell wall components disrupting intermolecular interactions between cellulose chains in crystallites",
+        "response_property": "wood cell wall swelling (cell wall thickness)",
+        "direction": "↑",
+        "material_family": "wood cell wall treated with cellulose-[emim][OAc] solution",
+        "scope_features": "Selective disruption of (1-10) and (110) surfaces of cellulose I-beta; swelling is temperature- and time-dependent (negligible at 20 °C, pronounced at 60 °C); after water rinsing, cell walls contract to an intermediate state",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-EARLYWOOD-CELLWALL-THICKNESS-60C-10MIN",
+          "PR-CELLWALL-THICKNESS-INCREASE-AFTER-RINSING"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-LIGNIN-DISSOLUTION-STILBENE-FORMATION",
+        "name": "Partial dissolution of cell wall lignin by pulp-IL converts coniferyl aldehyde to stilbene",
+        "driver": "contact of wood cell wall lignin with the pulp-IL solution at the bonding interface",
+        "response_property": "lignin coniferyl aldehyde content / stilbene structure formation",
+        "direction": "non-monotonic",
+        "material_family": "wood cell wall lignin at cellulose-IL bonding interface (Scots pine)",
+        "scope_features": "Observed at the bonding interface as reduction of coniferyl aldehyde and emergence of stilbene; the conversion is an author interpretation supported by Wiesner staining and Raman observations",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-RAMAN-BONDING-INTERFACE-CONIFERYL-ALDEHYDE-PEAK-1",
+          "PR-RAMAN-BONDING-INTERFACE-CONIFERYL-ALDEHYDE-PEAK-2",
+          "PR-RAMAN-BONDING-INTERFACE-STILBENE-PEAK"
+        ],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-LIGNIN-ENTANGLEMENT-LUMEN-MOBILITY",
+        "name": "Molten lignin and IL-dissolved cellulose physically entangle, mobilizing lignin into cell lumina",
+        "driver": "melting of lignin during hot-pressing at 140 °C (above lignin glass transition temperature) together with physical entanglement with IL-dissolved cellulose",
+        "response_property": "presence/mobility of lignin within cell lumina at the bonding interface",
+        "direction": "↑",
+        "material_family": "cationic-pulp-IL bonded wood (wood cell wall lignin)",
+        "scope_features": "Authors state lignin is presumably molten at 140 °C hot-pressing and that IL-dissolved cellulose and molten lignin become physically entangled, allowing lignin to move into lumina where cellulose is subsequently regenerated",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-RAMAN-BONDING-LINE-LIGNIN-PEAK"
+        ],
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME-MIDDLE-LAMELLA-SECONDARY-PATHWAY",
+        "name": "Molten lignin in the middle lamella enables a secondary penetration pathway for cellulose-IL solution",
+        "driver": "molten state of lignin in the middle lamella at the hot-pressing temperature (140 °C) reached above the lignin glass transition temperature",
+        "response_property": "penetration of regenerated cationic cellulose into the middle lamella and cell corner region",
+        "direction": "↑",
+        "material_family": "cationic-pulp-IL bonded wood",
+        "scope_features": "Authors state the middle lamella was identified as a secondary penetration pathway, not reported in conventional adhesive-based wood bonding; lignin serves as binder between tracheids",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME-WATER-REGENERATION-CELLULOSE-RECRYSTALLIZATION",
+        "name": "Water-triggered regeneration recrystallizes disrupted cellulose microfibrils without producing detectable cellulose II",
+        "driver": "water-triggered regeneration of dissolved cellulose after rinsing (removal of ionic liquid)",
+        "response_property": "cellulose crystalline structure (crystallinity/recrystallization and polymorph type) at the bonding interface",
+        "direction": "↑",
+        "material_family": "cellulose-IL bonded wood cell wall cellulose",
+        "scope_features": "WAXS patterns after rinsing were nearly identical to bulk wood, explained by recrystallization of disrupted cellulose microfibrils; no detectable cellulose II formed at the interface, unlike separately prepared regenerated pulp, so water-induced regeneration does not consistently produce cellulose I to cellulose II transition",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-WAXS-BULK-PEAK-1",
+          "PR-WAXS-BULK-PEAK-2",
+          "PR-WAXS-BULK-PEAK-3",
+          "PR-FTIR-INTERFACE-OH-PEAK",
+          "PR-FTIR-BULK-OH-PEAK"
+        ],
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME-FTIR-OH-SHIFT-REGENERATED-CELLULOSE",
+        "name": "OH-stretch peak shift at the interface is attributable to regenerated cellulose from the pulp-IL solution",
+        "driver": "presence of regenerated cellulose from the pulp-IL solution at the bonding interface (similarity of interface FTIR spectrum to pulp fiber in the 3600-3000 cm^-1 region)",
+        "response_property": "FTIR O-H stretching band position at the bonding interface",
+        "direction": "↓",
+        "material_family": "cellulose-IL bonded wood interface",
+        "scope_features": "Molecular structure in the 1800-600 cm^-1 range remained consistent with bulk wood; characteristic cellulose II peaks of separately regenerated pulp were absent at the interface",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-FTIR-INTERFACE-OH-PEAK",
+          "PR-FTIR-BULK-OH-PEAK"
+        ],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "ME-MCC-DENSIFICATION-INTERLOCKING-TOUGHNESS",
+        "name": "Greater densification at the bonding interface enhances mechanical interlocking of wood cells",
+        "driver": "extent of densification of wood cells at the bonding interface during hot-pressing",
+        "response_property": "mechanical interlocking of wood cells (reflected in strain-to-failure and shear stiffness)",
+        "direction": "↑",
+        "material_family": "MCC-IL bonded wood versus MFC/pulp-IL bonded wood",
+        "scope_features": "Authors attribute the MCC-IL sample's strain-to-failure close to MFC despite lower molecular weight to greater densification at the bonding interface; the enhanced interlocking together with regenerated cellulose filling is stated to be needed for strong bonding",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-MCC-IL-STRAIN-FAILURE",
+          "PR-MFC-IL-STRAIN-FAILURE",
+          "PR-MCC-IL-SHEAR-STIFFNESS"
+        ],
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "ME-CATIONIC-GTMAC-COLLOIDAL-STABILITY",
+        "name": "Covalent introduction of charged trimethylammonium chloride groups onto cellulose microfibrils confers colloidal stability",
+        "driver": "covalent substitution of cellulose hydroxyl groups by charged trimethylammonium chloride (GTMAC modification)",
+        "response_property": "colloidal stability of the pulp suspension (sedimentation behavior)",
+        "direction": "↑",
+        "material_family": "cationic cellulose pulp",
+        "scope_features": "Original pulp precipitated after standing 5 min while cationic pulp remained colloidally stable; authors interpret this as indication of successful introduction of charged groups",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-CATIONIC-PULP-SEDIMENTATION-STABILITY"
+        ],
+        "evidence_refs": [
+          "EV-000083"
+        ]
+      }
+    ]
+  }
+}

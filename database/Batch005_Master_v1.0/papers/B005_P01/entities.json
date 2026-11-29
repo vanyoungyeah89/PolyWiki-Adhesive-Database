@@ -1,0 +1,1008 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_CH",
+        "name": "chitosan",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC_CH_acetic",
+        "name": "chitosan-acetic acid adhesive (CH-acetic)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_CH",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC_CH_citric",
+        "name": "chitosan-citric acid adhesive (CH-citric)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_CH",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC_CH_acetic_PER",
+        "name": "chitosan-acetic acid-pentaerythritol adhesive (CH-acetic-PER)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_CH",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC_CH_citric_PER",
+        "name": "chitosan-citric acid-pentaerythritol adhesive (CH-citric-PER)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_CH",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_dissolution_acetic",
+        "name": "chitosan dissolution in acetic acid solution",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "stirring",
+            "details": "stirred (1600 rpm) using an impeller and drill press until mostly dissolved"
+          },
+          {
+            "operation": "mechanical_rolling",
+            "details": "placed on mechanical rollers until homogeneous and stored until deaerated"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH",
+            "amount": 7.5,
+            "unit": "% w/w"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC_dissolution_citric",
+        "name": "chitosan dissolution in citric acid solution",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "stirring",
+            "details": "stirred (1600 rpm) using an impeller and drill press until mostly dissolved"
+          },
+          {
+            "operation": "mechanical_rolling",
+            "details": "placed on mechanical rollers until homogeneous and stored until deaerated"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH",
+            "amount": 7.5,
+            "unit": "% w/w"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC_film_drying_70C",
+        "name": "film drying at 70 °C overnight",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "drying",
+            "details": "in an aluminum dish at 70 °C overnight"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH_acetic",
+            "role": "solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC_curing_180C",
+        "name": "thermal curing at 180 °C for 10 min",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "heating",
+            "details": "placed in a 180 °C oven for 10 min"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH_acetic",
+            "role": "dried film"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC_wood_coating",
+        "name": "wood coating by dipping and drying (3 cycles)",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "dipping",
+            "details": "Wood pieces dipped 1.5\" into adhesive mixture"
+          },
+          {
+            "operation": "drying",
+            "details": "dried at 70 °C for 1 h, repeated twice more for total of three cycles"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH_acetic",
+            "role": "coating_solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC_lap_joint_prep",
+        "name": "lap joint preparation with adhesive and drying",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "adhesive_spreading",
+            "details": "spreading 0.15 ± 0.005 g adhesive over 0.0005 m^2 (300 g/m^2)"
+          },
+          {
+            "operation": "drying",
+            "details": "drying in a 70 °C oven with binder clips"
+          },
+          {
+            "operation": "curing",
+            "details": "cured lap joints placed in 180 °C oven for 10 min"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_CH_acetic",
+            "role": "adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_TGA",
+        "name": "thermogravimetric analysis (TGA Q50)",
+        "technique": "TGA",
+        "instrument": "TGA Q50 (TA Instruments)",
+        "conditions": {
+          "atmosphere": "air",
+          "heating_rate": "10 °C/min",
+          "sample_flow": "20 mL/min",
+          "purge_flow": "20 mL/min",
+          "pre_hold": "100 °C for 20 min"
+        },
+        "sample_spec": "5–10 mg",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP_DSC",
+        "name": "differential scanning calorimetry (Q20 DSC)",
+        "technique": "DSC",
+        "instrument": "Q20 DSC (TA Instruments)",
+        "conditions": {
+          "atmosphere": "nitrogen",
+          "flow_rate": "50 mL/min",
+          "ramp_rate": "1 °C/min"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP_FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "FTIR",
+        "instrument": "Bruker Alpha Platinum ATR-FTIR spectrometer",
+        "conditions": {
+          "resolution": "2 cm^–1",
+          "scans": "12 averaged"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP_UVvis",
+        "name": "UV–vis absorption spectroscopy",
+        "technique": "UV-vis",
+        "instrument": "Hitachi U-4100 spectrophotometer",
+        "conditions": {
+          "lamps": "tungsten and deuterium",
+          "scan_speed": "300 nm/min",
+          "slit_width": "2 nm"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP_lap_shear",
+        "name": "lap joint shear strength tensile test",
+        "technique": "tensile shear",
+        "instrument": "Instron 6800 Universal Testing Machine",
+        "conditions": {
+          "load_cell": "5 kN",
+          "crosshead_speed": "0.25 mm/s",
+          "clamp_distance": "5 in"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP_rheology",
+        "name": "shear viscosity measurement",
+        "technique": "rheology",
+        "instrument": "DHR-2 rheometer (TA Instruments)",
+        "conditions": {
+          "temperature": "25 °C",
+          "geometry": "40 mm flat plate",
+          "gap": "1 mm",
+          "mode": "steady-state",
+          "shear_rate_range": "0.1 to 1000 1/s"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP_MCC",
+        "name": "microscale combustion calorimetry (ASTM D7309 Method A)",
+        "technique": "MCC",
+        "instrument": "Deatak (McHenry, IL)",
+        "conditions": {
+          "standard": "ASTM D7309 Method A",
+          "heating_rate": "1 °C/s",
+          "final_temperature": "600 °C",
+          "nitrogen_flow": "80 mL/min",
+          "oxygen_flow": "20 mL/min",
+          "combustion_furnace": "900 °C"
+        },
+        "sample_spec": "~3 mg",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP_torch",
+        "name": "butane torch flame test",
+        "technique": "torch test",
+        "instrument": "hand-held butane torch (Bernzomatic ST2200T)",
+        "conditions": {
+          "distance": "2 cm",
+          "flame": "2 cm inner blue flame",
+          "duration": "45 s",
+          "position": "center of test area"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_solids_CH_acetic",
+        "material": "MC_CH_acetic",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "solids_content",
+        "value": 9.4,
+        "unit": "%",
+        "uncertainty": "± 0.0",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR_solids_CH_acetic_PER",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "solids_content",
+        "value": 12.3,
+        "unit": "%",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR_solids_CH_citric",
+        "material": "MC_CH_citric",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "solids_content",
+        "value": 19.4,
+        "unit": "%",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR_solids_CH_citric_PER",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "solids_content",
+        "value": 22.5,
+        "unit": "%",
+        "uncertainty": "± 0.0",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_uncured_CH_acetic",
+        "material": "MC_CH_acetic",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_uncured",
+        "value": 60.7,
+        "unit": "%",
+        "uncertainty": "± 3.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_uncured_CH_acetic_PER",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_uncured",
+        "value": 61.8,
+        "unit": "%",
+        "uncertainty": "± 3.0",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_uncured_CH_citric",
+        "material": "MC_CH_citric",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_uncured",
+        "value": 32.4,
+        "unit": "%",
+        "uncertainty": "± 1.5",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_uncured_CH_citric_PER",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_uncured",
+        "value": 27.7,
+        "unit": "%",
+        "uncertainty": "± 1.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_cured_CH_acetic",
+        "material": "MC_CH_acetic",
+        "process": "PC_curing_180C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_cured",
+        "value": 35.9,
+        "unit": "%",
+        "uncertainty": "± 0.9",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_cured_CH_acetic_PER",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_curing_180C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_cured",
+        "value": 54.7,
+        "unit": "%",
+        "uncertainty": "± 2.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_cured_CH_citric",
+        "material": "MC_CH_citric",
+        "process": "PC_curing_180C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_cured",
+        "value": 4.6,
+        "unit": "%",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR_wetpickup_cured_CH_citric_PER",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_curing_180C",
+        "protocol": null,
+        "property": "water_adsorption_weight_gain_cured",
+        "value": 4.9,
+        "unit": "%",
+        "uncertainty": "± 0.6",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_acetic_uncured",
+        "material": "MC_CH_acetic",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.24,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_acetic_uncured",
+        "material": "MC_CH_acetic",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 0.892,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_acetic_uncured",
+        "material": "MC_CH_acetic",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 1.39,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_acetic_cured",
+        "material": "MC_CH_acetic",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.264,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_acetic_cured",
+        "material": "MC_CH_acetic",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.315,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_acetic_cured",
+        "material": "MC_CH_acetic",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 0.96,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_acetic_PER_uncured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.167,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_acetic_PER_uncured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.056,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_acetic_PER_uncured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 1.1,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_acetic_PER_cured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.213,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_acetic_PER_cured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.245,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_acetic_PER_cured",
+        "material": "MC_CH_acetic_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 0.97,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_citric_uncured",
+        "material": "MC_CH_citric",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.106,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_citric_uncured",
+        "material": "MC_CH_citric",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.054,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_citric_uncured",
+        "material": "MC_CH_citric",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 1.05,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_citric_cured",
+        "material": "MC_CH_citric",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.192,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_citric_cured",
+        "material": "MC_CH_citric",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.278,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_citric_cured",
+        "material": "MC_CH_citric",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 0.93,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_citric_PER_uncured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.051,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_citric_PER_uncured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 0.914,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_citric_PER_uncured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_film_drying_70C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 1.15,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR_A294_CH_citric_PER_cured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_294nm",
+        "value": 1.168,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR_A420_CH_citric_PER_cured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_420nm",
+        "value": 1.225,
+        "unit": "a.u.",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR_A294A420_CH_citric_PER_cured",
+        "material": "MC_CH_citric_PER",
+        "process": "PC_curing_180C",
+        "protocol": "TP_UVvis",
+        "property": "absorbance_ratio_A294_A420",
+        "value": 0.95,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR_CH_deacetylation",
+        "material": "MC_CH",
+        "process": null,
+        "protocol": null,
+        "property": "degree_of_deacetylation",
+        "value": 95,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR_finalpH_CH_acetic",
+        "material": "MC_CH_acetic",
+        "process": "PC_dissolution_acetic",
+        "protocol": null,
+        "property": "solution_pH",
+        "value": 4.5,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR_finalpH_CH_citric",
+        "material": "MC_CH_citric",
+        "process": "PC_dissolution_citric",
+        "protocol": null,
+        "property": "solution_pH",
+        "value": 2.5,
+        "unit": "",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_ionic_crosslinking_citric_water_resistance",
+        "name": "Stronger ionic cross-linking by citric acid reduces water adsorption of chitosan films",
+        "driver": "stronger ionic cross-linking present in citric acid",
+        "response_property": "water_adsorption_weight_gain",
+        "direction": "decrease",
+        "material_family": "chitosan-acid adhesive films (CH–citric vs CH–acetic)",
+        "scope_features": "applies to dried chitosan films cast from citric acid versus acetic acid solutions; author proposes stronger ionic cross-linking lowers water vapor/water uptake",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR_wetpickup_uncured_CH_citric",
+          "PR_wetpickup_uncured_CH_acetic"
+        ],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME_thermal_curing_covalent_water_resistance",
+        "name": "Thermal curing initiates covalent bonding (Maillard/amide) that improves water resistance",
+        "driver": "moderate thermal curing (180 °C) initiating covalent reactions such as the Maillard reaction or amide formation",
+        "response_property": "water_adsorption_weight_gain_cured",
+        "direction": "decrease",
+        "material_family": "cured chitosan-acid adhesive films",
+        "scope_features": "observed as reduced water adsorption after curing, particularly pronounced (<5%) for citric acid films; author attributes to covalent bonding emerging from heat treatment",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR_wetpickup_cured_CH_citric",
+          "PR_wetpickup_uncured_CH_citric",
+          "PR_wetpickup_cured_CH_acetic",
+          "PR_wetpickup_uncured_CH_acetic"
+        ],
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "ME_Maillard_reaction_UVvis_ratio",
+        "name": "Maillard reaction progress lowers A294/A420 ratio on curing",
+        "driver": "Maillard reaction converting carbonyl intermediates (absorbing at 294 nm) into brown melanoidin products (absorbing at 420 nm)",
+        "response_property": "absorbance_ratio_A294_A420",
+        "direction": "decrease",
+        "material_family": "cured chitosan-acid adhesive films (CH–acetic, CH–citric, with and without PER)",
+        "scope_features": "ratio lowered on curing because A420 increases; author interprets lower ratio as more products than intermediates, indicating greater degree of reaction",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR_A294A420_CH_acetic_cured",
+          "PR_A294A420_CH_acetic_uncured",
+          "PR_A294A420_CH_citric_cured",
+          "PR_A294A420_CH_citric_uncured"
+        ],
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "ME_PER_interaction_chitosan_viscosity",
+        "name": "Pentaerythritol interacts with chitosan chains, thickening solutions and exaggerating shear thinning",
+        "driver": "pentaerythritol interacting with chitosan chains (or exacerbating chain entanglement)",
+        "response_property": "apparent_shear_viscosity",
+        "direction": "increase",
+        "material_family": "chitosan-acid adhesive solutions with pentaerythritol",
+        "scope_features": "thickening effect observed instead of expected plasticization; shear thinning more exaggerated in presence of PER but less at high shear due to chain orientation and slipping; effect varies with solubilizing acid",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME_fire_protection_oxygen_heat_inert_gases",
+        "name": "Coatings protect wood from fire by hindering oxygen/heat diffusion and releasing inert gases",
+        "driver": "hindering diffusion of oxygen and heat at the surface and releasing inert gases that dilute oxygen and volatiles",
+        "response_property": "burning_resistance",
+        "direction": "increase",
+        "material_family": "chitosan-acid coated natural wood",
+        "scope_features": "based on coating chemistry and TGA results; applies to condensed-phase barrier plus gas-phase dilution during torch exposure",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME_chitosan_char_inert_gases_intumescence",
+        "name": "Heating chitosan forms char and releases inert gases; dehydrating acid can cause intumescence",
+        "driver": "thermal decomposition of chitosan hydroxyl and amino groups yielding char and inert gases (H2O, N2, NH3), with a dehydrating acid enabling intumescence",
+        "response_property": "char_formation",
+        "direction": "increase",
+        "material_family": "chitosan and chitosan-acid coatings",
+        "scope_features": "general chitosan flame-retardant chemistry described in the introduction; intumescence requires the presence of a dehydrating acid",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME_wood_adhesion_hydrogen_bonding_permeation",
+        "name": "Adhesion to wood arises from van der Waals and hydrogen bonding plus porous surface permeation",
+        "driver": "very strong van der Waals and hydrogen bonding of chitosan-acid adhesive to cellulose, hemicellulose, and lignin, aided by permeation into rough porous wood surface",
+        "response_property": "lap_joint_shear_strength",
+        "direction": "increase",
+        "material_family": "chitosan-acid adhesives on natural wood lap joints",
+        "scope_features": "author attributes adhesion to wood's plentiful hydroxyl groups and rough porous surface improving adhesive permeation",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME_citric_ionic_interactions_reduce_adhesion",
+        "name": "Stronger ionic interactions with citric acid may screen chitosan-wood interactions and lower adhesion",
+        "driver": "stronger ionic interactions with citric acid screening or reducing the ability of chitosan to interact with wood components",
+        "response_property": "lap_joint_shear_strength",
+        "direction": "decrease",
+        "material_family": "chitosan-citric acid adhesives versus chitosan-acetic acid adhesives",
+        "scope_features": "proposed as possible explanation for CH–acetic adhesives exhibiting generally higher shear strength than CH–citric; stated as a possibility",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME_citric_stable_products_thermal_degradation",
+        "name": "Citric acid reaction pathway produces more thermally stable products than acetic acid",
+        "driver": "reaction pathway with citric acid producing more stable products (plus possible stronger ionic cross-linking)",
+        "response_property": "thermal_degradation_temperature",
+        "direction": "increase",
+        "material_family": "chitosan-acid films (CH–citric vs CH–acetic)",
+        "scope_features": "chitosan degradation occurs earlier with acetic acid (267–284 °C) and later with citric acid (348–375 °C)",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME_amine_protonation_dissolution",
+        "name": "Chitosan dissolves in acidic solutions via protonation of the amino group",
+        "driver": "protonation of the chitosan amino group (pKa 6.0–6.5) in acidic solutions",
+        "response_property": "solubility",
+        "direction": "increase",
+        "material_family": "chitosan in weak acid solutions",
+        "scope_features": "chitosan dissolves in acidic solutions at pH < 6.0; neutral or alkaline solutions do not dissolve it",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      }
+    ]
+  }
+}

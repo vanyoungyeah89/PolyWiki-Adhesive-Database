@@ -1,0 +1,728 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-TA",
+        "name": "tannic acid (TA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-ChCl",
+        "name": "choline chloride (ChCl)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-Bet",
+        "name": "betaine (Bet)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-G",
+        "name": "guanosine (G)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-KOH",
+        "name": "potassium hydroxide (KOH)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-ChCl-TA-LTTM",
+        "name": "ChCl/TA low-transition-temperature mixture",
+        "material_type": "mixture",
+        "components": [
+          {
+            "ref": "MC-TA",
+            "role": "hydrogen bond donor",
+            "amount": 1,
+            "basis": "mol ratio (TA:ChCl)"
+          },
+          {
+            "ref": "MC-ChCl",
+            "role": "hydrogen bond acceptor",
+            "amount": 20,
+            "basis": "mol ratio (TA:ChCl)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-Bet-TA-LTTM",
+        "name": "Bet/TA low-transition-temperature mixture",
+        "material_type": "mixture",
+        "components": [
+          {
+            "ref": "MC-TA",
+            "role": "hydrogen bond donor",
+            "amount": 1,
+            "basis": "mol ratio (TA:Bet)"
+          },
+          {
+            "ref": "MC-Bet",
+            "role": "hydrogen bond acceptor",
+            "amount": 20,
+            "basis": "mol ratio (TA:Bet)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-S-F-SAS-G-ChCl-TA",
+        "name": "guanosine-containing ChCl/TA supramolecular adhesive (x% G-ChCl/TA)",
+        "material_type": "supramolecular_mixture",
+        "components": [
+          {
+            "ref": "MC-ChCl-TA-LTTM",
+            "role": "solvent matrix"
+          },
+          {
+            "ref": "MC-G",
+            "role": "gelator/structuring component",
+            "amount": "1-4",
+            "unit": "% w/v",
+            "basis": "G concentration in adhesive"
+          },
+          {
+            "ref": "MC-KOH",
+            "role": "K+ additive for G4 self-assembly"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-S-F-SAS-G-Bet-TA",
+        "name": "guanosine-containing Bet/TA supramolecular adhesive (x% G-Bet/TA)",
+        "material_type": "supramolecular_mixture",
+        "components": [
+          {
+            "ref": "MC-Bet-TA-LTTM",
+            "role": "solvent matrix"
+          },
+          {
+            "ref": "MC-G",
+            "role": "gelator/structuring component",
+            "amount": "0.5-3",
+            "unit": "% w/v",
+            "basis": "G concentration in adhesive"
+          },
+          {
+            "ref": "MC-KOH",
+            "role": "K+ additive for G4 self-assembly"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-ChCl-TA-LTTM-form",
+        "name": "formation of ChCl/TA LTTM",
+        "stage": "synthesis",
+        "operations": [
+          "combining TA with choline chloride at 1:20 mol ratio to form a homogeneous brown liquid LTTM"
+        ],
+        "inputs": [
+          "MC-TA",
+          "MC-ChCl"
+        ],
+        "products": [
+          "MC-ChCl-TA-LTTM"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-Bet-TA-LTTM-form",
+        "name": "formation of Bet/TA LTTM",
+        "stage": "synthesis",
+        "operations": [
+          "combining TA with betaine at 1:20 mol ratio to form an LTTM (first report for Bet/TA LTTM)"
+        ],
+        "inputs": [
+          "MC-TA",
+          "MC-Bet"
+        ],
+        "products": [
+          "MC-Bet-TA-LTTM"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-S-F-SAS-form",
+        "name": "preparation of S-F_SAS adhesives",
+        "stage": "synthesis",
+        "operations": [
+          "adding different amounts of guanosine and potassium hydroxide to the TA-based LTTM solvent"
+        ],
+        "inputs": [
+          "MC-ChCl-TA-LTTM",
+          "MC-Bet-TA-LTTM",
+          "MC-G",
+          "MC-KOH"
+        ],
+        "products": [
+          "MC-S-F-SAS-G-ChCl-TA",
+          "MC-S-F-SAS-G-Bet-TA"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-lyophilization",
+        "name": "lyophilization of S-F_SAS",
+        "stage": "post-treatment",
+        "operations": [
+          "freeze-drying (lyophilizing) the 2% G-Bet/TA and 3% G-ChCl/TA samples for 30 h"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TGA",
+        "name": "thermogravimetric analysis (TGA)",
+        "technique": "TGA",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "differential scanning calorimetry (DSC)",
+        "technique": "DSC",
+        "parameters": {
+          "temperature_range": "-40 to 120 °C"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FT-IR spectroscopy",
+        "technique": "FT-IR",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "scanning electron microscopy (SEM)",
+        "technique": "SEM",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-rheology-SAOS",
+        "name": "small-amplitude oscillatory shear rheology",
+        "technique": "small-amplitude oscillatory shear",
+        "parameters": {
+          "mode": "amplitude and frequency sweep"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-viscosity-shear-rate",
+        "name": "steady shear viscosity vs shear rate",
+        "technique": "steady shear rheology",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-adhesion-stress-steel",
+        "name": "adhesion stress test on steel surface",
+        "technique": "adhesion (tack) test",
+        "parameters": {
+          "substrate": "steel"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-adhesion-stress-substrates",
+        "name": "adhesion stress test on multiple substrates",
+        "technique": "adhesion (tack) test",
+        "parameters": {
+          "substrates": [
+            "plastic",
+            "wood",
+            "steel",
+            "glass",
+            "pigskin"
+          ],
+          "humidity_conditions": [
+            "50% RH",
+            "82% RH"
+          ]
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-cyclic-adhesion",
+        "name": "cyclic adhesion test",
+        "technique": "repeat adhesion (attach/detach) test",
+        "parameters": {
+          "cycles": 5
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "name": "compression stress-strain test",
+        "technique": "uniaxial compression",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-cytotoxicity-flow-cytometry",
+        "name": "in vitro cytotoxicity assay by flow cytometry",
+        "technique": "flow cytometry cell viability",
+        "parameters": {
+          "cell_line": "MRC-5 human fibroblasts",
+          "exposure_time": "24 h"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-hemolysis",
+        "name": "red blood cell hemolysis test",
+        "technique": "hemolysis assay",
+        "parameters": {
+          "control": "Triton (TX-100)"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-MD-simulations",
+        "name": "molecular dynamics simulations",
+        "technique": "molecular dynamics simulation",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-Tg-4G-ChCl-TA",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 34.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-Tg-Bet-TA-LTTM",
+        "material": "MC-Bet-TA-LTTM",
+        "process": "PC-Bet-TA-LTTM-form",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 20.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-Tg-3G-Bet-TA",
+        "material": "MC-S-F-SAS-G-Bet-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 23.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-WL-2G-Bet-TA-lyo",
+        "material": "MC-S-F-SAS-G-Bet-TA",
+        "process": "PC-lyophilization",
+        "protocol": "TP-TGA",
+        "property": "weight_loss_after_lyophilization",
+        "value": 0.5,
+        "uncertainty": "± 0.05",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-WL-3G-ChCl-TA-lyo",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-lyophilization",
+        "protocol": "TP-TGA",
+        "property": "weight_loss_after_lyophilization",
+        "value": 0.42,
+        "uncertainty": "± 0.10",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-ADH-pigskin-2G-Bet-TA-50RH",
+        "material": "MC-S-F-SAS-G-Bet-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-adhesion-stress-substrates",
+        "property": "adhesion_strength_pigskin",
+        "value": 91.6,
+        "uncertainty": "± 9",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "test_conditions": "pigskin substrate, 50% RH",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-ADH-pigskin-3G-ChCl-TA-50RH",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-adhesion-stress-substrates",
+        "property": "adhesion_strength_pigskin",
+        "value": 59.6,
+        "uncertainty": "± 6",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "test_conditions": "pigskin substrate, 50% RH",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-CC50-3G-ChCl-TA",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cytotoxicity-flow-cytometry",
+        "property": "median_cytotoxic_concentration_CC50",
+        "value": 25.41,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-CC50-2G-Bet-TA",
+        "material": "MC-S-F-SAS-G-Bet-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cytotoxicity-flow-cytometry",
+        "property": "median_cytotoxic_concentration_CC50",
+        "value": 15.12,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-ADH-loss-cyclic-2G-Bet-TA",
+        "material": "MC-S-F-SAS-G-Bet-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cyclic-adhesion",
+        "property": "adhesion_loss_after_five_cycles",
+        "value": 10,
+        "unit": "%",
+        "value_type": "categorical_threshold",
+        "test_conditions": "plastic, steel, wood, glass substrates; attach/detach cycles",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-ADH-loss-cyclic-3G-ChCl-TA-plastic",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cyclic-adhesion",
+        "property": "adhesion_loss_after_five_cycles",
+        "value": 16,
+        "unit": "%",
+        "value_type": "numerical",
+        "test_conditions": "plastic substrate",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-ADH-loss-cyclic-3G-ChCl-TA-steel",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cyclic-adhesion",
+        "property": "adhesion_loss_after_five_cycles",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "test_conditions": "steel substrate",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-ADH-loss-cyclic-3G-ChCl-TA-wood",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cyclic-adhesion",
+        "property": "adhesion_loss_after_five_cycles",
+        "value": 77,
+        "unit": "%",
+        "value_type": "numerical",
+        "test_conditions": "wood substrate",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-ADH-loss-cyclic-3G-ChCl-TA-glass",
+        "material": "MC-S-F-SAS-G-ChCl-TA",
+        "process": "PC-S-F-SAS-form",
+        "protocol": "TP-cyclic-adhesion",
+        "property": "adhesion_loss_after_five_cycles",
+        "value": 56,
+        "unit": "%",
+        "value_type": "numerical",
+        "test_conditions": "glass substrate",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-HBond-TA-Bet-Crosslink",
+        "driver": "strong hydrogen bonding between the carboxylate group of Bet and the hydroxyl groups of the gallol and catechol moieties of TA, with Bet acting as hydrogen bond acceptor, forming a poly(TA)/Bet arrangement in which Bet functions as electrostatic cross-linkers",
+        "response_property": "mechanical/adhesive robustness and elastic response of Bet-based S-F_SAS",
+        "direction": "increase",
+        "material_family": "TA-based low-transition-temperature mixture supramolecular adhesives with betaine",
+        "scope_features": "applies to S-F_SAS based on Bet/TA; electrostatic cross-linking accomplished through poly(TA)/Bet arrangement is hampered in ChCl/TA systems because Cl- ions disrupt intramolecular TA-TA interactions",
+        "mechanism_category": "author interpretation supported by MD simulations and FTIR",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-Cl-Shielding-Elastic",
+        "driver": "chloride anions located close to the hydroxyl groups of TA disrupt intramolecular TA-TA, TA-Ch+ cation, TA-G, and G-G interactions, producing a shielding effect and reducing the density of the mixture",
+        "response_property": "elastic response of the TA-G-ChCl system",
+        "direction": "author-stated presumed causal link (shielding/density reduction attributed to elastic response)",
+        "material_family": "TA/choline chloride LTTM supramolecular adhesives",
+        "scope_features": "attributed in ChCl/TA-based S-F_SAS; Cl- diffusion hindered by interaction with TA hydroxyl groups",
+        "mechanism_category": "author interpretation supported by MD simulations",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-G4-Thickener-Flowability",
+        "driver": "formation of the guanosine quartet (G4) tetramer facilitated and stabilized by K+ ions, functioning as a thickener in the material",
+        "response_property": "flowability / nonflowable structuring of the S-F_SAS",
+        "direction": "decrease in flowability (nonflowable material formed only with K+)",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "inversion test showed flowable behavior if K+ is not added; lowest G concentration to form nonflowable material depends on LTTM type; presence of single G molecules not forming G4 not ruled out",
+        "mechanism_category": "author interpretation supported by inversion test and MD",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-G4-Low-Amount-No-Gel",
+        "driver": "low concentration and hindered mobility of G in the LTTMs limits formation of G4 structures, whose restricted diffusion hinders their assembly",
+        "response_property": "gel state formation / viscoelastic liquid nature (G′ lower than G″)",
+        "direction": "prevents gel state (no gel reached)",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "MD shows G4 may only be found in low amount; few G4 formed were structurally stable mainly due to interactions with TA",
+        "mechanism_category": "author interpretation supported by MD and rheology",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-HBond-LTTM-G-Shift",
+        "driver": "H-bonding interactions between the LTTMs and G",
+        "response_property": "O–H stretching vibration band position (FTIR)",
+        "direction": "shift of O–H band to higher wavenumbers",
+        "material_family": "TA-based LTTM supramolecular adhesives with guanosine",
+        "scope_features": "in absence of KOH the O–H stretching band remains at the same position as in the LTTMs, confirming importance of H-bonding; increasing G percentage broadens and shifts Bet/TA bands to lower wavenumbers",
+        "mechanism_category": "author interpretation of FTIR observation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-CationPi-GallicStabilization",
+        "driver": "cation-π interactions between the amino groups in G and K+ with the gallic moieties of TA",
+        "response_property": "structural stabilization and prevention of flowability of the material",
+        "direction": "increase in structural stability / decrease in flowability",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "author reports consistency with findings by Cui et al.",
+        "mechanism_category": "author interpretation supported by MD",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-Bet-Zwitterion-Adhesion",
+        "driver": "zwitterionic Bet molecule presenting the same positively charged ammonium moiety as ChCl plus a carboxylate group that improves adhesion through noncovalent interactions",
+        "response_property": "adhesive stress of S-F_SAS",
+        "direction": "increase (Bet/TA higher than ChCl/TA)",
+        "material_family": "TA-based LTTM supramolecular adhesives",
+        "scope_features": "pure Bet/TA LTTM adhesive stress slightly higher than pure ChCl/TA; magnitude negligible compared with values after G addition",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-G-Concentration-Tackiness-Max",
+        "driver": "increasing G concentration up to a maximum, then fewer available polar groups caused by the intermolecular interactions of TA and G",
+        "response_property": "tackiness (adhesion stress) of S-F_SAS",
+        "direction": "non-monotonic (increases to a maximum at 3% G-ChCl/TA or 2% G-Bet/TA, then decreases)",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "maximum located at 3% G-ChCl/TA and 2% G-Bet/TA; decrease likely due to fewer available polar groups",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-Cohesion-Substrate-Adhesion",
+        "driver": "higher cohesiveness by TA-TA intramolecular cross-linking and extra noncovalent interactions provided by the Bet molecule",
+        "response_property": "adhesion stress on plastic, wood and steel substrates",
+        "direction": "increase (2% G-Bet/TA higher than 3% G-ChCl/TA)",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "on glass surface both S-F_SAS show similar adhesion stress since the surface is less rough, hindering strong adhesive interactions",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-Low-Cohesion-Cyclic-Loss",
+        "driver": "lower cohesion of ChCl/TA-based S-F_SAS compared to Bet/TA-based S-F_SAS and the presence of Bet molecules in the latter",
+        "response_property": "adhesion loss over cyclic attach/detach",
+        "direction": "increase in adhesion loss for ChCl/TA-based system",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "explains reduced cyclic adhesion behavior of 3% G-ChCl/TA relative to 2% G-Bet/TA",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-LowTemp-HBond-Adhesion",
+        "driver": "favoring of multiple hydrogen bonding interactions provided by TA at low temperatures",
+        "response_property": "adhesive strength at subzero temperatures",
+        "direction": "increase in adhesion stress after freezing down to −80 °C, maintained at −196 °C",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "author describes as probable; compared with Qin et al. gelatin organohydrogel result",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-Antidrying-LowVaporPressure",
+        "driver": "low vapor pressure feature of the LTTMs",
+        "response_property": "antidrying nature / negligible weight loss of S-F_SAS",
+        "direction": "decrease in solvent evaporation",
+        "material_family": "TA-based LTTM supramolecular adhesives",
+        "scope_features": "negligible weight loss after lyophilization for 2% G-Bet/TA and 3% G-ChCl/TA",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-HBA-Cytocompatibility",
+        "driver": "different cytocompatibility of the hydrogen bond acceptor (HBA), with the HBD present in the same proportion in both LTTMs and G concentration higher in 3% G-ChCl",
+        "response_property": "cytotoxicity toward fibroblasts",
+        "direction": "higher cytotoxicity for Bet-based than ChCl-based system",
+        "material_family": "guanosine-containing TA-based LTTM supramolecular adhesives",
+        "scope_features": "consistent with Jurko et al. finding that Bet is more cytotoxic than ChCl",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      }
+    ]
+  }
+}

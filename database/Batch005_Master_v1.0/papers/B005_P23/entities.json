@@ -1,0 +1,793 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-E44-SMP-81-48",
+        "name": "E44 epoxy shape memory polymer (monomer-to-curing-agent ratio 81:48)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "SM-E44-monomer",
+            "role": "monomer",
+            "amount": 81,
+            "unit": "mass_ratio_part",
+            "basis": "monomer-to-curing-agent mass ratio"
+          },
+          {
+            "ref": "SM-PPG-bis-2-aminopropylether",
+            "role": "crosslinker",
+            "amount": 48,
+            "unit": "mass_ratio_part",
+            "basis": "monomer-to-curing-agent mass ratio"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "SM-E44-monomer",
+        "name": "E44 monomer",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "SM-PPG-bis-2-aminopropylether",
+        "name": "poly(propyleneglycol)bis(2-aminopropylether)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PDMS",
+        "name": "polydimethylsiloxane (PDMS) adhesive fibrils",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-Ecoflex-00-30",
+        "name": "Ecoflex 00-30 silicone elastomer",
+        "material_type": "thermoset_elastomer",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-Clear-Resin",
+        "name": "Clear Resin (stiff molding material)",
+        "material_type": "photopolymer_resin",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-SMP-adhesive-skin-patch",
+        "name": "SMP robotic adhesive skin patch (hexagonal SMP fibrils with integrated flexible heater and pressure sensor)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-E44-SMP-81-48",
+            "role": "matrix_adhesive_fibrils"
+          },
+          {
+            "ref": "CMP-flexible-heater",
+            "role": "embedded_functional_layer"
+          },
+          {
+            "ref": "CMP-flexible-pressure-sensor",
+            "role": "embedded_functional_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "CMP-flexible-heater",
+        "name": "flexible printed circuit board heater",
+        "material_type": "component_device",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "CMP-flexible-pressure-sensor",
+        "name": "flexible piezoresistive pressure sensor",
+        "material_type": "component_device",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synthesis-E44-SMP-81-48",
+        "name": "Synthesis of E44-SMP at 81:48 mass ratio",
+        "process_stage": "synthesis",
+        "operations": [
+          "mix liquid cross-linker poly(propyleneglycol)bis(2-aminopropylether) with liquid E44 monomer at mass ratio 81:48",
+          "degas in vacuum chamber 30 min",
+          "pour liquid compound into molds",
+          "precure 2 h at 50 °C",
+          "cure 1 h at 100 °C",
+          "postcure 1 h at 130 °C"
+        ],
+        "inputs": [
+          {
+            "ref": "SM-E44-monomer"
+          },
+          {
+            "ref": "SM-PPG-bis-2-aminopropylether"
+          }
+        ],
+        "product": {
+          "ref": "MC-E44-SMP-81-48"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-fabrication-stiff-mold",
+        "name": "Fabrication of stiff pillar-array mold by SLA 3D printing",
+        "process_stage": "processing",
+        "operations": [
+          "fabricate stiff mold with pillar arrays using Clear Resin and a Form 3+ SLA 3D printer"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-Clear-Resin"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-fabrication-soft-Ecoflex-mold",
+        "name": "Casting of soft Ecoflex mold with pillar holes",
+        "process_stage": "processing",
+        "operations": [
+          "mix Ecoflex 00-30 precursors in equal parts",
+          "degas 3 min",
+          "pour into stiff mold",
+          "degas another 5 min",
+          "cure at room temperature 2 h"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-Ecoflex-00-30"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-fabrication-adhesive-skin-patches",
+        "name": "Casting of adhesive skin patches with embedded heater",
+        "process_stage": "processing",
+        "operations": [
+          "cast liquid adhesive precursors into soft mold with flexible heater embedded in the liquid",
+          "final degassing",
+          "leave mixture to cure"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-E44-SMP-81-48"
+          },
+          {
+            "ref": "CMP-flexible-heater"
+          }
+        ],
+        "product": {
+          "ref": "MC-SMP-adhesive-skin-patch"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-fabrication-rough-fibrils",
+        "name": "Replication of rough fibril tips from sandpaper templates",
+        "process_stage": "processing",
+        "operations": [
+          "3D print rigid fibril mold",
+          "affix sandpaper template",
+          "pour mixed and degassed Ecoflex precursors into rigid mold",
+          "cure 2 h at room temperature to obtain pliable Ecoflex mold",
+          "introduce premixed and degassed SMP liquid precursors into flexible Ecoflex mold",
+          "degas 30 min in vacuum chamber",
+          "cure in oven"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-Ecoflex-00-30"
+          },
+          {
+            "ref": "MC-E44-SMP-81-48"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-specimen-prep-DMA",
+        "name": "Laser cutting of rectangular DMA specimens",
+        "process_stage": "processing",
+        "operations": [
+          "form initial 2-mm-thick SMP membrane within the mold",
+          "precision cut into rectangular geometry using a laser cutter"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-E44-SMP-81-48"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-DMA-E44-SMP",
+        "name": "DMA storage modulus measurement on E44-SMP",
+        "technique": "dynamic mechanical analysis",
+        "instrument": "dynamic mechanical analyzer",
+        "parameters": {
+          "measuring_frequency": "0.5 Hz",
+          "temperature_ramp_rate": "2 °C/min"
+        },
+        "specimen": {
+          "geometry": "rectangular 30 mm length x 6 mm width x 2 mm thickness"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-pull-off-adhesion",
+        "name": "Pull-off adhesion test of SMP fibrils",
+        "technique": "pull-off adhesion test",
+        "parameters": {
+          "contact_speed": "10 μm/s",
+          "pull_away_speed": "10 mm/min",
+          "control": "displacement-controlled"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-shear-adhesion",
+        "name": "Shear adhesion test of SMP fibrils",
+        "technique": "shear adhesion test",
+        "parameters": {
+          "vertical_load_cell_speed": "10 μm/s",
+          "lateral_shear_speed": "10 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-FEA-forced-contact",
+        "name": "3D FEA forced contact simulation (ABAQUS)",
+        "technique": "finite element analysis",
+        "instrument": "ABAQUS",
+        "parameters": {
+          "loading_velocity": "1 mm/s",
+          "method": "coupled Eulerian-Lagrangian",
+          "constitutive_rubbery": "first-order Ogden-Roxburgh model",
+          "constitutive_glassy": "isotropic elastic solid"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-fluorescent-contact-observation",
+        "name": "Fluorescent-nanoparticle contact area observation",
+        "technique": "fluorescent nanoparticle contact visualization",
+        "parameters": {
+          "illumination": "UV light",
+          "imaging": "dark room"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-FEA-detachment",
+        "name": "3D FEA on-demand detachment simulation (ABAQUS/Explicit)",
+        "technique": "finite element analysis",
+        "instrument": "ABAQUS/Explicit",
+        "parameters": {
+          "mesh_size": "50 μm",
+          "element_fibril": "C3D8R",
+          "element_cohesive": "COH3D8",
+          "glassy_modulus": "2 GPa",
+          "glassy_poisson_ratio": "0.35",
+          "rubbery_constitutive": "Ogden model",
+          "adhesion_model": "linear traction-separation law"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-E44-SMP-Tg-36",
+        "material": "MC-E44-SMP-81-48",
+        "process": "PC-synthesis-E44-SMP-81-48",
+        "protocol": "TP-DMA-E44-SMP",
+        "property": "glass_transition_temperature",
+        "value": 36,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-E44-SMP-rubbery-transition-temp",
+        "material": "MC-E44-SMP-81-48",
+        "process": "PC-synthesis-E44-SMP-81-48",
+        "protocol": "TP-DMA-E44-SMP",
+        "property": "rubbery_transition_temperature",
+        "value": 51,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-E44-SMP-storage-modulus-glassy",
+        "material": "MC-E44-SMP-81-48",
+        "process": "PC-synthesis-E44-SMP-81-48",
+        "protocol": "TP-DMA-E44-SMP",
+        "property": "storage_modulus_glassy_phase",
+        "value": 2,
+        "unit": "GPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-E44-SMP-storage-modulus-rubbery",
+        "material": "MC-E44-SMP-81-48",
+        "process": "PC-synthesis-E44-SMP-81-48",
+        "protocol": "TP-DMA-E44-SMP",
+        "property": "storage_modulus_rubbery_phase",
+        "value": 1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-SMP-fibril-R2G-pull",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "R2G_adhesion_strength_pull",
+        "value": 2.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-SMP-fibril-rubbery-pull",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "rubbery_adhesion_strength_pull",
+        "value": 164.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-glassy-pull-max",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "glassy_adhesion_strength_pull_max",
+        "value": 5.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-R2G-shear",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "R2G_adhesion_strength_shear",
+        "value": 5.1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-rubbery-shear",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "rubbery_adhesion_strength_shear",
+        "value": 206.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-glassy-shear-max",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "glassy_adhesion_strength_shear_max",
+        "value": 20.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-friction-coefficient",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "coefficient_of_friction",
+        "value": 0.3803,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-SMP-fibril-R2G-shear-steel",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "R2G_adhesion_strength_shear_steel",
+        "value": 1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-glassy-rough-pull",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "glassy_adhesion_strength_pull_rough",
+        "value": 0.65,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-rubbery-rough-pull",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "rubbery_adhesion_strength_pull_rough",
+        "value": 4.3,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-glassy-rough-shear",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "glassy_adhesion_strength_shear_rough",
+        "value": 2.86,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-rubbery-rough-shear",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "rubbery_adhesion_strength_shear_rough",
+        "value": 41.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-switchability-pull",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-pull-off-adhesion",
+        "property": "adhesion_switchability_ratio_pull",
+        "value": 100,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-switchability-shear",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-shear-adhesion",
+        "property": "adhesion_switchability_ratio_shear",
+        "value": 100,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-Ac-Ap-glassy",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-fluorescent-contact-observation",
+        "property": "true_contact_area_fraction_glassy",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "conditions": {
+          "value_qualifier": "<"
+        }
+      },
+      {
+        "id": "PR-SMP-fibril-conformal-contact-preload",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-FEA-forced-contact",
+        "property": "conformal_contact_preload",
+        "value": 162,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-SMP-fibril-conformal-contact-achieved",
+        "material": "MC-E44-SMP-81-48",
+        "process": null,
+        "protocol": "TP-FEA-forced-contact",
+        "property": "conformal_contact_preload_achieved",
+        "value": 231,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-SMP-adhesive-skin-thermal-cycle-time",
+        "material": "MC-SMP-adhesive-skin-patch",
+        "process": "PC-fabrication-adhesive-skin-patches",
+        "protocol": null,
+        "property": "heating_cooling_cycle_time",
+        "value": 1,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-SMP-shape-locking-R2G",
+        "name": "Shape-locking of conformal contact underlies strong rubber-to-glass adhesion",
+        "driver": "shape-locking effect: conformal contact formed in the rubbery phase is locked when the SMP cools into the glassy phase",
+        "response_property": "R2G (rubber-to-glass) adhesion strength",
+        "direction": "increase",
+        "material_family": "shape memory polymer (E44 epoxy SMP) adhesive fibrils",
+        "scope_features": "requires contact formation in the soft rubbery phase and subsequent cooling to lock the deformation; dominates the enhancement of R2G adhesion",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-SMP-fibril-R2G-pull",
+          "PR-SMP-fibril-R2G-shear",
+          "PR-SMP-fibril-rubbery-pull",
+          "PR-SMP-fibril-rubbery-shear"
+        ],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-SMP-modulus-tunability-adhesion",
+        "name": "Phase-dependent modulus tunability enables on-demand attachment and detachment",
+        "driver": "rubber-to-glass phase transition yielding modulus change spanning about three orders of magnitude (stiff glassy vs soft rubbery)",
+        "response_property": "adhesion switchability (attachment/detachment on demand)",
+        "direction": "non_monotonic",
+        "material_family": "E44 epoxy SMP adhesive fibrils",
+        "scope_features": "in the glassy phase the stiff SMP is nonsticky with minimal contact; in the rubbery phase the soft SMP forms sticky conformal contact; requires thermal regulation across the transition temperature",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-E44-SMP-storage-modulus-glassy",
+          "PR-E44-SMP-storage-modulus-rubbery",
+          "PR-SMP-fibril-glassy-pull-max",
+          "PR-SMP-fibril-rubbery-pull",
+          "PR-SMP-fibril-switchability-pull"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-SMP-rubbery-contact-Dahlquist",
+        "name": "Dahlquist stickiness criterion governs rubbery-phase sticky contact",
+        "driver": "stickiness parameter χ determined by surface roughness, work of adhesion and modulus; χ < 1 yields sticky (finite contact area) behavior, χ > 1 yields nonsticky behavior",
+        "response_property": "rubbery-phase adhesion (formation of finite contact area and measurable pull-off force)",
+        "direction": "non_monotonic",
+        "material_family": "E44 epoxy SMP adhesive fibrils in rubbery vs glassy phase",
+        "scope_features": "holds for low modulus rubbery phase; in glassy phase χ > 1 on all adherends; rubbery-phase stickiness fails for highly roughened surfaces (e.g. wood at h_rms = 34.39 μm)",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-SMP-fibril-rubbery-pull",
+          "PR-SMP-fibril-glassy-pull-max"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-SMP-rubbery-conformal-contact-preload",
+        "name": "Soft rubbery phase allows conformal contact on rough adherends under sufficient preload",
+        "driver": "softness of the rubbery phase enabling surface deformation into rough topography under preload",
+        "response_property": "true contact area fraction on rough adherends (conformal contact)",
+        "direction": "increase",
+        "material_family": "E44 epoxy SMP adhesive fibrils",
+        "scope_features": "requires rubbery phase and sufficiently high preload; glassy phase surface can only contact a small fraction (<10%) even at high preload",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-SMP-fibril-Ac-Ap-glassy",
+          "PR-SMP-fibril-conformal-contact-preload",
+          "PR-SMP-fibril-conformal-contact-achieved"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-SMP-R2G-DMT-detachment",
+        "name": "DMT-like uniform detachment under R2G conditions yields strong pull adhesion",
+        "driver": "evenly distributed interfacial normal stress reaching theoretical adhesion limit under R2G (glassy) condition",
+        "response_property": "pull-mode R2G adhesion strength",
+        "direction": "increase",
+        "material_family": "E44 epoxy SMP adhesive fibrils (pull mode)",
+        "scope_features": "applies to pull detachment in the R2G (glassy) state; uniform separation without crack propagation",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-SMP-fibril-R2G-pull"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-SMP-rubbery-JKR-crack-detachment",
+        "name": "Crack-propagation JKR-like detachment weakens rubbery pull adhesion",
+        "driver": "energy release rate reaching critical value with Griffith's criterion at the crack tip, causing gradual crack propagation and edge-concentrated stress",
+        "response_property": "pull-mode rubbery adhesion strength",
+        "direction": "decrease",
+        "material_family": "E44 epoxy SMP adhesive fibrils (pull mode)",
+        "scope_features": "applies to rubbery-phase detachment; leads to uneven load distribution and reduced adhesion relative to R2G",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-SMP-fibril-rubbery-pull"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-SMP-shear-R2G-shear-dominant",
+        "name": "Shear-dominant interface under R2G gives strong shear adhesion",
+        "driver": "shear-dominated interfacial stress under R2G (glassy) condition in shear mode",
+        "response_property": "shear-mode R2G adhesion strength",
+        "direction": "increase",
+        "material_family": "E44 epoxy SMP adhesive fibrils (shear mode)",
+        "scope_features": "applies to R2G condition under shear loading",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-SMP-fibril-R2G-shear"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-SMP-shear-rubbery-opening-dominant",
+        "name": "Opening-dominant failure weakens rubbery shear adhesion",
+        "driver": "large deformation at the crack front causing normal stress to dominate over shear stress (opening-dominant detachment)",
+        "response_property": "shear-mode rubbery adhesion strength",
+        "direction": "decrease",
+        "material_family": "E44 epoxy SMP adhesive fibrils (shear mode)",
+        "scope_features": "applies to rubbery-phase detachment under shear loading",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-SMP-fibril-rubbery-shear"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-SMP-vdW-shape-locking-ubiquity",
+        "name": "Van der Waals interactions plus shape-locking make adhesion substrate-independent",
+        "driver": "physical van der Waals interactions combined with the shape-locking effect",
+        "response_property": "R2G adhesion consistency across different adherend materials and surface curvatures",
+        "direction": "increase",
+        "material_family": "E44 epoxy SMP adhesive fibrils on plastics, wood, glass, ceramics and steel",
+        "scope_features": "adhesion is described as ubiquitous, not depending on adherend material or surface conditions",
+        "mechanism_category": "experimental_interpretation",
+        "support_list": [
+          "PR-SMP-fibril-R2G-shear-steel"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,968 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PPC",
+        "name": "polyamide polyamine compound (PPC)",
+        "material_type": "copolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-MOC",
+        "name": "magnesium oxychloride cement (MOC)",
+        "material_type": "inorganic cement",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-MOC-SC-PPC",
+        "name": "MOC-SC-PPC adhesive",
+        "material_type": "organic-inorganic hybrid composite",
+        "components": [
+          {
+            "ref": "MC-MOC",
+            "role": "matrix",
+            "amount": "base",
+            "basis": "MOC formulation"
+          },
+          {
+            "ref": "MC-PPC",
+            "role": "modifier",
+            "amount": "0.2-1.0",
+            "unit": "% by weight of MgO",
+            "basis": "mass ratio relative to MgO"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-DETA",
+        "name": "Diethylenetriamine",
+        "material_type": "small molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-AA",
+        "name": "Adipic acid",
+        "material_type": "small molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-PTSA",
+        "name": "p-Toluenesulfonic acid monohydrate",
+        "material_type": "small molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-SC",
+        "name": "Sodium citrate",
+        "material_type": "small molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-MgO",
+        "name": "Light-burnt magnesium oxide",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-MgCl2",
+        "name": "Magnesium chloride hexahydrate",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-poplar",
+        "name": "poplar veneer",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PPC-synthesis",
+        "name": "PPC synthesis",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-DETA",
+            "amount": "76",
+            "unit": "g"
+          },
+          {
+            "ref": "MC-AA",
+            "amount": "103",
+            "unit": "g"
+          },
+          {
+            "ref": "MC-PTSA",
+            "amount": "2.68",
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "heat DETA to 80 °C with stirring",
+          "slowly add AA",
+          "add PTSA",
+          "heat at 160 °C for 2 h",
+          "continue reaction 3 h at 160 °C",
+          "cool to 120 °C",
+          "add 80 g hot water >80 °C",
+          "after 5 min add 80 g warm water",
+          "stir at 70 °C for 30 min",
+          "cool to 30 °C"
+        ],
+        "products": [
+          {
+            "ref": "MC-PPC"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-MOC-adhesive-prep",
+        "name": "MOC-SC-PPC adhesive preparation",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-MgCl2"
+          },
+          {
+            "ref": "MC-SC",
+            "amount": "1",
+            "unit": "% by weight of MgO"
+          },
+          {
+            "ref": "MC-PPC",
+            "amount": "0-1",
+            "unit": "% by weight of MgO"
+          },
+          {
+            "ref": "MC-MgO",
+            "amount": "6",
+            "basis": "MgO:MgCl2 molar ratio"
+          }
+        ],
+        "operations": [
+          "dissolve MgCl2·6H2O in H2O",
+          "adjust concentration to 22.5 wt%",
+          "add SC and stir until dissolution",
+          "add PPC",
+          "add MgO and stir 5 min"
+        ],
+        "products": [
+          {
+            "ref": "MC-MOC-SC-PPC"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-plywood-assembly",
+        "name": "plywood assembly and cold pressing",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-MOC-SC-PPC"
+          },
+          {
+            "ref": "MC-poplar"
+          }
+        ],
+        "operations": [
+          "apply adhesive at 400 g/m2",
+          "assemble three-layer plywood orthogonally",
+          "cold press at 1.5 MPa for 1 day at room temperature",
+          "store at 25 °C and 60% RH"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-curing",
+        "name": "curing at 25 °C / 60% RH",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-MOC-SC-PPC"
+          }
+        ],
+        "operations": [
+          "cure for 3, 7, or 28 days at 25 °C and 60% RH"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-water-immersion",
+        "name": "water immersion of cured adhesive",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-MOC-SC-PPC"
+          }
+        ],
+        "operations": [
+          "cure 7 days",
+          "immerse in water for additional 7 days"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-setting-time",
+        "name": "Vicat setting time",
+        "technique": "Vicat apparatus",
+        "specimen": "prepared paste in test mold, three parallel specimens",
+        "acquisition_conditions": "constant temperature and humidity; readings at 5-min intervals",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR spectroscopy",
+        "technique": "Fourier transform infrared (FTIR) spectroscopy (Thermo)",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR",
+        "technique": "Bruker 600 MHz",
+        "parameters": "D2O solvent",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-GPC",
+        "name": "GPC",
+        "technique": "Agilent 1260 Infinity II",
+        "parameters": "water mobile phase",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-XRD",
+        "name": "XRD",
+        "technique": "X-ray diffractometer (Bruker D2)",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "name": "XPS",
+        "technique": "X-ray photoelectron spectroscopy (K-Alpha)",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM",
+        "technique": "Scanning electron microscopy (Hitachi SU8010)",
+        "specimen_prep": "cross-sectional specimens dried at 40 °C for 24 h",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "name": "compressive strength test",
+        "technique": "universal testing machine (HDW-100H, China)",
+        "specimen": "30 × 30 × 30 mm3 cubes; 6 parallel samples per group",
+        "parameters": "loading rate 10 mm/min",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-bonding",
+        "name": "bonding strength test",
+        "technique": "universal testing machine (CMT6104, SANS)",
+        "specimen": "100 mm × 25 mm strips, shear area 25 × 25 mm; 12 specimens per group",
+        "parameters": "loading rate 10 mm/min; wet: immersion in 63 °C water 3 h",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-contact-angle",
+        "name": "contact angle",
+        "technique": "optical contact angle meter (OCA50AF, Germany)",
+        "parameters": "time range 0 to 90 s",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-chloride-leaching",
+        "name": "chloride leaching test",
+        "technique": "silver nitrate titration (GB/T 5750.5–2023)",
+        "specimen": "30 × 30 × 30 mm cubes in 250 mL deionized water 7 days; diluted 100-fold; 3 parallel samples",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-MIP",
+        "name": "mercury intrusion porosimetry",
+        "technique": "Micromeritics AutoPore V 9620 (USA)",
+        "specimen": "cured pieces smaller than 10 × 10 × 10 mm",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "TGA",
+        "technique": "TGA-101 analyzer",
+        "parameters": "20 to 800 °C; 10 °C/min",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PPC-Mn",
+        "material": "MC-PPC",
+        "process": "PC-PPC-synthesis",
+        "protocol": "TP-GPC",
+        "property": "number_average_molecular_weight",
+        "value": 1274,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-PPC-Mw",
+        "material": "MC-PPC",
+        "process": "PC-PPC-synthesis",
+        "protocol": "TP-GPC",
+        "property": "weight_average_molecular_weight",
+        "value": 1521,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-PPC-PDI",
+        "material": "MC-PPC",
+        "process": "PC-PPC-synthesis",
+        "protocol": "TP-GPC",
+        "property": "polydispersity_index",
+        "value": 1.19,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-MOC-initial-setting",
+        "material": "MC-MOC",
+        "process": "PC-MOC-adhesive-prep",
+        "protocol": "TP-setting-time",
+        "property": "initial_setting_time",
+        "value": 108,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-MOC-final-setting",
+        "material": "MC-MOC",
+        "process": "PC-MOC-adhesive-prep",
+        "protocol": "TP-setting-time",
+        "property": "final_setting_time",
+        "value": 130,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-initial-setting",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-MOC-adhesive-prep",
+        "protocol": "TP-setting-time",
+        "property": "initial_setting_time",
+        "value": 269,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-final-setting",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-MOC-adhesive-prep",
+        "protocol": "TP-setting-time",
+        "property": "final_setting_time",
+        "value": 312,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-MOC-compressive-7d",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 25.58,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC10-compressive-7d",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 27.6,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-MOC-compressive-28d",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 28.37,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-compressive-28d",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 37.37,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-MOC-compressive-wet",
+        "material": "MC-MOC",
+        "process": "PC-water-immersion",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 8.08,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-MOC-softening-coefficient",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "softening_coefficient",
+        "value": 0.32,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC02-softening-coefficient",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "softening_coefficient",
+        "value": 0.86,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC02-compressive-wet",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-water-immersion",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 22.26,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC08-compressive-wet",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-water-immersion",
+        "protocol": "TP-compression",
+        "property": "compressive_strength",
+        "value": 24.01,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC08-softening-coefficient",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-compression",
+        "property": "softening_coefficient",
+        "value": 0.66,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-MOC-Cl-leaching",
+        "material": "MC-MOC",
+        "process": "PC-water-immersion",
+        "protocol": "TP-chloride-leaching",
+        "property": "chloride_concentration_in_immersion_solution",
+        "value": 14312.23,
+        "unit": "mg/L",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-Cl-leaching",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-water-immersion",
+        "protocol": "TP-chloride-leaching",
+        "property": "chloride_concentration_in_immersion_solution",
+        "value": 4415.3,
+        "unit": "mg/L",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-MOC-average-pore-diameter",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-MIP",
+        "property": "average_pore_diameter",
+        "value": 31.23,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC08-average-pore-diameter",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-MIP",
+        "property": "average_pore_diameter",
+        "value": 19.84,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-MOC-porosity",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-MIP",
+        "property": "porosity",
+        "value": 21.08,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC-porosity",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-MIP",
+        "property": "porosity",
+        "value": 21.54,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-MOC-contact-angle-initial",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-contact-angle",
+        "property": "initial_contact_angle",
+        "value": 105.6,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-contact-angle-initial",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-contact-angle",
+        "property": "initial_contact_angle",
+        "value": 103.0,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-MOC-contact-angle-reduction90s",
+        "material": "MC-MOC",
+        "process": "PC-curing",
+        "protocol": "TP-contact-angle",
+        "property": "contact_angle_decrease_over_90s",
+        "value": 2.0,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-contact-angle-reduction90s",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-curing",
+        "protocol": "TP-contact-angle",
+        "property": "contact_angle_decrease_over_90s",
+        "value": 11.5,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "PR-MOC-dry-bonding-strength",
+        "material": "MC-MOC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "dry_bonding_strength",
+        "value": 0.92,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-MOC-wet-bonding-strength",
+        "material": "MC-MOC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "wet_bonding_strength",
+        "value": 0.61,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-MOC-wood-failure-percentage",
+        "material": "MC-MOC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "wood_failure_percentage",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-dry-bonding-strength",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "dry_bonding_strength",
+        "value": 1.07,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-wet-bonding-strength",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "wet_bonding_strength",
+        "value": 0.85,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-MOC-SC-PPC06-wood-failure-percentage",
+        "material": "MC-MOC-SC-PPC",
+        "process": "PC-plywood-assembly",
+        "protocol": "TP-bonding",
+        "property": "wood_failure_percentage",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PPC-template-nucleation",
+        "driver": "abundant -NH2 groups in PPC provide nucleation sites for phase 5 crystals within the polymer network",
+        "response_property": "microstructure density / compressive strength",
+        "direction": "increase",
+        "material_family": "magnesium oxychloride cement-based wood adhesive modified with polyamide polyamine compound",
+        "scope_features": "in the polymer network of MOC-SC-PPC adhesives; excess PPC (>1.0%) reverses the effect through hydration inhibition and polymer aggregation",
+        "mechanism_category": "empirical mechanism",
+        "summary": "PPC acts as an organic template mimicking collagen fibrils in bone: its -NH2 groups provide nucleation sites for phase 5 crystals, regulating their growth behavior, compacting the microstructure and raising compressive strength.",
+        "support_list": [
+          "PR-MOC-SC-PPC06-compressive-28d"
+        ],
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-SC-Mg-chelation-phase5",
+        "driver": "deprotonation of -COOH groups in SC to -COO- under alkaline conditions and chelation with Mg2+",
+        "response_property": "phase 5 crystal proportion / compressive strength / water resistance",
+        "direction": "increase",
+        "material_family": "magnesium oxychloride cement-based adhesive modified with sodium citrate",
+        "scope_features": "SC-modified MOC systems; SC also encapsulates unreacted MgO particles as gel-like chelate products, retarding hydration and lengthening setting time",
+        "mechanism_category": "empirical mechanism",
+        "summary": "SC chelates Mg2+ via its -COO- groups, promoting nucleation and formation of gel-like phase 5 crystals; these fill pores and form a water-blocking barrier, raising compressive strength and water resistance and delaying setting.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-PPC-SC-hydrogen-bonding-network",
+        "driver": "hydrogen bonding among PPC, SC and phase 5 crystals",
+        "response_property": "internal cohesion / bonding strength",
+        "direction": "increase",
+        "material_family": "MOC-SC-PPC hybrid adhesive",
+        "scope_features": "dual hydrogen-bonding network formed between SC/PPC and phase 5 crystals and with hydroxyl groups on the wood surface",
+        "mechanism_category": "empirical mechanism",
+        "summary": "Additional hydrogen bonding among PPC, SC and phase 5 crystals strengthens the hydrogen-bonding network within the adhesive, and simultaneous hydrogen bonding to wood hydroxyl groups strengthens the adhesive-wood interface.",
+        "support_list": [
+          "PR-MOC-SC-PPC06-dry-bonding-strength",
+          "PR-MOC-SC-PPC06-wet-bonding-strength"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-PPC-stress-dissipation",
+        "driver": "flexible long PPC chain segments absorbing and dissipating external energy",
+        "response_property": "compressive strength",
+        "direction": "increase",
+        "material_family": "MOC-SC-PPC adhesive",
+        "scope_features": "soft segments dissipate stress generated during hydration-crystal formation, reducing internal cracks; excessive PPC content overcomes this benefit",
+        "mechanism_category": "empirical mechanism",
+        "summary": "Flexible PPC chain segments dissipate stress during hydration crystal formation and inhibit crack propagation, enhancing structural density and compressive strength.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-excess-PPC-hydration-inhibition",
+        "driver": "excessive chelation and gel formation by high PPC content hindering MgO dissolution, plus local polymer aggregation",
+        "response_property": "compressive strength",
+        "direction": "decrease",
+        "material_family": "MOC-SC-PPC adhesive with excessive PPC content",
+        "scope_features": "applies at high PPC loading (1.0%); residual unreacted MgO increases and phase 5 crystal network formation is disrupted",
+        "mechanism_category": "empirical mechanism",
+        "summary": "At excessive PPC content the chelation/gelation inhibits MgO dissolution and hydration and polymer aggregates disrupt phase 5 crystal interconnection, lowering compressive strength.",
+        "support_list": [
+          "PR-MOC-SC-PPC10-compressive-7d"
+        ],
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME-phase5-hydrolysis-water-degradation",
+        "driver": "hydrolysis of strength-providing phase 5 crystals to loose porous Mg(OH)2 in water, accelerated by inherent pores and microcracks",
+        "response_property": "compressive strength / softening coefficient / wet bonding strength",
+        "direction": "decrease",
+        "material_family": "unmodified magnesium oxychloride cement adhesive",
+        "scope_features": "under water immersion/high-humidity conditions; inhibited when gel-like phase 5 layers and dense hybrid structure protect the crystals",
+        "mechanism_category": "empirical mechanism",
+        "summary": "Phase 5 crystals hydrolyze to weak porous Mg(OH)2 on water exposure, with pores and microcracks providing water ingress pathways, degrading mechanical and bonding performance.",
+        "support_list": [
+          "PR-MOC-compressive-wet",
+          "PR-MOC-softening-coefficient",
+          "PR-MOC-wet-bonding-strength",
+          "PR-MOC-Cl-leaching"
+        ],
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME-pore-refinement-water-ingress",
+        "driver": "synergistic crystal regulation by SC and organic templating by PPC",
+        "response_property": "average pore diameter / pore connectivity",
+        "direction": "decrease",
+        "material_family": "MOC-SC-PPC adhesive",
+        "scope_features": "pore redistribution and refinement to mesoporous range rather than reduction of overall porosity",
+        "mechanism_category": "empirical mechanism",
+        "summary": "SC chelation and PPC templating refine large pores into finer mesopores, reducing pore connectivity and restricting water ingress pathways while overall porosity stays nearly constant.",
+        "support_list": [
+          "PR-MOC-SC-PPC08-average-pore-diameter",
+          "PR-MOC-SC-PPC-porosity"
+        ],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "ME-enhanced-penetration-filtration-mitigation",
+        "driver": "SC-promoted MgO dissolution and synergistic chelation with PPC carrying released Mg2+ and fine MgO particles deeper into wood",
+        "response_property": "bonding strength / interfacial mechanical interlocking",
+        "direction": "increase",
+        "material_family": "MOC-SC-PPC wood adhesive on porous wood substrate",
+        "scope_features": "mitigates the wood filtration effect that otherwise creates MgCl2-rich and MgO-rich regions and impairs interfacial hydration",
+        "mechanism_category": "empirical mechanism",
+        "summary": "Enhanced adhesive penetration into the porous wood, enabled by SC/PPC chelation, alleviates the filtration effect, allows more complete reaction of the ternary adhesive system and promotes mechanical interlocking.",
+        "support_list": [
+          "PR-MOC-SC-PPC06-dry-bonding-strength",
+          "PR-MOC-SC-PPC06-wet-bonding-strength",
+          "PR-MOC-SC-PPC06-wood-failure-percentage"
+        ],
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "ME-wettability-spreading",
+        "driver": "decreased contact angle and greater dynamic spreading of modified adhesive on wood",
+        "response_property": "wettability / bonding performance",
+        "direction": "increase",
+        "material_family": "SC- and PPC-modified MOC adhesives",
+        "scope_features": "greater contact-angle reduction over 90 s indicates enhanced dynamic wettability on poplar veneer",
+        "mechanism_category": "empirical mechanism",
+        "summary": "Improved dynamic wettability and spreading ability of modified adhesives on the wood surface benefit adhesive distribution and penetration within the porous wood, promoting effective interfacial interlocking.",
+        "support_list": [
+          "PR-MOC-SC-PPC06-contact-angle-initial",
+          "PR-MOC-SC-PPC06-contact-angle-reduction90s"
+        ],
+        "evidence_refs": [
+          "EV-000083"
+        ]
+      },
+      {
+        "id": "ME-PPC-accelerated-hydration",
+        "driver": "terminal -NH2 groups of PPC providing nucleation sites for hydrated crystal formation",
+        "response_property": "setting time",
+        "direction": "decrease",
+        "material_family": "MOC-SC-PPC adhesive",
+        "scope_features": "PPC templating effect outweighs the SC retarding effect as PPC content increases",
+        "mechanism_category": "empirical mechanism",
+        "summary": "The template effect of long-chain PPC provides nucleation sites for hydrated crystals, moderately accelerating hydration and shortening the setting time relative to SC-modified MOC.",
+        "support_list": [
+          "PR-MOC-SC-PPC06-initial-setting",
+          "PR-MOC-SC-PPC06-final-setting"
+        ],
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      },
+      {
+        "id": "ME-SC-MgO-encapsulation",
+        "driver": "gel-like chelate products encapsulating unreacted MgO particles and forming a water-blocking barrier",
+        "response_property": "setting time",
+        "direction": "increase",
+        "material_family": "SC-modified MOC adhesive",
+        "scope_features": "MgO of MOC-SC covered by chelating product, delaying hydration",
+        "mechanism_category": "empirical mechanism",
+        "summary": "The SC-Mg chelate product covers MgO particles and forms a water-blocking barrier, lengthening setting time and delaying the hydration process.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000085"
+        ]
+      }
+    ]
+  }
+}

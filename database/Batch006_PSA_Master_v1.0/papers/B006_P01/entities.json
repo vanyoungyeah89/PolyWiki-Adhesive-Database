@@ -1,0 +1,1000 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PGATA-PNBA-PGATA",
+        "name": "Poly(glucose-6-acrylate-1,2,3,4-tetraacetate)-b-poly(n-butyl acrylate)-b-poly(glucose-6-acrylate-1,2,3,4-tetraacetate) triblock copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-PGATA",
+            "role": "end_block"
+          },
+          {
+            "ref": "MC-PNBA",
+            "role": "midblock"
+          }
+        ],
+        "architecture": "ABA triblock",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PAAI-PNBA-PAAI",
+        "name": "Poly(acetylated acrylic isosorbide)-b-poly(n-butyl acrylate)-b-poly(acetylated acrylic isosorbide) triblock copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-PAAI",
+            "role": "end_block"
+          },
+          {
+            "ref": "MC-PNBA",
+            "role": "midblock"
+          }
+        ],
+        "architecture": "ABA triblock",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PGATA",
+        "name": "Poly(glucose-6-acrylate-1,2,3,4-tetraacetate)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PAAI",
+        "name": "Poly(acetylated acrylic isosorbide)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-PNBA",
+        "name": "Poly(n-butyl acrylate)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-P7",
+        "name": "Partially deacetylated PGATA-PnBA-PGATA triblock copolymer (anomeric hydroxyl-deprotected)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA",
+            "role": "parent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-GATA",
+        "name": "Glucose-6-acrylate-1,2,3,4-tetraacetate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-P1-synthesis",
+        "name": "Synthesis of PnBA macro-CTA (P1)",
+        "stage": "synthesis",
+        "description": "RAFT polymerization of n-butyl acrylate with BTCBA chain transfer agent and AIBN initiator in bulk at 70 °C for 75 min, then precipitation in ice-cold methanol and vacuum drying.",
+        "products": [
+          {
+            "ref": "MC-PNBA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-P2-synthesis",
+        "name": "Synthesis of PGATA-PnBA-PGATA triblock (P2) via RAFT chain extension",
+        "stage": "synthesis",
+        "description": "Chain extension of PnBA macro-CTA with GATA in n-butyl acetate/DMF (8:3 mL) at 70 °C for 38 h using AIBN, then precipitation in ice-cold methanol.",
+        "inputs": [
+          {
+            "ref": "MC-PNBA",
+            "role": "macro_CTA"
+          },
+          {
+            "ref": "MC-GATA",
+            "role": "monomer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-P3-synthesis",
+        "name": "Synthesis of PAAI-PnBA-PAAI triblock (P3) via RAFT chain extension",
+        "stage": "synthesis",
+        "description": "Chain extension of PnBA macro-CTA with AAI in n-butyl acetate/DMF at 70 °C for 27 h using AIBN, then precipitation in ice-cold methanol.",
+        "inputs": [
+          {
+            "ref": "MC-PNBA",
+            "role": "macro_CTA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PAAI-PNBA-PAAI"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-CTA-removal",
+        "name": "Aminolysis and Michael addition CTA removal",
+        "stage": "synthesis",
+        "description": "Trithiocarbonate end groups removed by n-propylamine aminolysis in THF for 1.5 h then methyl acrylate Michael addition for 100 h at room temperature; product precipitated in methanol.",
+        "inputs": [
+          {
+            "ref": "MC-PAAI-PNBA-PAAI",
+            "role": "polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PAAI-PNBA-PAAI"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-selective-deacetylation",
+        "name": "Selective deacetylation of anomeric hydroxyl groups (P5 → P7)",
+        "stage": "synthesis",
+        "description": "Selective deacetylation of anomeric hydroxyl groups of GATA units using hydrazine acetate in DMF/n-butyl acetate at room temperature for 5.5 h, followed by ethyl acetate/dichloromethane workup and vacuum drying at 40 °C.",
+        "inputs": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA",
+            "role": "polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-P7"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-adhesive-blend-casting",
+        "name": "Polymer/tackifier blend and adhesive film casting",
+        "stage": "processing",
+        "description": "Polymer blended with 40 wt % Sylvalite RE-80HP rosin ester tackifier, dissolved in toluene to 50% solids, cast onto 2 mm polyester film with a baker draw down bar targeting 25 gsm, air-dried overnight, cut into 1 in. wide strips.",
+        "inputs": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA",
+            "role": "polymer",
+            "amount": 60,
+            "unit": "wt%",
+            "basis": "total_solids"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-tensile-film-casting",
+        "name": "Tensile film casting",
+        "stage": "processing",
+        "description": "Polymers dissolved in minimal ethyl acetate, cast on a Teflon sheet, dried under a fume hood overnight; dog-bone-shaped films with gauge dimensions ~10 mm × 3 mm × 0.5 mm.",
+        "inputs": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA",
+            "role": "polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-annealing-SAXS",
+        "name": "Annealing prior to SAXS",
+        "stage": "post-treatment",
+        "description": "Bulk samples annealed at 150 °C for 1 h prior to SAXS experiments.",
+        "inputs": [
+          {
+            "ref": "MC-PGATA-PNBA-PGATA",
+            "role": "polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR spectroscopy",
+        "description": "1H NMR spectra recorded at room temperature on a Bruker Avance III 500 MHz spectrometer in CDCl3; chemical shifts relative to TMS at 0.00 ppm.",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-FTIR-ATR",
+        "name": "ATR-FTIR spectroscopy",
+        "description": "Bruker Alpha Platinum ATR spectrometer, 2 cm−1 resolution.",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "Thermogravimetric analysis",
+        "description": "TA Instruments Q500, heating rate 10 °C min−1.",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "Differential scanning calorimetry",
+        "description": "TA Instruments Discovery DSC under air; Tg determined on second heating at 20 °C min−1.",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-SAXS",
+        "name": "Small-angle X-ray scattering",
+        "description": "Sector 5-ID-D beamline (APS, Argonne), 0.70 Å wavelength, sample-to-detector distance 7.491 m, Mar 165 mm CCD detector 2048×2048; 2D patterns azimuthally integrated; samples annealed 150 °C 1 h prior.",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-peel-adhesion",
+        "name": "180° peel adhesion (PSTC: 101)",
+        "description": "180° peel adhesion to a stainless-steel plate, PSTC: 101; 1 in. wide strips of coated film at 25 gsm; 3–5 replicates; cohesive failure observed.",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-static-shear",
+        "name": "Static shear strength (PSTC: 107)",
+        "description": "Static shear strength using 1 in. × 1 in. films and 500 g load, PSTC: 107.",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-SAFT",
+        "name": "Shear adhesion failure temperature (ASTM D4498)",
+        "description": "SAFT using 1 in. × 1 in. films and 500 g load, ASTM-D4498.",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-tensile",
+        "name": "Uniaxial tensile testing",
+        "description": "Shimadzu AGS-X tensile tester at room temperature on dog-bone films (~10 mm × 3 mm × 0.5 mm), elongation speed 5 mm/min, 3–5 replicates.",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-oscillatory-rheometry",
+        "name": "Oscillatory shear rheometry",
+        "description": "TA Instruments ARES rheometer under N2; ~50 mg polymer film between 8 mm parallel plates, heated to 160 °C; dynamic temperature sweeps at 5% strain, 10 °C/min.",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-P2-Mn",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "property": "number_average_molar_mass",
+        "value": 100,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-P2-dispersity",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "property": "dispersity",
+        "value": 1.14,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-P2-hard-block-wt",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "hard_block_content",
+        "value": 10,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-P2-Td",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-TGA",
+        "property": "decomposition_temperature_5wt_loss",
+        "value": 307,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-P2-Tg-midblock",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_midblock",
+        "value": -48,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-P2-Tg-hardblock",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_hard_block",
+        "value": 98,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-P3-Mn",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "property": "number_average_molar_mass",
+        "value": 102,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-P3-dispersity",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "property": "dispersity",
+        "value": 1.19,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-P3-hard-block-wt",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "hard_block_content",
+        "value": 12,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-P3-Td",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-TGA",
+        "property": "decomposition_temperature_5wt_loss",
+        "value": 314,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-P3-Tg-midblock",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_midblock",
+        "value": -45,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-P3-Tg-hardblock",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_hard_block",
+        "value": 78,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-P5-Mn",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "property": "number_average_molar_mass",
+        "value": 146,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-P5-dispersity",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "property": "dispersity",
+        "value": 1.24,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-P5-hard-block-wt",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "hard_block_content",
+        "value": 25,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-P5-Td",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-TGA",
+        "property": "decomposition_temperature_5wt_loss",
+        "value": 295,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-P5-Tg-midblock",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_midblock",
+        "value": -46,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-P5-Tg-hardblock",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-P2-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_hard_block",
+        "value": 123,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-P6-Mn",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "property": "number_average_molar_mass",
+        "value": 152,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-P6-dispersity",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "property": "dispersity",
+        "value": 1.44,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-P6-hard-block-wt",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "hard_block_content",
+        "value": 28,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-P6-Td",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-TGA",
+        "property": "decomposition_temperature_5wt_loss",
+        "value": 317,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-P6-Tg-midblock",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_midblock",
+        "value": -46,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-P6-Tg-hardblock",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-P3-synthesis",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature_hard_block",
+        "value": 96,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-P2-peel-adhesion",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-peel-adhesion",
+        "property": "peel_adhesion",
+        "value": 8.22,
+        "uncertainty": "± 0.35",
+        "unit": "N/cm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-P2-loop-tack",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-adhesive-blend-casting",
+        "property": "loop_tack",
+        "value": 4.34,
+        "uncertainty": "± 0.69",
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-P2-static-shear",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-static-shear",
+        "property": "static_shear_time",
+        "value": 844,
+        "uncertainty": "± 228",
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-P2-SAFT",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-SAFT",
+        "property": "shear_adhesion_failure_temperature",
+        "value": 42,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-P3-peel-adhesion",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-peel-adhesion",
+        "property": "peel_adhesion",
+        "value": 8.74,
+        "uncertainty": "± 0.35",
+        "unit": "N/cm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-P3-loop-tack",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-adhesive-blend-casting",
+        "property": "loop_tack",
+        "value": 2.96,
+        "uncertainty": "± 0.14",
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-P3-static-shear",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-static-shear",
+        "property": "static_shear_time",
+        "value": ">6000",
+        "unit": "min",
+        "value_type": "numerical",
+        "qualifier": "lower_bound",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-P3-SAFT",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-adhesive-blend-casting",
+        "protocol": "TP-SAFT",
+        "property": "shear_adhesion_failure_temperature",
+        "value": 60,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-P5-Youngs-modulus",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 640,
+        "uncertainty": "± 106",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-P5-stress-at-break",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "stress_at_break",
+        "value": 0.81,
+        "uncertainty": "± 0.05",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-P5-elongation-at-break",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 476,
+        "uncertainty": "± 35",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-P5-hysteresis-C1",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "hysteresis_loss_first_cycle",
+        "value": 22.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-P5-hysteresis-C2-C10",
+        "material": "MC-PGATA-PNBA-PGATA",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "hysteresis_loss_average_cycles_2_to_10",
+        "value": 2.56,
+        "uncertainty": "± 1.93",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "PR-P6-Youngs-modulus",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 773,
+        "uncertainty": "± 70",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-P6-stress-at-break",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "stress_at_break",
+        "value": 6.47,
+        "uncertainty": "± 0.46",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-P6-elongation-at-break",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 620,
+        "uncertainty": "± 76",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR-P6-hysteresis-C1",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "hysteresis_loss_first_cycle",
+        "value": 18.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR-P6-hysteresis-C2-C10",
+        "material": "MC-PAAI-PNBA-PAAI",
+        "process": "PC-tensile-film-casting",
+        "protocol": "TP-tensile",
+        "property": "hysteresis_loss_average_cycles_2_to_10",
+        "value": 1.88,
+        "uncertainty": "± 1.74",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-P7-Youngs-modulus",
+        "material": "MC-P7",
+        "process": "PC-selective-deacetylation",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 805,
+        "uncertainty": "± 123",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "PR-P7-stress-at-break",
+        "material": "MC-P7",
+        "process": "PC-selective-deacetylation",
+        "protocol": "TP-tensile",
+        "property": "stress_at_break",
+        "value": 1.46,
+        "uncertainty": "± 0.12",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-P7-elongation-at-break",
+        "material": "MC-P7",
+        "process": "PC-selective-deacetylation",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 459,
+        "uncertainty": "± 30",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-HB-GATA-glassy-domains",
+        "driver": "Self-complementary hydrogen bonding between GATA units (free anomeric hydroxyl groups) within the glassy domains",
+        "response_property": "ultimate tensile stress at break",
+        "direction": "increase",
+        "material_family": "sugar-derived ABA triblock copolymers (PGATA-PnBA-PGATA)",
+        "scope_features": "Requires selective deacetylation of the anomeric hydroxyl group leaving other ester functionalities intact; hydrogen bonding within the glassy domains strengthens physical cross-links and reduces chain pull-outs under applied stress",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-P7-stress-at-break"
+        ],
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-weak-intermolecular-interactions-P2",
+        "driver": "Weaker intermolecular interactions in the glassy domains of the glucose-based triblock copolymer (P2) relative to the isosorbide-based analogue",
+        "response_property": "static shear resistance",
+        "direction": "decrease",
+        "material_family": "sugar-derived ABA triblock copolymers (PGATA-PnBA-PGATA vs PAAI-PnBA-PAAI)",
+        "scope_features": "Applies despite observed phase segregation (two Tg values and SAXS ordering) in P2; refers to strength of physical cross-links within glassy domains",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-P2-static-shear",
+          "PR-P3-static-shear"
+        ],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-weak-intermolecular-interactions-P5-tensile",
+        "driver": "Weaker intermolecular interactions in the glassy domains of the GATA-based triblock copolymer (P5), giving weaker physical cross-links",
+        "response_property": "stress at break",
+        "direction": "decrease",
+        "material_family": "sugar-derived ABA triblock copolymers (PGATA-PnBA-PGATA vs PAAI-PnBA-PAAI)",
+        "scope_features": "GATA-based polymer produces relatively weak ductile material with lower modulus; contrasted with the tough elastomeric behavior of the AAI-based analogue",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-P5-stress-at-break",
+          "PR-P6-stress-at-break"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-tackifier-lowers-modulus",
+        "driver": "Addition of rosin ester tackifier, which is miscible with the PnBA midblock, lowers the modulus of the material",
+        "response_property": "pressure-sensitive adhesive performance",
+        "direction": "increase",
+        "material_family": "ABA triblock copolymer pressure-sensitive adhesives with PnBA midblock",
+        "scope_features": "Tackifier miscible with the rubbery midblock; enables dilution of chain entanglements and tuning of adhesive properties",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-entanglements-physical-crosslink",
+        "driver": "Chain entanglements within the rubbery PnBA midblock and physical cross-link points through the phase-separated network",
+        "response_property": "rubbery plateau modulus behavior",
+        "direction": "non-monotonic",
+        "material_family": "ABA triblock copolymer thermoplastic elastomers",
+        "scope_features": "Rubbery plateaus interpreted as a combination of two succeeding subplateaus, one for midblock chain entanglements and another for physical cross-link points throughout the network",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME-HB-strengthened-glassy-domains-rheology",
+        "driver": "Hydrogen bonding aided strengthening of the glassy domains after selective deacetylation of anomeric hydroxyl groups",
+        "response_property": "storage modulus retention at elevated temperature",
+        "direction": "increase",
+        "material_family": "sugar-derived ABA triblock copolymers (PGATA-PnBA-PGATA, P7)",
+        "scope_features": "P7 retains greater storage modulus than loss modulus at least up to 200 °C; difference in modulus magnitude not distinct, possibly due to differences in sample preparation and geometry",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      }
+    ]
+  }
+}

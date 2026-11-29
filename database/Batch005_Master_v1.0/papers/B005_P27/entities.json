@@ -1,0 +1,509 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PDMS-SYLGARD184",
+        "name": "Dow Corning Sylgard 184 polydimethylsiloxane (PDMS) elastomer, 10:1",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-DRAGONSKIN-0030",
+        "name": "Smooth-On Dragon Skin 00-30 silicone elastomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-SIL-POXY",
+        "name": "Smooth-On Sil-Poxy silicone adhesive",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-ADHESIVE-ELEMENT",
+        "name": "Octopus-inspired switchable adhesive element (PDMS stalk + Dragon Skin membrane)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PDMS-SYLGARD184",
+            "role": "stalk"
+          },
+          {
+            "ref": "MC-DRAGONSKIN-0030",
+            "role": "membrane"
+          },
+          {
+            "ref": "MC-SIL-POXY",
+            "role": "sealant"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-WEARABLE-GLOVE",
+        "name": "Sensorized octopus-inspired adhesive glove (neoprene wetsuit glove, adhesive elements, micro-LIDAR sensors)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-ADHESIVE-ELEMENT",
+            "role": "adhesive element"
+          },
+          {
+            "ref": "MC-SIL-POXY",
+            "role": "sensor bonding adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "name": "Fabrication of PDMS stalk + Dragon Skin membrane adhesive elements (DLP-printed molds, 80 °C curing, O2 plasma, needle insertion)",
+        "process_stage": "synthesis",
+        "description": "Stalk cast from Sylgard 184 PDMS in DLP 3D-printed molds (stalk angles 0°, 15°, 30°; sucker diameter 15 mm), cured 80 °C 8 h; PDMS removed and oxygen-plasma treated 1 min; placed onto 500-μm Dragon Skin 00-30 membrane partially cured 80 °C 2 min; element plus membrane cured 80 °C 4 h; 20-gauge needle with pneumatic tubing inserted at air channel and sealed with Sil-Poxy.",
+        "inputs": [
+          {
+            "ref": "MC-PDMS-SYLGARD184",
+            "role": "stalk material"
+          },
+          {
+            "ref": "MC-DRAGONSKIN-0030",
+            "role": "membrane material"
+          },
+          {
+            "ref": "MC-SIL-POXY",
+            "role": "sealant"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-ADHESIVE-ELEMENT",
+            "role": "adhesive element"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-ADHESIVE-ELEMENT-ASSEMBLY",
+        "name": "Final assembly of adhesive element: membrane bonding cure and pneumatic needle sealing",
+        "process_stage": "synthesis",
+        "description": "Adhesive element joined to partially cured Dragon Skin membrane and cured at 80 °C for 4 hours; a 20-gauge needle attached to pneumatic tubing inserted into the base air channel and sealed with Sil-Poxy silicone adhesive.",
+        "inputs": [
+          {
+            "ref": "MC-PDMS-SYLGARD184",
+            "role": "stalk"
+          },
+          {
+            "ref": "MC-DRAGONSKIN-0030",
+            "role": "membrane"
+          },
+          {
+            "ref": "MC-SIL-POXY",
+            "role": "sealant"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-ADHESIVE-ELEMENT",
+            "role": "assembled adhesive element"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-GLOVE-FABRICATION",
+        "name": "Assembly of sensorized wearable adhesive glove",
+        "process_stage": "processing",
+        "description": "Adhesive elements cut into rectangular pieces and fitted to fingers of a neoprene wetsuit glove; flexible pneumatic tubes (0.8 mm ID) inserted at adhesive base; VL6180X micro-LIDAR sensors attached to each adhesive element with Sil-Poxy; sensors and flat flexible cable joints spray-coated with Humiseal 1A33 conformal coating; pneumatic tubes combined with heat shrink and connected to a solenoid valve and vacuum pump; sensors multiplexed to an ATmega2560 microcontroller.",
+        "inputs": [
+          {
+            "ref": "MC-ADHESIVE-ELEMENT",
+            "role": "adhesive element"
+          },
+          {
+            "ref": "MC-SIL-POXY",
+            "role": "sensor bonding adhesive"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-WEARABLE-GLOVE",
+            "role": "sensorized adhesive glove"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-ADHESION-INSTROM5944",
+        "name": "Underwater normal adhesion test on Instron 5944 load frame (3 N preload, 5 s dwell, 1 mm/s retraction, pneumatic states)",
+        "technique": "normal adhesion (pull-off) testing",
+        "instrument": "Instron 5944 load frame",
+        "conditions": "adhesive and substrate fully submerged; acrylic substrate; compressed to 3 N (~17 kPa) preload and held 5 s while pneumatic state activated; retracted at 1 mm/s until separation; positive, neutral, and 27, 53, 88 kPa negative pressure states",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "name": "Angled acrylic substrate adhesion test (2.5°–12.5° tilt, 3 N preload, −88 kPa)",
+        "technique": "normal adhesion testing on tilted substrate",
+        "instrument": "Instron 5944 load frame",
+        "conditions": "tilted acrylic substrate at 2.5°, 5°, 7.5°, 10°, and 12.5°; preload 3 N; maximum negative pressure 88 kPa",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-FE-ABAQUS",
+        "name": "Finite element analysis of adhesive element deformation in Abaqus/Standard (Yeoh hyperelastic, C3D8R elements)",
+        "technique": "finite element analysis",
+        "instrument": "Abaqus/Standard (Simulia, Providence, RI)",
+        "conditions": "3D deformable bodies; eight-node linear brick elements C3D8R with reduced integration and enhanced hourglass control; Yeoh hyperelastic model; stalk PDMS C10=0.19 MPa, C20=0.21 MPa, C30=0.01; Dragon Skin C10=0.37 MPa, C20=0.005 MPa, C30=0; semi-rigid adhesion contact replicated with spring boundary condition (1 N/mm per spring); contact area analysis used nonlinear friction coefficient as function of preload",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-ADHESIVE-ON-STRESS-60KPA",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "underwater_adhesive_strength_ON_state",
+        "value": 60,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "comparator": ">",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-SWITCH-RATIO-450X",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "adhesion_switching_ratio_ON_to_OFF",
+        "value": 450,
+        "unit": "×",
+        "value_type": "numerical",
+        "comparator": ">",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "conditions": {
+          "value_qualifier": "over"
+        }
+      },
+      {
+        "id": "PR-STIFFNESS-REDUCTION-A15",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "retraction_stiffness_reduction_relative_to_alpha0",
+        "value": 2.2,
+        "unit": "×",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PR-STIFFNESS-REDUCTION-A30",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "retraction_stiffness_reduction_relative_to_alpha0",
+        "value": 5.4,
+        "unit": "×",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-STRESS-ALL-ANGLES-60KPA",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "underwater_adhesive_strength_max_negative_pressure",
+        "value": 60,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "comparator": ">",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-WORK-OF-FRACTURE-A30-VS-A0",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "work_of_fracture_ratio_alpha30_to_alpha0",
+        "value": 4.6,
+        "unit": "×",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-RELEASE-TIME-100G-A30",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "release_time_100g_mass",
+        "value": 40,
+        "unit": "ms",
+        "value_type": "numerical",
+        "comparator": "<",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "id": "PR-RELEASE-TIME-ALL-ANGLES-200MS",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ADHESION-INSTROM5944",
+        "property": "release_time_all_stalk_angles",
+        "value": 200,
+        "unit": "ms",
+        "value_type": "numerical",
+        "comparator": "<",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-INCLINED-ADHESION-A30-5DEG",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "adhesion_maintained_on_inclined_substrate",
+        "value": "maintained for inclined angles up to 5°",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-INCLINED-ADHESION-A0-FAIL-5DEG",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "adhesion_on_inclined_substrate",
+        "value": "fails to achieve any adhesion above inclined angles of 5°",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A30-0.5N",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "minimum_preload_for_adhesion",
+        "value": 0.5,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A30-1N-60KPA",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "maximum_adhesion_strength_at_1N_preload",
+        "value": 60,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "comparator": ">",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A15-1N",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "minimum_preload_for_adhesion",
+        "value": 1,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A15-2N-30KPA",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "plateau_adhesive_strength_at_2N_preload",
+        "value": 30,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A0-10N",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "minimum_preload_for_adhesion",
+        "value": 10,
+        "unit": "N",
+        "value_type": "numerical",
+        "comparator": ">=",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "at least"
+        }
+      },
+      {
+        "id": "PR-PRELOAD-ADHESION-A0-10N-10KPA",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-ANGLED-SUBSTRATE-ADHESION",
+        "property": "adhesive_strength_at_10N_preload",
+        "value": 10,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-MIN-CONTACT-AREA-90PCT",
+        "material": "MC-ADHESIVE-ELEMENT",
+        "process": "PC-ADHESIVE-ELEMENT-FABRICATION",
+        "protocol": "TP-FE-ABAQUS",
+        "property": "minimum_contact_area_ratio_for_adhesion",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-NEG-PRESSURE-SUCTION",
+        "name": "Negative pressure increases interfacial volume and suction pressure to raise underwater adhesion",
+        "driver": "applied negative pneumatic pressure increasing the volume of the adhesive element at the interface and creating a suction pressure",
+        "response_property": "underwater_adhesive_strength",
+        "direction": "increase",
+        "material_family": "silicone elastomer octopus-inspired suction adhesive elements (PDMS stalk + Dragon Skin membrane)",
+        "scope_features": "pneumatically actuated membrane under negative pressure; functions under both dry and underwater conditions",
+        "mechanism_category": "作者提出的物理机理（压力驱动抽吸）",
+        "support_list": [
+          "PR-ADHESIVE-ON-STRESS-60KPA"
+        ],
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "ME-POSITIVE-PRESSURE-INFLATION",
+        "name": "Positive pressure inflates membrane reducing contact to lower adhesion (OFF state)",
+        "driver": "positive pneumatic pressure inflating the membrane and reducing contact with the substrate",
+        "response_property": "underwater_adhesive_strength",
+        "direction": "decrease",
+        "material_family": "silicone elastomer octopus-inspired suction adhesive elements",
+        "scope_features": "positive membrane pressurized state; adhesion switching from ON to OFF state",
+        "mechanism_category": "作者提出的物理机理（接触面积减小）",
+        "support_list": [
+          "PR-ADHESIVE-SWITCH-RATIO-450X"
+        ],
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "ME-STALK-COMPLIANCE-TOUGHNESS",
+        "name": "Increasing stalk angle raises compliance, lowering retraction stiffness and increasing work of fracture without changing strength",
+        "driver": "increasing stalk compliance through stalk angle (alpha) geometry",
+        "response_property": "adhesive_toughness_and_work_of_fracture",
+        "direction": "increase",
+        "material_family": "silicone elastomer octopus-inspired adhesive elements",
+        "scope_features": "same loading conditions; adhesive strength remains constant with stalk angle for a given negative pressure",
+        "mechanism_category": "作者提出的力学机理（几何调控柔顺性）",
+        "support_list": [
+          "PR-WORK-OF-FRACTURE-A30-VS-A0",
+          "PR-STIFFNESS-REDUCTION-A30"
+        ],
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "ME-CONTACT-AREA-CONFORMAL-ADHESION",
+        "name": "Successful adhesion requires sufficient membrane-substrate contact area, favored by compliant stalk geometry",
+        "driver": "achieving sufficient contact area (compliance-driven conformal contact) with the substrate",
+        "response_property": "adhesion_on_inclined_substrates",
+        "direction": "increase",
+        "material_family": "silicone elastomer octopus-inspired adhesive elements",
+        "scope_features": "inclined substrates; minimum contact area of membrane with substrate required to initiate adhesion",
+        "mechanism_category": "作者提出的经验机理（接触面积判据）",
+        "support_list": [
+          "PR-MIN-CONTACT-AREA-90PCT",
+          "PR-INCLINED-ADHESION-A0-FAIL-5DEG"
+        ],
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "ME-LARGER-ALPHA-STRAIN-CONTACT",
+        "name": "Larger stalk angle yields negligible strain near contact zone, preserving membrane for adhesion under misalignment",
+        "driver": "larger stalk angle reshaping strain distribution so strain near the contact zone is minimized while the thin stalk elongates",
+        "response_property": "adhesion_on_misaligned_substrates",
+        "direction": "increase",
+        "material_family": "silicone elastomer octopus-inspired adhesive elements",
+        "scope_features": "misaligned/angled substrates; equal applied displacement across stalk angles in FE analysis",
+        "mechanism_category": "作者提出的力学机理（应变分布调控）",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      }
+    ]
+  }
+}

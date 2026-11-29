@@ -1,0 +1,1288 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-SPRUCE-WOOD",
+        "name": "Spruce wood chips (lignocellulosic biomass)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-MWL",
+        "name": "Mill wood lignin (MWL)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-LP-LIGNIN",
+        "name": "In-situ phenolated lignin (LP)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "PHENOL",
+            "role": "grafted phenolation reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-FL-LIGNIN",
+        "name": "Formic acid lignin (FL)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-LIGNIN-ADHESIVE",
+        "name": "Lignin-based wood adhesive (LP/alkali lignin in alkaline solution)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC-LP-LIGNIN",
+            "role": "reactive phenolated lignin"
+          },
+          {
+            "ref": "SODIUM-HYDROXIDE",
+            "role": "alkali"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PHENOL",
+        "name": "Phenol",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "SODIUM-HYDROXIDE",
+        "name": "Sodium hydroxide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-MWL-EXTRACTION",
+        "name": "Björkman MWL extraction",
+        "stage": "synthesis",
+        "description": "Extraction of mill wood lignin from spruce wood meal by ball-milling and dioxane/water extraction followed by dichloromethane/ethanol purification.",
+        "operations": [
+          "mechanical ball-milling of spruce wood meal",
+          "primary extraction with dioxane/water (96:4, v/v)",
+          "purification with dichloromethane/ethanol (2:1, v/v)"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-SPRUCE-WOOD"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-MWL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-LP-EXTRACTION",
+        "name": "Organosolv extraction with in-situ phenolation",
+        "stage": "synthesis",
+        "description": "Extraction of lignin from spruce wood powders in an organic solvent mixture with in-situ phenolation, solid-liquid ratio 1:10, at target temperature; filtrate evaporated, dropped into 10x THF, centrifuged, then into 10x ether, centrifuged and filtered to collect LP.",
+        "operations": [
+          "mixing wood chips with organic solvent mixture",
+          "reaction at target temperature, solid-liquid ratio 1:10",
+          "solid-liquid separation and filtrate collection",
+          "evaporation to recover solvents",
+          "precipitation in 10x THF and centrifugation",
+          "precipitation in 10x ether, centrifugation and filtration"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-SPRUCE-WOOD"
+          },
+          {
+            "ref": "PHENOL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-LP-LIGNIN"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-FL-EXTRACTION",
+        "name": "Formic acid lignin extraction",
+        "stage": "synthesis",
+        "description": "Extraction of formic acid lignin from spruce wood using a formic acid system with the same procedures as LP.",
+        "operations": [
+          "reaction of spruce wood with formic acid system"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-SPRUCE-WOOD"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-FL-LIGNIN"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-ADHESIVE-LP1A1",
+        "name": "Preparation of lignin adhesive LP1A1 by mixing",
+        "stage": "processing",
+        "description": "Room-temperature mixing of in-situ phenolated lignin LP1, alkali lignin and 10 wt% NaOH aqueous solution.",
+        "operations": [
+          "mixing 1 g LP1, 1 g alkali lignin, 4 g 10 wt% NaOH aqueous solution"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-LP-LIGNIN",
+            "amount": 1,
+            "unit": "g",
+            "basis": "mass"
+          },
+          {
+            "ref": "SODIUM-HYDROXIDE",
+            "amount": 4,
+            "unit": "g of 10 wt% aqueous solution",
+            "basis": "mass"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-LIGNIN-ADHESIVE"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-ADHESIVE-LP1A2",
+        "name": "Preparation of lignin adhesive LP1A2 by mixing",
+        "stage": "processing",
+        "description": "Room-temperature mixing of LP1, alkali lignin and 10 wt% NaOH aqueous solution.",
+        "operations": [
+          "mixing 1 g LP1, 0.5 g alkali lignin, 3 g 10 wt% NaOH aqueous solution"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-LP-LIGNIN",
+            "amount": 1,
+            "unit": "g",
+            "basis": "mass"
+          },
+          {
+            "ref": "SODIUM-HYDROXIDE",
+            "amount": 3,
+            "unit": "g of 10 wt% aqueous solution",
+            "basis": "mass"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-LIGNIN-ADHESIVE"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-ADHESIVE-LP-CONTROL",
+        "name": "Preparation of control lignin adhesives (LP1', LP2', LP3')",
+        "stage": "processing",
+        "description": "Mixing in-situ phenolated lignin with 1.25 M NaOH aqueous solution.",
+        "operations": [
+          "mixing 1 g of LP1/LP2/LP3 with 2 g of 1.25 M NaOH aqueous solution"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-LP-LIGNIN",
+            "amount": 1,
+            "unit": "g",
+            "basis": "mass"
+          },
+          {
+            "ref": "SODIUM-HYDROXIDE",
+            "amount": 2,
+            "unit": "g of 1.25 M aqueous solution",
+            "basis": "mass"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-LIGNIN-ADHESIVE"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-PLYWOOD-HOTPRESS",
+        "name": "Plywood hot-pressing",
+        "stage": "processing",
+        "description": "Two-layer plywood prepared per GB/T 33333-2016 by applying lignin adhesive at 130 g/m2 to pine board and hot-pressing.",
+        "operations": [
+          "application of adhesive at 130 g/m2 on 100 x 20 x 3 mm pine board",
+          "hot pressing at 100-190 °C and 1.25 MPa for 2-18 min"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-LIGNIN-ADHESIVE"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-CURING",
+        "name": "Hot-press curing/crosslinking of lignin adhesive",
+        "stage": "synthesis",
+        "description": "Hot pressing induces lignin self-polymerization and formation of new ether linkages (curing of adhesive).",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-31P-NMR",
+        "name": "31P-NMR hydroxyl content determination",
+        "technique": "31P NMR",
+        "description": "20 mg lignin dissolved in 500 uL anhydrous pyridine/deuterated chloroform (1.6:1 v/v); 100 uL cyclohexanol internal standard solution; 100 uL chromium acetylacetonate relaxation agent; 100 uL TMDP phosphating reagent; 15 min reaction; acquisition time 1.5 s, relaxation delay 2.0 s.",
+        "parameters": {
+          "acquisition_time": "1.5 s",
+          "relaxation_delay": "2.0 s",
+          "solvent": "anhydrous pyridine/CDCl3 (1.6:1, v/v)"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H-NMR analysis",
+        "technique": "1H NMR",
+        "description": "30 mg lignin powder dissolved in 0.6 mL DMSO-d6 with TMS internal standard, recorded at room temperature in 5 mm NMR tube.",
+        "parameters": {
+          "solvent": "DMSO-d6",
+          "standard": "TMS"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-HSQC-NMR",
+        "name": "2D HSQC NMR analysis",
+        "technique": "HSQC NMR (Bruker Advance)",
+        "description": "1H-13C HSQC with standard Bruker hsqcetgpsi2 pulse sequence; 1H: >=8 scans, 400 MHz, acquisition 2.0 s, relaxation delay 3 s; 13C: >=20000 scans, 400 MHz, acquisition 0.4 s, relaxation delay 1.5 s; 9 mg/L in THF.",
+        "parameters": {
+          "pulse_sequence": "hsqcetgpsi2",
+          "solvent": "THF",
+          "concentration": "9 mg/L"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-GPC-MALLS",
+        "name": "GPC-MALLS molecular weight determination",
+        "technique": "GPC-MALLS (DAWN HELEOS, Wyatt)",
+        "description": "PL-gel 10 um Mixed-E 7.5 mm ID column; THF eluent at 0.6 mL/min; column temperature 30 °C; UV detector at 254 nm.",
+        "parameters": {
+          "column": "PL-gel 10 um Mixed-E 7.5 mm ID",
+          "eluent": "THF",
+          "flow_rate": "0.6 mL/min",
+          "column_temperature": "30 °C",
+          "detection": "UV 254 nm"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-HPLC",
+        "name": "HPLC sugar/degradation product analysis",
+        "technique": "HPLC (UltiMate 3000)",
+        "description": "18C reversed-phase column (5 um; 4.6 mm x 250 mm); 10 wt% methanol aqueous mobile phase at 0.8 mL/min; 30 °C.",
+        "parameters": {
+          "column": "18C reversed-phase, 5 um, 4.6 mm x 250 mm",
+          "mobile_phase": "10 wt% methanol aqueous",
+          "flow_rate": "0.8 mL/min",
+          "temperature": "30 °C"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "DSC curing/thermal analysis",
+        "technique": "DSC (Q2500, TA Instruments)",
+        "description": "Freeze-dried lignin sample in large-capacity aluminum crucible with sealed lid; heated 30 to 230 °C at 10 °C/min under nitrogen.",
+        "parameters": {
+          "heating_rate": "10 °C/min",
+          "temperature_range": "30-230 °C",
+          "atmosphere": "nitrogen"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "TGA thermal stability analysis",
+        "technique": "TGA (Q50, Thermo Fisher Scientific)",
+        "description": "Nitrogen flow 50 mL/min; 30 to 800 °C at 10 °C/min.",
+        "parameters": {
+          "flow_rate": "50 mL/min",
+          "atmosphere": "nitrogen",
+          "temperature_range": "30-800 °C",
+          "heating_rate": "10 °C/min"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-CPMAS-13C-NMR",
+        "name": "Solid-state CP/MAS 13C NMR",
+        "technique": "CP/MAS 13C NMR (Bruker Advance 600 MHz)",
+        "description": "100.6 MHz, sample spin 12 kHz, recycling delay 1 s, contact time 1 ms, ~15000 transients, decoupling field 78 kHz, TMS reference, spinning side band suppression.",
+        "parameters": {
+          "frequency": "100.6 MHz",
+          "spin_rate": "12 kHz",
+          "recycling_delay": "1 s",
+          "contact_time": "1 ms",
+          "decoupling_field": "78 kHz"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "name": "XPS carbon bond analysis",
+        "technique": "XPS (ESCALABXi+, Thermo Fisher Scientific)",
+        "description": "Spectra collected at 200-900 eV.",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-FREE-PHENOL-HPLC",
+        "name": "Free phenol content determination by HPLC",
+        "technique": "UHPLC (UltiMate 3000)",
+        "description": "0.1 g adhesive dissolved in 50 mL ultrapure water, filtered through 0.22 um membrane; 18C reversed-phase column (5 um; 4.6 mm x 250 mm); 10% methanol aqueous mobile phase at 0.8 mL/min; 30 °C.",
+        "parameters": {
+          "column": "18C reversed-phase, 5 um, 4.6 mm x 250 mm",
+          "mobile_phase": "10% methanol aqueous",
+          "flow_rate": "0.8 mL/min",
+          "temperature": "30 °C"
+        },
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-LP1-MN",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "number_average_molecular_weight",
+        "value": 1331,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-LP1-MW",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "weight_average_molecular_weight",
+        "value": 3321,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-LP1-PDI",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "polydispersity_index",
+        "value": 2.49,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-LP2-MN",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "number_average_molecular_weight",
+        "value": 1968,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-LP2-MW",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "weight_average_molecular_weight",
+        "value": 7970,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-LP2-PDI",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "polydispersity_index",
+        "value": 4.05,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-LP3-MN",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "number_average_molecular_weight",
+        "value": 1824,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-LP3-MW",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "weight_average_molecular_weight",
+        "value": 6305,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-LP3-PDI",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "polydispersity_index",
+        "value": 3.46,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-FL-MN",
+        "material": "MC-FL-LIGNIN",
+        "process": "PC-FL-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "number_average_molecular_weight",
+        "value": 1555,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-FL-MW",
+        "material": "MC-FL-LIGNIN",
+        "process": "PC-FL-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "weight_average_molecular_weight",
+        "value": 5767,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-FL-PDI",
+        "material": "MC-FL-LIGNIN",
+        "process": "PC-FL-EXTRACTION",
+        "protocol": "TP-GPC-MALLS",
+        "property": "polydispersity_index",
+        "value": 3.71,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-LP1-PHENOLIC-OH",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-31P-NMR",
+        "property": "phenolic_hydroxyl_content",
+        "value": 5.69,
+        "unit": "mmol/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-LP2-DRY-BOND-STRENGTH",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP-CONTROL",
+        "property": "dry_bonding_strength",
+        "value": 1.86,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DRY-BOND-STRENGTH",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "property": "dry_bonding_strength",
+        "value": 2.95,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-WET-BOND-STRENGTH",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "property": "wet_bonding_strength",
+        "value": 0.86,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-LPA-OPT-DRY-BOND-STRENGTH",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "property": "dry_bonding_strength",
+        "value": 3.09,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-LPA-OPT-WET-BOND-STRENGTH",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "property": "wet_bonding_strength",
+        "value": 0.92,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DSC-ONSET",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-DSC",
+        "property": "curing_onset_temperature",
+        "value": 76,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DSC-ONSET",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-DSC",
+        "property": "curing_onset_temperature",
+        "value": 76,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DSC-ONSET",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-DSC",
+        "property": "curing_onset_temperature",
+        "value": 74,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DSC-PEAK",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-DSC",
+        "property": "curing_peak_temperature",
+        "value": 168,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DSC-PEAK",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-DSC",
+        "property": "curing_peak_temperature",
+        "value": 170,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DSC-PEAK",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-DSC",
+        "property": "curing_peak_temperature",
+        "value": 172,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DSC-ENTHALPY",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-DSC",
+        "property": "curing_enthalpy",
+        "value": 277,
+        "unit": "J/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DSC-ENTHALPY",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-DSC",
+        "property": "curing_enthalpy",
+        "value": 287,
+        "unit": "J/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DSC-ENTHALPY",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-DSC",
+        "property": "curing_enthalpy",
+        "value": 296,
+        "unit": "J/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DSC-DELTA-T",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-DSC",
+        "property": "curing_temperature_interval",
+        "value": 92,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DSC-DELTA-T",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-DSC",
+        "property": "curing_temperature_interval",
+        "value": 94,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DSC-DELTA-T",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-DSC",
+        "property": "curing_temperature_interval",
+        "value": 98,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DSC-TG",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 130,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DSC-TG",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 121,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DSC-TG",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-DSC",
+        "property": "glass_transition_temperature",
+        "value": 119,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-TGA-TD5",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5pct_mass_loss",
+        "value": 171,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-TGA-TD5",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5pct_mass_loss",
+        "value": 165,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-TGA-TD5",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5pct_mass_loss",
+        "value": 171,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-TGA-TMAX",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "peak_degradation_temperature",
+        "value": 325,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-TGA-TMAX",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "peak_degradation_temperature",
+        "value": 320,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-TGA-TMAX",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "peak_degradation_temperature",
+        "value": 271,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-EA-TOTAL",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_total",
+        "value": 109.23,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-EA-TOTAL",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_total",
+        "value": 131.52,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-EA-TOTAL",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_total",
+        "value": 152.87,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-EA-STAGE1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_first_degradation_stage",
+        "value": 48.83,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-EA-STAGE2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_second_degradation_stage",
+        "value": 60.4,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-EA-STAGE1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_first_degradation_stage",
+        "value": 44.78,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-EA-STAGE2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_second_degradation_stage",
+        "value": 86.74,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-EA-STAGE1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_first_degradation_stage",
+        "value": 49.17,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-EA-STAGE2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "activation_energy_second_degradation_stage",
+        "value": 103.7,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DTG-PEAK1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_first_stage",
+        "value": 132.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "PR-LP1A1-DTG-PEAK2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A1",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_second_stage",
+        "value": 325.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DTG-PEAK1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_first_stage",
+        "value": 120.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "PR-LP1A2-DTG-PEAK2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-ADHESIVE-LP1A2",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_second_stage",
+        "value": 322.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000083"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DTG-PEAK1",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_first_stage",
+        "value": 123,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      },
+      {
+        "id": "PR-LP1A3-DTG-PEAK2",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "protocol": "TP-TGA",
+        "property": "dtg_peak_temperature_second_stage",
+        "value": 271.9,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000085"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-VISCOSITY-RANGE",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "property": "viscosity",
+        "value_range": "100-200",
+        "unit": "MPa·s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000089"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-PH-RANGE",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "property": "pH_value",
+        "value_range": "11.7-12.9",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000090"
+        ]
+      },
+      {
+        "id": "PR-ADHESIVE-SOLID-CONTENT",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "property": "solid_content",
+        "value": "above 40",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000091"
+        ]
+      },
+      {
+        "id": "PR-CURED-ADHESIVE-C-O-C-XPS",
+        "material": "MC-LIGNIN-ADHESIVE",
+        "process": "PC-CURING",
+        "protocol": "TP-XPS",
+        "property": "C-O-C_bond_content",
+        "value": 54.92,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000092"
+        ]
+      },
+      {
+        "id": "PR-LIGNIN-PURITY-AIL",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-HPLC",
+        "property": "acid_insoluble_lignin_content",
+        "value": ">95.55",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000093"
+        ]
+      },
+      {
+        "id": "PR-LIGNIN-SUGAR-CONTENT",
+        "material": "MC-LP-LIGNIN",
+        "process": "PC-LP-EXTRACTION",
+        "protocol": "TP-HPLC",
+        "property": "residual_sugar_content",
+        "value_range": "0.05-0.15",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000094"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-INSITU-PHENOLATION-ANTICONDENSATION",
+        "driver": "Nucleophilic phenol capturing reactive benzylic carbocations formed on lignin during acid delignification, stoppering reactive benzylic positions",
+        "response_property": "lignin condensation degree and phenolic hydroxyl content / chemical reactivity",
+        "direction": "down (condensation) / up (phenolic hydroxyl content and reactivity)",
+        "material_family": "lignin extracted from lignocellulosic biomass (spruce wood) via organosolv in-situ phenolation",
+        "scope_features": "Applies during acid delignification/fractionation in the presence of phenol as nucleophile; described for the in-situ phenolation system producing LP1, LP2, LP3 versus formic acid lignin (FL)",
+        "mechanism_category": "author-proposed chemical mechanism",
+        "evidence_refs": [
+          "EV-000096"
+        ]
+      },
+      {
+        "id": "ME-SELF-CROSSLINK-ACTIVE-GROUPS",
+        "driver": "Abundant active groups (phenolic hydroxyl, aldehyde, carbonyl) in in-situ phenolated lignin undergoing self-crosslinking/self-polymerization during hot-press curing",
+        "response_property": "bonding strength (adhesion) of the lignin-based adhesive",
+        "direction": "up",
+        "material_family": "fully lignin-based wood adhesives from in-situ phenolated lignin mixed with alkali lignin",
+        "scope_features": "Proposed for hot-pressing/curing of the adhesive; authors state active groups decreased after curing and hydroxyl peak near 3400 cm-1 reduced, supporting crosslinking; alkali catalysis and alkali lignin acting as organism contributing to ether bond formation",
+        "mechanism_category": "author-proposed chemical mechanism",
+        "support_list": [
+          "PR-LP1A1-DRY-BOND-STRENGTH",
+          "PR-LP1A1-WET-BOND-STRENGTH",
+          "PR-CURED-ADHESIVE-C-O-C-XPS"
+        ],
+        "evidence_refs": [
+          "EV-000097"
+        ]
+      },
+      {
+        "id": "ME-PHENOLIC-OH-EXCESS-HYDROPHILICITY-WET-STRENGTH",
+        "driver": "Excessive hydrophilicity introduced by abundant hydrophilic hydroxyl groups in in-situ modified active lignin",
+        "response_property": "wet bonding strength",
+        "direction": "down",
+        "material_family": "in-situ phenolated lignin-based adhesives (LP1', LP2', LP3')",
+        "scope_features": "Authors state all in-situ phenolated lignin-based adhesives failed wet strength tests, attributed to abundant hydrophilic groups; noted as contrast to improved dry adhesion from increased phenolic hydroxyl content",
+        "mechanism_category": "author-proposed interpretation",
+        "evidence_refs": [
+          "EV-000099"
+        ]
+      },
+      {
+        "id": "ME-PHENOLIC-OH-DRY-ADHESION",
+        "driver": "Increased phenolic hydroxyl content of in-situ phenolated lignin relative to alkali lignin",
+        "response_property": "dry bonding strength",
+        "direction": "up",
+        "material_family": "in-situ phenolated lignin-based adhesives (LP') versus alkali lignin-based adhesive (LA')",
+        "scope_features": "Authors note the LP2' highest dry bonding strength was consistent with the trend of phenolic hydroxyl content of extracted lignins",
+        "mechanism_category": "author-proposed empirical correlation",
+        "support_list": [
+          "PR-LP2-DRY-BOND-STRENGTH"
+        ],
+        "evidence_refs": [
+          "EV-000100"
+        ]
+      },
+      {
+        "id": "ME-SYNERGISTIC-DYNAMIC-CONDENSATION-DEPOLYMERIZATION",
+        "driver": "Dense phenolic hydroxyl groups of in-situ phenolated lignin providing condensation sites combined with the loose structure of alkali lignin releasing small molecule fragments",
+        "response_property": "bonding performance (dynamic balance of condensation-depolymerization)",
+        "direction": "up",
+        "material_family": "fully lignin-based adhesives combining phenolated lignin with alkali lignin under alkaline conditions",
+        "scope_features": "Proposed as core advantage over lignosulfonate-containing systems, where sulfonic groups interfere with phenolic aldehyde crosslinking",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000101"
+        ]
+      },
+      {
+        "id": "ME-ALDOL-CONDENSATION-ALKALI",
+        "driver": "Aldol condensation reaction of phenolic hydroxyl and aldehyde groups in the alkali system, plus radical-induced self-bonding from guaiacyl and p-hydroxyphenyl units",
+        "response_property": "crosslinking/self-polymerization of lignin (adhesion)",
+        "direction": "up",
+        "material_family": "low-condensed lignin adhesives from in-situ phenolated lignin",
+        "scope_features": "Authors describe possible crosslinking mechanisms analogous to phenolic resin polymerization in alkali; radical self-bonding cited from literature",
+        "mechanism_category": "author-proposed chemical mechanism",
+        "evidence_refs": [
+          "EV-000102"
+        ]
+      },
+      {
+        "id": "ME-SOLVENT-PHENOL-PENETRATION",
+        "driver": "Formic acid destroying hydrogen bond network and ester bonds in lignin-carbohydrate complex combined with non-polar phenol penetrating the aromatic ring network of lignin",
+        "response_property": "dissolution efficiency and integrity of extracted lignin",
+        "direction": "up",
+        "material_family": "organosolv fractionation of lignocellulosic biomass (spruce wood) with formic acid/phenol mixed solvent",
+        "scope_features": "Described for the mixed solvent extraction system; selective dissolution of hemicellulose by formic acid and depolymerization/dissolution of lignin by phenol",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000103"
+        ]
+      },
+      {
+        "id": "ME-DSC-ENDOTHERM-HOTPRESS-WINDOW",
+        "driver": "Large endothermic peaks in the DSC curve of the adhesive samples in the 100-220 °C range with peak around 170 °C",
+        "response_property": "suitable hot-pressing temperature window for plywood manufacturing",
+        "direction": "non-monotonic (range selection)",
+        "material_family": "lignin-based adhesives (LP1A1, LP1A2, LP1A3)",
+        "scope_features": "Authors set the hot-pressing temperature of the prepared adhesives in the range of 100-190 °C based on DSC endothermic peaks",
+        "mechanism_category": "author-proposed interpretation",
+        "support_list": [
+          "PR-LP1A1-DSC-PEAK",
+          "PR-LP1A2-DSC-PEAK",
+          "PR-LP1A3-DSC-PEAK"
+        ],
+        "evidence_refs": [
+          "EV-000104"
+        ]
+      }
+    ]
+  }
+}

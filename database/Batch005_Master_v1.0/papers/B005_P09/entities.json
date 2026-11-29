@@ -1,0 +1,1018 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_AAI",
+        "name": "acetylated acrylic isosorbide (AAI)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC_PAAI",
+        "name": "poly(acetylated acrylic isosorbide) (PAAI)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC_AAI",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC_PnBA",
+        "name": "poly(n-butyl acrylate) (PnBA) macro-CTA",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC_PEHA",
+        "name": "poly(2-ethylhexyl acrylate) (PEHA) macro-CTA",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC_PAAI_PnBA_PAAI",
+        "name": "PAAI-PnBA-PAAI triblock copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_PAAI",
+            "role": "end_block"
+          },
+          {
+            "ref": "MC_PnBA",
+            "role": "midblock"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC_PAAI_PEHA_PAAI",
+        "name": "PAAI-PEHA-PAAI triblock copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_PAAI",
+            "role": "end_block"
+          },
+          {
+            "ref": "MC_PEHA",
+            "role": "midblock"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC_tackified_PEHA_triblock",
+        "name": "PAAI-PEHA-PAAI (54k, 14%) blended with rosin ester tackifier",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_PAAI_PEHA_PAAI",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_synthesis_AAI",
+        "name": "two-step synthesis of AAI from isosorbide",
+        "stage": "synthesis",
+        "operations": [
+          "esterification of isosorbide with acetic acid in refluxed toluene with p-toluenesulfonic acid and Dean-Stark trap",
+          "tandem transesterification-distillation with KOH",
+          "recrystallization from methyl ethyl ketone",
+          "esterification of monoacetate with acryloyl chloride at 0 °C to r.t. for 18 h in DCM"
+        ],
+        "products": [
+          {
+            "ref": "MC_AAI"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC_frp_PAAI",
+        "name": "free radical polymerization of AAI to PAAI",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_AAI"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PAAI"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC_RAFT_macroCTA",
+        "name": "RAFT polymerization of nBA/EHA to macro-CTAs",
+        "stage": "synthesis",
+        "operations": [
+          "polymerized neat in the presence of BTCBA and AIBN at 70 °C"
+        ],
+        "products": [
+          {
+            "ref": "MC_PnBA"
+          },
+          {
+            "ref": "MC_PEHA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC_RAFT_chain_extension",
+        "name": "RAFT chain extension of macro-CTAs with AAI to triblocks",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_PnBA"
+          },
+          {
+            "ref": "MC_PEHA"
+          },
+          {
+            "ref": "MC_AAI"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PAAI_PnBA_PAAI"
+          },
+          {
+            "ref": "MC_PAAI_PEHA_PAAI"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC_alcoholysis",
+        "name": "alcoholysis of triblock to confirm symmetric architecture",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_PAAI_PnBA_PAAI"
+          }
+        ],
+        "operations": [
+          "heated to 130 °C for 48 h",
+          "purification by precipitation and drying"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC_solution_coating",
+        "name": "solution coating of adhesive films onto PET",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_PAAI_PnBA_PAAI"
+          },
+          {
+            "ref": "MC_PAAI_PEHA_PAAI"
+          }
+        ],
+        "operations": [
+          "dissolving polymer in ethyl acetate",
+          "solution coating onto poly(ethylene terephthalate) sheet using a wound wire rod",
+          "drying under ambient conditions for 24 h"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC_tackifier_blend",
+        "name": "solvent-cast blend of PEHA triblock with rosin ester tackifier",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_PAAI_PEHA_PAAI"
+          }
+        ],
+        "operations": [
+          "solvent casting",
+          "drying under ambient conditions for 24 h"
+        ],
+        "products": [
+          {
+            "ref": "MC_tackified_PEHA_triblock"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_SEC_MALLS_THF",
+        "name": "SEC-MALLS in THF",
+        "technique": "size exclusion chromatography with multiangle laser light scattering detection",
+        "solvent": "THF",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP_TGA_N2_air",
+        "name": "TGA under N2 and air",
+        "technique": "thermogravimetric analysis",
+        "atmosphere": "N2 and air",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP_DSC_10Cmin",
+        "name": "DSC at 10 °C/min, 2nd heating",
+        "technique": "differential scanning calorimetry",
+        "heating_rate": "10 °C min−1",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP_SAXS",
+        "name": "small angle X-ray scattering",
+        "technique": "small angle X-ray scattering (SAXS)",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP_tensile",
+        "name": "tensile testing of triblock films",
+        "technique": "tensile testing",
+        "specimen": "polymer films; five samples for moduli averages",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP_180_peel",
+        "name": "180° peel test",
+        "technique": "180° peel adhesion test",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP_loop_tack",
+        "name": "loop tack test",
+        "technique": "loop tack testing on stainless steel substrate",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP_static_shear",
+        "name": "static shear test",
+        "technique": "static shear testing",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP_DMA_TTS",
+        "name": "DMA dynamic frequency sweeps with TTS",
+        "technique": "dynamic mechanical analysis",
+        "conditions": "dynamic frequency sweeps between 100 and 0.1 s−1 at temperatures from 20 to −20 °C; reference temperature 20 °C",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP_1H_NMR",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H NMR spectroscopy",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC_AAI",
+        "property": "glass_transition_temperature",
+        "value": -36,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC_AAI",
+        "property": "melting_temperature",
+        "value": 38,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC_PAAI",
+        "property": "glass_transition_temperature",
+        "value": 95,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 337,
+        "unit": "°C",
+        "protocol": "TP_TGA_N2_air",
+        "condition": "N2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 291,
+        "unit": "°C",
+        "protocol": "TP_TGA_N2_air",
+        "condition": "air",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 120,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 4.0,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC_PnBA",
+        "property": "number_average_molar_mass",
+        "value": 27.4,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC_PnBA",
+        "property": "number_average_molar_mass",
+        "value": 45.3,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC_PEHA",
+        "property": "number_average_molar_mass",
+        "value": 44.7,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 63.2,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.19,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 53.3,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.09,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 60.2,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.12,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 69.2,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.15,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 51.3,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.18,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 54.2,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.2,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "number_average_molar_mass",
+        "value": 63.5,
+        "unit": "kg mol−1",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "molar_mass_distribution",
+        "value": 1.25,
+        "unit": "dimensionless",
+        "protocol": "TP_SEC_MALLS_THF",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 54,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 12,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 17,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 21,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 24,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 7.9,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "PAAI_weight_percent_by_NMR",
+        "value": 14,
+        "unit": "wt%",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-031"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 338,
+        "unit": "°C",
+        "condition": "N2",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-032"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 264,
+        "unit": "°C",
+        "condition": "air",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-033"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 334,
+        "unit": "°C",
+        "condition": "N2",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-034"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "thermal_degradation_temperature_5wt_loss",
+        "value": 304,
+        "unit": "°C",
+        "condition": "air",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-AUTO-035"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "midblock_glass_transition_temperature",
+        "value": -45,
+        "unit": "°C",
+        "protocol": "TP_DSC_10Cmin",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-AUTO-036",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "midblock_glass_transition_temperature",
+        "value": -60,
+        "unit": "°C",
+        "protocol": "TP_DSC_10Cmin",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "PR-AUTO-037"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "glass_transition_temperature",
+        "value": -45,
+        "unit": "°C",
+        "protocol": "TP_DSC_10Cmin",
+        "specimen": "PAAI-PnBA-PAAI (63k, 54%)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "PR-AUTO-038"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "end_block_glass_transition_temperature",
+        "value": 80,
+        "unit": "°C",
+        "protocol": "TP_DSC_10Cmin",
+        "specimen": "PAAI-PnBA-PAAI (63k, 54%)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "id": "PR-AUTO-039"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "principal_domain_spacing",
+        "value_range": "16.3-20.8",
+        "unit": "nm",
+        "protocol": "TP_SAXS",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "id": "PR-AUTO-040"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "sphere_radius",
+        "value_range": "4.5-7.9",
+        "unit": "nm",
+        "protocol": "TP_SAXS",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "id": "PR-AUTO-041"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "youngs_modulus",
+        "value": 106,
+        "unit": "kPa",
+        "uncertainty": "± 12",
+        "protocol": "TP_tensile",
+        "specimen": "PAAI-PnBA-PAAI (60k, 17%)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "id": "PR-AUTO-042"
+      },
+      {
+        "material": "MC_PAAI_PEHA_PAAI",
+        "property": "youngs_modulus",
+        "value": 85,
+        "unit": "kPa",
+        "uncertainty": "± 8",
+        "protocol": "TP_tensile",
+        "specimen": "PAAI-PEHA-PAAI (54k, 14%)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "id": "PR-AUTO-043"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "180_degree_peel_force",
+        "value_range": "2.5-2.9",
+        "unit": "N cm−1",
+        "protocol": "TP_180_peel",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "id": "PR-AUTO-044"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "loop_tack_force",
+        "value_range": "1.8-3.2",
+        "unit": "N cm−1",
+        "protocol": "TP_loop_tack",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "id": "PR-AUTO-046"
+      },
+      {
+        "material": "MC_PAAI_PnBA_PAAI",
+        "property": "static_shear_resistance_time",
+        "value": 10000,
+        "unit": "min",
+        "protocol": "TP_static_shear",
+        "specimen": "PAAI-PnBA-PAAI samples with 17 and 21 wt % PAAI",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "id": "PR-AUTO-047"
+      },
+      {
+        "material": "MC_tackified_PEHA_triblock",
+        "property": "glass_transition_temperature",
+        "value_range": "-63 to -21",
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "id": "PR-AUTO-048"
+      },
+      {
+        "material": "MC_tackified_PEHA_triblock",
+        "property": "180_degree_peel_force",
+        "value": 4,
+        "comparator": ">",
+        "unit": "N cm−1",
+        "protocol": "TP_180_peel",
+        "specimen": "PAAI-PEHA-PAAI (54k, 14%) with 50 wt% tackifier",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "id": "PR-AUTO-049",
+        "conditions": {
+          "value_qualifier": ">"
+        }
+      },
+      {
+        "material": "MC_AAI",
+        "property": "c16_h_resonance_chemical_shift_range",
+        "value_range": "6.47-5.81",
+        "unit": "ppm",
+        "protocol": "TP_1H_NMR",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "id": "PR-AUTO-050"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "driver": "low ratio of G′ to G″ (sufficient viscous dissipation) at bonding frequency enabling formation of intimate contact with substrate",
+        "response_property": "adhesive bond formation measured as loop tack force",
+        "direction": "non-monotonic",
+        "material_family": "acrylic ABA triblock copolymer pressure-sensitive adhesives with PAAI hard end blocks and PnBA or PEHA midblocks",
+        "scope_features": "applies at bonding frequency ~1 rad/s; Dahlquist criterion alone (G′ < 3 × 10^5 Pa) does not predict tack as shown by PAAI-PEHA-PAAI (54k, 14%) registering no measurable force despite satisfying it",
+        "mechanism_category": "empirical_viscoelastic_criterion",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "id": "ME-AUTO-001"
+      },
+      {
+        "driver": "higher entanglement molecular weight (Me) of PEHA midblock relative to PnBA",
+        "response_property": "Young's modulus and toughness of triblock copolymer films",
+        "direction": "↓",
+        "material_family": "acrylic ABA triblock copolymers with acrylic midblocks of ~45 kg mol−1",
+        "scope_features": "at midblock length of 45 kg mol−1 PnBA is moderately entangled while PEHA is unentangled; lack of entanglements to dissipate tensile stress yields poorer mechanical properties",
+        "mechanism_category": "empirical_entanglement_network",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000076"
+        ],
+        "id": "ME-AUTO-002"
+      },
+      {
+        "driver": "tertiary carbons present in the PEHA pendant groups prone toward oxidative degradation",
+        "response_property": "thermal degradation temperature (Td, 5 wt % loss) in air",
+        "direction": "↓",
+        "material_family": "acrylic triblock copolymers with PEHA versus PnBA midblocks",
+        "scope_features": "observed under oxidative (air) atmosphere; under N2 the two triblocks exhibit similar thermal stability",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "id": "ME-AUTO-003"
+      },
+      {
+        "driver": "instability of the polymethacrylic backbone toward favorable depolymerization versus random chain scission in polyacrylates",
+        "response_property": "thermal degradation temperature (Td, 5 wt % loss)",
+        "direction": "↑",
+        "material_family": "polyacrylates versus polymethacrylates bearing isosorbide-based pendant groups (PAAI vs PAMI)",
+        "scope_features": "attributed to backbone rather than pendant group instability; polyacrylates degrade via random chain scission at higher temperature than polymethacrylates",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000078"
+        ],
+        "id": "ME-AUTO-004"
+      },
+      {
+        "driver": "increased flexibility of the polyacrylic backbone relative to the polymethacrylic backbone",
+        "response_property": "glass transition temperature of the hard block",
+        "direction": "↓",
+        "material_family": "isosorbide-based polyacrylates versus polymethacrylates (PAAI vs PAMI)",
+        "scope_features": "steric bulk of pendant isosorbide acetate groups still imparts rigidity sufficient for glassy behavior comparable to PMMA and polystyrene",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000079"
+        ],
+        "id": "ME-AUTO-005"
+      },
+      {
+        "driver": "addition of rosin ester tackifier increasing Tg and dissipative qualities of the midblock",
+        "response_property": "glass transition temperature and tack/peel forces of tackified adhesive films",
+        "direction": "↑",
+        "material_family": "PAAI-PEHA-PAAI triblock blended with rosin ester tackifier",
+        "scope_features": "films appeared homogeneous and clear indicating good compatibility; cohesive failure observed in loop tack and 180° peel due to poor toughness of base elastomer",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000080"
+        ],
+        "id": "ME-AUTO-006"
+      },
+      {
+        "driver": "in situ polymerization of AAI during TGA in the presence of oxygen",
+        "response_property": "mass loss behavior of AAI in air versus N2 during thermogravimetric analysis",
+        "direction": "non-monotonic",
+        "material_family": "acrylic isosorbide monomer (AAI)",
+        "scope_features": "hypothesis supported by TGA in the presence of the free radical inhibitor BHT, where polymerization was suppressed",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000081"
+        ],
+        "id": "ME-AUTO-007"
+      }
+    ]
+  }
+}
