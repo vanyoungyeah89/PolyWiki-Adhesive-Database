@@ -1,0 +1,725 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-AN-AAc-organogel",
+        "name": "AN/AAc organogel (DMSO)",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-AN-AAc-MN-patch",
+        "name": "AN/AAc-MN patch (6x6 microneedle array)",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-FLU",
+        "name": "sodium fluorescein (FLU)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-RhB",
+        "name": "Rhodamine B (RhB)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "SM-AN",
+        "name": "acrylonitrile (AN)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "SM-AAc",
+        "name": "acrylic acid (AAc)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "SM-PEGDA575",
+        "name": "poly(ethylene glycol) diacrylate (PEGDA, Mn = 575)",
+        "material_type": "macromer",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "SM-LAP",
+        "name": "lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP)",
+        "material_type": "photoinitiator",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-S1.0-organogel-UV-cure",
+        "name": "UV curing of S1.0 pre-gel solution in DMSO",
+        "stage": "synthesis",
+        "components_in": [
+          {
+            "ref": "SM-AN"
+          },
+          {
+            "ref": "SM-AAc"
+          },
+          {
+            "ref": "SM-PEGDA575"
+          },
+          {
+            "ref": "SM-LAP"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-AN-AAc-organogel"
+          }
+        ],
+        "operations": [
+          "AN, AAc, PEGDA575 and LAP dissolved in DMSO by vortexing 10 min",
+          "solution transferred into homemade square plastic mold (10 cm side, 0.5 mm thickness)",
+          "UV irradiation 30 min until complete polymerization"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-gradient-solvent-replacement-hydrogel",
+        "name": "gradient solvent replacement of organogel to hydrogel",
+        "stage": "post-treatment",
+        "components_in": [
+          {
+            "ref": "MC-AN-AAc-organogel"
+          }
+        ],
+        "operations": [
+          "immersed in DMSO:H2O = 3:1 for 12 h",
+          "immersed in DMSO:H2O = 1:1 for 12 h",
+          "immersed in deionized water 3 days with water refreshed every 12 h"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-MN-micro-mold-casting",
+        "name": "micro-mold casting and UV curing of AN/AAc-MNs",
+        "stage": "synthesis",
+        "components_in": [
+          {
+            "ref": "SM-AN"
+          },
+          {
+            "ref": "SM-AAc"
+          },
+          {
+            "ref": "SM-PEGDA575"
+          },
+          {
+            "ref": "SM-LAP"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-AN-AAc-MN-patch"
+          }
+        ],
+        "operations": [
+          "pre-gel solution (S1.0 composition) distributed into PDMS mold (36 conical needles, 1000 um height, 450 um column width, 10-15 um tip diameter, 1000 um interspacing)",
+          "vacuum 0.07 MPa for 5 min for degassing and cavity filling",
+          "solution cast again until substrate flat",
+          "UV light (365 nm, 300 W) 20 min to cure",
+          "demolded"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-MN-gradient-solvent-replacement",
+        "name": "gradient solvent replacement of AN/AAc-MNs",
+        "stage": "post-treatment",
+        "components_in": [
+          {
+            "ref": "MC-AN-AAc-MN-patch"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-AN-AAc-MN-patch"
+          }
+        ],
+        "operations": [
+          "immersed in DMSO:H2O = 3:1 for 12 h",
+          "immersed in DMSO:H2O = 1:1 for 12 h",
+          "immersed in deionized water 3 days, water refreshed every 12 h"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-tensile-hydrogel",
+        "name": "hydrogel tensile test (IBTC-300SL)",
+        "technique": "tensile testing",
+        "specimen": "standard dumbbell specimens (width 2 mm, length 12 mm), equilibrated in corresponding solution before test",
+        "parameters": {
+          "stretch_speed": "50 mm min^-1",
+          "replicates": "at least three specimens"
+        },
+        "instrument": "in situ mechanical testing instrument (IBTC-300SL, CARE Measurement and Control, China)",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-EWC",
+        "name": "equilibrium water content (EWC) determination",
+        "technique": "gravimetric swelling measurement",
+        "parameters": {
+          "equilibration": "3 days in corresponding buffer, refreshed every 12 h",
+          "drying": "60 C oven 2 days until constant mass"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-VER",
+        "name": "volume expansion ratio (VER) determination",
+        "technique": "volumetric swelling measurement",
+        "parameters": {
+          "equilibration": "deionized water to swelling equilibrium; then PBS at 25 C for 3 days, refreshed every 12 h"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM of freeze-dried hydrogels",
+        "technique": "scanning electron microscopy",
+        "specimen": "AN/AAc hydrogels equilibrated at pH 7.4, 7, 6, 5, 4; freeze-dried and gold sputtered",
+        "instrument": "Phenom ProX G6, Thermo Fisher, USA",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR of dried hydrogel",
+        "technique": "Fourier transform infrared spectroscopy",
+        "specimen": "hydrogel (side length 2 cm, thickness 2 mm) washed with water and dehydrated at 60 C",
+        "parameters": {
+          "mode": "transmission"
+        },
+        "instrument": "Nicolet 6700, Thermo Fisher, USA",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-Raman-replaced-water",
+        "name": "Raman of replaced water",
+        "technique": "Raman spectroscopy",
+        "parameters": {
+          "laser_power": "20 mW",
+          "integration_time": "25 s"
+        },
+        "instrument": "LabRAM HR Evolution (Horiba, Japan)",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-MN-compression",
+        "name": "microneedle axial compression test",
+        "technique": "compression testing",
+        "specimen": "HFMs pre-cut into 1x1 tip arrays, tip facing upward",
+        "parameters": {
+          "compression_rate": "0.1 mm/min",
+          "stop_displacement": "1 mm",
+          "replicates": "at least three specimens"
+        },
+        "instrument": "in situ mechanical testing instrument (IBTC-300SL, CARE Measurement and Control, China)",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-fluorescence-imaging-MN",
+        "name": "fluorescence microscopy imaging of drug-loaded MNs",
+        "technique": "fluorescence microscopy",
+        "parameters": {
+          "excitation": "488 nm",
+          "emission": "493-634 nm"
+        },
+        "instrument": "Olympus BX53, Olympus Corporation, Japan",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-drug-release",
+        "name": "in vitro drug release in PBS",
+        "technique": "absorbance/fluorescence measurement of release medium",
+        "parameters": {
+          "medium": "5 mL PBS (pH 7.4)",
+          "timepoints": "0, 2, 6, 12, 24, 36, 48, 60, 72, 96 h"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-agarose-release-simulation",
+        "name": "RhB release simulation in agarose gel",
+        "technique": "visual observation of dye diffusion",
+        "specimen": "RhB-loaded AN/AAc-MN inserted into 2% (w/v) agarose gel under constant pressure",
+        "parameters": {
+          "timepoints": "0, 2, 8, 24, 48 h"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-CCK8-cytotoxicity",
+        "name": "CCK-8 cytotoxicity assay on L929 cells",
+        "technique": "CCK-8 colorimetric assay",
+        "specimen": "L929 fibroblasts seeded 5x10^4 cells/well; extracts from AN/AAc-MNs (0.1 mg mL^-1 in DEME + 10% FBS, 37 C 24 h, diluted 1:1)",
+        "parameters": {
+          "incubation_times": "12, 24, 48, 72, 96 h",
+          "CCK8_volume": "10 uL",
+          "absorbance": "450 nm"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-IVIS-invivo",
+        "name": "in vivo fluorescence imaging (IVIS)",
+        "technique": "in vivo fluorescence imaging",
+        "specimen": "BALB/c nude female mice (8-10 weeks), 4 groups n=5, RhB-loaded MNs on flank",
+        "parameters": {
+          "timepoints": "before application and 24, 48, 72, 96 h",
+          "anesthesia": "isoflurane"
+        },
+        "instrument": "CALIPER IVIS SPECTRUM, CALIPER, USA",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-skin-penetration-H&E",
+        "name": "skin penetration and H&E histology",
+        "technique": "bright field microscopy of methylene-blue-dyed MNs and H&E staining",
+        "specimen": "mouse skin and porcine skin punctured by thumb force 5 min; fixed in 4% paraformaldehyde, paraffin/cryosections",
+        "instrument": "Olympus BX53, Olympus Corporation, Japan",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-MN-height",
+        "property": "microneedle_height",
+        "value": 722.5,
+        "uncertainty": "± 10.32",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "hydrated AN/AAc-MN array",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-MN-bottom-diameter",
+        "property": "microneedle_bottom_diameter",
+        "value": 467.78,
+        "uncertainty": "± 1.92",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "hydrated AN/AAc-MN array",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-MN-tip-diameter",
+        "property": "microneedle_tip_diameter",
+        "value": 18.25,
+        "uncertainty": "± 4.18",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "hydrated AN/AAc-MN array",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-MN-tip-to-tip-distance",
+        "property": "microneedle_tip_to_tip_distance",
+        "value": 934.44,
+        "uncertainty": "± 13.47",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "hydrated AN/AAc-MN array",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-MN-failure-force-hydrated",
+        "property": "microneedle_failure_force_per_needle",
+        "value": 1.17,
+        "uncertainty": "± 0.03",
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "protocol": "TP-MN-compression",
+        "specimen_note": "hydrated AN/AAc-MN, axial compression",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-MN-failure-force-PBS",
+        "property": "microneedle_failure_force_per_needle",
+        "value": 0.47,
+        "uncertainty": "± 0.06",
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "protocol": "TP-MN-compression",
+        "specimen_note": "AN/AAc-MN equilibrated in PBS",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-MN-failure-force-pH4",
+        "property": "microneedle_failure_force_per_needle",
+        "value": 1.15,
+        "uncertainty": "± 0.82",
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "protocol": "TP-MN-compression",
+        "specimen_note": "AN/AAc-MN after buffer pH reduced to 4",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-MN-force-dry-0-0.3mm",
+        "property": "microneedle_compression_force_per_needle",
+        "value": 0.18,
+        "uncertainty": "± 0.03",
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-MN-compression",
+        "specimen_note": "dry AN/AAc-MN, displacement range 0-0.3 mm",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-MN-force-hydrated-0-0.3mm",
+        "property": "microneedle_compression_force_per_needle",
+        "value": 0.12,
+        "uncertainty": "± 0.03",
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "protocol": "TP-MN-compression",
+        "specimen_note": "hydrated AN/AAc-MN, displacement range 0-0.3 mm",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-MN-height-pH4",
+        "property": "microneedle_height",
+        "value": 743.36,
+        "uncertainty": "± 5.40",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "AN/AAc-MN equilibrated at pH 4",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-MN-height-PBS",
+        "property": "microneedle_height",
+        "value": 826.38,
+        "uncertainty": "± 1.83",
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "specimen_note": "AN/AAc-MN swollen in PBS",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-skin-penetration-efficiency",
+        "property": "skin_penetration_efficiency",
+        "value": 91,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "process": "PC-MN-gradient-solvent-replacement",
+        "protocol": "TP-skin-penetration-H&E",
+        "specimen_note": "AN/AAc-MN equilibrated at pH 4, isolated nude mouse skin",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-FLU-loading-capacity",
+        "property": "drug_loading_capacity",
+        "value": 128.85,
+        "uncertainty": "± 15.23",
+        "unit": "µg",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "measurement_scope": "per AN/AAc-MN patch, FLU model drug, 24 h immersion",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-FLU-loss",
+        "property": "drug_loss_during_re-equilibration",
+        "value": 17.2,
+        "uncertainty": "± 2.23",
+        "unit": "µg",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "measurement_scope": "encapsulated FLU lost during re-equilibration to pH 4",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-FLU-cumulative-release-48h",
+        "property": "cumulative_drug_release",
+        "value": 104.2,
+        "uncertainty": "± 19.36",
+        "unit": "µg",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-drug-release",
+        "measurement_scope": "FLU released within 48 h in PBS pH 7.4",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-cell-viability",
+        "property": "cell_viability",
+        "value": ">90",
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-CCK8-cytotoxicity",
+        "specimen_note": "L929 cells treated with extracts of AN/AAc-MNs equilibrated in CBS pH 4 and PBS",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-IVIS-intensity-AN-AAc-MN-24h",
+        "property": "fluorescence_intensity_in_vivo",
+        "value": 43100000000.0,
+        "unit": "[p/s]/[µW cm^-2]",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-IVIS-invivo",
+        "specimen_note": "AN/AAc-MN group, treated skin, RhB",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-IVIS-intensity-range-AN-AAc-MN",
+        "property": "fluorescence_intensity_in_vivo",
+        "value_range": "4.19e9 - 4.64e10",
+        "unit": "[p/s]/[µW cm^-2]",
+        "value_type": "numerical_range",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-IVIS-invivo",
+        "specimen_note": "AN/AAc-MN group, increase over subsequent time points",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-abstract-single-needle-force",
+        "property": "microneedle_failure_force_per_needle",
+        "value": 1.18,
+        "unit": "N",
+        "value_type": "numerical",
+        "material": "MC-AN-AAc-MN-patch",
+        "protocol": "TP-MN-compression",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-DD-Hbond-gradient-solvent-replacement",
+        "name": "Gradient solvent replacement enables aligned dipole-dipole and hydrogen bonds for improved mechanical strength",
+        "driver": "During gradient solvent replacement, the hydrogen bond breaker DMSO is gradually replaced by water, so reversible physical bonds (dipole-dipole interactions and hydrogen bonding interactions) have more time to align into a homogeneous network; direct water replacement causes rapid local bond formation and structural defects",
+        "response_property": "mechanical properties (tensile strength, Young's modulus)",
+        "direction": "up",
+        "material_family": "polyacrylonitrile-based acrylic hydrogels (AN/AAc, dipole-dipole D-D between cyano groups + hydrogen bonds)",
+        "scope_features": "Holds for gradient solvent replacement versus direct solvent replacement; attributed to homogeneous and tightly physicochemical crosslinked structure allowing stress transfer between polymer chains",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-pH-deprotonation-carboxyl-DD-disruption",
+        "name": "Deprotonation of carboxyl groups weakens D-D interactions and hydrogen bonds, reducing mechanical strength",
+        "driver": "Deprotonation of carboxyl groups in the gel network upon equilibration in PBS produces carboxylate ions whose electrostatic repulsion disrupts D-D interactions and hydrogen bonds",
+        "response_property": "mechanical properties (tensile strength, Young's modulus) of hydrogels equilibrated in PBS",
+        "direction": "down",
+        "material_family": "AN/AAc hydrogels; pH-responsive carboxyl-containing acrylic hydrogels",
+        "scope_features": "Applies above the pKa of acrylic acid (4-4.5) where carboxylate ions remain; as pH decreases toward the pKa the physical cross-linking is less affected and mechanical properties recover",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-pH-protonation-restores-DD-ordered-phase",
+        "name": "Protonation of carboxylate ions at low pH reorganizes chains and reinforces D-D ordered phase",
+        "driver": "Protonation of carboxylate ions to carboxyl groups as pH decreases induces reorganization of the molecular structure, reinforcing D-D interactions and the ordered phase within polymer chains",
+        "response_property": "structural order (D-D interaction-based ordered phase) and pH-dependent mechanical properties",
+        "direction": "up",
+        "material_family": "polyacrylonitrile-based AN/AAc hydrogels",
+        "scope_features": "At low pH (below pKa of acrylic acid) carboxylate ions are fully protonated; the reversible pH-responsiveness restores a homogeneous and tightly physicochemical crosslinked structure",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "support_list": [
+          "PR-MN-failure-force-pH4"
+        ],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-pH-network-crosslink-density-EWC",
+        "name": "Solution pH controls network cross-linking density and equilibrium water content",
+        "driver": "Solution pH controls the ionization state of carboxyl groups and thus the physical cross-linking density of the network",
+        "response_property": "equilibrium water content and network cross-linking density",
+        "direction": "down (higher pH gives lower cross-linking density and higher EWC)",
+        "material_family": "AN/AAc pH-responsive hydrogels",
+        "scope_features": "Observed over CBS pH 4-6 with acrylic acid pKa 4-4.5; negative correlation between solution pH and network cross-linking density",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-pH-reversible-volume-change",
+        "name": "Electrostatic repulsion between carboxylate anions drives reversible pH-dependent volume change of microneedles",
+        "driver": "Higher pH increases the density of electrostatic repulsion between carboxylate anions, causing volume variation in the microneedles",
+        "response_property": "microneedle volume/height swelling behavior",
+        "direction": "up (higher pH -> greater swelling)",
+        "material_family": "AN/AAc microneedles (crosslinked AN/AAc network)",
+        "scope_features": "Reversible between pH 4 and PBS; underpins post-drug loading and drug release in body fluid environments",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "support_list": [
+          "PR-MN-height-pH4",
+          "PR-MN-height-PBS"
+        ],
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-substrate-reservoir-sustained-release",
+        "name": "Post-loading substrate reservoir plus intact tips enable long-term sustained release",
+        "driver": "Large drug loading capacity provided by the post-loading mode with the substrate acting as a drug reservoir, plus tips maintaining integrity after swelling to preserve the drug delivery microchannel, sustained under tissue fluid stimulation",
+        "response_property": "long-term sustained drug release",
+        "direction": "up (prolonged release duration)",
+        "material_family": "AN/AAc hydrogel-forming microneedles in hydrated state",
+        "scope_features": "Requires post-loading mode with intact hydrated tips; compared with natural-polymer HFMs whose tips swell and rupture; in vivo release exceeds 96 h whereas full immersion in vitro releases within 48 h",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "support_list": [
+          "PR-FLU-cumulative-release-48h",
+          "PR-IVIS-intensity-range-AN-AAc-MN"
+        ],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME-osmotic-pressure-post-drug-loading",
+        "name": "Osmotic pressure difference drives drug absorption into PBS-equilibrated microneedles",
+        "driver": "Osmotic pressure differences when the PBS-equilibrated microneedles are immersed in drug solution",
+        "response_property": "drug loading (absorption) into the microneedle network",
+        "direction": "up",
+        "material_family": "AN/AAc microneedles in post-loading mode",
+        "scope_features": "Loading occurs while the network is in the loose, deprotonated (PBS) state; retained after re-equilibration at pH 4",
+        "mechanism_category": "author interpretation (empirical mechanism)",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      }
+    ]
+  }
+}

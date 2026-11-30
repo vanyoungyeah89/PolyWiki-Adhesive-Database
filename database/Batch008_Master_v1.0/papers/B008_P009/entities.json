@@ -1,0 +1,732 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "name": "GelMA (gelatin methacryloyl)",
+        "material_type": "homopolymer",
+        "description": "Photocurable gelatin derivative; DS of MA ~90% as determined by 1H NMR.",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PA",
+        "name": "Pa (peptide A)",
+        "material_type": "source_limited",
+        "description": "Peptide bundle constituent that self-assembles into peptide bundles; features a cysteine residue at its N-terminus; SEQ/sequence not reported in supplied text.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PB",
+        "name": "Pb (peptide B)",
+        "material_type": "source_limited",
+        "description": "Peptide bundle constituent; incorporates a maleimide group at its N-terminus; sequence not reported in supplied text.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PRN",
+        "name": "PRN (peptide-based rigid nanorod)",
+        "material_type": "source_limited",
+        "description": "Physical-covalent hybrid polymer composed of antiparallel homotetrameric peptide bundles, prepared from Pa and Pb; short rods ~2 nm diameter, 31.3 ± 4.7 nm length (AFM).",
+        "components": [
+          {
+            "ref": "MC-PA",
+            "role": "bundle_component"
+          },
+          {
+            "ref": "MC-PB",
+            "role": "bundle_component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-NSG",
+        "name": "NSG hydrogel (nanorod-supported GelMA)",
+        "material_type": "crosslinked",
+        "description": "Photocured network of GelMA covalently grafted with PRNs; NSGx where x is mass percentage of PRNs relative to GelMA (NSG_1, NSG_2, NSG_4).",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-PRN",
+            "role": "reinforcement",
+            "amount": "2",
+            "unit": "w/v%",
+            "basis": "relative to GelMA precursor solution (NSG_2)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-BSG",
+        "name": "BSG hydrogel (bundle-supported GelMA)",
+        "material_type": "crosslinked",
+        "description": "Photocured network of GelMA with Pa peptide bundles conjugated; BSG_0.25, BSG_0.5, BSG_0.75, BSG_1.",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-PA",
+            "role": "reinforcement"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-GELMA-PRN",
+        "name": "GelMA-PRN physically mixed hydrogel",
+        "material_type": "blend",
+        "description": "Physical mixture of GelMA and PRNs photocrosslinked without prior conjugation (GelMA-PRN_1, _2, _4).",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-PRN",
+            "role": "filler"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-HAMA",
+        "name": "HAMA (methacryloyl hyaluronic acid) hydrogel",
+        "material_type": "source_limited",
+        "description": "Photocurable hyaluronic acid derivative used as comparison photocurable biomaterial.",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GELMA-SYNTHESIS",
+        "name": "GelMA synthesis (gelatin + methacrylic anhydride)",
+        "stage": "synthesis",
+        "description": "Gelatin dissolved in carbonate buffer pH 9.0 at 60 °C; MA added dropwise at 50 °C; 2 h reaction; terminated with 5x deionized water; dialyzed 12-14 kDa 3 days; freeze-dried 48 h to white porous foam.",
+        "products": [
+          "MC-GELMA"
+        ],
+        "form": "white, porous foam",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-PEPTIDE-SYNTHESIS",
+        "name": "Solid-phase peptide synthesis of Pa and Pb",
+        "stage": "synthesis",
+        "description": "SPPS on Liberty Blue microwave synthesizer in DMF with ethyl cyanoglyoxylate-2-oxime and DIC coupling reagents, 20% piperidine/DMF deprotection; cleavage 3 h in TFA/TIPS/EDT/water; Pb additionally coupled with 4-maleimide butyric acid/HBTU/DIPEA; HPLC purification.",
+        "products": [
+          "MC-PA",
+          "MC-PB"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-PRN-SYNTHESIS",
+        "name": "PRN assembly from Pa and Pb",
+        "stage": "synthesis",
+        "description": "Pa and Pb mixed at molar ratio 4:3, 10 g/L in ultrapure water with 0.2 eq 50 mM TCEP, shaken 24 h at room temperature; dialyzed 500 Da 24 h; freeze-dried 72 h at -80 °C.",
+        "inputs": [
+          "MC-PA",
+          "MC-PB"
+        ],
+        "products": [
+          "MC-PRN"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-NSG-PRECURSOR",
+        "name": "NSG precursor one-pot thiol-Michael grafting",
+        "stage": "synthesis",
+        "description": "Pa or PRN dissolved in Tris-HCl pH 8 with 0.5 w/v% LAP, mixed with GelMA solution at varying ratios, pH adjusted to 8, sonicated 40 °C for 5 h; thiol groups of PRN undergo thiol-Michael addition with GelMA methacryloyl groups.",
+        "inputs": [
+          "MC-GELMA",
+          "MC-PRN"
+        ],
+        "products": [
+          "MC-NSG"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-NSG-PHOTOCURING",
+        "name": "NSG photocuring",
+        "stage": "processing",
+        "description": "NSG precursor cast in acrylic mold, UV LED 365 nm, 10 W cm^-2 for 30 s to form cylindrical hydrogels (4 mm height, 4 mm diameter).",
+        "inputs": [
+          "MC-NSG"
+        ],
+        "products": [
+          "MC-NSG"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-DLP-PRINTING",
+        "name": "DLP additive manufacturing of NSG_2 and GelMA",
+        "stage": "processing",
+        "description": "Precursor with 0.5% LAP photoinitiator and 0.5% tartrazine UV blocker printed on EFL-BP8601 Pro DLP printer, 13 mW cm^-2, 8 s exposure; washed in warm water 50-60 °C.",
+        "inputs": [
+          "MC-NSG",
+          "MC-GELMA"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-COMPRESSION-UNIAXIAL",
+        "name": "Uniaxial compression test (DMA)",
+        "technique": "uniaxial compression",
+        "instrument": "dynamic mechanical analyzer (DMA, TA-Q800, USA)",
+        "specimen": "cylindrical hydrogel 4 mm height x 4 mm diameter",
+        "conditions": "compressed to 15 N starting at 3 N min^-1 until desired compression limit",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-CYCLIC-COMPRESSION-4",
+        "name": "4 consecutive cyclic compression-unloading test",
+        "technique": "cyclic compression-unloading",
+        "instrument": "dynamic mechanical analyzer (DMA, TA-Q800)",
+        "conditions": "compressed to predetermined strain at rate of 50% min^-1, 4 cycles",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-CYCLIC-COMPRESSION-10-60",
+        "name": "10 and 60 consecutive compression-unloading fatigue test",
+        "technique": "cyclic compression-unloading",
+        "conditions": "compressed to predetermined strain at rate of 100% min^-1",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-TENSILE-UNIAXIAL",
+        "name": "Uniaxial tensile test",
+        "technique": "uniaxial tension",
+        "instrument": "dynamic mechanical analyzer (DMA, TA-Q800)",
+        "specimen": "dumbbell-shaped samples adhered to polyacrylic plate",
+        "conditions": "stretched at rate of 1 mm min^-1",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY-TIMESWEEP",
+        "name": "Rheological time sweep with UV irradiation",
+        "technique": "oscillatory rheology time sweep",
+        "instrument": "MCR302 rheometer (Anton Paar), 25 mm stainless steel parallel plate, gap 500 um",
+        "conditions": "300 uL precursor; frequency 1 Hz, strain 1%; UV exposure applied halfway through measurement",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-VISCOSITY",
+        "name": "Shear viscosity measurement",
+        "technique": "steady shear viscosity",
+        "instrument": "MCR302 rheometer (Anton Paar) with PPTD200 measuring cell and CP252 spindle (25 mm plate), gap 500 um",
+        "conditions": "25 °C, shear rate 0.01 to 100 s^-1; 300 uL precursor",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-ELLMAN",
+        "name": "Ellman's assay for free thiol content",
+        "technique": "Ellman's colorimetric assay",
+        "conditions": "samples in sodium phosphate buffer 0.1 M pH 7.4 with 1 mM EDTA and 0.2 mM Ellman's reagent, 6 h dark; absorbance at 412 nm",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-AFM",
+        "name": "Atomic force microscopy of peptide bundles",
+        "technique": "atomic force microscopy",
+        "instrument": "Bruker AFM (Bruker Dimension Icon)",
+        "specimen": "5 uL of 0.01 mM peptide solution on clean mica, rinsed with DI water, standing at least 24 h",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-DLS",
+        "name": "Dynamic light scattering of PRN",
+        "technique": "dynamic light scattering",
+        "instrument": "Malvern Zetasizer (Nano ZS, Malvern, UK)",
+        "specimen": "4 mL of 1 g L^-1 PRN solution",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-SAXS",
+        "name": "Small-angle X-ray scattering of PRN",
+        "technique": "SAXS",
+        "instrument": "Xenocs 3.0 C system with GeniX 3D Cu microfocus source",
+        "specimen": "10 mg PRN in 3 mL Tris-HCl buffer pH 8",
+        "conditions": "2-theta range 0.1 to 3.2 degrees; analyzed with SasView 5.0.6",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FT-IR spectroscopy of hydrogels",
+        "technique": "FT-IR spectroscopy",
+        "instrument": "Nicolet 6700",
+        "specimen": "freeze-dried hydrogel samples",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM imaging of hydrogel cross-sections",
+        "technique": "scanning electron microscopy",
+        "instrument": "HITACHI S800 (Japan)",
+        "specimen": "hydrogel cross-sections; pore sizes analyzed with ImageJ",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "Swelling test in PBS",
+        "technique": "gravimetric swelling",
+        "specimen": "hydrogel 4 mm diameter x 5 mm height",
+        "conditions": "immersed in 10 mL PBS at room temperature; weighed at time points; swelling ratio from W0 and Wt",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-DEGRADATION-INVITRO",
+        "name": "In vitro degradation in PBS",
+        "technique": "gravimetric degradation",
+        "specimen": "freeze-dried hydrogel samples of same volume",
+        "conditions": "immersed in PBS, collected at specified time points, freeze-dried and reweighed",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-MICROCT",
+        "name": "Micro-CT scanning of rabbit knee joints",
+        "technique": "micro-computed tomography",
+        "instrument": "μCT50, Scanco Medical AG, Switzerland",
+        "conditions": "70 kVp, 114 uA, 20 um voxel size; joint fixed in 4% paraformaldehyde 2 days",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cell viability assay",
+        "technique": "CCK-8 colorimetric assay",
+        "conditions": "10% CCK-8 working solution, 100 uL per well, incubate 1-2 h, absorbance at 450 nm",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-NMR",
+        "name": "1H NMR of peptides and GelMA",
+        "technique": "1H NMR",
+        "specimen": "peptides dissolved in D2O (with 50 mM TCEP for reaction mix); GelMA for DS determination",
+        "conditions": "analyzed with MestReNova 12.0",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PRN-AFM-LENGTH",
+        "property": "nanorod_length",
+        "value": 31.3,
+        "unit": "nm",
+        "uncertainty": "± 4.7 nm",
+        "value_type": "numerical",
+        "material": "MC-PRN",
+        "process": "PC-PRN-SYNTHESIS",
+        "protocol": "TP-AFM",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-PRN-AFM-DIAMETER",
+        "property": "nanorod_diameter",
+        "value": 2,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-PRN",
+        "process": "PC-PRN-SYNTHESIS",
+        "protocol": "TP-AFM",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-PRN-DLS-LENGTH",
+        "property": "calculated_nanorod_length_from_hydrodynamic_radius",
+        "value": 29.46,
+        "unit": "nm",
+        "uncertainty": "± 5.37 nm",
+        "value_type": "numerical",
+        "material": "MC-PRN",
+        "process": "PC-PRN-SYNTHESIS",
+        "protocol": "TP-DLS",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-PRN-SAXS-RADIUS",
+        "property": "nanorod_radius",
+        "value": 1.29,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-PRN",
+        "process": "PC-PRN-SYNTHESIS",
+        "protocol": "TP-SAXS",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-PRN-SAXS-LENGTH",
+        "property": "nanorod_length",
+        "value": 32.44,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-PRN",
+        "process": "PC-PRN-SYNTHESIS",
+        "protocol": "TP-SAXS",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-GELMA-NSG2-COMPRESSIVE-STRENGTH",
+        "property": "compressive_strength",
+        "value": 712.7,
+        "unit": "kPa",
+        "uncertainty": "± 78.6 kPa",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-GELMA-NSG2-TOUGHNESS",
+        "property": "compressive_toughness",
+        "value": 60.8,
+        "unit": "kJ m^(−3)",
+        "uncertainty": "± 2.2 kJ m^(−3)",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-GELMA-COMPRESSIVE-STRENGTH",
+        "property": "compressive_strength",
+        "value": 69.98,
+        "unit": "kPa",
+        "uncertainty": "± 7.23 kPa",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-GELMA-TOUGHNESS",
+        "property": "compressive_toughness",
+        "value": 11.92,
+        "unit": "kJ m^(−3)",
+        "uncertainty": "± 1.12 kJ m^(−3)",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-NSG2-STRESS-RETENTION-60CYCLES",
+        "property": "compressive_stress_retention",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-CYCLIC-COMPRESSION-10-60",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "conditions": {
+          "value_qualifier": "over"
+        }
+      },
+      {
+        "id": "PR-NSG2-STORAGE-MODULUS-RATIO",
+        "property": "storage_modulus_ratio_vs_GelMA",
+        "value": 7,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-RHEOLOGY-TIMESWEEP",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-NSG2-DLP-CYLINDER-MAX-STRAIN",
+        "property": "compressive_strain_at_failure",
+        "value": 58,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-DLP-PRINTING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-GELMA-PRN-TENSILE-TOUGHNESS-RATIO",
+        "property": "tensile_toughness_ratio_vs_GelMA",
+        "value": 3,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "MC-NSG",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-TENSILE-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-GELMA-PRN-MAX-TOUGHNESS-FOLD",
+        "property": "compressive_toughness_fold_increase",
+        "value": 2.7,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC-GELMA-PRN",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-GELMA-PRN-FAILURE-STRAIN",
+        "property": "compressive_failure_strain_limit",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-PRN",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "conditions": {
+          "value_qualifier": "<"
+        }
+      },
+      {
+        "id": "PR-GELMA-FAILURE-STRAIN",
+        "property": "compressive_failure_strain",
+        "value": 66,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-NSG-PHOTOCURING",
+        "protocol": "TP-COMPRESSION-UNIAXIAL",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PRN-STRESS-DISSIPATION",
+        "name": "PRN rigid nanorod stress dissipation via peptide bundle elongation",
+        "description": "Author-proposed toughening mechanism: when the hydrogel network is compressed and transmits stress to the covalently incorporated PRNs, the peptide bundles inside the rods undergo peptide chain extension and reverse movement (like intervertebral disc deformation), dissipating mechanical stress and inhibiting crack propagation, thereby increasing compressive strength and toughness of the GelMA hydrogel.",
+        "driver": "PRN support rods: peptide bundles within PRNs undergoing peptide chain extension and reverse movement under transmitted stress",
+        "response_property": "compressive strength and compressive toughness (and inhibition of crack propagation)",
+        "direction": "increase",
+        "material_family": "photocurable GelMA hydrogels covalently grafted with peptide-based rigid nanorods (NSG)",
+        "scope_features": "requires covalent (thiol-Michael) grafting of PRN ends to GelMA methacryloyl groups; observed for NSG hydrogels; physical mixing (GelMA-PRN) gives weaker enhancement",
+        "mechanism_category": "author-proposed empirical mechanism",
+        "support_list": [
+          "PR-GELMA-NSG2-COMPRESSIVE-STRENGTH",
+          "PR-GELMA-NSG2-TOUGHNESS"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-PRN-ACTIVATION-SACRIFICIAL-BONDS",
+        "name": "PRN activation: sacrificial bond breaking before covalent bonds",
+        "description": "Author-hypothesized activation process during compression: force is first transmitted through GelMA chains, straightening them and moving the PRNs; as stretching proceeds force is transmitted to the PRN where sacrificial bonds break before covalent bonds (including overcoming van der Waals interactions), allowing bundles to absorb energy and elongate, reducing stress on GelMA chains and enabling the network to withstand greater external stress.",
+        "driver": "breaking of sacrificial non-covalent interactions (van der Waals) within PRN bundles prior to covalent bond rupture",
+        "response_property": "energy absorption, elongation and reduced stress on GelMA chains; higher compressive strain tolerance",
+        "direction": "increase (strain tolerance / energy dissipation)",
+        "material_family": "NSG hydrogels (PRN-grafted GelMA)",
+        "scope_features": "proposed based on comparison of GelMA vs NSG_2 stress-strain curves; applies during compression after GelMA chain straightening",
+        "mechanism_category": "author-hypothesized mechanism",
+        "support_list": [
+          "PR-GELMA-FAILURE-STRAIN"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-PRN-VDW-ENERGY-DISSIPATION",
+        "name": "Van der Waals interactions dominate energy dissipation in PRN stretching",
+        "description": "Coarse-grained molecular dynamics simulations interpreted by the authors: both bundles and PRNs elongate under stress with decreased density, linked to unraveling of tetrameric helices and reverse movement of peptide chains; energy from van der Waals interactions significantly outweighed bond-related interactions, and the energy absorbed during peptide chain stretching is primarily used to overcome van der Waals interactions between peptide chains and surrounding environment, giving PRNs higher energy dissipation than single bundles.",
+        "driver": "van der Waals interactions among multiple peptide chains and with surrounding water during peptide chain stretching",
+        "response_property": "energy dissipation / energy absorption capacity and toughness",
+        "direction": "increase",
+        "material_family": "PRN-supported GelMA (NSG) versus bundle-supported GelMA (BSG)",
+        "scope_features": "based on coarse-grained MD simulations (Martini) of end-anchored PRN vs bundle; simulation-derived interpretation, not direct experimental causality",
+        "mechanism_category": "author interpretation of simulation evidence",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-PRN-LENGTH-RELEASE-FATIGUE",
+        "name": "Length release within tetrameric PRN structure provides fatigue resistance",
+        "description": "Authors attribute the NSG_2 hydrogel's mechanical stability and fatigue resistance under cyclic loading to breakage and rapid reorganization of internal non-covalent bonds within the supporting PRNs and to a length release mechanism stored within the tetrameric PRN structure, which shifts fracture toward PRN propagation and provides effective energy dissipation.",
+        "driver": "breakage and rapid reorganization of non-covalent bonds and length release mechanism within tetrameric PRN structure",
+        "response_property": "fatigue resistance / structural stability and compressive stress retention under cyclic compression",
+        "direction": "increase",
+        "material_family": "NSG_2 hydrogel",
+        "scope_features": "attributed to conditions where 65% strain exceeds the safe deformation limit of GelMA (~60%); observed in 4, 10 and 60 cyclic compression tests",
+        "mechanism_category": "author-proposed empirical mechanism",
+        "support_list": [
+          "PR-NSG2-STRESS-RETENTION-60CYCLES"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-COVALENT-GRAFTING-HOMOGENEITY",
+        "name": "Covalent pre-crosslinking conjugation yields homogeneous network",
+        "description": "Authors state that the pre-crosslinking conjugation strategy (chemical grafting of PRN to GelMA before photocuring) promotes more homogeneous network formation, as evidenced by more uniform pore size distribution in NSG hydrogels, in contrast to physical mixing.",
+        "driver": "covalent (thiol-Michael) conjugation of PRN to GelMA prior to photo-crosslinking",
+        "response_property": "network homogeneity (pore size distribution uniformity) and resulting mechanical performance",
+        "direction": "increase (uniformity)",
+        "material_family": "NSG hydrogels vs physically mixed GelMA-PRN hydrogels",
+        "scope_features": "comparison of NSG vs GelMA-PRN preparation routes",
+        "mechanism_category": "author-proposed empirical mechanism",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-NSG-IMMUNE-REPAIR",
+        "name": "NSG modulates inflammation and immune response to accelerate osteochondral repair",
+        "description": "Authors propose that NSG hydrogels accelerate bone-cartilage tissue regeneration by modulating inflammation and immune responses (reduced pro-inflammatory Il-6 and Tnf-α, upregulated anti-inflammatory Il-10) and promoting collagen synthesis (increased Col II); transcriptomic enrichment indicates involvement of chemokine signaling and cytokine/growth factor pathways and immune cell migration. The Discussion further suggests the superior repair may be attributed to enhanced mechanical signaling promoting M2 macrophage polarization.",
+        "driver": "immunomodulatory effect of NSG hydrogel (inflammatory/immune response modulation)",
+        "response_property": "osteochondral tissue regeneration and collagen synthesis",
+        "direction": "increase (repair)",
+        "material_family": "NSG hydrogels in rat and rabbit osteochondral defect models",
+        "scope_features": "rat 4-week transcriptomic analysis and rabbit 6/12-week repair; causality proposed by authors, not proven",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-NSG-MECHANICAL-SIGNALING-M2",
+        "name": "Enhanced mechanical signaling promotes M2 macrophage polarization",
+        "description": "Discussion proposes that the superior osteochondral repair performance of NSG hydrogels may be attributed to their exceptional mechanical properties, since enhanced mechanical signaling can promote M2 macrophage polarization, enhance secretion of IL-10 and other repair cytokines, and promote tissue repair response.",
+        "driver": "enhanced mechanical signaling from superior mechanical properties of NSG",
+        "response_property": "M2 macrophage polarization and repair cytokine secretion / tissue repair",
+        "direction": "increase",
+        "material_family": "NSG hydrogels for osteochondral repair",
+        "scope_features": "author's suggested explanation in Discussion; not directly verified",
+        "mechanism_category": "author hypothesis",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      }
+    ]
+  }
+}

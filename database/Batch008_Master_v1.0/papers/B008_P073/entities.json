@@ -1,0 +1,832 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "pAH",
+        "name": "Poly(allylamine hydrochloride)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "pSPMA",
+        "name": "Polysulfopropyl methacrylate",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "CCA-pAH-pSPMA",
+        "name": "pAH/pSPMA complex coacervate adhesive",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "pAH",
+            "role": "polycation"
+          },
+          {
+            "ref": "pSPMA",
+            "role": "polyanion"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "pAAm-hydrogel",
+        "name": "Polyacrylamide hydrogel",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "rho-pAH",
+        "name": "Rhodamine B-labeled poly(allylamine hydrochloride)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "pAH",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "rho-pSPMA",
+        "name": "Rhodamine B-labeled polysulfopropyl methacrylate",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "pSPMA",
+            "role": "base_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "pSPMA-RAFT-synthesis",
+        "material_ref": "pSPMA",
+        "stage": "synthesis",
+        "description": "RAFT polymerization of SPMA in water at 70 °C for 16 h using CTP as RAFT agent and ACVA as initiator, followed by freeze-drying.",
+        "temperature": {
+          "value": 70,
+          "unit": "°C"
+        },
+        "duration": {
+          "value": 16,
+          "unit": "h"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "pAH-RITC-labeling",
+        "material_ref": "rho-pAH",
+        "stage": "synthesis",
+        "description": "Labeling of pAH with RITC at pH 9 and RT for 24 h, dialysis purification, freeze-drying.",
+        "inputs": [
+          {
+            "ref": "pAH",
+            "amount": 2.0,
+            "unit": "g"
+          }
+        ],
+        "temperature": {
+          "value": 25,
+          "unit": "°C"
+        },
+        "duration": {
+          "value": 24,
+          "unit": "h"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "pAAm-hydrogel-polymerization",
+        "material_ref": "pAAm-hydrogel",
+        "stage": "synthesis",
+        "description": "Free-radical polymerization of AAm with MBA crosslinker, APS initiator and TEMED accelerator in deionized water, then overnight at RT in a mold.",
+        "temperature": {
+          "value": 25,
+          "unit": "°C"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "pAAm-hydrogel-PBS-hydration",
+        "material_ref": "pAAm-hydrogel",
+        "stage": "post-treatment",
+        "description": "Hydration of the pAAm hydrogel in 50 mL PBS for 16 h to reach a final thickness of about 5 mm.",
+        "duration": {
+          "value": 16,
+          "unit": "h"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "CCA-mixing-centrifugation",
+        "material_ref": "CCA-pAH-pSPMA",
+        "stage": "synthesis",
+        "description": "Mixing of pAH and pSPMA stock solutions (2.7 M charged units, pH 7) with deionized water and 5 M NaCl to 0.5 M charged units and 2 M NaCl, vortexing, tube rotation 15 min, centrifugation at 4500 g for 15 min at RT, separation of dense coacervate phase.",
+        "inputs": [
+          {
+            "ref": "pAH",
+            "role": "polycation"
+          },
+          {
+            "ref": "pSPMA",
+            "role": "polyanion"
+          }
+        ],
+        "centrifugation": {
+          "value": 4500,
+          "unit": "g",
+          "duration": 15,
+          "duration_unit": "min"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "CCA-salt-switch",
+        "material_ref": "CCA-pAH-pSPMA",
+        "stage": "post-treatment",
+        "description": "Solidification of the CCA by salt switch: submerging in excess PBS, releasing salt and water, forming a hard adhesive.",
+        "duration": {
+          "value": 24,
+          "unit": "h"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "tissue-clearing",
+        "material_ref": "skeletal-muscle-tissue",
+        "stage": "post-treatment",
+        "description": "Dehydration of tissue in ascending ethanol series, transition to BABB (1:1 ethanol/BABB 2 h), final incubation in BABB 2 h for refractive index matching.",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TGA-air-20Cmin",
+        "name": "Thermogravimetric analysis",
+        "technique": "TGA",
+        "instrument": "TA Discovery series 5500",
+        "atmosphere": "continuous airflow",
+        "heating_rate": {
+          "value": 20,
+          "unit": "°C/min"
+        },
+        "temperature_range": {
+          "min": 20,
+          "max": 700,
+          "unit": "°C"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "rheology-frequency-sweep",
+        "name": "Frequency sweep rheology",
+        "technique": "oscillatory rheology",
+        "instrument": "Anton Paar MCR302e",
+        "geometry": "25 mm cone–plate, 1° angle (CP25-1)",
+        "strain": {
+          "value": 1,
+          "unit": "%"
+        },
+        "frequency_range": {
+          "min": 0.1,
+          "max": 100,
+          "unit": "rad/s"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "probe-tack-adhesion",
+        "name": "Probe tack adhesion test",
+        "technique": "probe tack",
+        "instrument": "Anton Paar MCR302e",
+        "geometry": "10 mm sandblasted plate–plate (PP10-S)",
+        "initial_gap": {
+          "value": 150,
+          "unit": "µm"
+        },
+        "retraction_speed": {
+          "value": 100,
+          "unit": "µm/s"
+        },
+        "wait_time": {
+          "value": 30,
+          "unit": "s"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "tensile-adhesion-test",
+        "name": "Tensile adhesion test",
+        "technique": "tensile adhesion",
+        "instrument": "Instron Universal Testing System 68SC-1",
+        "specimen_size": "15 × 15 mm squares, 5 mm thickness",
+        "pulling_speed": {
+          "value": 5,
+          "unit": "mm/min"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "CLSM-rhodamine",
+        "name": "Confocal laser scanning microscopy of rhodamine B",
+        "technique": "CLSM",
+        "instrument": "Leica Stellaris 8",
+        "excitation_wavelength": {
+          "value": 543,
+          "unit": "nm"
+        },
+        "emission_window": {
+          "min": 550,
+          "max": 650,
+          "unit": "nm"
+        },
+        "objective": "10×, NA = 0.75, dry",
+        "z_travel": {
+          "value": 500,
+          "unit": "µm"
+        },
+        "z_sectioning": {
+          "value": 10,
+          "unit": "µm"
+        },
+        "scan_speed": {
+          "value": 1000,
+          "unit": "Hz"
+        },
+        "resolution": "512 × 512 pixels",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "DLS-90deg",
+        "name": "Dynamic light scattering",
+        "technique": "DLS",
+        "instrument": "Zetasizer Ultra (Malvern Panalytical)",
+        "detection_angle": {
+          "value": 90,
+          "unit": "°"
+        },
+        "laser_wavelength": {
+          "value": 632.8,
+          "unit": "nm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "MTS-cytocompatibility",
+        "name": "MTS cytocompatibility assay",
+        "technique": "MTS assay",
+        "cell_line": "A549",
+        "absorbance_wavelength": {
+          "value": 490,
+          "unit": "nm"
+        },
+        "instrument": "Epoch 2 Microplate reader, BioTek",
+        "exposure_time": {
+          "value": 24,
+          "unit": "h"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "2D-fluorescence-microscopy",
+        "name": "2D fluorescence microscopy",
+        "technique": "fluorescence microscopy",
+        "instrument": "EVOS Cell Imaging System (Thermo Fisher)",
+        "section_thickness": {
+          "value": 4,
+          "unit": "µm"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "CLSM-DAPI-3D",
+        "name": "3D CLSM imaging of cleared tissue with DAPI",
+        "technique": "CLSM",
+        "instrument": "Leica Stellaris 8 SP8",
+        "excitation_wavelength": {
+          "value": 405,
+          "unit": "nm"
+        },
+        "emission_window": {
+          "min": 426,
+          "max": 485,
+          "unit": "nm"
+        },
+        "scan_speed": {
+          "value": 600,
+          "unit": "Hz"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "maximum_force",
+        "value": 0.46,
+        "unit": "N",
+        "uncertainty": "± 0.10",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-mixing-centrifugation",
+        "protocol": "probe-tack-adhesion",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 2.03,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.25",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-mixing-centrifugation",
+        "protocol": "probe-tack-adhesion",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "maximum_force",
+        "value": 5.86,
+        "unit": "N",
+        "uncertainty": "± 0.63",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "probe-tack-adhesion",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 14.61,
+        "unit": "J m^-2",
+        "uncertainty": "± 2.98",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "probe-tack-adhesion",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "cell_viability",
+        "value": 67.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "protocol": "MTS-cytocompatibility",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "total_mass_change",
+        "value": -27.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "water_content",
+        "value": 51.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-mixing-centrifugation",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "water_content",
+        "value": 45.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "property": "polymer_content",
+        "value": 37.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-mixing-centrifugation",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "polymer_content",
+        "value": 53.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "NaCl_content",
+        "value": 11.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-mixing-centrifugation",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "NaCl_content",
+        "value": 0.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "TGA-air-20Cmin",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "maximum_force",
+        "value": 55.6,
+        "unit": "mN",
+        "uncertainty": "± 38.8",
+        "value_type": "numerical",
+        "material": "pAAm-hydrogel",
+        "process": "pAAm-hydrogel-PBS-hydration",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 0.44,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.02",
+        "value_type": "numerical",
+        "material": "pAAm-hydrogel",
+        "process": "pAAm-hydrogel-PBS-hydration",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "maximum_force",
+        "value": 307.7,
+        "unit": "mN",
+        "uncertainty": "± 182.7",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 1.33,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.30",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 3.05,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.57",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "detachment_force",
+        "value": 350.5,
+        "unit": "mN",
+        "uncertainty": "± 117.3",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 2.26,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.70",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 5.06,
+        "unit": "J m^-2",
+        "uncertainty": "± 1.23",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "property": "maximum_force",
+        "value": 53.2,
+        "unit": "mN",
+        "uncertainty": "± 8.0",
+        "value_type": "numerical",
+        "material": "pAH",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "property": "work_of_adhesion",
+        "value": 0.79,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.30",
+        "value_type": "numerical",
+        "material": "pAH",
+        "protocol": "tensile-adhesion-test",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "property": "pAH_bridging_layer_thickness_in_CCA",
+        "value": 10,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "protocol": "2D-fluorescence-microscopy",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-023",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "property": "pAH_aggregate_size_in_pAAm",
+        "value_range": "2-5",
+        "unit": "µm",
+        "value_type": "range",
+        "material": "pAH",
+        "protocol": "CLSM-rhodamine",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "property": "storage_modulus_increase",
+        "value": 5,
+        "unit": "orders of magnitude",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "rheology-frequency-sweep",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "property": "loss_modulus_increase",
+        "value": 4,
+        "unit": "orders of magnitude",
+        "value_type": "numerical",
+        "material": "CCA-pAH-pSPMA",
+        "process": "CCA-salt-switch",
+        "protocol": "rheology-frequency-sweep",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-027"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-salt-switch-electrostatic-strengthening",
+        "driver": "release of salt from the CCA upon submersion in PBS, leading to a sudden strengthening of the electrostatic interactions between the polyelectrolytes",
+        "response_property": "solidification / viscoelastic moduli increase and adhesion",
+        "direction": "increase",
+        "material_family": "pAH/pSPMA complex coacervate adhesive",
+        "scope_features": "upon submersion in physiological (low ionic strength) conditions; salt switch",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-white-color-two-phase-scattering",
+        "driver": "coexistence of microscopic water pockets (pores) and polymer-rich hardened matrix with dissimilar refractive index",
+        "response_property": "strongly scattering white color",
+        "direction": "increase",
+        "material_family": "salt-switched complex coacervates",
+        "scope_features": "local high polymer concentration hinders water release forming microscopic water pockets",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-mass-loss-salt-water-release",
+        "driver": "release of salt and water upon salt switching",
+        "response_property": "total mass decrease",
+        "direction": "decrease",
+        "material_family": "complex coacervate systems",
+        "scope_features": "upon salt switch (submersion in PBS)",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-salt-loss-lower-water-content",
+        "driver": "loss of salt from the coacervate system (salt switch)",
+        "response_property": "water content",
+        "direction": "decrease",
+        "material_family": "coacervate systems",
+        "scope_features": "when coacervate systems lose salt",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-pAH-phosphate-aggregation-bridging",
+        "driver": "ionic and hydrogen bonding interactions between primary amines of pAH and phosphate ions leading to pAH aggregation and physical entanglement into the substrate",
+        "response_property": "load transmission / work of adhesion",
+        "direction": "increase",
+        "material_family": "pAH bridging polymer on pAAm hydrogel and complex coacervate adhesive",
+        "scope_features": "pAH in PBS (phosphate present); requires combination of pAH pretreatment with CCA; not observed for pSPMA",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-molecular-stitches-load-bearing-domains",
+        "driver": "formation of a pAH bridge between the two sides of the adhesive joint via ionic association of pAH with phosphate ions, creating polymer-dense load-bearing domains (molecular stitches)",
+        "response_property": "work of adhesion / extensibility before detachment",
+        "direction": "increase",
+        "material_family": "CCA with pAH bridging polymer on hydrogel and biological tissue substrates",
+        "scope_features": "pAH but not pSPMA; requires combination of pAH pretreatment and CCA",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-pAH-tissue-phosphate-aggregation",
+        "driver": "phosphate-induced aggregation of pAH (e.g., with phosphate in cell membranes) plus electrostatic interaction of positively charged amine groups with negatively charged cell membranes and extracellular matrix components",
+        "response_property": "bridging layer formation / adhesion on biological tissue",
+        "direction": "increase",
+        "material_family": "pAH bridging polymer on skeletal muscular tissue",
+        "scope_features": "amine groups ionized at pH 7; observed on biological tissue",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-diffusion-limited-by-mesh-size",
+        "driver": "topological effects due to the tight mesh size of the pAAm network",
+        "response_property": "diffusion of labeled polymer into hydrogel",
+        "direction": "decrease",
+        "material_family": "pAAm hydrogel substrate",
+        "scope_features": "both pAH and pSPMA in PBS-swollen pAAm hydrogel",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-incomplete-solidification-moisture",
+        "driver": "lack of moisture in the tissue sample impairing diffusion of salt out of the CCA into the tissue",
+        "response_property": "solidification of CCA and adhesion",
+        "direction": "decrease",
+        "material_family": "CCA on biological tissue",
+        "scope_features": "tissue with insufficient moisture; hypothesized to be overcome in vivo by circulation",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      }
+    ]
+  }
+}

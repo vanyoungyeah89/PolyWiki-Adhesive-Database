@@ -1,0 +1,557 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-AA2Ca-monomer",
+        "name": "calcium acrylate (AA_2Ca)",
+        "material_type": "small_molecule_monomer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PAA2Ca-homopolymer",
+        "name": "PAA_2Ca hydrogel (neat)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC-AA2Ca-monomer",
+            "role": "repeat_unit_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-P(AA2Ca-co-AAm)-20",
+        "name": "P(AA_2Ca-co-AAm) copolymer hydrogel with 20% AAm",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-AA2Ca-monomer",
+            "role": "thermal_stiffening_unit",
+            "amount": 80,
+            "unit": "mol%",
+            "basis": "relative_to_total_monomer"
+          },
+          {
+            "ref": "MC-AAm-monomer",
+            "role": "hydrophilic_unit",
+            "amount": 20,
+            "unit": "mol%",
+            "basis": "relative_to_total_monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-AAm-monomer",
+        "name": "acrylamide (AAm)",
+        "material_type": "small_molecule_monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-AA2Ca-synthesis",
+        "name": "synthesis of AA_2Ca precursor",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "dissolve acrylic acid in deionized water",
+            "order": 1,
+            "input": [
+              "acrylic acid",
+              "deionized water"
+            ],
+            "details": "42 mL of AA (0.6 mol) in 100 mL of deionized water"
+          },
+          {
+            "operation": "add equimolar Ca(OH)2 and react at 60°C for 1 h",
+            "order": 2,
+            "input": [
+              "Ca(OH)2"
+            ],
+            "details": "22.23 g (0.3 mol) Ca(OH)2, 60°C water bath, stirred 1 h"
+          },
+          {
+            "operation": "filter and centrifuge",
+            "order": 3,
+            "output": [
+              "transparent colorless AA_2Ca aqueous precursor"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-polymerization",
+        "name": "photo-initiated copolymerization of P(AA_2Ca-co-AAm) hydrogels",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "dissolve photo-initiator α-ketoglutaric acid in AA_2Ca precursor",
+            "order": 1,
+            "details": "0.1 mol% relative to AA_2Ca"
+          },
+          {
+            "operation": "add AAm in varying molar amounts relative to AA_2Ca",
+            "order": 2,
+            "details": "0%, 5%, 10%, 20%, 30%, 40%, 50% molar content relative to AA_2Ca; 60°C water bath to ensure complete dissolution"
+          },
+          {
+            "operation": "degas",
+            "order": 3
+          },
+          {
+            "operation": "inject into sandwiched glass mold and UV irradiate 30 min at room temperature",
+            "order": 4,
+            "output": [
+              "opaque hydrogel"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-swelling",
+        "name": "swelling equilibration of hydrogels",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "submerge in 4°C water for 2 days",
+            "order": 1
+          },
+          {
+            "operation": "immerse in 20°C water until equilibrium",
+            "order": 2,
+            "output": [
+              "equilibrated hydrogel"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-stiffening-80C",
+        "name": "thermal stiffening by immersion in hot water at 80°C",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "immerse in 80°C water",
+            "order": 1,
+            "details": "cured at 80°C for 30 min",
+            "output": [
+              "stiffened hydrogel"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-recovery-rt-water",
+        "name": "recovery by immersion in room-temperature water",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "immerse stiffened hydrogel in room-temperature water",
+            "order": 1,
+            "output": [
+              "recovered soft hydrogel"
+            ]
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-rheology-temp-sweep",
+        "name": "temperature-sweep rheology",
+        "instrument": "Thermo Scientific HAAKE MARS 60 modular advanced rheometer",
+        "geometry": "parallel-plate, plate diameter 8 mm",
+        "mode": "oscillation",
+        "parameters": {
+          "frequency": "0.1 Hz",
+          "shear_strain": "0.07%",
+          "heating_cooling_range": "20 to 80°C",
+          "scan_rate": "4°C min−1",
+          "pause": "without pause"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-rheology-time-sweep",
+        "name": "time-sweep rheology for recovery",
+        "instrument": "Thermo Scientific HAAKE MARS 60 modular advanced rheometer",
+        "geometry": "parallel-plate, plate diameter 8 mm",
+        "mode": "oscillation",
+        "parameters": {
+          "frequency": "0.1 Hz",
+          "shear_strain": "0.07%",
+          "sample_preparation": "cured at 80°C for 30 min, then immersed in room-temperature water"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-rheology-frequency-sweep",
+        "name": "frequency-sweep rheology for time-temperature superposition",
+        "instrument": "Thermo Scientific HAAKE MARS 60 modular advanced rheometer",
+        "geometry": "parallel-plate, plate diameter 8 mm",
+        "mode": "oscillation",
+        "parameters": {
+          "shear_strain": "0.07%",
+          "temperature": "varied to collect data for time-temperature superposition"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-SAXS",
+        "name": "small-angle X-ray scattering (SAXS)",
+        "instrument": "laboratory-based SAXS beamline KWS-X (XENOCS XUESS 3.0 XL) at JCNS-MLZ, Garching, Germany",
+        "parameters": {
+          "xray_source": "MetalJet X-ray source (Excillum D2+) with liquid metal anode, 70 kV, 3.57 mA, Ga-Kα radiation λ = 1.314 Å",
+          "sample_holder": "sealed capillaries, inner diameter 2 mm, temperature-controlled stage",
+          "sample_to_detector_distance": "0.5 to 1.7 m",
+          "data_processing": "normalized to absolute scale, azimuthally averaged, solvent background subtracted"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": "PC-stiffening-80C",
+        "protocol": "TP-rheology-time-sweep",
+        "property": "characteristic recovery time",
+        "value": 23,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": "TP-rheology-time-sweep",
+        "property": "characteristic recovery time",
+        "value": 28,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "characteristic recovery time",
+        "value": 28,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": null,
+        "protocol": null,
+        "property": "characteristic recovery time",
+        "value": 23,
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "id": "PR-AUTO-004",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": null,
+        "protocol": "TP-rheology-temp-sweep",
+        "property": "storage modulus stiffening ratio (G'80C/G'20C)",
+        "value": 1016,
+        "unit": "fold",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": null,
+        "protocol": "TP-rheology-temp-sweep",
+        "property": "storage modulus stiffening ratio (G'80C/G'20C)",
+        "value": 760,
+        "unit": "fold",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": null,
+        "protocol": "TP-rheology-temp-sweep",
+        "property": "stiffening temperature",
+        "value": 56.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": null,
+        "protocol": "TP-rheology-temp-sweep",
+        "property": "stiffening temperature",
+        "value": 62.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "Young's modulus",
+        "value": 210,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "toughness",
+        "value": 1.3,
+        "unit": "MJ m^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "Young's modulus",
+        "value": 118,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "elongation at break",
+        "value": 260,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "toughness",
+        "value": 8.1,
+        "unit": "MJ m^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "impact resistance",
+        "value": 474,
+        "unit": "J m^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-PAA2Ca-homopolymer",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "intermediate water proportion",
+        "value": 55,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-P(AA2Ca-co-AAm)-20",
+        "process": "PC-stiffening-80C",
+        "protocol": null,
+        "property": "intermediate water proportion",
+        "value": 68,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-016"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-high-entropy-topological-structure",
+        "driver": "topological entropy of the phase-separated structure increased by hydrophilic AAm units that disrupt dense packing of thermal-stiffening clusters and improve compatibility between the polymer-rich and water-rich phases",
+        "response_property": "characteristic recovery time (softening/recovery dynamics upon cooling)",
+        "direction": "decrease",
+        "material_family": "thermal-stiffening calcium acrylate-based (PAA_2Ca) hydrogels and their hydrophilic copolymers",
+        "scope_features": "phase-separation-induced thermal-stiffening hydrogels; effect primarily at the nanoscale rather than macroscopic phase-separated morphology; hydrophilic unit content balanced so that the continuous glassy phase is not significantly disrupted",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "ME-high-entropy-low-energy-barrier-dissolution",
+        "driver": "low energy barrier and expanded interfacial area of the high-entropy topological structure between the collapsed polymer-rich phase and surrounding water",
+        "response_property": "phase dissolution rate of the glassy polymer-rich phase during cooling (recovery)",
+        "direction": "increase",
+        "material_family": "P(AA_2Ca-co-AAm) thermal-stiffening copolymer hydrogels",
+        "scope_features": "applies to the stiffened state formed by close packing of dehydrated PAA_2Ca clusters; author states this accounts for observed fast recovery dynamics by promoting phase dissolution during cooling",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "ME-AAm-separates-clusters",
+        "driver": "incorporation of AAm units progressively separating dehydrated PAA_2Ca clusters and producing looser cluster packing",
+        "response_property": "topological entropy / cluster arrangement of the stiffened polymer phase",
+        "direction": "increase",
+        "material_family": "P(AA_2Ca-co-AAm) copolymer hydrogels",
+        "scope_features": "nanoscale arrangement observed by SAXS intermediate-q regime; macroscopic phase-separated structure remains similar across AAm contents",
+        "mechanism_category": "author interpretation supported by stated scattering observation",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "ME-intermediate-water-phase-dissolution",
+        "driver": "higher proportion of intermediate water accommodated at expanded phase boundaries of the high-entropy structure",
+        "response_property": "phase dissolution during cooling (recovery of the hydrogel)",
+        "direction": "increase",
+        "material_family": "P(AA_2Ca-co-AAm) copolymer hydrogels versus neat PAA_2Ca hydrogel",
+        "scope_features": "proposed role of embedded intermediate water in the glassy phase; author states it likely plays a crucial role",
+        "mechanism_category": "author interpretation (stated as likely)",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "ME-water-redistribution-driven-stiffening",
+        "driver": "transformation between confined water and intermediate water (water redistribution within the hydrogel) mediated by hydrophilic units",
+        "response_property": "thermal-stiffening process",
+        "direction": "non-monotonic",
+        "material_family": "P(AA_2Ca-co-AAm) copolymer hydrogels",
+        "scope_features": "established from 2DCOS thermal-responsive sequence; earliest response of delta(O-H) indicates water redistribution drives stiffening; amide I second in sequence underlines role of hydrophilic units",
+        "mechanism_category": "author interpretation from 2DCOS analysis",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "ME-dehydration-increased-Ca-coordination",
+        "driver": "dehydration of PAA_2Ca during heating causing collapsed polymer chains with higher Ca2+ coordination number",
+        "response_property": "vitrification / stiffening of the polymer-rich phase",
+        "direction": "increase",
+        "material_family": "PAA_2Ca-based thermal-stiffening hydrogels",
+        "scope_features": "occurs above the critical stiffening temperature where the continuous polymer-rich phase vitrifies; based on author interpretation of temperature-variable FTIR intensity changes",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "ME-slow-recovery-mass-diffusion",
+        "driver": "slow mass diffusion during spinodal decomposition and delayed hydration/dissolution of the glassy polymer-rich phase",
+        "response_property": "modulus recovery (softening) upon cooling",
+        "direction": "decrease",
+        "material_family": "conventional phase-separation-induced thermal-stiffening hydrogels (e.g. neat PAA_2Ca, PAA/calcium acetate, ACC-PAA)",
+        "scope_features": "unique to phase-separation-induced thermal-stiffening hydrogels, not conventional thermal-softening materials whose modulus changes are dominated by heat transfer",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "ME-AAm-plasticizes-rigid-phase",
+        "driver": "hydrophilic AAm units that do not contribute to the thermal-stiffening response",
+        "response_property": "stiffened-state modulus and elongation (stiffness-toughness balance)",
+        "direction": "non-monotonic",
+        "material_family": "P(AA_2Ca-co-AAm) copolymer hydrogels in the stiffened state",
+        "scope_features": "increasing AAm progressively reduces stiffened-state modulus while enhancing elongation; effect interpreted as plasticization of the rigid polymer phase at high temperatures; excessive AAm (40-50%) weakens the thermal-stiffening response",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      }
+    ]
+  }
+}

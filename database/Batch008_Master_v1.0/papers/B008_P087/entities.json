@@ -1,0 +1,670 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "material_type": "homopolymer",
+        "name": "methacrylated gelatin (GelMA)",
+        "notes": "Functionalization of gelatin with methacrylic anhydride through covalent modification of amine-containing residues, primarily lysine, forming a covalent amide linkage.",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-ME-NP",
+        "material_type": "composite",
+        "name": "core–shell CoFe2O4@BiFeO3 magnetoelectric nanoparticles",
+        "components": [
+          {
+            "ref": "CoFe2O4",
+            "role": "core"
+          },
+          {
+            "ref": "BiFeO3",
+            "role": "shell"
+          }
+        ],
+        "notes": "CoFe2O4 core coated with BiFeO3 shell; core synthesized by hydrothermal process, shell deposited by sol–gel.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-GELMA-ME",
+        "material_type": "composite",
+        "name": "GelMA-ME NPs nanocomposite hydrogel",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-ME-NP",
+            "role": "filler",
+            "basis": "wt% of hydrogel solid content",
+            "amount": 10,
+            "unit": "wt%"
+          }
+        ],
+        "notes": "ME NPs physically entrapped and homogeneously embedded into the photo-cross-linked GelMA network.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "CoFe2O4",
+        "material_type": "inorganic",
+        "name": "cobalt(II) ferrite (CoFe2O4)",
+        "notes": "Magnetostrictive core of the ME NPs.",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "BiFeO3",
+        "material_type": "inorganic",
+        "name": "bismuth(III) ferrite (BiFeO3)",
+        "notes": "Piezoelectric shell of the ME NPs.",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CoFe2O4-core",
+        "stage": "synthesis",
+        "name": "hydrothermal synthesis of CoFe2O4 core",
+        "operations": [
+          "prepare aqueous solution of FeCl3·6H2O, CoCl2·6H2O and CTAB",
+          "add 6 M NaOH under strong shaking to precipitate CoFe2O4 NPs",
+          "sonicate 2 h",
+          "seal in Teflon-lined steel autoclave and heat at 180 °C for 48 h",
+          "collect by centrifugation",
+          "wash in ethanol and deionized water",
+          "dry overnight at 80 °C"
+        ],
+        "products": [
+          {
+            "ref": "CoFe2O4"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-BiFeO3-shell-coating",
+        "stage": "synthesis",
+        "name": "sol–gel coating of BiFeO3 shell onto CoFe2O4 core",
+        "inputs": [
+          {
+            "ref": "CoFe2O4",
+            "amount": 0.5,
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "dissolve Bi(NO3)3·5H2O and Fe(NO3)3·9H2O in ethylene glycol",
+          "add 0.5 g CoFe2O4 core NPs and mix",
+          "dry on hot plate overnight at 200 °C"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-NP-annealing",
+        "stage": "post-treatment",
+        "name": "annealing of CoFe2O4@BiFeO3 nanoparticles",
+        "operations": [
+          "anneal at 600 °C with a ramp of 10 °C/min for 2 h"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-GelMA-synthesis",
+        "stage": "synthesis",
+        "name": "methacrylation of gelatin to GelMA",
+        "operations": [
+          "dissolve gelatin in distilled water at 60 °C under stirring (600 rpm)",
+          "cool to 50 °C",
+          "add methacrylic anhydride dropwise",
+          "react 4 h at 50 °C under stirring (300 rpm)",
+          "stop reaction by adding equivalent volume of PBS",
+          "dialyze at 40 °C for 7 days (12–14 kDa cutoff), changing water daily",
+          "freeze at −80 °C overnight",
+          "lyophilize for 5 days",
+          "store at −20 °C"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-photocrosslinking",
+        "stage": "synthesis",
+        "name": "UV photo-cross-linking of GelMA / GelMA-ME NPs hydrogels",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 5,
+            "unit": "% w/v"
+          },
+          {
+            "ref": "MC-ME-NP",
+            "amount": 10,
+            "unit": "wt%"
+          }
+        ],
+        "operations": [
+          "prepare 5% (w/v) GelMA aqueous solution",
+          "add Irgacure 2959 to 0.5% (w/v)",
+          "(for hybrid) add ME NPs powder and homogenize with speed mixer 5 min at 3500 rpm",
+          "irradiate with 365 nm UV lamp at 2.16 mW/cm2 for 180 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA-ME"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TEM",
+        "name": "TEM/HRTEM of ME NPs",
+        "technique": "transmission electron microscopy",
+        "instrument": "FEI Tecnai F20",
+        "parameters": {
+          "voltage": "200 kV",
+          "sonication": "30 s in cycles of 10 s in ethanol"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-XRD",
+        "name": "XRD of ME NPs",
+        "technique": "X-ray diffraction",
+        "instrument": "Bruker AXS D8 Advance",
+        "parameters": {
+          "radiation": "Cu Kα (λ = 1.5406 Å)",
+          "voltage": "40 kV",
+          "current": "40 mA",
+          "step_size": "0.02°",
+          "time_per_step": "1 s"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "name": "XPS of ME NPs",
+        "technique": "X-ray photoelectron spectroscopy",
+        "instrument": "SPECS XR50 / Phoibos 150 MCD-9",
+        "parameters": {
+          "anode": "Al, 150 W",
+          "pressure": "< 10^-7 Pa"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR of gelatin and GelMA",
+        "technique": "proton nuclear magnetic resonance",
+        "instrument": "Bruker Ascend-400",
+        "parameters": {
+          "frequency": "400.1 MHz",
+          "scans": 128,
+          "standard": "tetramethylsilane"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-FESEM-EDX",
+        "name": "FESEM/EDX of hydrogels",
+        "technique": "field emission scanning electron microscopy with EDX",
+        "instrument": "Zeiss Neon 40",
+        "parameters": {
+          "voltage": "15 kV",
+          "coating": "gold sputtering"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-microCT",
+        "name": "micro-CT porosity of hydrogels",
+        "technique": "X-ray microtomography",
+        "instrument": "Skyscan 1272 Bruker",
+        "parameters": {
+          "voltage": "50 kV",
+          "current": "200 μA",
+          "rotation_step": "0.2°",
+          "exposure": "931 ms",
+          "voxel": "3 μm"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-Raman",
+        "name": "Raman spectroscopy of hydrogels",
+        "technique": "confocal Raman microscopy",
+        "instrument": "Renishaw inVia Qontor",
+        "parameters": {
+          "laser": "785 nm",
+          "power": "1% of 500 mW",
+          "grating": "1200 lines/mm",
+          "exposure": "10 s",
+          "accumulations": 3
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-swelling",
+        "name": "equilibrium swelling ratio",
+        "technique": "gravimetric swelling",
+        "parameters": {
+          "medium": "deionized water",
+          "temperature": "room temperature",
+          "immersion": "24 h"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-VSM",
+        "name": "VSM magnetometry of NPs",
+        "technique": "vibrating sample magnetometry",
+        "instrument": "Microsense EZ VSM",
+        "parameters": {
+          "temperature": "room temperature",
+          "max_field": "20 kOe",
+          "integration_time": "1 s",
+          "field_cooling": "650 K, H = 10 kOe"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "name": "uniaxial compression of hydrogels",
+        "technique": "compression rheometry",
+        "instrument": "Discovery HR-2 (TA Instruments)",
+        "parameters": {
+          "mode": "compression",
+          "sample_diameter": "18 mm",
+          "max_strain": "75%",
+          "displacement_rate": "7.5 μm/s",
+          "temperature": "room temperature",
+          "modulus_fit_range": "10–20% strain"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-magnetic-stimulation",
+        "name": "wireless magnetic stimulation setup",
+        "technique": "rotating permanent-magnet magnetic stimulation",
+        "parameters": {
+          "magnets": "NdFeB N52, 10 mm dia, 5 mm thick",
+          "distance": "2 mm",
+          "field_strength": "150 mT",
+          "frequency": "500 Hz",
+          "regimen": "1 h per day (30 min morning, 30 min afternoon)"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-live-dead",
+        "name": "Live/Dead viability assay",
+        "technique": "Live/Dead fluorescence staining",
+        "parameters": {
+          "stain_volume": "500 μL",
+          "incubation": "30 min at room temperature",
+          "microscope": "Carl Zeiss LSM 800"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-prestoblue",
+        "name": "PrestoBlue proliferation assay",
+        "technique": "PrestoBlue fluorescence assay",
+        "instrument": "Tecan Infinite 200Pro",
+        "parameters": {
+          "excitation": "560 nm",
+          "emission": "590 nm",
+          "incubation": "1 h at 37 °C"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-DOM-96",
+        "property": "degree_of_methacrylation",
+        "value": 96,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GelMA-synthesis",
+        "protocol": "TP-1H-NMR",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-MENP-DIAMETER-TEM",
+        "property": "mean_particle_diameter",
+        "value": 18.7,
+        "unit": "nm",
+        "value_range": "4-50",
+        "value_type": "numerical",
+        "material": "MC-ME-NP",
+        "protocol": "TP-TEM",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-MENP-SHELL-THICKNESS",
+        "property": "shell_thickness",
+        "value": 1,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-ME-NP",
+        "protocol": "TP-TEM",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-HC-MENP-FC",
+        "property": "coercivity",
+        "value": 2170,
+        "unit": "Oe",
+        "value_type": "numerical",
+        "material": "MC-ME-NP",
+        "protocol": "TP-VSM",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-EXCHANGE-BIAS",
+        "property": "exchange_bias_field",
+        "value": 26,
+        "unit": "Oe",
+        "value_type": "numerical",
+        "material": "MC-ME-NP",
+        "protocol": "TP-VSM",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-MS-INCREASE-ANN-COFE2O4",
+        "property": "coercivity_increase_upon_annealing",
+        "value": 13.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "CoFe2O4",
+        "process": "PC-NP-annealing",
+        "protocol": "TP-VSM",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-HC-INCREASE-ANN-MENP",
+        "property": "coercivity_increase_upon_annealing",
+        "value": 108,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-ME-NP",
+        "process": "PC-NP-annealing",
+        "protocol": "TP-VSM",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-PORE-GELMA",
+        "property": "mean_pore_size",
+        "value": 47,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-microCT",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-PORE-GELMA-ME",
+        "property": "mean_pore_size",
+        "value": 29,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-GELMA-ME",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-microCT",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-SR-GELMA",
+        "property": "equilibrium_swelling_ratio",
+        "value": 61,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-swelling",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-SR-GELMA-ME",
+        "property": "equilibrium_swelling_ratio",
+        "value": 49,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-ME",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-swelling",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-PROLIF-DAY10-FOLD",
+        "property": "relative_metabolic_activity_fold_change",
+        "value": 3,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC-GELMA-ME",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-prestoblue",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-PROLIF-DAY10-FOLD-RESULTS",
+        "property": "relative_metabolic_activity_fold_change",
+        "value": 3,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC-GELMA-ME",
+        "process": "PC-hydrogel-photocrosslinking",
+        "protocol": "TP-prestoblue",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-ME-TRANSDUCTION",
+        "driver": "External alternating magnetic field converting into localized electric fields via the magnetoelectric effect of core–shell CoFe2O4@BiFeO3 nanoparticles (magnetostrictive core deformation with strain transfer to the piezoelectric shell)",
+        "response_property": "cardiac cell metabolic activity, proliferation and morphological organization",
+        "direction": "increase",
+        "material_family": "magnetoelectric nanocomposite hydrogels (CoFe2O4@BiFeO3 in photo-cross-linked GelMA)",
+        "scope_features": "Requires an active magnetoelectric transduction mechanism; magnetic fields alone are insufficient in the absence of ME NPs, as pristine (non-electrically conductive) GelMA shows only a weaker response under the same stimulation.",
+        "mechanism_category": "empirical_rationale",
+        "support_list": [
+          "PR-PROLIF-DAY10-FOLD",
+          "PR-PROLIF-DAY10-FOLD-RESULTS"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-EXCHANGE-COUPLING-HC",
+        "driver": "Interfacial exchange coupling between the ferrimagnetic CoFe2O4 core and the antiferromagnetic BiFeO3 shell (microscopic interfacial torque exerted by BiFeO3 spins on the CoFe2O4 core magnetic moment upon magnetization reversal)",
+        "response_property": "coercivity (magnetic hardening)",
+        "direction": "increase",
+        "material_family": "exchange-coupled ferrimagnetic/antiferromagnetic core–shell nanoparticles (CoFe2O4@BiFeO3)",
+        "scope_features": "Requires intimate core–shell contact; effect is stronger after annealing and manifests as exchange bias after field cooling through the BiFeO3 Néel temperature.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-HC-INCREASE-ANN-MENP",
+          "PR-MS-INCREASE-ANN-COFE2O4",
+          "PR-EXCHANGE-BIAS"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-ANNEALING-CRYSTALLINITY-MS",
+        "driver": "Thermal annealing enhancing crystallinity and reducing structural defects",
+        "response_property": "saturation magnetization",
+        "direction": "increase",
+        "material_family": "CoFe2O4-based ferrite nanoparticles",
+        "scope_features": "Annealing may also promote coarsening and partial agglomeration, but the crystallinity/defect improvement contributes to the observed increase.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-NP-CROSSLINKING-SWELLING",
+        "driver": "ME nanoparticles acting as physical cross-linking centers and/or promoting additional chain entanglements",
+        "response_property": "equilibrium swelling ratio and compressive elastic modulus",
+        "direction": "non_monotonic",
+        "material_family": "nanoparticle-filled GelMA nanocomposite hydrogels",
+        "scope_features": "Interpretation framed within Flory–Rehner theory; supported by more compact network architecture and reduced pore size; restricts solvent diffusion while reinforcing the network.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-SR-GELMA-ME",
+          "PR-PORE-GELMA-ME"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-NP-REINFORCEMENT-MODULUS",
+        "driver": "Interaction between polymer and ME NPs plus the high stiffness of the ME NPs and NP-originated chain entanglement",
+        "response_property": "compressive elastic modulus",
+        "direction": "increase",
+        "material_family": "GelMA-based magnetoelectric nanocomposite hydrogels",
+        "scope_features": "Attributed to polymer–NP interaction observed by Raman and to the intrinsic high stiffness of the NPs reducing matrix flexibility.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-MENP-MICROENVIRONMENT-METABOLISM",
+        "driver": "Subtle changes in the microenvironment induced by ME NPs (increased matrix stiffness, altered pore architecture, improved cell–matrix interactions)",
+        "response_property": "metabolic activity (unstimulated)",
+        "direction": "increase",
+        "material_family": "GelMA-ME NPs nanocomposite hydrogels",
+        "scope_features": "Proposed for the unstimulated condition from day 7 onward; suggested by swelling and mechanical characterization.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-PROLIF-DAY10-FOLD",
+          "PR-PROLIF-DAY10-FOLD-RESULTS"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-NP-PORE-BLOCKING",
+        "driver": "Presence of ME NPs blocking the pores in the GelMA hydrogel",
+        "response_property": "mean pore size",
+        "direction": "decrease",
+        "material_family": "GelMA-ME NPs nanocomposite hydrogels",
+        "scope_features": "Pore size decreased from around 47 μm to approximately 29 μm upon ME NP incorporation.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-PORE-GELMA-ME",
+          "PR-PORE-GELMA"
+        ],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      }
+    ]
+  }
+}

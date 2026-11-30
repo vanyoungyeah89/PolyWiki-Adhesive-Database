@@ -1,0 +1,977 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-DEX",
+        "name": "Dextrin (Dex)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GMA",
+        "name": "Glycidyl methacrylate (GMA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-DEX-GMA",
+        "name": "Glycidyl methacrylate dextrin (Dex-GMA) macromonomer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-DEX",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-GMA",
+            "role": "grafting_agent",
+            "amount": 43,
+            "unit": "%",
+            "basis": "degree of substitution by 1H NMR"
+          }
+        ],
+        "structure_note": "Dextrin derivatized with GMA; DS of GMA on dextrin = 43% (1H NMR)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-P4444Br",
+        "name": "Tetrabutylphosphonium bromide ([P4444]Br)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-NaSS",
+        "name": "Sodium p-styrenesulfonate hydrate (Na[SS])",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-PSS-monomer",
+        "name": "Tetrabutylphosphonium p-styrenesulfonate (PSS) ionic liquid monomer",
+        "material_type": "monomer",
+        "components": [
+          {
+            "ref": "MC-P4444Br",
+            "role": "cation"
+          },
+          {
+            "ref": "MC-NaSS",
+            "role": "anion"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-GLYCEROL",
+        "name": "Glycerol",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-DGPSSG",
+        "name": "Dex-GMA-PSS-glycerol (DGPSSG) hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-DEX-GMA",
+            "role": "network_component",
+            "amount": 0.06,
+            "unit": "g",
+            "basis": "per 1 mL glycerol + 3 mL PSS solution"
+          },
+          {
+            "ref": "MC-PSS-monomer",
+            "role": "ionic_liquid_monomer",
+            "amount": 10,
+            "unit": "% w/v",
+            "basis": "PSS solution concentration (range 10-40% w/v)"
+          },
+          {
+            "ref": "MC-GLYCEROL",
+            "role": "solvent_antifreeze",
+            "basis": "1:3 glycerol-to-PSS solution volume ratio"
+          }
+        ],
+        "structure_note": "Covalently cross-linked network formed by free-radical polymerization of Dex-GMA and PSS in glycerol/water; glycerol reinforces via hydrogen bonding",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-DGPSS",
+        "name": "Dex-GMA-PSS (DGPSS) hydrogel without glycerol",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-DEX-GMA",
+            "role": "network_component"
+          },
+          {
+            "ref": "MC-PSS-monomer",
+            "role": "ionic_liquid_monomer",
+            "amount": 10,
+            "unit": "% w/v",
+            "basis": "PSS solution concentration (range 10-40% w/v)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-DEX-GMA-SYNTHESIS",
+        "name": "Synthesis of Dex-GMA",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-DEX",
+            "amount": 2.025,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-GMA",
+            "amount": 1.67,
+            "unit": "mL"
+          }
+        ],
+        "operations": [
+          "dissolve dextrin in DMSO at room temperature",
+          "add DMAP and GMA",
+          "maintain at 50 °C with continuous stirring for 48 h",
+          "neutralize DMAP with HCl",
+          "dialyze against distilled water for 1 week (MWCO 3.5 kDa)",
+          "freeze-dry for 48 h"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEX-GMA",
+            "form": "pale yellow-brown flakes"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-PSS-SYNTHESIS",
+        "name": "Synthesis of PSS ionic liquid monomer by ion exchange",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-P4444Br",
+            "amount": 10,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-NaSS",
+            "amount": 6.5,
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "dissolve [P4444]Br and Na[SS] in DI water",
+          "stir homogeneous solution for 12 h",
+          "extract ionic liquid with dichloromethane",
+          "wash with 20 mL DI water 3 times to remove NaBr",
+          "dry DCM layer with anhydrous magnesium sulfate",
+          "remove DCM by rotary evaporator",
+          "remove residual liquid under vacuum at room temperature for 3 h",
+          "store at -4 °C"
+        ],
+        "products": [
+          {
+            "ref": "MC-PSS-monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-DGPSSG-PREPARATION",
+        "name": "Preparation of DGPSSG thermoresponsive hydrogel",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-DEX-GMA",
+            "amount": 0.06,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-GLYCEROL",
+            "amount": 1,
+            "unit": "mL"
+          },
+          {
+            "ref": "MC-PSS-monomer",
+            "amount": 3,
+            "unit": "mL",
+            "basis": "10-40% w/v PSS solution"
+          }
+        ],
+        "operations": [
+          "dissolve Dex-GMA powder in glycerol/PSS solution",
+          "stir 10 min to homogeneous solution",
+          "add APS initiator and TEMED accelerator",
+          "sonicate",
+          "redox-initiated free-radical polymerization at room temperature",
+          "pour into mold",
+          "remove mold after 1 h"
+        ],
+        "products": [
+          {
+            "ref": "MC-DGPSSG",
+            "form": "hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-NMR-1H",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H NMR",
+        "instrument": "Bruker Advance 400 MHz NMR spectrometer",
+        "conditions": {
+          "temperature": "25 °C",
+          "solvent": "D2O",
+          "concentration": "5 mg/mL",
+          "scans": 128
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "ATR-FTIR",
+        "instrument": "Bruker Vertex 70 infrared spectrometer with diamond ATR probe",
+        "conditions": {
+          "scans": 64,
+          "resolution": "4 cm-1",
+          "spectral_range": "4000-400 cm-1"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-DSC-FREEZING",
+        "name": "DSC freezing temperature determination",
+        "technique": "DSC",
+        "instrument": "TA Instruments Q1000 analyzer",
+        "conditions": {
+          "atmosphere": "nitrogen",
+          "flow_rate": "50 mL/min",
+          "cooling_range": "20 to -60 °C",
+          "cooling_rate": "5 °C/min"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "Thermogravimetric analysis",
+        "technique": "TGA",
+        "instrument": "TA Instruments 5500 analyzer",
+        "conditions": {
+          "atmosphere": "nitrogen",
+          "temperature_range": "30-700 °C",
+          "heating_rate": "10 °C/min"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy",
+        "technique": "SEM",
+        "instrument": "FEI Nova NanoSEM 650",
+        "conditions": {
+          "accelerating_voltage": "15 kV"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-SWELLING-RATIO",
+        "name": "Swelling ratio measurement",
+        "technique": "gravimetric swelling ratio",
+        "procedure": "weigh initial mass, immerse in deionized water, wipe with filter paper, weigh at various soaking times; SR = (Mi - M0)/M0",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-WATER-RETENTION",
+        "name": "Water retention test",
+        "technique": "gravimetric water retention",
+        "specimen": "cylindrical DGPSSG hydrogels 8 mm diameter x 8 mm height",
+        "conditions": {
+          "duration": "7 days",
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY-FREQUENCY",
+        "name": "Rheological frequency sweep",
+        "technique": "oscillatory rheology",
+        "instrument": "Anton Paar MCR 302e Rheometer, parallel plate 25 mm",
+        "conditions": {
+          "frequency_range": "1-10 Hz",
+          "temperature": "25 °C",
+          "gap": "1 mm",
+          "specimen_diameter": "25 mm"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY-TEMPERATURE",
+        "name": "Rheological temperature sweep",
+        "technique": "oscillatory rheology temperature sweep",
+        "instrument": "Anton Paar MCR 302e Rheometer",
+        "conditions": {
+          "frequency": "6.28 rad/s",
+          "strain": "1%",
+          "cooling_rate": "3 °C/min",
+          "cooling_range": "20 to -65 °C",
+          "heating_range": "20 to 70 °C"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-CREEP-RECOVERY",
+        "name": "Creep-recovery experiment",
+        "technique": "creep-recovery rheology",
+        "conditions": {
+          "max_stress": "5 Pa",
+          "hold_time": "5 min"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-ANTIFREEZING-STORAGE",
+        "name": "Antifreezing storage test",
+        "technique": "low-temperature storage and elasticity/conductivity assessment",
+        "conditions": {
+          "temperature": "-20 °C",
+          "duration": "4 h"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-COMPRESSION",
+        "name": "Compression test",
+        "technique": "uniaxial compression",
+        "instrument": "Instron 68SC-1 universal testing machine, 0.02 N load cell",
+        "conditions": {
+          "specimen": "cylindrical 16 mm diameter x 6 mm height",
+          "speed": "2 mm/min",
+          "temperatures": "20 and -20 °C",
+          "replicates": 3
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-CONDUCTIVITY",
+        "name": "Conductivity characterization",
+        "technique": "electrochemical workstations resistance measurement",
+        "specimen": "cylindrical 16 mm diameter x 1 mm height",
+        "conditions": {
+          "temperatures": "-20, 20, 60 °C"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-SENSOR-SENSING",
+        "name": "Sensing behavior of DGPSSG hydrogel sensor",
+        "technique": "resistive sensing with multimeter",
+        "instrument": "Agilent 34410A multimeter",
+        "conditions": {
+          "strains": "various up to 60%",
+          "speeds": "2-20 mm/min",
+          "temperatures": "20 and -20 °C"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-DEX-GMA",
+        "property": "degree_of_substitution",
+        "value": 43,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "TP-NMR-1H",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "gelation_time",
+        "value": 275,
+        "unit": "s",
+        "value_type": "numerical",
+        "specimen": "10% w/v PSS DGPSSG precursor",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "gelation_time",
+        "value": 45,
+        "unit": "s",
+        "value_type": "numerical",
+        "specimen": "20% w/v PSS DGPSSG precursor",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "gelation_time",
+        "value": 90,
+        "unit": "s",
+        "value_type": "numerical",
+        "specimen": "40% w/v PSS DGPSSG precursor",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "degradation_temperature_at_70pct_residual_weight",
+        "value": 218.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-TGA",
+        "specimen": "10% w/v PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "degradation_temperature_at_70pct_residual_weight",
+        "value": 247.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-TGA",
+        "specimen": "20% w/v PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "degradation_temperature_at_70pct_residual_weight",
+        "value": 420.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-TGA",
+        "specimen": "40% w/v PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "storage_modulus",
+        "value": 140,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-FREQUENCY",
+        "specimen": "20% w/v DGPSSG hydrogel, 1 s^-1",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "storage_modulus",
+        "value": 178,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-FREQUENCY",
+        "specimen": "20% w/v DGPSSG hydrogel, 10 s^-1",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "storage_to_loss_modulus_ratio",
+        "value": 7.48,
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-FREQUENCY",
+        "specimen": "DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-013",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC-DGPSS",
+        "property": "storage_to_loss_modulus_ratio",
+        "value": 3.11,
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-FREQUENCY",
+        "specimen": "DGPSS hydrogel without glycerol",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-014",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "equilibration_time_of_swelling",
+        "value": 2.5,
+        "unit": "h",
+        "value_type": "numerical",
+        "protocol": "TP-SWELLING-RATIO",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-015",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "swelling_ratio_volume_increase",
+        "value": "approximately 4 times initial volume",
+        "value_type": "categorical",
+        "protocol": "TP-SWELLING-RATIO",
+        "specimen": "40% (w/v) DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "swelling_ratio_volume_increase",
+        "value": "approximately double initial volume",
+        "value_type": "categorical",
+        "protocol": "TP-SWELLING-RATIO",
+        "specimen": "10% (w/v) DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "water_retention",
+        "value": "more than 80",
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "TP-WATER-RETENTION",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "water_retention_after_6_days",
+        "value": 75,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "TP-WATER-RETENTION",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "material": "MC-DGPSS",
+        "property": "freezing_exothermic_peak_temperature",
+        "value": -21.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-DSC-FREEZING",
+        "specimen": "DGPSS hydrogel without glycerol (10% w/v, one of three peaks)",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC-DGPSS",
+        "property": "freezing_exothermic_peak_temperature",
+        "value": -26.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-DSC-FREEZING",
+        "specimen": "DGPSS hydrogel without glycerol (one of three peaks)",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC-DGPSS",
+        "property": "freezing_exothermic_peak_temperature",
+        "value": -24.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-DSC-FREEZING",
+        "specimen": "DGPSS hydrogel without glycerol (one of three peaks)",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "freezing_exothermic_peak_temperature",
+        "value": -45.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-DSC-FREEZING",
+        "specimen": "10% (w/v) DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "electrical_conductivity",
+        "value": 0.054,
+        "unit": "μS cm^-1",
+        "uncertainty": "± 0.006",
+        "value_type": "numerical",
+        "protocol": "TP-CONDUCTIVITY",
+        "specimen": "20% (w/v) DGPSSG hydrogel at 20 °C",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "electrical_conductivity",
+        "value": 0.0207,
+        "unit": "μS cm^-1",
+        "uncertainty": "± 0.0010",
+        "value_type": "numerical",
+        "protocol": "TP-CONDUCTIVITY",
+        "specimen": "20% (w/v) DGPSSG hydrogel at -20 °C",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "mean_gray_value_below_transition",
+        "value": 89.6,
+        "value_type": "numerical",
+        "specimen": "20% (w/v) DGPSSG hydrogel at low temperature",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "mean_gray_value_above_transition",
+        "value": 47.9,
+        "value_type": "numerical",
+        "specimen": "20% (w/v) DGPSSG hydrogel above transition temperature",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "lower_critical_solution_temperature",
+        "value": 54.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-TEMPERATURE",
+        "specimen": "10% (w/v) PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "lower_critical_solution_temperature",
+        "value": 32.9,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-TEMPERATURE",
+        "specimen": "20% (w/v) PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "lower_critical_solution_temperature",
+        "value": 28.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "protocol": "TP-RHEOLOGY-TEMPERATURE",
+        "specimen": "40% (w/v) PSS DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "compressive_strain_without_fracture",
+        "value": 50,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "TP-COMPRESSION",
+        "specimen": "DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-031",
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "energy_dissipation_ratio",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "TP-COMPRESSION",
+        "specimen": "DGPSSG hydrogel",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-032",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "gauge_factor",
+        "value": -1.27576,
+        "value_type": "numerical",
+        "protocol": "TP-SENSOR-SENSING",
+        "specimen": "DGPSSG hydrogel sensor, 0-30% strain range",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-AUTO-033"
+      },
+      {
+        "material": "MC-DGPSSG",
+        "property": "gauge_factor",
+        "value": -4.36121,
+        "value_type": "numerical",
+        "protocol": "TP-SENSOR-SENSING",
+        "specimen": "DGPSSG hydrogel sensor, 30-60% strain range",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-AUTO-034"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-GLYCEROL-ANTIFREEZING",
+        "name": "Glycerol hydrogen-bond disruption of water prevents ice formation",
+        "driver": "Glycerol hydroxyl groups form strong hydrogen bonds with water molecules and disturb the formation of hydrogen bonds among water molecules",
+        "response_property": "freezing temperature (antifreezing performance)",
+        "direction": "↓",
+        "material_family": "glycerol-containing polysaccharide/ionic-liquid hydrogels",
+        "scope_features": "Owing to its antifreezing property, the conductivity of DGPSSG remained relatively stable even at -20 °C; the reason stated is that glycerol can form many strong hydrogen bond clusters with water and disturb the formation of hydrogen bonds among water molecules, which mainly inhibits the freezing of the remaining water in the DGPSSG hydrogel networks.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "ME-IL-WATER-HINDRANCE",
+        "name": "Ionic liquid cation/anion hydrogen bonding and electrostatic interactions restrict water mobility and hinder ice nucleation",
+        "driver": "Ionic liquids consist of cations and anions with multiple hydrogen bond donor and acceptor sites, which form strong hydrogen bonds and electrostatic interactions with water molecules",
+        "response_property": "freezing temperature (antifreezing performance)",
+        "direction": "↓",
+        "material_family": "TRPIL (poly(tetrabutylphosphonium styrenesulfonate)) hydrogels",
+        "scope_features": "Described as a synergistic effect with glycerol: these interactions restrict the mobility and rearrangement of water molecules, hinder ice nucleation and crystal growth, and consequently lower the freezing point of the hydrogel.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-GLYCEROL-ELASTICITY",
+        "name": "Covalent Dex-GMA-PSS network provides stiffness while glycerol reinforces structure via hydrogen bonding",
+        "driver": "Covalent bonds in the Dex-GMA-PSS network provide stiffness; glycerol reinforces the structure through hydrogen bonding with Dex-GMA and PSS",
+        "response_property": "mechanical elasticity and resistance to rupture under stress (storage-to-loss modulus ratio)",
+        "direction": "↑",
+        "material_family": "DGPSSG versus DGPSS hydrogels (with and without glycerol)",
+        "scope_features": "Combination prevents rupture under stress while maintaining elasticity; the larger G' > G'' ratio of the DGPSSG hydrogel compared to the DGPSS hydrogel indicates glycerol makes the hydrogel more elastic. Glycerol inclusion also enables better stress dissipation.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "ME-IL-THERMAL-STABILITY",
+        "name": "Ionic liquid strengthens cross-linking and ionic interactions stabilizing the network against thermal degradation",
+        "driver": "Ionic liquid strengthens cross-linking and promotes ionic interactions within the covalently cross-linked hydrogel network",
+        "response_property": "thermal stability (degradation temperature)",
+        "direction": "↑",
+        "material_family": "DGPSSG hydrogels with varying PSS content",
+        "scope_features": "These interactions stabilize the structure, increasing its resistance to thermal degradation; increasing ionic liquid content enhances thermal stability of the hydrogel.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "ME-IL-SWELLING",
+        "name": "Higher ionic liquid content increases hydrophilicity, electrostatic repulsion and osmotic pressure driving water uptake",
+        "driver": "Balance between hydrophilic and hydrophobic interactions shifts with increasing ionic liquid content; electrostatic repulsion among ions intensifies; osmotic pressure difference between hydrogel interior and surrounding solution",
+        "response_property": "swelling ratio",
+        "direction": "↑",
+        "material_family": "DGPSSG ionic liquid hydrogels",
+        "scope_features": "Ionic liquids exhibit high affinity for water, attracting and retaining more water molecules; increased electrostatic repulsion leads to a more expanded or loosely arranged network facilitating water penetration; osmotic pressure difference promotes water absorption to equalize ion concentration gradient. These factors jointly contribute to elevated swelling ratios at higher ionic liquid contents.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-PSS-LCST-PHASE-SEPARATION",
+        "name": "LCST-type phase transition of PSS via hydrogen bonding/electrostatic interaction with solvent causing aggregation and phase separation",
+        "driver": "Formation of hydrogen bonds and electrostatic interactions between the polymer PSS chains and the surrounding solvent environment; above LCST the polymer chains become more hydrophobic",
+        "response_property": "thermoresponsive transparency (transparent-to-opaque transition) and swelling ratio",
+        "direction": "opaque at high temperature; swelling ratio ↓ above LCST",
+        "material_family": "PSS-based poly(ionic liquid) hydrogels (DGPSSG)",
+        "scope_features": "This interaction leads to aggregation and phase separation, causing the hydrogel to reversibly transition from transparent to opaque. Below the LCST the hydrogel is highly hydrophilic allowing more water absorption; above the LCST polymer chains become more hydrophobic, leading to water expulsion and network shrinkage, thus reducing the swelling ratio.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-IL-CONC-LCST-TUNING",
+        "name": "Ionic liquid concentration modulates LCST of the hydrogel",
+        "driver": "Ionic liquid concentration (adjusting balance of hydrophilicity and hydrophobicity between ionic components)",
+        "response_property": "lower critical solution temperature (LCST)",
+        "direction": "↓",
+        "material_family": "PSS-based TRPIL hydrogels (DGPSSG with 10-40% w/v PSS)",
+        "scope_features": "By adjusting the balance of hydrophilicity and hydrophobicity between their ionic components, the LCST of these PILs can be finely tuned. The ionic liquid concentration plays a key role in modulating the LCST and thermal behavior; higher PSS concentration lowers the LCST.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-IL-GELATION-KINETICS",
+        "name": "Higher ionic liquid concentration accelerates gelation by increasing availability of ethylene groups for cross-linking",
+        "driver": "Greater availability of ethylene groups for cross-linking in free-radical polymerization with increasing ionic liquid concentration",
+        "response_property": "gelation time",
+        "direction": "↓",
+        "material_family": "Dex-GMA/PSS precursor hydrogels",
+        "scope_features": "Increasing the ionic liquid concentration significantly accelerated gelation. The 40% w/v sample displayed a more gradual G' increase despite faster onset, attributed to diffusion-limited polymerization caused by higher viscosity of the concentrated system. A higher ionic liquid concentration promotes faster polymerization and cross-linking, facilitating a more rapid transition from liquid to solid-like hydrogel.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-IL-CONC-COMPRESSIVE-STRENGTH",
+        "name": "Increased PSS content enhances compressive strength via ionic interactions and network reinforcement but excessive content reduces deformability",
+        "driver": "Enhanced ionic interactions and network reinforcement with increasing PSS content; excessive PSS creates an overly dense and rigid network",
+        "response_property": "compressive stress and compressive strain",
+        "direction": "compressive stress ↑ monotonically; compressive strain non-monotonic (peak at 20% w/v)",
+        "material_family": "DGPSSG hydrogels with varying ionic liquid content",
+        "scope_features": "Moderate incorporation of PSS enhances flexibility and energy dissipation capacity; excessive PSS (40% w/v) leads to an overly dense and rigid network structure restricting polymer chain mobility and reducing deformability. The authors note mechanical behavior may also be influenced by network microstructure.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-REVERSIBLE-BONDS-FATIGUE-RESISTANCE",
+        "name": "Reversible ionic and hydrogen bonds reform after deformation conferring fatigue resistance",
+        "driver": "Numerous reversible ionic and hydrogen bonds within the hydrogel network that rapidly reform after deformation",
+        "response_property": "fatigue resistance and mechanical stability under repeated loading",
+        "direction": "↑",
+        "material_family": "DGPSSG hydrogels",
+        "scope_features": "The nearly overlapping cyclic compression curves indicate excellent fatigue resistance and mechanical stability; this behavior is attributed to the reversible ionic and hydrogen bonds that rapidly reform after deformation, enabling the hydrogel to maintain structural integrity over repeated loading.",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      }
+    ]
+  }
+}

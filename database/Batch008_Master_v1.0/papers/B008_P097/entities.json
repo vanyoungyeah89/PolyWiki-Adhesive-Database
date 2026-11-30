@@ -1,0 +1,728 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "TSPBA",
+        "name": "TSPBA",
+        "material_type": "small_molecule",
+        "description": "ROS-labile phenylboronic-ester crosslinker synthesized from N,N,N',N'-tetramethyl-1,3-propanediamine and 4-(bromomethyl)phenylboronic acid.",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "PVA",
+        "name": "Poly(vinyl alcohol) (PVA)",
+        "material_type": "homopolymer",
+        "description": "Polymeric component; PVA, 31–145 kDa, ≥98% hydrolyzed.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "GelMA",
+        "name": "Gelatin methacryloyl (GelMA)",
+        "material_type": "polymer",
+        "description": "Photocrosslinkable polymeric component.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "Elastin-PEG-AC",
+        "name": "Elastin-PEG-acrylate (Elastin-PEG-AC)",
+        "material_type": "polymer",
+        "description": "Modified elastin with PEG-acrylate groups; polymeric component.",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PT",
+        "name": "Phenylboronic-ester/PVA network (PT)",
+        "material_type": "crosslinked",
+        "description": "Dynamic boronic-ester crosslinked network formed from PVA and TSPBA.",
+        "components": [
+          {
+            "ref": "PVA",
+            "role": "network_component",
+            "amount": 5,
+            "unit": "wt.%",
+            "basis": "prepolymer solution"
+          },
+          {
+            "ref": "TSPBA",
+            "role": "crosslinker",
+            "amount": 0.5,
+            "unit": "molar ratio",
+            "basis": "boronate:diol"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "GAE",
+        "name": "GelMA–elastin (GAE) network",
+        "material_type": "crosslinked",
+        "description": "Covalently photocrosslinked network of GelMA and Elastin-PEG-AC.",
+        "components": [
+          {
+            "ref": "GelMA",
+            "role": "network_component",
+            "amount": 5,
+            "unit": "wt.%",
+            "basis": "prepolymer solution"
+          },
+          {
+            "ref": "Elastin-PEG-AC",
+            "role": "network_component",
+            "amount": 3,
+            "unit": "wt.%",
+            "basis": "prepolymer solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PTGAE",
+        "name": "PTGAE dual-network hydrogel",
+        "material_type": "crosslinked",
+        "description": "Interpenetrating dual-network hydrogel formed by combining PT and GAE prepolymer solutions.",
+        "components": [
+          {
+            "ref": "PT",
+            "role": "network",
+            "amount": 50,
+            "unit": "v/v%",
+            "basis": "equal volumes"
+          },
+          {
+            "ref": "GAE",
+            "role": "network",
+            "amount": 50,
+            "unit": "v/v%",
+            "basis": "equal volumes"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "WPG",
+        "name": "WDL-loaded PTGAE hydrogel (WPG)",
+        "material_type": "composite",
+        "description": "PTGAE hydrogel loaded with wedelolactone (WDL).",
+        "components": [
+          {
+            "ref": "PTGAE",
+            "role": "matrix"
+          },
+          {
+            "ref": "WDL",
+            "role": "payload",
+            "amount": 270,
+            "unit": "µg",
+            "basis": "per ~200 mg specimen"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "WDL",
+        "name": "Wedelolactone (WDL)",
+        "material_type": "small_molecule",
+        "description": "Coumarin-type natural product; NF-κB pathway inhibitor.",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "synthesis_TSPBA",
+        "name": "Synthesis of TSPBA",
+        "stage": "synthesis",
+        "description": "Reaction of N,N,N',N'-tetramethyl-1,3-propanediamine with 4-(bromomethyl)phenylboronic acid in DMF, followed by precipitation and drying.",
+        "products": [
+          "TSPBA"
+        ],
+        "operations": [
+          {
+            "operation": "react",
+            "conditions": "DMF, 60°C, 12–16 h"
+          },
+          {
+            "operation": "precipitate",
+            "conditions": "into THF"
+          },
+          {
+            "operation": "filter"
+          },
+          {
+            "operation": "wash",
+            "conditions": "THF, 3×"
+          },
+          {
+            "operation": "dry",
+            "conditions": "vacuum"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "preparation_PT",
+        "name": "Preparation of PT network",
+        "stage": "synthesis",
+        "description": "Mixing of PVA and TSPBA aqueous solutions to form dynamic boronic-ester crosslinks.",
+        "inputs": [
+          "PVA",
+          "TSPBA"
+        ],
+        "products": [
+          "PT"
+        ],
+        "operations": [
+          {
+            "operation": "mix",
+            "conditions": "25°C, continuous stirring"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "preparation_GAE",
+        "name": "Preparation of GAE network",
+        "stage": "synthesis",
+        "description": "Photocrosslinking of GelMA and Elastin-PEG-AC under UV light.",
+        "inputs": [
+          "GelMA",
+          "Elastin-PEG-AC"
+        ],
+        "products": [
+          "GAE"
+        ],
+        "operations": [
+          {
+            "operation": "photocrosslink",
+            "conditions": "UV 365 nm, 5 mW cm−2, 30 s"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "preparation_PTGAE",
+        "name": "Preparation of PTGAE dual-network hydrogel",
+        "stage": "synthesis",
+        "description": "Combining PT and GAE prepolymer solutions and photo-curing to form interpenetrating network.",
+        "products": [
+          "PTGAE"
+        ],
+        "operations": [
+          {
+            "operation": "mix",
+            "conditions": "1:1 v/v"
+          },
+          {
+            "operation": "photo-cure"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "loading_WDL",
+        "name": "Loading of WDL into PTGAE",
+        "stage": "synthesis",
+        "description": "Addition of WDL stock solution to PTGAE pre-gel mixture before curing.",
+        "products": [
+          "WPG"
+        ],
+        "operations": [
+          {
+            "operation": "mix",
+            "conditions": "final DMSO <0.5% v/v"
+          },
+          {
+            "operation": "cure"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "rheology_HAAKE_MARS",
+        "name": "Rheological characterization",
+        "description": "Dynamic oscillatory rheology on a HAAKE MARS III rheometer with 20 mm parallel-plate geometry at 25°C, gap 1 mm. Amplitude sweeps (0.1%–100% strain, 1 Hz) to define LVR, then frequency sweeps (0.1–10 Hz, 1% strain) within LVR.",
+        "instrument": "HAAKE MARS III rotational rheometer (Thermo Scientific, Germany)",
+        "parameters": {
+          "geometry": "20 mm parallel-plate",
+          "gap": "1 mm",
+          "temperature": "25°C",
+          "amplitude_sweep": "0.1%–100% strain, 1 Hz",
+          "frequency_sweep": "0.1–10 Hz, 1% strain"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "swelling_test",
+        "name": "Swelling ratio measurement",
+        "description": "Cylindrical hydrogel disks (~10 mm diameter × 5 mm thickness, ~200 mg) immersed in PBS (pH 7.4, 37°C). At intervals, samples removed, blotted, weighed.",
+        "parameters": {
+          "medium": "PBS pH 7.4",
+          "temperature": "37°C",
+          "time_points": "0.5, 1, 3, 6, 12, 24 h; 1, 3, 4, 7, 14 days"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "drug_release_UV",
+        "name": "In vitro ROS-responsive drug release",
+        "description": "WPG (~200 mg) incubated in 10 mL PBS (pH 7.4, 37°C) with H2O2 concentrations (0, 10^-4, 10^-1, 1 M). Aliquots withdrawn and replaced; WDL quantified by UV-vis at 332 nm.",
+        "parameters": {
+          "medium": "PBS pH 7.4 with H2O2",
+          "temperature": "37°C",
+          "H2O2_concentrations": "0, 10^-4, 10^-1, 1 M",
+          "time_points": "0.5, 1, 3, 6, 12, 24 h; 1–7, 14, 21 days",
+          "detection": "UV-vis at 332 nm"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "sem_imaging",
+        "name": "SEM morphology",
+        "description": "Freeze-dried hydrogels frozen at -80°C for 12 h, lyophilized for 24 h, sputter-coated with ~10 nm gold, imaged at 5 kV.",
+        "instrument": "FEI Nova NanoSem 450",
+        "parameters": {
+          "accelerating_voltage": "5 kV",
+          "coating": "≈10 nm gold"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_docking_p65_binding_energy",
+        "property": "binding_energy_p65_RELA_docking",
+        "value": -6.6,
+        "unit": "kcal mol^-1",
+        "value_type": "numerical",
+        "material": "WDL",
+        "test_protocol_note": "AutoDock Vina molecular docking",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR_docking_LCN2_binding_energy",
+        "property": "binding_energy_LCN2_docking",
+        "value": -6.2,
+        "unit": "kcal mol^-1",
+        "value_type": "numerical",
+        "material": "WDL",
+        "test_protocol_note": "AutoDock Vina molecular docking",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR_docking_MMP9_binding_energy",
+        "property": "binding_energy_MMP9_docking",
+        "value": -6.8,
+        "unit": "kcal mol^-1",
+        "value_type": "numerical",
+        "material": "WDL",
+        "test_protocol_note": "AutoDock Vina molecular docking",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR_WDL_noncytotoxic_concentration",
+        "property": "maximum_non_cytotoxic_concentration",
+        "value": 6.25,
+        "unit": "µg mL^-1",
+        "value_type": "numerical",
+        "material": "WDL",
+        "test_protocol_note": "CCK-8 assay",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR_WPG_release_1M_H2O2_5d",
+        "property": "cumulative_WDL_release_1M_H2O2",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical_lower_bound",
+        "material": "WPG",
+        "process": "loading_WDL",
+        "protocol": "drug_release_UV",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "value_qualifier": "over"
+        }
+      },
+      {
+        "id": "PR_WPG_release_PBS_14d",
+        "property": "cumulative_WDL_release_PBS",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical_upper_bound",
+        "material": "WPG",
+        "process": "loading_WDL",
+        "protocol": "drug_release_UV",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR_WPG_release_100uM_H2O2_21d",
+        "property": "cumulative_WDL_release_100uM_H2O2",
+        "value": 45,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "WPG",
+        "process": "loading_WDL",
+        "protocol": "drug_release_UV",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR_WPG_release_PBS_21d",
+        "property": "cumulative_WDL_release_PBS",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical_upper_bound",
+        "material": "WPG",
+        "process": "loading_WDL",
+        "protocol": "drug_release_UV",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR_rat_DHI_WPG_3mo",
+        "property": "disc_height_index_3months",
+        "value": 85,
+        "unit": "% of native",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "X-ray micro-CT DHI in rat AF defect model",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR_rat_DHI_GAE_3mo",
+        "property": "disc_height_index_3months",
+        "value": 65,
+        "unit": "% of native",
+        "value_type": "numerical",
+        "material": "GAE",
+        "test_protocol_note": "X-ray micro-CT DHI in rat AF defect model",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_rat_MRI_OD_WPG_fold",
+        "property": "T2_MRI_optical_density_fold_increase_WPG",
+        "value": 1.8,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "T2-weighted MRI optical density, rat AF defect model",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_rat_MRI_OD_WPG_vs_PG",
+        "property": "T2_MRI_optical_density_improvement_over_PG",
+        "value_range": "35-40",
+        "unit": "%",
+        "value_type": "numerical_range",
+        "material": "WPG",
+        "test_protocol_note": "T2-weighted MRI optical density, rat AF defect model",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "PR_rat_toe_modulus_WPG",
+        "property": "toe_modulus_recovery",
+        "value": 85,
+        "unit": "% of sham",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "axial compression biomechanics (Instron 2367), rat motion segments",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_rat_linear_modulus_WPG",
+        "property": "linear_modulus_recovery",
+        "value": 80,
+        "unit": "% of sham",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "axial compression biomechanics (Instron 2367), rat motion segments",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_invivo_MMP13_reduction_WPG",
+        "property": "MMP13_immunoreactivity_reduction_WPG",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR_invivo_MMP13_volume_WPG",
+        "property": "MMP13_positive_volume",
+        "value": 300,
+        "unit": "µm^3",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_invivo_Col1_fold_WPG",
+        "property": "Col1_fluorescence_volume_fold_increase_WPG",
+        "value": 2.3,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_invivo_TNFa_reduction_WPG",
+        "property": "TNF-alpha_reduction_WPG",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_invivo_IL10_fold_WPG",
+        "property": "IL-10_fold_increase_WPG",
+        "value": 2.0,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "PR_invivo_WPG_nuclear_P-p65_reduction_vsPG",
+        "property": "nuclear_P-p65_fluorescence_reduction_vs_PG",
+        "value": 45,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR_invivo_WPG_LCN2_reduction",
+        "property": "LCN2_fluorescence_reduction_WPG",
+        "value": 55,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "WPG",
+        "test_protocol_note": "immunofluorescence, rat lumbar disc",
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_ROS_boronic_ester_cleavage_release",
+        "driver": "H2O2-mediated oxidative cleavage of phenylboronic-ester (boronate–diol) crosslinks in the TSPBA–PVA network",
+        "response_property": "cumulative WDL release from WPG",
+        "direction": "increase",
+        "material_family": "ROS-responsive phenylboronic-ester/PVA hydrogels interpenetrating a covalently crosslinked GelMA–elastin network",
+        "scope_features": "Oxidative (H2O2-containing) conditions; release is dose-dependent on H2O2 concentration, whereas release under physiological PBS remains minimal; GAE scaffold provides structural support as the PT phase degrades.",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_WPG_release_1M_H2O2_5d",
+          "PR_WPG_release_100uM_H2O2_21d",
+          "PR_WPG_release_PBS_14d",
+          "PR_WPG_release_PBS_21d"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME_WDL_NFkB_p65_translocation_Lcn2",
+        "driver": "WDL inhibition of NF-κB, blocking nuclear translocation of phospho-p65 and thereby depriving the Lcn2 promoter of p65",
+        "response_property": "Lcn2 expression (mRNA and protein) and NF-κB target gene expression",
+        "direction": "decrease",
+        "material_family": "NF-κB-driven inflammatory cells (RAW264.7 macrophages, annulus fibrosus cells)",
+        "scope_features": "Holds under LPS- or H2O2-induced inflammatory/oxidative stimulation; the NF-κB inhibitor JSH-23 mimics the WDL effect; authors state that in the degenerating disc context NF-κB acts as the predominant driver of LCN2, while parallel IL-6/STAT3 and IL-17A inputs cannot be entirely excluded. p65–promoter binding was not directly assessed.",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME_NFkB_LCN2_feedback_loop",
+        "driver": "NF-κB-driven LCN2 induction combined with LCN2-mediated reactivation of NF-κB (paracrine macrophage-to-AFC amplification)",
+        "response_property": "nuclear P-p65 level and inflammatory/catabolic output",
+        "direction": "increase",
+        "material_family": "macrophage–annulus fibrosus cell crosstalk in intervertebral disc degeneration",
+        "scope_features": "Bidirectional feed-forward loop between macrophages and AFCs; broken by WDL or LCN2 inhibition, with additive effect when combined; LCN2 function is context-dependent in disc disease and the loop represents a maladaptive amplifier rather than a universally pathological factor.",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR_invivo_WPG_LCN2_reduction"
+        ],
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME_LCN2_MMP9_stabilization_ECM_degradation",
+        "driver": "LCN2 binding/stabilization of MMP9 (NGAL/MMP9 complex) preserving gelatinolytic activity, coupled to NF-κB-driven catabolic signaling",
+        "response_property": "matrix metalloproteinase activity and ECM (aggrecan/collagen) degradation",
+        "direction": "increase",
+        "material_family": "inflammatory–oxidative intervertebral disc degeneration models",
+        "scope_features": "LCN2–MMP9 proteolytic partnership reported in the literature and invoked to link inflammation to matrix breakdown; in this study the association is supported by observed reductions in MMP13 and restoration of matrix markers, and authors note in vivo neutralization/interface-blocking studies are needed to quantify the contribution.",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR_invivo_MMP13_reduction_WPG",
+          "PR_invivo_Col1_fold_WPG"
+        ],
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME_WDL_polarization_and_antioxidant",
+        "driver": "WDL dual action: NF-κB pathway inhibition (IKK/P-p65) plus direct radical scavenging and upregulation of endogenous antioxidant enzymes (SOD, GSH)",
+        "response_property": "macrophage M1/M2 polarization balance, pro-inflammatory cytokine output, and intracellular ROS level",
+        "direction": "decrease",
+        "material_family": "LPS-activated macrophages and oxidatively stressed disc cells (NPCs, AFCs)",
+        "scope_features": "Dose-dependent within the non-cytotoxic WDL range (1.5625–6.25 µg mL^-1); redox protection shown toward superoxide, hydroxyl, ABTS and DPPH radicals and intracellular H2O2-induced ROS; antioxidant protection alone was limited in the vehicle hydrogel (PG), indicating the payload drives the effect.",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME_dual_network_mechanical_reinforcement_retention",
+        "driver": "Interpenetration of the ROS-labile PT network within the covalently crosslinked GAE framework raising storage modulus and crosslink density while moderating swelling",
+        "response_property": "G′/G″ moduli, swelling ratio, and structural retention of the delivery depot under load",
+        "direction": "increase",
+        "material_family": "dual-network hydrogels combining a dynamic phenylboronic-ester/PVA network with a covalent GelMA–elastin matrix",
+        "scope_features": "Proposed to decouple mechanical stability from stimulus-responsiveness; the tighter mesh is argued to limit passive solute diffusion so that WDL release is governed mainly by ROS-mediated bond cleavage rather than nonspecific pore expansion. Structural retention under sustained multi-axial physiological loading remains to be evaluated in large-animal models.",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      }
+    ]
+  }
+}

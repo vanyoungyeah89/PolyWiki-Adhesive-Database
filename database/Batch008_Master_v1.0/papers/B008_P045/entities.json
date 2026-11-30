@@ -1,0 +1,1101 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PLGA-SCAFFOLD",
+        "name": "poly(lactic-co-glycolic acid) scaffold",
+        "material_type": "copolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PLGA-IO",
+        "name": "PLGA inverse opal scaffold (PLGA IO)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PLGA-SCAFFOLD",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PNH",
+        "name": "PAAc–PEG–NHS/gelatin hydrogel (PNH)",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-HYBRID-PATCH",
+        "name": "structural color hybrid patch",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PLGA-IO",
+            "role": "scaffold"
+          },
+          {
+            "ref": "MC-PNH",
+            "role": "wet adhesive layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-HPW",
+        "name": "hybrid patch without inverse opal structure (HPW)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PNH",
+            "role": "adhesive matrix"
+          },
+          {
+            "ref": "MC-PLGA-SCAFFOLD",
+            "role": "polymer component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-COLLOIDAL-TEMPLATE",
+        "name": "silica colloidal crystal template",
+        "material_type": "composite",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PNH-SYNTHESIS",
+        "name": "PNH photopolymerization (UV)",
+        "stage": "synthesis",
+        "material_ref": "MC-PNH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve in distilled water under magnetic stirring at 37 °C for 2 h"
+          },
+          {
+            "order": 2,
+            "operation": "expose pregel solution to UV light for 30 min to form wet adhesive PNH"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-PNH-DRYING",
+        "name": "PNH drying to dry PNH",
+        "stage": "post-treatment",
+        "material_ref": "MC-PNH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "totally dried in the hood for 24 h"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-PLGA-SOLUTION",
+        "name": "PLGA/chloroform solution preparation",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve PLGA into chloroform under magnetic stirring at 50 °C overnight to obtain 20% w/v solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-COLLOIDAL-TEMPLATE",
+        "name": "silica colloidal crystal template assembly",
+        "stage": "processing",
+        "material_ref": "MC-COLLOIDAL-TEMPLATE",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "self-assembly of SiO2 nanoparticles on glass slide with evaporation of solvent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-PLGA-INFILTRATION",
+        "name": "PLGA infiltration into colloidal crystal templates",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-PLGA-SCAFFOLD"
+          },
+          {
+            "ref": "MC-COLLOIDAL-TEMPLATE"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "perforate PLGA solution into space between two colloidal crystal templates with a distance of 100 µm"
+          },
+          {
+            "order": 2,
+            "operation": "evaporate chloroform for 5 days in the hood to solidify PLGA totally"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-SILICA-ETCH",
+        "name": "silica nanoparticle etching to form PLGA inverse opal scaffold",
+        "stage": "processing",
+        "material_ref": "MC-PLGA-IO",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "etch SiO2 nanoparticles with 4% w/v hydrofluoric acid for 2 h"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-HYBRID-PATCH-FABRICATION",
+        "name": "hybrid patch fabrication (paraffin infusion + PNH infusion)",
+        "stage": "processing",
+        "material_ref": "MC-HYBRID-PATCH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fill liquid paraffin to one side of inverse opal scaffold under vacuum to form lubricated surface"
+          },
+          {
+            "order": 2,
+            "operation": "infuse PNH pregel solution into other surface after plasma treatment"
+          },
+          {
+            "order": 3,
+            "operation": "polymerize under UV light to generate wet adhesive surface"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-PNH-IMMERSION-FLUIDS",
+        "name": "PNH immersion in biological fluids",
+        "stage": "post-treatment",
+        "material_ref": "MC-PNH",
+        "parameters": {
+          "temperature": "37 °C",
+          "time": "24 h",
+          "media": "PBS, SGF, SIF"
+        },
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse PNH into PBS, SGF, and SIF at 37 °C"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-PNH-BIODEGRADATION",
+        "name": "PNH in vitro biodegradation incubation",
+        "stage": "post-treatment",
+        "material_ref": "MC-PNH",
+        "parameters": {
+          "temperature": "37 °C",
+          "shaking": "60 rpm",
+          "media": "phosphate/citrate buffers pH 7, 5, 3 and pH 7 with collagenase"
+        },
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse freeze-dried cylindrical PNH in 15 mL buffer and incubate at 37 °C with shaking at 60 rpm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-SHEAR-LAP-ASTM-F2255",
+        "name": "lap shear test (ASTM F2255)",
+        "technique": "lap shear adhesion test",
+        "sample_spec": "rectangular porcine skin 10 mm width × 40 mm length; adhesion area 15 mm × 10 mm; PMMA stiff backing",
+        "conditions": "20 s pressing; PBS added for dry PNH",
+        "instrument": "INSTRON tensile machine (Germany)",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-PEEL-180-ASTM-F2256",
+        "name": "180-degree peel test (ASTM F2256)",
+        "technique": "180-degree peel test",
+        "sample_spec": "rectangular porcine skin 10 mm width × 40 mm length; adhesion area 10 mm × 10 mm",
+        "conditions": "pressing; interfacial toughness = 2Fmax/w",
+        "instrument": "INSTRON tensile machine (Germany)",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-TENSILE-ASTM-F2258",
+        "name": "tensile test (ASTM F2258)",
+        "technique": "tensile adhesion test",
+        "sample_spec": "square porcine skin 20 mm × 20 mm; adhesion area 20 mm × 20 mm",
+        "conditions": "tensile strength = Fmax/adhesion area",
+        "instrument": "INSTRON tensile machine (Germany)",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "swelling ratio measurement",
+        "technique": "gravimetric swelling ratio",
+        "sample_spec": "cylindrical PNH height 5 mm",
+        "conditions": "PBS, SGF, SIF at 37 °C for 1, 2, 4, 8, 16, 24, 48, 72 h; n=3",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "oscillatory rheology frequency and strain sweep",
+        "technique": "oscillatory rheology",
+        "sample_spec": "cylinder diameter 20 mm, height 2 mm, wrapped in Kimwipe paper",
+        "conditions": "frequency sweep 0.1–400 Hz at 1% strain; strain sweep at 1 Hz",
+        "instrument": "Discovery HR-1 rheometer (USA)",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM morphology imaging",
+        "technique": "scanning electron microscopy",
+        "sample_spec": "freeze-dried samples coated with 20 nm gold",
+        "instrument": "ZEISS SEM (Germany)",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-REFLECTION-SPECTRA",
+        "name": "reflection spectra measurement",
+        "technique": "fiber optic reflection spectroscopy",
+        "instrument": "Ocean Optics USB2000-FLG spectrometer",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-MECHANICAL-TENSILE-PATCH",
+        "name": "tensile test of PLGA scaffold, PLGA IO, and hybrid patch",
+        "technique": "tensile test",
+        "sample_spec": "rectangular samples length 50 mm, width 30 mm, thickness 200 µm",
+        "instrument": "mechanical testing machine",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-TENSILE-ON-SKIN",
+        "name": "tensile test on porcine skin",
+        "technique": "tensile test on adhered porcine skin",
+        "sample_spec": "rectangular PNH, HPW, and hybrid patch length 20 mm, width 10 mm, thickness 200 µm",
+        "instrument": "mechanical testing machine",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-ADHESION-TIME-PEEL",
+        "name": "180-degree peel adhesion test on wet tissues over time",
+        "technique": "180-degree peel test",
+        "sample_spec": "rectangular hybrid patch 20 mm length × 10 mm width × 200 µm thickness; tissues 40 mm × 20 mm",
+        "conditions": "immediately, 6, 12, 24, 72 h after adhering; interfacial toughness = 2Fmax/w; n=3",
+        "instrument": "mechanical testing machine",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-CONTACT-ANGLE",
+        "name": "water contact angle measurement",
+        "technique": "contact angle goniometry",
+        "sample_spec": "2 µL water drop",
+        "instrument": "JC2000D2 contact angle measuring system",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-SLIDING-ANGLE",
+        "name": "water sliding angle measurement",
+        "technique": "sliding angle measurement",
+        "sample_spec": "6 µL water drop on PLGA IO and liquid paraffin-infused PLGA IO",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-GPC",
+        "name": "gel permeation chromatography",
+        "technique": "GPC",
+        "target": "molecular weight of PNH",
+        "instrument": "Agilent PL-GPC50",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-TG",
+        "name": "thermogravimetric analysis",
+        "technique": "TGA",
+        "target": "thermal stability of PNH",
+        "instrument": "NETZSCH STA 449 F5",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "Fourier transform infrared spectroscopy",
+        "technique": "FTIR",
+        "target": "chemical functional groups of PNH",
+        "instrument": "Thermo Fisher IN 10",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cell viability assay",
+        "technique": "CCK-8 colorimetric assay",
+        "sample_spec": "3T3 cells in extracts at 10, 20, 30 mg/mL",
+        "conditions": "24, 48, 72 h; optical density at 450 nm; n=3",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "shear_strength",
+        "material": "MC-PNH",
+        "process": "PC-PNH-DRYING",
+        "protocol": "TP-SHEAR-LAP-ASTM-F2255",
+        "specimen": "dry PNH",
+        "value": 183.5,
+        "uncertainty": "± 31.6",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "shear_strength",
+        "material": "MC-PNH",
+        "protocol": "TP-SHEAR-LAP-ASTM-F2255",
+        "specimen": "PNH (wet)",
+        "value": 53.4,
+        "uncertainty": "± 14",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-PNH",
+        "process": "PC-PNH-DRYING",
+        "protocol": "TP-PEEL-180-ASTM-F2256",
+        "specimen": "dry PNH",
+        "value": 836.6,
+        "uncertainty": "± 9.8",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-PNH",
+        "protocol": "TP-PEEL-180-ASTM-F2256",
+        "specimen": "PNH (wet)",
+        "value": 290.2,
+        "uncertainty": "± 13.3",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "tensile_strength",
+        "material": "MC-PNH",
+        "process": "PC-PNH-DRYING",
+        "protocol": "TP-TENSILE-ASTM-F2258",
+        "specimen": "dry PNH",
+        "value": 62.6,
+        "uncertainty": "± 1.9",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "tensile_strength",
+        "material": "MC-PNH",
+        "protocol": "TP-TENSILE-ASTM-F2258",
+        "specimen": "PNH (wet)",
+        "value": 32.2,
+        "uncertainty": "± 2.3",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in SIF, 1 h",
+        "value": 2.5,
+        "uncertainty": "± 0.5",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in PBS, 1 h",
+        "value": 2.3,
+        "uncertainty": "± 0.2",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in SGF, 1 h",
+        "value": 2.0,
+        "uncertainty": "± 0.1",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in SIF, 72 h",
+        "value": 17.8,
+        "uncertainty": "± 1.4",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in PBS, 72 h",
+        "value": 14.1,
+        "uncertainty": "± 1.1",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "swelling_ratio",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SWELLING",
+        "specimen": "PNH in SGF, 72 h",
+        "value": 1.9,
+        "uncertainty": "± 0.02",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "property": "pore_diameter",
+        "material": "MC-PNH",
+        "protocol": "TP-SEM",
+        "specimen": "PNH before immersion",
+        "value": 5,
+        "unit": "µm",
+        "value_type": "numerical",
+        "qualifier": "≈ (author-reported approximate)",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-019",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "pore_diameter",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SEM",
+        "specimen": "PNH after immersion in SGF",
+        "value": 6,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "property": "pore_diameter",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SEM",
+        "specimen": "PNH after immersion in PBS",
+        "value": 9,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "property": "pore_diameter",
+        "material": "MC-PNH",
+        "process": "PC-PNH-IMMERSION-FLUIDS",
+        "protocol": "TP-SEM",
+        "specimen": "PNH after immersion in SIF",
+        "value": 15,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-COLLOIDAL-TEMPLATE",
+        "protocol": "TP-REFLECTION-SPECTRA",
+        "specimen": "silica colloidal crystal template (295 nm particles)",
+        "value": 640,
+        "unit": "nm",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-023",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-PLGA-IO",
+        "protocol": "TP-REFLECTION-SPECTRA",
+        "specimen": "PLGA inverse opal scaffold",
+        "value": 525,
+        "unit": "nm",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-024",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-REFLECTION-SPECTRA",
+        "specimen": "liquid paraffin infused PLGA IO after filling with paraffin",
+        "value": 620,
+        "unit": "nm",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-025",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on wet porcine skin, immediate",
+        "value": 415,
+        "uncertainty": "± 20",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on wet stomach, immediate",
+        "value": 203,
+        "uncertainty": "± 9",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on wet intestine, immediate",
+        "value": 182,
+        "uncertainty": "± 10",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on porcine skin, 72 h",
+        "value": 106,
+        "uncertainty": "± 6",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on stomach, 72 h",
+        "value": 82,
+        "uncertainty": "± 9",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "property": "interfacial_toughness",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-ADHESION-TIME-PEEL",
+        "specimen": "hybrid patch on intestine, 72 h",
+        "value": 55,
+        "uncertainty": "± 5",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "PR-AUTO-031"
+      },
+      {
+        "property": "water_contact_angle",
+        "material": "MC-PLGA-SCAFFOLD",
+        "protocol": "TP-CONTACT-ANGLE",
+        "specimen": "PLGA scaffold",
+        "value": 79,
+        "unit": "°",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "id": "PR-AUTO-032",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "water_contact_angle",
+        "material": "MC-PLGA-IO",
+        "protocol": "TP-CONTACT-ANGLE",
+        "specimen": "PLGA inverse opal scaffold",
+        "value": 92,
+        "unit": "°",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "id": "PR-AUTO-033",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "water_contact_angle",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-CONTACT-ANGLE",
+        "specimen": "liquid paraffin infused PLGA IO (hybrid patch slippery surface)",
+        "value": 86,
+        "unit": "°",
+        "value_type": "numerical",
+        "qualifier": "≈",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "id": "PR-AUTO-034",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "water_sliding_angle",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-SLIDING-ANGLE",
+        "specimen": "liquid paraffin infused PLGA IO, 6 µL water drop",
+        "value": 6,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "id": "PR-AUTO-035"
+      },
+      {
+        "property": "tensile_strength",
+        "material": "MC-PNH",
+        "protocol": "TP-TENSILE-ON-SKIN",
+        "specimen": "PNH on porcine skin",
+        "value": 206,
+        "uncertainty": "± 64",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "id": "PR-AUTO-036"
+      },
+      {
+        "property": "tensile_strain",
+        "material": "MC-PNH",
+        "protocol": "TP-TENSILE-ON-SKIN",
+        "specimen": "PNH on porcine skin",
+        "value": 7.6,
+        "uncertainty": "± 0.2",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "id": "PR-AUTO-037"
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-MECHANICAL-TENSILE-PATCH",
+        "specimen": "hybrid patch reflection spectrum before stretching (paraffin-infiltrated)",
+        "value": 628,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "id": "PR-AUTO-038"
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-HYBRID-PATCH",
+        "process": "PC-HYBRID-PATCH-FABRICATION",
+        "protocol": "TP-MECHANICAL-TENSILE-PATCH",
+        "specimen": "hybrid patch reflection spectrum after stretching (paraffin-infiltrated)",
+        "value": 530,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "id": "PR-AUTO-039"
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-PLGA-IO",
+        "protocol": "TP-MECHANICAL-TENSILE-PATCH",
+        "specimen": "hybrid patch without liquid paraffin infiltration, before stretching",
+        "value": 536,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "id": "PR-AUTO-040"
+      },
+      {
+        "property": "reflection_peak_wavelength",
+        "material": "MC-PLGA-IO",
+        "protocol": "TP-MECHANICAL-TENSILE-PATCH",
+        "specimen": "hybrid patch without liquid paraffin infiltration, after stretching",
+        "value": 475,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "id": "PR-AUTO-041"
+      },
+      {
+        "property": "molecular_weight_Mw",
+        "material": "MC-PNH",
+        "protocol": "TP-GPC",
+        "specimen": "PNH",
+        "value": 153000,
+        "unit": "g mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "id": "PR-AUTO-042"
+      },
+      {
+        "property": "molecular_weight",
+        "material": "MC-PNH",
+        "protocol": "TP-GPC",
+        "specimen": "aa–PEG–NHS monomer (measured by 1HNMR and mass spectrum)",
+        "value": 2200,
+        "unit": "g mol^-1",
+        "value_type": "numerical",
+        "qualifier": "about",
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "id": "PR-AUTO-043",
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PNH-WET-ADHESION",
+        "name": "PNH wet-tissue adhesion via interfacial water absorption plus electrostatic/H-bond and covalent NHS–amine cross-linking",
+        "driver": "Presence of carboxylic acid groups in PAAc enabling quick hydration and swelling of PNH to remove interfacial water, together with electrostatic interaction and hydrogen bonding between carboxylic acid groups and tissue surface and covalent cross-linking between NHS and amino groups on tissues",
+        "response_property": "wet tissue adhesion (shear strength, interfacial toughness, tensile strength)",
+        "direction": "up",
+        "material_family": "PAAc–PEG–NHS/gelatin hydrogel (PNH) bioadhesives",
+        "scope_features": "Applies when PNH is in contact with wet tissues under gentle pressure; requires carboxylic acid groups for hydration/water removal and NHS groups for covalent reaction with tissue amino groups",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-DRY-PNH-FASTER-WATER-REMOVAL",
+        "name": "Superior adhesive ability of dry PNH attributed to faster removal of interfacial water",
+        "driver": "Faster removal of interfacial water by dry PNH compared to wet PNH",
+        "response_property": "wet tissue adhesive ability",
+        "direction": "up",
+        "material_family": "PNH / dry PNH bioadhesive hydrogels",
+        "scope_features": "Proposed for dry PNH versus PNH on porcine skin in lap shear, 180-degree peel, and tensile tests",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-SWELLING-PH-EFFECT",
+        "name": "Fluid pH governs swelling ratio of PNH",
+        "driver": "Variation in the pH of the immersion fluids (high pH)",
+        "response_property": "swelling ratio",
+        "direction": "up",
+        "material_family": "PAAc–PEG–NHS/gelatin (PNH) hydrogels",
+        "scope_features": "Stated according to a previous study; observed for PNH in SIF, PBS, and SGF",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-SWELLING-IONIC-STRENGTH",
+        "name": "Higher ionic strength of SIF drives greater swelling of PNH than PBS",
+        "driver": "Higher ionic strength of the SIF solution",
+        "response_property": "swelling ratio",
+        "direction": "up",
+        "material_family": "PAAc–PEG–NHS/gelatin (PNH) hydrogels",
+        "scope_features": "Proposed to explain PNH swelling in SIF versus PBS",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "ME-SWELLING-PORE-SIZE",
+        "name": "Swelling ratio controls PNH pore size after fluid immersion",
+        "driver": "Degree of swelling in the immersion fluid",
+        "response_property": "pore diameter (microscopic structure)",
+        "direction": "up",
+        "material_family": "PAAc–PEG–NHS/gelatin (PNH) hydrogels",
+        "scope_features": "Proposed for PNH after 24 h immersion in SGF, PBS, and SIF",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME-FLUID-IMMERSION-LOWERS-CROSSLINKING",
+        "name": "Immersion in biological fluids lowers hydrogel cross-linking density",
+        "driver": "Immersion in biological fluids (SIF, PBS, SGF)",
+        "response_property": "cross-linking density (inferred from storage modulus G′)",
+        "direction": "down",
+        "material_family": "PAAc–PEG–NHS/gelatin (PNH) hydrogels",
+        "scope_features": "Interpreted from G′ ranking: PNH > PNH in SGF and PBS > PNH in SIF after 24 h immersion",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME-STRUCTURAL-COLOR-BLUE-SHIFT-STRETCH",
+        "name": "Stretching-induced blue shift of structural color via decreased interplanar distance",
+        "driver": "Gradual decrease in the interplanar distance of the diffracting planes during stretching of the patch",
+        "response_property": "reflection peak wavelength (structural color)",
+        "direction": "down",
+        "material_family": "inverse opal PLGA/hybrid structural color patches",
+        "scope_features": "Observed during mechanical tensile stretching of the hybrid patch adhered to porcine skin",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "ME-INVERSE-OPAL-INTEGRITY",
+        "name": "Interconnected voids of inverse opal structure enhance hybrid scaffold integrity",
+        "driver": "Presence of interconnected voids in the inverse opal structure",
+        "response_property": "tensile strength",
+        "direction": "up",
+        "material_family": "PLGA inverse opal/hybrid patch scaffolds",
+        "scope_features": "Stated for hybrid patch versus hybrid patch without inverse opal structure (HPW) tested on porcine skin",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "ME-SEM-MORPHOLOGY-CONSISTENT-MECHANICS",
+        "name": "Variation in mechanical strength after fluid immersion consistent with swelling and SEM results",
+        "driver": "Swelling-induced structural change (increased pore size) after immersion in biological fluids",
+        "response_property": "mechanical strength (yielding modulus)",
+        "direction": "down",
+        "material_family": "PAAc–PEG–NHS/gelatin (PNH) hydrogels",
+        "scope_features": "Stated for PNH before and after immersion in SIF, PBS, and SGF",
+        "mechanism_category": "author-proposed mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      }
+    ]
+  }
+}

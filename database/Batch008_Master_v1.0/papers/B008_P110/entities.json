@@ -1,0 +1,379 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-elastomer-resin",
+        "name": "custom aliphatic urethane-acrylate-based elastomer resin",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC-laromer-ua9072",
+            "role": "oligomer",
+            "amount": 92,
+            "unit": "wt%",
+            "basis": "resin formulation"
+          },
+          {
+            "ref": "MC-bpa-eo15-dma",
+            "role": "monomer",
+            "amount": 5,
+            "unit": "wt%",
+            "basis": "resin formulation"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-laromer-ua9072",
+        "name": "BASF Laromer UA 9072",
+        "material_type": "oligomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-bpa-eo15-dma",
+        "name": "bisphenol A ethoxylate dimethacrylate 15",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-resin-mixing",
+        "name": "resin mixing",
+        "stage": "synthesis",
+        "operations": [
+          "All ingredients were mixed for ≈16 h with 50 rpm using magnetic stirrer (RCT basic, IKA, Germany) until the resin was homogenous."
+        ],
+        "inputs": [
+          {
+            "ref": "MC-laromer-ua9072"
+          },
+          {
+            "ref": "MC-bpa-eo15-dma"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-elastomer-resin"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-two-photon-3d-printing",
+        "name": "two-photon-polymerization 3D printing",
+        "stage": "synthesis",
+        "operations": [
+          "computer-aided design in Solidworks and generation of stereolithography file (.stl)",
+          "file loaded into Nanoscribe software (Photonic Professional GT2)",
+          "two-photon lithography in oil mode with 63x, 1.4 NA objective",
+          "galvo scan mode, layer-by-layer printing",
+          "laser power 75%, scan speed 6 mm s-1"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-elastomer-resin"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-post-printing-washing-curing",
+        "name": "post-printing development and post-UV curing",
+        "stage": "post-treatment",
+        "operations": [
+          "immersed in PGMEA for 2 h to dissolve uncured resin",
+          "placed 5 min in fresh PGMEA",
+          "placed in isopropanol for 3 min to terminate dissolving",
+          "transferred into fresh IPA, post-UV curing 3 min with external UV-curing system (Omnicure Series 2000)",
+          "dried using critical point dryer (Leica EM CPD300)"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-contact-angle",
+        "name": "sessile drop dynamic contact angle measurement",
+        "technique": "sessile drop contact angle",
+        "instrument": "Drop Shape Analyzer DSA100, Krüss GmbH, Hamburg, Germany",
+        "conditions": "room conditions, 23 °C, 30% humidity; droplet volume ≈2–5 µL; dosing/aspiration speed ≈0.2 µL s-1; advancing and receding contact angles measured at least 10 times per liquid",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "TP-full-immersion",
+        "name": "full immersion and side-surface liquid repellency test",
+        "technique": "controlled syringe-pump liquid application to pool",
+        "instrument": "programmable syringe pump Legato 210p, KD Scientific, USA; 20 mL plastic syringe",
+        "conditions": "liquid applied at constant 1 mL min-1; full immersion until 5 mm liquid height; side-only test with flat untreated glass on patch; 23 °C, 30% humidity",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "TP-confocal-microscopy",
+        "name": "confocal optical microscopy imaging",
+        "technique": "fluorescence and confocal optical microscopy",
+        "instrument": "Leica DMi8 fluorescence inverted microscope; Leica SP8 single-point scanning confocal microscope with 20x/0.4 objective",
+        "conditions": "Rhodamine B fluorescent dye 0.001 mg mL-1 in dH2O; water filled at 1 mL min-1; imaging immediately after immersion; 3D reconstruction of z-stack planes using LAS X software; 23 °C, 30% humidity",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-adhesion-measurement",
+        "name": "custom uniaxial adhesion measurement",
+        "technique": "uniaxial adhesion force measurement with piezo stage and load cell",
+        "instrument": "computer-controlled high precision piezo stage (LPS-65 2\", Physik Instrumente) with 5 nm resolution; sensitive load cell (GSO-25, Transducer Techniques); signal conditioner TMO-2; data acquisition board USB-6001, National Instruments; LabVIEW control; video camera Grasshopper3 attached to inverted optical microscope Axio Observer A1",
+        "conditions": "glass hemisphere probe diameter 10 mm; approaching/retraction 25 µm s-1 and relaxation 10 s for springtail-gecko; 5 µm s-1 approaching/retraction and relaxation 10 s for octopus-gecko and gecko; preload 6 mN (springtail-gecko) and 0.2-10 mN (octopus-gecko); wet tests with 5 µL DI-water droplet; at least five repeats per data point; 23 °C, 30% humidity",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-tensile-iso527",
+        "name": "tensile testing of cured resin",
+        "technique": "universal tensile testing",
+        "instrument": "universal tensile testing machine, model 5942, INSTRON, Norwood, MA, USA",
+        "conditions": "according to ISO-527-2-type-5b standard",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-post-printing-washing-curing",
+        "protocol": "TP-tensile-iso527",
+        "property": "youngs_modulus",
+        "value": 17.1,
+        "unit": "MPa",
+        "uncertainty": "± 2.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-post-printing-washing-curing",
+        "protocol": "TP-tensile-iso527",
+        "property": "elongation_at_break",
+        "value": 126.3,
+        "unit": "%",
+        "uncertainty": "± 19.4",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-post-printing-washing-curing",
+        "protocol": "TP-contact-angle",
+        "property": "surface_energy",
+        "value": 40.4,
+        "unit": "mN m−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-two-photon-3d-printing",
+        "protocol": "TP-adhesion-measurement",
+        "property": "dry_adhesion_force",
+        "value": 14.3,
+        "unit": "mN",
+        "uncertainty": "± 0.5",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-two-photon-3d-printing",
+        "protocol": "TP-adhesion-measurement",
+        "property": "dry_adhesion_strength",
+        "value": 115,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-two-photon-3d-printing",
+        "protocol": "TP-adhesion-measurement",
+        "property": "contact_area",
+        "value": 0.124,
+        "unit": "mm2",
+        "uncertainty": "± 0.015",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-elastomer-resin",
+        "process": "PC-two-photon-3d-printing",
+        "protocol": "TP-adhesion-measurement",
+        "property": "contact_radius",
+        "value": 200,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-AUTO-007",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-side-liquid-repellency-side-double-reentrant",
+        "name": "side double re-entrant boundary fibers provide side-surface liquid repellency",
+        "driver": "horizontal side double re-entrant branches with small continuous walls on the outer boundary fibers of the array, which reduce the liquid-fiber contact area dramatically",
+        "response_property": "side_surface_liquid_repellency",
+        "direction": "increase",
+        "material_family": "elastomeric double re-entrant microfiber arrays fabricated by two-photon-polymerization 3D printing",
+        "scope_features": "applies to the outer boundary fibers bearing side double re-entrant branches with continuous walls beneath them; continuous sidewalls instead suffer pinning and receding angle converging to zero",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "ME-continuous-walls-liquid-confinement",
+        "name": "continuous walls below side double re-entrant branches prevent liquid penetrating the patch",
+        "driver": "small continuous walls below the side double re-entrant branches of boundary structures keeping liquid outside the patch",
+        "response_property": "liquid_penetration_into_patch",
+        "direction": "decrease",
+        "material_family": "elastomeric springtail-gecko-inspired microfiber arrays",
+        "scope_features": "absence of these small continuous walls causes liquid to proceed on the glass and penetrate inside the patch area",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "ME-side-repellency-maintains-dry-contact-hydrophobic-probe",
+        "name": "side liquid repellency enables dry contact for hydrophobic probe in wet conditions",
+        "driver": "side liquid-repellent structures pushing the droplet aside so that the hydrophobic probe displaces the liquid before contacting fiber tips",
+        "response_property": "wet_adhesion_force",
+        "direction": "non_monotonic",
+        "material_family": "elastomeric springtail-gecko-inspired side liquid-repellent fibrillar adhesives",
+        "scope_features": "holds for hydrophobic probes where the droplet stays in the Cassie regime and is pushed out; hydrophilic probes retain a liquid layer and show lower adhesion",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "ME-liquid-layer-reduces-hydrophilic-wet-adhesion",
+        "name": "interfacial liquid layer lowers wet adhesion for hydrophilic probe",
+        "driver": "residual liquid layer trapped between the fiber tips and the highly wettable hydrophilic probe, since the droplet cannot be pushed away completely during preloading",
+        "response_property": "wet_adhesion_force",
+        "direction": "decrease",
+        "material_family": "elastomeric springtail-gecko-inspired fibrillar adhesives",
+        "scope_features": "specific to hydrophilic contact probes / highly wettable countersurfaces in wet conditions",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "ME-octopus-suction-capillary-wet-adhesion",
+        "name": "octopus-inspired dome protuberances enhance wet adhesion via capillary-induced cohesive liquid force",
+        "driver": "internal dome-like protuberance structure causing residual liquid in the chamber to be pulled up to both sides by capillary force induced by deformation under vertical preload, generating cohesive force among liquid molecules",
+        "response_property": "underwater_adhesion_force",
+        "direction": "increase",
+        "material_family": "elastomeric octopus-gecko-inspired hybrid fibrillar adhesives",
+        "scope_features": "requires applied vertical preload; effect grows with increasing preload; specific to wet/immersed conditions",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "ME-vdw-reduction-underwater-gecko",
+        "name": "interfacial liquid layer reduces van der Waals adhesion underwater",
+        "driver": "interfacial liquid layer between the glass probe and the microfiber tip surfaces in immersed conditions, significantly reducing van der Waals forces",
+        "response_property": "underwater_adhesion_force",
+        "direction": "decrease",
+        "material_family": "gecko-inspired elastomeric microfiber adhesives",
+        "scope_features": "applies in liquid-immersed conditions on smooth surfaces",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "ME-suction-effect-rough-skin",
+        "name": "octopus suction effect improves adhesion on rough skin",
+        "driver": "suction effect of octopus-inspired patterns providing high suction force on rough skin surfaces, whereas gecko-inspired tips lose tip-surface contact area on rough surfaces",
+        "response_property": "adhesion_on_skin_replica",
+        "direction": "increase",
+        "material_family": "elastomeric octopus-gecko-inspired hybrid structured patches",
+        "scope_features": "applies to soft rough biological-like skin surfaces in dry and wet conditions",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "ME-elastomer-properties-enable-structural-adhesion",
+        "name": "low modulus, high elongation and high surface energy of the elastomer enable high adhesive performance",
+        "driver": "low Young's modulus, high elongation, and high surface energy of the custom aliphatic urethane-acrylate-based elastomer",
+        "response_property": "adhesive_performance_of_complex_structural_adhesives",
+        "direction": "increase",
+        "material_family": "elastomeric structural adhesives fabricated from custom aliphatic urethane-acrylate resin",
+        "scope_features": "stated as essential for these complex structural adhesives to have high performance; author interpretation, not an isolated controlled test",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "ME-reproducible-adhesion-mechanical-flexibility",
+        "name": "mechanical flexibility of printed elastomer supports repeated loading",
+        "driver": "mechanical flexibility of the printed elastomer material making it robust to preload",
+        "response_property": "adhesion_repeatability",
+        "direction": "increase",
+        "material_family": "printed elastomeric octopus-gecko-inspired hybrid adhesive structures",
+        "scope_features": "reported for repeated attachment-detachment in both dry and underwater conditions; author interpretation of the printed material's robustness",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ]
+  }
+}

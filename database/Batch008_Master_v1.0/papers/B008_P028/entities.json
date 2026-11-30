@@ -1,0 +1,768 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "UIHA",
+        "name": "UIHA",
+        "material_type": "crosslinked",
+        "description": "Underwater and in situ applicable hydrophobic adhesive composed of polydimethylsiloxane, entangled macromolecular silicone fluid, and a reactive silane.",
+        "components": [
+          {
+            "ref": "PDMS-Ecoflex-00-35",
+            "role": "matrix_precursor",
+            "amount": 75,
+            "unit": "wt%",
+            "basis": "weight ratio of PDMS precursor to silicone fluid (75:25) reported in the abstract and text"
+          },
+          {
+            "ref": "silicone-500k",
+            "role": "entangled_macromolecular_fluid",
+            "amount": 25,
+            "unit": "wt%",
+            "basis": "weight ratio of silicone fluid to PDMS precursor (25:75) reported in the caption of Fig. 2B"
+          },
+          {
+            "ref": "VTMS",
+            "role": "reactive_silane",
+            "amount": 0.1,
+            "unit": "wt%",
+            "basis": "weight ratio of silane to the sum of E35A and E35B, as stated in Preparation of UIHA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "PDMS-Ecoflex-00-35",
+        "name": "Ecoflex 00-35 PDMS precursor",
+        "material_type": "polymer_precursor",
+        "description": "AB components curable PDMS, platinum catalyzed.",
+        "components": [
+          {
+            "ref": "PDMS",
+            "role": "polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "silicone-500k",
+        "name": "silicone 500,000cs",
+        "material_type": "polymer_fluid",
+        "description": "Silicone fluid with viscosity 500,000 cs and weight average molecular weight ~260 kDa.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "VTMS",
+        "name": "vinyltrimethylsilane",
+        "material_type": "small_molecule",
+        "description": "Reactive silane used as coupling agent.",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PDMS",
+        "name": "polydimethylsiloxane",
+        "material_type": "polymer",
+        "description": "Polydimethylsiloxane network formed by hydrosilylation.",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "UIHA-preparation",
+        "name": "Preparation of UIHA",
+        "stage": "synthesis",
+        "description": "Mixing of PDMS precursor, silicone fluid, and VTMS in an ice bath, followed by centrifugation to remove bubbles, yielding a crosslinkable adhesive mixture with 0.1 wt% silane.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix VTMS and E35B to obtain a 5 wt% silane mixture"
+          },
+          {
+            "order": 2,
+            "operation": "weigh E35A, silicone 500k, the 5 wt% silane mixture, and E35B into a microtube"
+          },
+          {
+            "order": 3,
+            "operation": "mix with a thin rod in an ice bath"
+          },
+          {
+            "order": 4,
+            "operation": "centrifuge at 5000 rpm for 15 s to remove bubbles"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "PDMS-Ecoflex-00-35",
+            "role": "precursor"
+          },
+          {
+            "ref": "silicone-500k",
+            "role": "entangled fluid"
+          },
+          {
+            "ref": "VTMS",
+            "role": "coupling agent"
+          }
+        ],
+        "products": [
+          {
+            "ref": "UIHA",
+            "role": "uncured adhesive mixture"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "UIHA-gelation-37C",
+        "name": "UIHA gelation at 37°C",
+        "stage": "synthesis",
+        "description": "Cross-linking of the PDMS network via hydrosilylation and hydrolysis/condensation of VTMS to form a gel, typically at 37°C.",
+        "operations": [
+          {
+            "operation": "incubate at 37°C for 3 min to form a gel"
+          }
+        ],
+        "temperature": 37,
+        "temperature_unit": "°C",
+        "duration": 3,
+        "duration_unit": "min",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "rheology-time-sweep",
+        "name": "Rheological time sweep",
+        "description": "Oscillatory time sweep at constant shear rate 10 rad/s and strain 0.5% under various temperatures from 10° to 50°C.",
+        "instrument": "TA Instruments rheometer (Discovery Hybrid HR-1) equipped with a stainless steel cone plate (2° angle, 20-mm diameter) or flat plate (8-mm diameter)",
+        "parameters": {
+          "shear_rate": "10 rad/s",
+          "strain": "0.5%",
+          "temperature_range": "10-50°C"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "lap-shear-adhesion",
+        "name": "Lap shear adhesion test",
+        "description": "Lap shear adhesion test using an Instron universal tester with a 1 kN load cell on various substrates.",
+        "instrument": "Instron universal tester (Instron 5965) with 1 kN load cell",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "interfacial-fracture-toughness",
+        "name": "Interfacial fracture toughness (adhesion energy) measurement",
+        "description": "180° peeling test using an Instron universal tester with a 1000 N load cell at a constant peeling rate of 50 mm/min.",
+        "instrument": "Instron universal tester with 1000 N load cell",
+        "parameters": {
+          "peeling_rate": "50 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "burst-pressure",
+        "name": "Burst pressure measurement",
+        "description": "Ex vivo burst pressure test on porcine skin using a custom-made pressure chamber with a digital manometer and syringe pump; PBS pumped at 0.75 ml/min.",
+        "instrument": "Custom-made pressure chamber equipped with a digital manometer and a syringe pump",
+        "parameters": {
+          "pump_rate": "0.75 ml/min"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "NMR",
+        "name": "1H NMR characterization",
+        "description": "1H NMR on a Bruker Avance 300 spectrometer, samples dissolved in CDCl3 at ~10 mg/ml.",
+        "instrument": "Bruker Avance 300 spectrometer",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "FTIR-ATR",
+        "name": "FTIR-ATR characterization",
+        "description": "FTIR-ATR on a Thermo Scientific Nicolet iS-10 spectrometer, resolution 4 cm^-1, 4 scans.",
+        "instrument": "Thermo Scientific Nicolet iS-10 FTIR spectrometer equipped with an attenuated total reflection (ATR) accessory",
+        "parameters": {
+          "scans": 4
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "SEM",
+        "name": "SEM characterization",
+        "description": "SEM using FEI Nova NanoSEM 450 at 15 V for gel morphology; ZEISS crossbeam 340-47-76 at 10-20 kV for tissue-adhesive interface.",
+        "instrument": "FEI Nova NanoSEM 450 and ZEISS crossbeam 340-47-76",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-UIHA-lap-shear-glass-15min",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "lap-shear-adhesion",
+        "property": "lap_shear_adhesion_strength",
+        "value": 164.8,
+        "unit": "kPa",
+        "uncertainty": "± 20.4",
+        "value_type": "numerical",
+        "specimen": "glass substrate, cured 15 min at 25°C",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR-UIHA-lap-shear-glass-2d-underwater",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "lap-shear-adhesion",
+        "property": "lap_shear_adhesion_strength",
+        "value": 216,
+        "unit": "kPa",
+        "uncertainty": "± 33.8",
+        "value_type": "numerical",
+        "specimen": "glass substrate, soaked in water for 2 days",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-UIHA-lap-shear-skin-instant",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "lap-shear-adhesion",
+        "property": "lap_shear_adhesion_strength",
+        "value": 25.4,
+        "unit": "kPa",
+        "uncertainty": "± 2.7",
+        "value_type": "numerical",
+        "specimen": "porcine skin substrate, instant adhesion (as prepared)",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-UIHA-lap-shear-skin-instant-silane",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "lap-shear-adhesion",
+        "property": "lap_shear_adhesion_strength",
+        "value": 34.0,
+        "unit": "kPa",
+        "uncertainty": "± 2.3",
+        "value_type": "numerical",
+        "specimen": "porcine skin substrate, instant adhesion (as prepared), with silane coupling agents",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR-UIHA-lap-shear-skin-2d-underwater",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "lap-shear-adhesion",
+        "property": "lap_shear_adhesion_strength",
+        "value": 89.1,
+        "unit": "kPa",
+        "uncertainty": "± 7.4",
+        "value_type": "numerical",
+        "specimen": "porcine skin substrate, after 2 days underwater",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-UIHA-interfacial-toughness-glass-2d",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "interfacial-fracture-toughness",
+        "property": "interfacial_fracture_toughness",
+        "value": 848,
+        "unit": "J/m^2",
+        "uncertainty": "± 122",
+        "value_type": "numerical",
+        "specimen": "glass substrate, after underwater exposure for 2 days",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-UIHA-interfacial-toughness-skin-0d",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "interfacial-fracture-toughness",
+        "property": "interfacial_fracture_toughness",
+        "value": 46.6,
+        "unit": "J/m^2",
+        "uncertainty": "± 14.4",
+        "value_type": "numerical",
+        "specimen": "porcine skin substrate, as prepared",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-UIHA-interfacial-toughness-skin-2d",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "interfacial-fracture-toughness",
+        "property": "interfacial_fracture_toughness",
+        "value": 115.2,
+        "unit": "J/m^2",
+        "uncertainty": "± 13.8",
+        "value_type": "numerical",
+        "specimen": "porcine skin substrate, after underwater exposure for 2 days",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-UIHA-burst-pressure-ambient",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "burst-pressure",
+        "property": "burst_pressure",
+        "value": 120.6,
+        "unit": "kPa",
+        "uncertainty": "± 9.36",
+        "value_type": "numerical",
+        "specimen": "porcine skin with 2-mm puncture, cured at 37°C 30 min, tested at ambient condition",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-UIHA-burst-pressure-24h-underwater",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "burst-pressure",
+        "property": "burst_pressure",
+        "value": 136.8,
+        "unit": "kPa",
+        "uncertainty": "± 4.08",
+        "value_type": "numerical",
+        "specimen": "porcine skin with 2-mm puncture, after 24 hours underwater",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-fibrin-burst-pressure-ambient",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "burst-pressure",
+        "property": "burst_pressure",
+        "value": 11.27,
+        "unit": "kPa",
+        "uncertainty": "± 3.79",
+        "value_type": "numerical",
+        "specimen": "fibrin glue control on porcine skin with 2-mm puncture, ambient condition",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-fibrin-burst-pressure-24h-underwater",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "burst-pressure",
+        "property": "burst_pressure",
+        "value": 10.57,
+        "unit": "kPa",
+        "uncertainty": "± 1.59",
+        "value_type": "numerical",
+        "specimen": "fibrin glue control on porcine skin with 2-mm puncture, underwater for 24 hours",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-UIHA-gelation-time-10C",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "rheology-time-sweep",
+        "property": "gelation_time",
+        "value": 30,
+        "unit": "min",
+        "value_type": "numerical",
+        "qualifier": "over 30 min",
+        "specimen": "UIHA at 10°C",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-UIHA-gelation-time-25C",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "rheology-time-sweep",
+        "property": "gelation_time",
+        "value": 7,
+        "unit": "min",
+        "value_type": "numerical",
+        "specimen": "UIHA at 25°C",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-UIHA-gelation-time-37C",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "rheology-time-sweep",
+        "property": "gelation_time",
+        "value": 2,
+        "unit": "min",
+        "value_type": "numerical",
+        "specimen": "UIHA at 37°C",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-UIHA-gelation-time-50C",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "rheology-time-sweep",
+        "property": "gelation_time",
+        "value": 0.4,
+        "unit": "min",
+        "value_type": "numerical",
+        "specimen": "UIHA at 50°C",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-UIHA-critical-gelation-concentration-silicone500k",
+        "material": "UIHA",
+        "process": "UIHA-preparation",
+        "protocol": "rheology-time-sweep",
+        "property": "critical_gelation_concentration",
+        "value": 25,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "specimen": "PDMS precursor/silicone 500k mixture",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-gel-storage-modulus-increase-underwater-2d",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "rheology-time-sweep",
+        "property": "storage_modulus_change",
+        "value": 27,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "increase after soaking underwater up to 2 days",
+        "specimen": "UIHA gel",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-UIHA-gel-volume-shrink-after-extraction",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "SEM",
+        "property": "gel_volume_change_after_silicone_extraction",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "shrinkage after silicone fluid extracted by sonication in hexane",
+        "specimen": "UIHA gel",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "id": "PR-normal-stress-silicone500k-25wt",
+        "material": "silicone-500k",
+        "process": "UIHA-preparation",
+        "protocol": "rheology-time-sweep",
+        "property": "normal_stress",
+        "value": 1000,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen": "25 wt% silicone 500k in PDMS precursor, stainless steel plate",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-normal-stress-silicone500k-50wt",
+        "material": "silicone-500k",
+        "process": "UIHA-preparation",
+        "protocol": "rheology-time-sweep",
+        "property": "normal_stress",
+        "value": 3000,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen": "50 wt% silicone 500k in PDMS precursor, stainless steel plate",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-UIHA-carotid-patency-3d",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "burst-pressure",
+        "property": "arterial_patency",
+        "value": 100,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "rat carotid artery sealed with UIHA, micro-CTA at day 3 (n = 8)",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-UIHA-adhesive-thickness-ultrasound",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "burst-pressure",
+        "property": "adhesive_layer_thickness",
+        "value": 0.386,
+        "unit": "mm",
+        "value_type": "numerical",
+        "specimen": "UIHA adhered to rat carotid arterial wall, ultrasound at day 3",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-UIHA-fibrous-capsule-thickness-8w",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "burst-pressure",
+        "property": "fibrous_capsule_thickness",
+        "value": 50,
+        "unit": "μm",
+        "value_type": "numerical",
+        "specimen": "rat carotid artery sealed with UIHA, H&E at 8 weeks",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-blood-flow-velocity-UIHA-sealed",
+        "material": "UIHA",
+        "process": "UIHA-gelation-37C",
+        "protocol": "burst-pressure",
+        "property": "blood_flow_velocity",
+        "value": 62.72,
+        "unit": "cm/s",
+        "uncertainty": "± 6.99",
+        "value_type": "numerical",
+        "specimen": "porcine femoral artery sealed with UIHA, Doppler",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-UIHA-water-displacement",
+        "name": "Hydrophobic exclusion displaces interfacial boundary water",
+        "driver": "Low surface energy and high mobility of the entangled hydrophobic macromolecular fluid (PDMS precursor and silicone fluid)",
+        "response_property": "underwater adhesion / interfacial contact",
+        "direction": "increase",
+        "material_family": "hydrophobic silicone fluid/PDMS underwater bioadhesives",
+        "scope_features": "Requires entangling macromolecular silicone component to suppress capillary breakup; applies to water-immiscible hydrophobic liquids injected into water",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-UIHA-entanglement-prevents-capillary-breakup",
+        "name": "Chain entanglement prevents underwater capillary breakup",
+        "driver": "Dynamic entanglements of high-molecular-weight silicone fluid providing high viscosity",
+        "response_property": "continuity of hydrophobic fluid / prevention of capillary breakup",
+        "direction": "increase",
+        "material_family": "silicone fluid/PDMS gels",
+        "scope_features": "Capillary thinning is more gradual in viscoelastic fluids; gelation shows chain length dependence with critical entanglement molecular weight",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-UIHA-critical-gelation-concentration-silicone500k"
+        ],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-UIHA-primary-secondary-network-self-healing",
+        "name": "Primary covalent network plus secondary dynamic entangled network enables self-healing",
+        "driver": "PDMS covalent cross-linked primary elastic network combined with chain entanglement of free silicone macromolecules forming a weak, recoverable secondary network",
+        "response_property": "self_healing",
+        "direction": "increase",
+        "material_family": "entangled silicone fluid/PDMS gels",
+        "scope_features": "Self-healing when PDMS precursor weight fraction is between 25 and 35 wt%; becomes nonrecoverable at 40 wt% as increased cross-link density restrains entangled silicone fluid mobility; short-chain silicone 200 shows no self-healing",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-gel-storage-modulus-increase-underwater-2d"
+        ],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-UIHA-silane-covalent-interface-bonding",
+        "name": "Silane hydrolysis forms covalent bonds with substrate hydroxyl groups enhancing underwater adhesion",
+        "driver": "Hydrolysis of silane groups and covalent bridging to hydroxyl groups on substrate",
+        "response_property": "lap_shear_adhesion_strength",
+        "direction": "increase",
+        "material_family": "silane-containing hydrophobic silicone adhesives",
+        "scope_features": "More effective on glass with abundant hydroxyl groups than on porcine skin where bridging bonds form more slowly; adhesion increases with underwater exposure time",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-UIHA-lap-shear-glass-15min",
+          "PR-UIHA-lap-shear-glass-2d-underwater",
+          "PR-UIHA-lap-shear-skin-instant-silane",
+          "PR-UIHA-lap-shear-skin-2d-underwater"
+        ],
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-UIHA-temperature-dependent-hydrosilylation-gelation",
+        "name": "Temperature-dependent hydrosilylation accelerates gelation",
+        "driver": "Temperature dependence of the platinum-catalyzed hydrosilylation reaction rate",
+        "response_property": "gelation_time",
+        "direction": "decrease",
+        "material_family": "PDMS-based hydrophobic adhesives",
+        "scope_features": "Gelation faster at higher temperature; components can be stored at low temperature and cross-linked rapidly at physiological 37°C",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-UIHA-gelation-time-10C",
+          "PR-UIHA-gelation-time-25C",
+          "PR-UIHA-gelation-time-37C",
+          "PR-UIHA-gelation-time-50C"
+        ],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-UIHA-silane-competes-with-crosslinking",
+        "name": "Silane competes with PDMS cross-linking retarding gelation and lowering modulus",
+        "driver": "Hydrosilylation reaction of silane competing with PDMS cross-linking and substitution of cross-link points by conjugation with silane",
+        "response_property": "gelation_time / gel_modulus",
+        "direction": "non_monotonic",
+        "material_family": "silane-containing PDMS adhesives",
+        "scope_features": "Silane retards gelation time and decreases gel modulus; at 0.5 wt% silane the gel modulus decreased considerably and cross-linking between silane groups took longer",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-UIHA-critical-gelation-concentration-silicone500k"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-UIHA-steric-effect-delays-gelation",
+        "name": "Steric effect of long-chain silicone fluid delays gel point",
+        "driver": "Steric effect and long-chain architecture of silicone 500k hindering cross-linked network formation",
+        "response_property": "gel_point_time / critical_gelation_concentration",
+        "direction": "increase",
+        "material_family": "silicone fluid/PDMS gels",
+        "scope_features": "Long-chain architecture hinders network formation; critical gelation concentration 25 wt% for silicone 500k versus 12 wt% for silicone 200",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-UIHA-critical-gelation-concentration-silicone500k"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-UIHA-continuous-silane-crosslinking-underwater",
+        "name": "Continuous internal silane cross-linking develops elastic network over time",
+        "driver": "Continuous cross-linking of silane groups inside UIHA due to mobility of flexible chains",
+        "response_property": "storage_modulus",
+        "direction": "increase",
+        "material_family": "silane-containing hydrophobic silicone gels",
+        "scope_features": "Occurs even though water molecules are displaced; attributed to slow internal cross-linking and development of elastic network over time",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-gel-storage-modulus-increase-underwater-2d"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-UIHA-viscoelastic-momentum-water-repulsion",
+        "name": "Viscoelastic momentum repels surface water layer enabling close contact",
+        "driver": "Viscoelastic nature of entangled fluid; momentum not dissipated instantly applying pressure on substrate",
+        "response_property": "interfacial_contact / adhesion",
+        "direction": "increase",
+        "material_family": "entangled silicone fluid/PDMS adhesives",
+        "scope_features": "Applies when adhesive is ejected and contacts substrate underwater; highly entangled fluid shows typical viscoelastic behavior with normal stress increasing with silicone content",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-UIHA-mechanical-interlocking",
+        "name": "Mechanical interlocking with irregular substrate surface contributes to adhesion",
+        "driver": "Diffusion of fluid on substrate followed by cross-linking, forming hydrophobic interaction and interfacial interlocking with irregular substrate surface",
+        "response_property": "adhesion",
+        "direction": "increase",
+        "material_family": "hydrophobic silicone adhesives",
+        "scope_features": "Attributed to hydrophobic interaction and interfacial interlocking with irregular substrate surface in phase II of adhesion",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      }
+    ]
+  }
+}

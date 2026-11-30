@@ -1,0 +1,1091 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PEGOH-8ARM",
+        "name": "poly(ethylene glycol)-hydroxyl, 8-arm, 10 kg/mol",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MON-ETHYLENE-OXIDE",
+            "role": "repeat_unit"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MON-ETHYLENE-OXIDE",
+        "name": "ethylene oxide repeat unit of PEG backbone",
+        "material_type": "monomer",
+        "notes": "Reported only as the PEG repeating-unit molar mass (44 g/mol); no structure drawn or inferred.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PEGALPHA-MA",
+        "name": "poly(ethylene glycol)-α methacrylate (PEGαMA)",
+        "material_type": "macromonomer",
+        "components": [
+          {
+            "ref": "MC-PEGOH-8ARM",
+            "role": "precursor_backbone"
+          },
+          {
+            "ref": "MON-EBRMA",
+            "role": "functionalization_reagent",
+            "basis": "molar_excess",
+            "amount": 6.5,
+            "unit": "mol/mol -OH"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MON-EBRMA",
+        "name": "ethyl 2-(bromomethyl)acrylate (EBrMA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-HUMAN-DECM",
+        "name": "human decellularized extracellular matrix (HumaMatrix)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-THIOLATED-DECM",
+        "name": "thiolated human dECM",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC-HUMAN-DECM",
+            "role": "base_material"
+          },
+          {
+            "ref": "REAGENT-TRAUTS",
+            "role": "thiolation_reagent",
+            "basis": "molar_excess",
+            "amount": 75,
+            "unit": "mol/mol amine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "REAGENT-TRAUTS",
+        "name": "2-iminothiolane hydrochloride (Traut's reagent)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "name": "hybrid-hydrogel of PEGαMA crosslinked with thiolated human dECM and DTT",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PEGALPHA-MA",
+            "role": "polymer_backbone",
+            "amount": 15,
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC-THIOLATED-DECM",
+            "role": "crosslinker",
+            "amount": 10,
+            "unit": "%",
+            "basis": "dECM/DTT crosslinker ratio"
+          },
+          {
+            "ref": "REAGENT-DTT",
+            "role": "crosslinker",
+            "amount": 90,
+            "unit": "%",
+            "basis": "dECM/DTT crosslinker ratio"
+          },
+          {
+            "ref": "REAGENT-CGRGDS",
+            "role": "cell_adhesive_peptide",
+            "amount": 2,
+            "unit": "mM"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "REAGENT-DTT",
+        "name": "dithiothreitol (DTT)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "REAGENT-CGRGDS",
+        "name": "CGRGDS cell-adhesive peptide",
+        "material_type": "peptide",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "name": "fully synthetic PEGαMA hydrogel crosslinked with DTT",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PEGALPHA-MA",
+            "role": "polymer_backbone",
+            "amount": 15,
+            "unit": "wt%"
+          },
+          {
+            "ref": "REAGENT-DTT",
+            "role": "crosslinker",
+            "amount": 100,
+            "unit": "%",
+            "basis": "crosslinker fraction (100% DTT)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PEGALPHA-MA-SYNTHESIS",
+        "name": "PEGαMA synthesis by reaction of PEG-OH with EBrMA under NaH",
+        "process_stage": "synthesis",
+        "description": "PEG-OH (5 g, 0.004 mol -OH) dissolved in 80 mL anhydrous THF; NaH (0.38 g, 0.015 mol, 3.75 molar excess) added, stirred 30 min RT; EBrMA (3.68 mL, 0.026 mol, 6.5 molar excess) added dropwise; protected from light, stirred 48 h at room temperature; quenched with 1 N acetic acid; filtered through celite 545; concentrated; precipitated with diethyl ether at 4 °C; dialyzed (1 kDa MWCO) and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-PEGOH-8ARM"
+          },
+          {
+            "ref": "MON-EBRMA",
+            "amount": 6.5,
+            "unit": "mol/mol -OH"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PEGALPHA-MA"
+          }
+        ],
+        "operations": [
+          "dissolution in anhydrous THF",
+          "NaH addition and 30 min stirring at RT",
+          "dropwise EBrMA addition",
+          "48 h stirring at RT protected from light",
+          "quench with 1 N acetic acid",
+          "filtration through celite 545",
+          "concentration under reduced pressure",
+          "precipitation in diethyl ether at 4 °C",
+          "dialysis (1 kDa MWCO)",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "48 h",
+        "form": "white solid powder",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "REAGENT-NAH",
+        "name": "sodium hydride (NaH)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "SOLVENT-THF",
+        "name": "anhydrous tetrahydrofuran (THF)",
+        "material_type": "solvent",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-DECM-THIOLATION",
+        "name": "thiolation of human dECM with Traut's reagent",
+        "process_stage": "synthesis",
+        "description": "Free primary amines on human dECM converted to thiols by reaction with Traut's reagent in PBS (pH 7.4) with 3 mM EDTA for 1 h at room temperature; Traut's reagent molar excess screened (5-100); purified by dialysis (100-500 Da MWCO) against deionized water and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-HUMAN-DECM"
+          },
+          {
+            "ref": "REAGENT-TRAUTS",
+            "amount": 75,
+            "unit": "mol/mol amine"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "ninhydrin assay of amine content",
+          "reaction with Traut's reagent in PBS pH 7.4 with 3 mM EDTA for 1 h at RT",
+          "dialysis (100-500 Da MWCO) against deionized water",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "1 h",
+        "form": "solid powder",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "REAGENT-EDTA",
+        "name": "ethylenediaminetetraacetic acid (EDTA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-TCEP-REDUCTION-THIOLATED-DECM",
+        "name": "TCEP reduction of thiolated human dECM prior to hydrogel fabrication",
+        "process_stage": "synthesis",
+        "description": "Thiolated human dECM (0.012 mg/µL) dissolved in 250 mM TCEP and incubated 1 h at a 20 molar excess to thiol concentration.",
+        "inputs": [
+          {
+            "ref": "MC-THIOLATED-DECM",
+            "amount": 0.012,
+            "unit": "mg/µL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "dissolution in 250 mM TCEP",
+          "1 h incubation"
+        ],
+        "duration": "1 h",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "REAGENT-TCEP",
+        "name": "tris(2-carboxyethyl)phosphine (TCEP)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "name": "soft hybrid-hydrogel formation by off-stoichiometry thiol-ene Michael addition",
+        "process_stage": "synthesis",
+        "description": "Precursor solution of PEGαMA (0.4 mg/µL), 250 mM DTT, thiolated dECM and 75 mM CGRGDS in 0.3 M pH 8 HEPES combined; 40 µL drops placed between hydrophobic glass slides covered with parafilm and kept 30 min at 37 °C to polymerize; base-catalyzed Michael addition between free thiols and α-methacrylates at 3:8 thiol:αMA.",
+        "inputs": [
+          {
+            "ref": "MC-PEGALPHA-MA",
+            "amount": 15,
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC-THIOLATED-DECM"
+          },
+          {
+            "ref": "REAGENT-DTT"
+          },
+          {
+            "ref": "REAGENT-CGRGDS"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "preparation of stock solutions in 0.3 M pH 8 HEPES",
+          "combining crosslinkers and CGRGDS with PEGαMA precursor solution",
+          "40 µL drops between hydrophobic glass slides with parafilm",
+          "30 min at 37 °C polymerization"
+        ],
+        "temperature": "37 °C",
+        "duration": "30 min",
+        "atmosphere": "pH 8 HEPES buffer",
+        "form": "hydrogel drops",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "SOLVENT-HEPES",
+        "name": "HEPES buffer, 0.3 M, pH 8",
+        "material_type": "solvent",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PC-PHOTO-STIFFENING",
+        "name": "photoinitiated free-radical homopolymerization of excess α-methacrylates (dynamic stiffening)",
+        "process_stage": "post-treatment",
+        "description": "Polymerized hydrogels equilibrated in PBS with 2.2 mM LAP photoinitiator (0.06 wt%) overnight; exposed to UV light (365 nm, 10 mW/cm²) for 5 min using OmniCure Series 2000 UV lamp to homopolymerize free excess αMA moieties.",
+        "inputs": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "overnight equilibration in PBS with LAP",
+          "UV exposure 365 nm, 10 mW/cm², 5 min"
+        ],
+        "wavelength": "365 nm",
+        "irradiance": "10 mW/cm²",
+        "duration": "5 min",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "REAGENT-LAP",
+        "name": "lithium phenyl-2,4,6-trimethyl-benzoylphosphinate (LAP) photoinitiator",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PC-COVERSLIP-SILANATION",
+        "name": "silanization of glass coverslips with 3-(trimethoxysilyl)propyl methacrylate",
+        "process_stage": "processing",
+        "description": "18 mm glass coverslips silanated with 3-(trimethoxysilyl)propyl methacrylate using a liquid deposition technique for cell culture sample preparation.",
+        "operations": [
+          "liquid deposition silanization of 18 mm glass coverslips"
+        ],
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "REAGENT-TMSPMA",
+        "name": "3-(trimethoxysilyl)propyl methacrylate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-PEGALPHA-MA-1H-NMR",
+        "name": "1H NMR of PEGαMA on Bruker DPX-400 (300 MHz)",
+        "technique": "1H NMR spectroscopy",
+        "instrument": "Bruker DPX-400 FT NMR spectrometer (300 MHz)",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-NINHYDRIN-AMINE-ASSAY",
+        "name": "ninhydrin assay for primary amine content",
+        "technique": "ninhydrin colorimetric assay",
+        "instrument": "BioTek Synergy H1 modular multimode microplate reader",
+        "parameters": "performed according to the manufacturer's protocol (Sigma-Aldrich)",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-ELLMANS-THIOL-ASSAY",
+        "name": "Ellman's assay for free thiol content",
+        "technique": "Ellman's reagent (5,5'-dithiobis(2-nitrobenzoic acid)) colorimetric assay",
+        "instrument": "BioTek Synergy H1 modular multimode microplate reader with monochromator-based and filter-based optics",
+        "parameters": "performed according to the manufacturer's protocol (Sigma-Aldrich)",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-PROTEIN-ABSORBANCE-260-280",
+        "name": "protein concentration by absorbance at 260/280 nm",
+        "technique": "UV absorbance (λ = 260/280)",
+        "instrument": "BioTek Synergy H1 microplate reader with Take3 Micro-Volume Plate",
+        "parameters": "λ = 260/280 nm",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-SDS-PAGE-DECM",
+        "name": "SDS-PAGE of dECM protein molecular weight distribution",
+        "technique": "SDS-PAGE",
+        "instrument": "4-20% Mini-PROTEAN TGX Precast Protein Gels",
+        "parameters": "approximately 120 min at 100 V in tris borate buffer; QuickStain Protein Labeling Kit staining; equal protein loading based on absorbance",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY-HYDROGEL",
+        "name": "rheological measurement of hydrogel shear modulus",
+        "technique": "oscillatory shear rheology",
+        "instrument": "Discovery HR2 rheometer (TA Instruments) with 8 mm parallel plate geometry and Peltier plate",
+        "parameters": "37 °C; frequency oscillatory strain 0.1-100 rad/s at 1% strain; geometry lowered to 0.03 N axial force; gap adjusted until G' plateaued; E converted from G' assuming Poisson's ratio 0.5; one-way ANOVA with Tukey's correction",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-SWELLING-RATIO",
+        "name": "volumetric swelling ratio measurement by buoyancy and freeze-drying",
+        "technique": "buoyancy-based volumetric measurement and gravimetric analysis",
+        "instrument": "density kit; Mettler Toledo MS104TS balance",
+        "parameters": "swollen in deionized water 48 h to equilibrium; hexane (ρ = 0.659 g/mL) as nonsolvent; dried volume from PEG density 1.12 g/cm³",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "TP-CRYOSECTION-STAINING",
+        "name": "cryosectioning and Picrosirius red / Alcian blue staining of hydrogels",
+        "technique": "cryosectioning and histological staining with brightfield imaging",
+        "instrument": "Leica CM1850 cryostat; Olympus CKX53 brightfield microscope with EP50 camera; Fiji (ImageJ) densitometry",
+        "parameters": "hydrogels infused in OCT 48 h; flash-frozen in liquid nitrogen-cooled 2-methylbutane; 10 µm sections; Picrosirius red 1 h; Alcian blue (1% Alcian blue 8GX in 3% acetic acid, pH 2.5) 30 min",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-IMMUNOCYTOCHEMISTRY",
+        "name": "immunocytochemistry for αSMA, f-actin and nuclei",
+        "technique": "immunofluorescence staining and epifluorescence microscopy",
+        "instrument": "BX-63 upright epifluorescent microscope (Olympus); 10× objective",
+        "parameters": "fixation/permeabilization with 0.5 wt% Triton X-100 in 4% paraformaldehyde/PBS 10 min; 100 mM glycine quench 15 min; 5% BSA block 1 h; anti-αSMA clone 1A4 1:250, 1 h; goat anti-mouse AlexaFluor555 1:250 with Actin 488, 1 h; DAPI 0.5 µg/mL 10 min; five fields of view per hydrogel",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "TP-FIBROBLAST-CULTURE",
+        "name": "human pulmonary fibroblast culture and seeding on hydrogels",
+        "technique": "cell culture and seeding",
+        "instrument": "incubator at 37 °C, 5% CO2",
+        "parameters": "DMEM/F-12 with 10% FBS, 100 U/mL penicillin, 100 U/mL streptomycin, 0.5 µg/mL amphotericin; seeding density 20,000 cells/cm²; serum reduced to 1% on Day 1",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-DECM-AMINE-UNTREATED",
+        "material": "MC-HUMAN-DECM",
+        "process": null,
+        "protocol": "TP-NINHYDRIN-AMINE-ASSAY",
+        "property": "primary_amine_concentration",
+        "value": 0.41,
+        "uncertainty": "± 0.02",
+        "unit": "μmol mg^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-DECM-AMINE-75X-TRAUTS",
+        "material": "MC-THIOLATED-DECM",
+        "process": "PC-DECM-THIOLATION",
+        "protocol": "TP-NINHYDRIN-AMINE-ASSAY",
+        "property": "primary_amine_concentration",
+        "value": 0.0063,
+        "uncertainty": "± 0.001",
+        "unit": "μmol mg^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-DECM-THIOL-PRETREATMENT",
+        "material": "MC-HUMAN-DECM",
+        "process": null,
+        "protocol": "TP-ELLMANS-THIOL-ASSAY",
+        "property": "free_thiol_concentration",
+        "value": 0.019,
+        "uncertainty": "± 0.03",
+        "unit": "μmol mg^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-DECM-THIOL-POST-THIOLATION",
+        "material": "MC-THIOLATED-DECM",
+        "process": "PC-DECM-THIOLATION",
+        "protocol": "TP-ELLMANS-THIOL-ASSAY",
+        "property": "free_thiol_concentration",
+        "value": 0.33,
+        "uncertainty": "± 0.03",
+        "unit": "μmol mg^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-DECM-THIOLATION-CONVERSION",
+        "material": "MC-THIOLATED-DECM",
+        "process": "PC-DECM-THIOLATION",
+        "protocol": "TP-ELLMANS-THIOL-ASSAY",
+        "property": "primary_amine_to_free_thiol_conversion",
+        "value": 94,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-PEGALPHA-MA-FUNCTIONALIZATION-NMR",
+        "material": "MC-PEGALPHA-MA",
+        "process": "PC-PEGALPHA-MA-SYNTHESIS",
+        "protocol": "TP-PEGALPHA-MA-1H-NMR",
+        "property": "end_group_functionalization",
+        "value": 99,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-RANGE-LOW",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 1.51,
+        "uncertainty": "± 0.16",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Lower bound of the rhetorical range across hybrid-hydrogel formulations; the source reports a range, not a midpoint.",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-RANGE-HIGH",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 73.41,
+        "uncertainty": "± 2.56",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Upper bound of the rhetorical range reported in text.",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-HYBRID-STIFFENED-RANGE-LOW",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 3.93,
+        "uncertainty": "± 0.32",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-STIFFENED-RANGE-HIGH",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 94.42,
+        "uncertainty": "± 1.98",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-SELECTED",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 4.8,
+        "uncertainty": "± 0.19",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-STIFFENED-SELECTED",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 13.89,
+        "uncertainty": "± 0.36",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-SOFT-SELECTED",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 23.22,
+        "uncertainty": "± 0.25",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-10PCT-DECM-ELASTIC",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "elastic_modulus",
+        "value": 4.62,
+        "uncertainty": "± 0.41",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-SOFT-SWELLING",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "volumetric_swelling_ratio",
+        "value": 2.07,
+        "uncertainty": "± 0.15",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-10PCT-DECM-SWELLING",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "volumetric_swelling_ratio",
+        "value": 18.81,
+        "uncertainty": "± 0.83",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-SOFT-MC",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "molecular_weight_between_crosslinks",
+        "value": 0.11,
+        "uncertainty": "± 0.01",
+        "unit": "kg mol^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-10PCT-DECM-MC",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "molecular_weight_between_crosslinks",
+        "value": 3.77,
+        "uncertainty": "± 0.18",
+        "unit": "kg mol^−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-SOFT-MESH",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "mesh_size",
+        "value": 1.07,
+        "uncertainty": "± 0.20",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-HYBRID-SOFT-10PCT-DECM-MESH",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-SWELLING-RATIO",
+        "property": "mesh_size",
+        "value": 10.37,
+        "uncertainty": "± 0.63",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-THEORY-G-SOFT",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "theoretical_shear_modulus",
+        "value": 4.7,
+        "uncertainty": "± 0.2",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Value is a model-calculated (theoretical) shear modulus from rubberlike elasticity theory, not an instrument-measured G'.",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-THEORY-G-STIFFENED",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "theoretical_shear_modulus",
+        "value": 5.98,
+        "uncertainty": "± 0.5",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Model-calculated (theoretical) shear modulus, not instrument-measured.",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-MEASURED-G-SOFT",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "shear_modulus",
+        "value": 1.31,
+        "uncertainty": "± 0.01",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-SYNTHETIC-MEASURED-G-STIFFENED",
+        "material": "MC-SYNTHETIC-HYDROGEL-15PEG-DTT",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-RHEOLOGY-HYDROGEL",
+        "property": "shear_modulus",
+        "value": 4.17,
+        "uncertainty": "± 0.1",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-FIBROBLAST-ASPECT-SOFT",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-IMMUNOCYTOCHEMISTRY",
+        "property": "fibroblast_aspect_ratio",
+        "value": 1.59,
+        "uncertainty": "± 0.02",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "notes": "Cell-level response measured on human pulmonary fibroblasts seeded on the hydrogel surface; specimen is the hydrogel–cell culture construct.",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-FIBROBLAST-ASPECT-STIFFENED",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-IMMUNOCYTOCHEMISTRY",
+        "property": "fibroblast_aspect_ratio",
+        "value": 2.98,
+        "uncertainty": "± 0.20",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-FIBROBLAST-ALPHA-SMA-PCT-SOFT",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": "TP-IMMUNOCYTOCHEMISTRY",
+        "property": "activated_fibroblast_percentage",
+        "value": 25.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-FIBROBLAST-ALPHA-SMA-PCT-STIFFENED",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-PHOTO-STIFFENING",
+        "protocol": "TP-IMMUNOCYTOCHEMISTRY",
+        "property": "activated_fibroblast_percentage",
+        "value": 49.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-3D-ENCAPSULATION-VIABILITY-DAY1",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": null,
+        "property": "encapsulated_fibroblast_viability",
+        "value": 49,
+        "uncertainty": "± 13",
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Live/dead imaging protocol is not explicitly described in supplied text; no TestProtocol linked.",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-3D-ENCAPSULATION-VIABILITY-DAY3",
+        "material": "MC-HYBRID-HYDROGEL-15PEG-DECM",
+        "process": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "protocol": null,
+        "property": "encapsulated_fibroblast_viability",
+        "value": 43,
+        "uncertainty": "± 8",
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Figure reference is to SI Figure S6; SI file not supplied.",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-DECM-CONTENT-LOWERS-MODULUS",
+        "driver": "incorporation of human dECM as a high-molecular-weight crosslinker in place of the short DTT crosslinker, which increases the average molecular weight between crosslinks and the distance between network junctions",
+        "response_property": "elastic_modulus",
+        "direction": "↓",
+        "material_family": "PEGαMA hybrid-hydrogels crosslinked with thiolated human dECM and DTT",
+        "scope_features": "establishes only an association in the studied formulations; the authors state that the same thiol concentration was maintained for each dECM concentration, and the mechanism is inferred to be the higher molecular weight of the dECM crosslinker (protein fragments up to 250 kDa vs DTT at 154.23 g mol^−1) and possibly unfolding of the coiled dECM structure; the authors propose that beyond 10% dECM the swelling trend may reverse",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-HYBRID-SOFT-SELECTED",
+          "PR-HYBRID-SOFT-10PCT-DECM-ELASTIC",
+          "PR-SYNTHETIC-SOFT-SELECTED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-DECM-INCREASES-SWELLING-HYDROGEN-BONDING",
+        "driver": "strong hydrogen bonding between protein fragments in dECM and water molecules (and potential entanglements from the coiled dECM structure) leading to higher water retention in the network",
+        "response_property": "volumetric_swelling_ratio",
+        "direction": "↑",
+        "material_family": "PEGαMA hybrid-hydrogels containing human dECM",
+        "scope_features": "proposed explanation, stated as a possibility ('could be due to'); the authors note the swelling increase appeared to be reaching a plateau at 10% dECM and that higher dECM content beyond 10% may decrease the swelling ratio; competing contribution of dangling chains in synthetic hydrogels is discussed",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-HYBRID-SOFT-10PCT-DECM-SWELLING",
+          "PR-SYNTHETIC-SOFT-SWELLING"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-OFF-STOICHIOMETRY-MICHAEL-SOFTHYDROGEL",
+        "driver": "off-stoichiometry (3:8 thiol to α-methacrylate) base-catalyzed thiol-ene Michael addition forming thermodynamically favorable C─S bonds via step-growth polymerization",
+        "response_property": "elastic_modulus",
+        "direction": "↑",
+        "material_family": "PEGαMA hybrid-hydrogels crosslinked with thiolated human dECM and DTT",
+        "scope_features": "creates the soft hybrid-hydrogel network; cited as one of two cytocompatible steps; the authors note that minor differences in pH during the Michael addition reaction could have resulted in slightly different reaction kinetics or yields",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-HYBRID-SOFT-SELECTED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-PHOTOSTIFFENING-CROSSLINK-DENSITY",
+        "driver": "photoinitiated free-radical homopolymerization of excess α-methacrylate moieties after thiol-ene step-growth, increasing crosslinking density",
+        "response_property": "elastic_modulus",
+        "direction": "↑",
+        "material_family": "PEGαMA hybrid-hydrogels with stoichiometric excess of α-methacrylates",
+        "scope_features": "study states that the stiffening method increases crosslinking density and captures dynamic stiffening; the resulting increase in elastic modulus is limited to the degree of excess αMA available",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-HYBRID-STIFFENED-SELECTED",
+          "PR-HYBRID-SOFT-SELECTED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-DECM-INCREASES-SWELLING-DECREASES-MODULUS",
+        "driver": "incorporation of human dECM in hybrid-hydrogels increases the swelling ratio, average molecular weight between crosslinks and mesh size in a manner proportional to dECM amount, because of the higher molecular weight of dECM than the DTT crosslinker",
+        "response_property": "volumetric_swelling_ratio",
+        "direction": "↑",
+        "material_family": "hybrid-hydrogels of PEGαMA with human dECM (10% dECM) versus fully synthetic PEGαMA hydrogels",
+        "scope_features": "reported for the soft hybrid-hydrogels used in this study; the authors state that the same thiol concentration was maintained for each concentration of human dECM",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-HYBRID-SOFT-10PCT-DECM-ELASTIC",
+          "PR-HYBRID-SOFT-SELECTED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-THEORETICAL-VS-MEASURED-DANGLING-CHAINS",
+        "driver": "short DTT crosslinker (154 g mol^−1) could be too short to react with two molecules, producing dangling chains that are elastically inactive, lower the crosslinking density and reduce the measured shear modulus relative to the rubberlike-elasticity theoretical value; longer dECM crosslinker reduces dangling chain number and adds physical entanglements",
+        "response_property": "shear_modulus",
+        "direction": "↓",
+        "material_family": "fully synthetic PEGαMA hydrogels crosslinked with DTT alone vs PEGαMA hybrid-hydrogels crosslinked with dECM",
+        "scope_features": "theoretical interpretation of measured-vs-calculated shear modulus deviations; authors state rubberlike elasticity theory was originally developed for synthetic materials; other possible contributions include pH-driven differences in Michael addition kinetics/yields",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-SYNTHETIC-MEASURED-G-SOFT",
+          "PR-SYNTHETIC-THEORY-G-SOFT"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-DECM-STRUCTURE-PRESERVED-THIOLATION",
+        "driver": "thiolation by Traut's reagent reacting with primary amines; secondary-amine formation was reversed to yield a free thiol via the ring-opening modification, thereby preserving high-molecular-weight proteins and growth factors",
+        "response_property": "free_thiol_concentration",
+        "direction": "↑",
+        "material_family": "human dECM modified for hybrid-hydrogel crosslinking",
+        "scope_features": "pre- vs post-thiolation protein molecular weight distribution and growth factor array; one factor (EGFR) was reduced post-thiolation; conversion decreases with molar excess behavior saturating at 75 molar excess; the mechanism is described for the thiolation approach",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-DECM-THIOL-POST-THIOLATION",
+          "PR-DECM-THIOLATION-CONVERSION"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME-STIFFNESS-DRIVES-FIBROBLAST-ACTIVATION",
+        "driver": "increased microenvironmental elastic modulus (dynamic photo-stiffening of the hybrid-hydrogel)",
+        "response_property": "fibroblast_aspect_ratio",
+        "direction": "↑",
+        "material_family": "2D hybrid-hydrogels of PEGαMA with human dECM; human pulmonary fibroblasts",
+        "scope_features": "the authors report the relationship for fixed dECM composition and are careful to attribute fibroblast activation to stiffness rather than ECM composition; cell response was measured at Day 9 after stiffening",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-FIBROBLAST-ASPECT-SOFT",
+          "PR-FIBROBLAST-ASPECT-STIFFENED",
+          "PR-FIBROBLAST-ALPHA-SMA-PCT-SOFT",
+          "PR-FIBROBLAST-ALPHA-SMA-PCT-STIFFENED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "ME-STIFFNESS-DRIVES-ALPHA-SMA",
+        "driver": "increased microenvironmental elastic modulus (dynamic photo-stiffening of the hybrid-hydrogel)",
+        "response_property": "activated_fibroblast_percentage",
+        "direction": "↑",
+        "material_family": "2D hybrid-hydrogels of PEGαMA with human dECM; human pulmonary fibroblasts",
+        "scope_features": "the authors contrast their results with studies in which fibrotic dECM alone only modestly increased activation relative to stiffness and note that dECM composition was held fixed in the present experiments",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-FIBROBLAST-ALPHA-SMA-PCT-SOFT",
+          "PR-FIBROBLAST-ALPHA-SMA-PCT-STIFFENED"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      }
+    ]
+  }
+}

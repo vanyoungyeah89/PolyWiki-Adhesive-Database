@@ -1,0 +1,894 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PEGDA",
+        "material_type": "macromer",
+        "name": "poly(ethylene glycol) diacrylate (PEGDA, 700 Da)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "beta-CD",
+        "material_type": "cyclic_oligosaccharide",
+        "name": "β-cyclodextrin (β-CD)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "PEGDA-beta-CD-PPR",
+        "material_type": "polypseudorotaxane",
+        "name": "PEGDA-β-CD polypseudorotaxane (PCZ/PCL/PCM/PCH)",
+        "components": [
+          {
+            "ref": "PEGDA",
+            "role": "axial_guest"
+          },
+          {
+            "ref": "beta-CD",
+            "role": "threaded_host_ring"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "CM-beta-CD",
+        "material_type": "cyclodextrin_derivative",
+        "name": "carboxymethyl-β-cyclodextrin (CM-β-CD)",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "gelatin",
+        "material_type": "natural_polymer",
+        "name": "gelatin (Gel)",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "Gel-beta-CD",
+        "material_type": "graft_copolymer",
+        "name": "β-CD-modified gelatin (Gel-β-CD, GC)",
+        "components": [
+          {
+            "ref": "gelatin",
+            "role": "backbone"
+          },
+          {
+            "ref": "CM-beta-CD",
+            "role": "grafted_component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "P5CZ-HGC10-hydrogel",
+        "material_type": "interpenetrating_hydrogel",
+        "name": "P5CZ-HGC10 polyrotaxane/gelatin double-network hydrogel",
+        "components": [
+          {
+            "ref": "PEGDA-beta-CD-PPR",
+            "role": "first_network",
+            "amount": 5,
+            "unit": "% (w/v)",
+            "basis": "PCZ-H"
+          },
+          {
+            "ref": "Gel-beta-CD",
+            "role": "second_network",
+            "amount": 10,
+            "unit": "%",
+            "basis": "GC"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "curcumin",
+        "material_type": "small_molecule",
+        "name": "curcumin (Cur)",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "berberine-hydrochloride",
+        "material_type": "small_molecule",
+        "name": "berberine hydrochloride (BBH)",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "quercetin",
+        "material_type": "small_molecule",
+        "name": "quercetin (QCT)",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "synthesis-PEGDA-beta-CD-PPR",
+        "stage": "synthesis",
+        "name": "Host–guest threading of β-CD onto PEGDA in D2O",
+        "inputs": [
+          {
+            "ref": "PEGDA"
+          },
+          {
+            "ref": "beta-CD"
+          }
+        ],
+        "products": [
+          {
+            "ref": "PEGDA-beta-CD-PPR"
+          }
+        ],
+        "operations": [
+          "mixing aqueous solutions of PEGDA (700 Da) and β-CD at molar ratios 1:1 to 1:10 in D2O"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "synthesis-Gel-beta-CD",
+        "stage": "synthesis",
+        "name": "EDC/NHS-mediated coupling of CM-β-CD to gelatin",
+        "inputs": [
+          {
+            "ref": "gelatin"
+          },
+          {
+            "ref": "CM-beta-CD"
+          }
+        ],
+        "products": [
+          {
+            "ref": "Gel-beta-CD"
+          }
+        ],
+        "operations": [
+          "EDC/NHS-mediated coupling",
+          "dialysis against water for 3 days to remove ungrafted CM-β-CD"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "preparation-P5CZ-HGC10",
+        "stage": "synthesis",
+        "name": "Photocrosslinking of PCZ-H/Gel-β-CD in water/glycerol",
+        "inputs": [
+          {
+            "ref": "PEGDA-beta-CD-PPR"
+          },
+          {
+            "ref": "Gel-beta-CD"
+          }
+        ],
+        "products": [
+          {
+            "ref": "P5CZ-HGC10-hydrogel"
+          }
+        ],
+        "operations": [
+          "dissolution in water/glycerol binary solvent (5% PCZ-H, 10% GC)",
+          "UV irradiation for 30 min to photocrosslink",
+          "dialysis against water for 5 days to remove free β-CD"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "drug-loading-curcumin",
+        "stage": "post-treatment",
+        "name": "Loading of curcumin into Gel-β-CD β-CD cavities",
+        "inputs": [
+          {
+            "ref": "Gel-beta-CD"
+          },
+          {
+            "ref": "curcumin"
+          }
+        ],
+        "products": [
+          {
+            "ref": "P5CZ-HGC10-hydrogel"
+          }
+        ],
+        "operations": [
+          "loading curcumin into β-CD cavities of Gel-β-CD then mixing with P5CZ-H polyrotaxane"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "rheology-DSS-DFS",
+        "name": "Dynamic strain sweep and dynamic frequency sweep rheometry",
+        "technique": "rheometry (DSS at constant 1 Hz; DFS); continuous step-strain 1%/300%",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "tensile-test",
+        "name": "Tensile test of hydrogel formulations",
+        "technique": "tensile stress–strain measurement; n = 3 replicates",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "cyclic-loading-unloading",
+        "name": "Cyclic loading–unloading at 180% strain (10 cycles)",
+        "technique": "cyclic tensile loading–unloading",
+        "parameters": "180% strain, 10 cycles",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "compression-test",
+        "name": "Compressive stress–strain measurement",
+        "technique": "compression test; modulus from average slope in 5%–15% strain range",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "lap-shear-ASTM-F2255",
+        "name": "Lap-shear adhesion test (ASTM F2255) on porcine skin",
+        "technique": "lap-shear test per ASTM F2255; porcine skin substrate; room temperature and 37 °C",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "swelling-gravimetric",
+        "name": "Swelling and water retention by gravimetric analysis",
+        "technique": "gravimetric analysis",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "drug-release-invitro",
+        "name": "In vitro drug release monitoring over 72 h",
+        "technique": "in vitro release; fitted to zero-order, first-order and Higuchi models",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "biodegradation-PBS-collagenase",
+        "name": "Biodegradation in PBS (pH 7.4) or collagenase 2.5 U/mL at 37 °C",
+        "technique": "mass loss at 3, 7, 14 days; collagenase 2.5 U/mL in PBS, 37 °C, constant oscillation",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "NMR-1H-NOESY-ROESY",
+        "name": "1H NMR, ROESY, and selective 1D NOESY in D2O at 298 K",
+        "technique": "1H NMR, 2D ROESY, 1D selective gradient NOESY; D2O, 298 K",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "FTIR-spectroscopy",
+        "name": "FTIR spectroscopy of precursors and complexes",
+        "technique": "FTIR spectroscopy",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "ESI-MS",
+        "name": "Positive-ion ESI-MS analysis of threading density",
+        "technique": "electrospray ionization mass spectrometry, positive ion mode",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "phenol-sulfuric-colorimetric",
+        "name": "Phenol-sulfuric acid colorimetric assay (490 nm)",
+        "technique": "phenol-sulfuric acid colorimetric assay; absorbance at 490 nm",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "wound-healing-invivo",
+        "name": "Rat full-thickness skin defect wound healing model",
+        "technique": "in vivo rat full-thickness wound model; 8 mm circular wounds; histology (H&E, Masson) and F4/80 immunohistochemistry; n = 6",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "CM-beta-CD_content",
+        "value": 29.78,
+        "unit": "%",
+        "uncertainty": "± 2.67",
+        "value_type": "numerical",
+        "material": "Gel-beta-CD",
+        "process": "synthesis-Gel-beta-CD",
+        "protocol": "phenol-sulfuric-colorimetric",
+        "specimen_note": "feed ratio Gel:CM-β-CD = 3:2 (w/w)",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "CM-beta-CD_content",
+        "value": 34.57,
+        "unit": "%",
+        "uncertainty": "± 3.53",
+        "value_type": "numerical",
+        "material": "Gel-beta-CD",
+        "process": "synthesis-Gel-beta-CD",
+        "protocol": "phenol-sulfuric-colorimetric",
+        "specimen_note": "feed ratio Gel:CM-β-CD = 3:4 (w/w)",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "CM-beta-CD_content",
+        "value": 44.37,
+        "unit": "%",
+        "uncertainty": "± 1.15",
+        "value_type": "numerical",
+        "material": "Gel-beta-CD",
+        "process": "synthesis-Gel-beta-CD",
+        "protocol": "phenol-sulfuric-colorimetric",
+        "specimen_note": "feed ratio Gel:CM-β-CD = 3:6 (w/w); selected as Gel-β-CD (GC) for all subsequent experiments",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "curcumin_loading_capacity_relative_to_pure_gelatin",
+        "value": 7,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "Gel-beta-CD",
+        "process": "drug-loading-curcumin",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-004",
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "property": "curcumin_emission_peak",
+        "value": 538,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "curcumin",
+        "specimen_note": "curcumin fluorescence calibration curve and pure gelatin",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-005",
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "property": "curcumin_emission_peak_after_loading",
+        "value": 524,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "Gel-beta-CD",
+        "process": "drug-loading-curcumin",
+        "specimen_note": "blue shift from 538 to 524 nm after loading into β-CD cavity",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "energy_dissipation_coefficient",
+        "value": 13.53,
+        "unit": "%",
+        "uncertainty": "± 1.41",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "cyclic-loading-unloading",
+        "specimen_note": "P5CZGC10 (curcumin-free), stable plateau over 10 cycles at 180% strain",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "energy_dissipation_coefficient",
+        "value": 46.56,
+        "unit": "%",
+        "uncertainty": "± 3.00",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "cyclic-loading-unloading",
+        "specimen_note": "P5CMGC10, retained plateau over cycles at 180% strain",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "property": "yield_point_strain",
+        "value": 26.71,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "rheology-DSS-DFS",
+        "specimen_note": "P5CLGC10 before UV irradiation; DSS at 1 Hz; crossover point (yield point, Tf)",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "yield_point_strain",
+        "value": 138.34,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "rheology-DSS-DFS",
+        "specimen_note": "P5CLGC10 after UV irradiation (photocrosslinked); DSS at 1 Hz",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "loss_tangent_tan_delta_range",
+        "value_range": "0.1-0.2",
+        "value_type": "numerical",
+        "unit": "dimensionless",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "rheology-DSS-DFS",
+        "specimen_note": "all formulations, initial strain stage of DSS",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "compressive_modulus_range",
+        "value_range": "50-250",
+        "value_type": "numerical",
+        "unit": "kPa",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "compression-test",
+        "specimen_note": "four formulations P5CZ-HGC10; modulus from average slope 5%-15% strain",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "swelling_ratio_final",
+        "value_range": "100-150",
+        "value_type": "numerical",
+        "unit": "%",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "swelling-gravimetric",
+        "specimen_note": "all four formulations P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "mass_loss_percentage",
+        "value_range": "52-66",
+        "value_type": "numerical",
+        "unit": "%",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "biodegradation-PBS-collagenase",
+        "specimen_note": "all formulations P5CZ-HGC10; PBS pH 7.4, 37 °C, within 72 h",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "mass_loss_percentage",
+        "value": 90,
+        "value_type": "numerical",
+        "unit": "%",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "biodegradation-PBS-collagenase",
+        "specimen_note": "PBS pH 7.4, 37 °C, after 14 days; reported as over 90%",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-015",
+        "conditions": {
+          "value_qualifier": "over"
+        }
+      },
+      {
+        "property": "cell_viability",
+        "value": 175.5,
+        "unit": "%",
+        "uncertainty": "± 18.7",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "specimen_note": "P5CZGC10-Cur, NIH/3T3, 24 h",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "property": "cell_viability",
+        "value": 121.88,
+        "unit": "%",
+        "uncertainty": "± 19.1",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "specimen_note": "highest β-CD content drug-loaded hydrogel, NIH/3T3, 24 h",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "fibroblast_migration_rate",
+        "value": 80.98,
+        "unit": "%",
+        "uncertainty": "± 7.69",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "wound-healing-invivo",
+        "specimen_note": "extraction of P5CZGC10-Cur in scratch/migration assay",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "property": "wound_closure_percentage",
+        "value": 95.36,
+        "unit": "%",
+        "uncertainty": "± 0.84",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "wound-healing-invivo",
+        "specimen_note": "P5CZGC10-Cur group, day 14, rat full-thickness wound model",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "property": "collagen_deposition_quantification",
+        "value": 67.89,
+        "unit": "%",
+        "uncertainty": "± 4.28",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "wound-healing-invivo",
+        "specimen_note": "P5CZGC10-Cur group, day 7, collagen fibers",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "property": "inflammatory_cell_quantification",
+        "value": 11.12,
+        "unit": "%",
+        "uncertainty": "± 0.21",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "wound-healing-invivo",
+        "specimen_note": "P5CZGC10-Cur group, day 7, inflammatory cells",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "property": "curcumin_release_fit_first_order_R2",
+        "value": 0.99,
+        "value_type": "numerical",
+        "unit": "dimensionless",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "drug-release-invitro",
+        "specimen_note": "P5CLGC10-Cur, release over 72 h, first-order model R²",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "property": "curcumin_release_fit_higuchi_R2",
+        "value": 0.95,
+        "value_type": "numerical",
+        "unit": "dimensionless",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "drug-release-invitro",
+        "specimen_note": "P5CLGC10-Cur, release over 72 h, Higuchi model R²",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "property": "BBH_loading_capacity_relative_to_pure_gelatin",
+        "value": 4.2,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "drug-release-invitro",
+        "specimen_note": "berberine hydrochloride loading, relative to pure gelatin; source cites Table S3 (SI not supplied)",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "property": "QCT_loading_capacity_relative_to_pure_gelatin",
+        "value": 3.8,
+        "unit": "times",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "drug-release-invitro",
+        "specimen_note": "quercetin loading, relative to pure gelatin; source cites Table S3 (SI not supplied)",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "property": "substrate_stiffness_of_P5CZGC10-Cur",
+        "value": 50.16,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "compression-test",
+        "specimen_note": "value reported in Figure 6c caption as hydrogel stiffness for cell culture substrate",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "property": "substrate_stiffness_of_P5CLGC10-Cur",
+        "value": 67.12,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "compression-test",
+        "specimen_note": "value reported in Figure 6c caption as hydrogel stiffness for cell culture substrate",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "property": "substrate_stiffness_of_P5CHGC10-Cur",
+        "value": 250.68,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "protocol": "compression-test",
+        "specimen_note": "value reported in Figure 6c caption as hydrogel stiffness for cell culture substrate",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-028"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-threading-density-microstructure-evolution",
+        "driver": "Increasing number of β-CD rings threaded onto PEGDA chains arranging one-by-one on the chain, with hydrogen bonding between hydroxyl-rich β-CD outer layers on adjacent PEGDA chains pulling chains closer and oriented",
+        "response_property": "gel microstructure morphology (disordered porous to ordered laminar)",
+        "direction": "ordered_laminar_with_increasing_threading_density",
+        "material_family": "PEGDA-β-CD polyrotaxane/gelatin hydrogels",
+        "scope_features": "host–guest threading of β-CD on PEGDA in aqueous phase; morphological interpretation based on SEM observations reported by the authors",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-pulley-effect-toughness-elongation",
+        "driver": "flexible mechanical interlocking of polyrotaxane allowing β-CD rings to move freely along the PEGDA axis (pulley effect) as a topological constraint rather than fixed chemical crosslinking",
+        "response_property": "tensile strength, toughness and elongation",
+        "direction": "increase",
+        "material_family": "polyrotaxane-based hydrogels",
+        "scope_features": "dynamic and relatively weak host–guest interaction between β-CD ring and PEGDA chain; pulley effect equalizes tension and avoids stress localization",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-threading-density-energy-dissipation",
+        "driver": "hydrogen bonding interactions between β-CD rings on adjacent chains, disrupted and re-assembled to new equilibrium positions during stretching (breaking and recombination of non-covalent bonds)",
+        "response_property": "energy dissipation coefficient",
+        "direction": "increase_with_threading_density",
+        "material_family": "polyrotaxane-based hydrogels",
+        "scope_features": "high threading density variants; morphological instabilities from stress mismatch interpreted as consequence of non-covalent bond breaking/recombination",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "ME-self-healing-hydrogen-bonding",
+        "driver": "abundant hydrogen bonding and supramolecular stacking between β-CDs on chains",
+        "response_property": "self-healing and recovery of gel network",
+        "direction": "increase",
+        "material_family": "PEGDA-β-CD polyrotaxane/gelatin hydrogels",
+        "scope_features": "attributed to hydrogen bonding and supramolecular stacking between β-CDs on chains; observed under cyclic step-strain and cut-and-heal tests",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "ME-sustained-release-beta-CD-diffusion",
+        "driver": "slow detachment of curcumin from β-CD cavities followed by diffusion from the gel network into the surrounding medium",
+        "response_property": "curcumin release profile",
+        "direction": "sustained and steady release",
+        "material_family": "β-CD-containing polyrotaxane/gelatin hydrogels",
+        "scope_features": "drug release interpreted by first-order (R2 = 0.99) and Higuchi (R2 = 0.95) fitting as diffusion-controlled from insoluble matrices rather than matrix erosion",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "drug-loading-curcumin",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "ME-moisture-retention-hydroxyl-hydrogen-bonding",
+        "driver": "hydrogen bond interaction between peripheral hydroxyl groups of β-CD and water molecules",
+        "response_property": "equilibrium moisture content / water retention",
+        "direction": "increase_with_beta-CD_content",
+        "material_family": "β-CD-containing hydrogels",
+        "scope_features": "proposed as reason for higher equilibrium moisture content in hydrogels with larger β-CD content; authors also note glycerin washout during swelling as main cause of mass decline",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-cell-viability-precursor-curcumin-synergy",
+        "driver": "synergistic effect of the biocompatibility of polymer precursors and the anti-inflammatory property of loaded curcumin",
+        "response_property": "cell viability (NIH/3T3)",
+        "direction": "increase",
+        "material_family": "PEGDA-β-CD polyrotaxane/gelatin hydrogels",
+        "scope_features": "proposed as likely explanation for enhanced 24 h fibroblast activity; decreasing with increasing β-CD content attributed to disturbance of cell membranes by excessive CDs",
+        "mechanism_category": "author hypothesis (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "ME-substrate-stiffness-cytoskeleton",
+        "driver": "matrix stiffness (mechanical mismatch of substrate)",
+        "response_property": "cell spreading, elongation and actin cytoskeleton organization (NIH/3T3)",
+        "direction": "non_monotonic / stiffness-dependent",
+        "material_family": "polyrotaxane/gelatin hydrogels used as cell culture substrates",
+        "scope_features": "cells spread with well-organized stress fibers on substrate stiffness close to dermal tissue; rounded shape and poor actin filaments on stiffer substrate due to mechanical mismatch",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "ME-matrix-structural-support-moist-environment",
+        "driver": "hydrogel matrix providing a favorable moist microenvironment and structural support",
+        "response_property": "wound closure (drug-free gel vs control)",
+        "direction": "increase",
+        "material_family": "polyrotaxane/gelatin hydrogels",
+        "scope_features": "interpreted from in vivo comparison of drug-free P5CZGC10 versus untreated control",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-curcumin-anti-inflammatory-antibacterial-wound-healing",
+        "driver": "synergistic contribution of the anti-inflammatory and antibacterial properties of curcumin",
+        "response_property": "wound healing / scarring avoidance",
+        "direction": "increase / reduced_scarring",
+        "material_family": "curcumin-loaded hydrogels (wound dressings)",
+        "scope_features": "interpretation for curcumin-loaded gel versus drug-free matrix; supported by macrophage infiltration and histological observations",
+        "mechanism_category": "author interpretation (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-beta-CD-content-mechanical-compatibility-fibroblasts",
+        "driver": "β-CD content and mechanical cues compatible with fibroblasts at the wound site",
+        "response_property": "wound healing performance",
+        "direction": "increase",
+        "material_family": "curcumin-loaded polyrotaxane/gelatin hydrogels",
+        "scope_features": "proposed as likely explanation for better in vivo performance of P5CZGC10-Cur relative to other formulations",
+        "mechanism_category": "author hypothesis (empirical)",
+        "material": "P5CZ-HGC10-hydrogel",
+        "process": "preparation-P5CZ-HGC10",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      }
+    ]
+  }
+}

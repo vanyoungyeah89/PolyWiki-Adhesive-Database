@@ -1,0 +1,772 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "name": "GelMA (gelatin methacryloyl) polymer",
+        "material_type": "photocrosslinkable_biopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-HG-1",
+        "name": "HG-1 hydrogel (7.5% w/v GelMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix",
+            "amount": 7.5,
+            "unit": "% w/v",
+            "basis": "mass volume fraction"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-HG-2",
+        "name": "HG-2 hydrogel (10% w/v GelMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix",
+            "amount": 10,
+            "unit": "% w/v",
+            "basis": "mass volume fraction"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-HG-3",
+        "name": "HG-3 hydrogel (12.5% w/v GelMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix",
+            "amount": 12.5,
+            "unit": "% w/v",
+            "basis": "mass volume fraction"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-HG-2/BMSC",
+        "name": "HG-2/BMSC organoid (type I, nonadherent BMSCs in HG-2)",
+        "material_type": "cell_laden_hydrogel",
+        "components": [
+          {
+            "ref": "MC-HG-2",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-HG-2/3d-BMSC",
+        "name": "HG-2/3d-BMSC organoid (type II, adherent extended BMSCs in HG-2)",
+        "material_type": "cell_laden_hydrogel",
+        "components": [
+          {
+            "ref": "MC-HG-2",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-LAP-STOCK",
+        "name": "LAP initiator standard solution preparation",
+        "stage": "synthesis",
+        "description": "LAP photoinitiator dissolved in PBS in a water bath at 40–50 °C to prepare 0.25% initiator standard solution.",
+        "parameters": [
+          {
+            "name": "temperature",
+            "value": "40–50",
+            "unit": "°C"
+          },
+          {
+            "name": "LAP concentration",
+            "value": "0.25",
+            "unit": "%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-HG-2-SYNTH",
+        "name": "HG-2 hydrogel synthesis by GelMA dissolution, filtration and 405 nm photocrosslinking",
+        "stage": "synthesis",
+        "description": "Freeze-dried GelMA dissolved in LAP initiator solution, filtered through 0.22 μm membrane, cast in Teflon mold (10 mm diameter, 2 mm depth) and irradiated with 405 nm light for 20 s to obtain cross-linked GelMA hydrogel.",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "role": "polymer",
+            "amount": 1,
+            "unit": "g",
+            "basis": "per 10 mL initiator solution"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HG-2"
+          }
+        ],
+        "operations": [
+          {
+            "step": 1,
+            "operation": "dissolve GelMA in initiator standard solution",
+            "conditions": "water bath 60–70 °C, 20–30 min, in the dark"
+          },
+          {
+            "step": 2,
+            "operation": "filter",
+            "conditions": "0.22 μm filter membrane"
+          },
+          {
+            "step": 3,
+            "operation": "cast into Teflon mold",
+            "conditions": "diameter 10 mm, depth 2 mm"
+          },
+          {
+            "step": 4,
+            "operation": "photocrosslink",
+            "conditions": "405 nm light source, 20 s"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dissolution temperature",
+            "value": "60–70",
+            "unit": "°C"
+          },
+          {
+            "name": "dissolution time",
+            "value": "20–30",
+            "unit": "min"
+          },
+          {
+            "name": "irradiation wavelength",
+            "value": "405",
+            "unit": "nm"
+          },
+          {
+            "name": "irradiation time",
+            "value": "20",
+            "unit": "s"
+          }
+        ],
+        "form": "crosslinked hydrogel disc",
+        "approximate_thickness": "2 mm",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-HG-1-SYNTH",
+        "name": "HG-1 hydrogel synthesis (7.5% w/v GelMA)",
+        "stage": "synthesis",
+        "description": "GelMA-based hydrogel prepared at 7.5% mass volume fraction following the same kit protocol.",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "role": "polymer",
+            "amount": 7.5,
+            "unit": "% w/v",
+            "basis": "mass volume fraction"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HG-1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-HG-3-SYNTH",
+        "name": "HG-3 hydrogel synthesis (12.5% w/v GelMA)",
+        "stage": "synthesis",
+        "description": "GelMA-based hydrogel prepared at 12.5% mass volume fraction following the same kit protocol.",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "role": "polymer",
+            "amount": 12.5,
+            "unit": "% w/v",
+            "basis": "mass volume fraction"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HG-3"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-ORGANOID-I",
+        "name": "Preparation of type I organoid (HG-2/BMSC)",
+        "stage": "processing",
+        "description": "BMSCs cultured in dishes, resuspended with HG-2 GelMA mixture, crosslinked, then cultured in osteogenic differentiation induction medium to obtain type I organoid.",
+        "inputs": [
+          {
+            "ref": "MC-HG-2",
+            "role": "matrix"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HG-2/BMSC"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-ORGANOID-II",
+        "name": "Preparation of type II organoid (HG-2/3d-BMSC)",
+        "stage": "processing",
+        "description": "BMSCs resuspended in HG-2 GelMA mixture at 4×10^6 cells/mL, crosslinked, cultured in growth medium 14 days for full adhesion/extension, then cultured in osteogenic differentiation induction medium to obtain type II organoid.",
+        "inputs": [
+          {
+            "ref": "MC-HG-2",
+            "role": "matrix"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HG-2/3d-BMSC"
+          }
+        ],
+        "operations": [
+          {
+            "step": 1,
+            "operation": "resuspend BMSCs in HG-2 GelMA mixture and crosslink",
+            "conditions": "4 × 10^6 cells/mL"
+          },
+          {
+            "step": 2,
+            "operation": "culture in growth culture medium",
+            "conditions": "14 days"
+          },
+          {
+            "step": 3,
+            "operation": "culture in osteogenic differentiation induction medium"
+          }
+        ],
+        "form": "hydrogel–cell complex (organoid)",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-SEM-PORE",
+        "name": "SEM porous morphology observation and pore size analysis",
+        "technique": "scanning electron microscopy (SEM)",
+        "instrument": "scanning electron microscope (Jeol, Japan)",
+        "sample_preparation": "hydrogel freeze-dried and broken in liquid nitrogen",
+        "data_analysis": "ImageJ software for pore size measurement and analysis (n = 4)",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "Swelling ratio gravimetric evaluation",
+        "technique": "gravimetric swelling measurement",
+        "sample_preparation": "vacuum freeze-drying 24 h; immersion in 2 mL sterile PBS at 37 °C; excess PBS removed at 1,2,4,6,12,24 h",
+        "conditions": "PBS, 37 °C",
+        "formula": "Swelling ratio = (W_s – W_d)/W_d × 100% (n = 4)",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-DEGRADATION",
+        "name": "In vitro collagenase degradation assay",
+        "technique": "gravimetric degradation measurement",
+        "conditions": "collagenase solution 2 U/mL, 37 °C, time points 0,1,2,4,6,12,24 h",
+        "sample_preparation": "immersed in 2 mL collagenase solution; excess liquid removed by absorbent paper",
+        "formula": "Degradation ratio = (W_0 – W_n)/W_0 × 100% (n = 4)",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-COMPRESSION",
+        "name": "Compression test on universal testing machine",
+        "technique": "uniaxial compression test",
+        "instrument": "electronic universal testing machine (Shimadzu, Japan)",
+        "parameters": [
+          {
+            "name": "loading rate",
+            "value": "0.2",
+            "unit": "mm/min"
+          },
+          {
+            "name": "temperature",
+            "value": "25",
+            "unit": "°C"
+          }
+        ],
+        "data_analysis": "compression modulus from slope of linear region of stress–strain curve (n = 4)",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "Small amplitude oscillatory frequency sweep rheology",
+        "technique": "rheometry",
+        "instrument": "rheometer (Waters, America) parallel plate",
+        "parameters": [
+          {
+            "name": "temperature",
+            "value": "25",
+            "unit": "°C"
+          },
+          {
+            "name": "strain amplitude",
+            "value": "0.1",
+            "unit": "%"
+          },
+          {
+            "name": "frequency range",
+            "value": "1–100",
+            "unit": "rad/s"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-HEMOLYSIS",
+        "name": "Hemocompatibility hemolysis assay",
+        "technique": "hemolysis assay by absorbance",
+        "instrument": "Multiskan GO (Thermo Scientific, USA)",
+        "conditions": "wavelength 540 nm; rabbit erythrocytes incubated 1 h at 37 °C; centrifugation 3000 rpm 5 min",
+        "sample_preparation": "hydrogel immersed in 2 mL saline at 37 °C for 24 h to obtain extraction; 950 μL extraction mixed with 50 μL rabbit erythrocytes",
+        "formula": "Hemolysis ratio = (OD_specimen – OD_negative)/(OD_positive – OD_negative) × 100% (n = 4)",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-POROSITY",
+        "name": "Porosity evaluation by volume and mass measurement",
+        "technique": "gravimetric/volumetric porosity measurement",
+        "sample_preparation": "vacuum freeze-drying 24 h; immersion in 2 mL sterile PBS at 37 °C for 24 h",
+        "formula": "Swelling ratio = ((W_s – W_d)/ρ_PBS)/V_s × 100% (n = 4)",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD",
+        "name": "Live/Dead cell viability staining",
+        "technique": "Live/Dead Cell Staining Kit fluorescence microscopy",
+        "instrument": "inverted fluorescence microscope",
+        "sample_preparation": "HG-2 hydrogels with BMSCs cultured in growth medium, stained on day 0 and day 14; live cells green, dead cells red",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-RNA-SEQ",
+        "name": "Bulk RNA sequencing and bioinformatics analysis",
+        "technique": "bulk RNA-seq",
+        "instrument": "Illumina high-throughput sequencing platform",
+        "sample_preparation": "hydrogel–cell complexes lysed with GelMA lysate; total RNA extracted; time points 3, 7, 14 days",
+        "data_analysis": "Easyresearch Tech mRNA-seq analysis cloud platform; GO, KEGG enrichment",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-QRT-PCR",
+        "name": "qRT-PCR gene expression quantification",
+        "technique": "qRT-PCR",
+        "instrument": "Archimed X (Rocgene, China)",
+        "sample_preparation": "RNA reverse transcribed to cDNA (Vazyme kit); SYBR Mix; housekeeping gene β-actin (n = 3)",
+        "targets": "OSTERIX, OCN, ACAN, COL2A1, SCX, TNMD, TEAD4, CTGF, ANKRD1, KAT7",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-IMMUNOFLUORESCENCE",
+        "name": "Immunofluorescence staining and co-localization quantitative analysis",
+        "technique": "immunofluorescence microscopy",
+        "sample_preparation": "fixed 4% PFA 20 min, permeabilized 0.2% Triton X-100 10 min, blocked 5% BSA 1 h, primary antibody overnight 4 °C, Alexa Fluor 488 secondary 1 h, DAPI 10 min",
+        "data_analysis": "ImageJ fluorescence intensity and Pearson's correlation coefficient (Co-localization Finder); F-actin internal reference",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-MICRO-CT",
+        "name": "Micro-CT scanning and mineralization analysis",
+        "technique": "micro-computed tomography",
+        "instrument": "high-resolution Micro-CT scanning system (Skyscan, Belgium)",
+        "parameters": [
+          {
+            "name": "voltage",
+            "value": "49",
+            "unit": "kV"
+          },
+          {
+            "name": "current",
+            "value": "139",
+            "unit": "μA"
+          },
+          {
+            "name": "slice thickness",
+            "value": "11.96",
+            "unit": "μm"
+          }
+        ],
+        "sample_preparation": "implants removed after 4 and 6 weeks incubation",
+        "data_analysis": "CTAn software (Bruker, Belgium) 3D reconstruction; tissue volume, bone volume, BV/TV",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-HISTOLOGY",
+        "name": "Histological and immunohistochemical staining",
+        "technique": "H&E, Sirius red, Von Kossa, immunohistochemistry",
+        "sample_preparation": "samples sectioned at 6 μm; Sirius red under polarized light; Von Kossa for calcium salt",
+        "data_analysis": "ImageJ quantitative analysis; antibodies anti-Osterix (1:1000), anti-Ocn (1:500), anti-Acan (1:500), anti-Col2a1 (1:1000), anti-Scx (1:100), anti-Tnmd (1:500)",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-SENESCENCE",
+        "name": "Cell senescence β-galactosidase staining assay",
+        "technique": "SA-β-galactosidase staining",
+        "instrument": "ImageJ counting",
+        "sample_preparation": "grafts after 3 days osteogenic induction; β-galactosidase staining kit (Beyotime); senescent cells blue",
+        "formula": "cell senescence ratio = number of senescent cells/total cell number × 100%",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PORE-HG1",
+        "property": "pore_size",
+        "value": 556.7,
+        "unit": "μm",
+        "uncertainty": "± 157.5",
+        "value_type": "numerical",
+        "material": "MC-HG-1",
+        "process": "PC-HG-1-SYNTH",
+        "protocol": "TP-SEM-PORE",
+        "specimen_note": "HG-1 (7.5% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-PORE-HG3",
+        "property": "pore_size",
+        "value": 173.6,
+        "unit": "μm",
+        "uncertainty": "± 15.6",
+        "value_type": "numerical",
+        "material": "MC-HG-3",
+        "process": "PC-HG-3-SYNTH",
+        "protocol": "TP-SEM-PORE",
+        "specimen_note": "HG-3 (12.5% w/v GelMA) hydrogel; upper end of reported decreasing trend",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-POROSITY-HG1",
+        "property": "porosity",
+        "value": 89.98,
+        "unit": "%",
+        "uncertainty": "± 2.02",
+        "value_type": "numerical",
+        "material": "MC-HG-1",
+        "process": "PC-HG-1-SYNTH",
+        "protocol": "TP-POROSITY",
+        "specimen_note": "HG-1 (7.5% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-POROSITY-HG3",
+        "property": "porosity",
+        "value": 80.22,
+        "unit": "%",
+        "uncertainty": "± 1.51",
+        "value_type": "numerical",
+        "material": "MC-HG-3",
+        "process": "PC-HG-3-SYNTH",
+        "protocol": "TP-POROSITY",
+        "specimen_note": "HG-3 (12.5% w/v GelMA) hydrogel; upper end of reported decreasing trend",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-DEGRADATION-HG1-12H",
+        "property": "degradation_ratio",
+        "value": 90.8,
+        "unit": "%",
+        "uncertainty": "± 8.4",
+        "value_type": "numerical",
+        "material": "MC-HG-1",
+        "process": "PC-HG-1-SYNTH",
+        "protocol": "TP-DEGRADATION",
+        "measurement_condition": "after 12 h in collagenase solution (2 U/mL) at 37 °C",
+        "specimen_note": "HG-1 (7.5% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-DEGRADATION-HG2-12H",
+        "property": "degradation_ratio",
+        "value": 60.5,
+        "unit": "%",
+        "uncertainty": "± 2.9",
+        "value_type": "numerical",
+        "material": "MC-HG-2",
+        "process": "PC-HG-2-SYNTH",
+        "protocol": "TP-DEGRADATION",
+        "measurement_condition": "after 12 h in collagenase solution (2 U/mL) at 37 °C",
+        "specimen_note": "HG-2 (10% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-DEGRADATION-HG3-12H",
+        "property": "degradation_ratio",
+        "value": 46.9,
+        "unit": "%",
+        "uncertainty": "± 6.3",
+        "value_type": "numerical",
+        "material": "MC-HG-3",
+        "process": "PC-HG-3-SYNTH",
+        "protocol": "TP-DEGRADATION",
+        "measurement_condition": "after 12 h in collagenase solution (2 U/mL) at 37 °C",
+        "specimen_note": "HG-3 (12.5% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-COMPRESSION-HG1",
+        "property": "compression_modulus",
+        "value": 21.2,
+        "unit": "kPa",
+        "uncertainty": "± 4.2",
+        "value_type": "numerical",
+        "material": "MC-HG-1",
+        "process": "PC-HG-1-SYNTH",
+        "protocol": "TP-COMPRESSION",
+        "specimen_note": "HG-1 (7.5% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-COMPRESSION-HG2",
+        "property": "compression_modulus",
+        "value": 39.1,
+        "unit": "kPa",
+        "uncertainty": "± 5.1",
+        "value_type": "numerical",
+        "material": "MC-HG-2",
+        "process": "PC-HG-2-SYNTH",
+        "protocol": "TP-COMPRESSION",
+        "specimen_note": "HG-2 (10% w/v GelMA) hydrogel",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-COMPRESSION-HG3",
+        "property": "compression_modulus",
+        "value": 66.5,
+        "unit": "kPa",
+        "uncertainty": "± 12.1",
+        "value_type": "numerical",
+        "material": "MC-HG-3",
+        "process": "PC-HG-3-SYNTH",
+        "protocol": "TP-COMPRESSION",
+        "specimen_note": "HG-3 (12.5% w/v GelMA) hydrogel; upper end of reported range",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-ADHESION-CYTOSKELETON-YAP",
+        "name": "Adhesion-based spatial mechanical stimulation promotes Yap cytoplasm-to-nucleus translocation",
+        "driver": "Adhesion-induced spatial mechanical stimulation from ECM mimic hydrogel transmitted through integrin-mediated cell adhesion and cytoskeleton assembly/rearrangement",
+        "response_property": "Yap cytoplasm-to-nucleus translocation",
+        "direction": "increase",
+        "material_family": "GelMA-based ECM mimic hydrogel with adherent BMSCs",
+        "scope_features": "Requires intact cytoskeleton rearrangement; inhibited by Cytochalasin D; the effect is attributed to adhesion-induced mechanical stimulation rather than the hydrogel material itself (plate vs GelMA-coated groups showed no difference)",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-CYTOSKELETON-TEAD4",
+        "name": "Spatial mechanical stimulation-induced cytoskeleton rearrangement increases Tead4 expression and nuclear translocation",
+        "driver": "Spatial mechanical stimulation-induced cytoskeleton rearrangement",
+        "response_property": "Tead4 expression and cytoplasm-to-nucleus translocation",
+        "direction": "increase",
+        "material_family": "GelMA-based ECM mimic hydrogel with adherent BMSCs",
+        "scope_features": "Inhibited by Cytochalasin D but not by Verteporfin (Yap translocation inhibitor), indicating the effect acts through cytoskeleton rearrangement rather than Yap translocation",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-YAP-TEAD4-KAT7",
+        "name": "Nuclear Yap/Tead4 complex suppresses Kat7 expression and cell senescence",
+        "driver": "Nuclear Yap/Tead4 complex formed via Yap and Tead4 nucleus translocation",
+        "response_property": "Kat7 expression and BMSC senescence ratio",
+        "direction": "decrease",
+        "material_family": "GelMA-based ECM mimic hydrogel with adherent BMSCs",
+        "scope_features": "Kat7 inhibition reversed by Cytochalasin D and Verteporfin; authors note the epigenetic mechanism by which the Yap/Tead4 complex regulates Kat7 expression has not been fully elucidated",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-MECHANOTRANSDUCTION-MULTIDIFFERENTIATION",
+        "name": "Yap/Tead4 mechanotransduction mediated Kat7 downregulation enhances BMSC multidirectional differentiation",
+        "driver": "Adhesion-based spatial mechanical stimulation activating Yap/Tead4 mechanotransduction with Kat7 downregulation",
+        "response_property": "Multidirectional differentiation of BMSCs toward osteogenic, chondrogenic, and tendonogenic lineages",
+        "direction": "increase",
+        "material_family": "GelMA-based ECM mimic hydrogel with adherent BMSCs (HG-2/3d-BMSC organoid)",
+        "scope_features": "Established under osteogenic differentiation induction; effect blocked by Cytochalasin D (cytoskeleton interruption) and Verteporfin (Yap inhibition); greater in adherent (HG-2/3d-BMSC) than nonadherent (HG-2/BMSC) BMSCs",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-GELMA-RGD-INTEGRIN",
+        "name": "RGD motifs on GelMA bind integrin receptors activating mechanotransduction pathways",
+        "driver": "RGD peptide motifs on GelMA specifically binding integrin receptors on cell membranes",
+        "response_property": "Activation of mechanotransduction pathways including FAK/PI3K signaling and downstream Yap/Tead4 nuclear translocation",
+        "direction": "increase",
+        "material_family": "GelMA-based biomimetic ECM hydrogels",
+        "scope_features": "Presented as reported background rationale; described as enhancing mechanical signal transmission efficiency via downstream Yap/Tead4 nuclear translocation",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-GELMA-FACTOR-ADSORPTION",
+        "name": "Hydrophilic gelatin-based network adsorbs regenerative factors enabling sustained biochemical signal release",
+        "driver": "Hydrophilic gelatin-based network of GelMA adsorbing regenerative factors such as VEGF and FGF from the tissue niche",
+        "response_property": "Biocompatible microenvironment with sustained biochemical signal release guiding cell differentiation and tissue remodeling",
+        "direction": "increase",
+        "material_family": "GelMA-based biomimetic ECM hydrogels",
+        "scope_features": "Presented as reported background property of GelMA; described as enabling sustained biochemical signal release",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-MATRIX-STIFFNESS-DIFFERENTIATION",
+        "name": "Matrix stiffness in specific ranges promotes osteogenic, chondrogenic, and tenogenic gene activation",
+        "driver": "Matrix stiffness of the hydrogel microenvironment",
+        "response_property": "Osteogenesis-related genes (RUNX2, OSTERIX), cartilage cell differentiation, and tendon differentiation markers (TENOMODULIN, SCX)",
+        "direction": "increase",
+        "material_family": "Hydrogel matrices loaded with mesenchymal stem cells",
+        "scope_features": "Reported optimal stiffness intervals: 25-40 kPa for osteogenesis-related gene activation of loaded hMSCs, 15-30 kPa for cartilage cell differentiation, 30-50 kPa for tendon differentiation marker expression; stated as previously reported",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-VISCOSITY-CELL-UNIFORMITY",
+        "name": "Hydrogel viscosity governs cell sedimentation and distribution uniformity",
+        "driver": "Hydrogel viscosity (buoyancy acting on cells)",
+        "response_property": "Cell sedimentation and distribution uniformity",
+        "direction": "non_monotonic",
+        "material_family": "GelMA-based hydrogels with varying mass volume fraction",
+        "scope_features": "Low-viscosity hydrogels result in poor cell sedimentation and uneven cell distribution; high-viscosity hydrogels ensure good cell uniformity by increasing buoyancy acting on cells",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-PERIPHERAL-MINERALIZATION",
+        "name": "Peripheral implant regions show greater mineralization due to microenvironment nutrient/oxygen gradients",
+        "driver": "Microenvironment differences: more direct host vasculature contact, efficient nutrient and oxygen gradients, and higher interstitial fluid flow rates in peripheral regions",
+        "response_property": "Mineralization deposition (more prominent in peripheral than central implant regions)",
+        "direction": "increase",
+        "material_family": "Hydrogel-cell complex implants in subcutaneous nude mouse model",
+        "scope_features": "Observed in subcutaneous implantation model; attributed to more adequate nutrition and oxygen for cells in peripheral regions and reduced metabolic waste accumulation",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-CONTROLLED-DEGRADATION-SPACE",
+        "name": "Controlled degradation profile provides space for cytoskeleton extension and cell adhesion",
+        "driver": "Controlled degradation profile of GelMA hydrogels",
+        "response_property": "Space available for cytoskeleton extension and cell adhesion",
+        "direction": "increase",
+        "material_family": "GelMA-based ECM mimic hydrogels",
+        "scope_features": "Stated as aligning with tissue regeneration requirements; degradation measured in collagenase solution",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      }
+    ]
+  }
+}

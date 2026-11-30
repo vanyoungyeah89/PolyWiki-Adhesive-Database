@@ -1,0 +1,990 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-HHK",
+        "material_type": "natural",
+        "name": "Human hair keratin (HHK)",
+        "description": "Keratin extracted from human hair waste after removal of keratin-associated proteins (KAP), by reductive Shindai method; free thiol content 0.341 ± 0.034 mmol g−1.",
+        "components": [
+          {
+            "ref": "MC-cysteine-thiol",
+            "role": "functional group (free thiol)",
+            "amount": 0.341,
+            "unit": "mmol g^-1",
+            "basis": "per gram HHK"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-cysteine-thiol",
+        "material_type": "monomer",
+        "name": "Cysteine thiol (reduced cysteine residue)",
+        "description": "Free thiol groups of cysteine residues in HHK that participate in metal-thiolate complexation; terminal compositional unit.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-AgNO3",
+        "material_type": "small_molecule",
+        "name": "Silver nitrate",
+        "description": "Silver ion source; Ag+ acts as cross-linker via metal-thiolate complexation.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-HHK-Ag-hydrogel",
+        "material_type": "crosslinked",
+        "name": "HHK-Ag gradient hydrogel",
+        "description": "Gradient hydrogel formed by metal-thiolate (Ag–S) complexation between free thiols of HHK and diffusing Ag+, with additional interactions involving carboxylic and amine side groups. Prepared at varied thiol:Ag mole ratios (0.50, 0.75, 1.00, 1.25, 1.50).",
+        "components": [
+          {
+            "ref": "MC-HHK",
+            "role": "network backbone",
+            "amount": 30,
+            "unit": "mg mL^-1",
+            "basis": "HHK solution concentration before gelation"
+          },
+          {
+            "ref": "MC-AgNO3",
+            "role": "crosslinker / antibacterial agent",
+            "basis": "mole ratio of free thiols in HHK to Ag+ varied 0.50–1.50"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-NEM-HHK",
+        "material_type": "natural",
+        "name": "NEM-blocked HHK (NEM–HHK)",
+        "description": "HHK whose free thiols were deactivated with N-ethylmaleimide at 10 molar excess, forming irreversible thioether bonds; free thiol reduced by 98.67% from 0.355 to 0.005 mmol g−1.",
+        "components": [
+          {
+            "ref": "MC-HHK",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-NEM",
+            "role": "thiol blocking reagent",
+            "amount": 10,
+            "unit": "molar excess",
+            "basis": "relative to free thiols"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-NEM",
+        "material_type": "small_molecule",
+        "name": "N-ethylmaleimide",
+        "description": "Maleimide reagent reacting with free thiols to form irreversible thioether bonds.",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-HHK-extraction",
+        "stage": "post-treatment",
+        "name": "HHK extraction and dialysis (two-step reductive Shindai method)",
+        "description": "Hair cleansed with soap and 70% ethanol; delipidized in chloroform/methanol for 24 h; cut into fragments. KAP dissociation in 25 mM Tris-HCl pH 9.5 with 8 M urea, 200 mM DTT, 25% ethanol at 50 mg mL−1, 72 h at 50 °C; filtered, washed, air-dried. HHK extraction from KAP-free hair in 25 mM Tris-HCl pH 8.5 with 2.6 M thiourea, 5 M urea, 200 mM DTT at 50 mg mL−1, 24 h at 50 °C; filtered and dialyzed (10K MWCO) against DI water to pH 6.5.",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-HHK-Ag-gelation",
+        "stage": "synthesis",
+        "name": "One-step diffusion-mediated gradient gelation of HHK with AgNO3",
+        "description": "Dialyzed HHK diluted to 30 mg mL−1; AgNO3 solutions prepared for 5 thiol:Ag ratios in a 24-well plate (1 mL HHK + 1 mL AgNO3 per hydrogel). Small amount of HHK drop-cast onto AgNO3 to form thin PPM; remaining HHK added; diffusion-mediated gelation overnight 16 h. Hydrogels removed and washed 3× with DI water.",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-NEM-blocking",
+        "stage": "synthesis",
+        "name": "Free thiol blocking of HHK with NEM",
+        "description": "10-molar excess NEM reacted with HHK for 2 h at room temperature; NEM–HHK dialyzed against DI water overnight to remove unreacted NEM; Ellman's assay verification.",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-lyophilization",
+        "stage": "post-treatment",
+        "name": "Lyophilization of hydrogels",
+        "description": "Hydrogels lyophilized to form scaffolds; freeze-drying created an obvious interface between top and bottom regions.",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-Ellman-thiol",
+        "name": "Ellman's assay for free thiol quantification",
+        "description": "Free thiol concentration of dialyzed HHK quantified using Ellman's assay kit (22 582, Thermo Fisher) according to manufacturer's protocol.",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-TEM",
+        "name": "Transmission electron microscopy",
+        "description": "Samples at 0.4 mg mL−1 drop-cast onto glow-discharged full carbon-coated TEM grid (0 1821, Ted Pella); blotted, washed with DI water, negatively stained with 2% uranyl acetate, dried overnight in dry box; viewed under TEM (2010 UHR, JEOL); image analysis with ImageJ.",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-ICP-OES",
+        "name": "ICP-OES silver quantification",
+        "description": "Samples diluted and acidified to pH 1–2 with 1% nitric acid, syringe filtered (0.45 µm); 3 mL introduced at 1.5 mL min−1 into plasma chamber of Optima 8000 (Perkin Elmer); axial mode, Ag emission line 328.068 nm; compared against silver standard for ICP (12 818, Sigma–Aldrich).",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-Turbiscan",
+        "name": "Turbiscan Lab gelation kinetics analysis",
+        "description": "Hydrogel fabricated in 15 × 45 mm clear glass screw thread vial in sample chamber of Turbiscan Lab Analyzer (Microtrac MRB); transmittance and backscatter of near-infrared light measured along sample height every 40 µm for 16 h at 15-min intervals.",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy",
+        "description": "AXIS Supra spectrometer (Kratos Analytical) with monochromatic Al K-alpha source (1487 eV) at 15 kV and 15 mA, hemispherical analyzer; lyophilized samples; charge neutralization by 3.1 V bias; wide and narrow scans at 160 and 20 eV pass energy; processed with ESCApe; charge correction against carbon 1s at 284.4 eV.",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy",
+        "description": "Lyophilized samples sliced; cross-sections exposed by flash-freezing in liquid nitrogen 5 min and cutting before lyophilization; gold-coated 30 s; viewed on thermionic SEM (JSM-6360, JEOL) at 10 kV accelerating voltage and spot size 50.",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-amplitude-sweep",
+        "name": "Oscillatory amplitude sweep rheology",
+        "description": "Rheometer (MCR 501, Anton Paar) with 10 mm parallel plate spindle (PP10); normal force 0.02–0.05 N; amplitude sweep 0.01–1000% strain at constant frequency 6.28 rad s−1; top surface of hydrogel in contact with plate spindle.",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-uniaxial-compression",
+        "name": "Uniaxial compression test",
+        "description": "Electromechanical tester (Criterion Model 42, MTS) with 250 N load cell; hydrogels 15 mm diameter, 5 mm height; pre-load 0.02–0.05 N; compressed at 0.01 mm s−1 to 80% strain; compressive modulus as secant modulus at 10% strain; compressive strength as highest stress.",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-degradation",
+        "name": "In vitro enzymatic/hydrolytic degradation test",
+        "description": "Hydrogel on 40 µm cell strainer insert in 6-well plate with 10 mL ProK (P2308, Sigma–Aldrich) at 0.5 U mL−1 (or PBS pH 7.4); 37 °C oven with shaking platform 180 rpm; n = 6; at each timepoint rinsed with DI water, lyophilized, dry weight measured.",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-water-uptake",
+        "name": "Water uptake measurement",
+        "description": "Lyophilized scaffolds; dry weight recorded; placed in 24-well plate with 2 mL DI water overnight at 37 °C; excess water wiped with wax paper; hydrated weight recorded.",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-disk-diffusion",
+        "name": "Kirby–Bauer disk diffusion susceptibility test",
+        "description": "Against Staphylococcus aureus (25 923, ATCC); LB agar plates (4% LB agar, 100 mm Petri dishes); subculture in LB broth 37 °C 18 h to mid-exponential phase; 0.50 McFarland standard, 150 µL swabbed; hydrogels washed with DI water; HHK solution negative control; 20 µL loaded onto 12 mm disc, hydrogels on unloaded disc; incubated 37 °C 24 h; imaged with iBright CL1000; inhibition zones measured with ImageJ.",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-leaching",
+        "name": "Silver leaching study",
+        "description": "Hydrogels washed 3× with sterile PBS and equilibrated in DMEM overnight (day 0); at days 1, 3, 5, 7 media collected and fresh media added; samples diluted with 1% nitric acid and syringe filtered (0.45 µm); Ag+ quantified by ICP-OES; cumulative release calculated by Equation (4).",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-Alamar-blue",
+        "name": "Alamar Blue metabolic assay",
+        "description": "Alamar Blue assay (A50101, Thermo Fisher) per manufacturer's instructions; samples incubated 3 h; fluorescence intensity emitted at 590 nm (Biotek Synergy H1, Agilent).",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-Hoechst-PI",
+        "name": "Hoechst/PI viability staining",
+        "description": "Hoechst 33 342 (1:10 000) and Propidium iodide (P4864, Thermo Fisher, 1:1000) in PBS; confocal laser scanning microscope (LSM 710, Carl Zeiss); analyzed with Analyze Particle function in ImageJ; viability by Equation (5).",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-CellROX",
+        "name": "CellROX Green oxidative stress assay",
+        "description": "CellROX Green reagent (C10444, Thermo Fisher) added to live cells per manufacturer's protocol; nuclei stained with Hoechst 33 342; positive control HDFs on glass coverslips treated with 200 µM tBHP 2 h; imaged under confocal microscope (Stellaris 5, Leica); integrated intensity per cell quantified with threshold function in ImageJ.",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence",
+        "name": "Immunofluorescence staining",
+        "description": "On day 7 cells washed with chilled PBS, fixed with 4% PFA 20 min; permeabilized with 0.2% Triton X-100 in PBS; blocked with 2% BSA in PBS 1 h; primary antibodies (fibronectin ab2413, collagen III ab7778, alpha-SMA ab7817, Abcam) in 0.2% BSA/0.1% Triton X-100 overnight at 4 °C; secondary antibodies (A21443/A21463, Thermo Fisher) with Hoechst 33 342 and phalloidin 488 (A12379) at room temperature 1 h; imaged on Stellaris 5 (Leica); integrated intensity via ImageJ.",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-in-vivo-wound",
+        "name": "In vivo full-thickness excisional wound healing mouse model",
+        "description": "IACUC-approved; three groups: control (no intervention), GelMA hydrogel (3D control), 1.25 hydrogel; hydrogels sterilized and punched to 6 mm; C57BL/6J mice anesthetized with isoflurane; two 6 mm full-thickness excisional wounds on dorsal skin; 1.25 hydrogel flipped porous side down; Tegaderm applied; day 4 (6 wounds/group) and day 7 (12 wounds/group); euthanized, dorsal skins excised, fixed in 4% PFA overnight at 4 °C.",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-histology",
+        "name": "Histological analysis (H&E and Picrosirius Red)",
+        "description": "Fixed tissues bisected, dehydrated, paraffin-embedded, sectioned 5 µm (RM2265, Leica); H&E staining with hematoxylin 5 min, acid alcohol 15 s, Scott's tap water 2 min, eosin 2 min; PSR staining (ab150681, Abcam) 1 h at room temperature; mounted with CytoSeal 60; brightfield images with slide scanner (AxioScan, Zeiss); measurements in ImageJ.",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-HHK-free-thiol-ellman",
+        "material": "MC-HHK",
+        "process": "PC-HHK-extraction",
+        "protocol": "TP-Ellman-thiol",
+        "property": "free_thiol_content",
+        "value": 0.341,
+        "uncertainty": "± 0.034",
+        "unit": "mmol g^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-TEM-HHK-globular-aggregate-diameter",
+        "material": "MC-HHK",
+        "protocol": "TP-TEM",
+        "property": "globular_aggregate_diameter",
+        "value": 26.31,
+        "uncertainty": "± 7.49",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-TEM-HHK-Ag-filament-diameter",
+        "material": "MC-HHK",
+        "protocol": "TP-TEM",
+        "property": "mean_filament_diameter",
+        "value": 10.65,
+        "uncertainty": "± 1.65",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-TEM-HHK-globular-area-percent",
+        "material": "MC-HHK",
+        "protocol": "TP-TEM",
+        "property": "globular_aggregate_area_percentage",
+        "value": 3.24,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-TEM-HHK-Ag-globular-area-percent",
+        "material": "MC-HHK-Ag-hydrogel",
+        "protocol": "TP-TEM",
+        "property": "globular_aggregate_area_percentage",
+        "value": 1.86,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-1.50-supernatant-HHK-concentration",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "property": "residual_supernatant_HHK_concentration",
+        "value": 10.13,
+        "uncertainty": "± 0.54",
+        "unit": "mg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-1.50-supernatant-free-thiol",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "property": "residual_supernatant_free_thiol",
+        "value": 3.43,
+        "uncertainty": "± 0.18",
+        "unit": "mM",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-NEM-HHK-free-thiol-after-blocking",
+        "material": "MC-NEM-HHK",
+        "process": "PC-NEM-blocking",
+        "protocol": "TP-Ellman-thiol",
+        "property": "free_thiol_content",
+        "value": 0.005,
+        "unit": "mmol g^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-HHK-free-thiol-before-NEM",
+        "material": "MC-HHK",
+        "process": "PC-NEM-blocking",
+        "protocol": "TP-Ellman-thiol",
+        "property": "free_thiol_content",
+        "value": 0.355,
+        "unit": "mmol g^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-NEM-HHK-thiol-reduction-percent",
+        "material": "MC-NEM-HHK",
+        "process": "PC-NEM-blocking",
+        "protocol": "TP-Ellman-thiol",
+        "property": "free_thiol_reduction",
+        "value": 98.67,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-0.50-large-pore-wall-thickness",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-SEM",
+        "property": "large_flat_pore_wall_thickness",
+        "value": 5.597,
+        "uncertainty": "± 1.89",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-0.50-small-pore-wall-thickness",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-SEM",
+        "property": "small_pore_wall_thickness",
+        "value": 0.436,
+        "uncertainty": "± 0.15",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-1.25-pore-size-top",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-SEM",
+        "property": "pore_size_top_region",
+        "value": 0.35,
+        "uncertainty": "± 0.11",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-1.25-pore-size-middle",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-SEM",
+        "property": "pore_size_middle_region",
+        "value": 1.04,
+        "uncertainty": "± 0.56",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-1.25-pore-size-bottom",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-SEM",
+        "property": "pore_size_bottom_region",
+        "value": 6.09,
+        "uncertainty": "± 1.96",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-1.25-storage-modulus",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-amplitude-sweep",
+        "property": "storage_modulus",
+        "value": 416.33,
+        "uncertainty": "± 0.05",
+        "unit": "Pa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-0.50-storage-modulus",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-amplitude-sweep",
+        "property": "storage_modulus",
+        "value": 1228.33,
+        "uncertainty": "± 0.26",
+        "unit": "Pa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-0.50-crossover-strain",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-amplitude-sweep",
+        "property": "crossover_point_strain",
+        "value": 25.24,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-0.50-compressive-modulus",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 2.18,
+        "uncertainty": "± 0.04",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-1.25-compressive-modulus",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 1.3,
+        "uncertainty": "± 0.09",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-0.50-compressive-strength",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_strength",
+        "value": 50.54,
+        "uncertainty": "± 7.16",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-1.25-compressive-strength",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_strength",
+        "value": 190.57,
+        "uncertainty": "± 44.93",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-0.50-remaining-mass-ProK-day14",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-degradation",
+        "property": "remaining_mass_proteinase_K_day14",
+        "value": 56.02,
+        "uncertainty": "± 2.81",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-1.00-remaining-mass-ProK-day14",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-degradation",
+        "property": "remaining_mass_proteinase_K_day14",
+        "value": 14.39,
+        "uncertainty": "± 1.31",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-1.25-water-uptake",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-water-uptake",
+        "property": "water_uptake",
+        "value": 587.05,
+        "uncertainty": "± 16.35",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-0.50-water-uptake",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-water-uptake",
+        "property": "water_uptake",
+        "value": 1106.06,
+        "uncertainty": "± 106",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-0.50-inhibition-zone",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-disk-diffusion",
+        "property": "inhibition_zone_diameter",
+        "value": 20.21,
+        "uncertainty": "± 0.94",
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-1.25-inhibition-zone",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-disk-diffusion",
+        "property": "inhibition_zone_diameter",
+        "value": 16.43,
+        "uncertainty": "± 0.28",
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-AgNO3-CC50-HDF",
+        "material": "MC-AgNO3",
+        "protocol": "TP-Alamar-blue",
+        "property": "CC50_against_HDF",
+        "value": 19.32,
+        "uncertainty": "± 2.48",
+        "unit": "µM",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-cumulative-Ag-release-day7",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-leaching",
+        "property": "cumulative_silver_release_day7",
+        "value": 0.73,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-1.25-cell-viability-day7",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Hoechst-PI",
+        "property": "cell_viability_day7",
+        "value": 98.83,
+        "uncertainty": "± 0.95",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-1.00-cell-viability-day1",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Hoechst-PI",
+        "property": "cell_viability_day1",
+        "value": 91.86,
+        "uncertainty": "± 2.75",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-1.00-cell-viability-day7",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Hoechst-PI",
+        "property": "cell_viability_day7",
+        "value": 78.97,
+        "uncertainty": "± 6.36",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-1.25-compressive-modulus-collagen-control",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 1.04,
+        "uncertainty": "± 0.18",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-epithelial-tongue-1.25-day7",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-histology",
+        "property": "epithelial_tongue_length_day7",
+        "value": 755.51,
+        "uncertainty": "± 391.40",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-1.25-collagen-content-ratio-vs-control",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-histology",
+        "property": "normalized_collagen_content_ratio_vs_control",
+        "value": 1.95,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-1.25-collagen-content-ratio-vs-GelMA",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-histology",
+        "property": "normalized_collagen_content_ratio_vs_GelMA",
+        "value": 1.42,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-Dapp-0.50",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Turbiscan",
+        "property": "apparent_diffusion_coefficient_gel_front",
+        "value": 1.55e-05,
+        "uncertainty": "± 0.23e-05",
+        "unit": "cm^2 s^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "PR-Dapp-1.25",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Turbiscan",
+        "property": "apparent_diffusion_coefficient_gel_front",
+        "value": 1.2e-06,
+        "uncertainty": "± 0.05e-06",
+        "unit": "cm^2 s^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR-gelation-time-1.25",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Turbiscan",
+        "property": "time_for_complete_gelation",
+        "value": 12.92,
+        "uncertainty": "± 0.52",
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-gelation-time-0.50",
+        "material": "MC-HHK-Ag-hydrogel",
+        "process": "PC-HHK-Ag-gelation",
+        "protocol": "TP-Turbiscan",
+        "property": "time_for_complete_gelation",
+        "value": 4.92,
+        "uncertainty": "± 0.29",
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-Ag-S-crosslink-gelation",
+        "driver": "Metal-thiolate (Ag–S) complexation between free cysteine thiols of HHK and diffusing Ag+ (with additional interactions involving carboxylic and amine side groups)",
+        "response_property": "hydrogel formation / gelation of HHK solution",
+        "direction": "increase",
+        "material_family": "cysteine-rich keratin (human hair keratin) hydrogels crosslinked by Ag+",
+        "scope_features": "Requires free thiols; when free thiols are blocked with NEM, clean membrane formation and regular gradient hydrogel are lost and only irregular Ag-associated clumps form, though Ag+ is still consumed by carboxylic and amine side groups",
+        "support_list": [
+          "PR-0.50-storage-modulus",
+          "PR-1.25-storage-modulus",
+          "PR-NEM-HHK-thiol-reduction-percent",
+          "PR-1.50-supernatant-free-thiol"
+        ],
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "ME-instantaneous-PPM-formation",
+        "driver": "High affinity between HHK thiols and Ag+ causing instantaneous complexation at the interface",
+        "response_property": "formation of a self-supporting partially permeable membrane (PPM) enabling one-step gradient gelation",
+        "direction": "increase",
+        "material_family": "cysteine-rich keratin solutions in contact with AgNO3 solutions",
+        "scope_features": "Applies at the interface between HHK solution and AgNO3 solution; other metal ions such as zinc(II) and gold(III) reportedly yield gradient hydrogels similarly",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "ME-Ag-concentration-gradient-drives-diffusion",
+        "driver": "Higher initial Ag+ concentration creating a greater Ag+ concentration gradient and larger Ag+ flux",
+        "response_property": "apparent diffusion coefficient of gel front (D_app) and time required for complete gelation",
+        "direction": "increase",
+        "material_family": "HHK-Ag gradient hydrogels across thiol:Ag mole ratios",
+        "scope_features": "Observed as thiol:Ag ratio decreases from 1.25 to 0.50; attributed to diffusion of Ag+ upward through the PPM into the HHK solution",
+        "support_list": [
+          "PR-Dapp-0.50",
+          "PR-Dapp-1.25",
+          "PR-gelation-time-0.50",
+          "PR-gelation-time-1.25"
+        ],
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-thicker-pore-walls-higher-storage-modulus",
+        "driver": "Higher fraction of large flat pores with thicker walls giving denser/less uniform network",
+        "response_property": "storage modulus and compressive modulus",
+        "direction": "increase",
+        "material_family": "HHK-Ag gradient hydrogels",
+        "scope_features": "Attributed to difference in initial Ag+ concentration during fabrication (0.50 vs 1.25); thicker pore walls reported by others to improve mechanical properties of scaffolds",
+        "support_list": [
+          "PR-0.50-storage-modulus",
+          "PR-0.50-compressive-modulus",
+          "PR-0.50-large-pore-wall-thickness"
+        ],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "ME-nonuniform-porosity-G-prime-above-G-double-prime",
+        "driver": "Nonuniform porosity and pore wall thickness leading to nonuniform mechanical properties and differential deformation kinetics across sample height",
+        "response_property": "storage modulus exceeding loss modulus beyond the linear viscoelastic region (no crossover to G″ > G′) and crossover strain",
+        "direction": "non-monotonic",
+        "material_family": "gradient hydrogels with porosity gradients",
+        "scope_features": "Contrasted with non-gradient isotropic hydrogels where G″ becomes greater than G′ beyond crossover",
+        "support_list": [
+          "PR-0.50-crossover-strain"
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "ME-thick-walls-lower-pore-surface-area-retard-degradation",
+        "driver": "Thicker pore walls (denser network) hindering enzymatic cleavage/hydrolytic degradation and larger pore size reducing surface area-to-volume ratio for Proteinase K and PBS interaction",
+        "response_property": "degradation rate / remaining mass",
+        "direction": "decrease",
+        "material_family": "HHK-Ag gradient hydrogels",
+        "scope_features": "Compares 0.50 (larger flat pores, thicker walls) with 1.00 hydrogel under Proteinase K and PBS degradation",
+        "support_list": [
+          "PR-0.50-remaining-mass-ProK-day14",
+          "PR-1.00-remaining-mass-ProK-day14"
+        ],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-Ag-content-antibacterial-activity",
+        "driver": "Silver ion concentration incorporated in the hydrogel (Ag+ complexed with HHKs)",
+        "response_property": "antibacterial activity against Staphylococcus aureus (inhibition zone)",
+        "direction": "increase",
+        "material_family": "HHK-Ag gradient hydrogels",
+        "scope_features": "Attributed to higher Ag+ concentration used in fabrication of 0.50 relative to 1.25; HHK solution negative control produced no inhibition zone",
+        "support_list": [
+          "PR-0.50-inhibition-zone",
+          "PR-1.25-inhibition-zone"
+        ],
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "ME-higher-Ag-content-lower-HDF-viability",
+        "driver": "Higher amount of Ag present in the hydrogel",
+        "response_property": "HDF metabolic activity and viability",
+        "direction": "decrease",
+        "material_family": "HHK-Ag gradient hydrogels",
+        "scope_features": "Observed for 0.50 and 0.75 hydrogels compared with 1.00 and 1.25 hydrogels; Ag+ mechanism of action against bacteria commonly postulated as membrane disruption and oxidative stress",
+        "support_list": [
+          "PR-1.00-cell-viability-day1",
+          "PR-1.00-cell-viability-day7",
+          "PR-1.25-cell-viability-day7"
+        ],
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME-poor-adhesion-transient-ROS",
+        "driver": "Integrin-mediated cell adhesion and spreading (poor initial adhesion with spherical morphology) inducing transient ROS generation",
+        "response_property": "oxidative stress marker (CellROX green intensity per cell) in HDFs",
+        "direction": "non-monotonic",
+        "material_family": "HHK-Ag gradient hydrogels cultured with human dermal fibroblasts",
+        "scope_features": "Elevated on day 1 on 1.25 hydrogel, decreasing from day 3 onward below the control; all timepoints far below tBHP positive control",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "ME-continuous-Ag-diffusion-persistent-Ag-S-interaction",
+        "driver": "Continuous diffusion of Ag+ into the HHK solution as long as an ionic concentration gradient exists, with ongoing interaction with the formed HHK-Ag network",
+        "response_property": "continued increase in backscattered light fraction across hydrogel height after full gelation and resulting microstructure (larger flat pores with thicker walls)",
+        "direction": "increase",
+        "material_family": "HHK-Ag gradient hydrogels",
+        "scope_features": "Attributed to higher initial Ag+ content (0.50 ratio); thicker-wall large flat pores interfere with light transmission giving higher backscatter signals",
+        "support_list": [
+          "PR-0.50-large-pore-wall-thickness",
+          "PR-0.50-small-pore-wall-thickness"
+        ],
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      }
+    ]
+  }
+}

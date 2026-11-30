@@ -1,0 +1,542 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PEGDA-700",
+        "name": "poly(ethylene glycol) diacrylate (PEGDA, Mn = 700 Da)",
+        "material_type": "macromer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PEGDA-prepolymer-90",
+        "name": "PEGDA prepolymer solution (90% PEGDA v/v, 0.25% LAP w/v)",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC-PEGDA-700",
+            "role": "monomer/prepolymer",
+            "amount": "90",
+            "unit": "% v/v",
+            "basis": "prepolymer solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PEGDA-prepolymer-range",
+        "name": "PEGDA prepolymer solutions (10%-90% v/v PEGDA, 0.25% w/v LAP)",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC-PEGDA-700",
+            "role": "monomer/prepolymer",
+            "amount": "10-90",
+            "unit": "% v/v",
+            "basis": "prepolymer solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PBA-precursor",
+        "name": "phenylboronic acid (PBA) hydrogel precursor",
+        "material_type": "formulation",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PEGDA-prep",
+        "name": "PEGDA prepolymer solution preparation",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing",
+            "description": "mixed for 10 min using a magnetic stirrer"
+          },
+          {
+            "order": 2,
+            "operation": "filtration",
+            "description": "filtered with 0.2 μm pore size"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-PEGDA-UV-partial-crosslink",
+        "name": "UV partial cross-linking of PEGDA prepolymer (1 mm layer)",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "pipetting",
+            "description": "30 μL prepolymer pipetted onto Sigmacote-modified microscope glass slide"
+          },
+          {
+            "order": 2,
+            "operation": "spacer assembly",
+            "description": "PDMS spacer placed between microscope slide and coverslip to control prepolymer layer thickness of 1 mm"
+          },
+          {
+            "order": 3,
+            "operation": "UV cross-linking",
+            "description": "partially cross-linked by UV light (3.5 mW cm-2, Omnicure S2000) for 10 s"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-PEGDA-fs-densification",
+        "name": "femtosecond laser densification of 90% PEGDA hydrogel",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fs laser writing",
+            "description": "focused fs laser (690-1080 nm, 80 MHz, 140 fs; NA = 0.55, 10x objective) used to generate user-defined patterns by moving the XYZ stage; power 200 mW and scanning speed 1000 μm/s selected for densification; patterns generated 100-500 μm below the surface"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-PBA-crosslink",
+        "name": "UV cross-linking of PBA hydrogel precursor (1 mm, 4 s)",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "casting",
+            "description": "precursor solution pipetted within a space created by two standard glass slides and spacers to prepare a 1 mm thick rectangular sample"
+          },
+          {
+            "order": 2,
+            "operation": "UV cross-linking",
+            "description": "kept in a UV box (390-410 nm) and cross-linked for 4 s to keep a partially cross-linked state"
+          },
+          {
+            "order": 3,
+            "operation": "washing/soaking",
+            "description": "washed in DI water and soaked in 0.1% LAP solution for 10 min"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-PBA-fs-densification",
+        "name": "femtosecond laser densification of PBA hydrogel line gratings",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fs laser writing",
+            "description": "line gratings densified at power 400 mW and scanning speed 400 μm/s with a 50x objective (0.55 NA)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-refractometer-RI",
+        "name": "digital refractometer refractive index measurement",
+        "technique": "digital refractometer",
+        "instrument": "Sper Scientific digital refractometer",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-absorption-spectra",
+        "name": "scanning spectrophotometer absorption spectra (250-1100 nm)",
+        "technique": "UV-vis absorption spectrophotometry",
+        "instrument": "Thermo Scientific scanning spectrophotometer",
+        "acquisition_conditions": {
+          "wavelength_range": "250 to 1100 nm",
+          "sample_holder": "plastic cuvettes"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-rheometer-modulus",
+        "name": "rheometer storage/loss modulus at 0.5% strain, 0.1-100 Hz, 25 °C",
+        "technique": "oscillatory rheometry",
+        "instrument": "AR2000 rheometer (TA Instruments, USA)",
+        "acquisition_conditions": {
+          "geometry": "8 mm diameter bottom plate",
+          "gap": "0.5 mm",
+          "strain": "0.5%",
+          "frequency_range": "0.1-100 Hz",
+          "temperature": "25 °C",
+          "elastic_modulus_equation": "E = 2G(1 + τ), Poisson's ratio τ assumed 0.33"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-swelling-gravimetric",
+        "name": "swelling ratio by dried/swollen weight measurement",
+        "technique": "gravimetric swelling measurement",
+        "instrument": "laboratory balance (Thermo Scientific)",
+        "acquisition_conditions": {
+          "immersion_medium": "PBS",
+          "immersion_time": "12 h",
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-phase-contrast-confocal",
+        "name": "phase-contrast and confocal microscopy of densified gratings",
+        "technique": "phase-contrast microscopy and confocal microscopy",
+        "instrument": "Leica DM6000; Zeiss observer X1",
+        "acquisition_conditions": {
+          "hydration": "samples kept hydrated during phase-contrast microscopy",
+          "staining": "incubated in Rhodamine B solution (10% w/v) for 2 min, washed three times with PBS before confocal imaging",
+          "objective": "10x"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-diffraction-HeNe",
+        "name": "He-Ne laser diffraction pattern and diffraction-order intensity measurement",
+        "technique": "far-field diffraction with He-Ne laser",
+        "instrument": "He-Ne laser (11 mW, Thorlabs, USA); CMOS camera (Thorlabs, USA); power meter (Newport, USA)",
+        "acquisition_conditions": {
+          "wavelength": "632.8 nm",
+          "camera_distance": "100 mm from sample",
+          "power_meter_mounting": "mounted on a linear stage (Thorlabs, USA) at same location as camera"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-PBA-pH-diffraction",
+        "name": "PBA grating diffraction response to pH (screen capture, ImageJ analysis)",
+        "technique": "diffraction pattern capture with white screen and digital camera",
+        "instrument": "Canon EOS Rebel T6i; FiveEasy F20 pH meter (Mettler Toledo); ImageJ; Origin",
+        "acquisition_conditions": {
+          "screen_distance": "1.5 m from sample",
+          "buffer": "Tris-HCl (pH 8.59) with added 1 M NaOH",
+          "replicates": "all experiments repeated three times"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PEGDA10-normalized-absorption",
+        "property": "normalized_absorption",
+        "value": 0.4,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-range",
+        "notes": "PEGDA 10% hydrogel held in standard cuvette",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-PEGDA50plus-normalized-absorption",
+        "property": "normalized_absorption",
+        "value": 0.2,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-range",
+        "notes": "reported value for increasing concentration over 50%; concentration-resolved values not given in text",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR-PEGDA90-refractive-index",
+        "property": "refractive_index",
+        "value": 1.48,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "notes": "maximum RI reported for 90% PEGDA hydrogels",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-PEGDA90-elastic-modulus",
+        "property": "elastic_modulus",
+        "value": 176,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "protocol": "TP-rheometer-modulus",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-PEGDA90-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 1.51,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "protocol": "TP-swelling-gravimetric",
+        "notes": "reported as maximum of swelling ratio range 1.05 to 1.51 increasing with PEGDA concentration",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-PEGDA-lowest-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 1.05,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-range",
+        "protocol": "TP-swelling-gravimetric",
+        "notes": "reported as minimum of swelling ratio range 1.05 to 1.51 increasing with PEGDA concentration; concentration assignment not specified in text",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-period",
+        "property": "grating_period",
+        "value": 10,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-line-width",
+        "property": "grating_line_width",
+        "value": 1,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-height",
+        "property": "grating_height",
+        "value": 14.52,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-diffraction-intensity-ratio",
+        "property": "first_to_zeroth_diffraction_intensity_ratio",
+        "value": 0.01087,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "protocol": "TP-diffraction-HeNe",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-RI-change",
+        "property": "refractive_index_change",
+        "value": 0.0051,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "protocol": "TP-diffraction-HeNe",
+        "notes": "calculated from measured diffraction-order intensity ratio",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-densified-grating-RI-change-conclusion",
+        "property": "refractive_index_change",
+        "value": 0.0051,
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-90",
+        "process": "PC-PEGDA-fs-densification",
+        "protocol": "TP-diffraction-HeNe",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-PBA-grating-period",
+        "property": "grating_period",
+        "value": 3,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC-PBA-precursor",
+        "process": "PC-PBA-fs-densification",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-PBA-max-swelling-pH-threshold",
+        "property": "pH_response_onset",
+        "value": 8.8,
+        "value_type": "numerical",
+        "material": "MC-PBA-precursor",
+        "process": "PC-PBA-fs-densification",
+        "protocol": "TP-PBA-pH-diffraction",
+        "notes": "text states maximum swelling observed beyond pH 8.8 and swelling nearly plateauing beyond pH 9",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-PBA-swelling-plateau-pH",
+        "property": "pH_response_plateau",
+        "value": 9,
+        "value_type": "numerical",
+        "material": "MC-PBA-precursor",
+        "process": "PC-PBA-fs-densification",
+        "protocol": "TP-PBA-pH-diffraction",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-PBA-conjugate-base-pKa",
+        "property": "pKa",
+        "value": 8.8,
+        "value_type": "numerical",
+        "material": "MC-PBA-precursor",
+        "notes": "literature-reported pKa of phenylboronic acid cited by authors as linked to nonlinear pH response",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-PEGDA-RI-minimum-fig2-caption",
+        "property": "refractive_index",
+        "value_range": "1.35-1.48",
+        "value_type": "numerical",
+        "material": "MC-PEGDA-prepolymer-range",
+        "notes": "figure caption text states RI increases from 1.35 to 1.48 with increasing PEGDA concentration (10%-90%)",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-fs-densification-two-photon-crosslinking",
+        "name": "fs laser densification via two-photon cross-linking of free acrylate groups",
+        "driver": "two-photon cross-linking of free acrylate groups in the presence of photoinitiator (LAP) at lower fs laser dosages, likely causing collapse and compaction of PEGDA chains",
+        "response_property": "local refractive index of densified region",
+        "direction": "increase",
+        "material_family": "partially cross-linked PEGDA hydrogels",
+        "scope_features": "occurs below the ablation threshold of laser power, stage speed and penetration depth; requires presence of photoinitiator (LAP) and residual free acrylate groups from incomplete UV conversion; distinct from single-photon UV photo-cross-linking",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "ME-fs-densification-requires-photoinitiator",
+        "name": "photoinitiator (LAP) is necessary for fs laser densification",
+        "driver": "presence of photoinitiator (LAP)",
+        "response_property": "fs laser densification (densified lines)",
+        "direction": "necessary condition",
+        "material_family": "PEGDA hydrogels",
+        "scope_features": "stated as a control-observation requirement for densification to occur",
+        "mechanism_category": "author observation",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "ME-densification-does-not-change-composition",
+        "name": "densification-induced RI change does not alter polymer composition (local heat accumulation hypothesis)",
+        "driver": "local heat accumulation at the laser focus",
+        "response_property": "refractive index change without change in polymer composition",
+        "direction": "increase (RI) without chemical composition change",
+        "material_family": "hydrogels densified by fs laser",
+        "scope_features": "below the damage threshold of the hydrogel; authors note the underlying cause remains unclear and may involve collapse/entanglement of polymer chains or water expulsion",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "ME-densification-vs-ablation-threshold",
+        "name": "above-threshold laser dosage causes ablation rather than densification",
+        "driver": "increasing fs laser dosage (power/speed) above threshold",
+        "response_property": "material modification regime (densification vs ablation/voids)",
+        "direction": "non-monotonic (continuous transition from densification to ablation)",
+        "material_family": "partially cross-linked PEGDA hydrogels",
+        "scope_features": "threshold defined by laser power, stage speed and penetration depth",
+        "mechanism_category": "author observation",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-pba-pH-swelling-borate-equilibrium",
+        "name": "PBA conformational shift at pKa drives hydrogel swelling and grating period change",
+        "driver": "pH approaching the pKa of phenylboronic acid (~8.8), shifting equilibrium from uncharged trigonal to charged tetrahedral conformation",
+        "response_property": "hydrogel swelling and change in grating period/diffractive pattern spacing",
+        "direction": "increase (swelling) as pH approaches pKa",
+        "material_family": "PBA (phenylboronic acid) hydrogels with embedded densified gratings",
+        "scope_features": "narrow detection range with nonlinear response; at pH < pKa the hydrogel is in equilibrium state; nonlinearity linked to PBA pKa approximately 8.8",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-pba-grating-period-diffraction-angle",
+        "name": "swelling-induced grating period change alters diffraction angle and first-order maxima spacing",
+        "driver": "hydrogel swelling altering the grating period (d)",
+        "response_property": "diffraction angle and distance between first-order maxima",
+        "direction": "decrease in distance between two first-order maxima",
+        "material_family": "PBA hydrogels with densified line gratings",
+        "scope_features": "only lateral swelling of densified patterns used; vertical swelling negligible due to large sample-to-screen distance; follows g_m = L tan φ_m with φ_m = sin^-1(kλ/d)",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      }
+    ]
+  }
+}

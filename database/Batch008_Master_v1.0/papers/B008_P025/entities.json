@@ -1,0 +1,693 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-DEXTRAN",
+        "material_type": "natural",
+        "name": "dextran",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-DEX-MA-MACROMER",
+        "material_type": "copolymer",
+        "name": "methacrylated dextran (Dex-MA) macromer",
+        "components": [
+          {
+            "ref": "MC-DEXTRAN",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-GMA",
+            "role": "methacrylate_functionalization_reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-GMA",
+        "material_type": "small_molecule",
+        "name": "glycidyl methacrylate",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-DMAP",
+        "material_type": "small_molecule",
+        "name": "4-(N,N-dimethylamino) pyridine",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-IRGACURE2959",
+        "material_type": "small_molecule",
+        "name": "Irgacure 2959",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-DEX-MA-HYDROGEL",
+        "material_type": "crosslinked",
+        "name": "UV-crosslinked Dex-MA hydrogel",
+        "components": [
+          {
+            "ref": "MC-DEX-MA-MACROMER",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "MC-IRGACURE2959",
+            "role": "photoinitiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-FIBRONECTIN",
+        "material_type": "protein",
+        "name": "fibronectin",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-LAMININ",
+        "material_type": "protein",
+        "name": "laminin",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-COLLAGEN-I",
+        "material_type": "protein",
+        "name": "collagen type I",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-COLLAGEN-IV",
+        "material_type": "protein",
+        "name": "collagen type IV",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "MC-FIBRINOGEN",
+        "material_type": "protein",
+        "name": "fibrinogen",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "MC-MATRIGEL",
+        "material_type": "protein",
+        "name": "Matrigel",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-DEX-MA-SYNTHESIS",
+        "stage": "synthesis",
+        "name": "Dex-MA synthesis by GMA functionalization of dextran",
+        "inputs": [
+          {
+            "ref": "MC-DEXTRAN",
+            "amount": "2.0",
+            "unit": "g"
+          },
+          {
+            "ref": "MC-GMA",
+            "role": "molar_equivalent_to_glucopyranose"
+          },
+          {
+            "ref": "MC-DMAP",
+            "amount": "0.2",
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "dextran dissolved in 10 mL anhydrous DMSO with DMAP",
+          "desired molar equivalent of GMA added",
+          "kept constant at 45°C and stirred for 24 hours",
+          "drop-by-drop precipitation into 100 mL ice-chilled isopropanol",
+          "collected via centrifugation",
+          "re-dissolved in milli-Q water and dialyzed against 4 L milli-Q water at 4°C for 3 days with 3 changes daily",
+          "lyophilization"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEX-MA-MACROMER"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "stage": "synthesis",
+        "name": "UV photo-crosslinking of Dex-MA hydrogel, 30 s exposure",
+        "inputs": [
+          {
+            "ref": "MC-DEX-MA-MACROMER",
+            "amount": "3.75",
+            "unit": "% w/v",
+            "basis": "in PBS"
+          },
+          {
+            "ref": "MC-IRGACURE2959",
+            "amount": "0.02",
+            "unit": "% w/v"
+          }
+        ],
+        "operations": [
+          "Dex-MA reconstituted in PBS at 50 mg mL−1",
+          "precursor solution spread onto glass coverslips",
+          "photo-polymerized under Omnicure S2000 UV lamp at 20 mW cm−2 (365 nm) in argon chamber for 30 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEX-MA-HYDROGEL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "stage": "synthesis",
+        "name": "UV photo-crosslinking of Dex-MA hydrogel, 60 s exposure",
+        "inputs": [
+          {
+            "ref": "MC-DEX-MA-MACROMER",
+            "amount": "3.75",
+            "unit": "% w/v",
+            "basis": "in PBS"
+          },
+          {
+            "ref": "MC-IRGACURE2959",
+            "amount": "0.02",
+            "unit": "% w/v"
+          }
+        ],
+        "operations": [
+          "Dex-MA precursor solution spread onto glass coverslips",
+          "photo-polymerized under Omnicure S2000 UV lamp at 20 mW cm−2 (365 nm) in argon chamber for 60 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEX-MA-HYDROGEL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-DEX-MA-UV-CROSSLINK-120S",
+        "stage": "synthesis",
+        "name": "UV photo-crosslinking of Dex-MA hydrogel, 120 s exposure",
+        "inputs": [
+          {
+            "ref": "MC-DEX-MA-MACROMER",
+            "amount": "3.75",
+            "unit": "% w/v",
+            "basis": "in PBS"
+          },
+          {
+            "ref": "MC-IRGACURE2959",
+            "amount": "0.02",
+            "unit": "% w/v"
+          }
+        ],
+        "operations": [
+          "Dex-MA precursor solution spread onto glass coverslips",
+          "photo-polymerized under Omnicure S2000 UV lamp at 20 mW cm−2 (365 nm) in argon chamber for 120 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEX-MA-HYDROGEL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-ECM-ADSORPTION",
+        "stage": "post-treatment",
+        "name": "ECM protein physisorption onto Dex-MA hydrogels",
+        "inputs": [
+          {
+            "ref": "MC-DEX-MA-HYDROGEL"
+          }
+        ],
+        "operations": [
+          "Dex-MA hydrogels incubated in ECM solution at room temperature for one hour",
+          "rinsed with PBS"
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-HYDROGEL-EQUILIBRATION-PBS-2H",
+        "stage": "post-treatment",
+        "name": "PBS equilibration of Dex-MA hydrogels before contact angle",
+        "inputs": [
+          {
+            "ref": "MC-DEX-MA-HYDROGEL"
+          }
+        ],
+        "operations": [
+          "incubated in PBS for 2 hours"
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR-METHACRYLATION",
+        "name": "1H NMR determination of methacrylation degree",
+        "specimen": "purified Dex-MA",
+        "instrument": "nuclear magnetic resonance spectroscopy",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-CONTACT-ANGLE",
+        "name": "Sessile drop contact angle measurement",
+        "specimen": "Dex-MA hydrogels incubated in PBS 2 h",
+        "instrument": "Kruss DSA100 goniometer with camera and DropImage software",
+        "parameters": "deionized water drop deposited on surface; contact angle recorded within 5 seconds",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-EWC",
+        "name": "Equilibrium water content measurement",
+        "specimen": "Dex-MA hydrogels",
+        "instrument": "gravimetric",
+        "parameters": "vacuum oven dried 3 days; dry weight; immersed in PBS 72 h at 37°C; blotting with filter paper; EWC = (Ws - Wd)/Ws × 100",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy of ECM-coated hydrogels",
+        "specimen": "ECM protein coated Dex-MA samples",
+        "instrument": "Tescan Lyra 3 GMU; Anatech Hummer V sputter coater; Tourimis samdri 795 critical point dryer",
+        "parameters": "ethanol dehydration series; critical point drying; 15 nm gold/palladium sputter coating; 3 kV accelerating voltage; secondary electron detector; ImageJ processing",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-AFM-NANOINDENTATION",
+        "name": "AFM nanoindentation for Young's modulus",
+        "specimen": "Dex-MA hydrogels",
+        "instrument": "MFP-3D atomic force microscope (Asylum Research)",
+        "parameters": "silicon-nitride tip 0.06 N/m loaded with 25 μm diameter polystyrene microsphere; Hertzian spherical contact fit; Poisson ratio 0.5",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-BCA-ASSAY",
+        "name": "BCA protein assay for ECM adsorption quantification",
+        "specimen": "ECM solution incubated with Dex-MA hydrogels",
+        "instrument": "Pierce BCA Protein Assay Kit (ThermoFisher Scientific)",
+        "parameters": "ECM solutions at 100 μg mL−1 in PBS (Matrigel 2% w/v); non-absorbed protein in solution quantified and adsorbed amount back-calculated",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-CONFOCAL-IMMUNOFLUORESCENCE",
+        "name": "Immunofluorescence confocal imaging of adsorbed ECM and cytoskeleton",
+        "specimen": "ECM-coated Dex-MA hydrogels; fixed HDFs and HUVECs",
+        "instrument": "Nikon A1R HD Confocal Microscope; Leica SP8 laser scanning confocal microscope",
+        "parameters": "primary antibodies: mouse monoclonal IgG1 k fibronectin antibody (EP5, sc-8422), rabbit polyclonal anti-laminin (ab11575, 1:500), αSMA 1:400 mouse monoclonal 1A4 (Abcam ab7817); secondary Alexa Fluor 488 goat anti-mouse IgG (H+L) 1:1000; phalloidin-Alexa Fluor 488 1:1000; phalloidin-Alexa Fluor 567 1:1000; Hoechst 1:1000; objectives Leica HC FLUOTAR L 25x/0.95 W VISIR or Leica HCX APO L 10x/0.30 W U-VI",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-CELL-MORPHOLOGY-IMAGEJ",
+        "name": "Cell area and aspect ratio quantification",
+        "specimen": "HDFs and HUVECs on Dex-MA substrates",
+        "instrument": "ImageJ (NIH)",
+        "parameters": "cells seeded at 20,000 cells/well (6 well plate), cultured 24 h; fixed with 4% PFA 15 min; analyze particles feature",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-MYOFIBROBLAST-ACTIVATION",
+        "name": "TGF-β1-induced myofibroblast activation assay with αSMA counting",
+        "specimen": "HDFs on ECM-coated Dex-MA substrates",
+        "instrument": "manual counting of αSMA-positive fibroblasts",
+        "parameters": "serum-free DMEM/Ham's F-12 with B27 and 1% penicillin/streptomycin; 5 days culture with media changes every 2 days; 10 ng/mL human recombinant TGFβ1 during last 24 h; minimum 4 samples per condition",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-STATISTICS",
+        "name": "Statistical analysis",
+        "specimen": "all data sets",
+        "instrument": "GraphPad Prism 7",
+        "parameters": "one-way ANOVA followed by Tukey-HSD post-hoc test; unpaired Student's t-test for dual group; n ≥ 120 cells for single cell analysis",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 13,
+        "unit": "°",
+        "value_type": "numerical",
+        "methacrylation_degree": "16%",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 25,
+        "unit": "°",
+        "value_type": "numerical",
+        "methacrylation_degree": "30%",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 67,
+        "unit": "°",
+        "value_type": "numerical",
+        "methacrylation_degree": "53%",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 84,
+        "unit": "°",
+        "value_type": "numerical",
+        "methacrylation_degree": "70%",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 73,
+        "unit": "°",
+        "value_type": "numerical",
+        "dextran_molecular_weight": "10 kDa",
+        "methacrylation_degree": "70%",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 84,
+        "unit": "°",
+        "value_type": "numerical",
+        "dextran_molecular_weight": "86 kDa",
+        "methacrylation_degree": "70%",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-ECM-ADSORPTION",
+        "protocol": "TP-BCA-ASSAY",
+        "property": "fibronectin_adsorbed_concentration",
+        "value": 3.2,
+        "unit": "μg/mL",
+        "value_type": "numerical",
+        "source_condition_note": "contact angle 13°; fibronectin 100 μg/mL incubation",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-ECM-ADSORPTION",
+        "protocol": "TP-BCA-ASSAY",
+        "property": "fibronectin_adsorbed_concentration",
+        "value": 23,
+        "unit": "μg/mL",
+        "value_type": "numerical",
+        "source_condition_note": "contact angle 25°; fibronectin 100 μg/mL incubation",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-ECM-ADSORPTION",
+        "protocol": "TP-BCA-ASSAY",
+        "property": "fibronectin_adsorbed_concentration",
+        "value": 45,
+        "unit": "μg/mL",
+        "value_type": "numerical",
+        "source_condition_note": "contact angle 67°; fibronectin 100 μg/mL incubation",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-ECM-ADSORPTION",
+        "protocol": "TP-BCA-ASSAY",
+        "property": "fibronectin_adsorbed_concentration",
+        "value": 57,
+        "unit": "μg/mL",
+        "value_type": "numerical",
+        "source_condition_note": "contact angle 84°; fibronectin 100 μg/mL incubation",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-30S",
+        "protocol": "TP-AFM-NANOINDENTATION",
+        "property": "youngs_modulus",
+        "value": 1.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_condition_note": "UV exposure 30 s (soft)",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-AFM-NANOINDENTATION",
+        "property": "youngs_modulus",
+        "value": 4.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_condition_note": "UV exposure 60 s (intermediate)",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-120S",
+        "protocol": "TP-AFM-NANOINDENTATION",
+        "property": "youngs_modulus",
+        "value": 10.3,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "source_condition_note": "UV exposure 120 s (stiff)",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-EWC",
+        "property": "equilibrium_water_content",
+        "value_range": "95-97",
+        "unit": "%",
+        "value_type": "range",
+        "source_condition_note": "86 kDa, methacrylation 16% to 70%; slightly decreased EWC from 97% to 95% with increasing methacrylation",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-STATISTICS",
+        "property": "alphaSMA_positive_fibroblast_fraction_fibronectin_coated",
+        "value": 35,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_condition_note": "TGF-beta1-stimulated HDFs, fibronectin-coated, stiffest substrate, value reported as approximately 35% in the text comparison",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-DEX-MA-UV-CROSSLINK-60S",
+        "protocol": "TP-STATISTICS",
+        "property": "alphaSMA_positive_fibroblast_fraction_laminin_coated",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_condition_note": "TGF-beta1-stimulated HDFs, laminin-coated, stiffest substrate, value reported as approximately 10% in the text comparison",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-016",
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "material": "MC-DEX-MA-HYDROGEL",
+        "process": "PC-ECM-ADSORPTION",
+        "protocol": "TP-MYOFIBROBLAST-ACTIVATION",
+        "property": "myofibroblast_activation_response_to_stiffness",
+        "value": "laminin-coated substrates showed only a small increase of alpha-SMA expression from soft to intermediate with no further difference between intermediate and stiff conditions",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-017"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-HYDROPHOBICITY-PROTEIN-ADSORPTION",
+        "driver": "increased hydrogel hydrophobicity from methacrylate functionalization of dextran (replacing hydroxyl groups with methacrylates)",
+        "response_property": "ECM protein adsorption (fibronectin adsorption)",
+        "direction": "↑",
+        "material_family": "methacrylated dextran (Dex-MA) hydrogels",
+        "scope_features": "author invokes Berg's law: hydrophobic surfaces with contact angle greater than 65° promote protein adsorption while hydrophilic surfaces (contact angle less than 65°) are less prone to protein adsorption; degree of methacrylation rather than dextran molecular weight controls hydrophobicity",
+        "mechanism_category": "经验规律",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-PROTEIN-ADSORPTION-CELL-ADHESION",
+        "driver": "amount of adsorbed ECM protein (fibronectin) on the hydrophobic hydrogel surface",
+        "response_property": "cell adhesion and spreading (cell area, aspect ratio)",
+        "direction": "↑",
+        "material_family": "Dex-MA hydrogels cultured with HDFs",
+        "scope_features": "effect attributed directly to adsorbed fibronectin, since hydrogels incubated with PBS, FGM-2 or FBS failed to support cell adhesion and spreading; low contact angle (<25°) and low fibronectin (<23 μg/mL) retained round morphology",
+        "mechanism_category": "经验规律",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-STIFFNESS-CYTOSKELETAL-SPREADING",
+        "driver": "substrate stiffness engaging integrins to activate RhoA/ROCK/myosin signaling and generate contractile forces",
+        "response_property": "cell spreading, cytoskeletal organization (stress fibers, focal adhesions) and proliferation",
+        "direction": "↑",
+        "material_family": "Dex-MA hydrogels coated with fibronectin; HDFs and HUVECs",
+        "scope_features": "response range depends on cell type: HDFs responded progressively up to 10.3 kPa whereas HUVECs showed no further morphological or proliferative increase from 4.7 kPa to 10.3 kPa",
+        "mechanism_category": "经验规律",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-ECM-TYPE-MODULATES-STIFFNESS-MYOFIBROBLAST",
+        "driver": "ECM protein type (fibronectin versus laminin or Matrigel) presented on the substrate",
+        "response_property": "stiffness-induced myofibroblast activation (alpha-SMA positive HDF fraction)",
+        "direction": "非单调",
+        "material_family": "Dex-MA hydrogels with adsorbed ECM proteins; TGF-beta1-stimulated HDFs",
+        "scope_features": "stiffness-dependent myofibroblast differentiation observed on fibronectin-coated substrates but not on laminin- or Matrigel-coated substrates; the authors state the ECM ligand type either modulates the cellular response to substrate stiffness or is an independent factor, warranting further mechanistic inquiry",
+        "mechanism_category": "作者解释/待验证",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-METHACRYLATION-SWELLING-DECOUPLING",
+        "driver": "degree of methacrylation and resulting substrate hydrophobicity",
+        "response_property": "swelling properties and equilibrium water content",
+        "direction": "↓",
+        "material_family": "Dex-MA hydrogels",
+        "scope_features": "authors state that the degree of methacrylation and resulting hydrophobicity, rather than hydrogel stiffness, regulates swelling and equilibrium water content, decoupling swelling from stiffness",
+        "mechanism_category": "经验规律",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      }
+    ]
+  }
+}

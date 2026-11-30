@@ -1,0 +1,512 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "name": "Polyacrylamide hydrogel cross-linked with acrylated POSS-PEG-1500 (PAM-Ac-POSS-PEG-1500-2.5%)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "M-PAM-network",
+            "role": "polymer_matrix"
+          },
+          {
+            "ref": "M-AcPOSS-PEG-1500",
+            "role": "crosslinker",
+            "amount": 2.5,
+            "unit": "wt%",
+            "basis": "total resin mass"
+          },
+          {
+            "ref": "M-LAP",
+            "role": "photoinitiator",
+            "amount": 0.5,
+            "unit": "wt%",
+            "basis": "total resin mass"
+          },
+          {
+            "ref": "M-water",
+            "role": "solvent",
+            "amount": 60,
+            "unit": "wt%",
+            "basis": "acrylamide:water = 40:60"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "M-PAM-network",
+        "name": "Polyacrylamide (PAM) network",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "M-acrylamide",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "M-acrylamide",
+        "name": "Acrylamide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "M-AcPOSS-PEG-1500",
+        "name": "Acrylate-terminated POSS-polyethylene glycol, PEG Mw 1500 (Ac-POSS-PEG-1500)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "M-POSS-core",
+            "role": "silica_cage_core"
+          },
+          {
+            "ref": "M-PEG-1500",
+            "role": "grafted_chain"
+          },
+          {
+            "ref": "M-2-isocyanatoethyl-acrylate",
+            "role": "acrylate_end_group_source"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "M-POSS-core",
+        "name": "Octasilane polyhedral oligomeric silsesquioxane (POSS) cage core",
+        "material_type": "inorganic_cluster",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "M-PEG-1500",
+        "name": "Polyethylene glycol, Mw ~1500 g/mol",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "M-2-isocyanatoethyl-acrylate",
+        "name": "2-Isocyanatoethyl acrylate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "M-LAP",
+        "name": "Lithium phenyl-2,4,6-trimethylbenzoylphosphinate photoinitiator (LAP)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "M-water",
+        "name": "Deionized water",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synthesis-Compound-1",
+        "name": "Allyl-terminated PEG synthesis (Compound-1)",
+        "stage": "synthesis",
+        "description": "PEG reacted with NaOH and allyl bromide in THF at 50 °C with 12 h reflux to give allyl-terminated PEG.",
+        "inputs": [
+          {
+            "ref": "M-PEG-1500",
+            "amount": 20,
+            "unit": "mmol"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-synthesis-Compound-2",
+        "name": "POSS-PEG synthesis by hydrosilylation (Compound-2)",
+        "stage": "synthesis",
+        "description": "Octasilane POSS hydrosilylated with 8 eq allyl-terminated PEG using Karstedt's catalyst in anhydrous toluene at 80 °C for 24 h.",
+        "inputs": [
+          {
+            "ref": "M-POSS-core"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-synthesis-Compound-3",
+        "name": "Ac-POSS-PEG synthesis via isocyanate-alcohol condensation (Compound-3)",
+        "stage": "synthesis",
+        "description": "POSS-PEG reacted with 8.2 eq 2-isocyanatoethyl acrylate in toluene (40 wt% solution) with DBTDL catalyst at room temperature for 48 h.",
+        "inputs": [
+          {
+            "ref": "M-2-isocyanatoethyl-acrylate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "M-AcPOSS-PEG-1500"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-hydrogel-precursor-prep",
+        "name": "Preparation of PAM-Ac-POSS-PEG hydrogel precursor",
+        "stage": "processing",
+        "description": "Cross-linker dissolved in deionized water by ultrasonication, then acrylamide monomer and LAP added and sonicated; acrylamide:water ratio 40:60 unless otherwise specified.",
+        "inputs": [
+          {
+            "ref": "M-acrylamide"
+          },
+          {
+            "ref": "M-AcPOSS-PEG-1500",
+            "amount": 2.5,
+            "unit": "wt%"
+          },
+          {
+            "ref": "M-LAP",
+            "amount": 0.5,
+            "unit": "wt%"
+          },
+          {
+            "ref": "M-water"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-3D-printing-UV-curing",
+        "name": "3D printing and UV post-curing of PAM-Ac-POSS-PEG hydrogels",
+        "stage": "processing",
+        "description": "LCD shadow-masking 3D printing at 405 nm UV-LED, layer thickness 0.05 mm, light intensity 70%, first 3 layers 15 s exposure, subsequent layers 7.5 s; printed specimens post-cured in a UV oven.",
+        "inputs": [
+          {
+            "ref": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-photo-DSC-cure-kinetics",
+        "name": "Photo-DSC cure kinetics of hydrogel precursors",
+        "technique": "Photo-differential scanning calorimetry",
+        "instrument": "Q100 apparatus (TA instruments, Japan) with photo calorimeter accessory (Novacure 2100, EXFO Photonic Solutions Inc.)",
+        "conditions": "nitrogen flow 50 ml min−1; hermetic pan; sample ~4 mg; empty hermetic pan reference; UV light turned on to generate curves",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-FE-SEM-morphology",
+        "name": "FE-SEM morphology of freeze-dried hydrogels",
+        "technique": "Field-emission scanning electron microscopy",
+        "instrument": "JEOL JSM6700F electron microscope (Japan) at 5 kV",
+        "sample_preparation": "Specimens cut into 1 cm × 1 cm × 1 cm rectangles, soaked in deionized water 30 min, freeze-dried overnight (Martin Christ freeze dryer), mounted on aluminum stub, sputter coated with gold (JEOL JFC-1600) for 25 s",
+        "conditions": "ImageJ used to determine average pore size, pore distribution, porous structure",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-swelling-test",
+        "name": "Equilibrium swelling ratio measurement",
+        "technique": "Gravimetric swelling test",
+        "sample_preparation": "Circular disc ~1 cm diameter, freeze-dried overnight",
+        "conditions": "deionized water at room temperature; soaked one day; weighed periodically after wiping surface moisture; reported as percentage weight increase",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-gel-fraction",
+        "name": "Gel fraction determination",
+        "technique": "Gravimetric extraction",
+        "sample_preparation": "Dried in 45 °C oven one day (Wd); soaked in deionized water one day at 37 °C to remove soluble fraction; dried in 45 °C oven one day prior to measuring Wg",
+        "conditions": "Gel fraction calculated from ratio of dried weight (Wd) and extracted dried gel weight (We)",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-DSC-Tg",
+        "name": "DSC glass transition measurement",
+        "technique": "Differential scanning calorimetry",
+        "instrument": "Q100 apparatus (TA Instruments)",
+        "conditions": "nitrogen flow 50 ml min−1; ~5 mg freeze-dried specimen sealed in hermetic pan, empty hermetic pan reference; repeated heating 25–180 °C at 20 °C min−1; Tg measured at second heating scan",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-tensile-test",
+        "name": "Tensile test of hydrogels",
+        "technique": "Uniaxial tensile testing",
+        "instrument": "Instron 5569 double-column universal testing machine with 100-N load cell",
+        "sample_preparation": "As-prepared strips 10 mm × 60 mm × 1.6 mm fixed with pneumatic grips",
+        "conditions": "strain rate 40 mm min−1 until fracture; extensometer removed after yield point; minimum 3 samples per condition, averaged; tensile strength = max load / original cross-sectional area; modulus from linear region; toughness = area under stress-strain curve",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-hysteresis-test",
+        "name": "Cyclic loading-unloading hysteresis test",
+        "technique": "Cyclic tensile loading-unloading",
+        "instrument": "Instron 5569 universal testing machine",
+        "conditions": "strain rate 40 mm min−1; tensile strains increased from 25% to 50%, 75%, 100%, 250% without resting time between cycles; energy dissipation from enclosed loop area",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-FTIR-transmission",
+        "name": "FT-IR spectroscopy in transmission mode",
+        "technique": "Fourier transform infrared spectroscopy",
+        "instrument": "Perkin Elmer Spectrum 2000 FTIR spectrometer (Waltham, United States)",
+        "sample_preparation": "As-prepared hydrogel specimens placed in a KBr pellet",
+        "conditions": "transmission mode; recorded range 1500 to 500 cm−1; 64 scans per spectrum; resolution 4 cm−1",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "protocol": "TP-tensile-test",
+        "property": "tensile_strength",
+        "value": 304,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "protocol": "TP-tensile-test",
+        "property": "elongation_at_break",
+        "value": 2287,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "protocol": "TP-tensile-test",
+        "property": "tensile_modulus",
+        "value": 520,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "protocol": "TP-tensile-test",
+        "property": "toughness",
+        "value": 6531,
+        "unit": "kJ m−3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-004",
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "property": "gel_fraction",
+        "value": 90,
+        "value_type": "categorical",
+        "unit": "%",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-008",
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "material": "MC-PAM-hydrogel-AcPOSS-PEG-1500-2.5",
+        "process": "PC-3D-printing-UV-curing",
+        "property": "pore_size",
+        "value": 46,
+        "unit": "μm",
+        "value_range": "46-120",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-009"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-POSS-dissolution-uniform-crosslinking",
+        "name": "Molecular-level dissolution of POSS cross-linker yields uniform cross-linking",
+        "driver": "well-defined ultra-small POSS structure that dissolves in solution rather than dispersing like nanoparticles, giving molecular-level dispersion of the cross-linker",
+        "response_property": "uniformity of cross-linking / hydrogel homogeneity",
+        "direction": "up",
+        "material_family": "POSS-based macro cross-linker hydrogels",
+        "scope_features": "author states uniform dispersion at molecular level ensures uniform cross-linking; excessive loading beyond solubility thresholds induces aggregation and inhomogeneous cross-linking",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "ME-PEG-entanglement-energy-dissipation",
+        "name": "Physical entanglements of long PEG chains dissipate energy and toughen hydrogel",
+        "driver": "physical entanglements and hydrogen bond interactions of long-chain PEG grafted on POSS, providing multiple interacting points",
+        "response_property": "toughness / energy dissipation",
+        "direction": "up",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels",
+        "scope_features": "author states toughening mechanism attributed to substantial energy dissipation due to physical entanglements of long PEG chains; effect increases with PEG molecular length; requires optimal balance between physical and chemical cross-links",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "ME-PEG-length-interpenetrating-network",
+        "name": "Increase of PEG molecular length promotes interpenetrating network and toughness",
+        "driver": "increased number of available segments for interactions from longer PEG chains, leading to more physical entanglements and a highly interpenetrating polymer network",
+        "response_property": "toughness",
+        "direction": "up",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels with varying PEG molecular weight",
+        "scope_features": "author states the molecular length of acrylated PEGs on POSS is crucial in enhancing gel formation and mechanical properties; longer PEG gives more pronounced decrease in polymerization rate and higher toughening",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "ME-physical-gelation-slows-polymerization",
+        "name": "Physical gelation from Ac-POSS-PEG impedes chemical cross-linking and slows polymerization rate",
+        "driver": "physical gelation/entanglement induced by Ac-POSS-PEG hindering mobility and accessibility of reactive sites on polyacrylamide chains",
+        "response_property": "polymerization rate",
+        "direction": "down",
+        "material_family": "PAM-Ac-POSS-PEG hydrogel precursors",
+        "scope_features": "author states observed in initial stage (0.00-0.02 min) of photo-DSC; increase in either Ac-POSS-PEG content or PEG molecular weight decreases initial reaction rate",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "ME-crosslink-density-swelling-decrease",
+        "name": "Higher cross-linking density reduces swelling ratio",
+        "driver": "higher Ac-POSS-PEG content enhancing cross-linking density and forming a denser network structure",
+        "response_property": "swelling ratio",
+        "direction": "down",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels",
+        "scope_features": "author states swelling ratio gradually decreases as Ac-POSS-PEG-1500 content increases; increase in PEG molecular weight also substantially reduces swelling ratio attributed to more interpenetrating network and hydrogen bond interactions",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-crosslink-density-tensile-strength",
+        "name": "Increase of Ac-POSS-PEG content raises cross-link density and tensile strength",
+        "driver": "increase in cross-link density from higher Ac-POSS-PEG loading",
+        "response_property": "tensile strength",
+        "direction": "up",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels",
+        "scope_features": "author states observed for all PEG molecular weights; higher PEG molecular weight starts increasing tensile strength at lower Ac-POSS-PEG loading due to larger amount of physical cross-linking",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-hydrogen-bonding-PEG-amide",
+        "name": "Hydrogen bonding between POSS-PEG hydroxyl groups and polyacrylamide amide groups enhances physical entanglement",
+        "driver": "hydrogen bond interactions between hydroxyl groups of POSS-PEG and amide groups of polyacrylamide",
+        "response_property": "physical entanglement / intermolecular interactions",
+        "direction": "up",
+        "material_family": "PAM-POSS-PEG hydrogels",
+        "scope_features": "author states based on FT-IR observation of new peak around 1080-1093 cm-1 and diminishing amide C-N peak; interpretation stated as likely result of hydroxyl-amide bonding",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-physical-chemical-crosslink-balance-toughness",
+        "name": "Optimal balance between physical and chemical cross-links maximizes toughness and elongation",
+        "driver": "optimal balance between physical entanglements and covalent chemical cross-links",
+        "response_property": "toughness and elongation at break",
+        "direction": "up",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels with varied acrylamide concentration",
+        "scope_features": "author states largest elongation at break and toughness found in 30%-PAM-Ac-POSS-PEG-1500-2.5%; low acrylamide concentration gives loose cross-linked network; higher than 30% reduces elongation and increases tensile strength",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-swelling-disrupts-network",
+        "name": "Swelling-induced volumetric expansion disrupts network and reduces mechanical properties",
+        "driver": "volumetric expansion during soaking causing polymer chain separation and disruption of cross-linking",
+        "response_property": "tensile strength and elongation",
+        "direction": "down",
+        "material_family": "PAM-Ac-POSS-PEG hydrogels",
+        "scope_features": "author states mechanical properties of all hydrogels significantly reduced after 4-hour immersion in deionized water",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      }
+    ]
+  }
+}

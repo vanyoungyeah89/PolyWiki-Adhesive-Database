@@ -1,0 +1,1564 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-HAMA",
+        "material_type": "homopolymer",
+        "name": "hyaluronic acid methacrylate (HAMA)",
+        "notes": "Continuous phase of the hydrogel; 2% HAMA selected as optimal concentration.",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-gelatin-porogen",
+        "material_type": "natural",
+        "name": "gelatin microspheres (GMs, porogen)",
+        "notes": "Thermosensitive porogen; dry-state diameter 100–150 µm, hydrated 150–200 µm.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-GelMA-microsphere",
+        "material_type": "natural",
+        "name": "gelatin methacryloyl (GelMA) hydrogel microspheres (GMMs)",
+        "notes": "Used to load BMP-2 (GMBs) and as hollow microspheres.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-GMB-BMP2",
+        "material_type": "composite",
+        "name": "BMP-2-loaded GMMs (GMBs)",
+        "components": [
+          {
+            "ref": "MC-GelMA-microsphere",
+            "role": "carrier microsphere"
+          }
+        ],
+        "notes": "Two loading routes compared: GMBs1 (crosslinking before loading) and GMBs2 (crosslinking after loading).",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-HMs-MBs",
+        "material_type": "composite",
+        "name": "HMs/MBs porous composite hydrogel",
+        "components": [
+          {
+            "ref": "MC-HAMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-gelatin-porogen",
+            "role": "porogen"
+          },
+          {
+            "ref": "MC-GMB-BMP2",
+            "role": "BMP-2 loaded microspheres"
+          }
+        ],
+        "notes": "HMs = HAMA + GMs; HMs/MBs = HAMA + GMs + GMBs.",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-HMs-MBs-ADSCs",
+        "material_type": "composite",
+        "name": "HMs/MBs/ADSCs cell-loaded composite hydrogel",
+        "components": [
+          {
+            "ref": "MC-HMs-MBs",
+            "role": "matrix"
+          }
+        ],
+        "notes": "Injectable 3D porous hydrogel cell-loaded construct capable of sustaining BMP-2 release.",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-HMs-ADSCs",
+        "material_type": "composite",
+        "name": "HMs/ADSCs hydrogel",
+        "components": [
+          {
+            "ref": "MC-HMs-MBs",
+            "role": "matrix without BMP-2 microspheres placeholder"
+          }
+        ],
+        "notes": "Described as ADSCs loaded into HMs hydrogel precursors.",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-HAMA-UV-crosslinking",
+        "stage": "synthesis",
+        "name": "UV crosslinking of HAMA hydrogel precursor",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "extrusion of HMs/MBs precursor from syringe into shapes"
+          },
+          {
+            "order": 2,
+            "operation": "UV crosslinking (sol-to-gel transition)"
+          }
+        ],
+        "products": [
+          "MC-HMs-MBs"
+        ],
+        "notes": "HAMA exhibits shear-thinning before crosslinking; modulus increases sharply then stabilizes after complete crosslinking.",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-GMs-porogen-leaching",
+        "stage": "post-treatment",
+        "name": "GM thermal degradation / pore leaching in hydrogel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "thermosensitive GM degradation at body temperature forming micropores"
+          }
+        ],
+        "products": [
+          "MC-HMs-MBs"
+        ],
+        "notes": "GMs almost completely degraded within 40 min; leaching pore size ≈200 µm.",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-GMM-crosslinking",
+        "stage": "synthesis",
+        "name": "Crosslinking of GelMA microspheres (GMMs)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "crosslinking of GMMs"
+          }
+        ],
+        "products": [
+          "MC-GelMA-microsphere"
+        ],
+        "notes": "Swelling ratio decreased approximately twofold after crosslinking (7.95 ± 0.41 vs 14 ± 0.31).",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-BMP2-loading-GMBs2",
+        "stage": "synthesis",
+        "name": "BMP-2 loading into GMMs by immersion before crosslinking (GMBs2 route)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immersion of non-crosslinked GMMs in BMP-2 solution (adsorption-based loading)"
+          },
+          {
+            "order": 2,
+            "operation": "subsequent crosslinking"
+          },
+          {
+            "order": 3,
+            "operation": "drying"
+          }
+        ],
+        "products": [
+          "MC-GMB-BMP2"
+        ],
+        "notes": "Gentle adsorption-based loading after drying preserves BMP-2 bioactivity; superior sustained release versus GMBs1.",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-microsphere-sieving",
+        "stage": "post-treatment",
+        "name": "Sieving of microspheres to 100–150 µm",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "sieve selection of microspheres with diameters of 100 to 150 µm"
+          }
+        ],
+        "products": [
+          "MC-gelatin-porogen",
+          "MC-GelMA-microsphere"
+        ],
+        "notes": "Physical size fractionation only.",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-double-emulsion",
+        "stage": "synthesis",
+        "name": "Double-emulsion preparation of microspheres",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "double-emulsion method to prepare GMs and GMMs"
+          }
+        ],
+        "products": [
+          "MC-gelatin-porogen",
+          "MC-GelMA-microsphere"
+        ],
+        "notes": "",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-ADSC-encapsulation",
+        "stage": "synthesis",
+        "name": "ADSC encapsulation by mixing into hydrogel precursor before gelation",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "uniform mixing of ADSCs into precursor before gelation"
+          },
+          {
+            "order": 2,
+            "operation": "encapsulation within hydrogel after crosslinking"
+          }
+        ],
+        "products": [
+          "MC-HMs-MBs-ADSCs"
+        ],
+        "notes": "Cells encapsulated within the hydrogel.",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR",
+        "technique": "proton nuclear magnetic resonance (1H NMR) spectroscopy",
+        "specimen": "GelMA and gelatin (and HAMA/HA)",
+        "notes": "Spectra referenced in Figure S1 and Figure S2 (Supporting Information).",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "technique": "Fourier-transform infrared spectroscopy (FTIR)",
+        "specimen": "HAMA and hyaluronic acid (HA)",
+        "notes": "Used to confirm methacrylate incorporation.",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "technique": "scanning electron microscopy (SEM)",
+        "specimen": "microspheres; hydrogel cross-sections",
+        "notes": "SEM surface images of different microspheres and cross-sectional images of different hydrogels.",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-swelling-ratio",
+        "technique": "swelling ratio measurement (24-hour swelling rate)",
+        "specimen": "GMs and GMMs",
+        "notes": "Reported as percentages for microspheres and as dimensionless ratio after crosslinking.",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-degradation",
+        "technique": "in vitro degradation measurement over time",
+        "specimen": "GMs and GMMs; hydrogels",
+        "notes": "Degradation followed to 28 days.",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-BMP2-release",
+        "technique": "in vitro BMP-2 release assay (cumulative release)",
+        "specimen": "GMBs1, GMBs2; HB, HMBs, HMs/MBs",
+        "notes": "Cumulative release measured to day 28; residual BMP-2 confirmed by GelMA lysis buffer complete lysis.",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-rheology",
+        "technique": "rheological measurements (oscillatory; storage modulus G′, shear-thinning)",
+        "specimen": "HAMA at 1%, 1.5%, 2%; HAMA vs GMs/GMBs composites",
+        "notes": "Constant amplitude (γ) and frequency; dynamic modulus from 10^-1 to 10 ω at γ = 1%.",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "technique": "compression test (stress–strain)",
+        "specimen": "HAMA, HMs, HMs/MBs hydrogels",
+        "notes": "Compression modulus evaluated at 15% strain.",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-DPPH",
+        "technique": "DPPH free radical scavenging assay",
+        "specimen": "supernatant of HMs/MBs/ADSCs, HMs/ADSCs, H2O2 groups",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-ABTS",
+        "technique": "ABTS free radical scavenging assay",
+        "specimen": "supernatant of HMs/MBs/ADSCs, HMs/ADSCs, H2O2 groups",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-ELISA",
+        "technique": "enzyme-linked immunosorbent assay (ELISA)",
+        "specimen": "culture supernatant (APN, TGF-β3, IL-1β, TNF-α)",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-DCFH-DA",
+        "technique": "DCFH-DA staining for total intracellular ROS",
+        "specimen": "BMSCs",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-MitoSOX",
+        "technique": "MitoSOX staining for superoxide",
+        "specimen": "BMSCs",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-JC-1",
+        "technique": "JC-1 probe for mitochondrial membrane potential (ΔΨm)",
+        "specimen": "BMSCs",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-ATP-assay",
+        "technique": "ATP Assay Kit",
+        "specimen": "BMSCs",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "technique": "CCK-8 assay",
+        "specimen": "ADSCs, BMSCs",
+        "notes": "Cell viability/proliferation.",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-micro-CT",
+        "technique": "micro-computed tomography (micro-CT)",
+        "specimen": "proximal humerus",
+        "notes": "3D reconstruction; BV/TV, BMD, Tb.N, Tb.Sp quantified.",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-RNA-seq",
+        "technique": "RNA sequencing (transcriptome) with PCA, volcano plot, KEGG and GO enrichment",
+        "specimen": "tissue samples (in vivo) and in vitro cultured hydrogel groups",
+        "notes": "PC1/PC2 variance reported; DEG counts reported.",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "TP-western-blot",
+        "technique": "western blotting",
+        "specimen": "tissue samples and BMSCs",
+        "notes": "Detection of Smad2/3, p-Smad2/3, AMPK, p-AMPK.",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence",
+        "technique": "immunofluorescence staining",
+        "specimen": "tissue samples and BMSCs",
+        "notes": "p-Smad2/3, p-AMPK, OPN, COL II, TNMD detection.",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "TP-RT-qPCR",
+        "technique": "RT-qPCR",
+        "specimen": "BMSCs and TDSCs",
+        "notes": "Osteogenic (OPN, OCN, RUNX2), chondrogenic (COL II, SOX9, ACAN), tenogenic (COL I, TNMD, SCX) genes.",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "TP-transwell-migration",
+        "technique": "Transwell migration assay",
+        "specimen": "BMSCs co-cultured with hydrogels",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "TP-scratch-assay",
+        "technique": "scratch wound assay",
+        "specimen": "BMSCs",
+        "notes": "Recovery area measured at 0, 12, 24 h.",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "TP-live-dead",
+        "technique": "live/dead staining (confocal microscopy)",
+        "specimen": "ADSCs encapsulated in hydrogels",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "TP-histology",
+        "technique": "histological staining (H&E, Masson's trichrome, safranin O / safranin fast green, picrosirius red, immunohistochemistry)",
+        "specimen": "TBI tissue sections and hydrogel cryosections",
+        "notes": "",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-swelling-GMs",
+        "material": "MC-gelatin-porogen",
+        "protocol": "TP-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 1100.48,
+        "uncertainty": "± 95.05",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-swelling-GMMs-uncrosslinked",
+        "material": "MC-GelMA-microsphere",
+        "process": "PC-GMM-crosslinking",
+        "protocol": "TP-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 1300.04,
+        "uncertainty": "± 38.85",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-swelling-GMMs-crosslinked",
+        "material": "MC-GelMA-microsphere",
+        "process": "PC-GMM-crosslinking",
+        "protocol": "TP-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 695.07,
+        "uncertainty": "± 50.26",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-swellingratio-GMMs-crosslinked-dimensionless",
+        "material": "MC-GelMA-microsphere",
+        "process": "PC-GMM-crosslinking",
+        "protocol": "TP-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 7.95,
+        "uncertainty": "± 0.41",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-swellingratio-GMMs-noncrosslinked-dimensionless",
+        "material": "MC-GelMA-microsphere",
+        "protocol": "TP-swelling-ratio",
+        "property": "swelling_ratio",
+        "value": 14,
+        "uncertainty": "± 0.31",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-degradation-GMMs-28d",
+        "material": "MC-GelMA-microsphere",
+        "process": "PC-GMM-crosslinking",
+        "protocol": "TP-degradation",
+        "property": "degradation_rate_at_28_days",
+        "value": 43,
+        "uncertainty": "± 2.76",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-BMP2-release-GMBs2-day7-cumulative",
+        "material": "MC-GMB-BMP2",
+        "process": "PC-BMP2-loading-GMBs2",
+        "protocol": "TP-BMP2-release",
+        "property": "cumulative_BMP2_release_first_week",
+        "value": 42.53,
+        "uncertainty": "± 3.6",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-BMP2-release-GMBs2-day28-cumulative",
+        "material": "MC-GMB-BMP2",
+        "process": "PC-BMP2-loading-GMBs2",
+        "protocol": "TP-BMP2-release",
+        "property": "cumulative_BMP2_release_at_28_days",
+        "value": 54.14,
+        "uncertainty": "± 3.68",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-residual-BMP2-GMBs2-after-lysis",
+        "material": "MC-GMB-BMP2",
+        "process": "PC-BMP2-loading-GMBs2",
+        "protocol": "TP-BMP2-release",
+        "property": "residual_BMP2_released_after_microsphere_lysis",
+        "value": 30.61,
+        "uncertainty": "± 2.2",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-residual-BMP2-GMBs1-after-lysis",
+        "material": "MC-GMB-BMP2",
+        "protocol": "TP-BMP2-release",
+        "property": "residual_BMP2_released_after_microsphere_lysis",
+        "value": 3,
+        "uncertainty": "± 0.23",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-degradation-HMs-MBs-28d",
+        "material": "MC-HMs-MBs",
+        "process": "PC-HAMA-UV-crosslinking",
+        "protocol": "TP-degradation",
+        "property": "degradation_rate_at_28_days",
+        "value": 69.97,
+        "uncertainty": "± 6.56",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-BMP2-release-HMBs-day28",
+        "material": "MC-HMs-MBs",
+        "process": "PC-HAMA-UV-crosslinking",
+        "protocol": "TP-BMP2-release",
+        "property": "cumulative_BMP2_release_at_28_days",
+        "value": 53.76,
+        "uncertainty": "± 3.92",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-BMP2-release-HMs-MBs-day28",
+        "material": "MC-HMs-MBs",
+        "process": "PC-HAMA-UV-crosslinking",
+        "protocol": "TP-BMP2-release",
+        "property": "cumulative_BMP2_release_at_28_days",
+        "value": 55.82,
+        "uncertainty": "± 2.76",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-compression-modulus-HAMA",
+        "material": "MC-HAMA",
+        "process": "PC-HAMA-UV-crosslinking",
+        "protocol": "TP-compression",
+        "property": "compression_modulus_at_15pct_strain",
+        "value": 24.7,
+        "uncertainty": "± 1.84",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-compression-modulus-HMs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-compression",
+        "property": "compression_modulus_at_15pct_strain",
+        "value": 13.14,
+        "uncertainty": "± 1.96",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-compression-modulus-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-compression",
+        "property": "compression_modulus_at_15pct_strain",
+        "value": 15.23,
+        "uncertainty": "± 2.47",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-swelling-HAMA-equilibrium",
+        "material": "MC-HAMA",
+        "process": "PC-HAMA-UV-crosslinking",
+        "protocol": "TP-swelling-ratio",
+        "property": "equilibrium_swelling_ratio",
+        "value": 1647.45,
+        "uncertainty": "± 153.33",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-swelling-HMs-equilibrium",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-swelling-ratio",
+        "property": "equilibrium_swelling_ratio",
+        "value": 2315.08,
+        "uncertainty": "± 122.68",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-swelling-HMs-MBs-equilibrium",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-swelling-ratio",
+        "property": "equilibrium_swelling_ratio",
+        "value": 2125.05,
+        "uncertainty": "± 124.96",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-ultimate-load-6wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "ultimate_load_to_failure_at_6_weeks",
+        "value": 21.46,
+        "uncertainty": "± 1.76",
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-ultimate-load-6wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "ultimate_load_to_failure_at_6_weeks",
+        "value": 15.05,
+        "uncertainty": "± 1.73",
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-stiffness-6wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "stiffness_at_6_weeks",
+        "value": 11.16,
+        "uncertainty": "± 1.2",
+        "unit": "N mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-stiffness-6wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "stiffness_at_6_weeks",
+        "value": 8.28,
+        "uncertainty": "± 1.18",
+        "unit": "N mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "PR-stress-6wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "stress_at_6_weeks",
+        "value": 3.1,
+        "uncertainty": "± 0.14",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-stress-6wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "stress_at_6_weeks",
+        "value": 2.16,
+        "uncertainty": "± 0.16",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-ultimate-load-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "ultimate_load_to_failure_at_12_weeks",
+        "value": 32.48,
+        "uncertainty": "± 1.89",
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "PR-ultimate-load-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "ultimate_load_to_failure_at_12_weeks",
+        "value": 27.44,
+        "uncertainty": "± 1.31",
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-stiffness-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "stiffness_at_12_weeks",
+        "value": 22.08,
+        "uncertainty": "± 2.33",
+        "unit": "N mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-stiffness-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "stiffness_at_12_weeks",
+        "value": 13.63,
+        "uncertainty": "± 2.71",
+        "unit": "N mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "PR-stress-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "property": "stress_at_12_weeks",
+        "value": 4.4,
+        "uncertainty": "± 0.15",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "PR-stress-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "property": "stress_at_12_weeks",
+        "value": 3.67,
+        "uncertainty": "± 0.07",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "PR-BVTV-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-micro-CT",
+        "property": "bone_volume_fraction_BV_TV_at_12_weeks",
+        "value": 44.17,
+        "uncertainty": "± 2.3",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "PR-BVTV-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-micro-CT",
+        "property": "bone_volume_fraction_BV_TV_at_12_weeks",
+        "value": 34.61,
+        "uncertainty": "± 2.65",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "PR-BMD-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-micro-CT",
+        "property": "bone_mineral_density_at_12_weeks",
+        "value": 0.48,
+        "uncertainty": "± 0.02",
+        "unit": "g cm^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "PR-BMD-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-micro-CT",
+        "property": "bone_mineral_density_at_12_weeks",
+        "value": 0.39,
+        "uncertainty": "± 0.02",
+        "unit": "g cm^-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "PR-TbSp-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-micro-CT",
+        "property": "trabecular_separation_at_12_weeks",
+        "value": 0.4,
+        "uncertainty": "± 0.03",
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      },
+      {
+        "id": "PR-TbSp-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-micro-CT",
+        "property": "trabecular_separation_at_12_weeks",
+        "value": 0.44,
+        "uncertainty": "± 0.06",
+        "unit": "mm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000085"
+        ]
+      },
+      {
+        "id": "PR-TbN-12wk-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-micro-CT",
+        "property": "trabecular_number_at_12_weeks",
+        "value": 1.95,
+        "uncertainty": "± 0.29",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000087"
+        ]
+      },
+      {
+        "id": "PR-TbN-12wk-HMs-MBs",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-micro-CT",
+        "property": "trabecular_number_at_12_weeks",
+        "value": 1.87,
+        "uncertainty": "± 0.23",
+        "unit": "mm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000088"
+        ]
+      },
+      {
+        "id": "PR-pSmad23-WB-HMs-MBs-relative",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-western-blot",
+        "property": "p-Smad2/3_relative_protein_level",
+        "value": 1.83,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000090"
+        ]
+      },
+      {
+        "id": "PR-pSmad23-WB-HMs-MBs-ADSCs-relative",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-western-blot",
+        "property": "p-Smad2/3_relative_protein_level",
+        "value": 2.55,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000091"
+        ]
+      },
+      {
+        "id": "PR-pAMPK-WB-HMs-MBs-ADSCs-relative",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-western-blot",
+        "property": "p-AMPK_relative_protein_level",
+        "value": 2.41,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000092"
+        ]
+      },
+      {
+        "id": "PR-pAMPK-WB-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-western-blot",
+        "property": "p-AMPK_relative_protein_level_H2O2_model",
+        "value": 3.46,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000093"
+        ]
+      },
+      {
+        "id": "PR-pAMPK-WB-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-western-blot",
+        "property": "p-AMPK_relative_protein_level_H2O2_model",
+        "value": 2.07,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000094"
+        ]
+      },
+      {
+        "id": "PR-pSmad23-WB-H2O2-HMs-MBs-ADSCs-vs-control",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-western-blot",
+        "property": "p-Smad2/3_relative_protein_level_H2O2_model",
+        "value": 1.87,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000095"
+        ]
+      },
+      {
+        "id": "PR-APN-ELISA-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "APN_concentration",
+        "value": 327.78,
+        "uncertainty": "± 41.55",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000097"
+        ]
+      },
+      {
+        "id": "PR-APN-ELISA-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "APN_concentration",
+        "value": 74.49,
+        "uncertainty": "± 2",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000098"
+        ]
+      },
+      {
+        "id": "PR-TGFb3-ELISA-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "TGF-beta3_concentration",
+        "value": 107.47,
+        "uncertainty": "± 6.25",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000101"
+        ]
+      },
+      {
+        "id": "PR-TGFb3-ELISA-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "TGF-beta3_concentration",
+        "value": 56.25,
+        "uncertainty": "± 8.48",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000102"
+        ]
+      },
+      {
+        "id": "PR-DPPH-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-DPPH",
+        "property": "DPPH_radical_scavenging_rate",
+        "value": 64.22,
+        "uncertainty": "± 3.5",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000104"
+        ]
+      },
+      {
+        "id": "PR-DPPH-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-DPPH",
+        "property": "DPPH_radical_scavenging_rate",
+        "value": 53.2,
+        "uncertainty": "± 1.55",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000105"
+        ]
+      },
+      {
+        "id": "PR-ABTS-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ABTS",
+        "property": "ABTS_radical_scavenging_rate",
+        "value": 69.62,
+        "uncertainty": "± 1.34",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000107"
+        ]
+      },
+      {
+        "id": "PR-ABTS-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-ABTS",
+        "property": "ABTS_radical_scavenging_rate",
+        "value": 58.86,
+        "uncertainty": "± 3.01",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000108"
+        ]
+      },
+      {
+        "id": "PR-IL1b-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "IL-1beta_concentration",
+        "value": 62.94,
+        "uncertainty": "± 2.92",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000110"
+        ]
+      },
+      {
+        "id": "PR-IL1b-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "IL-1beta_concentration",
+        "value": 139.24,
+        "uncertainty": "± 12.04",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000111"
+        ]
+      },
+      {
+        "id": "PR-TNFa-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "TNF-alpha_concentration",
+        "value": 20.09,
+        "uncertainty": "± 1.79",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000113"
+        ]
+      },
+      {
+        "id": "PR-TNFa-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-ELISA",
+        "property": "TNF-alpha_concentration",
+        "value": 36.24,
+        "uncertainty": "± 4.08",
+        "unit": "pg mL^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000114"
+        ]
+      },
+      {
+        "id": "PR-DCFHDA-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-DCFH-DA",
+        "property": "relative_intracellular_ROS_fluorescence_intensity",
+        "value": 0.14,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000116"
+        ]
+      },
+      {
+        "id": "PR-DCFHDA-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-DCFH-DA",
+        "property": "relative_intracellular_ROS_fluorescence_intensity",
+        "value": 0.43,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000117"
+        ]
+      },
+      {
+        "id": "PR-MitoSOX-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-MitoSOX",
+        "property": "relative_superoxide_fluorescence_intensity",
+        "value": 0.1,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000118"
+        ]
+      },
+      {
+        "id": "PR-MitoSOX-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-MitoSOX",
+        "property": "relative_superoxide_fluorescence_intensity",
+        "value": 0.34,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000119"
+        ]
+      },
+      {
+        "id": "PR-JC1-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-JC-1",
+        "property": "relative_JC-1_monomer_level",
+        "value": 0.12,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000120"
+        ]
+      },
+      {
+        "id": "PR-JC1-H2O2-HMs-ADSCs",
+        "material": "MC-HMs-ADSCs",
+        "protocol": "TP-JC-1",
+        "property": "relative_JC-1_monomer_level",
+        "value": 0.35,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000121"
+        ]
+      },
+      {
+        "id": "PR-ATP-H2O2-HMs-MBs-ADSCs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-ATP-assay",
+        "property": "relative_ATP_level",
+        "value": 0.72,
+        "value_type": "numerical",
+        "unit": "relative",
+        "evidence_refs": [
+          "EV-000122"
+        ]
+      },
+      {
+        "id": "PR-DEG-up-HMs-MBs-vs-blank",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_upregulated_genes_vs_blank",
+        "value": 4780,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000128"
+        ]
+      },
+      {
+        "id": "PR-DEG-down-HMs-MBs-vs-blank",
+        "material": "MC-HMs-MBs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_downregulated_genes_vs_blank",
+        "value": 3048,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000129"
+        ]
+      },
+      {
+        "id": "PR-DEG-up-HMs-MBs-ADSCs-vs-blank",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_upregulated_genes_vs_blank",
+        "value": 7512,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000130"
+        ]
+      },
+      {
+        "id": "PR-DEG-down-HMs-MBs-ADSCs-vs-blank",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_downregulated_genes_vs_blank",
+        "value": 6920,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000131"
+        ]
+      },
+      {
+        "id": "PR-DEG-up-HMs-MBs-ADSCs-vs-HMs-MBs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_upregulated_genes_vs_HMs_MBs",
+        "value": 6906,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000132"
+        ]
+      },
+      {
+        "id": "PR-DEG-down-HMs-MBs-ADSCs-vs-HMs-MBs",
+        "material": "MC-HMs-MBs-ADSCs",
+        "protocol": "TP-RNA-seq",
+        "property": "count_of_significantly_downregulated_genes_vs_HMs_MBs",
+        "value": 5370,
+        "value_type": "numerical",
+        "unit": "genes",
+        "evidence_refs": [
+          "EV-000133"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-BMP2-ADSC-APN-AMPK-ROS",
+        "driver": "BMP-2-stimulated ADSCs activate the AMPK pathway via APN paracrine secretion",
+        "response_property": "intracellular ROS level / mitochondrial function in BMSCs",
+        "direction": "↓",
+        "material_family": "HMs/MBs/ADSCs porous HAMA-GelMA microsphere composite hydrogel with encapsulated ADSCs",
+        "scope_features": "Early oxidative stress phase of tissue repair; proposed from in vitro H2O2 oxidative-stress model and transcriptome/ELISA data",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-APN-ELISA-H2O2-HMs-MBs-ADSCs",
+          "PR-pAMPK-WB-H2O2-HMs-MBs-ADSCs",
+          "PR-DCFHDA-H2O2-HMs-MBs-ADSCs",
+          "PR-MitoSOX-H2O2-HMs-MBs-ADSCs"
+        ],
+        "evidence_refs": [
+          "EV-000134"
+        ]
+      },
+      {
+        "id": "ME-APN-AMPK-mitochondria",
+        "driver": "APN secretion by ADSCs activating AMPK phosphorylation (via AdipoR1/AdipoR2 receptor signaling)",
+        "response_property": "ROS level / mitochondrial damage",
+        "direction": "↓",
+        "material_family": "mesenchymal stem cells / BMSCs exposed to ADSC paracrine factors in 3D porous hydrogel",
+        "scope_features": "Represents author interpretation of APN as antioxidant/ mitochondrial-protective signal; causality asserted by authors, derived largely from literature and correlation of APN and p-AMPK",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-APN-ELISA-H2O2-HMs-MBs-ADSCs",
+          "PR-pAMPK-WB-H2O2-HMs-MBs-ADSCs"
+        ],
+        "evidence_refs": [
+          "EV-000135"
+        ]
+      },
+      {
+        "id": "ME-TGFb3-Smad23-fibrocartilage",
+        "driver": "TGF-beta3 secreted by ADSCs (with BMP-2 amplifying ADSC paracrine activity)",
+        "response_property": "TGF-beta/Smad2/3 pathway activation and fibrocartilage/cartilage and tendon gene expression",
+        "direction": "↑",
+        "material_family": "HMs/MBs/ADSCs composite hydrogel in rat rotator cuff repair model",
+        "scope_features": "Later repair phase; proposed as alternative to classical BMP/Smad1/5/8 pathway in this system; supported by KEGG enrichment, p-Smad2/3 immunoblot/immunofluorescence and TGF-beta3 ELISA",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-pSmad23-WB-HMs-MBs-ADSCs-relative",
+          "PR-TGFb3-ELISA-H2O2-HMs-MBs-ADSCs"
+        ],
+        "evidence_refs": [
+          "EV-000136"
+        ]
+      },
+      {
+        "id": "ME-TGFb3-receptor-Smad23-transcription",
+        "driver": "TGF-beta3 binding to TGF-beta receptors on the cell membrane activating receptor kinase activity and Smad2/3 phosphorylation, Smad2/3-Smad4 complex nuclear translocation",
+        "response_property": "transcription of cartilage- and tendon-related target genes",
+        "direction": "↑",
+        "material_family": "TGF-beta/Smad signaling in cartilage/tendon repair (general pathway invoked by authors)",
+        "scope_features": "Author-described classical signaling cascade cited from literature, applied to interpret observed p-Smad2/3 upregulation; no direct experiment here proves each step",
+        "mechanism_category": "classical theory",
+        "support_list": [
+          "PR-pSmad23-WB-HMs-MBs-ADSCs-relative"
+        ],
+        "evidence_refs": [
+          "EV-000137"
+        ]
+      },
+      {
+        "id": "ME-TGFb-Smad23-cartilage-vs-Smad158",
+        "driver": "differential TGF-beta/Smad branch signaling (Smad2/3 vs Smad1/5/8)",
+        "response_property": "cartilage formation versus chondrocyte hypertrophy/osteogenesis",
+        "direction": "non-monotonic",
+        "material_family": "cartilage/osteochondral regeneration (TGF-beta/Smad superfamily)",
+        "scope_features": "Author-stated framework: Smad2/3 promotes cartilage formation and inhibits chondrocyte hypertrophy; Smad1/5/8 promotes osteogenesis and induces hypertrophy; used to explain why Smad2/3 rather than Smad1/5/8 was observed",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000138"
+        ]
+      },
+      {
+        "id": "ME-BMP2-cell-adhesion-migration",
+        "driver": "BMP-2 binding to integrins on the cell surface and enhancing matrix metalloproteinase expression",
+        "response_property": "cell adhesion and migratory capacity of stem cells",
+        "direction": "↑",
+        "material_family": "BMP-2-loaded GelMA microspheres in porous HAMA hydrogel; MSCs/ADSCs",
+        "scope_features": "Proposed to explain ADSC aggregation around GMBs and enhanced BMSC migration; supported by Transwell/scratch/images but causality is author interpretation",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000139"
+        ]
+      },
+      {
+        "id": "ME-porogen-porosity-swelling",
+        "driver": "incorporation of GMs creating porous structures that provide additional water-penetration channels",
+        "response_property": "hydrogel swelling ratio and cell proliferation within the hydrogel",
+        "direction": "↑",
+        "material_family": "HAMA porous hydrogel with GMs porogen (HMs, HMs/MBs)",
+        "scope_features": "Author explanation for increased swelling rate and enhanced ADSC proliferation in porous versus non-porous HAMA; described as mechanism ensuring water/nutrient supply",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-swelling-HMs-equilibrium",
+          "PR-swelling-HMs-MBs-equilibrium"
+        ],
+        "evidence_refs": [
+          "EV-000140"
+        ]
+      },
+      {
+        "id": "ME-porosity-cell-homing",
+        "driver": "porous 3D platform created by GM leaching",
+        "response_property": "cell homing / cell proliferation and aggregation of encapsulated ADSCs",
+        "direction": "↑",
+        "material_family": "porous HAMA hydrogels with ADSCs",
+        "scope_features": "Observed comparison of ADSCs in porous versus non-porous HAMA; author interpretation",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000141"
+        ]
+      },
+      {
+        "id": "ME-GMM-encapsulation-controlled-release",
+        "driver": "encapsulation of BMP-2 in GelMA microspheres plus porous HAMA matrix (dual protection); adsorption-based loading after drying preserving BMP-2 structure",
+        "response_property": "BMP-2 release profile (reduced initial burst, sustained release) and retained biological activity",
+        "direction": "↓",
+        "material_family": "BMP-2-loaded GelMA microspheres (GMBs) in porous HAMA hydrogel",
+        "scope_features": "Proposed based on comparison of GMBs1 vs GMBs2 loading routes and HB vs HMBs vs HMs/MBs release; authors state adsorption after drying shields BMP-2 and electrostatic-interaction-bound BMP-2 releases only during GMM degradation",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-BMP2-release-GMBs2-day28-cumulative",
+          "PR-residual-BMP2-GMBs2-after-lysis",
+          "PR-BMP2-release-HMs-MBs-day28"
+        ],
+        "evidence_refs": [
+          "EV-000142"
+        ]
+      },
+      {
+        "id": "ME-crosslinking-network-swelling",
+        "driver": "crosslinking of GMMs producing a tighter internal network structure",
+        "response_property": "swelling rate / swelling ratio of microspheres",
+        "direction": "↓",
+        "material_family": "GelMA hydrogel microspheres crosslinked vs non-crosslinked",
+        "scope_features": "Author-stated possible explanation for lower swelling after crosslinking; degree of crosslinking evaluated indirectly via swelling ratio",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-swelling-GMMs-crosslinked",
+          "PR-swellingratio-GMMs-crosslinked-dimensionless"
+        ],
+        "evidence_refs": [
+          "EV-000143"
+        ]
+      },
+      {
+        "id": "ME-thermosensitive-GM-degradation-micropore",
+        "driver": "thermosensitivity of gelatin microspheres causing their degradation at body temperature",
+        "response_property": "formation of micropores / leaching pore size in the hydrogel",
+        "direction": "↑",
+        "material_family": "HAMA hydrogel with GM porogen",
+        "scope_features": "Stated from GM thermal degradation and observed pore size increase; mechanism of pore formation",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000144"
+        ]
+      },
+      {
+        "id": "ME-macrophage-polarization-immunomodulation",
+        "driver": "hydrogel treatment (with/without ADSCs)",
+        "response_property": "macrophage polarization toward pro-regenerative M2 versus M1 phenotype",
+        "direction": "↑",
+        "material_family": "HMs/MBs and HMs/MBs/ADSCs hydrogels in rat rotator cuff model",
+        "scope_features": "CD68/CD163 immunofluorescence observations; authors state hydrogel groups with better regeneration/immunomodulatory capability potentially polarize macrophages into M2 phenotype",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000145"
+        ]
+      },
+      {
+        "id": "ME-AMPK-restores-ATP-energy",
+        "driver": "AMPK pathway activation reducing ROS and protecting mitochondria",
+        "response_property": "mitochondrial energy supply (ATP) for tissue repair",
+        "direction": "↑",
+        "material_family": "HMs/MBs/ADSCs hydrogel / BMSCs under oxidative stress",
+        "scope_features": "AMPK detected at 6-week repair stage; author interpretation that healthy mitochondria ensure adequate energy supply",
+        "mechanism_category": "author-supported empirical mechanism",
+        "support_list": [
+          "PR-ATP-H2O2-HMs-MBs-ADSCs"
+        ],
+        "evidence_refs": [
+          "EV-000146"
+        ]
+      }
+    ]
+  }
+}

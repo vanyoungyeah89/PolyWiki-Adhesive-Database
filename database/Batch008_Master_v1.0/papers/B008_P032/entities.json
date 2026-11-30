@@ -1,0 +1,1229 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PEGDA-STR",
+        "name": "PEGDA-Strep hydrogel (crosslinked polyethylene glycol diacrylate with streptavidin acrylamide)",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PEGDA-STR-LIGAND",
+        "name": "Functionalized PEGDA-Strep hydrogel with biotinylated antibodies",
+        "material_type": "functionalized_interface",
+        "components": [
+          {
+            "ref": "MC-PEGDA-STR",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PEGDA-STR-SYNTH",
+        "name": "PEGDA-Strep hydrogel fabrication by UV photopolymerization between silanized coverslips (sandwich gel)",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "silanization of 12 mm glass coverslips with NaOH, APTMS, glutaraldehyde"
+          },
+          {
+            "order": 2,
+            "operation": "mixing of precursor solutions"
+          },
+          {
+            "order": 3,
+            "operation": "curing between silanized and untreated coverslips under 365 nm UV for 10 min"
+          },
+          {
+            "order": 4,
+            "operation": "storage in PBS at 4°C overnight"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-PEGDA-STR"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "name": "Antibody functionalization of PEGDA-Strep gels",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-PEGDA-STR"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "opening and sterilization in 100% ethanol for 1 min"
+          },
+          {
+            "order": 2,
+            "operation": "washing 3x with endotoxin-free PBS"
+          },
+          {
+            "order": 3,
+            "operation": "incubation with biotinylated antibodies in 1:1:2 ratio for 1.5 h at room temperature with shaking"
+          },
+          {
+            "order": 4,
+            "operation": "washing with PBS and T cell media"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-PEGDA-STR-LIGAND"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-NANOINDENTATION-ELASTIC-MODULUS",
+        "name": "Nanoindentation elastic modulus with 50 µm spherical tip and Hertzian model",
+        "technique": "nanoindentation",
+        "instrument": "Optics11 Life Pavone",
+        "parameters": {
+          "tip": "50 µm spherical",
+          "nominal_spring_constant": "0.5 N/m",
+          "indentation_depth": "2 µm",
+          "poisson_ratio": "0.5 (assumed)"
+        },
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "TP-NANOINDENTATION-STRESS-RELAXATION",
+        "name": "Nanoindentation stress relaxation at constant indentation",
+        "technique": "nanoindentation stress relaxation",
+        "instrument": "Optics11 Life Pavone",
+        "parameters": {
+          "tip": "50 µm spherical",
+          "nominal_spring_constant": "0.5 N/m",
+          "indentation": "1 µm",
+          "recording_duration": "120 s",
+          "measurements_per_gel": 4
+        },
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "TP-NANOINDENTATION-FREQUENCY-SWEEP",
+        "name": "Nanoindentation frequency sweep with 100 nm amplitude",
+        "technique": "nanoindentation dynamic mechanical analysis",
+        "instrument": "Optics11 Life Pavone",
+        "parameters": {
+          "tip": "50 µm spherical",
+          "nominal_spring_constant": "0.5 N/m",
+          "indentation_depth": "1 µm",
+          "amplitude": "100 nm",
+          "periods": 5,
+          "relaxation_time_between_frequencies": "2 s"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "TP-NANOINDENTATION-CREEP",
+        "name": "Nanoindentation creep compliance at constant load",
+        "technique": "nanoindentation creep",
+        "instrument": "Optics11 Life Pavone",
+        "parameters": {
+          "tip": "50 µm spherical",
+          "nominal_spring_constant": "0.5 N/m",
+          "indentation_load": "0.5 µN",
+          "recording_duration": "120 s",
+          "measurements_per_gel": 4
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "TP-CONFOCAL-FLUORESCENCE-LIGAND-DENSITY",
+        "name": "Confocal fluorescence imaging of antibody functionalization",
+        "technique": "confocal fluorescence microscopy",
+        "instrument": "Zeiss Cell Discoverer 7",
+        "parameters": {
+          "blocking": "3% BSA in PBS (or PBS-T)",
+          "secondary antibody": "goat anti-mouse FITC or anti-His tag FITC",
+          "antibody_concentrations": "0.4, 4, 40 µg/mL"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-ELASTIC-MODULUS-5PCT-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-ELASTIC-MODULUS",
+        "property": "elastic_modulus",
+        "value": 6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PR-ELASTIC-MODULUS-10PCT-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-ELASTIC-MODULUS",
+        "property": "elastic_modulus",
+        "value": 60,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PR-ELASTIC-MODULUS-15PCT-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-ELASTIC-MODULUS",
+        "property": "elastic_modulus",
+        "value": 170,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PR-ELASTIC-MODULUS-20PCT-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-ELASTIC-MODULUS",
+        "property": "elastic_modulus",
+        "value": 300,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PR-LOSS-FACTOR-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-FREQUENCY-SWEEP",
+        "property": "loss_factor",
+        "value": 0.15,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "qualifier": "upper bound; all PEGDA-Strep hydrogels tested exhibited loss factors lower than 0.15",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PR-CREEP-STRAIN-PEGDA",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "protocol": "TP-NANOINDENTATION-CREEP",
+        "property": "creep_strain",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "upper bound after 2 min; strains of 40% or less",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PR-JURKAT-CELL-VIABILITY",
+        "material": "MC-PEGDA-STR",
+        "process": "PC-PEGDA-STR-SYNTH",
+        "property": "cell_viability",
+        "value_type": "categorical",
+        "value": "over 95% alive across all conditions with no significant difference from untreated control",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PR-JURKAT-CD69-LFA1-SOFT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 22,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Jurkat cells, anti-CD3/CD28/LFA-1, softer substrate",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PR-JURKAT-CD69-LFA1-STIFF",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 63,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Jurkat cells, anti-CD3/CD28/LFA-1, stiffer substrate",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PR-JURKAT-CD69-CD2-SOFT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Jurkat cells, anti-CD3/CD28/CD2, softer substrate",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-JURKAT-CD69-CD2-STIFF",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 55,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Jurkat cells, anti-CD3/CD28/CD2, stiffer substrate",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-CD3CD28-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28 alone",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-LFA1-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 59,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/LFA-1",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-CD3CD28-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 33,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28 alone",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-LFA1-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 53,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/LFA-1",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-CD2-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/CD2",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-CD2-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 52,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/CD2",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-TCELL-IL2-LFA1-FOLD-INCREASE",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "IL2_secretion_fold_increase",
+        "value": 2.5,
+        "unit": "fold",
+        "value_type": "numerical",
+        "qualifier": "LFA-1 engagement across stiffness conditions vs anti-CD3/CD28 alone",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-TCELL-IL2-CD2-FOLD-INCREASE",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "IL2_secretion_fold_increase",
+        "value": 2.3,
+        "unit": "fold",
+        "value_type": "numerical",
+        "qualifier": "CD2 engagement across stiffness conditions vs anti-CD3/CD28 alone",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-CD3CD28-6KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 8,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 6 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-CD3CD28-60KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 39,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD69-CD3CD28-170KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD69_positive_fraction",
+        "value": 44,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 170 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-CD3CD28-6KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 6,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 6 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-CD3CD28-60KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 28,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-TCELL-CD25-CD3CD28-170KPA-DENSITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD25_positive_fraction",
+        "value": 31,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 170 kPa, 1x anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-TCELL-PROLIF-CD3CD28-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fraction_of_dividing_cells_d72",
+        "value": 54,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28 alone, 72 h CFSE assay",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-TCELL-PROLIF-LFA1-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fraction_of_dividing_cells_d72",
+        "value": 84,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/LFA-1, 72 h CFSE assay",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-TCELL-PROLIF-CD2-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fraction_of_dividing_cells_d72",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "primary human T cells, 60 kPa, anti-CD3/CD28/CD2, 72 h CFSE assay",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-6KPA-CD3CD28",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 50,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "6 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-6KPA-LFA1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 260,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "6 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-6KPA-CD2",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 290,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "6 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-60KPA-CD3CD28",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 870,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "60 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-60KPA-LFA1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 1840,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "60 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-60KPA-CD2",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 2060,
+        "unit": "fold",
+        "value_type": "numerical",
+        "source_unit_row_literal": "60 (PEGDA‐Strep)",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-CD2-60KPA-TEXT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 2070,
+        "unit": "fold",
+        "value_type": "numerical",
+        "qualifier": "body text reports 2070× with CD2 engagement on 60 kPa, whereas Table 1 gives ≈2060; both source claims retained",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-LFA1-60KPA-TEXT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 1840,
+        "unit": "fold",
+        "value_type": "numerical",
+        "qualifier": "body text value, consistent with Table 1 ≈1840",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-TCELL-FOLD-EXPANSION-DYNABEAD-TEXT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "fold_expansion_13day",
+        "value": 1230,
+        "unit": "fold",
+        "value_type": "numerical",
+        "qualifier": "Dynabead control from body text, consistent with Table 1 ≈1230",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-TARGET-KILLING-DYNABEAD-6KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 24.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "OT-I cells cultured on hydrogels (24 h) then co-cultured with SIINFEKL-pulsed targets; Dynabead value as stated in text",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-TARGET-KILLING-6KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 35.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "OT-I cells on 6 kPa hydrogel, anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-TARGET-KILLING-60KPA",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 34.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "OT-I cells on 60 kPa hydrogel, anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY1-6KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 34.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 1, 6 kPa, anti-CD3/CD28, E:T 5:1, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY1-60KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 43.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 1, 60 kPa, anti-CD3/CD28, E:T 5:1, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY1-DYNABEAD-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 30.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 1, Dynabead control, E:T 5:1, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY10-6KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 54.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 10, 6 kPa, anti-CD3/CD28, E:T 5:1",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY10-60KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 59.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 10, 60 kPa, anti-CD3/CD28, E:T 5:1",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DAY10-DYNABEAD-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 62.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "day 10, Dynabead control, E:T 5:1",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-6KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 46.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 5:1, 6 kPa hydrogel, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-60KPA-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 57.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 5:1, 60 kPa hydrogel, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DYNABEAD-5TO1",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 61.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 5:1, Dynabead control, SIINFEKL-pulsed targets",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-6KPA-1TO10",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 24.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 1:10, 6 kPa, anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-60KPA-1TO10",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 35.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 1:10, 60 kPa, anti-CD3/CD28",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-MOUSE-KILLING-DYNABEAD-1TO10",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "target_cell_killing",
+        "value": 39.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "E:T 1:10, Dynabead control",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-HUMAN-EXPANDED-VIABILITY",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "cell_viability",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "lower bound; all expanded T cell cultures higher than 90% by propidium iodide exclusion",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-DYNABEAD-CD4-FRACTION",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD4_positive_fraction",
+        "value": 34,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Dynabead-expanded control (not PEGDA-Strep), ~34% CD4+",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-DYNABEAD-CD8-FRACTION",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD8_positive_fraction",
+        "value": 66,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Dynabead-expanded control (not PEGDA-Strep), ~66% CD8+",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-CD4CD8-RATIO-SOFT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD4_to_CD8_ratio",
+        "value_low": 0.2,
+        "value_high": 0.27,
+        "value_range": "0.20-0.27",
+        "unit": "ratio",
+        "value_type": "numerical",
+        "qualifier": "cells expanded on softer substrates",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "PR-CD4CD8-RATIO-STIFF-DYNABEAD",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD4_to_CD8_ratio",
+        "value_low": 0.35,
+        "value_high": 0.43,
+        "value_range": "0.35-0.43",
+        "unit": "ratio",
+        "value_type": "numerical",
+        "qualifier": "cells expanded on stiff substrates or with Dynabeads",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "PR-TH2-CD2-ENGAGEMENT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "TH2_like_fraction",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately 30% on average in CD2-engaging conditions",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-TH17-CONTENT",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "TH17_like_fraction",
+        "value": 3,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "upper bound; less than 3% on average across all conditions",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "id": "PR-TSCM-SOFT-CD3CD28",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "Tscm_fraction",
+        "value": 13,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "soft anti-CD3/CD28 substrate",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "PR-TSCM-STIFF-OR-LIGAND",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "Tscm_fraction",
+        "value_low": 19,
+        "value_high": 22,
+        "value_range": "19-22",
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "stiff substrates or soft substrates with adhesion ligands",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "PR-TSCM-DYNABEAD",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "Tscm_fraction",
+        "value": 17,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "Dynabead-expanded control",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-CD95-EXPRESSION",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD95_positive_fraction",
+        "value": 98,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "lower bound; nearly all expanded T cells expressed CD95",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "conditions": {
+          "value_qualifier": ">"
+        }
+      },
+      {
+        "id": "PR-CD27-SOFT-CD3CD28",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD27_positive_fraction",
+        "value": 21,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "6 kPa anti-CD3/CD28 substrate",
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "PR-CD27-STIFF-OR-LIGAND",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "CD27_positive_fraction",
+        "value_low": 66,
+        "value_high": 70,
+        "value_range": "66-70",
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "stiff substrates or soft substrates with adhesion ligands",
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "PR-DEG-SOFT-VS-STIFF-CD3CD28",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "differentially_expressed_gene_count",
+        "value": 1646,
+        "unit": "genes",
+        "value_type": "numerical",
+        "qualifier": "soft vs stiff, anti-CD3/CD28 only, 3-day activated T cells (bulk RNA-seq)",
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      },
+      {
+        "id": "PR-DEG-LFA1-VS-CD2",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "differentially_expressed_gene_count",
+        "value_low": 4,
+        "value_high": 5,
+        "value_range": "4-5",
+        "unit": "genes",
+        "value_type": "numerical",
+        "qualifier": "LFA-1 vs CD2 engaging conditions on either soft or stiff substrates",
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "PR-ENRICHED-GENESETS-LFA1-STIFF",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "enriched_gene_set_count",
+        "value": 17,
+        "unit": "gene sets",
+        "value_type": "numerical",
+        "qualifier": "stiff substrate with LFA-1 engagement vs soft 6 kPa anti-CD3/CD28 control",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      },
+      {
+        "id": "PR-ENRICHED-GENESETS-CD2-STIFF",
+        "material": "MC-PEGDA-STR-LIGAND",
+        "process": "PC-PEGDA-STR-FUNCTIONALIZATION",
+        "property": "enriched_gene_set_count",
+        "value": 18,
+        "unit": "gene sets",
+        "value_type": "numerical",
+        "qualifier": "stiff substrate with CD2 engagement vs soft 6 kPa anti-CD3/CD28 control",
+        "evidence_refs": [
+          "EV-000079"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-STIFFNESS-ACTIVATION",
+        "driver": "substrate elastic modulus (mechanical stiffness of the activating hydrogel)",
+        "response_property": "T cell early activation (CD69/CD25 expression, IL-2 secretion)",
+        "direction": "↑",
+        "material_family": "PEGDA-Strep hydrogel presenting anti-CD3/CD28 to primary human and Jurkat T cells",
+        "scope_features": "observed with anti-CD3/CD28 alone on 6 versus 60/170 kPa substrates; effect present also with adhesion receptor engagement but reduced in significance",
+        "support_list": [
+          "PR-TCELL-CD69-CD3CD28-6KPA-DENSITY",
+          "PR-TCELL-CD69-CD3CD28-60KPA-DENSITY",
+          "PR-TCELL-CD25-CD3CD28-6KPA-DENSITY",
+          "PR-TCELL-CD25-CD3CD28-60KPA-DENSITY"
+        ],
+        "evidence_refs": [
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "ME-ADHESION-RECEPTOR-ACTIVATION",
+        "driver": "adhesion receptor engagement (LFA-1 or CD2) on the stimulatory substrate",
+        "response_property": "T cell early activation (CD69/CD25 expression, IL-2 secretion)",
+        "direction": "↑",
+        "material_family": "PEGDA-Strep hydrogels presenting anti-CD3/CD28 plus anti-LFA-1 or anti-CD2 to human T cells",
+        "scope_features": "observed across 6, 60 and 170 kPa substrates compared to anti-CD3/CD28 alone",
+        "support_list": [
+          "PR-TCELL-CD69-CD3CD28-60KPA",
+          "PR-TCELL-CD69-LFA1-60KPA",
+          "PR-TCELL-CD25-CD3CD28-60KPA",
+          "PR-TCELL-CD25-LFA1-60KPA",
+          "PR-TCELL-CD69-CD2-60KPA",
+          "PR-TCELL-CD25-CD2-60KPA",
+          "PR-TCELL-IL2-LFA1-FOLD-INCREASE",
+          "PR-TCELL-IL2-CD2-FOLD-INCREASE"
+        ],
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "ME-ADHESION-REDUCES-STIFFNESS-DEPENDENCE",
+        "driver": "adhesion receptor engagement (LFA-1 or CD2)",
+        "response_property": "stiffness-dependence of T cell activation (CD69/CD25 sensitivity to substrate modulus)",
+        "direction": "↓",
+        "material_family": "PEGDA-Strep hydrogels presenting anti-CD3/CD28 with or without anti-LFA-1/anti-CD2",
+        "scope_features": "effect reduces but does not abolish mechanosensitivity; T cells remain mechanosensitive even at high ligand densities",
+        "support_list": [
+          "PR-TCELL-CD69-CD3CD28-6KPA-DENSITY",
+          "PR-TCELL-CD69-CD3CD28-60KPA-DENSITY",
+          "PR-TCELL-CD25-CD3CD28-60KPA-DENSITY",
+          "PR-TCELL-CD69-LFA1-60KPA",
+          "PR-TCELL-CD69-CD2-60KPA"
+        ],
+        "evidence_refs": [
+          "EV-000082"
+        ]
+      },
+      {
+        "id": "ME-STIFFNESS-ADHESION-PROLIFERATION",
+        "driver": "substrate stiffness combined with adhesion receptor engagement (LFA-1 or CD2)",
+        "response_property": "T cell proliferation (fraction of dividing cells, fold expansion)",
+        "direction": "↑",
+        "material_family": "PEGDA-Strep hydrogel T cell expansion cultures",
+        "scope_features": "stiff 60 kPa substrates and added LFA-1/CD2 engagement each increase proliferation; effects are synergistic for expansion but combining both ligands gives no further synergy",
+        "support_list": [
+          "PR-TCELL-PROLIF-CD3CD28-60KPA",
+          "PR-TCELL-PROLIF-LFA1-60KPA",
+          "PR-TCELL-PROLIF-CD2-60KPA",
+          "PR-TCELL-FOLD-EXPANSION-60KPA-LFA1",
+          "PR-TCELL-FOLD-EXPANSION-60KPA-CD2"
+        ],
+        "evidence_refs": [
+          "EV-000083"
+        ]
+      },
+      {
+        "id": "ME-EARLY-TRANSCRIPTIONAL-PROGRAM-EXPANSION",
+        "driver": "early (3-day) transcriptional upregulation of activation, mechanosensing and metabolism gene programs",
+        "response_property": "subsequent T cell expansion",
+        "direction": "↑",
+        "material_family": "human T cells activated on PEGDA-Strep hydrogels",
+        "scope_features": "author describes correlation between early transcriptional program and expansion level; not established as proven causality",
+        "support_list": [
+          "PR-ENRICHED-GENESETS-LFA1-STIFF",
+          "PR-ENRICHED-GENESETS-CD2-STIFF",
+          "PR-DEG-SOFT-VS-STIFF-CD3CD28"
+        ],
+        "evidence_refs": [
+          "EV-000084"
+        ]
+      },
+      {
+        "id": "ME-SOFT-SUBSTRATE-ANTIGEN-SPECIFIC-KILLING",
+        "driver": "activation on soft (6 kPa) substrates",
+        "response_property": "antigen-specific target cell killing selectivity (lower off-target killing)",
+        "direction": "↑",
+        "material_family": "mouse OT-I CD8+ T cells expanded on PEGDA-Strep hydrogels",
+        "scope_features": "soft substrates show lower overall killing but enhanced antigen specificity versus Dynabeads or 60 kPa substrates",
+        "support_list": [
+          "PR-MOUSE-KILLING-6KPA-5TO1",
+          "PR-MOUSE-KILLING-60KPA-5TO1",
+          "PR-MOUSE-KILLING-6KPA-1TO10",
+          "PR-MOUSE-KILLING-60KPA-1TO10"
+        ],
+        "evidence_refs": [
+          "EV-000085"
+        ]
+      }
+    ]
+  }
+}

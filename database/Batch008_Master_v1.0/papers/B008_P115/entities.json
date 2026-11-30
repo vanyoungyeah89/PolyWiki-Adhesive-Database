@@ -1,0 +1,538 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "SBHA-copolymer",
+        "material_type": "copolymer",
+        "name": "Sulfobetaine-modified hyaluronic acid methacrylate (SBHA)",
+        "components": [
+          {
+            "ref": "HAMA"
+          },
+          {
+            "ref": "SB-NH2",
+            "role": "lubricating zwitterionic graft"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "HAMA",
+        "material_type": "homopolymer",
+        "name": "Hyaluronic acid methacrylate (HAMA)",
+        "components": [
+          {
+            "ref": "hyaluronic-acid"
+          },
+          {
+            "ref": "methacrylic-anhydride",
+            "role": "methacrylating reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "hyaluronic-acid",
+        "material_type": "natural",
+        "name": "Hyaluronic acid (HA, Mw = 100 kDa)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "methacrylic-anhydride",
+        "material_type": "small_molecule",
+        "name": "Methacrylic anhydride",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "SB-NH2",
+        "material_type": "small_molecule",
+        "name": "Sulfobetaine amine (SB-NH2)",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "metformin",
+        "material_type": "small_molecule",
+        "name": "Metformin (Met)",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "Met@SBHA",
+        "material_type": "composite",
+        "name": "Metformin-loaded SBHA hydrogel microspheres (Met@SBHA)",
+        "components": [
+          {
+            "ref": "SBHA-copolymer",
+            "role": "matrix"
+          },
+          {
+            "ref": "metformin",
+            "role": "loaded drug"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "SBHA-microsphere-photopolymerization",
+        "stage": "processing",
+        "name": "Microfluidic droplet formation and UV photopolymerization of SBHA microspheres",
+        "inputs": [
+          "SBHA-copolymer"
+        ],
+        "operations": [
+          {
+            "step": 1,
+            "description": "Internal aqueous phase: 5% (w/v) HAMA or SBHA solution in PBS supplemented with 0.5% Irgacure 2959; continuous oil phase: paraffin oil with Span 80 as surfactant."
+          },
+          {
+            "step": 2,
+            "description": "Internal and continuous phases injected into microfluidic device at 1 mL h−1 and 6 mL h−1, respectively."
+          },
+          {
+            "step": 3,
+            "description": "Droplets transferred to disc-shaped platform and solidified by photo-crosslinking under UV at 365 nm (6.9 mW cm−2) for 20 s."
+          },
+          {
+            "step": 4,
+            "description": "Collected and washed repeatedly with acetone and 75% alcohol to remove oil and surfactant, then washed with fresh PBS every 4 h for 24 h."
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "Met-loading-electrostatic",
+        "stage": "post-treatment",
+        "name": "Electrostatic loading of metformin onto SBHA microspheres",
+        "inputs": [
+          "metformin"
+        ],
+        "products": [
+          "Met@SBHA"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "tribology-UMT3-reciprocating",
+        "name": "Pin-on-disk reciprocating tribological test",
+        "instrument": "Universal materials tester (UMT-3, Bruker Nano Inc., Germany)",
+        "sample": "microsphere/PBS solutions (5 mg mL−1); PTFE pin (5 mm contact diameter) upper sample; silicon wafer lower sample",
+        "conditions": "room temperature; 600 cycles; 20 drops of lubricant applied before each experiment; PBS as control",
+        "parameters": {
+          "mode": "reciprocating",
+          "oscillation_amplitude": "4 mm",
+          "sliding_frequency": "1 Hz",
+          "normal_load": "12 N"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "DLS-Brookhaven-90Plus",
+        "name": "Dynamic light scattering for particle size and zeta potential",
+        "instrument": "Brookhaven 90Plus DLS instrument (Brookhaven, USA)",
+        "sample": "hydrogel microspheres",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "AFM-PeakForce-Tapping",
+        "name": "AFM morphology and force-displacement measurement",
+        "instrument": "Bruker Dimension ICON AFM",
+        "sample": "microspheres dispersed in aqueous solution (~0.1 mg mL−1) on wafer",
+        "conditions": "25 °C and 40% relative humidity",
+        "parameters": {
+          "mode": "PeakForce Tapping",
+          "cantilever": "Bruker PTESPA-525, tip radius ~10 nm",
+          "spring_constant": "110.56 pN nm−1",
+          "probe_speed": "2 µm s−1",
+          "force_trigger": "5 nN"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "NMR-1H-Bruker400",
+        "name": "1H NMR spectroscopy",
+        "instrument": "Bruker 400 MHz AVANCE III NMR spectrometer",
+        "sample": "HA, HAMA, SBHA",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "XPS-PHI-Quantera",
+        "name": "X-ray photoelectron spectroscopy",
+        "instrument": "XPS, PHI Quantera II, Ulvac-Phi Inc., Japan",
+        "sample": "HAMA and SBHA microspheres",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "FTIR-Nicolet-IS50",
+        "name": "Fourier transform infrared spectroscopy",
+        "instrument": "FT-IR, Nicolet IS 50, Thermo Fisher Scientific",
+        "sample": "HA, SB-NH2, HAMA, SBHA",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "drug-release-UV-vis",
+        "name": "In vitro metformin release test",
+        "instrument": "NanoDrop One microvolume UV–vis spectrophotometer (Thermofisher Scientific, USA)",
+        "sample": "5 mL Met@SBHA suspension",
+        "conditions": "thermostatic shaker at 37 °C, 80 rpm; absorbance at 233 nm; PBS pH 7.4",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "degradation-collagenase-II",
+        "name": "In vitro enzymatic degradation test",
+        "sample": "30 mL Met@SBHA in 0.2% collagenase type II",
+        "conditions": "pH 7.4, 37 °C, 80 rpm; collagenase solution replenished every 2 days; residual weight measured at fixed times",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "SEM-Apreo-S",
+        "name": "Scanning electron microscopy of freeze-dried microspheres",
+        "instrument": "High-resolution SEM (Thermo Fisher Scientific Apreo S, USA)",
+        "sample": "freeze-dried HAMA and SBHA microspheres",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "SBHA-methacrylation-degree-33pct",
+        "material": "HAMA",
+        "property": "degree_of_methacrylation",
+        "value": 33,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "NMR-1H-Bruker400",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "SBHA-SB-grafting-rate-20pct",
+        "material": "SBHA-copolymer",
+        "property": "SB_moiety_grafting_rate",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "protocol": "NMR-1H-Bruker400",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "SBHA-microsphere-mean-size",
+        "material": "SBHA-copolymer",
+        "process": "SBHA-microsphere-photopolymerization",
+        "protocol": "DLS-Brookhaven-90Plus",
+        "property": "mean_particle_size",
+        "value": 58.04,
+        "uncertainty": "± 29.46",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "SBHA-microsphere-zeta-potential",
+        "material": "SBHA-copolymer",
+        "process": "SBHA-microsphere-photopolymerization",
+        "protocol": "DLS-Brookhaven-90Plus",
+        "property": "zeta_potential",
+        "value": -10.13,
+        "uncertainty": "± 1.11",
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "Met@SBHA-zeta-potential",
+        "material": "Met@SBHA",
+        "process": "Met-loading-electrostatic",
+        "protocol": "DLS-Brookhaven-90Plus",
+        "property": "zeta_potential",
+        "value": -3.25,
+        "uncertainty": "± 1.16",
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "Met@SBHA-COF",
+        "material": "Met@SBHA",
+        "process": "Met-loading-electrostatic",
+        "protocol": "tribology-UMT3-reciprocating",
+        "property": "coefficient_of_friction",
+        "value": 0.035,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "SBHA-COF",
+        "material": "SBHA-copolymer",
+        "process": "SBHA-microsphere-photopolymerization",
+        "protocol": "tribology-UMT3-reciprocating",
+        "property": "coefficient_of_friction",
+        "value": 0.034,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "HAMA-microsphere-Youngs-modulus",
+        "material": "HAMA",
+        "process": "SBHA-microsphere-photopolymerization",
+        "protocol": "AFM-PeakForce-Tapping",
+        "property": "youngs_modulus",
+        "value": 7.09,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "SBHA-microsphere-Youngs-modulus",
+        "material": "SBHA-copolymer",
+        "process": "SBHA-microsphere-photopolymerization",
+        "protocol": "AFM-PeakForce-Tapping",
+        "property": "youngs_modulus",
+        "value": 9.59,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "Met@SBHA-drug-loading-efficiency",
+        "material": "Met@SBHA",
+        "process": "Met-loading-electrostatic",
+        "property": "drug_loading_efficiency",
+        "value": 76.64,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "Met@SBHA-collagenase-residual-time",
+        "material": "Met@SBHA",
+        "protocol": "degradation-collagenase-II",
+        "property": "residual_time_in_collagenase",
+        "value": 28,
+        "unit": "d",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "Met@SBHA-drug-release-UV233",
+        "material": "Met@SBHA",
+        "protocol": "drug-release-UV-vis",
+        "property": "metformin_release_profile",
+        "value": "sustained release: rapid phase during first 2 weeks then gradual flattening into a stable release phase",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "SBHA-S-phase-proportion",
+        "material": "Met@SBHA",
+        "property": "cell_proportion_S_phase",
+        "value_range": "12.3-24.5",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "cell-cycle-G1-NC",
+        "material": "Met@SBHA",
+        "property": "cell_proportion_G1_phase",
+        "value": 48.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "cell-cycle-G1-Ctrl",
+        "material": "Met@SBHA",
+        "property": "cell_proportion_G1_phase",
+        "value": 62.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "cell-cycle-G1-HAMA",
+        "material": "HAMA",
+        "property": "cell_proportion_G1_phase",
+        "value": 63.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "cell-cycle-G1-SBHA",
+        "material": "SBHA-copolymer",
+        "property": "cell_proportion_G1_phase",
+        "value": 62.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "cell-cycle-G1-Met@SBHA",
+        "material": "Met@SBHA",
+        "property": "cell_proportion_G1_phase",
+        "value": 42.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "hemolysis-ratio-all-microspheres",
+        "material": "Met@SBHA",
+        "property": "hemolysis_ratio",
+        "value": "< 2",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "viability-24h-hydrogel-microspheres",
+        "material": "Met@SBHA",
+        "property": "cell_viability",
+        "value": "above 90",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "FITC-retention-28d",
+        "material": "Met@SBHA",
+        "property": "in_vivo_fluorescence_retention_time",
+        "value": 28,
+        "unit": "d",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "HC-CC-ratio-increase-80pct",
+        "material": "Met@SBHA",
+        "property": "HC_CC_ratio_increase_relative_to_17M",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "Met@SBHA-optimal-dose-1mM",
+        "material": "Met@SBHA",
+        "property": "optimal_metformin_dosage_in_microspheres",
+        "value": 1,
+        "unit": "mM",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "LPS-senescence-stimulation-40ug",
+        "material": "Met@SBHA",
+        "property": "LPS_concentration_for_senescence_model",
+        "value": 40,
+        "unit": "µg mL−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "docking-score-range-12-compounds",
+        "material": "metformin",
+        "property": "molecular_docking_score_range",
+        "value_range": "-6.24 to -4.55",
+        "unit": "kcal mol−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      }
+    ],
+    "MechanismEvidence": []
+  }
+}

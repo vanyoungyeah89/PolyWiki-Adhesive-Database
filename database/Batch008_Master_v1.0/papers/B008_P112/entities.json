@@ -1,0 +1,570 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-CMA",
+        "name": "cerium methacrylate (CMA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-CB",
+        "name": "CMA-modified BN (CB)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-CMA",
+            "role": "surface_modifier",
+            "amount": "1.03",
+            "unit": "wt%",
+            "basis": "aqueous solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-F-CB",
+        "name": "fluorinated CMA-modified BN (F-CB)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-CB",
+            "role": "substrate_filler",
+            "amount": "4",
+            "unit": "g",
+            "basis": "feed"
+          },
+          {
+            "ref": "MC-CMA",
+            "role": "component",
+            "amount": "1",
+            "unit": "relative",
+            "basis": "FAS:CMA:BN mass ratio"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-F-CB-CEP",
+        "name": "F-CB/CEP composite coating",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-CMA",
+            "role": "curing_agent",
+            "amount": "1",
+            "unit": "relative",
+            "basis": "CMA:epoxy mass ratio 1:10"
+          },
+          {
+            "ref": "MC-F-CB",
+            "role": "filler",
+            "amount": "50",
+            "unit": "wt%",
+            "basis": "mass of BN relative to total F-CB, epoxy resin and CMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-DEP",
+        "name": "D230-cured epoxy (DEP) coating",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CMA-synthesis",
+        "name": "CMA synthesis from cerium carbonate and methacrylic acid",
+        "process_stage": "synthesis",
+        "operations": [
+          "Ce(NO_3)_3·6H_2O (7.38 wt%) and NH_4HCO_3 (4.03 wt%) added sequentially into aqueous solution at continuous stirring",
+          "stirred at room temperature for 4 h",
+          "filtered, washed and dried at 80 °C to obtain cerium carbonate (Ce_2(CO_3)_3)",
+          "double decomposition reaction between Ce_2(CO_3)_3 (2.13 wt%) and methacrylic acid (4.76 wt%) in aqueous solution under continuous stirring at 90 °C",
+          "transparent solution directly dried at high temperature to obtain CMA"
+        ],
+        "products": [
+          {
+            "ref": "MC-CMA"
+          }
+        ],
+        "form": "irregular particles formed by agglomeration of nanoscale particles",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-CB-prep",
+        "name": "CMA modification of BN to CB",
+        "process_stage": "synthesis",
+        "operations": [
+          "CMA (1.03 wt%) dissolved into deionized water at 80 °C",
+          "BN (6.18 wt%) added with further mixing for 3 h",
+          "water removed through vacuum distillation"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CMA",
+            "amount": "1.03",
+            "unit": "wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CB"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-F-CB-prep",
+        "name": "FAS fluorination of CB to F-CB",
+        "process_stage": "synthesis",
+        "operations": [
+          "400 μL FAS dispersed in ethyl acetate by sonication and stirring",
+          "4 g CB added and mixture stirred and mixed for 7 h",
+          "dried at 80 °C"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CB",
+            "amount": "4",
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-F-CB"
+          }
+        ],
+        "form": "hybrid filler with h-CMAs nanoparticles on BN surface",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-F-CB-CEP-coating",
+        "name": "F-CB/CEP composite coating preparation by spraying and curing",
+        "process_stage": "processing",
+        "operations": [
+          "substrates sanded with 400# and 1000# silicon carbide sandpapers, cleaned in ethanol, dried at 80 °C",
+          "F-CB, epoxy resin and CMA (CMA:epoxy 1:10) dispersed in ethyl acetate by continuous stirring and sonication",
+          "dispersion applied to pre-treated substrate by simple spraying",
+          "cured at 140, 160 and 180 °C for 2 h respectively"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-F-CB"
+          },
+          {
+            "ref": "MC-CMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-F-CB-CEP"
+          }
+        ],
+        "form": "coating",
+        "approximate_thickness": "110 ± 10 μm",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-DEP-coating",
+        "name": "DEP coating preparation by curing with D230",
+        "process_stage": "processing",
+        "operations": [
+          "D230 used as curing agent with D230:epoxy ratio 1:3",
+          "cured at 40, 90 and 120 °C for 2 h respectively"
+        ],
+        "products": [
+          {
+            "ref": "MC-DEP"
+          }
+        ],
+        "form": "coating",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "TestProtocol": [],
+    "PropertyRecord": [
+      {
+        "property": "thermal_conductivity",
+        "value": 0.76,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-DEP",
+        "process": "PC-DEP-coating",
+        "review_issue": "Material is BN-loaded DEP (BN/DEP) at 20 wt% BN; registered MC-DEP is the pure D230-cured epoxy composition.",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "thermal_conductivity",
+        "value": 0.82,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Material is BN/CEP (unmodified BN in CMA-cured epoxy) at 20 wt% BN; distinct from F-CB/CEP registered composition.",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "thermal_conductivity",
+        "value": 0.84,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "thermal_conductivity",
+        "value": 2.51,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-DEP",
+        "process": "PC-DEP-coating",
+        "review_issue": "Material is BN/DEP at 50 wt% BN; registered MC-DEP is the pure D230-cured epoxy composition.",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "thermal_conductivity",
+        "value": 3.95,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Material is BN/CEP (unmodified BN in CMA-cured epoxy) at 50 wt% BN; distinct from F-CB/CEP registered composition.",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "thermal_conductivity",
+        "value": 4.29,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "glass_transition_temperature",
+        "value": 86.29,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Reported for CEP coating (CMA-cured epoxy, no BN specified); linked to registered F-CB/CEP-CMA composition as nearest match.",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "glass_transition_temperature",
+        "value": 76.49,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC-DEP",
+        "process": "PC-DEP-coating",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "property": "low_frequency_impedance_modulus",
+        "value": 510000000000.0,
+        "unit": "Ω cm^2",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Measured after 181 days immersion in 3.5 wt% NaCl; specimen BN content 50 wt%.",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "low_frequency_impedance_modulus",
+        "value": 100000000000.0,
+        "unit": "Ω cm^2",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Reported for CEP coating (CMA-cured epoxy); value is a lower bound shared across immersion period.",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "water_contact_angle",
+        "value": 148.35,
+        "unit": "°",
+        "uncertainty": "± 3.02",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "water_sliding_angle",
+        "value": 20,
+        "unit": "°",
+        "uncertainty": "± 2.5",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "oil_contact_angle",
+        "value": 121.67,
+        "unit": "°",
+        "uncertainty": "± 3.48",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "water_contact_angle",
+        "value": 154.08,
+        "unit": "°",
+        "uncertainty": "± 4.01",
+        "value_type": "numerical",
+        "material": "MC-F-CB",
+        "process": "PC-F-CB-prep",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "overall_heat_transfer_coefficient_loss",
+        "value": 9.47,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-DEP",
+        "process": "PC-DEP-coating",
+        "review_issue": "Generic value at k_c = 0.5 W m^-1 K^-1, not uniquely tied to DEP; model calculation, not direct measurement.",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "overall_heat_transfer_coefficient_loss",
+        "value": 19.21,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-DEP",
+        "process": "PC-DEP-coating",
+        "review_issue": "Model calculation for k_c = 0.22 W m^-1 K^-1, not direct measurement.",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-016",
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "property": "overall_heat_transfer_coefficient_loss",
+        "value": 1.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "review_issue": "Model calculation, not direct measurement.",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "adhesion_grade",
+        "value": "grade 1",
+        "value_type": "categorical",
+        "material": "MC-F-CB-CEP",
+        "process": "PC-F-CB-CEP-coating",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-018"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-POINT-SURFACE-BRIDGING-ITR",
+        "driver": "h-CMAs nanoparticles on BN surface bridging adjacent BN sheets via cation-π interaction, reducing interfacial thermal resistance and providing phonon transport channels",
+        "response_property": "thermal_conductivity",
+        "direction": "increase",
+        "material_family": "epoxy/BN thermally conductive composite coatings",
+        "scope_features": "hybrid F-CB filler with h-CMAs bridging; effect becomes conspicuous only above 30 wt% BN and more apparent at higher BN content; attributed to filler network domination at high filler loading",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "ME-CMA-CROSSLINK-DENSITY-BARRIER",
+        "driver": "CMA curing of epoxy forming ion-crosslinking-network-dominated dual-crosslinking networks, giving a denser crosslinking network",
+        "response_property": "corrosion_resistance (barrier to corrosive medium)",
+        "direction": "increase",
+        "material_family": "epoxy coatings cured with metal carboxylate (cerium methacrylate)",
+        "scope_features": "CEP vs DEP comparison; denser network evidenced by higher Tg; expected to provide better barrier properties to corrosive medium",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "ME-INTERFACE-COMPATIBILITY-BRIDGING",
+        "driver": "h-CMAs bridging effect at BN-epoxy interface (cationic end attached to BN surface, methacrylate end participating in epoxy curing) enhancing interfacial compatibility and filler dispersion",
+        "response_property": "filler dispersion / coating impermeability and heat transfer",
+        "direction": "increase",
+        "material_family": "epoxy/BN composite coatings",
+        "scope_features": "F-CB/CEP coating; well interconnected filler network without obvious defects; also imparts nanoscale surface roughness",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "ME-CATION-PI-NUCLEATION",
+        "driver": "cation-π interaction between cerium ions and π-electron-rich BN surface providing active nucleation sites during CMA recrystallization",
+        "response_property": "BN surface modification (point-surface heterostructure formation)",
+        "direction": "increase",
+        "material_family": "cerium carboxylate-modified BN fillers",
+        "scope_features": "during recrystallization of CMA in presence of BN; supported by UV-vis blue shift assigned to cation-π interaction",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "ME-TRIPLE-DEFENSE-ANTICORROSION",
+        "driver": "triple defense integrated by surface repelling (hydrophobic surface/air film), self-barrier (well-dispersed 2D fillers and dense coating structure), and double corrosion inhibition (cerium oxide/hydroxide species and iron methacrylate complexes)",
+        "response_property": "corrosion_resistance",
+        "direction": "increase",
+        "material_family": "F-CB/CEP multifunctional epoxy composite coatings",
+        "scope_features": "long-term immersion in 3.5 wt% NaCl; cerium ions and methacrylate ions provide active inhibition; cerium oxide/hydroxide and iron methacrylate complexes form on steel surface",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "ME-CERIUM-INHIBITION-INSOLUBLE-SPECIES",
+        "driver": "formation of insoluble cerium oxide/hydroxide species and iron methacrylate complexes on steel plate surface by F-CB and CMA",
+        "response_property": "corrosion_rate / corrosion_resistance",
+        "direction": "decrease_corrosion_rate",
+        "material_family": "cerium methacrylate and CMA-modified BN fillers in epoxy coatings",
+        "scope_features": "potentiodynamic polarization after 47 h immersion in 3.5 wt% NaCl; supported by polarization and SEM results",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "ME-FLUORO-AIRFILM-HYDROPHOBICITY",
+        "driver": "air film formed by highly fluorinated fillers with abundant low-surface-energy groups and micro-/nano-hierarchical structure on coating surface",
+        "response_property": "water_contact_angle / hydrophobicity",
+        "direction": "increase",
+        "material_family": "fluorosilane-modified BN epoxy composite coatings",
+        "scope_features": "F-CB/CEP coating; fluorinated filler surface plus hierarchical roughness; broad liquid repellency across pH 1-14",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "ME-FAS-HYDROLYSIS-CONDENSATION-COVERAGE",
+        "driver": "homogeneous coverage of FAS on CB surface during hydrolysis condensation",
+        "response_property": "surface morphology of fluorinated filler (graininess of h-CMAs)",
+        "direction": "decrease_graininess",
+        "material_family": "fluorosilane-modified cerium methacrylate/BN hybrid fillers",
+        "scope_features": "after fluorination modification of CB with FAS",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "ME-HEAT-DISSIPATION-TC",
+        "driver": "superior heat dissipation capability conferred by high thermal conductivity of F-CB/CEP coating",
+        "response_property": "surface temperature stabilization / heat dissipation capability",
+        "direction": "increase",
+        "material_family": "F-CB/CEP thermally conductive epoxy composite coatings",
+        "scope_features": "infrared thermography during heating on a 100 °C platform; F-CB/CEP stabilizes lower and faster than DEP",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-BN-POOR-INTERFACE-DEFECTS",
+        "driver": "poor interfacial compatibility between chemically inert inorganic BN and organic polymer matrix causing defects and increased interfacial thermal resistance",
+        "response_property": "thermal_conductivity / barrier_property",
+        "direction": "decrease",
+        "material_family": "BN-filled polymer composite coatings",
+        "scope_features": "direct addition of unmodified BN without surface modification",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      }
+    ]
+  }
+}

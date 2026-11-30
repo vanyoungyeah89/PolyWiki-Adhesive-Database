@@ -1,0 +1,887 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "material_type": "polymer_network_precursor",
+        "name": "GelMA (gelatin methacryloyl)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-CHITOSAN",
+        "material_type": "natural",
+        "name": "chitosan (medium molecular weight)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PVA-TYR",
+        "material_type": "copolymer",
+        "name": "tyramine-modified poly(vinyl alcohol) (PVA-Tyr)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-IAPP-COATING",
+        "material_type": "plasma_polymer",
+        "name": "ion-assisted plasma polymer (IAPP) coating from acetylene/argon/nitrogen",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-HSH-TI-GELMA",
+        "material_type": "composite",
+        "name": "hybrid solid-hydrogel: IAPP-coated Ti with GelMA",
+        "components": [
+          {
+            "ref": "MC-IAPP-COATING",
+            "role": "interlayer"
+          },
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-HSH-TI-CHITOSAN",
+        "material_type": "composite",
+        "name": "hybrid solid-hydrogel: IAPP-coated Ti with chitosan",
+        "components": [
+          {
+            "ref": "MC-IAPP-COATING",
+            "role": "interlayer"
+          },
+          {
+            "ref": "MC-CHITOSAN",
+            "role": "hydrogel_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-HSH-TI-PVA-TYR",
+        "material_type": "composite",
+        "name": "hybrid solid-hydrogel: IAPP-coated Ti with PVA-Tyr",
+        "components": [
+          {
+            "ref": "MC-IAPP-COATING",
+            "role": "interlayer"
+          },
+          {
+            "ref": "MC-PVA-TYR",
+            "role": "hydrogel_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-HSH-SS-GELMA",
+        "material_type": "composite",
+        "name": "hybrid solid-hydrogel: IAPP-coated stainless steel with GelMA",
+        "components": [
+          {
+            "ref": "MC-IAPP-COATING",
+            "role": "interlayer"
+          },
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-HSH-GLASS-GELMA",
+        "material_type": "composite",
+        "name": "hybrid solid-hydrogel: IAPP-coated glass with GelMA",
+        "components": [
+          {
+            "ref": "MC-IAPP-COATING",
+            "role": "interlayer"
+          },
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-GELMA-UV",
+        "material_type": "crosslinked_hydrogel",
+        "name": "UV-crosslinked GelMA with Irgacure photoinitiator",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-IAPP-DEPOSITION",
+        "stage": "synthesis",
+        "name": "Ion-assisted plasma polymerization of acetylene/Ar/N2 coating",
+        "products": [
+          {
+            "ref": "MC-IAPP-COATING"
+          }
+        ],
+        "parameters": {
+          "working_pressure": "110 mTorr",
+          "base_pressure": "below 5 x 10^-2 mTorr",
+          "rf_power": "50 W",
+          "substrate_bias": "-500 V pulsed DC (3 kHz, 20 us pulse duration)",
+          "deposition_time": "2 min",
+          "coating_thickness": "≈25 nm"
+        },
+        "preceded_by": "argon plasma pretreatment (40 sccm, RF power 50 W, substrate bias -500 V, 10 min)",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-IAPP-DEPOSITION-250V",
+        "stage": "synthesis",
+        "name": "Ion-assisted plasma polymerization at substrate bias -250 V",
+        "products": [
+          {
+            "ref": "MC-IAPP-COATING"
+          }
+        ],
+        "parameters": {
+          "substrate_bias": "-250 V pulsed DC",
+          "coating_thickness": "30.0 ± 3.0 nm"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-HYDROGEL-COATING-1H-RT",
+        "stage": "processing",
+        "name": "Hydrogel coating of solid substrates by 1 h room-temperature incubation",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          },
+          {
+            "ref": "MC-CHITOSAN"
+          },
+          {
+            "ref": "MC-PVA-TYR"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HSH-TI-GELMA"
+          }
+        ],
+        "parameters": {
+          "incubation": "room temperature, 1 h",
+          "volume": "0.5 mL hydrogel solution",
+          "sample_size": "0.8 x 0.6 cm"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-GELMA-SOLUTION-PREP",
+        "stage": "processing",
+        "name": "Dissolution of hydrogel precursors",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          },
+          {
+            "ref": "MC-CHITOSAN"
+          },
+          {
+            "ref": "MC-PVA-TYR"
+          }
+        ],
+        "parameters": {
+          "gelma": "2.5% w/v in Milli-Q water at 40 °C",
+          "chitosan": "2% w/v in 0.1 M acetic acid",
+          "pva_tyr": "2.5% w/v in Milli-Q water at 65 °C"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-GELMA-ADHESION-TEST-PREP",
+        "stage": "processing",
+        "name": "Submersion of Ti in 2.5% GelMA for peel adhesion specimens",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "parameters": {
+          "gelma_concentration": "2.5% w/v",
+          "submersion_time": "30 min"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "PC-GELMA-UV-CROSSLINK",
+        "stage": "synthesis",
+        "name": "UV photocrosslinking of thick GelMA with Irgacure",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA-UV"
+          }
+        ],
+        "parameters": {
+          "gelma": "5% w/v",
+          "irgacure": "0.5% w/v",
+          "uv_wavelength": "365 nm",
+          "uv_time": "5 min"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-SDS-WASH",
+        "stage": "post-treatment",
+        "name": "SDS washing to remove non-covalently bound hydrogel",
+        "inputs": [
+          {
+            "ref": "MC-HSH-TI-GELMA"
+          }
+        ],
+        "parameters": {
+          "sds_concentration": "2.5% w/v",
+          "temperature": "37 °C",
+          "time": "30 min (chitosan-based HSHs: 1 h)"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-PBS-INCUBATION-2M",
+        "stage": "post-treatment",
+        "name": "Long-term aqueous stability incubation in PBS at 37 °C",
+        "inputs": [
+          {
+            "ref": "MC-HSH-TI-GELMA"
+          }
+        ],
+        "parameters": {
+          "medium": "PBS pH 7.4",
+          "volume": "1 mL per well",
+          "temperature": "37 °C",
+          "duration": "up to 2 months",
+          "timepoints": "1 week, 1 month, 2 months"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PC-GELMA-IMMOBILIZATION-37C",
+        "stage": "processing",
+        "name": "Immersion of IAPP-coated Si wafers in 2.5% GelMA at 37 °C without reagents",
+        "inputs": [
+          {
+            "ref": "MC-IAPP-COATING"
+          },
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HSH-TI-GELMA"
+          }
+        ],
+        "parameters": {
+          "gelma_concentration": "2.5%",
+          "temperature": "37 °C",
+          "no_additives": true
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy (XPS)",
+        "instrument": "K-Alpha+, Thermo Scientific, USA",
+        "parameters": {
+          "scans": "10",
+          "analysis_software": "Avantage v5.9902",
+          "curve_fitting": "mixed Gaussian-Lorentzian, equal FWHM"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "Attenuated total reflectance FTIR spectroscopy",
+        "instrument": "Bruker Vertex 80 V with MIRacle single-reflection horizontal ATR (PIKE Technologies) and germanium IRE, 2 mm sampling area",
+        "parameters": {
+          "scans": "64",
+          "sample_size": "0.6 x 0.8 cm",
+          "replicates": "triplicate",
+          "analysis_software": "OriginPro 2022"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-CONTACT-ANGLE",
+        "name": "Static sessile drop contact angle and surface free energy",
+        "instrument": "Attension Theta, Biolin Scientific",
+        "parameters": {
+          "droplet_volume": "3 uL",
+          "liquids": "deionized water and diiodomethane",
+          "positions_per_sample": "3",
+          "model": "OWRK (Attension software)"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-EPR",
+        "name": "Electron paramagnetic resonance (EPR) analysis",
+        "instrument": "Adani SPINSCAN X EPR spectrometer",
+        "parameters": {
+          "temperature": "room temperature",
+          "frequency": "100 kHz",
+          "central_field": "3353 G",
+          "modulation_amplitude": "2 G",
+          "sampling_period": "60 s",
+          "scans": "10",
+          "software": "e-Spinoza",
+          "substrate": "quartz 5 x 40 mm, 0.9 mm thickness"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-AFM",
+        "name": "Atomic force microscopy (AFM) non-contact imaging and RMS roughness",
+        "instrument": "PicoSPM (Molecular Imaging), PPP-NCST-SPL cantilevers, 100 um scanner",
+        "parameters": {
+          "mode": "non-contact",
+          "resonance_frequency": "76-263 kHz",
+          "setpoint": "2-3 V",
+          "scan_rate": "0.5 Hz",
+          "software": "PicoScan 5, WSxM v5.0"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy (SEM) top-view and cross-section",
+        "instrument": "JEOL Neoscope JCM-6000",
+        "parameters": {
+          "accelerating_voltage": "10 kV",
+          "mode": "high vacuum",
+          "detector": "secondary electron",
+          "gold_sputter_coating": true,
+          "thickness_quantification": "ImageJ"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-PEEL-90",
+        "name": "90-degree peel adhesion test (ISO 8510)",
+        "instrument": "Instron 5943 universal mechanical tester",
+        "parameters": {
+          "peel_rate": "5 mm min^-1",
+          "geometry": "three-layer substrate/hydrogel/polystyrene tape",
+          "standard": "ISO 8510"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-CYTOTOXICITY-WST8",
+        "name": "WST-8/CCK-8 cytotoxicity assay",
+        "instrument": "Clariostar multimode plate reader, BMG Labtech",
+        "parameters": {
+          "wst8_concentration": "5%",
+          "incubation": "2 h",
+          "absorbance_wavelength": "460 nm",
+          "seeding_hMSC": "3,000 cells/cm^2",
+          "seeding_macrophage": "50 000 cells/cm^-2",
+          "timepoints": "up to 7 days"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD",
+        "name": "Live/dead staining and confocal imaging",
+        "instrument": "Leica SP8X confocal laser scanning microscope",
+        "parameters": {
+          "live_channel": "green, 500-525 nm",
+          "dead_channel": "red, 528-640 nm"
+        },
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-IL6-ELISA",
+        "name": "Interleukin-6 ELISA",
+        "instrument": "human IL-6 ELISA kit (DuoSet, R&D Systems)",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-CELL-ADHESION-CSLM",
+        "name": "Cell adhesion assay with F-actin/DAPI staining and CSLM",
+        "instrument": "CSLM (Leica)",
+        "parameters": {
+          "hMSC_seeding": "20 000 cells cm^-2",
+          "incubation": "24 h"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-HDF-FLUORESCENCE",
+        "name": "Fibroblast adhesion/spreading fluorescence microscopy",
+        "instrument": "Zeiss AxioVert microscope",
+        "parameters": {
+          "hdf_seeding": "4000 cells per well, 48-well plate",
+          "timepoints": "1, 4, 16 h",
+          "fixation": "4% formaldehyde 20 min",
+          "staining": "ActinRed 555, DAPI 15 min",
+          "cells_analyzed_per_condition": "90"
+        },
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "TP-HDF-PROLIFERATION",
+        "name": "Fibroblast proliferation assay with DAPI nuclei counting",
+        "instrument": "Zeiss AxioVert microscope, ImageJ",
+        "parameters": {
+          "seeding": "4000 cells per well, 48-well plate",
+          "timepoints": "days 1, 4, 7"
+        },
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-ELLIPSOMETRY",
+        "name": "Ellipsometry for coating and hydrogel thickness and refractive index",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-EPR",
+        "property": "EPR_signal_g_value",
+        "value": 2.0163,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-XPS",
+        "property": "carbon_atomic_concentration",
+        "value": 61.9,
+        "unit": "%",
+        "uncertainty": "± 0.8",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-XPS",
+        "property": "nitrogen_atomic_concentration",
+        "value": 31.8,
+        "unit": "%",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-XPS",
+        "property": "oxygen_atomic_concentration",
+        "value": 6.2,
+        "unit": "%",
+        "uncertainty": "± 0.5",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-ELLIPSOMETRY",
+        "property": "coating_thickness",
+        "value": 30,
+        "unit": "nm",
+        "uncertainty": "± 2.8",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 40.5,
+        "unit": "°",
+        "uncertainty": "± 0.8",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "surface_free_energy",
+        "value": 54.8,
+        "unit": "mN m^-1",
+        "uncertainty": "± 0.9",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION",
+        "protocol": "TP-AFM",
+        "property": "RMS_roughness",
+        "value": 368.6,
+        "unit": "pm",
+        "uncertainty": "± 32",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-HYDROGEL-COATING-1H-RT",
+        "protocol": "TP-XPS",
+        "property": "nitrogen_atomic_concentration",
+        "value": 19.6,
+        "unit": "%",
+        "uncertainty": "± 1.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-SDS-WASH",
+        "protocol": "TP-XPS",
+        "property": "nitrogen_atomic_concentration",
+        "value": 19.4,
+        "unit": "%",
+        "uncertainty": "± 0.6",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-HYDROGEL-COATING-1H-RT",
+        "protocol": "TP-ELLIPSOMETRY",
+        "property": "hydrogel_thickness",
+        "value": 26.8,
+        "unit": "nm",
+        "uncertainty": "± 1.9",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-HYDROGEL-COATING-1H-RT",
+        "protocol": "TP-ATR-FTIR",
+        "property": "CH_to_CO_peak_ratio",
+        "value": 0.851,
+        "uncertainty": "± 0.046",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-PBS-INCUBATION-2M",
+        "protocol": "TP-XPS",
+        "property": "nitrogen_atomic_concentration",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-013",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION-250V",
+        "protocol": "TP-ELLIPSOMETRY",
+        "property": "coating_thickness",
+        "value": 30.0,
+        "unit": "nm",
+        "uncertainty": "± 3.0",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION-250V",
+        "protocol": "TP-ELLIPSOMETRY",
+        "property": "hydrogel_thickness",
+        "value": 12.5,
+        "unit": "nm",
+        "uncertainty": "± 0.9",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-IAPP-COATING",
+        "process": "PC-IAPP-DEPOSITION-250V",
+        "protocol": "TP-ELLIPSOMETRY",
+        "property": "refractive_index",
+        "value": 1.45,
+        "uncertainty": "± 0.05",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-GELMA-ADHESION-TEST-PREP",
+        "protocol": "TP-PEEL-90",
+        "property": "interfacial_toughness",
+        "value": 251,
+        "unit": "N m^-1",
+        "uncertainty": "± 12",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "MC-HSH-TI-GELMA",
+        "process": "PC-GELMA-UV-CROSSLINK",
+        "protocol": "TP-PEEL-90",
+        "property": "interfacial_toughness",
+        "value": 539,
+        "unit": "N m^-1",
+        "uncertainty": "± 25",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "MC-GELMA-UV",
+        "process": "PC-GELMA-UV-CROSSLINK",
+        "protocol": "TP-SEM",
+        "property": "hydrogel_thickness",
+        "value": 57,
+        "unit": "µm",
+        "uncertainty": "± 15",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-019"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "name": "Long-lived radicals in IAPP coating drive covalent hydrogel anchoring",
+        "driver": "Long-lived radicals embedded in the ion-assisted plasma polymer (IAPP) coating migrating to the surface and reacting with hydrogel chains",
+        "response_property": "covalent hydrogel attachment / persistence of hydrogel after SDS washing (covalent anchoring)",
+        "direction": "↑",
+        "material_family": "hybrid solid–hydrogel systems: radical-rich plasma polymer interlayer on non-polymeric solids (Ti, stainless steel, glass) with GelMA, chitosan, PVA-Tyr hydrogels",
+        "scope_features": "Requires radical-containing IAPP interlayer; on untreated substrates only physical adsorption occurs and hydrogel is removed by SDS washing; demonstrated for non-polymeric substrates coated with IAPP",
+        "mechanism_category": "author-proposed mechanism supported by EPR radical quenching and ATR-FTIR persistence",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "ME-AUTO-001"
+      },
+      {
+        "name": "Radicals from IAPP coating initiate crosslinking of GelMA methacryloyl groups",
+        "driver": "Radicals emerging from the solid IAPP surface cleaving the π component of the C═C bond in methacryloyl groups",
+        "response_property": "crosslinking of GelMA hydrogel (C─H/C═O peak ratio; hydrogel crosslinking density)",
+        "direction": "↑",
+        "material_family": "GelMA hydrogels on radical-rich IAPP-coated substrates",
+        "scope_features": "Crosslinking initiated from the solid state without external initiators or crosslinkers; inferred from ATR-FTIR C─H/C═O ratio changes because the C═C band overlaps the amide I C═O band",
+        "mechanism_category": "author-proposed mechanism supported by ATR-FTIR spectral changes",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "ME-AUTO-002"
+      },
+      {
+        "name": "Substrate bias voltage controls radical concentration and thereby hydrogel thickness and crosslinking density",
+        "driver": "Intensified ion bombardment at elevated pulsed negative bias voltage causing hydrocarbon fragmentation, bond cleavage and chain scission that increase radical concentration in the IAPP coating",
+        "response_property": "hydrogel thickness and crosslinking density (refractive index)",
+        "direction": "↑",
+        "material_family": "IAPP-coated silicon wafers with GelMA hydrogel layers",
+        "scope_features": "Demonstrated comparing bias voltages of -250 V and -500 V; proposed to arise from higher radical flux forming denser surface-attached hydrogel chains and radicals diffusing into the hydrogel solution to react with methacrylate groups; requires control of ion bombardment during plasma polymer growth",
+        "mechanism_category": "author-proposed mechanism supported by EPR and ellipsometry comparisons",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "ME-AUTO-003"
+      },
+      {
+        "name": "Covalent bonding to radical-rich IAPP interface underpins long-term aqueous stability of hydrogel layers",
+        "driver": "Covalent bonding between GelMA and the radical-rich IAPP interface",
+        "response_property": "long-term aqueous stability of hydrogel coating (retention of nitrogen content and C 1s spectral features after PBS incubation)",
+        "direction": "↑",
+        "material_family": "IAPP-coated Ti with GelMA hydrogel",
+        "scope_features": "Contrast with untreated Ti+GelMA where physically adsorbed GelMA is nearly completely removed after one week in PBS; attributed to covalent anchoring rather than physical adsorption",
+        "mechanism_category": "author interpretation of stability data",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "ME-AUTO-004"
+      },
+      {
+        "name": "IAPP interlayer physico-chemical stability via interfacial atomic mixing and carbide bond formation",
+        "driver": "Enhanced ion bombardment during early film growth facilitating interfacial atomic mixing and formation of carbide bonds",
+        "response_property": "resistance of IAPP coating to delamination (physico-chemical stability of the interlayer)",
+        "direction": "↑",
+        "material_family": "IAPP coatings on carbide-forming substrates such as Ti",
+        "scope_features": "Specifically invoked for carbide-forming substrates like Ti; stability assessed after scratching and PBS incubation",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "ME-AUTO-005"
+      },
+      {
+        "name": "Enhanced cell attachment and spreading on IAPP coating via introduced functional groups promoting protein adsorption and integrin binding",
+        "driver": "Functional groups (amines, hydroxyls, carboxylic acids) introduced in the plasma-polymerized layer enhancing protein adsorption and integrin binding",
+        "response_property": "cell attachment and spreading (HDF adhesion/spreading)",
+        "direction": "↑",
+        "material_family": "IAPP-coated Ti surfaces with fibroblasts (HDF)",
+        "scope_features": "Explains rapid attachment/spreading observed after 1 h on IAPP-coated Ti versus untreated Ti",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "ME-AUTO-007"
+      },
+      {
+        "name": "Cell-adhesive RGD sequences and amine groups in GelMA and integrin-binding domains in TE promote cell attachment and spreading",
+        "driver": "Cell-adhesive RGD sequences and amine groups in GelMA, and tropoelastin domains binding cell-surface receptors such as integrins and glycosaminoglycans",
+        "response_property": "cell attachment and spreading (fibroblast adhesion, cytoskeletal filopodial extension, integrin clustering)",
+        "direction": "↑",
+        "material_family": "GelMA- and GelMA+TE-coated Ti HSH surfaces with human dermal fibroblasts",
+        "scope_features": "Explains greater attachment/spreading on GelMA and GelMA+TE versus untreated Ti; proposed to induce filopodial extensions, environmental sensing, integrin clustering and focal adhesion formation",
+        "mechanism_category": "author-proposed mechanism",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "ME-AUTO-008"
+      }
+    ]
+  }
+}

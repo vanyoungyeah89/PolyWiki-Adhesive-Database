@@ -1,0 +1,554 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-pluronic-f127",
+        "material_type": "homopolymer",
+        "name": "Pluronic F127 (Plu)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-pluronic-f127-diacrylate",
+        "material_type": "homopolymer",
+        "name": "Pluronic F127 diacrylate (PluDA)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-plu-pluda-da0",
+        "material_type": "crosslinked",
+        "name": "DA 0 hydrogel (30% w/v Plu)",
+        "components": [
+          {
+            "ref": "MC-pluronic-f127",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-plu-pluda-da25",
+        "material_type": "crosslinked",
+        "name": "DA 25 hydrogel",
+        "components": [
+          {
+            "ref": "MC-pluronic-f127",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-pluronic-f127-diacrylate",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-plu-pluda-da50",
+        "material_type": "crosslinked",
+        "name": "DA 50 hydrogel",
+        "components": [
+          {
+            "ref": "MC-pluronic-f127",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-pluronic-f127-diacrylate",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-plu-pluda-da75",
+        "material_type": "crosslinked",
+        "name": "DA 75 hydrogel",
+        "components": [
+          {
+            "ref": "MC-pluronic-f127",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-pluronic-f127-diacrylate",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-plu-pluda-da100",
+        "material_type": "crosslinked",
+        "name": "DA 100 hydrogel (30% w/v PluDA)",
+        "components": [
+          {
+            "ref": "MC-pluronic-f127-diacrylate",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-irgacure-2959",
+        "material_type": "small_molecule",
+        "name": "Irgacure 2959 photoinitiator",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synthesis-pluda",
+        "stage": "synthesis",
+        "name": "Synthesis of Pluronic diacrylate from Pluronic F127 and acryloyl chloride",
+        "inputs": [
+          {
+            "ref": "MC-pluronic-f127"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-pluronic-f127-diacrylate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-prep-stock-solutions",
+        "stage": "synthesis",
+        "name": "Preparation of 30% w/v Plu/PluDA precursor stock solutions with photoinitiator",
+        "inputs": [
+          {
+            "ref": "MC-pluronic-f127"
+          },
+          {
+            "ref": "MC-irgacure-2959"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-plu-pluda-da0"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-photoinitiated-crosslinking-water",
+        "stage": "post-treatment",
+        "name": "Photoinitiated covalent crosslinking of Plu/PluDA hydrogels in Milli-Q water solutions",
+        "inputs": [
+          {
+            "ref": "MC-plu-pluda-da100"
+          }
+        ],
+        "parameters": "UV light 365 nm, 6 mW cm-2, 60 s",
+        "products": [
+          {
+            "ref": "MC-plu-pluda-da100"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-bacterial-encapsulation-hydrogel",
+        "stage": "processing",
+        "name": "Encapsulation of E. coli in 30% w/v Plu/PluDA hydrogels in microchannels or microwells",
+        "inputs": [
+          {
+            "ref": "MC-plu-pluda-da50"
+          }
+        ],
+        "parameters": "precursor/bacteria mixing at 9/1 (v/v), final OD600 0.05; physical gelation 10 min at room temperature; UV 365 nm, 6 mW cm-2, 120 s",
+        "products": [
+          {
+            "ref": "MC-plu-pluda-da50"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-photoinitiated-crosslinking-lb",
+        "stage": "post-treatment",
+        "name": "Photoinitiated covalent crosslinking of bacteria-laden hydrogels in LB medium",
+        "inputs": [
+          {
+            "ref": "MC-plu-pluda-da50"
+          }
+        ],
+        "parameters": "UV 365 nm, 6 mW cm-2, 120 s (Alpha Innotech FluorChem Q)",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-rheology-strain-frequency-sweep",
+        "name": "Rheological strain and frequency sweeps on Plu/PluDA hydrogels",
+        "instrument": "DHR3 rotational rheometer (TA Instruments), 20 mm Peltier plate/UV transparent bottom plate, 12 mm smooth stainless steel top plate",
+        "parameters": "35 µL precursor, 300 µm gap, tests started 10 min after loading; strain sweep 0.001%-1000% at 1 Hz; frequency sweep 0.01-100 Hz at 0.1% strain, 23 °C; solvent trap and silicone oil sealing",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-rheology-temperature-sweep",
+        "name": "Temperature sweep to determine gelation temperature",
+        "instrument": "DHR3 rotational rheometer (TA Instruments)",
+        "parameters": "4 °C to 40 °C, 5 °C min-1 ramp, 1 Hz, 0.1% strain",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-rheology-time-sweep-photocrosslinking",
+        "name": "Time sweep monitoring photocrosslinking of hydrogels",
+        "instrument": "DHR3 rotational rheometer (TA Instruments) with UV source (OmniCure Series 1500, 365 nm, 6 mW cm-2)",
+        "parameters": "irradiation 365 nm, 6 mW cm-2, 60 s at room temperature; shear moduli recorded for 7 min; at least triplicate",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-creep-recovery",
+        "name": "Creep-recovery experiments at 1% peak strain",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-brightfield-time-lapse",
+        "name": "Bright-field time-lapse imaging of bacterial colonies in microchannels",
+        "instrument": "Nikon Ti-Eclipse microscope, 20x S Plan Fluor objective (NA 0.45, WD 8 mm), Sola SE 365 II illumination, Andor Clara CCD camera, Okolab incubation chamber",
+        "parameters": "37 °C, 5% CO2; time-lapse interval 15 min for 12 h; imaging near middle of channel length and mid-depth",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-confocal-two-photon-colony-volume",
+        "name": "Confocal/two-photon z-stack imaging and 3D colony quantification",
+        "instrument": "Zeiss LSM 880 CLSM, LD C-Apochromat 40x/1.1 W Korr M27 objective; Imaris 9.0 surface tool",
+        "parameters": "two-photon laser 880 nm at 5% power, detection 499-624 nm, z-stacks of 50.102 µm in 0.65 µm steps, 212.5 x 212.5 µm, 512 x 512 pixels, line averaging 2, pixel dwell 2.06 µs; digital gain 800 (0,3,6 h) and 730 (24 h); imaging at 0, 3, 6, 24 h",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-rfp-fluorescence-protein-production",
+        "name": "RFP fluorescence quantification in hydrogel-encapsulated bacteria",
+        "instrument": "BZ-X800 microscope (Keyence), TRITC filter (excitation 545/25, emission 605/70), GFP filter (excitation 470/40, emission 525/50), 4x objective (NA 0.20, WD 20 mm); Fiji/ImageJ",
+        "parameters": "static culture at 37 °C; blue-light pulses 500 ms every 10 min for 18 h; measurement at ~0.27 mm height, 50 µm from gel-air edge, 200 x 600 µm2 ROI, background-subtracted mean grey value",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-frap-diffusion",
+        "name": "FRAP experiments on small-molecule diffusion across hydrogels",
+        "parameters": "FRAP experiments comparing hydrogels of different crosslinking degree",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-photoinitiated-crosslinking-water",
+        "protocol": "TP-rheology-strain-frequency-sweep",
+        "property": "storage_modulus",
+        "value": 18,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-photoinitiated-crosslinking-water",
+        "protocol": "TP-rheology-strain-frequency-sweep",
+        "property": "storage_modulus",
+        "value": 43,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-prep-stock-solutions",
+        "protocol": "TP-rheology-temperature-sweep",
+        "property": "gelation_temperature",
+        "value": 15.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-prep-stock-solutions",
+        "protocol": "TP-rheology-temperature-sweep",
+        "property": "gelation_temperature",
+        "value": 14,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-brightfield-time-lapse",
+        "property": "mean_colony_in_plane_length_at_6h",
+        "value": 13.1,
+        "uncertainty": "± 7.1",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-brightfield-time-lapse",
+        "property": "mean_colony_in_plane_length_at_6h",
+        "value": 1.2,
+        "uncertainty": "± 0.6",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-brightfield-time-lapse",
+        "property": "time_of_first_buckling_event",
+        "value": 5.1,
+        "uncertainty": "± 2.2",
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-brightfield-time-lapse",
+        "property": "time_of_first_buckling_event",
+        "value": 1.2,
+        "uncertainty": "± 0.6",
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "mean_colony_volume",
+        "value": 472,
+        "uncertainty": "± 439",
+        "unit": "µm^3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "mean_colony_volume",
+        "value": 213,
+        "uncertainty": "± 94",
+        "unit": "µm^3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "95th_percentile_colony_volume",
+        "value": 1115,
+        "unit": "µm^3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "95th_percentile_colony_volume",
+        "value": 359,
+        "unit": "µm^3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "bacterial_volume_fraction_at_24h",
+        "value": 2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-plu-pluda-da100",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "bacterial_volume_fraction_at_24h",
+        "value": 1.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-plu-pluda-da0",
+        "process": "PC-bacterial-encapsulation-hydrogel",
+        "protocol": "TP-confocal-two-photon-colony-volume",
+        "property": "bacterial_volume_fraction_at_start",
+        "value": 0.06,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-015"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-confinement-restricts-colony-growth",
+        "driver": "presence of permanent covalent crosslinks in the Plu/PluDA hydrogel network (mechanical constraint / increased stiffness and elastic response)",
+        "response_property": "bacterial colony growth (colony in-plane length and colony volume)",
+        "direction": "↓",
+        "material_family": "Pluronic F127/Pluronic F127-diacrylate associative hydrogels with E. coli",
+        "scope_features": "Described as dominant factor in hydrogels with higher chemical crosslinking degree (DA 50–100); growth in lower-crosslink hydrogels is also influenced by nutrient concentration.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-physical-network-reorganization",
+        "driver": "dynamic nature of the physical network (reversible associations of polymer chains and micelles that can reorganize under applied load)",
+        "response_property": "viscous (nonelastic) mechanical response",
+        "direction": "↑",
+        "material_family": "Pluronic F127-based associative hydrogels",
+        "scope_features": "Observed for hydrogels with high Plu concentration (high physical crosslink ratio) under creep-recovery loading.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-covalent-bonds-confer-elasticity",
+        "driver": "covalent bonds introduced by PluDA fixing PluDA chains in a permanent crosslinked network",
+        "response_property": "elastic properties of the hydrogel (elastic recovery)",
+        "direction": "↑",
+        "material_family": "Pluronic F127/Pluronic F127-diacrylate hydrogels",
+        "scope_features": "Observed with increasing PluDA ratio; accompanied by decline in viscoelastic and plastic contributions to mechanical response.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-mechanical-restriction-protein-production",
+        "driver": "mechanical restriction imposed by permanent crosslinks (slowing growth rates)",
+        "response_property": "protein (RFP) production",
+        "direction": "non-monotonic",
+        "material_family": "Pluronic F127/Pluronic F127-diacrylate hydrogels with encapsulated E. coli",
+        "scope_features": "Biphasic: mechanical restriction favors increased protein production possibly by slowing growth, but beyond a certain restriction level growth is suppressed enough to reduce overall protein production; higher production in intermediate crosslinking (DA25, DA50).",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-slowed-growth-higher-rfp-efficiency",
+        "driver": "slower growth of colonies in hydrogels with higher chemical crosslinking (confinement-dependent balance between metabolic activity and growth)",
+        "response_property": "efficiency of RFP production per cell",
+        "direction": "↑",
+        "material_family": "Pluronic F127/Pluronic F127-diacrylate hydrogels with encapsulated E. coli",
+        "scope_features": "Inferred from experiments where RFP production did not vary appreciably across gel compositions when induced after 6 h growth, despite fewer cells in more crosslinked gels.",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-stress-deforms-physical-matrix",
+        "driver": "longitudinal growth stress exerted by rod-shaped bacteria (turgor-pressure-derived, estimated ≈10 kPa for E. coli at their ends)",
+        "response_property": "deformation of the physically crosslinked matrix and resulting colony growth/outgrowth",
+        "direction": "↑",
+        "material_family": "Pluronic physical hydrogels vs Plu/PluDA hydrogels with PluDA fraction >25%",
+        "scope_features": "Stress suffices to deform the physically crosslinked Plu matrix (large colonies, outgrowth if nutrients available); hydrogels with PluDA fraction >25% restrict growth independent of nutrient availability.",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      }
+    ]
+  }
+}

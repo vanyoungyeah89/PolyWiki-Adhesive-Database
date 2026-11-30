@@ -1,0 +1,888 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "material_type": "natural",
+        "name": "gelatin methacrylamide (GelMA)",
+        "notes": "Methacrylamide-derivatized gelatin; components listed as reported (gelatin backbone derivatized with methacrylamide side groups). Functionalization degree (84% yield of amine conversion) is a measured result reported in body text.",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GELMA-SH",
+        "material_type": "crosslinked",
+        "name": "GelMA-SH hydrogel network",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "network_precursor"
+          }
+        ],
+        "notes": "Mixed-mode network from methacrylamide photopolymerization and thiol-ene reaction; final formulation 6% w/v GelMA + 1% w/v 4-arm PEG thiol, methacrylamide/thiol functional group ratio 1:0.5.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GELMA-SYNTHESIS",
+        "stage": "synthesis",
+        "name": "GelMA synthesis by methacrylation of gelatin",
+        "operations": [
+          "Dissolve gelatin in 0.25 M carbonate-bicarbonate buffer pH 9 at 50 °C (20 min without stirring, then 1 h stirring)",
+          "Add MAA dropwise at gelatin/MAA feed ratio 1:1.1",
+          "React at 50 °C for 3 h with stirring",
+          "Readjust pH to 7.4 to stop methacrylation",
+          "Dialyze against distilled water at 37 °C (dialyzate changed four times within 24 h)",
+          "Freeze at −80 °C overnight, lyophilize 1 week, store at −20 °C protected from light"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "form": "lyophilized powder",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "PC-GELMA-PBS-CROSSLINK",
+        "stage": "synthesis",
+        "name": "Photopolymerization of GelMA in PBS",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 6,
+            "unit": "% w/v",
+            "basis": "final concentration"
+          }
+        ],
+        "operations": [
+          "Dissolve freeze-dried GelMA and I2959 in PBS at 37 °C for 1 h protected from light",
+          "Pour 130 µL (swelling molds, D = 6 mm, 3 mm thick) or 120 µL (AFM molds, D = 10 mm, 1 mm thick) into PDMS molds",
+          "Physical gelation at RT for 20 min protected from light",
+          "UV irradiation (320–390 nm, 10 mW/cm2) for 10, 30, or 150 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "form": "cylindrical hydrogel discs",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PC-GELMA-SH-PBS-CROSSLINK",
+        "stage": "synthesis",
+        "name": "Mixed-mode photopolymerization of GelMA-SH in PBS",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 6,
+            "unit": "% w/v",
+            "basis": "final concentration"
+          }
+        ],
+        "operations": [
+          "Dissolve GelMA and I2959 in PBS at 37 °C protected from light for 1 h",
+          "Add 5% w/v 4-arm PEG thiol solution in PBS at methacrylamide/SH functional group ratio 1:0.5",
+          "Pour into PDMS molds",
+          "Physical gelation at RT for 20 min",
+          "UV irradiation (320–390 nm, 10 mW/cm2) for 10 to 300 s (10, 30, 150, 300 s reported)"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA-SH"
+          }
+        ],
+        "form": "cylindrical hydrogel discs",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-GELMA-DMEM-CROSSLINK",
+        "stage": "synthesis",
+        "name": "Photopolymerization of GelMA in DMEM",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 6,
+            "unit": "% w/v",
+            "basis": "final concentration"
+          }
+        ],
+        "operations": [
+          "Same protocol as PBS but substituting PBS for phenol red-free high-glucose DMEM supplemented with 1% Penicillin/Streptomycin and 1% v/v non-essential amino acids",
+          "Physical gelation at RT 20 min",
+          "UV irradiation (320–390 nm, 10 mW/cm2) for 30 or 150 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "form": "hydrogel discs (10 mm diameter, 1 mm thick)",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "stage": "synthesis",
+        "name": "Mixed-mode photopolymerization of GelMA-SH in DMEM",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 6,
+            "unit": "% w/v",
+            "basis": "final concentration"
+          }
+        ],
+        "operations": [
+          "Same as PBS GelMA-SH protocol substituting PBS for phenol red-free DMEM",
+          "Physical gelation at RT 20 min",
+          "UV irradiation (320–390 nm, 10 mW/cm2) for 10 or 30 s"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA-SH"
+          }
+        ],
+        "form": "hydrogel discs",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-SWELLING-PBS",
+        "stage": "post-treatment",
+        "name": "Equilibrium swelling in PBS",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "operations": [
+          "Incubate hydrogels in PBS at 37 °C for 24 h"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-SWELLING-DMEM",
+        "stage": "post-treatment",
+        "name": "Equilibrium swelling in DMEM",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "operations": [
+          "Incubate hydrogels in simple medium (DMEM) at 37 °C for 24 h under sterile conditions"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR of gelatin and GelMA",
+        "technique": "1H NMR spectroscopy",
+        "instrument": "Bruker AV-400 spectrometer, 400.16 MHz proton Larmor frequency",
+        "specimen": "25 mg/mL solutions in deuterium oxide with TMSP internal standard (1 mg/mL)",
+        "conditions": "ambient temperature",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-HRMAS-NMR",
+        "name": "HRMAS NMR of hydrogels",
+        "technique": "high-resolution magic angle spinning NMR",
+        "instrument": "Bruker Avance NEO 400, 400.13 MHz, 4 mm double-resonance (1H, 13C) gradient HRMAS probe",
+        "specimen": "gels swollen in deuterium oxide, TMSP internal reference",
+        "conditions": "room temperature, MAS rate 4 kHz",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-TNBS",
+        "name": "TNBS assay for degree of functionalization",
+        "technique": "TNBS colorimetric assay",
+        "instrument": "Multiskan Go microwell plate reader, absorbance at 330 nm",
+        "specimen": "gelatin 1 mg/mL and GelMA 5 mg/mL in 0.1 M CB buffer pH 8.5, 50 µL per well; glycine standard curve 0–0.72 mM",
+        "conditions": "incubation 2.5 h at 37 °C in the dark with gentle shaking; reaction stopped with 10% w/v SDS and 1 M HCl",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-AFM-PBS",
+        "name": "AFM nanoindentation in PBS",
+        "technique": "atomic force microscopy nanoindentation, contact mode",
+        "instrument": "NanoWizard 3 AFM (JPK Instruments) with qp-BioAC-CB1 probes, nominal spring constant 0.3 N/m",
+        "specimen": "hydrogel cured on glass substrate, incubated in PBS at 37 °C for 24 h",
+        "conditions": "measurements in PBS at 37 °C; indentation rate 2 µm/s up to 1 nN setpoint; 3–4 force maps of 8 × 8 pixels over 10 × 10 µm; Hertz model fit with 15° cone tip; three samples per condition",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-AFM-DMEM",
+        "name": "AFM nanoindentation in DMEM",
+        "technique": "atomic force microscopy nanoindentation, contact mode",
+        "instrument": "NanoWizard 3 AFM with qp-BioAC-CB1 probes",
+        "specimen": "hydrogels prepared and swollen in simple medium",
+        "conditions": "identical to PBS protocol substituting PBS for simple medium; 37 °C",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-GEL-FRACTION",
+        "name": "Gel fraction determination",
+        "technique": "gravimetric gel fraction",
+        "specimen": "hydrogels frozen in liquid nitrogen and lyophilized",
+        "conditions": "weighing of freeze-dried gels before (Wd1) and after 24 h swelling in PBS at 37 °C, re-freezing and lyophilization (Wd2); three replicates",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-MASS-SWELLING",
+        "name": "Mass swelling ratio determination",
+        "technique": "gravimetric mass swelling ratio",
+        "specimen": "hydrogels after 24 h swelling at 37 °C",
+        "conditions": "blotting with KimWipe to remove excess buffer, weighing (Ws), freezing, lyophilization overnight, weighing (Wd); three replicates",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD",
+        "name": "Live/Dead cell viability staining",
+        "technique": "fluorescence Live/Dead staining",
+        "instrument": "inverted fluorescence microscope (Leica DMi8), ImageJ processing",
+        "specimen": "cell-seeded hydrogels at days 1, 7, 14",
+        "conditions": "incubation with 2 µg/mL CAM and 4 µg/mL PI in complete medium for 25 min under standard culture conditions",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-PHALLOIDIN",
+        "name": "Phalloidin/Hoechst staining and confocal imaging",
+        "technique": "immunofluorescence staining and confocal microscopy",
+        "specimen": "cells on hydrogels after 14 days of culture, fixed with 4% paraformaldehyde",
+        "conditions": "Phalloidin-TRITC 2 µg/mL and Hoechst 33342 ca. 40 µg/mL, 60 min at RT protected from light; 25× water immersion objective",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM imaging of cell-seeded hydrogels",
+        "technique": "scanning electron microscopy",
+        "instrument": "CSEM-FEG Inspect 50 (FEI), 10 kV acceleration voltage, spot size 3",
+        "specimen": "fixed, ethanol-dehydrated hydrogels sputter-coated with 14 nm palladium",
+        "conditions": "graded ethanol series 30–100% for 10 min each, dried at RT overnight",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 1.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "GelMA-30 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 18.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "GelMA-150 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 1.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 4.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH hydrogel after 15 s UV irradiation in PBS",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 11.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH hydrogel after 20 s UV irradiation in PBS",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 17,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-30 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-006",
+        "conditions": {
+          "value_qualifier": "up to ∼"
+        }
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 25.2,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-150 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-PBS-CROSSLINK",
+        "protocol": "TP-AFM-PBS",
+        "property": "youngs_modulus",
+        "value": 28,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-300 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-AFM-DMEM",
+        "property": "youngs_modulus",
+        "value": 1.1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "GelMA-30 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-AFM-DMEM",
+        "property": "youngs_modulus",
+        "value": 5.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "GelMA-150 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "protocol": "TP-AFM-DMEM",
+        "property": "youngs_modulus",
+        "value": 3.1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "protocol": "TP-AFM-DMEM",
+        "property": "youngs_modulus",
+        "value": 22.1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "SH-30 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction",
+        "value": 60.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "GelMA-30 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction",
+        "value": 58.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction",
+        "value": 83.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "GelMA-150 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction",
+        "value": 80.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "SH-30 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-MASS-SWELLING",
+        "property": "mass_swelling_ratio_relative",
+        "value": 1.5,
+        "unit": "fold (relative to GelMA-30)",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-017",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-PBS",
+        "protocol": "TP-MASS-SWELLING",
+        "property": "mass_swelling_ratio_relative",
+        "value": 1.2,
+        "unit": "fold (relative to GelMA-150)",
+        "value_type": "numerical",
+        "specimen": "SH-30 hydrogel in PBS",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-018",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-SWELLING-DMEM",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction_reduction_relative",
+        "value": 1.8,
+        "unit": "fold (reduction vs PBS)",
+        "value_type": "numerical",
+        "specimen": "GelMA-30 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-SWELLING-DMEM",
+        "protocol": "TP-MASS-SWELLING",
+        "property": "mass_swelling_ratio_increase_relative",
+        "value": 1.2,
+        "unit": "fold (increase vs PBS)",
+        "value_type": "numerical",
+        "specimen": "GelMA-30 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-SWELLING-DMEM",
+        "protocol": "TP-MASS-SWELLING",
+        "property": "mass_swelling_ratio_reduction_relative",
+        "value": 1.1,
+        "unit": "fold (reduction vs PBS)",
+        "value_type": "numerical",
+        "specimen": "GelMA-150 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-DMEM",
+        "protocol": "TP-GEL-FRACTION",
+        "property": "gel_fraction_increase_relative",
+        "value": 1.3,
+        "unit": "fold (increase vs PBS)",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-SWELLING-DMEM",
+        "protocol": "TP-MASS-SWELLING",
+        "property": "mass_swelling_ratio_increase_relative",
+        "value": 1.2,
+        "unit": "fold (increase vs PBS)",
+        "value_type": "numerical",
+        "specimen": "SH-10 hydrogel prepared and swollen in DMEM",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "protocol": "TP-TNBS",
+        "property": "degree_of_functionalization",
+        "value": 84,
+        "unit": "% yield of free amine conversion",
+        "value_type": "numerical",
+        "specimen": "GelMA macromer",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 33,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on GelMA-30 hydrogel (DMEM), day 1",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 74,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on GelMA-150 hydrogel (DMEM), day 1",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 37,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on GelMA-30 hydrogel (DMEM), day 7",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on GelMA-30 hydrogel (DMEM), day 14",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 84,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on GelMA-150 hydrogel (DMEM), day 14",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on SH-30 hydrogel (DMEM), day 7",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on SH-10 hydrogel (DMEM), day 1",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-031"
+      },
+      {
+        "material": "MC-GELMA-SH",
+        "process": "PC-GELMA-SH-DMEM-CROSSLINK",
+        "protocol": "TP-LIVE-DEAD",
+        "property": "cell_surface_coverage",
+        "value": 2,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Caco-2 cells on SH-10 hydrogel (DMEM), day 14",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-032"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "driver": "irradiation (UV curing) time at constant intensity, controlling the extent of covalent crosslinking",
+        "response_property": "youngs_modulus",
+        "direction": "up",
+        "material_family": "GelMA-based photopolymerizable hydrogels (free-radical photopolymerized and mixed-mode thiol-methacrylamide systems)",
+        "scope_features": "For GelMA free-radical networks, longer UV exposure (150 s vs 30 s) gave much higher stiffness; for SH hydrogels moduli progressively grew with UV time then tended to saturate at longer times. Authors propose saturation may arise because no significant amount of unreacted methacrylamide groups remains or steric hindrance prevents further crosslinking.",
+        "mechanism_category": "empirical_observation",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "ME-AUTO-001"
+      },
+      {
+        "driver": "introduction of thiol-methacrylamide mixed-mode crosslinking (concomitant chain-growth photopolymerization and step-growth thiol-ene reaction) with a four-arm PEG thiol",
+        "response_property": "youngs_modulus",
+        "direction": "up",
+        "material_family": "GelMA-SH hydrogels",
+        "scope_features": "Thiol click chemistry enabled a 3-fold decrease in UV dose for moduli near 1.5–2 kPa and up to a 5-fold decrease of exposure for stiffness around 17–18 kPa compared to the GelMA system; attributed probably to mixed-mode crosslinking favored by higher concentration of reacting groups and higher mobility of four-arm PEG thiol compared to GelMA macromers.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "ME-AUTO-002"
+      },
+      {
+        "driver": "presence of hydrophilic pegylated crosslinker chains in the GelMA-SH network",
+        "response_property": "mass_swelling_ratio",
+        "direction": "up",
+        "material_family": "GelMA-SH hydrogels",
+        "scope_features": "The increased swelling from hydrophilic PEGylated crosslinkers is less marked in networks with higher degrees of crosslinking.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "ME-AUTO-003"
+      },
+      {
+        "driver": "higher crosslinking degree resulting from higher light dose during curing",
+        "response_property": "mass_swelling_ratio",
+        "direction": "down",
+        "material_family": "GelMA-based hydrogels",
+        "scope_features": "Observed for hydrogels cured with higher doses of light.",
+        "mechanism_category": "empirical_observation",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "ME-AUTO-005"
+      },
+      {
+        "driver": "preparation medium (DMEM culture medium vs PBS) affecting radical photoreactions and network formation",
+        "response_property": "youngs_modulus",
+        "direction": "non_monotonic",
+        "material_family": "GelMA and GelMA-SH photopolymerized hydrogels",
+        "scope_features": "Trends were opposite for GelMA and SH scaffolds: free-radical GelMA networks exhibited lower Young's moduli in DMEM while SH networks increased their stiffness relative to PBS analogues; suggested that besides reaction mechanism and added culture media, the type of macromer matters.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "ME-AUTO-006"
+      },
+      {
+        "driver": "lower degree of crosslinking (fewer macromer units linked to the network) in DMEM-prepared gels",
+        "response_property": "mass_swelling_ratio",
+        "direction": "up",
+        "material_family": "GelMA hydrogels prepared in DMEM",
+        "scope_features": "For GelMA-30, reduced gel fraction in DMEM indicated fewer macromer units linked; consequently the less crosslinked network showed a higher mass swelling ratio, in accordance with the stiffness decrease. Scaffolds with lower degrees of crosslinking are more strongly influenced by the preparation medium.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "ME-AUTO-007"
+      },
+      {
+        "driver": "cell-binding RGD domain density (higher incorporation of GelMA macromer chains / higher gel fraction)",
+        "response_property": "cell_surface_coverage",
+        "direction": "up",
+        "material_family": "GelMA hydrogels for Caco-2 culture",
+        "scope_features": "GelMA-150 exhibited a higher gel fraction with greater number of RGD functional groups than GelMA-30, pointing out that cell-binding domain density influences cell attachment; consistent with literature that abundant RGD ligand presentation improves Caco-2 proliferation in 2D.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "ME-AUTO-008"
+      },
+      {
+        "driver": "substrate stiffness",
+        "response_property": "cell_adhesion",
+        "direction": "up",
+        "material_family": "GelMA-based hydrogel substrates for Caco-2 cells",
+        "scope_features": "Stiffer substrates correlate with greater cell adhesion; however, SH-30 with highest stiffness showed significantly reduced attachment after 24 h, demonstrating that substrate stiffness affects not only cell attachment but also surface chemistry and hydrogel composition. Highest adhesion on GelMA-150 attributed to combination of RGD concentration and stiffness.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "ME-AUTO-009"
+      },
+      {
+        "driver": "high mass swelling ratio diluting RGD domains per unit surface area and presence of mobile non-crosslinked non-adhesive dangling PEG chains",
+        "response_property": "cell_adhesion",
+        "direction": "down",
+        "material_family": "SH-10 (low-dose mixed-mode) hydrogels",
+        "scope_features": "SH-10 showed the highest mass swelling ratio, meaning lower RGD concentration per unit area and fewer biological binding motifs available; authors hypothesize that non-adhesive PEG chains, more of which remain non-crosslinked through all four anchor points at short irradiation, have detrimental effect on cell adhesion. Stated as hypothesis.",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "ME-AUTO-010"
+      },
+      {
+        "driver": "ECM/substrate rigidity",
+        "response_property": "actin_cytoskeleton_organization_and_tissue_polarity",
+        "direction": "down",
+        "material_family": "Caco-2 intestinal epithelium on GelMA-based hydrogels",
+        "scope_features": "Organized actin macrostructures and undulating villi-like protrusions were observed for GelMA-30 but not for stiffer GelMA-150 and SH-30; changes in apical microvilli structure with increasing stiffness suggested a loss of compactness as rigidity increases. Consistent with literature that a stiff ECM can influence tissue polarity and compromise tissue organization.",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "ME-AUTO-011"
+      }
+    ]
+  }
+}

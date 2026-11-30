@@ -1,0 +1,567 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PEGDA",
+        "name": "poly(ethylene glycol) diacrylate (PEGDA) hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PEGDA",
+            "role": "monomer/precursor",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "Darocur-1173",
+            "role": "photoinitiator",
+            "amount": 1,
+            "unit": "wt%",
+            "basis": "prepolymer solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "PEGDA",
+        "name": "poly(ethylene glycol) diacrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "Darocur-1173",
+        "name": "2-hydroxy-2-methylpropiophenone (Darocur 1173)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "PDMS",
+        "name": "polydimethylsiloxane (Sylgard 184)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PDMS-Sylgard-184-base",
+            "role": null,
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "PDMS-Sylgard-184-curing-agent",
+            "role": "curing agent",
+            "amount": 1,
+            "unit": "parts by weight per 10 parts base",
+            "basis": "10:1 weight ratio"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "PDMS-Sylgard-184-base",
+        "name": "PDMS precursor (Sylgard 184)",
+        "material_type": "source_limited",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PDMS-Sylgard-184-curing-agent",
+        "name": "PDMS curing agent (Sylgard 184)",
+        "material_type": "source_limited",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "TMSPMA",
+        "name": "3-(trimethoxysilyl)propyl methacrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "TMSPMA-treated-glass",
+        "name": "TMSPMA-functionalized glass substrate",
+        "material_type": "surface_modified_substrate",
+        "components": [
+          {
+            "ref": "glass-slide",
+            "role": "substrate",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "TMSPMA",
+            "role": "silane coupling agent",
+            "amount": 50,
+            "unit": "mM",
+            "basis": "toluene solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "glass-slide",
+        "name": "glass slide (76 × 26 × 1 mm)",
+        "material_type": "inorganic_substrate",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "capped-hydrogel-micropillar-array",
+        "name": "low-surface-energy capped PEGDA hydrogel micropillar array and its not-capped hydrogel film analog",
+        "material_type": "composite_surface",
+        "components": [
+          {
+            "ref": "MC-PEGDA",
+            "role": "micropillar array",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "PDMS",
+            "role": "pillar-top caps",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "TMSPMA-treated-glass",
+            "role": "substrate",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-TMSPMA-treatment",
+        "name": "TMSPMA silanization of glass substrate",
+        "stage": "post_treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "plasma cleaning of glass slides"
+          },
+          {
+            "order": 2,
+            "operation": "immersion in 50 mM TMSPMA in toluene with 0.1 vol% TFA, 18 h, room temperature"
+          },
+          {
+            "order": 3,
+            "operation": "rinse with toluene and dry"
+          },
+          {
+            "order": 4,
+            "operation": "annealing at 75 °C for at least 1 h"
+          }
+        ],
+        "inputs": [
+          "glass-slide",
+          "TMSPMA"
+        ],
+        "products": [
+          "TMSPMA-treated-glass"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-UV-lithography-PEGDA",
+        "name": "single-step UV photolithography of PEGDA micropillars on TMSPMA-treated glass",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "drop-casting PEGDA prepolymer with 1 wt% Darocur 1173 onto TMSPMA-treated glass"
+          },
+          {
+            "order": 2,
+            "operation": "contact photomask with circular patterns"
+          },
+          {
+            "order": 3,
+            "operation": "UV exposure, 365 nm, 4.6 mW cm^-2, through mask"
+          },
+          {
+            "order": 4,
+            "operation": "rinse to remove unreacted prepolymer"
+          }
+        ],
+        "inputs": [
+          "PEGDA",
+          "Darocur-1173",
+          "TMSPMA-treated-glass"
+        ],
+        "products": [
+          "MC-PEGDA",
+          "TMSPMA-treated-glass"
+        ],
+        "form": "regularly patterned array of PEGDA hydrogel micropillars, spacer height 120 µm",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-PDMS-transfer-capping",
+        "name": "spin-coating transfer and thermal curing of PDMS caps on pillar tops",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "spin-coat PDMS precursor/curing agent (10:1) on silicon wafer at 9500 rpm for 60 s to ~10 µm film"
+          },
+          {
+            "order": 2,
+            "operation": "stamp hydrogel micropillar array onto PDMS-coated wafer and detach"
+          },
+          {
+            "order": 3,
+            "operation": "cure at 70 °C for 1 h"
+          }
+        ],
+        "inputs": [
+          "PDMS",
+          "MC-PEGDA",
+          "TMSPMA-treated-glass"
+        ],
+        "products": [
+          "capped-hydrogel-micropillar-array"
+        ],
+        "approximate_thickness": "≈10 µm PDMS donor film",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-cold-fog-transition",
+        "name": "cold-fog transition test exposure history",
+        "stage": "post_treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "incubate in −19 °C freezer for 2 h"
+          },
+          {
+            "order": 2,
+            "operation": "transfer to ambient lab conditions"
+          }
+        ],
+        "inputs": [
+          "capped-hydrogel-micropillar-array"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-cyclic-antifogging",
+        "name": "10 repeated cold-fog antifogging cycles",
+        "stage": "post_treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "incubate in −19 °C freezer for 2 h, transfer to ambient, repeat 10 cycles"
+          }
+        ],
+        "inputs": [
+          "capped-hydrogel-micropillar-array"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-SEM",
+        "name": "field emission SEM imaging",
+        "technique": "field emission scanning electron microscopy",
+        "instrument": "field emission scanning electron microscope (SEM, JSM-7800F Prime, JEOL Ltd.)",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-contact-angle",
+        "name": "sessile-droplet advancing/receding water contact angle goniometry",
+        "technique": "contact angle goniometry",
+        "instrument": "goniometer (SmartDrop, FemtoBiomed Inc.)",
+        "sample_specimen": "three different locations per sample",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-adhesion-strength",
+        "name": "adhesion strength test by detachment",
+        "technique": "adhesion (pull-off) strength measurement",
+        "instrument": "universal test machine (INSTRON)",
+        "sample_specimen": "hydrogel diameter 1 cm",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-adhesion-untreated-glass",
+        "material": "MC-PEGDA",
+        "process": null,
+        "protocol": "TP-adhesion-strength",
+        "property": "adhesion_strength",
+        "value": 356,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PR-adhesion-tmspma-glass",
+        "material": "MC-PEGDA",
+        "process": "PC-TMSPMA-treatment",
+        "protocol": "TP-adhesion-strength",
+        "property": "adhesion_strength",
+        "value": 1354,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-adv-contact-angle-uncapped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-UV-lithography-PEGDA",
+        "protocol": "TP-contact-angle",
+        "property": "water_advancing_contact_angle",
+        "value": null,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-rec-contact-angle-uncapped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-UV-lithography-PEGDA",
+        "protocol": "TP-contact-angle",
+        "property": "water_receding_contact_angle",
+        "value": 14,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-contact-angle-hysteresis-uncapped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-UV-lithography-PEGDA",
+        "protocol": "TP-contact-angle",
+        "property": "water_contact_angle_hysteresis",
+        "value": 85,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-adv-contact-angle-capped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-PDMS-transfer-capping",
+        "protocol": "TP-contact-angle",
+        "property": "water_advancing_contact_angle",
+        "value": 166,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-rec-contact-angle-capped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-PDMS-transfer-capping",
+        "protocol": "TP-contact-angle",
+        "property": "water_receding_contact_angle",
+        "value": 131,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-roll-off-angle",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-PDMS-transfer-capping",
+        "protocol": null,
+        "property": "water_roll_off_angle",
+        "value": 16,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-transmittance-visible-capped-ambient",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-PDMS-transfer-capping",
+        "protocol": null,
+        "property": "average_visible_transmittance",
+        "value": 84,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "greater_than",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-transmittance-fogging-capped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-cold-fog-transition",
+        "protocol": null,
+        "property": "average_visible_transmittance",
+        "value": 82,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "greater_than",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "conditions": {
+          "value_qualifier": ">"
+        }
+      },
+      {
+        "id": "PR-transmittance-cyclic-fogging-capped",
+        "material": "capped-hydrogel-micropillar-array",
+        "process": "PC-cyclic-antifogging",
+        "protocol": null,
+        "property": "average_visible_transmittance",
+        "value": 82,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-hydrogel-vapor-absorption-antifogging",
+        "driver": "hygroscopic water vapor absorption by exposed hydrogel micropillar sidewalls into the hydrogel matrix",
+        "response_property": "fog formation / droplet condensation (suppression thereof), preserving optical transmittance",
+        "direction": "antifogging_fog_suppression_up",
+        "material_family": "hydrogel micropillar arrays comprising poly(ethylene glycol) diacrylate (PEGDA) with exposed sidewalls",
+        "scope_features": "exposed hydrogel sidewalls must remain accessible for vapor uptake; antifogging attributed to vapor uptake rather than to the low-surface-energy caps, as comparable transparency was observed for uncapped arrays under identical fogging conditions; vapor depletion zones must overlap to fully cover the substrate, governed mainly by pillar diameter and spacing",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR-transmittance-fogging-capped"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "ME-depletion-zone-overlap-pillar-diameter",
+        "driver": "lateral expansion and overlap of the local water-vapor depletion zone radius surrounding each hydrogel micropillar, set by pillar diameter and pitch",
+        "response_property": "fog suppression (absence of condensing droplets in inter-pillar regions)",
+        "direction": "increase_in_DP_ratio_leads_to_increased_depletion_zone_overlap_and_fog_suppression",
+        "material_family": "PEGDA hydrogel micropillar arrays",
+        "scope_features": "onset of depletion zone overlap depends on ambient humidity: higher humidity reduces the depletion-zone radius requiring larger pillar diameters; lower humidity enlarges the radius allowing overlap at smaller diameters; pillar height reported to play a negligible role under the current geometrical and environmental conditions",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "ME-tmspma-covalent-anchoring-adhesion",
+        "driver": "covalent bonding between methacrylate groups introduced on the glass surface by TMSPMA silanization and the acrylate termini of the PEGDA hydrogel precursor during UV polymerization (radical-mediated polymerization)",
+        "response_property": "interfacial adhesion strength of the hydrogel to the glass substrate",
+        "direction": "adhesion_up",
+        "material_family": "PEGDA hydrogel structures on silane-treated glass substrates",
+        "scope_features": "requires TMSPMA functionalization of the glass providing methacrylate anchoring sites; without covalent anchoring sites pillars collapsed even before water immersion",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR-adhesion-untreated-glass",
+          "PR-adhesion-tmspma-glass"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "ME-discrete-geometry-swelling-stress-localization",
+        "driver": "discrete micropillar geometry localizing swelling-induced deformation versus uniform lateral stress accumulation across a continuous contact area",
+        "response_property": "interfacial mechanical stability (resistance to delamination) under water immersion / swelling",
+        "direction": "stability_up",
+        "material_family": "PEGDA hydrogel film versus PEGDA hydrogel micropillar arrays on TMSPMA-treated glass",
+        "scope_features": "compared under equivalent chemical bonding conditions (TMSPMA-treated glass); continuous film delaminated within 15 min of water immersion while micropillar array remained intact after 1 h immersion",
+        "mechanism_category": "empirical",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "ME-low-surface-energy-cap-cassie-baxter",
+        "driver": "low-surface-energy PDMS caps confining liquid-solid contact at the pillar tops and promoting a stable Cassie-Baxter state",
+        "response_property": "water contact angle hysteresis / water droplet mobility (superhydrophobicity, roll-off)",
+        "direction": "hysteresis_down_mobility_up",
+        "material_family": "low-surface-energy capped PEGDA hydrogel micropillar arrays",
+        "scope_features": "requires low-surface-energy caps selectively on pillar tops while sidewalls remain exposed; low hysteresis also enables self-cleaning by rolling droplets",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR-adv-contact-angle-capped",
+          "PR-rec-contact-angle-capped",
+          "PR-contact-angle-hysteresis-uncapped",
+          "PR-roll-off-angle"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      }
+    ]
+  }
+}
