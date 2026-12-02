@@ -1,0 +1,522 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-MA-PDMS",
+        "material_type": "copolymer",
+        "name": "methacryloxypropyl)methylsiloxane-dimethylsiloxane copolymer (MA-PDMS)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GelMA",
+        "material_type": "copolymer",
+        "name": "methacrylate gelatin (GelMA)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-MXene",
+        "material_type": "inorganic",
+        "name": "Ti3C2Tx MXene",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-GelMA-MXene",
+        "material_type": "composite",
+        "name": "GelMA-MXene hydrogel",
+        "components": [
+          {
+            "ref": "MC-GelMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-MXene",
+            "amount": "400",
+            "unit": "µg mL^-1",
+            "basis": "concentration in hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-GelMA-MXene-Dex",
+        "material_type": "composite",
+        "name": "GelMA-MXene-Dex hydrogel",
+        "components": [
+          {
+            "ref": "MC-GelMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-MXene",
+            "amount": "400",
+            "unit": "µg mL^-1",
+            "basis": "concentration in hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-porous-MA-PDMS-coating",
+        "material_type": "crosslinked",
+        "name": "porous MA-PDMS coating",
+        "components": [
+          {
+            "ref": "MC-MA-PDMS",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-multicargo-coating",
+        "material_type": "composite",
+        "name": "multicargo porous electrode drug-loading coating",
+        "components": [
+          {
+            "ref": "MC-porous-MA-PDMS-coating",
+            "role": "porous scaffold"
+          },
+          {
+            "ref": "MC-GelMA-MXene-Dex",
+            "role": "infused hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GelMA-synthesis",
+        "stage": "synthesis",
+        "name": "GelMA synthesis",
+        "operations": [
+          {
+            "operation": "dissolve gelatin in PBS with stirring for 4 h",
+            "temperature": "ambient"
+          },
+          {
+            "operation": "stir in water bath at 60 °C until fully dissolved",
+            "temperature": "60",
+            "unit": "°C"
+          },
+          {
+            "operation": "add 16 mL MA at 0.25 mL/min over 2 h via microsyringe pump"
+          },
+          {
+            "operation": "terminate reaction with 800 mL PBS"
+          },
+          {
+            "operation": "dialyze against deionized water at 37 °C for 7 days"
+          },
+          {
+            "operation": "freeze-dry"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GelMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-MXene-synthesis",
+        "stage": "synthesis",
+        "name": "Ti3C2Tx MXene synthesis by HCl/LiF etching",
+        "operations": [
+          {
+            "operation": "clean hydrothermal reactor with NaOH then deionized water"
+          },
+          {
+            "operation": "mix 1 g LiF with deionized water and 10 mL HCl"
+          },
+          {
+            "operation": "gradually add 1 g MAX material"
+          },
+          {
+            "operation": "water bath at 40 °C with magnetic stirring for at least 24 h"
+          },
+          {
+            "operation": "centrifuge at 3500 rpm for 10 min"
+          },
+          {
+            "operation": "remove supernatant, redisperse in deionized water, repeat centrifugation increasing 500 rpm per cycle up to 7500 rpm"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-MXene"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-porous-MA-PDMS-preparation",
+        "stage": "synthesis",
+        "name": "porous MA-PDMS preparation by emulsion templating",
+        "operations": [
+          {
+            "operation": "mix surfactant span20 with MA-PDMS base"
+          },
+          {
+            "operation": "add liquid paraffin with n-hexane to form emulsion, final porogen volume fraction 0.2-0.25"
+          },
+          {
+            "operation": "add photoinitiator HMPP (volume fraction 0.01)"
+          },
+          {
+            "operation": "immerse cochlear electrode in mixture and cure under UV"
+          },
+          {
+            "operation": "immerse in anhydrous ethanol five times to remove liquid paraffin"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-MA-PDMS"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-porous-MA-PDMS-coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-coating-electrode",
+        "stage": "processing",
+        "name": "porous electrode coating with GelMA-MXene-Dex hydrogel",
+        "operations": [
+          {
+            "operation": "combine 10% (w/v) GelMA with 400 µg/mL MXene and Dex powder in mass ratios 95:5, 90:10, 80:20"
+          },
+          {
+            "operation": "dissolve in artificial perilymph at 37 °C"
+          },
+          {
+            "operation": "immerse 10 mm electrode in hydrogel mixture for 10 s"
+          },
+          {
+            "operation": "fill MA-PDMS pores of porous electrode"
+          },
+          {
+            "operation": "air-dry at room temperature for 24 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-porous-MA-PDMS-coating"
+          },
+          {
+            "ref": "MC-GelMA-MXene-Dex"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-multicargo-coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-porous-electrode-filled-GelMA",
+        "stage": "processing",
+        "name": "porous electrode filled with pure GelMA hydrogel",
+        "operations": [
+          {
+            "operation": "fill MA-PDMS pores with pure GelMA hydrogel"
+          },
+          {
+            "operation": "implant into cochleae of guinea pigs"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-porous-MA-PDMS-coating"
+          },
+          {
+            "ref": "MC-GelMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-swelling-test",
+        "name": "swelling test of GelMA-MXene hydrogels",
+        "method": "gravimetric swelling in PBS",
+        "specimen_preparation": "GelMA hydrogel (10% w/v) with MXene 0, 25, 50, 100, 200, 400 µg/mL, solidified, lyophilized",
+        "parameters": {
+          "medium": "PBS"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-degradation-test",
+        "name": "in vitro degradation test",
+        "method": "gravimetric degradation in collagenase-containing PBS",
+        "specimen_preparation": "lyophilized GelMA-MXene hydrogels",
+        "parameters": {
+          "collagenase concentration": "1 U/mL",
+          "medium": "PBS"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-drug-release-UV-vis",
+        "name": "Dex release monitoring by UV-vis spectrophotometry",
+        "method": "UV-visible spectrophotometry at 242 nm",
+        "specimen_preparation": "GelMA-MXene-Dex hydrogels immersed in 3.8 mL artificial perilymph at 37 °C",
+        "parameters": {
+          "wavelength": "242 nm",
+          "volume": "3.8 mL",
+          "temperature": "37 °C",
+          "timepoints": "6 h to 40 days",
+          "sample_volume": "100 µL"
+        },
+        "instrument": "UV spectrophotometer (Shimazu Instrument (Suzhou) Co., Ltd)",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cytotoxicity assay",
+        "method": "CCK-8 colorimetric assay",
+        "specimen_preparation": "HEI-OC1 cells and SGNs cultured with hydrogel exudate for 48 h",
+        "parameters": {
+          "absorbance wavelength": "450 nm",
+          "incubation": "2 h"
+        },
+        "instrument": "microplate reader (Victor Nivo, PE)",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-live-dead",
+        "name": "Live/Dead viability assay",
+        "method": "LIVE/DEAD Viability/Cytotoxicity Kit",
+        "specimen_preparation": "HEI-OC1 cells and SGNs cultured with hydrogel exudate for 48 h",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-ROS-DCFH-DA",
+        "name": "intracellular ROS measurement with DCFH-DA",
+        "method": "confocal microscopy and flow cytometry with DCFH-DA probe",
+        "specimen_preparation": "cells incubated with 10 µM DCFH-DA in serum-free DMEM for 30 min at 37 °C, washed with PBS three times",
+        "parameters": {
+          "DCFH-DA concentration": "10 µM",
+          "incubation": "30 min",
+          "temperature": "37 °C"
+        },
+        "instrument": "ZEISS confocal microscope",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-RT-qPCR",
+        "name": "quantitative real-time PCR of antioxidant enzyme mRNA",
+        "method": "RT-qPCR with SYBR Green I Master Mix",
+        "specimen_preparation": "total RNA isolated, reverse transcribed to cDNA using PrimeScript RT reagent Kit",
+        "instrument": "LightCycler 480",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-ABR",
+        "name": "auditory brainstem response (ABR) test",
+        "method": "tone burst ABR recording",
+        "specimen_preparation": "anesthetized guinea pigs, subcutaneous electrodes at skull top, behind tested ear, behind contralateral ear",
+        "parameters": {
+          "tone burst duration": "5 ms",
+          "frequency range": "4–32 kHz",
+          "presentation rate": "10/s",
+          "speaker distance": "15 cm",
+          "sweeps averaged": "256"
+        },
+        "instrument": "SigGenRP software; BioSigRZ software (Tucker-Davis Technology)",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence",
+        "name": "immunofluorescence staining and confocal imaging",
+        "method": "immunofluorescence with myosinVIIa, phalloidin, α-SMA, Collagen I, Tuj-1, DAPI",
+        "specimen_preparation": "cochleae fixed in 4% paraformaldehyde at 4 °C overnight, decalcified in 0.5 M EDTA refreshed daily for one week, cryosectioned at 13 µm",
+        "parameters": {
+          "section thickness": "13 µm"
+        },
+        "instrument": "Leica cryostat; Zeiss 700 confocal microscope",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-porous-MA-PDMS-porosity",
+        "material": "MC-porous-MA-PDMS-coating",
+        "process": "PC-porous-MA-PDMS-preparation",
+        "protocol": null,
+        "property": "porosity",
+        "value": 76.7,
+        "unit": "%",
+        "uncertainty": "± 2.29",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-porous-MA-PDMS-pore-size",
+        "material": "MC-porous-MA-PDMS-coating",
+        "process": "PC-porous-MA-PDMS-preparation",
+        "protocol": null,
+        "property": "pore_size",
+        "value": 38.65,
+        "unit": "µm",
+        "uncertainty": "± 9.61",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-porous-MA-PDMS-density",
+        "material": "MC-porous-MA-PDMS-coating",
+        "process": "PC-porous-MA-PDMS-preparation",
+        "protocol": null,
+        "property": "density",
+        "value": 0.787,
+        "unit": "g cm^-3",
+        "uncertainty": "± 0.093",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-porous-MA-PDMS-GelMA-density",
+        "material": "MC-multicargo-coating",
+        "process": "PC-coating-electrode",
+        "protocol": null,
+        "property": "density",
+        "value": 1.094,
+        "unit": "g cm^-3",
+        "uncertainty": "± 0.005",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-porous-MA-PDMS-shear-strength",
+        "material": "MC-porous-MA-PDMS-coating",
+        "process": "PC-porous-MA-PDMS-preparation",
+        "protocol": null,
+        "property": "shear_strength",
+        "value": 55.54,
+        "unit": "kPa",
+        "uncertainty": "± 10.93",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-porous-MA-PDMS-GelMA-shear-strength",
+        "material": "MC-multicargo-coating",
+        "process": "PC-coating-electrode",
+        "protocol": null,
+        "property": "shear_strength",
+        "value": 26.19,
+        "unit": "kPa",
+        "uncertainty": "± 8.44",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-Dex-release-20",
+        "material": "MC-GelMA-MXene-Dex",
+        "process": "PC-coating-electrode",
+        "protocol": "TP-drug-release-UV-vis",
+        "property": "cumulative_drug_release",
+        "value": 26.16,
+        "unit": "%",
+        "uncertainty": "± 3.11",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-Dex-release-10",
+        "material": "MC-GelMA-MXene-Dex",
+        "process": "PC-coating-electrode",
+        "protocol": "TP-drug-release-UV-vis",
+        "property": "cumulative_drug_release",
+        "value": 35.1,
+        "unit": "%",
+        "uncertainty": "± 0.13",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-Dex-release-5",
+        "material": "MC-GelMA-MXene-Dex",
+        "process": "PC-coating-electrode",
+        "protocol": "TP-drug-release-UV-vis",
+        "property": "cumulative_drug_release",
+        "value": 40.62,
+        "unit": "%",
+        "uncertainty": "± 0.88",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      }
+    ],
+    "MechanismEvidence": []
+  }
+}

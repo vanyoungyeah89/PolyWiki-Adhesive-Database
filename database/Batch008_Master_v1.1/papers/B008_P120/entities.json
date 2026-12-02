@@ -1,0 +1,309 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_IPRF_MA",
+        "name": "methacrylated platelet-rich fibrin (iPRF-MA)",
+        "material_type": "polymer_derivative",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC_ALG_NHS",
+        "name": "N-hydroxysuccinimide-functionalized alginate (Alg-NHS)",
+        "material_type": "polymer_derivative",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC_LUT_EGCG",
+        "name": "luteolin-loaded epigallocatechin gallate microspheres (Lut@EGCG)",
+        "material_type": "microsphere",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC_PGAE",
+        "name": "iPRF-MA/Alg-NHS/Lut@EGCG double-network hydrogel (PGAE)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_IPRF_MA",
+            "role": "covalent network former"
+          },
+          {
+            "ref": "MC_ALG_NHS",
+            "role": "supramolecular network former",
+            "amount": "1",
+            "unit": "%",
+            "basis": "formulation"
+          },
+          {
+            "ref": "MC_LUT_EGCG",
+            "amount": "0.4",
+            "unit": "mg/mL",
+            "basis": "formulation"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_LUT_EGCG_ASSEMBLY",
+        "name": "co-assembly of Lut@EGCG microspheres",
+        "stage": "synthesis",
+        "description": "Luteolin co-assembled with EGCG into uniform microspheres driven by multiple non-covalent interactions (hydrogen bonding, pi-pi stacking, hydrophobic aggregation).",
+        "operations": [
+          "co-assembly of luteolin with EGCG via non-covalent interactions"
+        ],
+        "products": [
+          "MC_LUT_EGCG"
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC_PGAE_PHOTOCROSSLINK",
+        "name": "photocrosslinking of PGAE precursor solution",
+        "stage": "synthesis",
+        "description": "iPRF-MA/Alg-NHS precursor solution containing LAP photoinitiator exposed to blue light (405 nm) for 4 min to form covalently crosslinked iPRF-MA network interpenetrated with Alg-NHS; Lut@EGCG introduced establishing dynamic hydrogen bonds.",
+        "operations": [
+          "dissolution of iPRF-MA and Alg-NHS in presence of LAP",
+          "addition of Lut@EGCG",
+          "blue light exposure at 405 nm for 4 min"
+        ],
+        "inputs": [
+          "MC_IPRF_MA",
+          "MC_ALG_NHS",
+          "MC_LUT_EGCG"
+        ],
+        "products": [
+          "MC_PGAE"
+        ],
+        "parameters": {
+          "wavelength": "405 nm",
+          "exposure_time": "4 min"
+        },
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "TestProtocol": [],
+    "PropertyRecord": [
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "storage_modulus_of_native_keratinized_mucosa",
+        "value": 2.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "id": "PR-AUTO-001",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "strain_at_gel_to_sol_transition",
+        "value": 100,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "compression_strain_at_which_PG_fractured",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "cyclic_compression_strain",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "number_of_compression_loading_unloading_cycles_without_failure",
+        "value": 20,
+        "unit": "cycles",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "neoepthelium_thickness",
+        "value": 89.63,
+        "unit": "µm",
+        "uncertainty": "± 2.41 µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC_IPRF_MA",
+        "process": null,
+        "property": "neoepthelium_thickness_control_group_comparator",
+        "value": 40.71,
+        "unit": "µm",
+        "uncertainty": "± 5.31 µm",
+        "value_type": "numerical",
+        "review_issue": "Recorded as iPRF comparator within a multi-group sentence; Control value (40.71 ± 5.31 µm) and iPRF value (47.00 ± 6.1 µm) are distinct group values in the source.",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC_IPRF_MA",
+        "process": null,
+        "property": "neoepthelium_thickness_iPRF_group",
+        "value": 47.0,
+        "unit": "µm",
+        "uncertainty": "± 6.1 µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "lamina_propria_collagen_deposition_thickness",
+        "value": 634.1,
+        "unit": "µm",
+        "uncertainty": "± 113.72 µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC_PGAE",
+        "process": "PC_PGAE_PHOTOCROSSLINK",
+        "property": "lamina_propria_collagen_deposition_thickness_control_group_comparator",
+        "value": 163.7,
+        "unit": "µm",
+        "uncertainty": "± 12.3 µm",
+        "value_type": "numerical",
+        "review_issue": "Comparator Control group value reported within a multi-group comparison sentence; kept as separate record per rule of one value per record.",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC_IPRF_MA",
+        "process": null,
+        "property": "lamina_propria_collagen_deposition_thickness_iPRF_group",
+        "value": 345.9,
+        "unit": "µm",
+        "uncertainty": "± 43.08 µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "id": "PR-AUTO-011"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_PGAE_NET_REPROGRAMMING",
+        "name": "PGAE hydrogel blocks ROS–MPO/NE axis to shift neutrophils from NETosis to phagocytosis",
+        "driver": "blockade of the ROS–MPO/NE axis under high oxidative stress conditions",
+        "response_property": "neutrophil phenotype (NETosis versus phagocytic state) and associated antibacterial/biofilm-disrupting function",
+        "direction": "decrease",
+        "material_family": "blood-derived double-network hydrogel (PGAE: iPRF-MA/Alg-NHS/Lut@EGCG)",
+        "mechanism_category": "author-proposed mechanism",
+        "scope_features": "high ROS microenvironment mimicking KM defect sites; ROS-driven NETosis; PGAE suppressed ROS, reduced MPO and NE expression and prevented their nuclear translocation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "ME_PGAE_FAK_RHOA_YAP_ECM",
+        "name": "PGAE hydrogel stiffness/adhesion activates FAK–RhoA–F-actin–YAP to drive COL1 and FN synthesis",
+        "driver": "enhanced substrate stiffness and adhesion sites provided by the PGAE hydrogel",
+        "response_property": "FAK–RhoA–F-actin–YAP mechanotransduction activation and ECM protein (COL1 and FN) synthesis",
+        "direction": "increase",
+        "material_family": "blood-derived double-network hydrogel (PGAE) cultured with gingival fibroblasts",
+        "mechanism_category": "author-proposed mechanism",
+        "scope_features": "gingival fibroblasts; FAK activation under mechanical stimulation promoting RhoA/ROCK signaling, cytoskeletal reorganization, YAP nuclear accumulation driving COL1 and FN expression; hypothesized relative to conventional blood-derived products",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "ME_PGAE_WET_ADHESION_NHS_CATECHOL",
+        "name": "Alg-NHS amide bonding and catechol hydrogen bonding enable wet tissue adhesion",
+        "driver": "rapid reaction of NHS-activated ester groups with tissue primary amines forming amide bonds, plus catechol-group hydrogen bonding from Lut@EGCG and a dense hydrogen-bonding network limiting water diffusion",
+        "response_property": "wet tissue adhesion strength and retention under hydrated/dynamic conditions",
+        "direction": "increase",
+        "material_family": "blood-derived double-network hydrogel (PGAE; and PGA comparator)",
+        "mechanism_category": "author-proposed mechanism",
+        "scope_features": "wet/hydrated tissue interfaces; interfacial water present; contribution of catechol groups evidenced by higher adhesion of PGAE than PGA",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "ME_PGAE_DOUBLE_NETWORK_TOUGHNESS",
+        "name": "Double-network hydrogen bonding and electrostatic interactions impart stiffness, energy dissipation and fatigue resistance",
+        "driver": "hydrogen bonding between iPRF-MA and Lut@EGCG combined with electrostatic interactions between iPRF-MA and Alg-NHS within the double-network architecture",
+        "response_property": "mechanical stiffness, energy dissipation, elasticity and fatigue resistance",
+        "direction": "increase",
+        "material_family": "blood-derived double-network hydrogel (PGAE)",
+        "mechanism_category": "author-proposed mechanism",
+        "scope_features": "macroscopic double-network architecture; covalent iPRF-MA network interpenetrated with supramolecular Alg-NHS; prevents dislodgement under oral dynamic stresses",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ]
+  }
+}

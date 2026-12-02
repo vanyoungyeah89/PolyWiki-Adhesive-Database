@@ -1,0 +1,743 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "name": "Gelatin methacryloyl (GelMA)",
+        "material_type": "polymer_derivative",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-MSN",
+        "name": "Amine-functionalized mesoporous silica nanoparticles (MSNs)",
+        "material_type": "inorganic_nanoparticle",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-ICA",
+        "name": "Icariin (ICA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-MSN-ICA",
+        "name": "ICA-loaded MSNs (MSN@ICA)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-MSN",
+            "role": "carrier"
+          },
+          {
+            "ref": "MC-ICA",
+            "role": "loaded_drug",
+            "amount": 2.35,
+            "unit": "%",
+            "basis": "mass of loaded ICA / total mass of MSN@ICA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-GELMA-MSN-ICA",
+        "name": "GelMA/MSN/ICA composite hydrogel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-MSN-ICA",
+            "role": "nanoparticle_filler_drug_reservoir",
+            "amount": 0.25,
+            "unit": "% w/v"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-GELMA-MSN",
+        "name": "GelMA/MSN composite hydrogel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-MSN",
+            "role": "nanoparticle_filler"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-ICA-LOADING",
+        "name": "ICA loading into MSNs",
+        "stage": "synthesis",
+        "description": "MSNs dispersed in ethanol and mixed with ICA in DMSO, stirred at room temperature in the dark for 24 h, centrifuged at 12,000 rpm for 10 min, washed three times with ethanol, dried at room temperature.",
+        "inputs": [
+          {
+            "ref": "MC-MSN",
+            "amount": 100,
+            "unit": "mg"
+          },
+          {
+            "ref": "MC-ICA",
+            "amount": 5,
+            "unit": "mg"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-MSN-ICA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-GELMA-COMPOSITE",
+        "name": "GelMA/MSN/ICA precursor preparation and photocrosslinking",
+        "stage": "synthesis",
+        "description": "Freeze-dried GelMA dissolved in DI water with LAP photoinitiator at 50 °C in the dark; MSN/ICA added and homogenized by ultrasonication for 15 min at 40 kHz; 200 μL precursor photocrosslinked under UV (365 nm, 10 mW/cm2) for 30 s.",
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": 100,
+            "unit": "mg"
+          },
+          {
+            "ref": "MC-MSN-ICA",
+            "amount": 0.25,
+            "unit": "% w/v"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA-MSN-ICA"
+          }
+        ],
+        "conditions": {
+          "temperature": "50 °C",
+          "UV_wavelength": "365 nm",
+          "UV_intensity": "10 mW/cm2",
+          "UV_time": "30 s",
+          "sonication_frequency": "40 kHz",
+          "sonication_time": "15 min"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-GELMA-CONTROL",
+        "name": "Pure GelMA hydrogel photocrosslinking",
+        "stage": "synthesis",
+        "description": "GelMA precursor photocrosslinked under UV light for 30 s in 48-well plates.",
+        "inputs": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "conditions": {
+          "UV_time": "30 s"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-INVIVO-IMPLANT",
+        "name": "In vivo implantation into rat calvarial defect",
+        "stage": "processing",
+        "description": "5 mm × 5 mm critical-sized calvarial defect created; hydrogel solution applied into defect and polymerized 30 s under UV light; incision sutured.",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "Oscillatory rheology (Discovery HR-2)",
+        "technique": "rotational rheometer",
+        "instrument": "TA Instruments Discovery HR-2",
+        "parameters": {
+          "geometry": "20-mm parallel plate",
+          "temperature": "37 °C",
+          "frequency": "1.0 Hz",
+          "strain": "1%"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "Swelling ratio in PBS",
+        "technique": "gravimetric swelling",
+        "parameters": {
+          "immersion_medium": "PBS",
+          "immersion_time": "24 h",
+          "UV_crosslinking_time": "30 s"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-DEGRADATION",
+        "name": "In vitro degradation and Si4+ release in DMEM",
+        "technique": "gravimetric degradation; ICP-AES",
+        "instrument": "ICP-AES, Thermofisher X series 2",
+        "parameters": {
+          "medium": "DMEM",
+          "temperature": "37 °C",
+          "time_points": "1, 3, 7 days (Si4+); days 1-16 (degradation)",
+          "shaking": "shaker"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-ICA-RELEASE",
+        "name": "ICA release by UV absorbance at 270 nm",
+        "technique": "UV spectrophotometry",
+        "instrument": "PerkinElmer Lambda 800",
+        "parameters": {
+          "medium": "PBS with FBS",
+          "temperature": "37 °C",
+          "wavelength": "270 nm",
+          "refresh_intervals": "1 h, 5 h, 12 h, 1, 3, 7, 10, 14, 16 days"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-COMPRESSION",
+        "name": "Compression mechanical testing",
+        "technique": "compression test",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-SEM-EDS",
+        "name": "FE-SEM and EDS characterization",
+        "technique": "field-emission scanning electron microscopy; energy-dispersive spectroscopy",
+        "instrument": "Hitachi SU8010",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cell viability assay",
+        "technique": "CCK-8 colorimetric assay",
+        "instrument": "Bio-Rad microplate reader",
+        "parameters": {
+          "wavelength": "450 nm",
+          "time_points": "1, 3, 5 days",
+          "seeding_density": "1 × 10^4 cells/well"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD",
+        "name": "Live/dead staining",
+        "technique": "fluorescence live/dead staining",
+        "instrument": "fluorescence microscope",
+        "parameters": {
+          "dyes": "calcein-AM (live), propidium iodide (dead)",
+          "time_points": "1, 4 days"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-ALP",
+        "name": "ALP activity assay",
+        "technique": "BCIP/NBT staining; ALP detection kit",
+        "parameters": {
+          "time_point": "day 7"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-ARS",
+        "name": "Alizarin red S staining and quantification",
+        "technique": "ARS staining; absorbance at 562 nm",
+        "instrument": "UV spectrophotometer",
+        "parameters": {
+          "time_point": "day 14",
+          "decolorizer": "10% cetylpyridinium chloride",
+          "wavelength": "562 nm"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-RT-QPCR",
+        "name": "RT-qPCR of osteogenic genes",
+        "technique": "reverse transcription quantitative PCR",
+        "instrument": "QuantStudio 7 Flex Real-Time PCR System",
+        "parameters": {
+          "internal_control": "GAPDH",
+          "method": "2^-ΔΔCt",
+          "time_point": "day 7"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-MICROCT",
+        "name": "Micro-CT analysis of bone regeneration",
+        "technique": "micro-computed tomography",
+        "instrument": "Skyscan 1076 scanner",
+        "parameters": {
+          "parameters": "BV/TV, Tb.Th, Tb.N, Tb.Sp",
+          "time_points": "6 and 12 weeks"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-HE",
+        "name": "Hematoxylin-eosin staining",
+        "technique": "H&E histology",
+        "instrument": "Nikon Eclipse Ni-E bright-field microscope",
+        "parameters": {
+          "hematoxylin": "Mayer's hematoxylin, 8 min",
+          "eosin": "Eosin Y 0.5% in 95% ethanol, 2 min",
+          "objective": "20×, NA 0.75"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-COL1-IF",
+        "name": "Col1 immunofluorescence staining",
+        "technique": "immunofluorescence",
+        "instrument": "Zeiss LSM 880 Airyscan confocal microscope",
+        "parameters": {
+          "primary_antibody": "Col1 ab21286, 1:200, overnight 4 °C",
+          "secondary_antibody": "Alexa Fluor 488, 1:500, 2 h RT",
+          "antigen_retrieval": "citrate buffer 10 mM pH 6.0, 95 °C, 20 min"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-COMPRESSION-MODULUS-GELMA-MSN-ICA",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-COMPRESSION",
+        "property": "compressive_modulus",
+        "value": 12.3,
+        "unit": "kPa",
+        "uncertainty": "± 1.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-COMPRESSION-MODULUS-GELMA",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-CONTROL",
+        "protocol": "TP-COMPRESSION",
+        "property": "compressive_modulus",
+        "value": 8.1,
+        "unit": "kPa",
+        "uncertainty": "± 0.9",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-RATIO-GELMA-MSN-ICA",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-SWELLING",
+        "property": "equilibrium_swelling_ratio",
+        "value": 336.8,
+        "unit": "%",
+        "uncertainty": "± 9.6",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-RATIO-GELMA",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-CONTROL",
+        "protocol": "TP-SWELLING",
+        "property": "equilibrium_swelling_ratio",
+        "value": 220.7,
+        "unit": "%",
+        "uncertainty": "± 5.6",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-DEGRADATION-RATE-DAY16-GELMA-MSN-ICA",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-DEGRADATION",
+        "property": "degradation_rate_at_day_16",
+        "value": 94.5,
+        "unit": "%",
+        "uncertainty": "± 4.5",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-SI-RELEASE-DAY7-GELMA-MSN-ICA",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-DEGRADATION",
+        "property": "silicate_ion_release_at_day_7",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "review_issue": "Reported as 'approximately 40%' with no uncertainty; not a precise tabulated value.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-SI-RELEASE-DAY7-GELMA-MSN",
+        "material": "MC-GELMA-MSN",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-DEGRADATION",
+        "property": "silicate_ion_release_at_day_7",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "review_issue": "Same 'approximately 40%' statement applies to both GelMA/MSN and GelMA/MSN/ICA groups as no significant difference was reported; no separate per-group value given.",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-ICA-BURST-RELEASE-DAY1",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-ICA-RELEASE",
+        "property": "cumulative_ica_release_day_1",
+        "value": 52.7,
+        "unit": "%",
+        "uncertainty": "± 3.0",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-ICA-CUMULATIVE-RELEASE-DAY15",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-ICA-RELEASE",
+        "property": "cumulative_ica_release_day_15",
+        "value": 91.2,
+        "unit": "%",
+        "uncertainty": "± 4.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-CCK8-OD-DAY5-RATIO-VS-GELMA",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-CCK8",
+        "property": "cell_proliferation_od_ratio_vs_GelMA_day_5",
+        "value": 1.43,
+        "unit": "fold",
+        "uncertainty": "± 0.04",
+        "value_type": "numerical",
+        "review_issue": "Value is a relative ratio to GelMA group, not an absolute OD; exact comparison baseline definition not verbatim beyond 'higher than that of the GelMA group'.",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-ALP-ACTIVITY-RATIO-VS-GELMA-MSN-DAY7",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-ALP",
+        "property": "alp_activity_ratio_vs_GelMA_MSN_day_7",
+        "value": 1.41,
+        "unit": "fold",
+        "uncertainty": "± 0.05",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-ALP-ACTIVITY-RATIO-VS-GELMA-DAY7",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-ALP",
+        "property": "alp_activity_ratio_vs_GelMA_day_7",
+        "value": 2.92,
+        "unit": "fold",
+        "uncertainty": "± 0.15",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-RTQPCR-ALP-RATIO-VS-GELMA-MSN-DAY7",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-RT-QPCR",
+        "property": "alp_gene_expression_ratio_vs_GelMA_MSN_day_7",
+        "value": 1.91,
+        "unit": "fold",
+        "uncertainty": "± 0.04",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-RTQPCR-ALP-RATIO-VS-GELMA-DAY7",
+        "material": "MC-GELMA-MSN-ICA",
+        "process": "PC-GELMA-COMPOSITE",
+        "protocol": "TP-RT-QPCR",
+        "property": "alp_gene_expression_ratio_vs_GelMA_day_7",
+        "value": 2.87,
+        "unit": "fold",
+        "uncertainty": "± 0.08",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-DLC-MSN-ICA",
+        "material": "MC-MSN-ICA",
+        "process": "PC-ICA-LOADING",
+        "property": "drug_loading_capacity",
+        "value": 2.35,
+        "unit": "%",
+        "uncertainty": "± 0.12",
+        "value_type": "numerical",
+        "review_issue": "DLC defined by mass ratio; source gives no separate TestProtocol entity. Protocol link uses a newly named gravimetric-site protocol not previously registered; verify acceptance.",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-MSN-MECHANICAL-REINFORCEMENT",
+        "driver": "MSNs incorporation / nanoparticle crosslinking within the GelMA matrix",
+        "response_property": "compressive_modulus",
+        "direction": "increase",
+        "material_family": "GelMA/MSN composite hydrogels",
+        "scope_features": "Stated for MSN-incorporated GelMA hydrogels; authors attribute reinforcement to nanoparticle crosslinking and uniform MSN dispersion producing a rough surface topology",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-COMPRESSION-MODULUS-GELMA-MSN-ICA",
+          "PR-COMPRESSION-MODULUS-GELMA"
+        ],
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-MSN-SWELLING",
+        "driver": "MSN incorporation into the GelMA network (enhanced crosslinking density, protection of the GelMA network from excessive hydration)",
+        "response_property": "equilibrium_swelling_ratio",
+        "direction": "increase",
+        "material_family": "GelMA/MSN composite hydrogels",
+        "scope_features": "Authors state MSNs may protect the GelMA network from excessive hydration and that swelling ratio indicates MSNs enhance crosslinking density; scope limited to the composite hydrogel in PBS",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-SWELLING-RATIO-GELMA-MSN-ICA",
+          "PR-SWELLING-RATIO-GELMA"
+        ],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-MSN-DEGRADATION-STABILIZATION",
+        "driver": "MSN component stabilizing GelMA against enzymatic hydrolysis by collagenase",
+        "response_property": "degradation_rate",
+        "direction": "decrease",
+        "material_family": "GelMA/MSN composite hydrogels",
+        "scope_features": "Proposed for in vitro degradation in DMEM; authors state degradation stabilized after 16 days and was incomplete",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-DEGRADATION-RATE-DAY16-GELMA-MSN-ICA"
+        ],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-MSN-MESOPOROUS-CONTROLLED-ICA-RELEASE",
+        "driver": "Physical adsorption of ICA in the mesoporous structure of MSNs enabling pH- and enzyme-responsive diffusion",
+        "response_property": "cumulative_ica_release",
+        "direction": "sustained_release",
+        "material_family": "ICA-loaded MSNs in GelMA hydrogels",
+        "scope_features": "Authors state initial burst and subsequent sustained release attributed to mesoporous MSN structure; later sustained release likely associated with slow hydrogel degradation",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-ICA-BURST-RELEASE-DAY1",
+          "PR-ICA-CUMULATIVE-RELEASE-DAY15"
+        ],
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-PH-RESPONSIVE-ICA-RELEASE",
+        "driver": "Mildly acidic conditions (pH ~6.8) causing MSN pore expansion",
+        "response_property": "cumulative_ica_release",
+        "direction": "increase",
+        "material_family": "ICA-loaded MSN in GelMA hydrogels",
+        "scope_features": "Authors state during early inflammation (pH ~6.8) MSN pores expand to accelerate drug release; release rate consistently and significantly higher at pH 6.8 than at pH 7.5",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-ICA-BURST-RELEASE-DAY1",
+          "PR-ICA-CUMULATIVE-RELEASE-DAY15"
+        ],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-MSNS-ICA-SYNERGISTIC-PROLIFERATION",
+        "driver": "Synergistic effects of MSN nano-morphology (structural support) and ICA (mitogenic activity)",
+        "response_property": "cell_proliferation",
+        "direction": "increase",
+        "material_family": "GelMA/MSN/ICA composite hydrogels with rBMSCs",
+        "scope_features": "Authors state rBMSC proliferation in the GelMA-only group was slower likely due to absence of MSNs and ICA; effect framed for in vitro culture",
+        "mechanism_category": "empirical_observation",
+        "support_list": [
+          "PR-CCK8-OD-DAY5-RATIO-VS-GELMA"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-ICA-OSTEOGENIC-SIGNALING",
+        "driver": "ICA release activating ER alpha-Wnt/beta-catenin and BMP-2/Smad signaling pathways",
+        "response_property": "osteogenic_differentiation",
+        "direction": "increase",
+        "material_family": "ICA-releasing GelMA/MSN composite hydrogels with rBMSCs",
+        "scope_features": "Authors invoke ICA's dual role in promoting osteoblast differentiation and inhibiting osteoclast activity; sustained release of ICA effectively promoted osteogenic maturation within 14 days",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-ALP-ACTIVITY-RATIO-VS-GELMA-MSN-DAY7",
+          "PR-ALP-ACTIVITY-RATIO-VS-GELMA-DAY7",
+          "PR-RTQPCR-ALP-RATIO-VS-GELMA-MSN-DAY7",
+          "PR-RTQPCR-ALP-RATIO-VS-GELMA-DAY7"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-SILICIC-ACID-WNT-OSTEOGENESIS",
+        "driver": "Sustained silicic acid release from MSN degradation synergistically enhancing Wnt/beta-catenin signaling alongside ICA",
+        "response_property": "osteogenic_differentiation",
+        "direction": "increase",
+        "material_family": "MSN-degrading GelMA composite hydrogels with rBMSCs",
+        "scope_features": "Authors state silicic acid ions generated during MSN degradation can activate osteogenesis-related genes such as Runx2 and Osterix; synergy with ICA asserted",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-SI-RELEASE-DAY7-GELMA-MSN-ICA",
+          "PR-ALP-ACTIVITY-RATIO-VS-GELMA-MSN-DAY7"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-MSN-ROUGH-SURFACE-CELL-ADHESION",
+        "driver": "Rough surface topology produced by evenly dispersed MSNs and well-defined porosity",
+        "response_property": "cell_adhesion_and_nutrient_transport_microenvironment",
+        "direction": "increase",
+        "material_family": "GelMA/MSN composite hydrogels",
+        "scope_features": "Authors state the combination of well-defined porosity and MSN incorporation provides ample space for cell adhesion and nutrient transport; framed as creating an optimal microenvironment",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-ICA-BURST-ANTI-INFLAMMATION",
+        "driver": "Initial burst release of ICA",
+        "response_property": "early_inflammation_suppression",
+        "direction": "decrease",
+        "material_family": "ICA-loaded GelMA/MSN hydrogels",
+        "scope_features": "Authors state initial burst release (52.7% within 24 h) may help suppress early inflammation; framed as a phased-release rationale consistent with bone repair stages",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-ICA-BURST-RELEASE-DAY1"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      }
+    ]
+  }
+}

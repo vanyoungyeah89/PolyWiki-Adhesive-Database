@@ -1,0 +1,821 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PECL",
+        "material_type": "copolymer",
+        "name": "poly(ε-caprolactone)-poly(ethylene glycol) block copolymer (PECL)",
+        "components": [
+          {
+            "ref": "PCL",
+            "role": "repeat_unit",
+            "basis": "stated as open-ring polymerization of ε-CL"
+          },
+          {
+            "ref": "PEG",
+            "role": "initiator_component",
+            "basis": "bio-functional HO-PEG-OH initiator"
+          },
+          {
+            "ref": "epsilon-caprolactone",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "epsilon-caprolactone",
+        "material_type": "small_molecule",
+        "name": "ε-caprolactone",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "PEG",
+        "material_type": "polymer",
+        "name": "poly(ethylene glycol) (HO-PEG-OH, Mw 10 kDa)",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "PCL",
+        "material_type": "polymer",
+        "name": "poly(ε-caprolactone)",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-GELMA",
+        "material_type": "polymer",
+        "name": "gelatin methacrylate (GelMA)",
+        "components": [
+          {
+            "ref": "gelatin",
+            "role": "base_polymer"
+          },
+          {
+            "ref": "methacrylic-anhydride",
+            "role": "methacrylating_reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "gelatin",
+        "material_type": "natural",
+        "name": "type-A gelatin from porcine skin",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "methacrylic-anhydride",
+        "material_type": "small_molecule",
+        "name": "methacrylic anhydride",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-FIBER-HYDROGEL-100G",
+        "material_type": "composite",
+        "name": "100G PECL fiber-reinforced GelMA hydrogel construct",
+        "components": [
+          {
+            "ref": "MC-PECL",
+            "role": "fiber_reinforcement"
+          },
+          {
+            "ref": "MC-GELMA",
+            "role": "matrix_hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PECL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "ring-opening polymerization of ε-caprolactone initiated by HO-PEG-OH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "purify ε-CL by reduced pressure distillation"
+          },
+          {
+            "order": 2,
+            "operation": "charge PEG (Mw 10 kDa) and ε-CL into dried polymeric tubing"
+          },
+          {
+            "order": 3,
+            "operation": "add 100 μl 5% Sn(Oct)2"
+          },
+          {
+            "order": 4,
+            "operation": "evacuate and seal three times"
+          },
+          {
+            "order": 5,
+            "operation": "react in oil bath at 130 °C for 18 h"
+          },
+          {
+            "order": 6,
+            "operation": "cool to room temperature and dissolve in chloroform"
+          },
+          {
+            "order": 7,
+            "operation": "precipitate in excess cold ethanol with mechanical stirring"
+          },
+          {
+            "order": 8,
+            "operation": "dry at 38 °C under vacuum for 48 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "epsilon-caprolactone"
+          },
+          {
+            "ref": "PEG"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PECL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009",
+          "EV-000052"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "PC-CPCL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "cetyl alcohol initiated CL polymerization (CPCL, control)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "polymerization with same method as PECL using cetyl alcohol initiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010",
+          "EV-000053"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "PC-DIRECT-WRITING-FIBER",
+        "process_stage": "processing",
+        "name": "direct writing of PECL sub-microfibrous grid scaffold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heat 1 g PECL to 105 °C for 10 min"
+          },
+          {
+            "order": 2,
+            "operation": "extrude at air pressure 20 kPa through 30G stainless needle at 3 mm distance and 3.6 kV"
+          },
+          {
+            "order": 3,
+            "operation": "collect fibers on conductive glass at stage velocity 60 mm/s with spacings 50-500 μm, scaffold height 100 μm"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PECL",
+            "amount": 1,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011",
+          "EV-000056"
+        ],
+        "stage": "processing"
+      },
+      {
+        "id": "PC-GELMA-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "methacrylation of gelatin to GelMA",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve 10 g type-A gelatin in 100 mL DPBS at 60 °C, stir 3 h"
+          },
+          {
+            "order": 2,
+            "operation": "add 6 mL methacrylic anhydride at 0.1 mL/min, react 4 h at 50 °C"
+          },
+          {
+            "order": 3,
+            "operation": "dilute with 300 mL warm DPBS to stop reaction"
+          },
+          {
+            "order": 4,
+            "operation": "dialyze against deionized water at 40 °C for 7 days (12-14 kDa membrane)"
+          },
+          {
+            "order": 5,
+            "operation": "adjust pH to 7.4 with 1 M NaHCO3"
+          },
+          {
+            "order": 6,
+            "operation": "sterilize through 0.2 μm syringe filter and lyophilize 72 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "gelatin",
+            "amount": 10,
+            "unit": "g"
+          },
+          {
+            "ref": "methacrylic-anhydride",
+            "amount": 6,
+            "unit": "mL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA",
+            "form": "sponge"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012",
+          "EV-000054"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "PC-GELMA-CROSSLINK",
+        "process_stage": "synthesis",
+        "name": "photo-crosslinking of GelMA hydrogel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve GelMA sponge in DPBS with 0.05% LAP at 60 °C at 5, 10, 15% (w/v)"
+          },
+          {
+            "order": 2,
+            "operation": "expose to 365 nm light for 90 s"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": "5, 10, 15",
+            "unit": "% w/v"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013",
+          "EV-000055"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "PC-FIBER-HYDROGEL-FABRICATION",
+        "process_stage": "processing",
+        "name": "perfusion of GelMA into PECL grid scaffold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "perfuse GelMA solution into direct-writing grid microfibrous scaffold (50-500 μm spacing) within PMMA mold (20 mm diameter, 500 μm height)"
+          },
+          {
+            "order": 2,
+            "operation": "crosslink GelMA under 365 nm light"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PECL"
+          },
+          {
+            "ref": "MC-GELMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-FIBER-HYDROGEL-100G",
+            "form": "fiber hydrogel disc",
+            "approximate_thickness": "500 μm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-PBS-IMMERSION",
+        "process_stage": "post-treatment",
+        "name": "immersion in PBS (pH 7.4) at 37 °C",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse samples in PBS pH 7.4 at 37 °C for 0, 7, 14, or 28 days"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015",
+          "EV-000057"
+        ],
+        "stage": "post-treatment"
+      },
+      {
+        "id": "PC-IN-VIVO-IMPLANTATION",
+        "process_stage": "post-treatment",
+        "name": "rat intrastromal keratoplasty implantation",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "create aperture along corneal circumference and stromal pocket"
+          },
+          {
+            "order": 2,
+            "operation": "insert 100G or 3D GelMA graft (1.5 mm diameter, 100 μm height)"
+          },
+          {
+            "order": 3,
+            "operation": "suture aperture"
+          },
+          {
+            "order": 4,
+            "operation": "apply erythromycin ointment and dexamethasone eye drops three times per day first week"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TENSILE",
+        "name": "uniaxial tensile test",
+        "instrument": "Electropuls E 3000, INSTRON uniaxial load test machine",
+        "specimen": {
+          "geometry": "rectangular 15 mm × 5 mm, thickness 500 μm"
+        },
+        "parameters": {
+          "loading_speed": "5 mm/min",
+          "preconditioning": "loading-unloading 10 times under same load level"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-COMPRESSIVE",
+        "name": "uniaxial compressive test",
+        "instrument": "Electropuls E 3000, INSTRON uniaxial load test machine",
+        "specimen": {
+          "geometry": "cylindrical diameter 8 mm, thickness 500 μm"
+        },
+        "parameters": {
+          "loading_speed": "0.05 mm/min",
+          "preconditioning": "loading-unloading 10 times under same load level"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-LIGHT-TRANSMITTANCE",
+        "name": "light transmittance measurement",
+        "instrument": "Multiskan Spectrum microplate reader (Thermo Scientific)",
+        "specimen": {
+          "geometry": "cylinder height 500 μm, diameter 6.5 mm"
+        },
+        "parameters": {
+          "wavelength_range": "400-750 nm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "mass swelling ratio measurement",
+        "specimen": {
+          "geometry": "height 500 μm, diameter 20 mm"
+        },
+        "parameters": {
+          "equilibration": "PBS pH 7.4 at 37 °C for 24 h",
+          "drying": "liquid nitrogen freeze, lyophilize 24 h",
+          "calculation": "wet weight / dry weight"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H-NMR spectroscopy",
+        "instrument": "Bruker Fourier 300",
+        "parameters": {
+          "solvent": "CDCl3",
+          "temperature": "25 °C"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-IR",
+        "name": "IR spectroscopy",
+        "instrument": "Nicolet IR spectrometer",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "differential scanning calorimetry",
+        "instrument": "DSC, SEIKO",
+        "parameters": {
+          "atmosphere": "nitrogen",
+          "scan_rate": "10 °C/min",
+          "range": "-80 to 80 °C"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-CONTACT-ANGLE",
+        "name": "contact angle measurement",
+        "instrument": "KRUSS DSA30 instrument",
+        "specimen": "vacuum-dried casting copolymer membrane",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-SEM",
+        "name": "scanning electron microscopy",
+        "instrument": "SEM, Phenom XL",
+        "parameters": {
+          "accelerating_voltage": "10 kV (fibers); 15 kV (hydrogel cross-section)",
+          "coating": "20-nm platinum"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-QPCR",
+        "name": "real-time quantitative PCR",
+        "instrument": "StepOnePlus real time PCR system (Applied Biosystems)",
+        "parameters": {
+          "cycles": "40",
+          "normalization": "β-actin, ΔΔCt method"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-IMMUNOFLUORESCENCE",
+        "name": "immunofluorescence staining and confocal microscopy",
+        "instrument": "Olympus confocal microscope",
+        "parameters": {
+          "primary_antibodies": "Vimentin 1:100; ALDH3A1 1:50; Collagen VI 1:200",
+          "secondary": "goat anti-rabbit Alexa Fluor 488 1:1000"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-OCT",
+        "name": "optical coherence tomography",
+        "instrument": "self-assembly Optical Coherence Tomography",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-SLIT-LAMP",
+        "name": "slit lamp photography",
+        "instrument": "slit lamp (YZ5S, 66 Vision Tech, China)",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-TENSILE-50G-DAY0",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "material_note": "50G construct; see source_column_literal for the actual sample label",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "day 0 (1 h PBS) per PC-PBS-IMMERSION",
+        "protocol": "TP-TENSILE",
+        "property": "maximum_tensile_strength",
+        "value": 3.79,
+        "uncertainty": "± 0.51",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-TENSILE-100G-DAY0",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "day 0 (1 h PBS)",
+        "protocol": "TP-TENSILE",
+        "property": "maximum_tensile_strength",
+        "value": 3.47,
+        "uncertainty": "± 0.43",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-TENSILE-50G-DAY28",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "material_note": "50G construct; see source_column_literal for the actual sample label",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "28 days PBS immersion",
+        "protocol": "TP-TENSILE",
+        "property": "maximum_tensile_strength",
+        "value": 3.42,
+        "uncertainty": "± 0.46",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-TENSILE-100G-DAY28",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "28 days PBS immersion",
+        "protocol": "TP-TENSILE",
+        "property": "maximum_tensile_strength",
+        "value": 2.93,
+        "uncertainty": "± 0.36",
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-COMPRESSIVE-MODULUS-100G",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "day 0 (1 h PBS)",
+        "protocol": "TP-COMPRESSIVE",
+        "property": "compressive_modulus",
+        "value": 121.3,
+        "uncertainty": "± 10.2",
+        "unit": "KPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-TRANSMITTANCE-500NM-100G-DAY0",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "day 0 (1 h PBS)",
+        "protocol": "TP-LIGHT-TRANSMITTANCE",
+        "property": "light_transmittance_at_500_nm",
+        "value": 74.7,
+        "uncertainty": "± 1.45",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-100G",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "equilibrium swelling in PBS at 37 °C for 24 h",
+        "protocol": "TP-SWELLING",
+        "property": "mass_swelling_ratio",
+        "value": 13.9,
+        "uncertainty": "± 0.49",
+        "unit": "dimensionless (wet/dry mass ratio)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-200G",
+        "material": "MC-FIBER-HYDROGEL-100G",
+        "material_note": "200G construct; see source_column_literal for the actual sample label",
+        "process": "PC-PBS-IMMERSION",
+        "process_note": "equilibrium swelling in PBS at 37 °C for 24 h",
+        "protocol": "TP-SWELLING",
+        "property": "mass_swelling_ratio",
+        "value": 14.6,
+        "uncertainty": "± 0.25",
+        "unit": "dimensionless (wet/dry mass ratio)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-PURE-GELMA",
+        "material": "MC-GELMA",
+        "material_note": "pure GelMA hydrogel (concentration of GelMA in this swelling specimen not stated in text)",
+        "process": "PC-GELMA-CROSSLINK",
+        "process_note": "photo-crosslinked GelMA hydrogel",
+        "protocol": "TP-SWELLING",
+        "property": "mass_swelling_ratio",
+        "value": 16.7,
+        "uncertainty": "± 0.51",
+        "unit": "dimensionless (wet/dry mass ratio)",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-CONTACT-ANGLE-PCL",
+        "material": "PCL",
+        "process": null,
+        "process_note": "no explicit ProcessCondition stated for the contact-angle membrane",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 68.4,
+        "uncertainty": "± 4.2",
+        "unit": "degree",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-CONTACT-ANGLE-PECL",
+        "material": "MC-PECL",
+        "process": null,
+        "process_note": "no explicit ProcessCondition stated for the contact-angle membrane",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 49.1,
+        "uncertainty": "± 2.7",
+        "unit": "degree",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-FIBER-DIAMETER-PECL",
+        "material": "MC-PECL",
+        "process": "PC-DIRECT-WRITING-FIBER",
+        "protocol": "TP-SEM",
+        "property": "average_fiber_diameter",
+        "value": 5,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-FIBER-NUMBER-EFFECT",
+        "driver": "fiber number in the construct (smaller fiber spacing = more orthogonally aligned PECL fibers)",
+        "response_property": "mechanical properties (maximum tensile stress, elongation at break, compressive modulus); light transmittance; mass swelling ratio",
+        "direction": "mechanical properties ↓ with larger fiber spacing (inversely proportional); light transmittance ↑ with larger fiber spacing (proportional); mass swelling ratio ↑ with larger fiber spacing (proportional)",
+        "material_family": "fiber-reinforced hydrogels (PECL microfibrous grid scaffold within GelMA hydrogel)",
+        "scope_features": "authors state the phenomena are consistently interpreted as fiber-number effects when shape and area of samples are the same for one measurement",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-MECH-LOAD-TRANSFER",
+        "driver": "transfer of longitudinal compressive load to transverse tensile load in the fibrous scaffold",
+        "response_property": "compressive strength / compressive modulus of fiber hydrogel",
+        "direction": "↑",
+        "material_family": "fiber-reinforced hydrogels",
+        "scope_features": "fiber hydrogels; compression would cause stretch of hydrogels within the grid fibrous scaffold; fibrous scaffolds alone bear limited compressive strength due to fiber delamination and buckling",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-TRANSMITTANCE-OPAQUE-FIBERS",
+        "driver": "opaque fibers reducing light transmittance (more fibers lower transparency)",
+        "response_property": "light transmittance",
+        "direction": "↓",
+        "material_family": "fiber-reinforced hydrogels",
+        "scope_features": "orthogonally aligned PECL fiber grids within GelMA hydrogel",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-SWELLING-CHAMBER-CONFINEMENT",
+        "driver": "chambers formed by X and Y axial fibers constraining hydrogel volume increase",
+        "response_property": "mass swelling ratio",
+        "direction": "↓",
+        "material_family": "fiber-reinforced hydrogels",
+        "scope_features": "grid microfibrous scaffold in hydrogel; more fibers mean more chambers constraining volume increase initiated by water permeation",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-TOPO-CHEM-PHENOTYPE",
+        "driver": "orthogonally aligned grid microfiber topology (100G) combined with serum-free chemical factors (insulin, β-FGF, ascorbic acid)",
+        "response_property": "keratocyte phenotype maintenance (KERA, ALDH3A1, AQP1 expression up; THY1 down) and inhibition of keratocyte-to-fibroblast transformation",
+        "direction": "↑ keratocyte marker expression; ↓ fibroblast transformation",
+        "material_family": "fiber-reinforced GelMA hydrogel with limbal stromal stem cells",
+        "scope_features": "authors state the topological grid microfibers can inhibit differentiation of keratocytes into fibroblasts even in serum-containing media; combination of grid microfiber and chemical factors without serum attains optimal qualification; based on IF staining and qPCR data",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-ALIGNED-ECM-SECRETION",
+        "driver": "orthogonally aligned grid fiber topographical cue",
+        "response_property": "orthogonally aligned keratocyte-specific ECM (collagen VI) secretion",
+        "direction": "↑ aligned secretion",
+        "material_family": "fiber-reinforced GelMA hydrogel with limbal stromal stem cells",
+        "scope_features": "100G construct does not contract and is not affected by keratocytes due to reinforcement of grid fibers; collagen secreted on 2D was random, on 100G exhibited orthogonal alignment along grid fibers",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-GELMA-PORE-SIZE-VIABILITY",
+        "driver": "larger pore size of 5% GelMA hydrogel compared to higher concentrations",
+        "response_property": "cell viability and spreading of encapsulated LSSCs",
+        "direction": "↑",
+        "material_family": "GelMA hydrogels (5, 10, 15% w/v)",
+        "scope_features": "high viability and degree of spreading only observed within 5% GelMA",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-PEG-HYDROPHILICITY",
+        "driver": "addition of hydrophilic PEG (copolymerization into PECL)",
+        "response_property": "hydrophilicity of PCL (water contact angle)",
+        "direction": "↑ hydrophilicity (contact angle ↓)",
+        "material_family": "PCL / PECL block copolymers",
+        "scope_features": "demonstrated by contact angle changing from 68.4 ± 4.2 to 49.1 ± 2.7 degrees",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-CHEMICAL-FACTORS-FIBER-DEGRADATION",
+        "driver": "chemical factors stimulating regenerated keratocytes to secrete degrading enzyme",
+        "response_property": "degradation of PECL fibers",
+        "direction": "↑ degradation rate",
+        "material_family": "PECL fiber-reinforced GelMA hydrogel in vivo (rat cornea)",
+        "scope_features": "comparing 100G and 100G with factors, occupied positions by fibers in 100G with factors smaller than in 100G; authors state factors may accelerate degradation",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      }
+    ]
+  }
+}

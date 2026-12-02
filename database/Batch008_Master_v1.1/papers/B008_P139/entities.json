@@ -1,0 +1,542 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PMMA",
+        "name": "poly(methyl methacrylate)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "PMMA-toluene-solution",
+        "name": "PMMA/toluene solution",
+        "material_type": "solution",
+        "components": [
+          {
+            "ref": "PMMA",
+            "role": "solute",
+            "amount": 10,
+            "unit": "mg/mL",
+            "basis": "solution concentration"
+          },
+          {
+            "ref": "toluene",
+            "role": "solvent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "toluene",
+        "name": "toluene",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "lithium-niobate-substrate",
+        "name": "128° Y-cut, X-propagating single crystal lithium niobate (LiNbO3) piezoelectric substrate",
+        "material_type": "inorganic_crystal",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "SAW-device",
+        "name": "SAW device with Ti/Al interdigitated electrodes on lithium niobate",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "lithium-niobate-substrate",
+            "role": "piezoelectric substrate"
+          },
+          {
+            "ref": "titanium",
+            "role": "electrode adhesion layer",
+            "amount": 5,
+            "unit": "nm"
+          },
+          {
+            "ref": "aluminum",
+            "role": "electrode",
+            "amount": 1,
+            "unit": "μm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "titanium",
+        "name": "titanium",
+        "material_type": "metal",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "aluminum",
+        "name": "aluminum",
+        "material_type": "metal",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "FTO-coated-glass",
+        "name": "hydrophobic fluorine-doped tin oxide (FTO)-coated glass cover",
+        "material_type": "coated_substrate",
+        "components": [
+          {
+            "ref": "glass",
+            "role": "substrate"
+          },
+          {
+            "ref": "FTO",
+            "role": "hydrophobic coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "glass",
+        "name": "glass cover",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "FTO",
+        "name": "fluorine-doped tin oxide",
+        "material_type": "inorganic",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "polyimide-spacer",
+        "name": "polyimide (Kapton) U-shaped spacer",
+        "material_type": "polymer",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "microchamber-assembly",
+        "name": "microchamber assembly",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "FTO-coated-glass",
+            "role": "upper cover"
+          },
+          {
+            "ref": "SAW-device",
+            "role": "underlying substrate"
+          },
+          {
+            "ref": "polyimide-spacer",
+            "role": "spacer"
+          }
+        ],
+        "parameters": {
+          "gap_thickness": "75 μm",
+          "chamber_width": "7.5 mm",
+          "chamber_length": "4 mm"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "substrate-cleaning",
+        "name": "cleaning of disassembled system parts",
+        "stage": "post-treatment",
+        "parameters": {
+          "solvent_sequence": "toluene, acetone, 2-propanol, ethanol, water",
+          "rinse_time": "30 s"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PMMA-toluene-deposition-experiment",
+        "name": "evaporation-driven PMMA deposition under SAW excitation",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "PMMA-toluene-solution",
+            "role": "test liquid",
+            "amount": 10,
+            "unit": "μL"
+          }
+        ],
+        "parameters": {
+          "SAW_frequency": "20 MHz",
+          "system_temperature": "35 ± 1 °C",
+          "ambient_temperature": "approximately 20 °C",
+          "relative_humidity": "50%",
+          "rest_time_before_experiment": "20 min",
+          "hold_after_meniscus_reached_end": "25 min"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "contact-angle-goniometry",
+        "name": "three-phase contact angle measurement",
+        "instrument": "goniometer (Data Physics; OCA 15Pro)",
+        "technique": "advancing/receding contact angle goniometry",
+        "specimen": "glass and lithium niobate substrates with DI water and toluene",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "laser-doppler-vibrometry",
+        "name": "SAW normal displacement amplitude measurement",
+        "instrument": "scanning laser Doppler vibrometer (MSA-500, Polytech)",
+        "technique": "laser Doppler vibrometry",
+        "specimen": "SAW device surface near electrodes",
+        "parameters": {
+          "scanned_area": "approximately 1 × 1 mm^2"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "light-microscopy-coverage",
+        "name": "light microscopy imaging of deposit coverage",
+        "instrument": "Eclipse Ni-E, Nikon",
+        "technique": "light microscopy with image analysis",
+        "parameters": {
+          "observation_window": "1 mm × 1 mm in the middle of microchamber, 1 and 2 mm away from the rear and front (open) sides"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "profilometry",
+        "name": "profilometer measurement of deposit morphology",
+        "instrument": "profilometer (Dektak, Bruker)",
+        "technique": "stylus profilometry",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "FTO-coated-glass",
+        "protocol": "contact-angle-goniometry",
+        "property": "advancing_contact_angle_water",
+        "value": 88,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "FTO-coated-glass",
+        "protocol": "contact-angle-goniometry",
+        "property": "receding_contact_angle_water",
+        "value": 22,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "FTO-coated-glass",
+        "protocol": "contact-angle-goniometry",
+        "property": "advancing_contact_angle_toluene",
+        "value": 13,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "FTO-coated-glass",
+        "protocol": "contact-angle-goniometry",
+        "property": "young_contact_angle_water",
+        "value": 61,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "FTO-coated-glass",
+        "protocol": "contact-angle-goniometry",
+        "property": "young_contact_angle_toluene",
+        "value": 9,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "FTO-coated-glass",
+        "property": "free_surface_energy",
+        "value": 0.041,
+        "unit": "N/m",
+        "uncertainty": "± 0.001",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "protocol": "contact-angle-goniometry",
+        "property": "advancing_contact_angle_water",
+        "value": 54,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "protocol": "contact-angle-goniometry",
+        "property": "receding_contact_angle_water",
+        "value": 17,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "protocol": "contact-angle-goniometry",
+        "property": "advancing_contact_angle_toluene",
+        "value": 12,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "protocol": "contact-angle-goniometry",
+        "property": "young_contact_angle_water",
+        "value": 39,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "protocol": "contact-angle-goniometry",
+        "property": "young_contact_angle_toluene",
+        "value": 9,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "property": "free_surface_energy",
+        "value": 0.058,
+        "unit": "N/m",
+        "uncertainty": "± 0.001",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "PMMA-toluene-solution",
+        "property": "surface_tension",
+        "value": 28.5,
+        "unit": "mN/m",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "PMMA-toluene-solution",
+        "property": "density",
+        "value": 0.87,
+        "unit": "g/mL",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "process": "PMMA-toluene-deposition-experiment",
+        "protocol": "light-microscopy-coverage",
+        "property": "PMMA_area_coverage_below_threshold",
+        "value_range": "40-70",
+        "unit": "%",
+        "value_type": "numerical_range",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "lithium-niobate-substrate",
+        "process": "PMMA-toluene-deposition-experiment",
+        "protocol": "light-microscopy-coverage",
+        "property": "PMMA_area_coverage_above_0.8nm_displacement",
+        "value": 10,
+        "unit": "%",
+        "unit_qualifier": "less than",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-016",
+        "conditions": {
+          "value_qualifier": "less than"
+        }
+      },
+      {
+        "material": "SAW-device",
+        "process": "PMMA-toluene-deposition-experiment",
+        "property": "SAW_particle_displacement_threshold",
+        "value": 0.6,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-017",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-surface-energy-preferential-coating",
+        "name": "Preferential polymer precipitate coating of higher free surface energy substrate",
+        "driver": "greater free surface energy of the lithium niobate (oxide) substrate relative to the low-energy hydrophobic FTO-coated glass",
+        "response_property": "preferential deposition of PMMA precipitates on the lithium niobate substrate (absence of SAW)",
+        "direction": "↑",
+        "material_family": "polymer precipitates from volatile polymer solution confined between two substrates of differing surface energy",
+        "scope_features": "applies in the absence of SAW excitation; depends on relative free surface energies of the confining substrates",
+        "mechanism_category": "empirical_observation",
+        "description": "The authors state that the greater surface energy of lithium niobate—an oxide—gives a qualitative indication to the preference of the polymer precipitates to coat the lithium niobate substrate following the evaporation of the solution and in the absence of a SAW.",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-contact-angle-symptom-free-energy",
+        "name": "Three-phase contact angle as symptom of substrate free surface energy",
+        "driver": "free energy at the surface of a substrate",
+        "response_property": "magnitude of the three phase contact angle and enhanced or reduced coating of the substrate by polymer precipitates",
+        "direction": "not_specified",
+        "material_family": "solid substrates in contact with volatile polymer solution",
+        "scope_features": "authors state the connection between contact angle magnitude and enhanced/reduced coating is not clear; contact angle treated as a symptom of surface free energy",
+        "mechanism_category": "author_interpretation",
+        "description": "The authors note previous studies observed polymer precipitates favor coating the substrate supporting the smaller three phase contact angle with the polymer solution, but state the connection between the magnitude of the contact angle and enhanced or reduced coating is not clear; however, the contact angle is a symptom of the free energy at the surface of a substrate.",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-negligible-gravity-contribution",
+        "name": "Negligible gravitational contribution in thin microchamber",
+        "driver": "chamber thickness smaller than capillary-gravitational length scale and thermal gravitational length scale",
+        "response_property": "contribution of gravity to the polymer deposition process and to polymer concentration distribution between upper and lower chamber parts",
+        "direction": "↓",
+        "material_family": "polymer solution confined between two closely spaced solid substrates",
+        "scope_features": "valid for chamber thickness well below the capillary-gravitational length scale (~2 mm) and thermal gravitational length scale (~1 m); here thickness 75 μm; the authors state the contribution of these two mechanisms to the polymer deposition process is small",
+        "mechanism_category": "author_interpretation",
+        "description": "The authors argue that capillary-gravitational effects and gravity-induced polymer concentration distribution are small because the chamber thickness of 75 μm is far below the capillary-gravitational and thermal gravitational length scales.",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-saw-mitigates-deposition",
+        "name": "Propagating SAW in the substrate mitigates polymer precipitate deposition on that substrate",
+        "driver": "propagating surface acoustic wave (20 MHz Rayleigh-type) in the lithium niobate substrate; increasing acoustic power",
+        "response_property": "deposition area coverage of PMMA on the SAW-supporting substrate",
+        "direction": "↓",
+        "material_family": "polymer precipitates from volatile polymer solution on a SAW-supporting piezoelectric substrate opposing an inert substrate",
+        "scope_features": "above an acoustic power threshold (normal SAW particle displacement amplitude ~0.6 nm) deposition is sharply reduced; above ~0.8 nm coverage below 10% within image-analysis error; requires the two substrates to be in close proximity confining the volatile solution; SAW does not appear to alter the characteristic spatial frequency of the stripe deposits",
+        "mechanism_category": "empirical_observation",
+        "description": "The authors observe that increasing acoustic power inhibits PMMA deposition on the SAW-supporting lithium niobate substrate, with a threshold behavior; they attribute this to the propagating SAW actively preventing deposition on the substrate in which it propagates.",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-mass-conservation-redirects-deposit",
+        "name": "Mass conservation redirects polymer deposit to the opposing glass substrate",
+        "driver": "mass conservation when SAW suppresses deposition on the lithium niobate substrate",
+        "response_property": "deposition of PMMA on the opposing hydrophobic glass cover",
+        "direction": "↑",
+        "material_family": "polymer precipitates from volatile polymer solution confined between a SAW substrate and an inert glass cover",
+        "scope_features": "requires confinement of the volatile solution between two closely spaced substrates; mass conservation mandates that suppressed deposit appear on glass",
+        "mechanism_category": "author_interpretation",
+        "description": "The authors state that mass conservation requires the PMMA deposit to appear on glass when the SAW precludes deposition on the lithium niobate substrate.",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      }
+    ]
+  }
+}

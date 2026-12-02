@@ -1,0 +1,1083 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-3DF-LH",
+        "material_type": "composite",
+        "name": "3D-printed PCL framework reinforced zwitterionic lubricating hydrogel (3DF-LH)",
+        "components": [
+          {
+            "ref": "MC-PCL-framework",
+            "role": "framework_reinforcement"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PCL-framework",
+        "material_type": "homopolymer",
+        "name": "3D-printed PCL framework (3DF)",
+        "components": [
+          {
+            "ref": "PCL-granules",
+            "role": "polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-3DF-H",
+        "material_type": "composite",
+        "name": "3D framework-reinforced GelMA hydrogel (3DF-H)",
+        "components": [
+          {
+            "ref": "MC-PCL-framework",
+            "role": "framework_reinforcement"
+          },
+          {
+            "ref": "MC-GelMA-hydrogel",
+            "role": "hydrogel_matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-GelMA-hydrogel",
+        "material_type": "homopolymer",
+        "name": "Photopolymerized GelMA hydrogel",
+        "components": [
+          {
+            "ref": "GelMA",
+            "role": "network_former"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "GelMA",
+        "material_type": "polymer_derivative",
+        "name": "Gelatin methacryloyl (GelMA)",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "SBMA",
+        "material_type": "monomer",
+        "name": "Zwitterionic sulfobetaine methacrylate (SBMA)",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PCL-granules",
+        "material_type": "homopolymer",
+        "name": "Polycaprolactone granules",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-3DF-LH-fabrication",
+        "stage": "synthesis",
+        "name": "Infiltration and UV photopolymerization of GelMA/SBMA into 3D-printed PCL framework",
+        "inputs": [
+          {
+            "ref": "MC-PCL-framework",
+            "role": "porous_framework"
+          },
+          {
+            "ref": "GelMA",
+            "role": "hydrogel_precursor"
+          },
+          {
+            "ref": "SBMA",
+            "role": "zwitterionic_monomer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-3DF-LH",
+            "role": "composite_product"
+          }
+        ],
+        "operations": [
+          "Blend GelMA (5–15% w/v) and SBMA (1–3% w/v) solutions containing 0.5% (w/v) I2959",
+          "Infiltrate precursor solution into pores of 3D-printed PCL framework",
+          "Photocrosslink via 405 nm blue light irradiation (10 mW cm−2, 5 min)",
+          "Sterilize final constructs by UV exposure"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-3DF-printing",
+        "stage": "processing",
+        "name": "FDM 3D printing of PCL frameworks",
+        "inputs": [
+          {
+            "ref": "PCL-granules",
+            "role": "polymer_feed"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PCL-framework",
+            "role": "printed_framework"
+          }
+        ],
+        "operations": [
+          "Load PCL granules (Mw = 80 kDa) into preheated extrusion barrel at 80 °C, pressure 600–700 kPa",
+          "Print with deposition speed 5 mm s−1, extrusion rate 0.72 mm s−1, fiber diameter 0.6 mm",
+          "Design alternating layer orientations 0°/90°, 0°/45°/90°, 0°/30°/60°, strand spacing 1 mm, layer thickness 0.2 mm"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-3DF-H-fabrication",
+        "stage": "synthesis",
+        "name": "GelMA encapsulation of 3D-printed PCL framework (3DF-H)",
+        "inputs": [
+          {
+            "ref": "MC-PCL-framework",
+            "role": "porous_framework"
+          },
+          {
+            "ref": "GelMA",
+            "role": "hydrogel_matrix"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-3DF-H",
+            "role": "composite_product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-FTIR",
+        "technique": "Fourier-transform infrared spectroscopy (FTIR)",
+        "instrument": "Nicolet iS 50, Thermo Fisher",
+        "parameters": {
+          "mode": "transmission",
+          "wavenumber_range": "400–4000",
+          "scans": 32,
+          "sample_preparation": "KBr pellets (sample/KBr ratio 1:150 w/w)"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-tensile",
+        "technique": "Tensile testing",
+        "instrument": "WD-7A universal mechanical testing machine, 100 N load cell",
+        "parameters": {
+          "specimen": "dumbbell, 10 mm length, 10 mm width, 1 mm thickness",
+          "extension_speed": "10 mm min−1",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-compression",
+        "technique": "Compressive testing",
+        "instrument": "WD-7A universal mechanical testing machine",
+        "parameters": {
+          "compression_speed": "5 mm min−1",
+          "specimen": "cylindrical, 5 mm height, 10 mm diameter"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-swelling",
+        "technique": "Swelling ratio measurement",
+        "parameters": {
+          "medium": "PBS pH 7.4",
+          "temperature": "37 °C",
+          "sample_size": "10 mm diameter, 3 mm height",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-WVTR",
+        "technique": "Water vapor transmission rate",
+        "standard": "ASTM E96",
+        "parameters": {
+          "specimen": "74 mm diameter circles",
+          "temperature": "37 °C",
+          "relative_humidity": "90%",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-OPC",
+        "technique": "Oxygen permeability coefficient measurement",
+        "standard": "ASTM D3985",
+        "instrument": "Createch 201T Oxygen Permeameter",
+        "parameters": {
+          "temperature": "35 ± 5 °C",
+          "relative_humidity": "≈95%",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-degradation",
+        "technique": "Gravimetric degradation assay",
+        "parameters": {
+          "medium": "PBS with 10 mg collagenase II, 20 mL",
+          "temperature": "37 °C",
+          "duration": "14 days",
+          "sample_size": "1 × 1 cm squares",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-antibacterial-CFU",
+        "technique": "Colony-forming unit antibacterial assay",
+        "parameters": {
+          "bacteria": [
+            "S. aureus",
+            "E. coli"
+          ],
+          "co-culture_temperature": "37 °C",
+          "agar_culture_time": "14 h",
+          "sample_size": "10 mm × 10 mm × 1 mm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-live-dead-bacteria",
+        "technique": "Live/dead bacterial staining with SYTO-9 and propidium iodide",
+        "parameters": {
+          "incubation_time": "6 h",
+          "imaging": "fluorescence microscopy",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-bacterial-SEM",
+        "technique": "Scanning electron microscopy of bacteria",
+        "instrument": "Quanta 200, FEI",
+        "parameters": {
+          "incubation_time": "6 h",
+          "fixation": "2.5% glutaraldehyde, 2 h",
+          "dehydration": "graded ethanol series",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-FE-SEM",
+        "technique": "Field-emission scanning electron microscopy",
+        "instrument": "Quanta200, FEI",
+        "parameters": {
+          "coating": "10 nm platinum (EM ACE600, Leica)"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-liver-hemostasis",
+        "technique": "In vivo liver hemorrhage hemostasis test",
+        "parameters": {
+          "animal": "rat",
+          "liver_incision": "1.5 cm length, 0.3 cm depth",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-BCI",
+        "technique": "Blood clotting index assay",
+        "parameters": {
+          "CaCl2": "1 mL, 0.1 M in 9 mL heparinized rat blood",
+          "blood_volume": "50 µL",
+          "water_volume": "5 mL",
+          "wavelength": "540 nm",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-cytocompatibility",
+        "technique": "Cytocompatibility (direct contact and leaching assays)",
+        "parameters": {
+          "cell_line": "NIH/3T3",
+          "seeding_density": "1 × 10^5 cells mL−1",
+          "timepoints": [
+            "1 day",
+            "3 days",
+            "7 days"
+          ],
+          "temperature": "37 °C",
+          "CO2": "5%",
+          "assay": "LIVE/DEAD staining and CCK-8, absorbance 450 nm",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-hemocompatibility",
+        "technique": "Hemolysis assay",
+        "parameters": {
+          "RBC_concentration": "5% (v/v) in PBS",
+          "material_mass": "0.2 g",
+          "incubation": "37 °C, 1 h",
+          "centrifugation": "3000 rpm, 10 min",
+          "wavelength": "540 nm",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-anti-cell-adhesion",
+        "technique": "Anti-cell adhesion assay",
+        "parameters": {
+          "cell_line": "NIH/3T3",
+          "seeding_density": "1 × 10^5 cells well−1",
+          "matrigel_coating": "1:20 dilution, 500 µg mL−1",
+          "timepoints": [
+            "1 day",
+            "3 days",
+            "7 days"
+          ],
+          "staining": "Alexa Fluor 488-phalloidin and DAPI",
+          "microscope": "Nikon Eclipse Ti2",
+          "n": 9
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-protein-adsorption",
+        "technique": "Bicinchoninic acid (BCA) protein adsorption assay",
+        "parameters": {
+          "protein": "bovine serum albumin, 1 mg mL−1 PBS",
+          "elution": "1% SDS",
+          "wavelength": "562 nm",
+          "disc_diameter": "6 mm",
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-biomechanical-simulation",
+        "technique": "Biomechanical simulation testing",
+        "parameters": {
+          "specimen": "porcine skin 3 × 8 cm2 sutured with 4-0 Prolene",
+          "cyclic_tensile": "15% strain, 0.5 Hz",
+          "cycles": 10,
+          "n": 3
+        },
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-in-vivo-adhesion",
+        "technique": "In vivo cecal-abdominal wall adhesion model",
+        "parameters": {
+          "animal": "male Sprague-Dawley rats",
+          "groups": [
+            "Control",
+            "3DF",
+            "3DF-H",
+            "Interceed",
+            "3DF-LH"
+          ],
+          "timepoints": [
+            "7 days",
+            "14 days"
+          ],
+          "n": 3,
+          "sutures": "4-0 and 6-0 non-absorbable polypropylene"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-histology",
+        "technique": "Histological staining (H&E and Masson's trichrome) and immunofluorescence",
+        "parameters": {
+          "fixation": "10% neutral buffered formalin, 48 h",
+          "section_thickness": "5 µm",
+          "markers": [
+            "TGF-β1",
+            "IL-6",
+            "P-Smad2/3"
+          ],
+          "qPCR_targets": [
+            "COL1A1",
+            "COL3A1",
+            "Smad7"
+          ]
+        },
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-tensile-3DF-LH",
+        "material": "MC-3DF-LH",
+        "process": "PC-3DF-LH-fabrication",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 4.43,
+        "unit": "MPa",
+        "uncertainty": "± 0.14",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-elongation-3DF-LH",
+        "material": "MC-3DF-LH",
+        "process": "PC-3DF-LH-fabrication",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 205.14,
+        "unit": "%",
+        "uncertainty": "± 3.23",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-tensile-3DF-0-90",
+        "material": "MC-PCL-framework",
+        "process": "PC-3DF-printing",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 4.3,
+        "unit": "MPa",
+        "uncertainty": "± 0.34",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-elongation-3DF-0-90",
+        "material": "MC-PCL-framework",
+        "process": "PC-3DF-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 208.03,
+        "unit": "%",
+        "uncertainty": "± 31.11",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-compressive-modulus-3DF-0-90",
+        "material": "MC-PCL-framework",
+        "process": "PC-3DF-printing",
+        "protocol": "TP-compression",
+        "property": "compressive_modulus",
+        "value": 9.3,
+        "unit": "MPa",
+        "uncertainty": "± 0.09",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-mass-retention-3DF-LH",
+        "material": "MC-3DF-LH",
+        "process": "PC-3DF-LH-fabrication",
+        "protocol": "TP-degradation",
+        "property": "mass_retention",
+        "value": 89.4,
+        "unit": "%",
+        "uncertainty": "± 2.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-swelling-ratio-3DF-LH",
+        "material": "MC-3DF-LH",
+        "process": "PC-3DF-LH-fabrication",
+        "protocol": "TP-swelling",
+        "property": "equilibrium_swelling_ratio",
+        "value": 8.81,
+        "unit": "not stated (ratio)",
+        "uncertainty": "± 1.50",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-protein-adsorption-1pct-SBMA",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-protein-adsorption",
+        "property": "protein_adsorption",
+        "value": 38.45,
+        "unit": "µg cm−2",
+        "uncertainty": "± 5.61",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-protein-adsorption-2pct-SBMA",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-protein-adsorption",
+        "property": "protein_adsorption",
+        "value": 36.14,
+        "unit": "µg cm−2",
+        "uncertainty": "± 2.80",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-protein-adsorption-3pct-SBMA",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-protein-adsorption",
+        "property": "protein_adsorption",
+        "value": 34.92,
+        "unit": "µg cm−2",
+        "uncertainty": "± 3.11",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-adherent-cell-density-3DF-LH-d7",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-anti-cell-adhesion",
+        "property": "adherent_cell_density",
+        "value": 67.9,
+        "unit": "cells mm−2",
+        "uncertainty": "± 7.21",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-adherent-cell-density-control-d7",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-anti-cell-adhesion",
+        "property": "adherent_cell_density",
+        "value": 313.15,
+        "unit": "cells mm−2",
+        "uncertainty": "± 21.31",
+        "value_type": "numerical",
+        "note": "value belongs to control group as reported",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-CFU-Saureus-blank",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3554.31,
+        "unit": "CFU",
+        "uncertainty": "± 52.00",
+        "value_type": "numerical",
+        "note": "Blank (PBS) group, S. aureus",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-CFU-Saureus-3DF",
+        "material": "MC-PCL-framework",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3364.31,
+        "unit": "CFU",
+        "uncertainty": "± 149.35",
+        "value_type": "numerical",
+        "note": "3DF group, S. aureus",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-CFU-Saureus-3DF-H",
+        "material": "MC-3DF-H",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3398.01,
+        "unit": "CFU",
+        "uncertainty": "± 190.59",
+        "value_type": "numerical",
+        "note": "3DF-H group, S. aureus",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-CFU-Saureus-3DF-LH",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 17.31,
+        "unit": "CFU",
+        "uncertainty": "± 5.44",
+        "value_type": "numerical",
+        "note": "3DF-LH group, S. aureus",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-CFU-Ecoli-blank",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3242.0,
+        "unit": "CFU",
+        "uncertainty": "± 91.41",
+        "value_type": "numerical",
+        "note": "Blank (PBS) group, E. coli",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-CFU-Ecoli-3DF",
+        "material": "MC-PCL-framework",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3179.36,
+        "unit": "CFU",
+        "uncertainty": "± 154.05",
+        "value_type": "numerical",
+        "note": "3DF group, E. coli",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-CFU-Ecoli-3DF-H",
+        "material": "MC-3DF-H",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 3015.07,
+        "unit": "CFU",
+        "uncertainty": "± 83.67",
+        "value_type": "numerical",
+        "note": "3DF-H group, E. coli",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-CFU-Ecoli-3DF-LH",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-antibacterial-CFU",
+        "property": "CFU_count",
+        "value": 33.0,
+        "unit": "CFU",
+        "uncertainty": "± 4.00",
+        "value_type": "numerical",
+        "note": "3DF-LH group, E. coli",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-blood-loss-control",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-liver-hemostasis",
+        "property": "blood_loss",
+        "value": 4.05,
+        "unit": "g",
+        "uncertainty": "± 0.23",
+        "value_type": "numerical",
+        "note": "control group",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-blood-loss-3DF",
+        "material": "MC-PCL-framework",
+        "protocol": "TP-liver-hemostasis",
+        "property": "blood_loss",
+        "value": 4.04,
+        "unit": "g",
+        "uncertainty": "± 0.15",
+        "value_type": "numerical",
+        "note": "3DF group",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-blood-loss-3DF-H",
+        "material": "MC-3DF-H",
+        "protocol": "TP-liver-hemostasis",
+        "property": "blood_loss",
+        "value": 3.67,
+        "unit": "g",
+        "uncertainty": "± 0.61",
+        "value_type": "numerical",
+        "note": "3DF-H group",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-blood-loss-3DF-LH",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-liver-hemostasis",
+        "property": "blood_loss",
+        "value": 1.48,
+        "unit": "g",
+        "uncertainty": "± 0.60",
+        "value_type": "numerical",
+        "note": "3DF-LH group",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-BCI-control",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-BCI",
+        "property": "blood_clotting_index",
+        "value": 108.51,
+        "unit": "%",
+        "uncertainty": "± 1.43",
+        "value_type": "numerical",
+        "note": "control group",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-BCI-3DF",
+        "material": "MC-PCL-framework",
+        "protocol": "TP-BCI",
+        "property": "blood_clotting_index",
+        "value": 98.51,
+        "unit": "%",
+        "uncertainty": "± 2.90",
+        "value_type": "numerical",
+        "note": "3DF group",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "PR-BCI-3DF-H",
+        "material": "MC-3DF-H",
+        "protocol": "TP-BCI",
+        "property": "blood_clotting_index",
+        "value": 33.86,
+        "unit": "%",
+        "uncertainty": "± 7.4",
+        "value_type": "numerical",
+        "note": "3DF-H group",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "PR-BCI-3DF-LH",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-BCI",
+        "property": "blood_clotting_index",
+        "value": 11.99,
+        "unit": "%",
+        "uncertainty": "± 3.18",
+        "value_type": "numerical",
+        "note": "3DF-LH group",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "PR-adhesion-score-control-d7",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-in-vivo-adhesion",
+        "property": "adhesion_score",
+        "value": 3.44,
+        "unit": "score",
+        "uncertainty": "± 0.38",
+        "value_type": "numerical",
+        "note": "untreated control group at Day 7",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "PR-adhesion-score-3DF-LH-d7",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-in-vivo-adhesion",
+        "property": "adhesion_score",
+        "value": 0.47,
+        "unit": "score",
+        "uncertainty": "± 0.20",
+        "value_type": "numerical",
+        "note": "3DF-LH group at Day 7",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "PR-adhesion-score-Interceed-d14",
+        "material": "MC-3DF-LH",
+        "protocol": "TP-in-vivo-adhesion",
+        "property": "adhesion_score",
+        "value": 1.41,
+        "unit": "score",
+        "uncertainty": "± 0.20",
+        "value_type": "numerical",
+        "note": "Interceed group at 14 days",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-hydration-lubrication-antiadhesion",
+        "driver": "zwitterionic polymers forming bound hydration shells through ion-dipole interactions (hydration lubrication) establishing an interfacial hydration layer",
+        "response_property": "anti-adhesive (anti-fouling / anti-fibroblast-adhesion) efficacy",
+        "direction": "increase",
+        "material_family": "zwitterionic lubricious hydrogels (sulfobetaine-based)",
+        "scope_features": "depends critically on interfacial hydration dynamics; lubricious hydrogels are inherently susceptible to structural failure under physiological stress",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-framework-mechanical-reinforcement",
+        "driver": "load-bearing 3D-printed PCL framework integrated with the hydrogel matrix preventing stress concentration-induced matrix failure during dynamic deformation",
+        "response_property": "tensile strength and elongation at break (mechanical robustness)",
+        "direction": "increase",
+        "material_family": "framework-reinforced composite hydrogels",
+        "scope_features": "framework-hydrogel interface must remain intact during dynamic deformation; applies to composite architecture with porous load-bearing core and lubricious boundary layer",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-tensile-3DF-LH",
+          "PR-elongation-3DF-LH"
+        ],
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-zwitterionic-antiswelling",
+        "driver": "zwitterionic groups orchestrating dense hydrogen-bonding networks with water molecules via electrostatic attraction, ensconcing the gel matrix in stable hydration layers that kinetically impede free-water diffusion into the network",
+        "response_property": "equilibrium swelling ratio",
+        "direction": "decrease",
+        "material_family": "zwitterionic (sulfobetaine) hydrogels",
+        "scope_features": "proposed to act through kinetically impeded free-water diffusion; observed for 3DF-LH in PBS immersion",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-swelling-ratio-3DF-LH"
+        ],
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-surface-hydration-antibacterial-adhesion",
+        "driver": "surface hydration layer formed by zwitterionic groups",
+        "response_property": "initial bacterial adhesion and bactericidal activity",
+        "direction": "decrease",
+        "material_family": "zwitterionic (sulfobetaine) hydrogels",
+        "scope_features": "interpretation offered for prevention of initial bacterial adhesion; authors state the results 'suggest' this mechanism",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-CFU-Saureus-3DF-LH",
+          "PR-CFU-Ecoli-3DF-LH"
+        ],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-gelma-sbma-synergy-antiadhesion",
+        "driver": "synergistic interplay of GelMA establishing an ECM-mimetic bioactive interface and SBMA creating a zwitterionic anti-fouling barrier through its charge-balanced hydration layer",
+        "response_property": "protein adsorption and subsequent fibroblast attachment (tissue adhesion)",
+        "direction": "decrease",
+        "material_family": "GelMA/SBMA composite hydrogel scaffolds",
+        "scope_features": "reinforcement principle analogous to steel-concrete synergy; relies on both biomimetic integration and molecular-level repulsive mechanisms",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-protein-adsorption-1pct-SBMA",
+          "PR-protein-adsorption-2pct-SBMA",
+          "PR-protein-adsorption-3pct-SBMA",
+          "PR-adherent-cell-density-3DF-LH-d7"
+        ],
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-TGFb-Smad-fibrosis",
+        "driver": "TGF-β1-activated Smad2/3 signaling cascade, in which phosphorylated Smad2/3 heterodimerize with Smad4 and translocate to the nucleus to regulate fibrogenic gene expression; Smad7 negatively regulates by competitively inhibiting Smad2/3-Smad4 heteromeric complex formation",
+        "response_property": "fibrogenic gene expression (COL1A1, COL3A1) and collagen deposition / adhesion formation",
+        "direction": "increase",
+        "material_family": "peritoneal tissue in postoperative abdominal adhesion (mesothelial/fibroblast biology)",
+        "scope_features": "canonical downstream effector pathway of TGF-β1; phosphorylation levels of Smad2/3 correlate with fibrotic progression severity; elevated collagen content correlates with adhesion severity",
+        "mechanism_category": "classical_theory",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-3DF-LH-TGFb-Smad-inhibition",
+        "driver": "3DF-LH attenuating the inflammatory microenvironment via suppression of the TGF-β1/Smad signaling pathway (inhibiting IL-6, TGF-β1, and p-Smad2/3 expression and reducing collagen formation)",
+        "response_property": "abdominal adhesion formation",
+        "direction": "decrease",
+        "material_family": "framework-reinforced zwitterionic hydrogel anti-adhesion barriers",
+        "scope_features": "proposed based on reduced immunofluorescence of IL-6, TGF-β1, p-Smad2/3 and decreased COL1A1/COL3A1 with increased Smad7 mRNA; authors state 3DF-LH inhibits adhesions by regulating phosphorylation of the TGF-β1/Smad pathway",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-adhesion-score-3DF-LH-d7"
+        ],
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME-inflammatory-microenvironment-fibrin-adhesion",
+        "driver": "early infiltration of immune cells (including macrophages) releasing inflammatory factors that continuously disrupt fibrinolytic system homeostasis",
+        "response_property": "adhesion formation",
+        "direction": "increase",
+        "material_family": "peritoneal wound healing / abdominal adhesion biology",
+        "scope_features": "described for the early stage of abdominal wall and cecal trauma",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "ME-bacterial-EPS-fibrin-adhesion",
+        "driver": "bacteria secreting an extracellular polymeric substance (EPS) matrix promoting fibrin deposition and fibroblast proliferation",
+        "response_property": "tissue adhesion",
+        "direction": "increase",
+        "material_family": "bacterial biofilm-associated abdominal adhesion",
+        "scope_features": "applies where bacterial adherence to the surgical wound surface leads to biofilm formation",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      },
+      {
+        "id": "ME-fibrin-clearance-fibroblast-collagen",
+        "driver": "impaired fibrin clearance at surgical sites leading to persistent fibrin matrices",
+        "response_property": "excessive fibroblast proliferation and collagen deposition progressing to fibrotic adhesions",
+        "direction": "increase",
+        "material_family": "postoperative adhesion as pathological wound-healing outcome",
+        "scope_features": "framed as a potential pathological outcome of wound healing at surgical sites",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "ME-SBMA-concentration-antifouling",
+        "driver": "concentration-dependent zwitterionic SBMA modification",
+        "response_property": "anti-fouling (protein adsorption resistance)",
+        "direction": "non_monotonic",
+        "material_family": "zwitterionic SBMA-modified hydrogels",
+        "scope_features": "2% and 3% SBMA showed no statistically significant difference (plateau), while both outperformed 1% SBMA; 2% selected for optimal balance of anti-fouling and mechanical properties",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-protein-adsorption-1pct-SBMA",
+          "PR-protein-adsorption-2pct-SBMA",
+          "PR-protein-adsorption-3pct-SBMA"
+        ],
+        "evidence_refs": [
+          "EV-000077"
+        ]
+      },
+      {
+        "id": "ME-WVTR-OPC-nutrient-exchange",
+        "driver": "enhanced water vapor transmission rate and oxygen permeability",
+        "response_property": "nutrient/metabolite exchange and recruitment of inflammatory cells for tissue regeneration",
+        "direction": "increase",
+        "material_family": "porous hydrogel wound-barrier materials",
+        "scope_features": "authors state enhanced WVTR and OPC facilitate exchange and promote recruitment of inflammatory cells; values reported elsewhere and not in this mechanism",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000078"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,739 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_Ti",
+        "material_type": "metal",
+        "name": "Titanium",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC_TNT",
+        "material_type": "composite",
+        "name": "Titanium dioxide nanotube-modified titanium (TNT)",
+        "components": [
+          {
+            "ref": "MC_Ti",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC_TNT_PDA",
+        "material_type": "composite",
+        "name": "Polydopamine-coated TNT (TNT-PDA)",
+        "components": [
+          {
+            "ref": "MC_TNT",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC_Res_TNT_PDA",
+        "material_type": "composite",
+        "name": "Resveratrol-loaded TNT-PDA (Res@TNT-PDA)",
+        "components": [
+          {
+            "ref": "MC_TNT_PDA",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC_Res_TNT_PDA_Gel",
+        "material_type": "composite",
+        "name": "Resveratrol-loaded TNT-PDA with ROS-responsive hydrogel coating (Res@TNT-PDA/Gel)",
+        "components": [
+          {
+            "ref": "MC_Res_TNT_PDA",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_hydrogel",
+            "role": "coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC_hydrogel",
+        "material_type": "crosslinked",
+        "name": "ROS-responsive hydrogel network of GelMA and carboxylated chitosan",
+        "components": [
+          {
+            "ref": "GelMA",
+            "role": "network_component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "GelMA",
+        "material_type": "polymer_derivative",
+        "name": "Methacrylate-modified gelatin (GelMA)",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC_bare_Ti",
+        "material_type": "metal",
+        "name": "Pure titanium implant",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_TNT_anodization",
+        "stage": "synthesis",
+        "name": "Anodic oxidation of titanium to form TiO2 nanotubes",
+        "inputs": [
+          {
+            "ref": "MC_Ti",
+            "role": "substrate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_TNT",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "anodic oxidation of titanium surface to form titanium dioxide nanotube structures"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC_PDA_coating",
+        "stage": "synthesis",
+        "name": "Polydopamine coating of TNT",
+        "inputs": [
+          {
+            "ref": "MC_TNT",
+            "role": "substrate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_TNT_PDA",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "introduction of a polydopamine layer onto TNT"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC_Res_loading",
+        "stage": "synthesis",
+        "name": "Resveratrol loading into TNT",
+        "inputs": [
+          {
+            "ref": "MC_TNT_PDA",
+            "role": "substrate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_Res_TNT_PDA",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "loading of resveratrol into the nanotubes of TNT-PDA"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC_GelMA_synthesis",
+        "stage": "synthesis",
+        "name": "Synthesis of GelMA by reaction of methacrylate anhydride with gelatin",
+        "products": [
+          {
+            "ref": "GelMA",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "reaction of methacrylate anhydride with amino groups on gelatin"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC_hydrogel_coating",
+        "stage": "synthesis",
+        "name": "Construction of ROS-responsive hydrogel coating on modified titanium",
+        "inputs": [
+          {
+            "ref": "MC_Res_TNT_PDA",
+            "role": "substrate"
+          },
+          {
+            "ref": "GelMA",
+            "role": "network_component"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_Res_TNT_PDA_Gel",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "amide reaction between hydrogel coating and modified titanium",
+          "cross-linking via 2,2′-[propane-2,2-diylbis(thio)] diacetic acid"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC_ROS_responsive_degradation",
+        "stage": "post-treatment",
+        "name": "ROS-responsive degradation of hydrogel coating",
+        "inputs": [
+          {
+            "ref": "MC_Res_TNT_PDA_Gel",
+            "role": "sample"
+          }
+        ],
+        "operations": [
+          "incubation of Res@TNT-PDA/Gel in PBS buffer with and without H2O2"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_contact_angle",
+        "name": "Water contact angle measurement",
+        "method": "water contact angle test",
+        "specimen": {
+          "ref": "MC_Res_TNT_PDA_Gel"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP_lap_shear",
+        "name": "Lap shear adhesion strength test",
+        "method": "lap shear experiment",
+        "specimen": {
+          "ref": "MC_Res_TNT_PDA_Gel"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP_swelling",
+        "name": "Swelling measurement of hydrogel coating",
+        "method": "swelling measurement",
+        "specimen": {
+          "ref": "MC_Res_TNT_PDA_Gel"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP_drug_release",
+        "name": "Resveratrol release monitoring in PBS with/without H2O2",
+        "method": "release profiling",
+        "conditions": {
+          "medium": "PBS buffer with and without H2O2"
+        },
+        "specimen": {
+          "ref": "MC_Res_TNT_PDA_Gel"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP_antioxidant_assay",
+        "name": "Antioxidant capacity assay (H2O2, DPPH, ABTS)",
+        "method": "H2O2, DPPH, and ABTS scavenging assays",
+        "specimen": {
+          "ref": "MC_Res_TNT_PDA_Gel"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "arithmetic_mean_roughness_Ra",
+        "value": 18.0,
+        "unit": "nm",
+        "uncertainty": "± 1.37",
+        "value_type": "numerical",
+        "material": "MC_Ti",
+        "process": null,
+        "protocol": null,
+        "specimen_note": "pure Ti group",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "arithmetic_mean_roughness_Ra",
+        "value": 35.87,
+        "unit": "nm",
+        "uncertainty": "± 2.22",
+        "value_type": "numerical",
+        "material": "MC_TNT",
+        "process": "PC_TNT_anodization",
+        "protocol": null,
+        "specimen_note": "TNT group",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "arithmetic_mean_roughness_Ra",
+        "value": 51.2,
+        "unit": "nm",
+        "uncertainty": "± 1.42",
+        "value_type": "numerical",
+        "material": "MC_TNT_PDA",
+        "process": "PC_PDA_coating",
+        "protocol": null,
+        "specimen_note": "TNT-PDA group",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "arithmetic_mean_roughness_Ra",
+        "value": 42.93,
+        "unit": "nm",
+        "uncertainty": "± 1.35",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA",
+        "process": "PC_Res_loading",
+        "protocol": null,
+        "specimen_note": "Res@TNT-PDA group",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "arithmetic_mean_roughness_Ra",
+        "value": 5.09,
+        "unit": "nm",
+        "uncertainty": "± 0.84",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": null,
+        "specimen_note": "Res@TNT-PDA/Gel group",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "water_contact_angle",
+        "value": 37.15,
+        "unit": "°",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": "TP_contact_angle",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "water_contact_angle_difference_vs_pure_Ti",
+        "value": 19.98,
+        "unit": "°",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": "TP_contact_angle",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "adhesion_strength_to_material",
+        "value": 1.75,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": "TP_lap_shear",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-008",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "adhesion_strength_to_tissue",
+        "value": 1.16,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": "TP_lap_shear",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "swelling_rate",
+        "value": 478,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": "TP_swelling",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-010",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "sulfur_element_content_EDS",
+        "value": 51.06,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "TNT_diameter",
+        "value": 110,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC_TNT",
+        "process": "PC_TNT_anodization",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-012",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "TNT_thickness",
+        "value": 1,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC_TNT",
+        "process": "PC_TNT_anodization",
+        "protocol": null,
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-013",
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "property": "apoptosis_rate_of_aged_BMSCs",
+        "value": 10.59,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_Ti",
+        "process": null,
+        "protocol": null,
+        "specimen_note": "Ti group; flow cytometry after 3 days incubation",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "apoptosis_rate_of_aged_BMSCs",
+        "value": 10.51,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_TNT",
+        "process": "PC_TNT_anodization",
+        "protocol": null,
+        "specimen_note": "TNT group",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "apoptosis_rate_of_aged_BMSCs",
+        "value": 6.16,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_TNT_PDA",
+        "process": "PC_PDA_coating",
+        "protocol": null,
+        "specimen_note": "TNT-PDA group",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "property": "apoptosis_rate_of_aged_BMSCs",
+        "value": 5.29,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA",
+        "process": "PC_Res_loading",
+        "protocol": null,
+        "specimen_note": "Res@TNT-PDA group",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "apoptosis_rate_of_aged_BMSCs",
+        "value": 5.03,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_Res_TNT_PDA_Gel",
+        "process": "PC_hydrogel_coating",
+        "protocol": null,
+        "specimen_note": "Res@TNT-PDA/Gel group; source also states 5.03% under a section titled for BMSC differentiation, and the same five values are additionally reported with bare Ti label in prior registered excerpt",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-018"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_HSC_premature_senescence_MSC_secondary_senescence",
+        "name": "HSC premature senescence drives MSC secondary senescence via SASP and ROS",
+        "driver": "premature senescence of hematopoietic stem cells leading to elevated intracellular ROS and secretion of SASP factors (IL-6, TNF-α, MMP9) by aged neutrophils and megakaryocytes",
+        "response_property": "mesenchymal stem cell senescence and depletion",
+        "direction": "increase",
+        "material_family": "skeletal stem cell system (HSC and MSC lineages) in bone marrow",
+        "scope_features": "proposed for age-related osteoporosis; based on scRNA-seq and immunohistochemical observations across 1-, 3-, and 16-month rat bone marrow; proposed as a pathogenic feedback loop",
+        "mechanism_category": "empirical_hypothesis",
+        "description": "Aged HSCs generate excess mitochondrial ROS and secrete substantial SASP factors, resulting in aging of MSCs; the differentiated adipocytes secrete large quantities of SASP factors that further intensify MSC aging and adipogenic differentiation, precipitating a vicious cycle.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME_SASP_ROS_adipogenic_bias",
+        "name": "SASP factors and ROS from aged HSCs promote MSC adipogenic differentiation bias",
+        "driver": "SASP factors and ROS secreted by aging HSCs",
+        "response_property": "adipogenic differentiation of MSCs",
+        "direction": "increase",
+        "material_family": "bone marrow mesenchymal stem cells (MSCs)",
+        "scope_features": "proposed in the aging bone marrow microenvironment; greater number of transcription factors regulating adipogenic than osteoblastic differentiation is cited as contributing factor",
+        "mechanism_category": "empirical_hypothesis",
+        "description": "The SASP factors and ROS secreted by aging HSCs could promote aging and adipogenic differentiation of MSCs.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME_ROS_cleavable_crosslinker_degradation",
+        "name": "Elevated ROS cleave thioketal crosslinks accelerating hydrogel coating degradation",
+        "driver": "elevated ROS levels degrading the 2,2′-[propane-2,2-diylbis(thio)] diacetic acid-mediated cross-linking",
+        "response_property": "degradation rate of hydrogel coating",
+        "direction": "increase",
+        "material_family": "ROS-responsive GelMA/carboxylated chitosan hydrogel coating",
+        "scope_features": "holds in environments with elevated ROS levels (H2O2-containing PBS); demonstrated by accelerated weight loss of Res@TNT-PDA/Gel in H2O2-containing buffer",
+        "mechanism_category": "empirical_mechanism",
+        "description": "Samples immersed in PBS buffer containing H2O2 exhibited accelerated degradation; the degradation rate of hydrogel coatings can be expedited by the degradation of thioketal-mediated cross-linking in environments with elevated ROS levels.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME_hydrogel_degradation_drug_release",
+        "name": "Progressive ROS-responsive hydrogel degradation accelerates resveratrol release",
+        "driver": "progressive degradation of the ROS-responsive hydrogel coating at elevated ROS concentrations",
+        "response_property": "resveratrol release rate",
+        "direction": "increase",
+        "material_family": "Res@TNT-PDA/Gel ROS-responsive hydrogel-coated titanium implant",
+        "scope_features": "observed in PBS with hydrogen peroxide (elevated ROS); porous network of hydrogel acts as a barrier controlling drug release rate",
+        "mechanism_category": "empirical_mechanism",
+        "description": "The release of resveratrol was accelerated with the progressive degradation of the ROS-responsive hydrogel coatings in an environment with elevated ROS concentrations; the porous network structure of the hydrogel coating acts as a natural barrier for the underlying drug reservoir and controls the rate of drug release.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME_hydrophilic_groups_low_contact_angle",
+        "name": "Abundant hydrophilic amino and carboxyl groups lower water contact angle of hydrogel coating",
+        "driver": "presence of abundant hydrophilic groups (amino and carboxyl groups) in methacrylate-modified gelatin and carboxylated chitosan",
+        "response_property": "water contact angle (surface hydrophilicity)",
+        "direction": "decrease",
+        "material_family": "GelMA/carboxylated chitosan ROS-responsive hydrogel-coated titanium",
+        "scope_features": "attributed to the hydrogel coating composition; stated for Res@TNT-PDA/Gel versus pure Ti surface",
+        "mechanism_category": "empirical_mechanism",
+        "description": "The average water contact angle on the Res@TNT-PDA/gel surface is lower than that on pure Ti, attributed to abundant hydrophilic groups in methacrylate-modified gelatin and carboxylated chitosan.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME_PDA_antioxidant_capacity",
+        "name": "Polydopamine layer confers antioxidant capacity",
+        "driver": "antioxidant capacity of polydopamine (PDA)",
+        "response_property": "antioxidant activity against H2O2, DPPH and ABTS",
+        "direction": "increase",
+        "material_family": "polydopamine-coated titanium dioxide nanotubes (TNT-PDA)",
+        "scope_features": "pure Ti and TNT groups showed negligible antioxidant effect; PDA-coated group demonstrated antioxidant capacity; resveratrol-containing groups markedly effective",
+        "mechanism_category": "empirical_mechanism",
+        "description": "TNT-PDA has been demonstrated to possess antioxidant capacity, which can be attributed to the antioxidant capacity of the PDA.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME_Res_ROS_reduction_IGF1_PI3K_AKT_antiadipogenic",
+        "name": "Released resveratrol reduces ROS and activates IGF1/PI3K/AKT to inhibit adipogenic differentiation",
+        "driver": "released resveratrol reducing ROS in the aging microenvironment and binding to IGF1 receptors on the cell membrane, promoting PI3K/AKT signaling",
+        "response_property": "adipogenic differentiation of BMSCs (expression of ADIPOQ, FASN, PPARγ, LPL)",
+        "direction": "decrease",
+        "material_family": "BMSCs in the senile osteoporosis microenvironment treated with Res@TNT-PDA/Gel",
+        "scope_features": "author-proposed mechanism integrating transcriptomic, protein and tissue-level analyses; scope limited to age-related osteoporosis bone-implant microenvironment",
+        "mechanism_category": "author_proposed_mechanism",
+        "description": "Released resveratrol reduces ROS and binds IGF1 receptors, promoting PI3K/AKT pathway expression, which inhibits expression of adipogenic proteins ADIPOQ, FASN, PPARγ and LPL, thereby inhibiting BMSC differentiation into adipose tissue.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME_Res_SASP_cell_cycle_restoration",
+        "name": "Resveratrol reduces SASP factors and restores blocked cell cycle via HIF-1α/FOXO3 upregulation and VCAM1/P21 inhibition",
+        "driver": "released resveratrol reducing SASP factors in the aging microenvironment and modulating HIF-1α, FOXO3, VCAM1 and P21 expression",
+        "response_property": "cell cycle arrest of aged BMSCs and SASP secretion",
+        "direction": "decrease",
+        "material_family": "aged BMSCs in senile osteoporosis microenvironment treated with Res@TNT-PDA/Gel",
+        "scope_features": "author-proposed; supported by cell cycle and SASP measurements on aged BMSCs and tissue-level immunofluorescence around implants",
+        "mechanism_category": "author_proposed_mechanism",
+        "description": "Resveratrol reduces SASP factors in the aging microenvironment, restoring the blocked cell cycle by promoting HIF-1α and FOXO3 expression while inhibiting VCAM1 and the aging factor P21.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME_nanotube_Res_SDF1_CXCR4_MAPK_ERK_osteogenic",
+        "name": "Nanotube structure and resveratrol activate SDF-1/CXCR4 axis promoting osteogenic differentiation via MAPK/ERK",
+        "driver": "nanotube structure on the implant surface and resveratrol activating the SDF-1/CXCR4 signaling axis",
+        "response_property": "osteogenic differentiation of BMSCs (expression of RUNX2, ALP, OCN, OPN)",
+        "direction": "increase",
+        "material_family": "BMSCs on nanotubular titanium implants with resveratrol delivery",
+        "scope_features": "author-proposed third mechanism; nanotube contact guidance alone may promote osteogenic differentiation without reducing MSC aging",
+        "mechanism_category": "author_proposed_mechanism",
+        "description": "The nanotube structure and resveratrol activate the SDF-1/CXCR4 signaling axis in BMSCs, promoting expression of osteogenic proteins RUNX2, ALP, OCN and OPN through the MAPK/ERK signaling pathway.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME_nanotube_contact_guidance_osteogenic_no_antiaging",
+        "name": "Titanium nanotubes promote osteogenic differentiation through contact guidance without reducing MSC aging",
+        "driver": "nanotube surface structure (contact guidance)",
+        "response_property": "osteogenic differentiation of MSCs",
+        "direction": "increase",
+        "material_family": "nanotubular titanium (TNT, TNT-PDA, Res@TNT-PDA, Res@TNT-PDA/Gel) versus pure titanium",
+        "scope_features": "authors conclude Ti with nanotubes may not reduce MSC aging compared to pure Ti but may promote osteogenic differentiation through contact guidance; anti-aging effect attributed to resveratrol introduction",
+        "mechanism_category": "author_proposed_mechanism",
+        "description": "Based on aging and differentiation results, the authors conclude that Ti with nanotubes may not reduce MSC aging compared to pure Ti, but it may promote osteogenic differentiation of MSCs through contact guidance; resveratrol introduction significantly reduces oxidative stress and SASP factors, facilitating a switch from adipogenic to osteogenic differentiation.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME_vicious_to_virtuous_cycle_microenvironment",
+        "name": "Reversal of aging microenvironment shifts skeletal microenvironment from vicious to virtuous cycle",
+        "driver": "reversal of the aging microenvironment and promotion of osteogenic differentiation of BMSCs by the modified implant",
+        "response_property": "bone homeostasis and bone-implant osseointegration",
+        "direction": "increase",
+        "material_family": "resveratrol-loaded ROS-responsive hydrogel-coated nanotubular titanium implant in senile osteoporosis",
+        "scope_features": "proposed for age-related osteoporosis bone defect model; supported by micro-CT, H&E, Masson and immunofluorescence in vivo results",
+        "mechanism_category": "author_proposed_mechanism",
+        "description": "By reversing the aging microenvironment and promoting osteogenic differentiation of BMSCs, adipocyte generation is inhibited and the skeletal microenvironment of aging osteoporosis is transformed from a vicious cycle to a virtuous cycle, improving bone homeostasis and promoting bone integration.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA-HYDROGEL",
+        "name": "Gelatin methacryloyl (GelMA) hydrogel",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GELMA-5",
+        "name": "GelMA hydrogel 5% monomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-GELMA-10",
+        "name": "GelMA hydrogel 10% monomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-GELMA-15",
+        "name": "GelMA hydrogel 15% monomer",
+        "material_type": "crosslinked",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-SEV-17OE",
+        "name": "miR-17-5p-engineered small extracellular vesicles (sEVs^17-OE)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-GEL-SEV-17OE",
+        "name": "sEV^17-OE-loaded GelMA hydrogel (Gel-sEVs^17-OE)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-GELMA-15",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-SEV-17OE",
+            "role": "loaded_cargo"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-LENTIVIRUS-TRANSFECTION",
+        "name": "Lentiviral transfection of hucMSCs with Lv-miR-17-5p",
+        "stage": "synthesis",
+        "operations": [
+          "transfection of plasmids into 293T cells with Lipofectamine 3000 to generate Lv-miR-17-5p",
+          "transfection of MSCs with Lv-miR-17-5p or Lv-NC",
+          "selection with puromycin (1 µg mL−1)"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-SEV-ISOLATION",
+        "name": "Ultracentrifugation isolation of sEVs from engineered hucMSCs",
+        "stage": "synthesis",
+        "operations": [
+          "centrifugation at 400 g for 6 min and 2100 g for 25 min to remove cell debris",
+          "filtration through 0.22-µm filter",
+          "ultracentrifugation twice (100 000 g, 75 min, 4 °C)",
+          "suspension in PBS or storage at −80 °C"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-GELMA-CROSSLINK",
+        "name": "UV photocrosslinking of GelMA hydrogel",
+        "stage": "synthesis",
+        "operations": [
+          "mixing GelMA monomer with LAP initiator (0.25%, w/v)",
+          "filter sterilization through 0.22 µm filter",
+          "crosslinking by exposure to 405 nm light for 1 min"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-GEL-SEV-FABRICATION",
+        "name": "Encapsulation of sEVs^17-OE in GelMA hydrogel by UV photopolymerization",
+        "stage": "synthesis",
+        "operations": [
+          "mixing DiI-stained sEVs^17-OE with GelMA monomer and LAP",
+          "crosslinking under ultraviolet radiation for 1 min"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-GEL-SEV-WOUND-APPLICATION",
+        "name": "In situ gelation of Gel-sEVs^17-OE on diabetic mouse wounds",
+        "stage": "processing",
+        "operations": [
+          "100 µL of sEVs^17-OE and GelMA monomers with LAP added to wounds",
+          "crosslinked by UV light (405 nm) for 60 s"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-FREEZE-DRYING",
+        "name": "Freeze-drying of GelMA hydrogel samples",
+        "stage": "post-treatment",
+        "operations": [
+          "storage at −80 °C",
+          "freeze-drying overnight",
+          "gold sputtering for 1 min"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TEM-SEV",
+        "name": "Transmission electron microscopy of sEVs",
+        "technique": "TEM",
+        "specimen": "sEVs, sEVs^NC, sEVs^17-OE",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-NTA-SEV",
+        "name": "Nanoparticle tracking analysis of sEV size distribution",
+        "technique": "NTA",
+        "specimen": "sEVs, sEVs^NC, sEVs^17-OE",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-WESTERN-BLOT",
+        "name": "Western blot analysis of protein expression",
+        "technique": "western blot",
+        "specimen": "sEVs, HUVECs, HDFs",
+        "parameters": "20 µg protein loaded; SDS-PAGE; PVDF membranes; primary antibodies 1:1000 at 4 °C overnight; secondary IgG 1:5000 for 1 h RT",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-QRT-PCR-MIRNA",
+        "name": "Stem-loop qRT-PCR for miR-17-5p",
+        "technique": "qRT-PCR",
+        "specimen": "sEVs, sEVs^NC, sEVs^17-OE",
+        "parameters": "ABI PRISM7900HT with SYBR Premix ExTaq II; 2^−ΔΔCT method; normalized to U6",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-DII-INTERNALIZATION",
+        "name": "DiI labeling and cellular internalization assay",
+        "technique": "confocal microscopy",
+        "specimen": "HUVECs and HDFs incubated with DiI-stained sEVs",
+        "parameters": "DiI 10 µm, 20 min RT; sEVs co-incubated 5–6 h; phalloidin 5 µg mL−1 1 h; Hoechst 33342 10 min",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-CELL-CYCLE",
+        "name": "Flow cytometry cell cycle assay",
+        "technique": "flow cytometry",
+        "specimen": "HUVECs and HDFs",
+        "parameters": "70% cold alcohol fixation overnight; propidium iodide 1 h dark; BD FACS Calibur",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-EDU-PROLIFERATION",
+        "name": "EdU cell proliferation assay",
+        "technique": "EdU staining",
+        "specimen": "HUVECs and HDFs",
+        "parameters": "co-incubation 72 h; EdU 3 h; 4% paraformaldehyde 20 min; 0.3% Triton X-100 15 min; Click Reaction 30 min RT; Hoechst 33342 5 min",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-TRANSWELL-MIGRATION",
+        "name": "Transwell migration assay",
+        "technique": "transwell assay",
+        "specimen": "HUVECs and HDFs",
+        "parameters": "polycarbonate membrane pore 8.0 µm; 24 h; crystal violet 0.1% w/v 7 min",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-SCRATCH-MIGRATION",
+        "name": "Scratch wound migration assay",
+        "technique": "scratch assay",
+        "specimen": "HUVECs and HDFs",
+        "parameters": "200 µL pipette tip scratch at 90% confluence; 37 °C; Image J analysis",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-TUBE-FORMATION",
+        "name": "In vitro tube formation assay",
+        "technique": "Matrigel tube formation assay",
+        "specimen": "HUVECs",
+        "parameters": "Matrigel 50 µL/well; 37 °C 30 min; 2 × 10^4 cells/well; incubation 4–6 h",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-ROS-DCFHDA",
+        "name": "Intracellular ROS quantification by DCFH-DA",
+        "technique": "flow cytometry and confocal microscopy",
+        "specimen": "HDFs and HUVECs",
+        "parameters": "equal dose 20 µL sEVs or PBS for 24 h; DCFH-DA 10 µm 20 min; Hoechst 33342 10 min",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-SEM-GELMA",
+        "name": "Scanning electron microscopy of GelMA hydrogels",
+        "technique": "SEM",
+        "specimen": "GelMA hydrogels 5%, 10%, 15%",
+        "parameters": "ZEISS Gemini; gold sputtering 1 min",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-SWELLING-RATIO",
+        "name": "Swelling ratio measurement of GelMA hydrogel",
+        "technique": "weight-based gravimetric method",
+        "specimen": "crosslinked cylindrical specimens diameter 10 mm, height 5 mm",
+        "parameters": "immersion in PBS; W0 initial weight; Wt at time points; formula (Wt–W0)/W0 × 100%",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-TENSILE-GELMA",
+        "name": "Tensile mechanical testing of GelMA hydrogel",
+        "technique": "universal test machine",
+        "specimen": "GelMA hydrogel length 40 mm, width 10 mm",
+        "parameters": "CMT6103, MTS; pulling speed 2 mm min−1",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-DEGRADATION-GELMA",
+        "name": "In vitro degradation of GelMA hydrogel",
+        "technique": "gravimetric degradation assay",
+        "specimen": "crosslinked cylindrical specimens diameter 10 mm, height 5 mm",
+        "parameters": "sterile PBS at 37 °C; mass remaining calculated as Wt/W0 × 100%",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-SEV-RELEASE",
+        "name": "In vitro cumulative release of sEVs from Gel-sEVs",
+        "technique": "fluorescence microplate reader",
+        "specimen": "Gel-sEVs^17-OE in PBS",
+        "parameters": "supernatant harvested every other day for 20 days; fluorescence at 570 nm",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD",
+        "name": "Live/dead staining biocompatibility assay",
+        "technique": "live/dead staining with CLSM",
+        "specimen": "HG-HUVECs and HG-HDFs",
+        "parameters": "20000 cells/well; co-incubation 72 h; Calcein-AM, propidium iodide, DAPI",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-HISTOLOGY",
+        "name": "Histological analysis (H&E and Masson's trichrome)",
+        "technique": "histological staining",
+        "specimen": "5 µm wound tissue sections",
+        "parameters": "paraformaldehyde fixation; paraffin embedding; sections 5 µm",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-IMMUNOHISTOCHEMISTRY",
+        "name": "Immunohistochemistry and immunofluorescence staining",
+        "technique": "immunohistochemistry / immunofluorescence",
+        "specimen": "5 µm wound tissue sections",
+        "parameters": "CD31 1:100; α-SMA 1:800; p21 1:400; PCNA 1:1000; PTEN 1:200",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "TP-LSCI-PERFUSION",
+        "name": "Laser speckle contrast imaging of blood perfusion",
+        "technique": "LSCI",
+        "specimen": "wound area on diabetic mice",
+        "parameters": "day 15; PIMSoft (Moor Instruments Ltd, UK); MPU ratios",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-IVIS-IMAGING",
+        "name": "In vivo fluorescence imaging of DiI-stained sEVs",
+        "technique": "IVIS fluorescence imaging",
+        "specimen": "diabetic mouse wounds",
+        "parameters": "PerkinElmer IVIS Spectrum; days 1, 2, 3, 5",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "TP-TISSUE-ADHESION",
+        "name": "Ex vivo tissue adhesiveness assay on pig skin",
+        "technique": "lap shear adhesion test",
+        "specimen": "pig skin strips 50 × 15 mm; 20 wt% gelatin-coated glass slides",
+        "parameters": "1 M NaOH wash 3×; contact area 2 × 2 cm; 100 g weights",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK-8 cell viability assay",
+        "technique": "CCK-8 assay",
+        "specimen": "HG-HUVECs and HG-HDFs",
+        "parameters": "2 × 10^3 cells/well; 10 µL sEVs^17-OE per well; 12–24 h; CCK-8 10 µL 2 h at 37 °C; absorbance 450 nm",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-SEV-MEAN-DIAMETER-SEVS",
+        "property": "mean_diameter",
+        "value": 130.3,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-SEV-ISOLATION",
+        "protocol": "TP-NTA-SEV",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-SEV-MEAN-DIAMETER-SEVS-17OE",
+        "property": "mean_diameter",
+        "value": 124.0,
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-SEV-ISOLATION",
+        "protocol": "TP-NTA-SEV",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-SEV-PARTICLE-CONC-SEVS-17OE",
+        "property": "particle_concentration",
+        "value": 104000000000.0,
+        "unit": "particles mL^-1",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-SEV-ISOLATION",
+        "protocol": "TP-NTA-SEV",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-SEV-MIR17-FOLD-INCREASE",
+        "property": "relative_miR-17-5p_expression_fold_change",
+        "value": 16,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-SEV-ISOLATION",
+        "protocol": "TP-QRT-PCR-MIRNA",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-GELMA-POROSITY-5",
+        "property": "porosity",
+        "value": 61.77,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-5",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-SEM-GELMA",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-GELMA-POROSITY-15",
+        "property": "porosity",
+        "value": 24.27,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-15",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-SEM-GELMA",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-GELMA-PORE-SIZE-5",
+        "property": "mean_pore_size",
+        "value": 117.4,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-GELMA-5",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-SEM-GELMA",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-GELMA-PORE-SIZE-15",
+        "property": "mean_pore_size",
+        "value": 15.13,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-GELMA-15",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-SEM-GELMA",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-GELMA-TENSILE-BREAK-STRENGTH-15",
+        "property": "tensile_breaking_strength",
+        "value": 67.95,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELMA-15",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-TENSILE-GELMA",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-GELMA-SWELLING-15",
+        "property": "swelling_ratio",
+        "value": 165,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-15",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-SWELLING-RATIO",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-GELMA-DEGRADATION-15-DAY6",
+        "property": "degradation_ratio",
+        "value": 72,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA-15",
+        "process": "PC-GELMA-CROSSLINK",
+        "protocol": "TP-DEGRADATION-GELMA",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "conditions": {
+          "value_qualifier": "≈",
+          "day": "day 6",
+          "medium": "PBS buffers (pH 7.2–7.4)"
+        }
+      },
+      {
+        "id": "PR-GEL-SEV17OE-WOUND-CLOSURE-DAY15",
+        "property": "wound_closure_rate",
+        "value": 97.24,
+        "uncertainty": "± 3.47",
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GEL-SEV-17OE",
+        "process": "PC-GEL-SEV-WOUND-APPLICATION",
+        "protocol": "TP-HISTOLOGY",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-GEL-SEV17OE-MPU-RATIO-DAY10",
+        "property": "mean_perfusion_unit_ratio",
+        "value": 2.21,
+        "uncertainty": "± 0.15",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material": "MC-GEL-SEV-17OE",
+        "process": "PC-GEL-SEV-WOUND-APPLICATION",
+        "protocol": "TP-LSCI-PERFUSION",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-SEV17OE-MPU-RATIO-DAY10",
+        "property": "mean_perfusion_unit_ratio",
+        "value": 1.91,
+        "uncertainty": "± 0.21",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-GEL-SEV-WOUND-APPLICATION",
+        "protocol": "TP-LSCI-PERFUSION",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-GEL-SEV17OE-RELATIVE-VESSEL-AREA-DAY15",
+        "property": "relative_vessel_area",
+        "value": 3.4,
+        "uncertainty": "± 0.46",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material": "MC-GEL-SEV-17OE",
+        "process": "PC-GEL-SEV-WOUND-APPLICATION",
+        "protocol": "TP-HISTOLOGY",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-SEV17OE-RELATIVE-VESSEL-AREA-DAY15",
+        "property": "relative_vessel_area",
+        "value": 2.59,
+        "uncertainty": "± 0.21",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material": "MC-SEV-17OE",
+        "process": "PC-GEL-SEV-WOUND-APPLICATION",
+        "protocol": "TP-HISTOLOGY",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-MIR17-TARGETS-P21",
+        "driver": "miR-17-5p delivered by sEVs^17-OE directly repressing p21 (a cell cycle inhibitor)",
+        "response_property": "cellular senescence and cell cycle progression in HG-HUVECs and HG-HDFs",
+        "direction": "down",
+        "material_family": "miR-17-5p-engineered MSC-derived sEVs applied to hyperglycemia-induced endothelial cells and fibroblasts",
+        "scope_features": "stated for high-glucose-induced HUVECs and HDFs; authors note p21 acts as anti-proliferation gene whose upregulation contributes to wound chronicity",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-MIR17-TARGETS-PTEN-AKT",
+        "driver": "miR-17-5p targeting and silencing PTEN, thereby activating the p-AKT/AKT pathway",
+        "response_property": "p-AKT/AKT activation, Nrf2 expression, HIF-1α and VEGF expression, angiogenesis",
+        "direction": "up",
+        "material_family": "miR-17-5p-enriched hucMSC-sEVs in HG-HUVECs and HG-HDFs",
+        "scope_features": "stated for high-glucose-induced endothelial cells and fibroblasts; authors invoke PTEN persistence in diabetic wounds deactivating the AKT/PI3K pathway",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "ME-PTEN-INHIBITION-NRF2-ROS",
+        "driver": "Inhibition of PTEN expression and consequent activated p-AKT/AKT signaling upregulating Nrf2",
+        "response_property": "intracellular reactive oxygen species (ROS) level and ROS-dependent senescence",
+        "direction": "down",
+        "material_family": "sEV^17-OE-treated HG-HUVECs and HG-HDFs",
+        "scope_features": "scope stated as ROS-dependent senescence in several pathological conditions; authors describe the activated p-AKT/AKT pathway as considered to upregulate Nrf2 to counter excessive ROS",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "ME-GELMA-SUSTAINED-RELEASE",
+        "driver": "Encapsulation of sEVs^17-OE in GelMA hydrogel (15% monomer) with lower porosity and lower degradation ratio",
+        "response_property": "release/retention time of sEVs^17-OE",
+        "direction": "up",
+        "material_family": "GelMA hydrogel-encapsulated miR-17-5p-engineered sEVs",
+        "scope_features": "authors attribute the reduced porosity and swelling to increased crosslinking degree at high monomer concentration; stated for GelMA hydrogels of 5–15% monomer",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "ME-GELMA-CROSSLINKING-POROSITY",
+        "driver": "Increase in crosslinking degree of GelMA hydrogel at high monomer concentrations",
+        "response_property": "porosity, pore size, tensile breaking strength and swelling ratio of GelMA hydrogel",
+        "direction": "down",
+        "material_family": "photo-crosslinked GelMA hydrogels at 5–15% monomer concentration",
+        "scope_features": "stated for GelMA hydrogels prepared with 5%, 10%, 15% monomer and LAP initiator, crosslinked by 405 nm light",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-SEV-CARGO-INTERNALIZATION",
+        "driver": "Internalization of sEVs by recipient cells and fusion with endoplasmic reticulum, mitochondria and trans-Golgi to release cargo including miR-17-5p",
+        "response_property": "delivery of miR-17-5p into target cells",
+        "direction": "up",
+        "material_family": "MSC-derived sEVs applied to HG-HUVECs and HG-HDFs",
+        "scope_features": "authors state the detailed mechanisms underlying the various cargo-release pathways remain to be further investigated; internalization proposed via direct fusion, receptor-mediated endocytosis, phagocytosis and receptor interaction",
+        "mechanism_category": "author-proposed mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      }
+    ]
+  }
+}

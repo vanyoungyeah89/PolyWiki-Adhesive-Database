@@ -1,0 +1,1028 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PNA-hydrogel",
+        "name": "P(N-acryloylsemicarbazide-co-acrylic acid) supramolecular hydrogel (PNA)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "SM-NASC",
+            "role": "comonomer"
+          },
+          {
+            "ref": "SM-AA",
+            "role": "comonomer"
+          },
+          {
+            "ref": "SM-LiCl",
+            "role": "electrolyte_salt"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PNA-iTE-cell",
+        "name": "PNA/Fe3+/2+ ionic thermoelectric cell",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PNA-hydrogel",
+            "role": "matrix"
+          },
+          {
+            "ref": "SM-FeCl3",
+            "role": "redox_active_ion"
+          },
+          {
+            "ref": "SM-FeCl2",
+            "role": "redox_active_ion"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "SM-NASC",
+        "name": "N-acryloylsemicarbazide",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "SM-AA",
+        "name": "acrylic acid",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "SM-LiCl",
+        "name": "lithium chloride",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "SM-FeCl3",
+        "name": "ferric chloride hexahydrate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "SM-FeCl2",
+        "name": "ferrous chloride tetrahydrate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-NASC-synthesis",
+        "name": "synthesis of NASC monomer",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve semicarbazide hydrochloride, deionized water, cold K2CO3 solution and cold diethyl ether in flask"
+          },
+          {
+            "order": 2,
+            "operation": "dropwise addition of acryloyl chloride in diethyl ether at 0 °C for 30 min"
+          },
+          {
+            "order": 3,
+            "operation": "stir at 0 °C for 4 h"
+          },
+          {
+            "order": 4,
+            "operation": "collect white precipitate by filtration and wash with cold water"
+          },
+          {
+            "order": 5,
+            "operation": "dissolve crude product in deionized water, centrifuge, freeze-dry supernatant"
+          }
+        ],
+        "inputs": [
+          "SM-NASC"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-PNA-hydrogel-polymerization",
+        "name": "one-step UV irradiation polymerization of PNA hydrogel",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve NASC and AA monomers in LiCl aqueous solution"
+          },
+          {
+            "order": 2,
+            "operation": "add photoinitiator IR 2959 (1.0 mol% relative to monomers)"
+          },
+          {
+            "order": 3,
+            "operation": "pour precursor solution into tetrafluoroethylene mold"
+          },
+          {
+            "order": 4,
+            "operation": "expose to UV source (365 nm, 1 kW, 25 cm distance) for polymerization"
+          }
+        ],
+        "inputs": [
+          "SM-NASC",
+          "SM-AA",
+          "SM-LiCl"
+        ],
+        "products": [
+          "MC-PNA-hydrogel"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-Fe-ion-immersion",
+        "name": "immersion in saturated FeCl2/FeCl3 solution",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "soak as-prepared PNA hydrogels in saturated FeCl2/FeCl3 solution (1:1 mol) for about 12 h to equilibrium"
+          }
+        ],
+        "inputs": [
+          "MC-PNA-hydrogel",
+          "SM-FeCl2",
+          "SM-FeCl3"
+        ],
+        "products": [
+          "MC-PNA-iTE-cell"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-iTE-cell-assembly",
+        "name": "sealing and electrode connection of PNA i-TE cell",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "seal a piece of PNA i-TE cell with polyacrylate tapes (VHB 4905, 3M)"
+          },
+          {
+            "order": 2,
+            "operation": "connect to 0.3 mm diameter platinum wires as electrode"
+          }
+        ],
+        "inputs": [
+          "MC-PNA-iTE-cell"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-tensile-HZ-1004",
+        "name": "tensile test on universal mechanical test machine",
+        "technique": "tensile testing",
+        "instrument": "HZ-1004 universal mechanical test machine",
+        "specimen": "dumbbell-shaped hydrogel 28.07 × 2.88 × 0.71 mm^3",
+        "parameters": "stretching rate 50 mm min^-1, room temperature",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-rheology-MCR302",
+        "name": "rheological measurement",
+        "technique": "rheology",
+        "instrument": "Anton Paar MCR302 rheometer with parallel plates",
+        "parameters": "25 °C; plate radius 13.1 mm, height 0.8 mm",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-contact-angle",
+        "name": "water contact angle test",
+        "technique": "contact angle goniometry",
+        "instrument": "Attension Theta Flow (Biolin Scientific)",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-turbidity-UVvis",
+        "name": "turbidity and temperature-dependent UV-vis measurement",
+        "technique": "UV-vis spectrophotometry",
+        "instrument": "Lamda 35 UV–Vis spectrophotometer (Shimadzu, Japan)",
+        "specimen": "hydrogel sealed in quartz cell with 3 mm slit thickness",
+        "parameters": "turbidity at 500 nm transmittance mode; temperature-dependent spectra 200–800 nm absorbance mode; heating rate 1 °C min^-1 with 90 s equilibrium",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-FTIR-2Dcos",
+        "name": "temperature-dependent FTIR spectroscopy",
+        "technique": "FTIR spectroscopy",
+        "instrument": "Nicolet iS 50 spectrometer",
+        "specimen": "hydrogels sealed in two potassium bromide tablets by tetrafluoroethylene tapes and parafilm",
+        "parameters": "temperature interval 1 °C; 2Dcos analysis by 2D Shige ver. 1.3; baseline correction by OMNIC",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-CV-three-electrode",
+        "name": "cyclic voltammetry of Fe3+/2+ solution with PAA",
+        "technique": "cyclic voltammetry",
+        "instrument": "three-electrode setup: platinum tablet working electrode, carbon rod auxiliary, Ag/AgCl reference",
+        "parameters": "voltage window 0–1 V, scan rate 10 mV s^-1, thermostatic bath (Hengping, Shanghai, DC-6505)",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-CV-iTE-cell",
+        "name": "cyclic voltammetry of PNA i-TE cell",
+        "technique": "cyclic voltammetry",
+        "instrument": "CHI 660E electrochemical station; platinum wires 0.3 mm as electrode",
+        "parameters": "voltage window −1 to 1 V, scan rate 10 mV s^-1; hot/cold stages controlled by two thermostatic baths; sealed by VHB tapes",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-conductivity",
+        "name": "ionic conductivity measurement",
+        "technique": "electrochemical impedance/resistance measurement",
+        "instrument": "CHI 660E electrochemical station; thermostatic bath (Hengping, Shanghai, DC-6505)",
+        "specimen": "cylinder-shaped hydrogels",
+        "parameters": "conductivity calculated from Eq. (1) using thickness, cross-sectional area and resistance",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-thermal-conductivity",
+        "name": "thermal conductivity measurement",
+        "technique": "transient plane source thermal conductivity",
+        "instrument": "Hot Disk TPS 2500S thermal conductivity meter",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-voltage-current",
+        "name": "thermopower/voltage-current measurement",
+        "technique": "electrochemical voltage and current recording",
+        "instrument": "CHI 660E electrochemical station or multimeter; two thermostatic cyclic baths",
+        "parameters": "temperature difference determined from hot and cold side temperatures close to inner surface of temperature supplier",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-NMR",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H nuclear magnetic resonance",
+        "instrument": "Bruker AVANCE NEO 400 MHz spectrometer",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-DFT-binding-energy",
+        "name": "DFT binding energy calculation",
+        "technique": "quantum mechanical calculation",
+        "instrument": "Gaussian 09",
+        "parameters": "B3LYP functional with GD3(BJ) dispersion correction; def2-SVP basis for C, H, O; SDD for Fe; single-point with def2-TZVP; SMD solvation model",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "thermopower",
+        "value": 2.04,
+        "unit": "V",
+        "value_type": "numerical",
+        "measurement_scope": "single PNA i-TE cell at temperature difference of 50 K",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "seebeck_coefficient",
+        "value": 40.9,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell above Tc",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-002",
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "specific_output_power_density",
+        "value": 35.2,
+        "unit": "mW m^-2 K^-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "figure_of_merit_ZT",
+        "value": 1.33,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "elongation_at_break",
+        "value": 347,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 30 wt%",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "elongation_at_break",
+        "value": 469,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 40 wt%",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "elongation_at_break",
+        "value": 283,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 50 wt%",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "youngs_modulus",
+        "value": 3.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 30 wt%",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "youngs_modulus",
+        "value": 12.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 40 wt%",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-tensile-HZ-1004",
+        "property": "youngs_modulus",
+        "value": 16.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell prepared with solid content of 50 wt%",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-conductivity",
+        "property": "ionic_conductivity",
+        "value_range": "7.5-10.1 S m^-1",
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel prepared in 2 M LiCl aqueous solution, 40 wt% solid content, over temperature change",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-conductivity",
+        "property": "ionic_conductivity",
+        "value_range": "8.6-11.0 S m^-1",
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel with 30 wt% solid content, 2 M LiCl, over temperature change",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-conductivity",
+        "property": "ionic_conductivity",
+        "value_range": "7.1-9.8 S m^-1",
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel with 50 wt% solid content, 2 M LiCl, over temperature change",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "thermopower",
+        "value": 1.56,
+        "unit": "V",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell with AA:NASC molar ratio 2:1 and 40 wt% solid content, at about 50 K temperature difference",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-turbidity-UVvis",
+        "property": "volume_phase_transition_temperature",
+        "value": 56,
+        "unit": "°C",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-turbidity-UVvis",
+        "property": "water_contact_angle",
+        "value": 89.6,
+        "unit": "°",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel below VPTT",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC-PNA-hydrogel",
+        "process": "PC-PNA-hydrogel-polymerization",
+        "protocol": "TP-turbidity-UVvis",
+        "property": "water_contact_angle",
+        "value": 57.7,
+        "unit": "°",
+        "value_type": "numerical",
+        "measurement_scope": "PNA hydrogel upon VPTT",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "SM-AA",
+        "process": "PC-Fe-ion-immersion",
+        "protocol": "TP-DFT-binding-energy",
+        "property": "binding_energy",
+        "value": -5.86,
+        "unit": "eV",
+        "value_type": "numerical",
+        "measurement_scope": "Fe2+–C3H4O2 (acrylic acid) complex, DFT",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "SM-AA",
+        "process": "PC-Fe-ion-immersion",
+        "protocol": "TP-DFT-binding-energy",
+        "property": "binding_energy",
+        "value": -9.44,
+        "unit": "eV",
+        "value_type": "numerical",
+        "measurement_scope": "Fe3+–C3H4O2 (acrylic acid) complex, DFT",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-CV-three-electrode",
+        "property": "seebeck_coefficient",
+        "value": 1.12,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "0.01 M Fe2+/3+ aqueous solution without PAA additive (baseline)",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-CV-three-electrode",
+        "property": "seebeck_coefficient",
+        "value": 1.51,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "0.01 M Fe2+/3+ aqueous solution with 0.6 mol% PAA additive",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-turbidity-UVvis",
+        "property": "volume_phase_transition_temperature",
+        "value": 30,
+        "unit": "°C",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell (VPTT decreases from 56 °C for hydrogel to ~30 °C)",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-022",
+        "conditions": {
+          "value_qualifier": "~"
+        }
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "thermopower",
+        "value": 2.05,
+        "unit": "V",
+        "value_type": "numerical",
+        "measurement_scope": "single PNA i-TE cell at 54 °C",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-023",
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "seebeck_coefficient",
+        "value": 15.6,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell with 50 wt% solid content below Tc",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "seebeck_coefficient",
+        "value": 40.9,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell with 50 wt% solid content above Tc",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "seebeck_coefficient",
+        "value": -5.18,
+        "unit": "mV K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "control: PNA/[Fe(CN)6]4-/3- i-TE cell",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "current_density",
+        "value": 102.9,
+        "unit": "A m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 30 K",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "power_density",
+        "value": 12.6,
+        "unit": "W m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 30 K",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "normalized_power_density",
+        "value": 14.0,
+        "unit": "mW m^-2 K^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 30 K",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "current_density",
+        "value": 148.7,
+        "unit": "A m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 50 K",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "power_density",
+        "value": 75.8,
+        "unit": "W m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 50 K",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-031"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "normalized_power_density",
+        "value": 30.3,
+        "unit": "mW m^-2 K^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at temperature difference of 50 K",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-032"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-conductivity",
+        "property": "ionic_conductivity",
+        "value_range": "1.45-2.58 S m^-1",
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell in temperature range of 10–50 °C",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-033"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-thermal-conductivity",
+        "property": "thermal_conductivity",
+        "value": 0.47,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at 25 °C",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-034"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-thermal-conductivity",
+        "property": "thermal_conductivity",
+        "value": 0.35,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at 55 °C",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-035"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "power_factor",
+        "value": 1500.0,
+        "unit": "μW m^-1 K^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at 45 °C",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-AUTO-036"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "figure_of_merit_ZT",
+        "value": 1.33,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell at 45 °C",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-AUTO-037"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "output_voltage",
+        "value": 0.2,
+        "unit": "V",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell thermally charged at temperature difference of 10 K",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "PR-AUTO-038"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "current_density",
+        "value": 3.87,
+        "unit": "A m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell during discharge at temperature difference of 10 K",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "PR-AUTO-039"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "power_density",
+        "value": 2.0,
+        "unit": "W m^-2",
+        "value_type": "numerical",
+        "measurement_scope": "PNA i-TE cell during discharge at temperature difference of 10 K",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "id": "PR-AUTO-040"
+      },
+      {
+        "material": "MC-PNA-iTE-cell",
+        "process": "PC-iTE-cell-assembly",
+        "protocol": "TP-voltage-current",
+        "property": "thermopower",
+        "value": 1.8,
+        "unit": "V",
+        "value_type": "numerical",
+        "measurement_scope": "assembled PNA i-TE wristband at temperature difference of about 40 K",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "id": "PR-AUTO-041",
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-VPT-ion-entropy",
+        "name": "VPT-generated ion entropy difference enhances redox efficiency and ionic thermodiffusion",
+        "driver": "volume phase transition (VPT) of the PNA i-TE cell generating a substantial ion entropy difference",
+        "response_property": "thermopower (Seebeck coefficient); redox reaction efficiency and ionic thermodiffusion rate",
+        "direction": "increase",
+        "material_family": "UCST-type supramolecular hydrogel ionic thermoelectric cells (PNA/Fe3+/2+)",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "The volume phase transition (VPT) of PNA i-TE cell can generate a substantial ion entropy difference, thereby enhancing both the redox reaction efficiency and ionic thermodiffusion rate.",
+        "scope_features": "PNA supramolecular hydrogel i-TE cells exhibiting UCST-type volume phase transition; enhancement observed on heating beyond the critical temperature Tc",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-Hbond-weakening-carboxyl-dissociation",
+        "name": "Heating weakens inter/intramolecular hydrogen bonding and dissociates carboxyl dimers, releasing free carboxyl groups",
+        "driver": "temperature increase to VPTT weakening inter-/intramolecular hydrogen bonding of PNASC chains followed by dissociation of PAA carboxyl dimers",
+        "response_property": "ion entropy difference / thermopower",
+        "direction": "increase",
+        "material_family": "PNA supramolecular hydrogels (PNASC-co-PAA)",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "When the temperature increases to VPTT, the inter-/intramolecular hydrogen bonding among polymer chains weakens initially, followed by the dissociation of carboxyl dimers. ... During the phase transition process, a significant release of free carboxyl groups occurs, accelerating H+ and Li+ movement while simultaneously inhibiting anion movement. This dual effect results in an ion entropy difference, which plays a crucial role in the generation of a substantial thermopower.",
+        "scope_features": "PNA supramolecular hydrogel UCST-type phase transition; sequence of hydrogen-bond changes determined from temperature-dependent FTIR/2Dcos analysis",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-carboxyl-Fe3-coordination-thermopower",
+        "name": "Stronger carboxyl–Fe3+ coordination than Fe2+ enlarges redox-couple entropy difference and boosts thermopower",
+        "driver": "coordination of free carboxyl groups of PAA with Fe3+ (stronger than with Fe2+) increasing with temperature",
+        "response_property": "thermopower (Seebeck coefficient) / redox efficiency",
+        "direction": "increase",
+        "material_family": "PNA/Fe3+/2+ ionic thermoelectric hydrogel cells incorporating carboxyl-bearing polymer",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "After the VPT of PNA i-TE cells, the coordination ability between carboxyl groups and Fe³⁺ increases with temperature, which enlarges the entropy difference of the redox couple (Fe³⁺/Fe²⁺), thereby significantly improving the redox efficiency.",
+        "scope_features": "PNA i-TE cells with Fe3+/2+ redox couple; control with [Fe(CN)6]4-/3- showing no sharp thermopower increase used as validation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-below-above-Tc-Seebeck-origin",
+        "name": "Below Tc thermopower from ion thermodiffusion; above Tc combined thermodiffusion and ion coordination",
+        "driver": "exceeding critical temperature Tc enabling combined ion thermodiffusion and ion coordination entropy contributions",
+        "response_property": "Seebeck coefficient (S_e) / thermopower",
+        "direction": "increase",
+        "material_family": "PNA i-TE hydrogel cells (Fe3+/2+ redox couple)",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "Below the Tc, the S_e (S_e = 15.6 mV K⁻¹) is primarily attributed to the ion entropy difference resulting from ion thermodiffusion. Upon exceeding Tc, the S_e (S_e = 40.9 mV K⁻¹) originates from the combined effects of ion entropy differences, which are attributed to both ion thermodiffusion and ion coordination.",
+        "scope_features": "Applicable across the critical temperature Tc of the PNA i-TE cell; ion thermodiffusion-only dominance below Tc versus combined coordination contribution above Tc",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-ionic-crosslink-VPTT-lowering",
+        "name": "Ionic coordination synergy with hydrogen bonding weakens polymer hydrogen bonding and lowers VPTT of i-TE cell",
+        "driver": "synergy of ionic coordination and hydrogen bonding within the PNA i-TE cell",
+        "response_property": "volume phase transition temperature (VPTT)",
+        "direction": "decrease",
+        "material_family": "PNA i-TE cells versus PNA hydrogels",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "This is mainly because the PNA i-TE cell is constructed by the synergy of ionic coordination and hydrogen bonding; thus, the inter/intramolecular hydrogen bonding among polymer chains is weakened compared to PNA hydrogels, which is manifested as the decrease of VPTT.",
+        "scope_features": "Comparison of VPTT between PNA hydrogel and Fe3+/2+-loaded PNA i-TE cell",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-hydrogen-bond-ion-transport-channel",
+        "name": "Supramolecular hydrogen-bonding network provides ion transport channels enabling efficient ionic thermodiffusion",
+        "driver": "abundant hydrogen bonding in the supramolecular PNA network providing ion transport channels",
+        "response_property": "ionic conductivity / ionic thermodiffusion",
+        "direction": "increase",
+        "material_family": "supramolecular PNA/Fe3+/2+ hydrogels and i-TE cells",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "The abundant hydrogen bonding of PNA/Fe^3+/2+ i-TE cell can facilitate the transport of ions, giving rise to high-efficiency ionic thermodiffusion under a temperature gradient.",
+        "scope_features": "PNA supramolecular hydrogel network; noted that ionic crosslinking narrows ion channels in the i-TE cell relative to the hydrogel",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-ionic-crosslink-conductivity-drop",
+        "name": "Fe3+/2+ ionic crosslinking tightens network and lowers ionic conductivity",
+        "driver": "coordination of Fe3+/2+ ionic crosslinkers with the PNA hydrogel network inducing self-strengthening and narrower ion channels",
+        "response_property": "ionic conductivity",
+        "direction": "decrease",
+        "material_family": "PNA i-TE cells relative to PNA hydrogels",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "With Fe^3+/2+ serving as ionic crosslinker, the coordination of Fe^3+/2+ ions with PNA hydrogel induces the self-strengthening of the hydrogel network. This results in the ion channel of PNA i-TE cell being narrower than that of the PNA hydrogel, which is reflected by a decrease in ionic conductivity.",
+        "scope_features": "Comparison of ionic conductivity between PNA hydrogel and Fe3+/2+-loaded PNA i-TE cell",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      },
+      {
+        "id": "ME-low-thermal-conductivity-temperature-gradient",
+        "name": "Low thermal conductivity sustains large temperature gradient for efficient thermoelectric conversion",
+        "driver": "low thermal conductivity of the PNA i-TE cell",
+        "response_property": "thermoelectric conversion efficiency (temperature gradient maintenance)",
+        "direction": "increase",
+        "material_family": "PNA i-TE cells",
+        "mechanism_category": "empirical_mechanism",
+        "causal_statement": "The low thermal conductivity of the PNA i-TE cell enables the creation of a large temperature gradient for efficient thermoelectric conversion.",
+        "scope_features": "PNA i-TE cell upon VPTT; thermal conductivity decreasing with temperature",
+        "evidence_refs": [
+          "EV-000072"
+        ]
+      }
+    ]
+  }
+}

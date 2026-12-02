@@ -1,0 +1,100 @@
+{
+  "paper_id": "B008_P086",
+  "status": "round1_remediated_candidate_pending_human_expert_approval",
+  "scientifically_verified": false,
+  "knowledge_base_approved": false,
+  "source_candidate_dir": "03_AI抽取候选/Batch008_Official_v01/B008_P086",
+  "official_review_items": [],
+  "original_review_snapshot": {
+    "status": "candidate_scientific_review_required",
+    "model_reported_issues": [
+      {
+        "stage": "properties",
+        "issue": {
+          "type": "figure_only_values_not_extracted",
+          "locations": [
+            "Figure 1a",
+            "Figure 1b",
+            "Figure 1c",
+            "Figure 1d",
+            "Figure 4",
+            "Figure 6b inset",
+            "Figure 7"
+          ],
+          "description": "Numerical values for MIDOMA static contact angles, MIDOMA dry layer thickness, PMMA-grafted contact angles/thicknesses, RMS roughness per sample, POEGMA thickness vs time, POEGMA static contact angles on Si and PE, and per-substrate BSA relative intensities are displayed graphically. Per text-only extraction rules these are not read from the graphics; only values stated in prose, table cells or table notes were extracted."
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "type": "missing_supporting_information",
+          "description": "Tables S1, S2, S3 (contact angle and dry layer thickness raw data) and Figures S1, S2, S3, S5, S6 referenced in the text were not supplied; values therein are not extracted."
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "type": "derived_value",
+          "record": "PR_PMMA_THICKNESS_D40",
+          "description": "PMMA–D40 thickness of 33 nm is derived from the text statement that PMMA–D40 is 17 nm thicker than PMMA–D30 at 16 nm; flagged as derived, not a directly quoted number."
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "type": "inferred_attribution",
+          "record": "PR_BSA_RELATIVE_INTENSITY_POEGMA_D10",
+          "description": "Endpoint attributions (D10 ≈ 15%, D20 ≈ 7.5%) are inferred from the phrase 'from POEGMA–D10 to POEGMA–D20 ... from 15 to 7.5%'."
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "type": "nominal_feed_not_composition",
+          "description": "Dxx material IDs denote molar feed percentages of DOMA; actual copolymer composition by 1H NMR is in Figure S2 (not supplied) and is not recorded here."
+        }
+      }
+    ],
+    "separated_annotations": {},
+    "text_table_layout_findings": [],
+    "knowledge_base_approved": false
+  },
+  "cleanup_stats": {
+    "pr_quarantined": 3
+  },
+  "quarantined_count": 4,
+  "audit_actions": [
+    {
+      "action": "ROUND1_SCIENTIFIC_REMEDIATION",
+      "patch_count": 1,
+      "patches": [
+        {
+          "paper_id": "B008_P086",
+          "action": "QUARANTINE_PR (ARITHMETICALLY_DERIVED_THICKNESS_16_PLUS_17)",
+          "entity_type": "PropertyRecord",
+          "entity_id": "PR_PMMA_THICKNESS_D40",
+          "field": "PropertyRecord",
+          "old_value": {
+            "id": "PR_PMMA_THICKNESS_D40",
+            "material": "MC_MIDOMA_D40",
+            "process": "PC_PMMA_grafting",
+            "protocol": "TP_ellipsometry",
+            "property": "dry_layer_thickness",
+            "value": 33,
+            "unit": "nm",
+            "value_type": "numerical",
+            "derived_from": "PMMA–D40 layer is 17 nm thicker than PMMA–D30 at 16 nm",
+            "review_issue": "Value 33 nm is arithmetically derived (16 + 17 nm), not stated as a direct number in the text. Provenance: derived from author-reported relative differences.",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          "new_value": "QUARANTINED_IN_quarantine.json",
+          "source_loc": "Results and Discussion — Polymer Grafting by ATRP",
+          "source_excerpt": "the PMMA–D30 layer is only 10 nm thicker than PMMA–D20, at 16 nm, while the PMMA–D40 layer is 17 nm thicker than that of PMMA–D30",
+          "rationale": "Text reports relative thickness increase (+17 nm over 16 nm PMMA-D30); 33 nm is an unprinted arithmetic sum."
+        }
+      ]
+    }
+  ]
+}

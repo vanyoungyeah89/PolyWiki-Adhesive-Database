@@ -1,0 +1,968 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MXene-Ti3C2Tx",
+        "name": "Ti3C2Tx MXene nanosheets",
+        "material_type": "inorganic_2d_carbide",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "Cu-MOF-HKUST-1",
+        "name": "Copper-based metal-organic framework (HKUST-1) nanocrystals",
+        "material_type": "metal_organic_framework",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MXene@Cu-MOF-heterostructure",
+        "name": "MXene@Cu-MOF heterostructure (Cu-MOF grown in situ on MXene)",
+        "material_type": "heterostructure_composite",
+        "components": [
+          {
+            "ref": "MXene-Ti3C2Tx",
+            "role": "2D skeleton",
+            "amount": null,
+            "unit": null,
+            "basis": "nanosheet mass"
+          },
+          {
+            "ref": "Cu-MOF-HKUST-1",
+            "role": "in situ grown nanocrystal backpack",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "GelMA-hydrogel",
+        "name": "Gelatin methacryloyl (GelMA) hydrogel",
+        "material_type": "photocrosslinked_hydrogel",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MXene@Cu-MOF-GelMA-hydrogel",
+        "name": "MXene@Cu-MOF/GelMA composite hydrogel",
+        "material_type": "photocrosslinked_hydrogel_composite",
+        "components": [
+          {
+            "ref": "GelMA-hydrogel",
+            "role": "matrix",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "MXene@Cu-MOF-heterostructure",
+            "role": "active filler",
+            "amount": 1,
+            "unit": "mg/mL",
+            "basis": "final heterostructure concentration"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MXene-GelMA-hydrogel",
+        "name": "MXene/GelMA hydrogel (control)",
+        "material_type": "photocrosslinked_hydrogel_composite",
+        "components": [
+          {
+            "ref": "GelMA-hydrogel",
+            "role": "matrix",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          },
+          {
+            "ref": "MXene-Ti3C2Tx",
+            "role": "active filler",
+            "amount": null,
+            "unit": null,
+            "basis": null
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "synthesis-MXene-MILD-etch",
+        "name": "Synthesis of Ti3C2Tx MXene by MILD LiF/HCl etching",
+        "process_stage": "synthesis",
+        "description": "Selective etching of Al from Ti3AlC2 in LiF/HCl, washing, sonication delamination and centrifugation.",
+        "operations": [
+          "dissolve LiF in 9 M HCl in Teflon beaker under magnetic stirring in ice bath",
+          "add Ti3AlC2 powder slowly over 10 min",
+          "stir at 35 °C for 24 h",
+          "wash with DI water by centrifugation 3500 rpm 5 min per cycle until supernatant pH ~6",
+          "resuspend sediment in DI water and sonicate 1 h in ice bath under nitrogen",
+          "collect delaminated suspension by centrifugation 8000 rpm 30 min"
+        ],
+        "products": [
+          {
+            "ref": "MXene-Ti3C2Tx"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007",
+          "EV-000066"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "synthesis-MXene@Cu-MOF-in-situ",
+        "name": "In situ liquid-phase growth of Cu-MOF on MXene",
+        "process_stage": "synthesis",
+        "description": "Cu2+ adsorbed onto MXene terminations, then H3BTC added dropwise; reaction at room temperature 12 h.",
+        "inputs": [
+          {
+            "ref": "MXene-Ti3C2Tx",
+            "amount": 20,
+            "unit": "mL",
+            "basis": "1 mg/mL dispersion"
+          }
+        ],
+        "operations": [
+          "sonicate MXene dispersion 15 min",
+          "add Cu(NO3)2·3H2O and stir 1 h to adsorb Cu2+",
+          "dissolve H3BTC in 20 mL ethanol/water (1:1, v/v) and add dropwise under vigorous stirring",
+          "react at room temperature for 12 h",
+          "collect by centrifugation 8000 rpm 10 min",
+          "wash three times with ethanol and water",
+          "re-disperse in water"
+        ],
+        "products": [
+          {
+            "ref": "MXene@Cu-MOF-heterostructure"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008",
+          "EV-000068"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "name": "Photo-crosslinking fabrication of MXene@Cu-MOF/GelMA hydrogels",
+        "process_stage": "processing",
+        "description": "Precursor solution cast into molds and photo-crosslinked under 365 nm UV.",
+        "inputs": [
+          {
+            "ref": "MXene@Cu-MOF-heterostructure",
+            "amount": 1,
+            "unit": "mg/mL",
+            "basis": "final concentration"
+          }
+        ],
+        "operations": [
+          "dissolve GelMA and LAP in PBS at 37 °C",
+          "add MXene@Cu-MOF and vortex to homogeneity",
+          "cast into cylindrical molds (mechanical tests) or custom ring molds (tracheal rings)",
+          "photo-crosslink under 365 nm UV at 10 mW/cm^2 for 10 min"
+        ],
+        "products": [
+          {
+            "ref": "MXene@Cu-MOF-GelMA-hydrogel",
+            "form": "cylindrical and ring-shaped hydrogels"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "post-treatment-TET-in-vitro-maturation",
+        "name": "In vitro chondrogenic maturation and ring-to-tube assembly of TET constructs",
+        "process_stage": "post-treatment",
+        "description": "Cartilaginous rings cultured up to 4 weeks in chondrogenic medium, then stacked alternately with ring-shaped scaffolds onto a silicone tube.",
+        "operations": [
+          "culture rings up to 4 weeks in chondrogenic medium",
+          "stack in vitro engineered cartilaginous rings and ring-shaped MXene@Cu-MOF/GelMA scaffolds alternately onto a silicone tube"
+        ],
+        "products": [
+          {
+            "ref": "MXene@Cu-MOF-GelMA-hydrogel",
+            "form": "ring-to-tube TET construct"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "post-treatment-NIR-irradiation",
+        "name": "NIR (808 nm) photothermal irradiation",
+        "process_stage": "post-treatment",
+        "description": "Intermittent 808 nm NIR exposure used for photothermal heating and on-demand Cu2+ release; in vivo delivered percutaneously at ~1.5 W/cm^2, 10 min per session.",
+        "operations": [
+          "irradiate with 808 nm NIR laser at 1.0–1.5 W/cm^2 for 10 min, on/off intermittent schedule"
+        ],
+        "evidence_refs": [
+          "EV-000011",
+          "EV-000067"
+        ],
+        "stage": "post-treatment"
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "protocol-SEM-EDS",
+        "name": "Scanning electron microscopy with EDS elemental mapping",
+        "test_type": "electron_microscopy_elemental_analysis",
+        "instrument": "FEI Quanta 250 SEM; EDS coupled to SEM",
+        "specimen": "Cu-MOF, MXene, MXene@Cu-MOF powders",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "protocol-TEM-EDS",
+        "name": "Transmission electron microscopy with EDS",
+        "test_type": "electron_microscopy",
+        "instrument": "JEOL JEM-2100F TEM; EDS coupled to TEM",
+        "specimen": "Cu-MOF, MXene, MXene@Cu-MOF",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "protocol-XRD",
+        "name": "X-ray diffraction",
+        "test_type": "xrd",
+        "instrument": "Bruker D8 Advance, Cu Kα",
+        "specimen": "GelMA, Cu-MOF, MXene, MXene@Cu-MOF/GelMA",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "protocol-FTIR",
+        "name": "Fourier transform infrared spectroscopy",
+        "test_type": "ftir",
+        "instrument": "Nicolet iS 50 (Thermo Fisher Scientific, USA)",
+        "specimen": "Cu-MOF, MXene, MXene@Cu-MOF",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "protocol-XPS",
+        "name": "X-ray photoelectron spectroscopy",
+        "test_type": "xps",
+        "instrument": "Thermo Scientific Kα+",
+        "specimen": "Cu-MOF and MXene",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "protocol-DLS-zeta",
+        "name": "Dynamic light scattering and zeta-potential measurement",
+        "test_type": "dls_zeta_potential",
+        "instrument": "Zetasizer Nano ZS (Malvern Panalytical)",
+        "specimen": "Cu-MOF, MXene, MXene@Cu-MOF dispersions",
+        "acquisition_conditions": {
+          "replicates": 3
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "protocol-AFM",
+        "name": "Atomic force microscopy",
+        "test_type": "afm",
+        "instrument": "Bruker, USA",
+        "specimen": "Cu-MOF, MXene, MXene@Cu-MOF",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "protocol-photothermal-808nm",
+        "name": "Photothermal heating measurement under 808 nm NIR",
+        "test_type": "photothermal_measurement",
+        "instrument": "808 nm NIR laser; thermocouple and/or infrared thermal camera",
+        "specimen": "MXene@Cu-MOF dispersions (1.0 mg/mL) and GelMA / MXene@Cu-MOF/GelMA hydrogels normalized to 1.0 mg/mL nanosheets; PBS control",
+        "acquisition_conditions": {
+          "wavelength_nm": 808,
+          "power_density_range_W_cm2": "0.5–1.5",
+          "concentration_range_mg_mL": "0.5–1.5",
+          "cycling": "10 min on, 10 min off, up to 10 cycles"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "protocol-ICP-MS-Cu-release",
+        "name": "Cu2+ release quantification by ICP-MS",
+        "test_type": "icp_ms",
+        "instrument": "ICP-MS with calibration standards",
+        "specimen": "MXene@Cu-MOF dispersion or GelMA hydrogel supernatants",
+        "acquisition_conditions": {
+          "temperature_C": "37 and 45",
+          "pH_range": "5.0–7.8",
+          "NIR": "808 nm, 1.0 W/cm^2, 10 min intermittent"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "protocol-radical-scavenging-ABTS-DPPH",
+        "name": "Cell-free ABTS and DPPH radical scavenging assay",
+        "test_type": "spectrophotometric_radical_scavenging",
+        "instrument": "UV-vis spectrophotometer",
+        "specimen": "MXene@Cu-MOF at 0–1.0 mg/mL",
+        "acquisition_conditions": {
+          "incubation_dark_min": 30,
+          "wavelength_nm_ABTS": 734,
+          "wavelength_nm_DPPH": 517
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "protocol-cellular-ROS-DCFH-DA",
+        "name": "Intracellular ROS measurement by DCFH-DA",
+        "test_type": "fluorescence_ros_assay",
+        "instrument": "fluorescence microscopy and flow cytometry",
+        "specimen": "RAW264.7 macrophages challenged with H2O2 or LPS, treated with hydrogel extracts",
+        "acquisition_conditions": {
+          "extraction": "hydrogels in complete medium at surface area/volume ~3 cm^2/mL, 37 °C, 24 h"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "protocol-antibacterial-plate-LiveDead",
+        "name": "In vitro antibacterial assay with plate counting, Live/Dead staining and SEM",
+        "test_type": "antibacterial_assay",
+        "specimen": "E. coli and S. aureus suspensions; PBS, GelMA, MXene@Cu-MOF, MXene@Cu-MOF/GelMA groups",
+        "acquisition_conditions": {
+          "NIR": "808 nm, 1.0 W/cm^2, 10 min",
+          "incubation_h": 24,
+          "incubation_temp_C": 37
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "protocol-CCK8-LiveDead-chondrocytes",
+        "name": "Chondrocyte cytocompatibility assessment (CCK-8, Live/Dead, F-actin/DAPI)",
+        "test_type": "cell_viability_assay",
+        "instrument": "CCK-8 (Sigma, USA); Calcein-AM/PI; DAPI",
+        "specimen": "primary chondrocytes on GelMA, MXene/GelMA, MXene@Cu-MOF/GelMA hydrogels",
+        "acquisition_conditions": {
+          "timepoints_days": [
+            1,
+            4,
+            7
+          ]
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "protocol-angiogenesis-EdU-scratch-tube",
+        "name": "In vitro HUVEC angiogenesis assays (EdU, scratch migration, tube formation) under NIR",
+        "test_type": "angiogenesis_assay",
+        "specimen": "HUVECs; Blank (PBS), GelMA, MXene@Cu-MOF, MXene@Cu-MOF/GelMA extracts",
+        "acquisition_conditions": {
+          "NIR": "808 nm, 1.5 W/cm^2, single 10 min exposure unless otherwise indicated",
+          "quantification": "ImageJ; Angiogenesis Analyzer; >=5 random fields per well"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "protocol-RT-qPCR",
+        "name": "RT-qPCR gene expression analysis",
+        "test_type": "rt_qpcr",
+        "instrument": "real-time PCR instrument with SYBR Green chemistry",
+        "specimen": "HUVEC total RNA (VEGF, eNOS, HIF-1α, FGF2); tracheal tissue (Aggrecan, Col-II)",
+        "acquisition_conditions": {
+          "cycles": 40,
+          "conditions": "95°C 10 min; 40 cycles of 95°C 15 s, 60°C 60 s",
+          "normalization": "GAPDH; 2^-ΔΔCt"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "protocol-GAG-DMMB",
+        "name": "GAG content quantification by DMMB assay",
+        "test_type": "colorimetric_assay",
+        "specimen": "regenerated TET and native rabbit trachea",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "protocol-Col-II-ELISA",
+        "name": "Col-II content quantification by ELISA",
+        "test_type": "elisa",
+        "instrument": "R&D Systems, Minneapolis, MN, USA",
+        "specimen": "regenerated TET and native rabbit trachea",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "protocol-compressive-modulus",
+        "name": "Compressive Young's modulus measurement",
+        "test_type": "compression_test",
+        "specimen": "cylindrical samples of regenerated TET and native rabbit trachea",
+        "acquisition_conditions": {
+          "strain_rate": "fixed strain rate"
+        },
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "protocol-rabbit-orthotopic-implantation",
+        "name": "Orthotopic extensive tracheal defect repair in rabbits",
+        "test_type": "in_vivo_implantation",
+        "specimen": "New Zealand White rabbits; EXP (n=10) MXene@Cu-MOF/GelMA TET vs CON (n=10) pure GelMA TET",
+        "acquisition_conditions": {
+          "follow_up_weeks": 8,
+          "NIR": "percutaneous 808 nm, ~1.5 W/cm^2, 10 min per session, as-needed",
+          "graft_surface_temperature_C": "~45–50"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "protocol-subcutaneous-nude-mouse",
+        "name": "Subcutaneous implantation of TET constructs in nude mice",
+        "test_type": "in_vivo_implantation",
+        "specimen": "nude mice, dorsal pockets, sterilized constructs",
+        "acquisition_conditions": {
+          "duration_weeks": 4
+        },
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "protocol-RNA-seq",
+        "name": "Bulk RNA-seq and bioinformatic analysis",
+        "test_type": "rna_sequencing",
+        "specimen": "repaired tracheal tissues (CON vs EXP) at 2 weeks",
+        "acquisition_conditions": {
+          "DEG_cutoff": "adjusted p < 0.05; |log2FC| >= 1"
+        },
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "protocol-ICP-MS-Cu-biodistribution",
+        "name": "Cu biodistribution in serum and organs by ICP-MS",
+        "test_type": "icp_ms",
+        "specimen": "serum and heart, liver, spleen, lung, kidney digests; n=3 per group per timepoint",
+        "acquisition_conditions": {
+          "timepoints_weeks": [
+            1,
+            4
+          ],
+          "digestion": "concentrated HNO3 at 60–70 °C",
+          "serum_dilution": "1% v/v HNO3"
+        },
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "elemental_composition_C_wt_percent",
+        "value": 40.43,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "Cu-MOF-HKUST-1",
+        "process": null,
+        "protocol": "protocol-SEM-EDS",
+        "specimen_note": "Cu-MOF bulk EDS composition, normalized",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "elemental_composition_N_wt_percent",
+        "value": 5.89,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "Cu-MOF-HKUST-1",
+        "process": null,
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "elemental_composition_O_wt_percent",
+        "value": 26.93,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "Cu-MOF-HKUST-1",
+        "process": null,
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "elemental_composition_Cu_wt_percent",
+        "value": 26.74,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "Cu-MOF-HKUST-1",
+        "process": null,
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "elemental_composition_Ti_wt_percent",
+        "value": 71.08,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene-Ti3C2Tx",
+        "process": "synthesis-MXene-MILD-etch",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "elemental_composition_C_wt_percent",
+        "value": 11.89,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene-Ti3C2Tx",
+        "process": "synthesis-MXene-MILD-etch",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "elemental_composition_O_wt_percent",
+        "value": 9.5,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene-Ti3C2Tx",
+        "process": "synthesis-MXene-MILD-etch",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "elemental_composition_F_wt_percent",
+        "value": 7.52,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene-Ti3C2Tx",
+        "process": "synthesis-MXene-MILD-etch",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "property": "elemental_composition_Ti_wt_percent",
+        "value": 49.76,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "elemental_composition_Cu_wt_percent",
+        "value": 8.02,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "elemental_composition_C_wt_percent",
+        "value": 20.45,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "elemental_composition_O_wt_percent",
+        "value": 14.73,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "elemental_composition_N_wt_percent",
+        "value": 1.77,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "elemental_composition_F_wt_percent",
+        "value": 5.27,
+        "unit": "wt.%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": "synthesis-MXene@Cu-MOF-in-situ",
+        "protocol": "protocol-SEM-EDS",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "hydrodynamic_size_range",
+        "value_range": "40–100 nm",
+        "unit": "nm",
+        "value_type": "range",
+        "material": "Cu-MOF-HKUST-1",
+        "process": null,
+        "protocol": "protocol-DLS-zeta",
+        "specimen_note": "standalone Cu-MOF dispersion, unimodal distribution",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "photothermal_conversion_efficiency",
+        "value": 30.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-heterostructure",
+        "process": null,
+        "protocol": "protocol-photothermal-808nm",
+        "specimen_note": "aqueous dispersion, 808 nm, 1.5 W/cm^2, energy-balance analysis",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-016",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "property": "photothermal_conversion_efficiency",
+        "value": 29.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-photothermal-808nm",
+        "specimen_note": "hydrogel normalized to 1.0 mg/mL nanosheets, 808 nm, 1.5 W/cm^2",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-017",
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 1.85,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "24 h",
+        "conditions": {
+          "value_qualifier": "approximately"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 3.82,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "24 h",
+        "conditions": {
+          "value_qualifier": "∼"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 2.83,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "72 h",
+        "conditions": {
+          "value_qualifier": "∼"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 4.93,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "72 h",
+        "conditions": {
+          "value_qualifier": "∼"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 4.78,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "24 h",
+        "conditions": {
+          "value_qualifier": "approximately"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "property": "cumulative_Cu2+_release",
+        "value": 2.22,
+        "unit": "µg/mL",
+        "value_type": "numerical",
+        "qualifier": "approximately (∼)",
+        "time": "24 h",
+        "conditions": {
+          "value_qualifier": "∼"
+        },
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-ICP-MS-Cu-release",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "property": "cell_viability",
+        "value": ">95",
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "greater than",
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "fabrication-MXene@Cu-MOF-GelMA-UV",
+        "protocol": "protocol-CCK8-LiveDead-chondrocytes",
+        "specimen_note": "primary chondrocytes, all groups including Blank, GelMA, MXene@Cu-MOF, MXene@Cu-MOF/GelMA",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "property": "serum_Cu_concentration",
+        "value_range": "8–10 µg/mL",
+        "unit": "µg/mL",
+        "value_type": "range",
+        "qualifier": "approximately",
+        "time": "1 and 4 weeks post-surgery",
+        "material": "MXene@Cu-MOF-GelMA-hydrogel",
+        "process": "post-treatment-TET-in-vitro-maturation",
+        "protocol": "protocol-ICP-MS-Cu-biodistribution",
+        "specimen_note": "rabbit serum, EXP vs CON comparable",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-025"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "mechanism-MXene-ROS-scavenging",
+        "driver": "redox-active Ti3C2Tx MXene surface (electron-rich basal planes and oxygen-containing terminations) supporting electron or proton transfer to radical species",
+        "response_property": "radical scavenging / oxidative stress level",
+        "direction": "up",
+        "material_family": "MXene-based heterostructure hydrogels (Ti3C2Tx, MXene@Cu-MOF, MXene@Cu-MOF/GelMA)",
+        "scope_features": "cell-free ABTS/DPPH/superoxide/hydroxyl assays and intracellular ROS in H2O2- and LPS-challenged macrophages; activity scales with heterostructure concentration; GelMA alone redox-inert under tested conditions",
+        "mechanism_category": "author interpretation",
+        "description": "The authors attribute the broad radical-scavenging response primarily to the redox-active Ti3C2Tx surface, with Cu-MOF nanocrystals acting as nanoscale spacers that limit MXene restacking and preserve accessible reactive surface area, and GelMA encapsulation preserving activity by limiting secondary aggregation.",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "mechanism-ROS-suppression-M2-polarization",
+        "driver": "lowering of oxidative tone by MXene backbone ROS quenching (redox-sensitive inflammatory pathway and iNOS-NO axis suppression)",
+        "response_property": "macrophage polarization (M1 to M2-like) / inflammatory cytokine expression",
+        "direction": "down",
+        "material_family": "MXene/GelMA and MXene@Cu-MOF/GelMA hydrogels",
+        "scope_features": "LPS-prestimulated RAW264.7 macrophages; GelMA itself does not scavenge ROS under tested conditions but provides permissive immobilizing matrix",
+        "mechanism_category": "author interpretation",
+        "description": "The authors interpret the observed M2-like polarization shift as reflecting convergent material-encoded cues: rapid reduction of oxidative tone by the MXene backbone reducing redox-sensitive inflammatory pathway activation, with GelMA providing a permissive, immobilizing environment compatible with M2-favoring cell-matrix interactions.",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "mechanism-NIR-photothermal-Cu-release",
+        "driver": "MXene photothermal heating upon NIR irradiation accelerating thermo/acid-catalyzed MOF framework decomposition",
+        "response_property": "Cu2+ release (cumulative ion liberation) and hydrogel degradation/softening",
+        "direction": "up",
+        "material_family": "MXene@Cu-MOF heterostructure dispersions and MXene@Cu-MOF/GelMA hydrogels",
+        "scope_features": "intermittent 808 nm NIR pulses on top of pH- and time-dependent baseline release; enhancement more pronounced at acidic pH; mechanism involves heat-and-acid cooperative node cleavage",
+        "mechanism_category": "author interpretation",
+        "description": "The authors propose that the MXene skeleton converts light to heat and the interfacial MOF 'backpack' translates that heat into on-demand ionic dosing: short NIR pulses promote partial MOF framework degradation and accelerate Cu2+ liberation; temperature rise from 37 to 45 C shifts the pH-release curves upward, described as Arrhenius-type acceleration of acid-catalyzed node cleavage.",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "mechanism-pH-responsive-Cu-release",
+        "driver": "acid-labile coordination environment of the Cu-MOF (HKUST-type carboxylate) phase",
+        "response_property": "Cu2+ release",
+        "direction": "up",
+        "material_family": "MXene@Cu-MOF/GelMA hydrogels",
+        "scope_features": "mildly acidic pH (infection/inflammation-associated) versus neutral pH; HKUST-type Cu-MOFs less stable in wet/acidic environments; minimal release near neutrality",
+        "mechanism_category": "author interpretation",
+        "description": "The authors attribute the pH-responsive release behavior to the partially acid-labile coordination environment of the Cu-MOF phase, giving an S-shaped dependence of cumulative release on pH with accelerated release at acidic pH relative to pH 7.4.",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "mechanism-Cu-photothermal-antibacterial",
+        "driver": "co-localized photothermal heating by MXene skeleton plus Cu2+ release at bacteria-material interface",
+        "response_property": "antibacterial activity (bacterial viability / envelope integrity)",
+        "direction": "up",
+        "material_family": "MXene@Cu-MOF and MXene@Cu-MOF/GelMA under NIR",
+        "scope_features": "E. coli and S. aureus; planktonic and colonial assays with 24 h incubation; NIR 808 nm, 1.0 W/cm2, 10 min; Cu-based membrane disruption and redox chemistry; relevance to biofilm contexts",
+        "mechanism_category": "author interpretation",
+        "description": "The authors interpret the observed antibacterial efficacy as the pH-responsive MOF releasing Cu2+ that mediates chemical killing while the 2D MXene scaffold confines bacteria near the composite surface; NIR photothermal heating accelerates MOF breakdown and drives a Cu2+ burst, producing co-localized heat and ions.",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "mechanism-low-dose-Cu-angiogenesis",
+        "driver": "low and sustained Cu2+ level stabilizing hypoxia-related signaling (HIF-1alpha/VEGF/eNOS axis), combined with MXene-mediated low-oxidative-stress microenvironment and GelMA cell-adhesive mesh",
+        "response_property": "angiogenesis (endothelial proliferation, migration, tube formation; VEGF/eNOS/HIF-1alpha/FGF2 expression; microvessel density)",
+        "direction": "up",
+        "material_family": "MXene@Cu-MOF and MXene@Cu-MOF/GelMA under NIR",
+        "scope_features": "HUVEC in vitro assays under NIR; low-dose sustained Cu2+ regime; synergy requires both MXene redox balance and time-programmed Cu-MOF cue; also referenced for in vivo microvessel ingrowth",
+        "mechanism_category": "author interpretation",
+        "description": "The authors attribute the pro-angiogenic phenotype to a low sustained Cu2+ regime reported to stabilize hypoxia-related signaling and enhance VEGF and eNOS pathways, together with the MXene backbone maintaining a low-oxidative-stress microenvironment (removing a known brake on angiogenesis) and the GelMA matrix providing adhesive, hydrated support; the composite outperforming either component is interpreted as true synergy rather than additive behavior.",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "mechanism-environment-control-chondrogenesis",
+        "driver": "early control of oxidative stress and bacterial burden plus time-programmed low-dose Cu2+ revascularization within stabilizing GelMA matrix",
+        "response_property": "cartilage matrix deposition (GAG, Col-II, Aggrecan) and mechanical stiffness",
+        "direction": "up",
+        "material_family": "MXene@Cu-MOF/GelMA constructs versus MXene/GelMA and GelMA",
+        "scope_features": "in vitro chondrogenic maturation and 4-week subcutaneous implantation; proposed as pro-chondrogenic niche permitting vascular ingrowth without excessive copper dosing",
+        "mechanism_category": "author interpretation",
+        "description": "The authors propose that early control of oxidative stress and bacterial burden likely preserves chondrocyte viability and supports matrix synthesis, while the unified heterostructure sustains the balance: MXene maintains a low-oxidative microenvironment, the MOF backpack provides time-programmed Cu2+ supporting revascularization without excessive dosing, and GelMA stabilizes dispersion and presents a hydrated cell-adhesive network favorable for chondrogenesis.",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      }
+    ]
+  }
+}

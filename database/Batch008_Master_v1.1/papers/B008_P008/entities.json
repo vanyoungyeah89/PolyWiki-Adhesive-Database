@@ -1,0 +1,924 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "material_type": "polymer_derivative",
+        "name": "gelatine methacryloyl (GelMA)",
+        "description": "Gelatin derivatized with methacryloyl groups; gel strength 300 g bloom, degree of substitution 60%.",
+        "components": [
+          {
+            "ref": "MC-GELATIN",
+            "role": "backbone"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GELATIN",
+        "material_type": "natural_polymer",
+        "name": "gelatin",
+        "description": "Biopolymer backbone of GelMA; reported only as gelatin source material.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-DMA",
+        "material_type": "monomer",
+        "name": "N,N-dimethylacrylamide (DMA)",
+        "description": "Water-soluble acrylamide monomer used as reactive diluent; 99%, contains 500 ppm monomethyl ether hydroquinone inhibitor that was removed before use.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-MB",
+        "material_type": "small_molecule",
+        "name": "methylene blue (MB+)",
+        "description": "FDA-approved cationic phenothiazine dye used as sacrificial photosensitizer.",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-TEA",
+        "material_type": "small_molecule",
+        "name": "triethanolamine (TEA)",
+        "description": "Co-initiator/reductant used as sacrificial electron/proton donor.",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-PEGDA",
+        "material_type": "oligomer",
+        "name": "polyethylene glycol diacrylate (PEGDA)",
+        "description": "Acrylate-terminated PEG oligomer, Mn = 750 g/mol, tested as alternative hydrogel platform.",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-GELMA-DMA-NETWORK",
+        "material_type": "crosslinked_network",
+        "name": "photocrosslinked GelMA/DMA hydrogel network",
+        "description": "Covalently crosslinked network formed by red-light photopolymerization of GelMA and DMA with MB+/TEA photoinitiating system.",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "network_component"
+          },
+          {
+            "ref": "MC-DMA",
+            "role": "comonomer"
+          },
+          {
+            "ref": "MC-MB",
+            "role": "photoinitiator"
+          },
+          {
+            "ref": "MC-TEA",
+            "role": "co_initiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-PEGDA-NETWORK",
+        "material_type": "crosslinked_network",
+        "name": "photocrosslinked PEGDA hydrogel",
+        "description": "Network formed by red-light photopolymerization of 50% v/v PEGDA with the MB+/TEA system.",
+        "components": [
+          {
+            "ref": "MC-PEGDA",
+            "role": "network_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PHOTOPOLY-RED-625",
+        "stage": "synthesis",
+        "name": "traceless red-light photopolymerization of GelMA with MB+/TEA",
+        "description": "Photoinduced electron transfer polymerization/crosslinking of GelMA and DMA under 625 nm continuous-wave irradiation at ambient conditions; MB+ is photobleached/degraded yielding a colorless hydrogel.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve GelMA in deionized water or buffer at 40-50 °C with continuous stirring"
+          },
+          {
+            "order": 2,
+            "operation": "add MB+, TEA and DMA to formulation"
+          },
+          {
+            "order": 3,
+            "operation": "irradiate at 625 nm continuous wave"
+          }
+        ],
+        "reported_power_density": "0.9–44 mW cm^-2",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-GELMA-DISSOLUTION",
+        "stage": "processing",
+        "name": "GelMA ink preparation by dissolution",
+        "description": "GelMA dissolved in water or buffer at 40-50 °C and stirred until homogeneous; formulations also contain MB+, TEA and DMA.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve 40-200 mg GelMA in 1 mL deionized water or buffer at 40-50 °C"
+          },
+          {
+            "order": 2,
+            "operation": "stir until homogeneous"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-3D-PRINTING",
+        "stage": "processing",
+        "name": "extrusion-based 3D printing with in situ red-light curing",
+        "description": "Inks filled into cartridges, degassed at 37 °C, printed through 200 µm nozzle at controlled print-head temperature with in situ 625 nm curing, followed by 10 min post-curing.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "fill ink into 10 mL cartridge and incubate at 37 °C for 30 min to remove air bubbles"
+          },
+          {
+            "order": 2,
+            "operation": "fit cartridge with 200 µm tapered nozzle; print head at 22 °C (10% GelMA) or 17 °C (4% GelMA)"
+          },
+          {
+            "order": 3,
+            "operation": "extrude at 400-600 mbar, print speed 6 mm s^-1, layer-by-layer with in situ red-light curing"
+          },
+          {
+            "order": 4,
+            "operation": "post-cure 10 min at 625 nm, 44 mW cm^-2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-BIOPRINTING",
+        "stage": "processing",
+        "name": "extrusion-based 3D bioprinting of cell-laden GelMA bioink",
+        "description": "Cell-laden bioinks printed at 4 or 17 °C onto pre-cooled dishes on frozen metallic bed, then cured with red light at 4 °C and washed.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "load bioink into 10cc syringe and place on ice for 15 min"
+          },
+          {
+            "order": 2,
+            "operation": "equip with 25G tapered tip; print head kept at 4 °C (3% GelMA) or 17 °C (4% GelMA)"
+          },
+          {
+            "order": 3,
+            "operation": "print 5-layer grids at 6 mm s^-1 with extrusion pressure 600-700 mbar onto pre-cooled glass Petri dishes on frozen metallic bed"
+          },
+          {
+            "order": 4,
+            "operation": "cure with red light inside 4 °C incubator"
+          },
+          {
+            "order": 5,
+            "operation": "wash with 3 mL DMEM-A/G for 10 min at 4 °C, twice"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-DMA-INHIBITOR-REMOVAL",
+        "stage": "post-treatment",
+        "name": "inhibitor removal from DMA",
+        "description": "Monomethyl ether hydroquinone inhibitor removed by passing DMA through a column of aluminum oxide.",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-PHOTOCURING-4C",
+        "stage": "post-treatment",
+        "name": "photocuring of bioink drops at 4 °C",
+        "description": "50 µL bioink drops cured with red light for 10-15 min at 4 °C or room temperature; followed by washing in long-term studies.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "pipette 50 µL bioink onto 3 cm Petri dish"
+          },
+          {
+            "order": 2,
+            "operation": "cure with red light for 10-15 min at room temperature or 4 °C"
+          },
+          {
+            "order": 3,
+            "operation": "wash with 3 mL DMEM-A/G for 10 min at 4 °C (long-term studies)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-PHOTORHEOLOGY",
+        "name": "in situ photorheology",
+        "description": "Rotational rheometer with parallel plate geometry; LED irradiation during measurement; oscillatory time sweep at constant frequency and strain.",
+        "instrument": "Discovery HR-2 rotational rheometer (TA Instruments Inc., USA)",
+        "geometry": "parallel plate, 12 mm diameter",
+        "sample_volume": "300 µL",
+        "light_source": "Thorlabs LED (625 nm, M625L2) with collimator head at 7 cm from parallel plate",
+        "frequency": "1 Hz",
+        "strain": "0.1%",
+        "frequency_sweep_range": "1 to 100 Hz (viscoelasticity)",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-ABSORPTION-SPECTRA",
+        "name": "UV-vis absorption spectra during MB+ photobleaching",
+        "description": "Spectra recorded every 100 ms for 6 s under 625 nm LED excitation using fiber-coupled spectrometer.",
+        "instrument": "Avantes USB spectrometer (AvaSpec)",
+        "excitation_source": "Thorlabs 4-wavelength LED head (LED4D006)",
+        "sampling": "60 spectra, one every 100 ms up to 6 s total",
+        "cuvette_holder": "CVH100/M with PTC1/M temperature control breadboard, SMA905 fiber adapter",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-INSITU-NMR",
+        "name": "in situ 1H-NMR monomer conversion",
+        "description": "NMR spectra acquired before and after successive light exposures; integrals normalized to residual water peak.",
+        "instrument": "JEOL JNM-ECZ500R 500 MHz spectrometer with broadband Royal probe",
+        "tube": "WILMAD 5 mm high-throughput tubes",
+        "solvent": "D2O",
+        "scans": 16,
+        "relaxation_delay": "5 s",
+        "pulse_angle": "45°",
+        "referencing": "residual solvent peak at 4.65 ppm",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-LIVE-DEAD-IMAGING",
+        "name": "live/dead fluorescence imaging",
+        "description": "FDA/PI staining of cell-laden hydrogels followed by fluorescence microscopy and Fiji-ImageJ quantification.",
+        "staining_solution": "8 µg mL^-1 FDA and 20 µg mL^-1 PI in DMEM with 2% bovine calf serum",
+        "staining_conditions": "5 minutes at room temperature in the dark, then two washes with DMEM + 2% serum",
+        "instrument": "Axio Zoom.V16 fluorescence microscope (ZEISS, Germany)",
+        "analysis_software": "ZEISS ZEN 3.8; Fiji-ImageJ",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-CELL-CULTURE",
+        "name": "NIH-3T3 fibroblast culture",
+        "description": "Cell maintenance and passage procedures for NIH-3T3 fibroblasts.",
+        "cell_line": "NIH-3T3 mouse fibroblast (CRL-1658, ATCC)",
+        "medium": "DMEM high glucose, GlutaMAX, pyruvate (Gibco) with 10% bovine calf serum, 1 IU mL^-1 penicillin, 1 µg mL^-1 streptomycin",
+        "conditions": "37 °C, 5% CO2",
+        "passage": "at 80% confluence using TrypLE Express Enzyme",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-MB-LEUCO-FORMATION-TIME-44MW",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-ABSORPTION-SPECTRA",
+        "property": "time_to_complete_photobleaching",
+        "value": 6,
+        "unit": "s",
+        "value_type": "numerical",
+        "conditions": {
+          "description": "16 µM MB+, 10 w/v % GelMA, 4 v/v% DMA, 37 mm TEA in water, ambient, 625 nm cw at 44 mW cm^-2",
+          "value_qualifier": "<"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PR-MB-LEUCO-FORMATION-TIME-19MW",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-ABSORPTION-SPECTRA",
+        "property": "time_to_complete_photobleaching",
+        "value": 23,
+        "unit": "s",
+        "value_type": "numerical",
+        "conditions": "625 nm at 19 mW cm^-2",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "PR-GELMA-GELATION-TIME-20PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "gelation_time",
+        "value": 0,
+        "unit": "s",
+        "value_type": "numerical",
+        "conditions": "20% w/v GelMA, 625 nm, 44 mW cm^-2, 20 °C",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-GELMA-GELATION-TIME-15PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "gelation_time",
+        "value": 0,
+        "unit": "s",
+        "value_type": "numerical",
+        "conditions": "15% w/v GelMA, 625 nm, 44 mW cm^-2, 20 °C",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-GELMA-GELATION-TIME-10PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "gelation_time",
+        "value": 0,
+        "unit": "s",
+        "value_type": "numerical",
+        "conditions": "10% w/v GelMA, 625 nm, 44 mW cm^-2, 20 °C",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-GELMA-GELATION-TIME-5PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "gelation_time",
+        "value": 50,
+        "unit": "s",
+        "uncertainty": "approximately 50 s",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-GELMA-GELATION-TIME-4PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "gelation_time",
+        "value": 96,
+        "unit": "s",
+        "uncertainty": "approximately 96 s",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA, 625 nm, 44 mW cm^-2, 20 °C",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-GELMA-PLATEAU-STORAGE-MODULUS-15PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "plateau_storage_modulus",
+        "value": 29,
+        "unit": "kPa",
+        "uncertainty": "approximately 29 kPa",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-GELMA-STORAGE-MODULUS-EXCEEDS-1KPA-5MIN",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "storage_modulus_exceeds_threshold_time",
+        "value": 5,
+        "unit": "min",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "<=",
+          "timing_phrase": "within the first 5 min",
+          "gelma_concentration_range": "4% to 15%",
+          "threshold": "G′ > 10^3 Pa"
+        },
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-PEGDA-STORAGE-MODULUS",
+        "material": "MC-PEGDA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "storage_modulus",
+        "value": 10,
+        "unit": "kPa",
+        "uncertainty": "above 10 kPa",
+        "value_type": "numerical",
+        "conditions": "50% v/v PEGDA, 625 nm, 44 mW cm^-2",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-GELMA-RED-STORAGE-MODULUS-4PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "storage_modulus",
+        "value": 2.8,
+        "unit": "kPa",
+        "uncertainty": "approximately 2.8 kPa",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-GELMA-BLUE-STORAGE-MODULUS-4PCT-LAP",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": null,
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "storage_modulus",
+        "value": 0.5,
+        "unit": "kPa",
+        "uncertainty": "approximately 0.5 kPa",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-MONOMER-CONVERSION-4PCT-GELMA-20MIN",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-INSITU-NMR",
+        "property": "monomer_conversion",
+        "value": 20,
+        "unit": "%",
+        "uncertainty": "near 20%",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA, 625 nm, 30 mW cm^-2, first 10 min",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-MONOMER-CONVERSION-4PCT-GELMA-130MIN",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-INSITU-NMR",
+        "property": "monomer_conversion",
+        "value": 50,
+        "unit": "%",
+        "uncertainty": "over 50%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "over"
+        },
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-MONOMER-CONVERSION-10PCT-GELMA-80MIN",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-INSITU-NMR",
+        "property": "monomer_conversion",
+        "value": 48,
+        "unit": "%",
+        "uncertainty": "approximately 48%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-GELMA-10PCT-CHICKEN-STORAGE-MODULUS",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "plateau_storage_modulus",
+        "value": 9.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "conditions": "GelMA 10%, through chicken breast thickness 4.9 ± 0.1 mm, within 30 min",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DMA-1PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 50,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA, 1% v/v DMA, cured 10 min at room temperature",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DMA-4PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 32,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA, 4% v/v DMA, cured 10 min at room temperature",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DMA-4PCT-30MIN-INCUBATION",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 18,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA, 4% v/v DMA, cells incubated 30 min prior to curing",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DROP-DAY0",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 90,
+        "unit": "%",
+        "uncertainty": ">90%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": ">"
+        },
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DROP-DAY1",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 65,
+        "unit": "%",
+        "uncertainty": "approximately 65%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-DROP-DAY7",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOCURING-4C",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 95,
+        "unit": "%",
+        "uncertainty": ">95%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": ">"
+        },
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-CELL-VIABILITY-3PCT-BIOPRINTED-DAY0",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-BIOPRINTING",
+        "protocol": "TP-LIVE-DEAD-IMAGING",
+        "property": "cell_viability",
+        "value": 70,
+        "unit": "%",
+        "uncertainty": "approximately 70%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-GELMA-3PCT-STORAGE-MODULUS-15MIN-4C",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-PHOTOPOLY-RED-625",
+        "protocol": "TP-PHOTORHEOLOGY",
+        "property": "storage_modulus",
+        "value": 1,
+        "unit": "kPa",
+        "uncertainty": "approximately 1 kPa",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-SHAPE-FIDELITY-WALL-HEIGHT-4PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-3D-PRINTING",
+        "protocol": null,
+        "property": "shape_fidelity_index_wall_height",
+        "value": 0.97,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "4% w/v GelMA cylinder",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-SHAPE-FIDELITY-WALL-HEIGHT-10PCT",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-3D-PRINTING",
+        "protocol": null,
+        "property": "shape_fidelity_index_wall_height",
+        "value": 1.14,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "10% w/v GelMA cylinder",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-EAR-OVERHANG-BACKSIDE-PRINTED",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-3D-PRINTING",
+        "protocol": null,
+        "property": "overhang_angle",
+        "value": 65,
+        "unit": "°",
+        "uncertainty": "approximately 65°",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-EAR-OVERHANG-BACKSIDE-CAD",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": null,
+        "protocol": null,
+        "property": "overhang_angle",
+        "value": 62,
+        "unit": "°",
+        "uncertainty": "approximately 62°",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-EAR-OVERHANG-TOP-PRINTED",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": "PC-3D-PRINTING",
+        "protocol": null,
+        "property": "overhang_angle",
+        "value": 47,
+        "unit": "°",
+        "uncertainty": "approximately 47°",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-EAR-OVERHANG-TOP-CAD",
+        "material": "MC-GELMA-DMA-NETWORK",
+        "process": null,
+        "protocol": null,
+        "property": "overhang_angle",
+        "value": 49,
+        "unit": "°",
+        "uncertainty": "approximately 49°",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "≈"
+        },
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PET-TEA-INITIATION",
+        "driver": "Photoinduced electron transfer from triethanolamine (TEA) to the triplet excited state of methylene blue (3MB+*), generating TEA radicals",
+        "response_property": "radical polymerization initiation / photopolymerization of GelMA-DMA network",
+        "direction": "increase",
+        "material_family": "methylene blue/TEA-photoinitiated radical polymerization of water-soluble acrylate hydrogels (GelMA, PEGDA)",
+        "scope_features": "Requires 625 nm red light excitation, TEA as sacrificial electron/proton donor, and aqueous/ambient conditions; PET requires sufficient medium polarity (low-polarity organic solvents diminish performance).",
+        "mechanism_category": "author-documented photoinduced electron transfer mechanism",
+        "description": "Upon 625 nm irradiation MB+ is excited to its singlet state and, via efficient intersystem crossing, to the triplet state 3MB+*. TEA reduces 3MB+* by PET through a 1e-/1H process, forming TEA radicals that are reactive toward DMA monomers and thus initiate polymerization. In a control experiment without TEA, no photobleaching occurred.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-ROS-MB-DEGRADATION-TRACELESS",
+        "driver": "Reactive oxygen species (singlet oxygen and hydroxyl radicals) generated under ambient oxygen cause permanent degradation of methylene blue",
+        "response_property": "photobleaching / loss of visible color of the final hydrogel (tracelessness)",
+        "direction": "increase",
+        "material_family": "methylene blue-sensitized aqueous photopolymerization systems under ambient oxygen",
+        "scope_features": "Occurs in plain water/buffers under ambient conditions in the presence of 3O2; requires ROS generation pathways; the degradation of MB+ additionally slows monomer conversion.",
+        "mechanism_category": "author-documented ROS-mediated photodegradation of the photosensitizer",
+        "description": "3O2 reacts with Leuco-MB to regenerate MB+, which can undergo another catalytic cycle. 3O2 also competes with TEA to react with 3MB+*, and in both processes ROS such as 1O2 and OH• are generated. These species eventually result in the permanent degradation of MB+, yielding a colorless hydrogel. The authors cite prior studies indicating 1O2 attacks the dimethylamino group and OH• substitutes methyl with formyl groups and cleaves bonds within MB+.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-OXYGEN-TEA-COMPETITION-LAG",
+        "driver": "Oxygen diffusion and 1O2 reaction with triethanolamine competing with initiation at low polymer concentration",
+        "response_property": "gelation lag time (delay before photocrosslinking onset)",
+        "direction": "increase",
+        "material_family": "methylene blue/TEA red-light photopolymerized GelMA hydrogels at low concentration (4-5% w/v)",
+        "scope_features": "Proposed explanation for the delayed onset observed at lower GelMA concentrations; involves increased oxygen diffusion quenching 3MB+* to produce 1O2, which can degrade TEA.",
+        "mechanism_category": "author-proposed explanatory mechanism",
+        "description": "The delay before photocrosslinking at low GelMA concentrations is attributed to the lower polymer concentration requiring longer to reach critical crosslinking density, and additionally to increased oxygen diffusion leading to higher quenching of 3MB+* and production of 1O2, which can react with TEA and degrade it. Both processes hinder polymerization initiation.",
+        "support_list": [
+          "PR-GELMA-GELATION-TIME-5PCT",
+          "PR-GELMA-GELATION-TIME-4PCT"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-TEA-CONCENTRATION-COMPETITION-KINETICS",
+        "driver": "Higher TEA concentration favoring predominant formation of TEA radicals and scavenging of singlet oxygen, competing with ground-state oxygen for 3MB+*",
+        "response_property": "polymerization rate and final storage modulus",
+        "direction": "increase",
+        "material_family": "methylene blue/TEA red-light photopolymerized GelMA hydrogels",
+        "scope_features": "Observed for TEA concentrations from 1 to 37 mM; rate of change increases notably when TEA exceeds 15 mM; requires ambient oxygen conditions where competition occurs.",
+        "mechanism_category": "author-proposed explanatory mechanism",
+        "description": "As TEA concentration increases, gelation and lag time decrease and storage modulus increases. This is partially explained by the competitive reaction between oxygen and TEA with MB+. At higher TEA concentrations formation of TEA radicals becomes predominant; above 15 mM TEA successfully competes with ground-state oxygen for 3MB+* and scavenges singlet oxygen, sustaining fast kinetics under ambient conditions.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-LIGHT-ONOFF-TEMPORAL-CONTROL",
+        "driver": "Presence/absence of red light controlling continuous radical production",
+        "response_property": "temporal control of polymerization / storage modulus development",
+        "direction": "increase",
+        "material_family": "light-assisted radical polymerization of GelMA hydrogels",
+        "scope_features": "Radicals are continuously produced only during irradiation; when light is removed radical-initiated reactions quickly stop. Multiple on/off cycles did not adversely affect final mechanical properties or kinetics.",
+        "mechanism_category": "author-documented mechanism of temporal control",
+        "description": "In light-assisted radical polymerization, radicals are continuously produced during irradiation, and as soon as the light is removed, radical-initiated reactions quickly stop. Turning the red light on and off thus provides spatiotemporal control, as shown by storage modulus remaining constant when light is off and increasing when light is on.",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-CROSSLINK-DENSITY-DIFFUSION-LIMITS-CONVERSION",
+        "driver": "High crosslinking density hindering diffusion of macroradicals",
+        "response_property": "monomer conversion (plateau and rate)",
+        "direction": "decrease",
+        "material_family": "photopolymerized GelMA hydrogels",
+        "scope_features": "Proposed explanation for the slowing of monomer conversion and plateau; additionally MB+ degradation reduces polymerization rate.",
+        "mechanism_category": "author-proposed explanatory mechanism",
+        "description": "The slowing and plateau of monomer conversion is attributed to the high crosslinking density that hinders diffusion of macroradicals and thereby slows monomer conversion. Additionally, the reaction may decelerate due to degradation of MB+ through interaction with singlet oxygen and OH•, further reducing the polymerization rate.",
+        "support_list": [
+          "PR-MONOMER-CONVERSION-4PCT-GELMA-130MIN",
+          "PR-MONOMER-CONVERSION-10PCT-GELMA-80MIN"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-GELMA-CONCENTRATION-VISCOSITY-KINETICS",
+        "driver": "GelMA concentration governing viscosity and diffusion-controlled propagation",
+        "response_property": "polymerization kinetics and plateau storage modulus",
+        "direction": "non-monotonic",
+        "material_family": "red-light photopolymerized GelMA hydrogels",
+        "scope_features": "In free radical polymerization propagation is often diffusion-controlled; increased GelMA concentration raises viscosity hindering diffusion. Storage modulus correlates directly with GelMA concentration up to 15%; at 20% GelMA no plateau reached within 30 min and lower G' attributed to local inhomogeneities or partial phase separation.",
+        "mechanism_category": "author-proposed explanatory mechanism",
+        "description": "In free radical polymerization the propagation rate is often diffusion-controlled; increasing GelMA concentration raises viscosity and can hinder diffusion, potentially affecting polymerization rate. Increasing GelMA concentration gave higher plateau storage modulus up to 15%, but at 20% samples did not reach a plateau and had lower G', with a possible explanation of local inhomogeneities or partial phase separation preventing a uniformly crosslinked network.",
+        "support_list": [
+          "PR-GELMA-PLATEAU-STORAGE-MODULUS-15PCT"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-DMA-CYTOTOXICITY-TEMPERATURE",
+        "driver": "DMA monomer concentration and temperature-dependent cellular uptake/toxicity of unreacted species",
+        "response_property": "cell viability of NIH-3T3 fibroblasts in bioink/hydrogel",
+        "direction": "decrease",
+        "material_family": "GelMA bioinks containing N,N-dimethylacrylamide",
+        "scope_features": "DMA was the most toxic formulation component; 4% v/v DMA killed cells after 1 h at 37 °C; toxicity reduced at 4 °C and at lower (1-2% v/v) DMA concentration; curing at 4 °C improved viability.",
+        "mechanism_category": "author-documented observation-based mechanism",
+        "description": "DMA was found to be the most toxic component. NIH-3T3 fibroblasts incubated with 4% v/v DMA at 37 °C could not recover and died. Lower DMA concentration (1% vs 4% v/v) gave higher viability, and curing at 4 °C gave about two times higher viability than room temperature. This indicates that lowering DMA concentration and curing at 4 °C improves cytocompatibility.",
+        "support_list": [
+          "PR-CELL-VIABILITY-DMA-1PCT",
+          "PR-CELL-VIABILITY-DMA-4PCT",
+          "PR-CELL-VIABILITY-DMA-4PCT-30MIN-INCUBATION"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      }
+    ]
+  }
+}

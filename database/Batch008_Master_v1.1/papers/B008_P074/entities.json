@@ -1,0 +1,901 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELATIN",
+        "material_type": "natural",
+        "name": "gelatin",
+        "components": [
+          {
+            "ref": "MC-GELATIN-TERMINAL",
+            "role": "backbone_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-GELATIN-TERMINAL",
+        "material_type": "natural",
+        "name": "native gelatin (as received starting material)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-GELMA",
+        "material_type": "copolymer",
+        "name": "gelatin methacryloyl (GelMA)",
+        "components": [
+          {
+            "ref": "MC-GELATIN-TERMINAL",
+            "role": "backbone_polymer"
+          },
+          {
+            "ref": "MC-METHACRYLIC-ANHYDRIDE",
+            "role": "methacrylating_agent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-METHACRYLIC-ANHYDRIDE",
+        "material_type": "small_molecule",
+        "name": "methacrylic anhydride (MA)",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-SSO",
+        "material_type": "small_molecule",
+        "name": "sequence-specific oligodeoxynucleotide (SSO) with 5'-terminal amine and phosphorothioate backbone",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-EDC",
+        "material_type": "small_molecule",
+        "name": "1-ethyl-3-(3-dimethylaminopropyl) carbodiimide hydrochloride (EDC)",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-NHS",
+        "material_type": "small_molecule",
+        "name": "N-hydroxysuccinimide (NHS)",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "MC-GELSSO",
+        "material_type": "copolymer",
+        "name": "GelSSO (SSO-grafted GelMA)",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "backbone_polymer"
+          },
+          {
+            "ref": "MC-SSO",
+            "role": "grafted_side_chain"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "MC-DOPAMINE",
+        "material_type": "small_molecule",
+        "name": "dopamine hydrochloride",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "MC-PDA",
+        "material_type": "homopolymer",
+        "name": "polydopamine nanoparticles (PDA NPs)",
+        "components": [
+          {
+            "ref": "MC-DOPAMINE",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "MC-SDF1A",
+        "material_type": "small_molecule",
+        "name": "stromal cell-derived factor-1α (SDF-1α) protein",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "MC-PDA-SDF",
+        "material_type": "composite",
+        "name": "PDA@SDF nanoparticles",
+        "components": [
+          {
+            "ref": "MC-PDA",
+            "role": "carrier_nanoparticle"
+          },
+          {
+            "ref": "MC-SDF1A",
+            "role": "loaded_cytokine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "MC-PHOTOINITIATOR",
+        "material_type": "small_molecule",
+        "name": "photoinitiator",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "MC-GELSSO-PDA-SDF",
+        "material_type": "composite",
+        "name": "GelSSO/PDA@SDF fluidic biomimetic niche (hydrogel precursor)",
+        "components": [
+          {
+            "ref": "MC-GELSSO",
+            "role": "hydrogel_matrix_precursor"
+          },
+          {
+            "ref": "MC-PDA-SDF",
+            "role": "nanoparticle_signal_module"
+          },
+          {
+            "ref": "MC-PHOTOINITIATOR",
+            "role": "photoinitiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "MC-GELMA-PDA-SDF",
+        "material_type": "composite",
+        "name": "GelMA/PDA@SDF hydrogel",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_matrix"
+          },
+          {
+            "ref": "MC-PDA-SDF",
+            "role": "nanoparticle_signal_module"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PDA-SYNTHESIS",
+        "name": "synthesis of PDA nanoparticles via alkaline oxidative self-polymerization",
+        "stage": "synthesis",
+        "description": "Dopamine hydrochloride spontaneously oxidatively polymerized to PDA NPs under sufficient dissolved oxygen and alkaline pH, with visible color change from colorless to deep black.",
+        "ordered_operations": [
+          "dissolve dopamine hydrochloride under alkaline pH with sufficient dissolved oxygen",
+          "spontaneous oxidative polymerization to PDA NPs",
+          "purification of PDA NPs"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-DOPAMINE",
+            "role": "monomer"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-PDA",
+            "role": "product_nanoparticles"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "PC-PDA-SDF-LOADING",
+        "name": "SDF-1α loading onto PDA NPs and freeze-drying",
+        "stage": "synthesis",
+        "description": "Purified PDA NPs redispersed in alkaline aqueous medium and complexed with SDF-1α through reversible covalent and non-covalent interactions; PDA@SDF NPs obtained by freeze-drying.",
+        "ordered_operations": [
+          "redisperse purified PDA NPs in alkaline aqueous medium",
+          "complex with SDF-1α through reversible covalent and non-covalent interactions",
+          "freeze-dry to obtain PDA@SDF NPs"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PDA",
+            "role": "nanocarrier"
+          },
+          {
+            "ref": "MC-SDF1A",
+            "role": "cytokine"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-PDA-SDF",
+            "role": "product_nanoparticles"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "PC-GELMA-SYNTHESIS",
+        "name": "methacrylation of gelatin to GelMA",
+        "stage": "synthesis",
+        "description": "Methacrylic anhydride was covalently grafted onto native gelatin, converting it into photocurable gelatin methacryloyl (GelMA).",
+        "ordered_operations": [
+          "react native gelatin with methacrylic anhydride (methacrylation)"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELATIN-TERMINAL",
+            "role": "backbone_polymer"
+          },
+          {
+            "ref": "MC-METHACRYLIC-ANHYDRIDE",
+            "role": "methacrylating_agent"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-GELMA",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "PC-GELSSO-SYNTHESIS",
+        "name": "EDC/NHS coupling of SSO onto GelMA to form GelSSO",
+        "stage": "synthesis",
+        "description": "An SSO bearing a 5'-terminal amine and nuclease-resistant phosphorothioate backbone was covalently grafted onto GelMA via EDC/NHS chemistry, yielding GelSSO.",
+        "ordered_operations": [
+          "activate carboxyl groups with EDC/NHS",
+          "covalently graft 5'-amine SSO onto GelMA"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "role": "backbone_polymer"
+          },
+          {
+            "ref": "MC-SSO",
+            "role": "grafted_oligonucleotide"
+          },
+          {
+            "ref": "MC-EDC",
+            "role": "coupling_agent"
+          },
+          {
+            "ref": "MC-NHS",
+            "role": "coupling_agent"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-GELSSO",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "name": "incorporation of PDA@SDF NPs and photoinitiator into GelSSO precursor",
+        "stage": "processing",
+        "description": "PDA@SDF NPs and photoinitiator were uniformly incorporated into the GelSSO precursor, producing the injectable GelSSO/PDA@SDF fluidic biomimetic niche.",
+        "ordered_operations": [
+          "uniformly incorporate PDA@SDF NPs and photoinitiator into GelSSO precursor solution"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELSSO",
+            "role": "hydrogel_matrix_precursor"
+          },
+          {
+            "ref": "MC-PDA-SDF",
+            "role": "nanoparticle_signal_module"
+          },
+          {
+            "ref": "MC-PHOTOINITIATOR",
+            "role": "photoinitiator"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-GELSSO-PDA-SDF",
+            "role": "injectable_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "PC-IN-SITU-PHOTOCROSSLINKING",
+        "name": "in situ injection and visible-light photocrosslinking of GelSSO/PDA@SDF",
+        "stage": "processing",
+        "description": "Upon minimally invasive injection, GelSSO/PDA@SDF conformed to defect geometry and photocrosslinked in situ under visible light irradiation into a structural niche fused to surrounding bone interface.",
+        "ordered_operations": [
+          "minimally invasive injection into defect",
+          "visible light irradiation to photocrosslink in situ"
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELSSO-PDA-SDF",
+            "role": "injectable_precursor"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC-GELSSO-PDA-SDF",
+            "role": "crosslinked_structural_niche"
+          }
+        ],
+        "form": "in situ crosslinked structural niche conforming to defect geometry",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ],
+    "TestProtocol": [],
+    "PropertyRecord": [
+      {
+        "property": "mean_particle_diameter_TEM",
+        "value": 106.3,
+        "uncertainty": "± 2.4",
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-PDA",
+        "process": "PC-PDA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "property": "mean_particle_diameter_TEM",
+        "value": 108.7,
+        "uncertainty": "± 4.7",
+        "unit": "nm",
+        "value_type": "numerical",
+        "material": "MC-PDA-SDF",
+        "process": "PC-PDA-SDF-LOADING",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "property": "hydrodynamic_size_range",
+        "value_range": "90-120",
+        "unit": "nm",
+        "value_type": "range",
+        "material": "MC-PDA",
+        "process": "PC-PDA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "property": "zeta_potential_pH7.4",
+        "value": -31.4,
+        "uncertainty": "± 1.5",
+        "unit": "mV",
+        "value_type": "numerical",
+        "material": "MC-PDA",
+        "process": "PC-PDA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "property": "zeta_potential_pH7.4",
+        "value": -29.8,
+        "uncertainty": "± 0.7",
+        "unit": "mV",
+        "value_type": "numerical",
+        "material": "MC-PDA-SDF",
+        "process": "PC-PDA-SDF-LOADING",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "property": "zeta_potential_pH6.0",
+        "value": -17.0,
+        "uncertainty": "± 2.0",
+        "unit": "mV",
+        "value_type": "numerical",
+        "material": "MC-PDA",
+        "process": "PC-PDA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "property": "zeta_potential_pH6.0",
+        "value": -15.1,
+        "uncertainty": "± 0.5",
+        "unit": "mV",
+        "value_type": "numerical",
+        "material": "MC-PDA-SDF",
+        "process": "PC-PDA-SDF-LOADING",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "property": "crosslinking_time",
+        "value": 18.6,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "property": "crosslinking_time",
+        "value": 22.8,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC-GELMA-PDA-SDF",
+        "process": "PC-IN-SITU-PHOTOCROSSLINKING",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "property": "crosslinking_time",
+        "value": 20.4,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC-GELSSO",
+        "process": "PC-GELSSO-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "property": "crosslinking_time",
+        "value": 24.7,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-IN-SITU-PHOTOCROSSLINKING",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "property": "average_pore_size",
+        "value": 99.3,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "property": "average_pore_size",
+        "value": 79.0,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "property": "equilibrium_swelling_ratio",
+        "value": 4.22,
+        "unit": "g g⁻¹",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "property": "equilibrium_swelling_ratio",
+        "value": 3.27,
+        "unit": "g g⁻¹",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "property": "remaining_mass_after_28d_degradation",
+        "value": 9.97,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "property": "remaining_mass_after_28d_degradation",
+        "value": 31.88,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "property": "viscosity_at_high_shear_rate",
+        "value": 5.75,
+        "unit": "Pa·s",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "property": "compressive_modulus",
+        "value": 16.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "property": "compressive_modulus",
+        "value": 25.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "property": "compressive_strength",
+        "value": 88,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "property": "compressive_strength",
+        "value": 286,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "property": "wet_tissue_adhesion_lap_shear",
+        "value": 8.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "property": "wet_tissue_adhesion_lap_shear",
+        "value": 33.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "property": "cumulative_release_SDF1a_day5",
+        "value": 59.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "property": "cumulative_release_SDF1a_day14",
+        "value": 70.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "property": "cumulative_release_SSO_day3",
+        "value": 18.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "property": "cumulative_release_SSO_day28",
+        "value": 55.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC-GELSSO-PDA-SDF",
+        "process": "PC-GELSSO-PDA-SDF-FORMULATION",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-028"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "driver": "acidity-induced attenuation of charge shielding weakening nanoparticle-protein interactions under mildly acidic inflammatory conditions",
+        "response_property": "SDF-1α release from PDA@SDF nanoparticles",
+        "direction": "increase",
+        "material_family": "polydopamine nanoparticle-protein conjugates (PDA@SDF) in gelatin-based hydrogel niche",
+        "scope_features": "holds under mildly acidic inflammatory microenvironment pH; relies on reversible Schiff base and Michael addition linkages cleaved under mildly acidic conditions",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "ME-AUTO-001"
+      },
+      {
+        "driver": "cleavage of reversible Schiff base and Michael addition linkages on PDA under mildly acidic inflammatory conditions combined with shortened diffusion pathways in the highly hydrated matrix",
+        "response_property": "early-phase SDF-1α burst release from PDA@SDF NPs",
+        "direction": "increase",
+        "material_family": "PDA@SDF nanoparticles embedded in gelatin-based hydrogel (GelSSO/PDA@SDF)",
+        "scope_features": "early phase under mildly acidic inflammatory conditions",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "ME-AUTO-002"
+      },
+      {
+        "driver": "covalent anchoring of SSO onto GelMA requiring enzymatic matrix degradation",
+        "response_property": "SSO release kinetics from the hydrogel",
+        "direction": "decrease",
+        "material_family": "SSO-grafted gelatin methacryloyl hydrogel (GelSSO)",
+        "scope_features": "delayed/sustained release dependent on enzymatic degradation of the hydrogel matrix",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "ME-AUTO-003"
+      },
+      {
+        "driver": "PDA@SDF nanoparticles acting as nanofillers and supplementary physical crosslinking points tightening the polymer network",
+        "response_property": "hydrogel pore size and porosity",
+        "direction": "decrease",
+        "material_family": "gelatin-based photocrosslinked hydrogels containing PDA@SDF nanoparticles",
+        "scope_features": "mild densification preserving interconnected channels",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "ME-AUTO-004"
+      },
+      {
+        "driver": "densified polymer network limiting water ingress and enzyme diffusion",
+        "response_property": "hydrogel biodegradation rate and equilibrium swelling",
+        "direction": "decrease",
+        "material_family": "gelatin-based hydrogels with PDA@SDF nanoparticles (GelSSO/PDA@SDF)",
+        "scope_features": "in collagenase-containing PBS; densified mesh retards hydrolytic and enzymatic erosion",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "ME-AUTO-005"
+      },
+      {
+        "driver": "PDA@SDF nanoparticles acting as energy-dissipating crosslinking nodes within the gelatin network",
+        "response_property": "compressive modulus, compressive strength, toughness and fracture strain of the hydrogel",
+        "direction": "increase",
+        "material_family": "gelatin-based photocrosslinked hydrogels with PDA@SDF nanoparticles",
+        "scope_features": "uniaxial compression of photocrosslinked hydrogels",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "ME-AUTO-006"
+      },
+      {
+        "driver": "partial attenuation of incident light by the PDA melanin-like framework and slight increase in precursor viscosity",
+        "response_property": "photocrosslinking (gelation) time of the precursor",
+        "direction": "increase",
+        "material_family": "GelMA/GelSSO precursor solutions with PDA@SDF nanoparticles",
+        "scope_features": "visible-light photocrosslinking; modest delay attributed to light attenuation and viscosity increase",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "ME-AUTO-007"
+      },
+      {
+        "driver": "PDA nanoparticle ROS scavenging, attenuation of nuclear factor-kappa B pathway activation, and surface catechol groups activating STAT6",
+        "response_property": "macrophage polarization from M1 to M2 phenotype (iNOS/IL-1β suppression, ARG1/IL-10 upregulation)",
+        "direction": "decrease M1 / increase M2",
+        "material_family": "PDA-containing hydrogels (GelMA/PDA@SDF, GelSSO/PDA@SDF) on macrophages",
+        "scope_features": "macrophages pre-polarized to M1-like phenotype; PDA@SDF NPs identified as primary anti-inflammatory driver; SSO grafting alone had minimal effect",
+        "mechanism_category": "author interpretation (empirical, literature-supported)",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "ME-AUTO-008"
+      },
+      {
+        "driver": "controlled sustained SDF-1α delivery activating CXCR4 receptors on endothelial and mesenchymal progenitors",
+        "response_property": "directed migration (chemotaxis) of HUVECs and BMSCs",
+        "direction": "increase",
+        "material_family": "SDF-1α-loaded nanoparticle hydrogels (GelMA/PDA@SDF, GelSSO/PDA@SDF)",
+        "scope_features": "SDF-1α/CXCR4 signaling axis; CXCR4-positive endothelial and mesenchymal progenitors",
+        "mechanism_category": "author interpretation (empirical, literature-supported)",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "ME-AUTO-009"
+      },
+      {
+        "driver": "sustained SDF-1α release activating the PI3K/AKT signaling pathway",
+        "response_property": "endothelial angiogenesis (AKT phosphorylation, VEGFA, tube formation, CD31 expression)",
+        "direction": "increase",
+        "material_family": "nanoparticle-containing gelatin hydrogels (GelMA/PDA@SDF, GelSSO/PDA@SDF) on HUVECs",
+        "scope_features": "endothelial cells; angiogenesis mediated primarily by PI3K/AKT pathway",
+        "mechanism_category": "author interpretation (empirical, literature-supported)",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "ME-AUTO-010"
+      },
+      {
+        "driver": "SSO released from SSO-grafted hydrogels triggering MAPK/ERK activation",
+        "response_property": "osteogenic differentiation of rBMSCs (ERK phosphorylation, RUNX2, ALP, OCN)",
+        "direction": "increase",
+        "material_family": "SSO-grafted gelatin hydrogels (GelSSO, GelSSO/PDA@SDF) on rBMSCs",
+        "scope_features": "osteogenic differentiation predominantly regulated by MAPK/ERK signaling",
+        "mechanism_category": "author interpretation (empirical, literature-supported)",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "ME-AUTO-011"
+      },
+      {
+        "driver": "catechol-mediated interfacial bonding of the cured hydrogel",
+        "response_property": "wet tissue adhesion of the hydrogel",
+        "direction": "increase",
+        "material_family": "GelSSO/PDA@SDF photocrosslinked hydrogel",
+        "scope_features": "adhesion to moist cranial bone and dura mater and diverse substrates",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "ME-AUTO-012"
+      },
+      {
+        "driver": "catechol and amine groups on PDA enhancing hydrophilicity",
+        "response_property": "static water contact angle of the hydrogel",
+        "direction": "decrease",
+        "material_family": "PDA@SDF-incorporated gelatin hydrogels vs SSO-grafted alone",
+        "scope_features": "surface wettability of photocrosslinked hydrogels",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "ME-AUTO-013"
+      },
+      {
+        "driver": "peptide-rich GelMA and hydrophilic PDA components facilitating cell adhesion and spreading",
+        "response_property": "rBMSC adhesion, spreading and cytoskeletal tension",
+        "direction": "increase",
+        "material_family": "gelatin-based hydrogels with PDA@SDF nanoparticles",
+        "scope_features": "in vitro rBMSC culture; enhanced cytoskeletal tension proposed as favorable mechanotransductive platform for osteogenic differentiation",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "id": "ME-AUTO-014"
+      },
+      {
+        "driver": "sustained mitogenic cues derived from released SDF-1α and SSO",
+        "response_property": "cell proliferation of HUVECs and rBMSCs",
+        "direction": "increase",
+        "material_family": "GelMA/PDA@SDF and GelSSO/PDA@SDF hydrogels",
+        "scope_features": "in vitro proliferation over 7 days; GelMA/PDA@SDF enhanced both cell lines, GelSSO selectively boosted rBMSCs",
+        "mechanism_category": "author interpretation (empirical)",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "id": "ME-AUTO-015"
+      }
+    ]
+  }
+}

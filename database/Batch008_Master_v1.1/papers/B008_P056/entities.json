@@ -1,0 +1,621 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-vCNC-lDS",
+        "name": "low-degree-of-substitution vinylated cellulose nanocrystals (lDS-vCNC)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "SM-allyl-glycidyl-ether",
+            "role": "surface_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-vCNC-hDS",
+        "name": "high-degree-of-substitution vinylated cellulose nanocrystals (hDS-vCNC)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "SM-allyl-glycidyl-ether",
+            "role": "surface_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-pHEMA-neat",
+        "name": "neat poly(hydroxyethyl methacrylate) hydrogel",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "SM-HEMA",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-pHEMA-TEGDMA",
+        "name": "TEGDMA-cross-linked pHEMA",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "SM-HEMA",
+            "role": "monomer"
+          },
+          {
+            "ref": "SM-TEGDMA",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-pHEMA-unmodified-CNC",
+        "name": "pHEMA composite with unmodified CNCs",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-pHEMA-neat",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-pHEMA-co-vCNC",
+        "name": "pHEMA-co-vinyl-CNC cross-linked hydrogel composite",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "SM-HEMA",
+            "role": "monomer"
+          },
+          {
+            "ref": "MC-vCNC-hDS",
+            "role": "crosslinker_filler"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "SM-allyl-glycidyl-ether",
+        "name": "allyl glycidyl ether",
+        "material_type": "small_molecule",
+        "molecular_formula": "C6H10O2",
+        "cas": "106-92-3",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "SM-HEMA",
+        "name": "2-hydroxyethyl methacrylate",
+        "material_type": "small_molecule",
+        "molecular_formula": "C6H10O3",
+        "cas": "868-77-9",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "SM-TEGDMA",
+        "name": "triethylene glycol dimethacrylate",
+        "material_type": "small_molecule",
+        "molecular_formula": "C14H22O6",
+        "cas": "109-16-0",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "SM-APS",
+        "name": "ammonium persulfate",
+        "material_type": "small_molecule",
+        "molecular_formula": "H8N2O8S2",
+        "cas": "7727-54-0",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CNC-AGE-modification",
+        "name": "aqueous heterogeneous surface vinylation of CNCs with allyl glycidyl ether",
+        "stage": "synthesis",
+        "description": "CNC dispersion concentrated to ~10 wt %, NaOH added (6 wt % overall), AGE added at 6.7 or 34.28 wt %, room temperature 72 h, quenched with 1 M HCl to pH 3",
+        "inputs": [
+          "SM-allyl-glycidyl-ether"
+        ],
+        "products": [
+          "MC-vCNC-lDS",
+          "MC-vCNC-hDS"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "PC-vCNC-purification",
+        "name": "centrifugation, sonication and dialysis purification of modified CNC",
+        "stage": "post-treatment",
+        "description": "centrifugation 30 min at 10000 g, redispersion in deionized water, 10 min sonication, dialysis 7 days against Milli-Q water, volume adjusted to 1 L, bath sonication",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "PC-heat-initiated-polymerization-mold",
+        "name": "thermally initiated free radical polymerization in Teflon molds",
+        "stage": "synthesis",
+        "description": "1 wt % APS dissolved in aqueous CNC dispersion, weight doubled by adding HEMA (CNC suspension:monomer 1:1), heated to 70 °C for 3 h in Teflon molds (40 mm × 10 mm × 0.4 mm) covered with polyethylene film",
+        "inputs": [
+          "SM-HEMA",
+          "SM-APS",
+          "MC-vCNC-lDS",
+          "MC-vCNC-hDS",
+          "SM-TEGDMA"
+        ],
+        "products": [
+          "MC-pHEMA-co-vCNC",
+          "MC-pHEMA-unmodified-CNC",
+          "MC-pHEMA-neat",
+          "MC-pHEMA-TEGDMA"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "ATR-FTIR",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-Raman",
+        "name": "confocal Raman spectroscopy",
+        "technique": "Raman",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-solution-NMR",
+        "name": "solution-state NMR in [P4444][OAc]:DMSO-d6",
+        "technique": "NMR",
+        "parameters": "Bruker AVANCE NEO 400; 5 wt % cellulose in [P_4444][OAc]:DMSO-d_6 (1:4 wt %); 65 °C; 16–24 h dissolution; 1H, diffusion-edited 1H, 1H–13C HSQC",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-GPC-MALLS-RI",
+        "name": "GPC-MALLS-RI with FDAM labeling",
+        "technique": "GPC-MALLS-RI",
+        "parameters": "DMAc/LiCl 0.9% w/v mobile phase, 1 mL/min, room temperature, 100 μL injection, MALLS λ=488 nm, RI detector; FDAM labeling 7 days at 40 °C",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-conductometric-titration",
+        "name": "conductometric titration of carboxyl groups",
+        "technique": "conductometric titration",
+        "parameters": "300 mg dry fibers in 500 mL degassed Milli-Q water; 8 mL 0.1 M HCl; titrated with 15 mL 0.1 M NaOH at 0.1 mL/min; Metrohm 651 Dosimat and 712 conductometer",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-AFM",
+        "name": "tapping-mode AFM",
+        "technique": "AFM",
+        "parameters": "Bruker Multimode 8, tapping mode, NCHV-A cantilevers 42 N/m, 320 kHz; 50 μL 0.01 wt % pCNC spin-coated at 4000 rpm on PEI-coated silicon",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-WAXS",
+        "name": "wide-angle X-ray scattering",
+        "technique": "WAXS",
+        "parameters": "Xenocs Xeuss 3.0, Cu target, λ=1.542 Å, 50 kV, 0.6 mA, beam size 0.7 mm, Eiger2 R 1M detector, LaB6 calibration; freeze-dried samples in aluminum washers with Kapton films",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-tensile-texture-analyzer",
+        "name": "stress–strain tensile testing",
+        "technique": "tensile testing",
+        "parameters": "TA.XT plus texture analyzer, miniature tensile grips 15 mm × 5 mm, stretched to 250% elongation at 1 mm/s",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "differential scanning calorimetry",
+        "technique": "DSC",
+        "parameters": "Mettler Toledo DSC 3+; freeze-dried polymer ~20 mg in 40 μL aluminum crucibles; heated 25 to 180 °C at 10 K/min; triplicate, first heating discarded",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "carboxyl_group_content",
+        "value": 610,
+        "unit": "μmol/g",
+        "value_type": "numerical",
+        "protocol": "TP-conductometric-titration",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "carboxyl_group_content",
+        "value": 480,
+        "unit": "μmol/g",
+        "value_type": "numerical",
+        "protocol": "TP-conductometric-titration",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "carboxyl_group_content_fdam",
+        "value": 289,
+        "unit": "μmol/g",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "carboxyl_group_content_fdam",
+        "value": 315,
+        "unit": "μmol/g",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "calculated_injected_mass",
+        "value": 0.159,
+        "unit": "mg",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "calculated_injected_mass",
+        "value": 0.086,
+        "unit": "mg",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "number_average_molecular_weight",
+        "value": 18.8,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "number_average_molecular_weight",
+        "value": 21.06,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "weight_average_molecular_weight",
+        "value": 32.74,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "weight_average_molecular_weight",
+        "value": 47.07,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "z_average_molecular_weight",
+        "value": 55.86,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "z_average_molecular_weight",
+        "value": 132.1,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "MC-vCNC-lDS",
+        "property": "dispersity",
+        "value": 1.74,
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC-vCNC-hDS",
+        "property": "dispersity",
+        "value": 2.23,
+        "value_type": "numerical",
+        "protocol": "TP-GPC-MALLS-RI",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC-pHEMA-neat",
+        "property": "strain_at_failure",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "process": "PC-heat-initiated-polymerization-mold",
+        "protocol": "TP-tensile-texture-analyzer",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "material": "MC-pHEMA-unmodified-CNC",
+        "property": "strain_at_failure",
+        "value": 220,
+        "unit": "%",
+        "value_type": "numerical",
+        "process": "PC-heat-initiated-polymerization-mold",
+        "protocol": "TP-tensile-texture-analyzer",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "material": "MC-pHEMA-co-vCNC",
+        "property": "strain_at_failure",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "process": "PC-heat-initiated-polymerization-mold",
+        "protocol": "TP-tensile-texture-analyzer",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC-pHEMA-neat",
+        "property": "glass_transition_temperature",
+        "value_range": "60–110",
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_scope": "composite materials overall range",
+        "protocol": "TP-DSC",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-025"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-vCNC-covalent-crosslinking-stiffening",
+        "name": "covalent filler-matrix cross-linking raises stiffness and toughness",
+        "driver": "reactive vinyl surface groups on vinylated CNCs covalently bind polymer chains to the particle surface and increase the degree of cross-linking, producing stronger filler-matrix interactions",
+        "response_property": "stiffness and toughness (and reduced strain at failure) of the hydrogel composite",
+        "direction": "↑ for stiffness and toughness; ↓ for strain at failure",
+        "material_family": "pHEMA hydrogels with vinylated cellulose nanocrystal fillers",
+        "scope_features": "applies to composites where vinyl groups act as covalent cross-linking points; alignment-based energy dissipation by one-dimensional fillers is hindered when surface groups bind chains; at high vinylation the cross-linking effect is stated to dominate over filler viscosity/kinetics effects",
+        "mechanism_category": "author interpretation / empirical rationale",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-filler-load-transfer-toughening",
+        "name": "matrix-filler load transfer reduces crack formation",
+        "driver": "matrix-filler interactions in nanocomposites enabling more efficient distribution of applied load",
+        "response_property": "strain at failure / resistance to crack formation",
+        "direction": "↑ strain at failure (reduced chance of crack formation)",
+        "material_family": "pHEMA composites with unmodified cellulose nanocrystal fillers",
+        "scope_features": "stated for nanocomposites with unmodified CNCs as fillers; contrasted with vinylated CNCs where filler alignment is hindered",
+        "mechanism_category": "established concept cited by authors",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-filler-viscosity-kinetics-stress-reduction",
+        "name": "filler-induced viscosity/radical scavenging affects polymerization kinetics and lowers measured stress",
+        "driver": "increased viscosity of the reaction mass in the presence of fillers and reported radical scavenging by CNCs interfering with polymerization",
+        "response_property": "measured stress of the resulting composite (polymer architecture/kinetics)",
+        "direction": "↓ measured stresses",
+        "material_family": "pHEMA composites with CNC fillers",
+        "scope_features": "authors present this as a possible explanation; also invoked as possible cause of reduced stiffness at 1 and 2 wt % TEGDMA via the gel effect",
+        "mechanism_category": "author hypothesis (stated as possible)",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-water-plasticization-tg",
+        "name": "water plasticization and tacticity govern pHEMA glass transition",
+        "driver": "disruption of the hydrogen-bond network between the 2-ethyl side chains by water acting as plasticizer, together with polymer tacticity and polymerization medium",
+        "response_property": "glass transition temperature of pHEMA",
+        "direction": "↓ with increasing water content; syndiotactic higher than atactic",
+        "material_family": "pHEMA and its hydrogel composites polymerized in aqueous media",
+        "scope_features": "authors state both factors are reflected in their experiments; atactic pHEMA polymerized with significant water gives Tg slightly below 80 °C; plasticization by residual water/monomer was ruled out by extraction experiments, so architecture is concluded to be responsible",
+        "mechanism_category": "literature-attributed mechanism applied by authors",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-filler-network-architecture-tg-reduction",
+        "name": "filler addition and higher cross-linker content reduce Tg via polymer architecture",
+        "driver": "alteration of polymer architecture (network formation) caused by adding fillers to the reaction medium or increasing cross-linker concentration",
+        "response_property": "glass transition temperature",
+        "direction": "↓",
+        "material_family": "pHEMA composites with CNC fillers and TEGDMA-cross-linked pHEMA",
+        "scope_features": "plasticization by water or residual monomer/oligomer excluded by DMSO swelling/ethanol extraction and vacuum drying; small amounts of monomeric cross-linker instead gave the highest Tg (loosely cross-linked network)",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-hydroxyl-side-reaction-limits-vinylation",
+        "name": "competing hydroxyl-ion ring opening of AGE limits vinylation yield",
+        "driver": "nucleophilic epoxide ring-opening by hydroxyl ions competing with cellulose alcoholates",
+        "response_property": "achievable yield of the CNC vinylation modification",
+        "direction": "↓ yield",
+        "material_family": "aqueous heterogeneous modification of TEMPO-oxidized cellulose nanocrystals with allyl glycidyl ether",
+        "scope_features": "specific to aqueous alkaline medium; authors note removal of water and use of strong non-nucleophilic base in aprotic solvent would avoid the limitation but is impractical while keeping nanocrystals dispersed",
+        "mechanism_category": "author mechanistic interpretation of competing reactions",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-water-protonation-limits-oligomerization",
+        "name": "abundant water suppresses AGE oligomerization/ROP",
+        "driver": "abundance of water ensuring reactive hydroxyl groups are likely protonated between separate addition steps of epoxy units",
+        "response_property": "growth of longer oligomers / full-scale ring-opening polymerization of allyl glycidyl ether",
+        "direction": "↓ (suppressed)",
+        "material_family": "aqueous modification of cellulose nanocrystals with allyl glycidyl ether",
+        "scope_features": "specific to the aqueous reaction medium chosen",
+        "mechanism_category": "author mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-surface-chain-desorption-dilution",
+        "name": "surface modification and chain scission lower measured carboxyl content",
+        "driver": "mass dilution by grafted moieties, preferential removal/desorption of charged surface chains, and β-elimination chain scission in alkaline medium",
+        "response_property": "specific carboxyl group content of modified CNCs",
+        "direction": "↓",
+        "material_family": "TEMPO-oxidized cellulose nanocrystals modified with allyl glycidyl ether",
+        "scope_features": "authors state the charged, most-exposed surface chains become more hydrophilic and desorb, and β-elimination lowers molecular weight of charged chains; used to explain lower [COOH] after modification",
+        "mechanism_category": "author interpretation of observed trends",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-alkaline-beta-elimination-depolymerization",
+        "name": "β-elimination in alkaline electrolyte/reaction medium causes partial depolymerization",
+        "driver": "β-elimination reactions of C2/C3 carbonyl functionalities in the alkaline system",
+        "response_property": "partial depolymerization / molecular weight of cellulose chains",
+        "direction": "↓ molecular weight",
+        "material_family": "TEMPO-oxidized cellulose nanocrystals in alkaline medium",
+        "scope_features": "carbonyl functionalities introduced as a side reaction of TEMPO oxidation; observed as formate peak in NMR of the alkaline electrolyte system and proposed as depolymerization source during modification",
+        "mechanism_category": "author mechanistic interpretation",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-swelling-cellulose-I-to-II",
+        "name": "alkaline swelling and grafted moieties ease cellulose I to II transition",
+        "driver": "swelling of cellulose in the basic reaction medium together with increased solubility from surface charges and grafted epoxy moieties",
+        "response_property": "cellulose crystalline polymorph transition (cellulose I toward cellulose II) and crystallite domain size",
+        "direction": "partial transition; ↓ domain size",
+        "material_family": "TEMPO-oxidized cellulose nanocrystals modified in 6 wt % NaOH",
+        "scope_features": "authors note the medium is shy of mercerization conditions but charges/grafts ease swelling; also mass dilution by amorphous grafts lowers signal-to-noise",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      }
+    ]
+  }
+}

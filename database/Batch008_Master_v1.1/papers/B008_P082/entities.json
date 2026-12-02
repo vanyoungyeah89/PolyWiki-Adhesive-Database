@@ -1,0 +1,916 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-CG3-GELNs",
+        "name": "CG3-GELNs hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-CS-GMA",
+            "role": "network_precursor",
+            "amount": 2,
+            "unit": "mass_ratio_part",
+            "basis": "CS-GMA/MPC mass ratio 2:5 (CG3)"
+          },
+          {
+            "ref": "MC-MPC",
+            "role": "network_precursor",
+            "amount": 5,
+            "unit": "mass_ratio_part",
+            "basis": "CS-GMA/MPC mass ratio 2:5 (CG3)"
+          },
+          {
+            "ref": "MC-GELNs",
+            "role": "therapeutic_cargo",
+            "basis": "an identical amount of GELNs was incorporated into each CG precursor solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-CS-GMA",
+        "name": "methacrylated chondroitin sulfate (CS-GMA)",
+        "material_type": "polymer_derivative",
+        "components": [
+          {
+            "ref": "MC-chondroitin-sulfate",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-glycidyl-methacrylate",
+            "role": "methacrylating_agent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-chondroitin-sulfate",
+        "name": "chondroitin sulfate (CS)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-glycidyl-methacrylate",
+        "name": "glycidyl methacrylate (GMA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-MPC",
+        "name": "2-methacryloyloxyethyl phosphorylcholine (MPC)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-GELNs",
+        "name": "ginger-derived exosome-like nanoparticles (GELNs)",
+        "material_type": "natural_nanoparticle",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-CG",
+        "name": "CG hydrogel (CS-GMA/MPC, without GELNs)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-CS-GMA",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "MC-MPC",
+            "role": "network_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CS-GMA-synthesis",
+        "name": "CS-GMA synthesis by GMA methacrylation",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve CS in ultrapure water, add TBAB and TEA, magnetic stirring"
+          },
+          {
+            "order": 2,
+            "operation": "gradually add GMA; reaction at room temperature for 24 h"
+          },
+          {
+            "order": 3,
+            "operation": "purify by dialysis against ultrapure water"
+          },
+          {
+            "order": 4,
+            "operation": "lyophilize to obtain CS-GMA"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-chondroitin-sulfate"
+          },
+          {
+            "ref": "MC-glycidyl-methacrylate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CS-GMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-CG3-GELNs-photocrosslinking",
+        "name": "CG3-GELNs preparation by I2959-mediated UV photocrosslinking",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix CS-GMA and MPC at 2:5 mass ratio in precursor solution"
+          },
+          {
+            "order": 2,
+            "operation": "incorporate an identical amount of GELNs into CG precursor solution"
+          },
+          {
+            "order": 3,
+            "operation": "I2959-mediated UV photocrosslinking to generate CG3-GELNs"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CS-GMA",
+            "amount": 2,
+            "unit": "mass_ratio_part",
+            "basis": "CS-GMA/MPC mass ratio 2:5"
+          },
+          {
+            "ref": "MC-MPC",
+            "amount": 5,
+            "unit": "mass_ratio_part",
+            "basis": "CS-GMA/MPC mass ratio 2:5"
+          },
+          {
+            "ref": "MC-GELNs"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CG3-GELNs"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-CG-UV-photocrosslinking",
+        "name": "CG hydrogel preparation by UV photocrosslinking",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix CS-GMA and MPC precursor solution"
+          },
+          {
+            "order": 2,
+            "operation": "UV photocrosslinking (VA-044-mediated polymerization during preliminary screening; I2959 used for final GELNs-loaded formulations)"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CS-GMA"
+          },
+          {
+            "ref": "MC-MPC"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-CG"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-GELNs-isolation",
+        "name": "GELNs isolation from fresh ginger juice",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "wash and cut fresh ginger, homogenize with blender to crude juice"
+          },
+          {
+            "order": 2,
+            "operation": "centrifuge 1000 × g, 10 min; collect supernatant"
+          },
+          {
+            "order": 3,
+            "operation": "centrifuge 3000 × g, 30 min; then 10 000 × g, 60 min"
+          },
+          {
+            "order": 4,
+            "operation": "filter supernatant through 0.22-µm membrane"
+          },
+          {
+            "order": 5,
+            "operation": "ultracentrifuge 100 000 × g, 120 min"
+          },
+          {
+            "order": 6,
+            "operation": "resuspend pellet in sterile PBS; store at −80°C"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELNs"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-CG3-GELNs-local-application",
+        "name": "Topical local cortical application of CG3-GELNs after CCI",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "CCI performed; bleeding controlled"
+          },
+          {
+            "order": 2,
+            "operation": "5 µL CG3-GELNs hydrogel placed over cortical lesion site to cover exposed injured cortex"
+          },
+          {
+            "order": 3,
+            "operation": "scalp closed"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CG3-GELNs",
+            "amount": 3,
+            "unit": "µg GELNs per mouse",
+            "basis": "equivalent total GELNs dose"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-CG3-GELNs-lyophilization",
+        "name": "Lyophilization of CG3-GELNs for swelling measurement",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "lyophilize hydrogel samples to obtain dry weight Wd"
+          },
+          {
+            "order": 2,
+            "operation": "immerse in PBS pH 7.4 at 37°C for 24 h; record swollen weight Ws"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-CG3-GELNs"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-rheology-MCR302",
+        "name": "Rheological strain/time sweep, viscosity and step-strain recovery (MCR302)",
+        "technique": "rheology",
+        "instrument": "MCR302 rheometer (Anton Paar) with 25-mm geometry",
+        "conditions": {
+          "geometry": "25 mm"
+        },
+        "procedures": "Strain-sweep for strain-dependent viscoelastic behavior; time-sweep under fixed oscillatory conditions monitoring G′ and G″; shear viscosity over a range of shear rates; structural recovery by alternating high- and low-strain conditions.",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-swelling-gravimetric",
+        "name": "Gravimetric swelling ratio in PBS",
+        "technique": "gravimetric swelling",
+        "conditions": {
+          "medium": "PBS pH 7.4",
+          "temperature": "37 °C",
+          "duration": "24 h"
+        },
+        "procedures": "Weigh lyophilized sample (Wd), immerse in PBS, remove excess surface liquid, record Ws; swelling ratio = [(Ws − Wd)/Wd] × 100%.",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-wet-mass-PBS",
+        "name": "Time-dependent relative wet mass in PBS",
+        "technique": "gravimetric wet-mass monitoring",
+        "conditions": {
+          "medium": "PBS",
+          "duration": "up to 14 d"
+        },
+        "procedures": "Initial dry mass defined as 100%; relative wet mass = (Wt/Wd) × 100%.",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-release-BCA",
+        "name": "In vitro GELNs release from CG3-GELNs quantified by BCA",
+        "technique": "in vitro release with BCA protein assay",
+        "conditions": {
+          "medium": "PBS"
+        },
+        "procedures": "Incubate hydrogel in PBS; collect release medium at predetermined time points and replace with equal volume fresh PBS; quantify released GELNs-associated protein by BCA assay.",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-TEM-GELNs",
+        "name": "TEM imaging of GELNs",
+        "technique": "transmission electron microscopy",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-DLS-zeta-GELNs",
+        "name": "DLS and zeta-potential analysis of GELNs",
+        "technique": "dynamic light scattering and zeta potential",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-SDS-PAGE-agarose-RNA",
+        "name": "Agarose gel electrophoresis of GELN RNA and SDS-PAGE of GELN proteins",
+        "technique": "agarose gel electrophoresis and SDS-PAGE",
+        "procedures": "RNA electrophoresis before and after RNase A treatment; SDS-PAGE of GELN-associated proteins.",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-GELNs-stability-pH-enzyme",
+        "name": "GELNs stability under pH and enzyme challenge",
+        "technique": "DLS and TEM after pH/enzyme treatment",
+        "conditions": {
+          "enzyme_treatment": "DNase I, RNase A, or proteinase K at 37 °C for 30 min",
+          "pH_conditions": "pH 2.0, 5.5, 7.0, 12.0 for 30 min"
+        },
+        "procedures": "GELNs exposed to enzymes or pH conditions followed by DLS and/or TEM analysis.",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-hemolysis-sheep-erythrocyte",
+        "name": "Sheep erythrocyte hemolysis assay of GELNs",
+        "technique": "hemolysis assay",
+        "conditions": {
+          "concentrations": "0.25, 0.5, 1.0 mg mL−1 GELNs",
+          "cells": "sheep erythrocytes",
+          "temperature": "37 °C"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-invivo-fluorescence-biodistribution",
+        "name": "Whole-body and ex vivo fluorescence imaging of DiR-labeled GELNs",
+        "technique": "in vivo near-infrared fluorescence imaging",
+        "conditions": {
+          "time_points": "3 h, 6 h, 1 d, 2 d, 3 d, 10 d"
+        },
+        "procedures": "DiR-labeled GELNs administered by four routes; whole-body fluorescence imaging at indicated time points; organs collected for ex vivo imaging.",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-NMR-CS-GMA",
+        "name": "1H NMR verification of CS-GMA methacrylation",
+        "technique": "1H NMR spectroscopy",
+        "instrument": "400 MHz NMR spectrometer",
+        "procedures": "Degree of methacrylation determined from integrated methyl proton signals of introduced methacrylate groups relative to characteristic methyl signal of CS.",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-SEM-hydrogel",
+        "name": "SEM imaging of lyophilized CG3-GELNs",
+        "technique": "field-emission scanning electron microscopy",
+        "procedures": "Lyophilized hydrogel samples sputter-coated before imaging.",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-confocal-PKH26",
+        "name": "Confocal 3D imaging of PKH26-labeled GELNs in hydrogel",
+        "technique": "confocal laser scanning microscopy",
+        "procedures": "PKH26-labeled GELNs incorporated into hydrogel matrix and imaged by confocal microscopy.",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "TP-injectability-needle",
+        "name": "Injectability by needle extrusion",
+        "technique": "extrusion through needle",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "TP-cell-attachment-antifouling",
+        "name": "Nonspecific cell attachment assay (HT22, C8-D1A, BV2)",
+        "technique": "bright-field microscopy and immunofluorescence quantification of attached cells",
+        "procedures": "HT22, C8-D1A, and BV2 cells seeded on blank, CG, and CG-GELNs surfaces; attached cells assessed by bright-field microscopy and immunofluorescence-based quantification.",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "TP-RNAseq-cortex",
+        "name": "Cortical RNA sequencing on Illumina NovaSeq 6000",
+        "technique": "strand-specific RNA sequencing",
+        "instrument": "Illumina NovaSeq 6000, paired-end 150-bp reads",
+        "procedures": "Polyadenylated mRNA enriched; libraries sequenced; adapter removal and quality filtering; alignment to mouse reference genome with HISAT2; DEGs by DESeq2 with |log2 fold change| ≥ 1 and FDR < 0.05; PCA and GO/KEGG enrichment.",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "TP-smallRNAseq-GELNs",
+        "name": "GELNs small-RNA sequencing on Illumina HiSeq 2500",
+        "technique": "small-RNA sequencing",
+        "instrument": "Illumina HiSeq 2500, single-end reads",
+        "procedures": "Small-RNA library construction; adapter removal and quality filtering; miRNA identification and annotation using miRDeep2 and miRBase.",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "TP-ELISA-cytokines",
+        "name": "ELISA quantification of TNF-α, IL-1β, IL-6, IL-10, TGF-β1",
+        "technique": "enzyme-linked immunosorbent assay",
+        "procedures": "Cortical tissue homogenates: TNF-α, IL-1β, IL-6 normalized to total protein by BCA and expressed as pg/mg protein; BV2 culture supernatants: TNF-α, IL-1β, IL-10, TGF-β1 quantified.",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "TP-RTqPCR",
+        "name": "RT-qPCR of cytokines, Spp1 and miR-396",
+        "technique": "reverse transcription quantitative PCR",
+        "procedures": "Relative expression by 2^−ΔΔCt method; Gapdh reference for mRNA; U6 snRNA reference for miRNA.",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "TP-mtDNA-qPCR",
+        "name": "qPCR determination of relative mtDNA copy number",
+        "technique": "quantitative PCR on total genomic DNA",
+        "procedures": "Mitochondrial targets mt-Cytb, D-loop, mt-Nd1 quantified and normalized to nuclear reference gene Tert.",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "TP-oxidative-stress-kits",
+        "name": "MDA, SOD, CAT, GSH-Px, ATP and Ca2+ assays",
+        "technique": "commercial assay kits",
+        "procedures": "MDA content, SOD, CAT, GSH-Px activities, ATP content, and Ca2+ levels measured using commercial assay kits.",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "TP-JC1-staining",
+        "name": "JC-1 fluorescence staining of mitochondrial membrane potential",
+        "technique": "JC-1 fluorescence staining",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "TP-Western-blot-SPP1",
+        "name": "Western blotting of SPP1",
+        "technique": "Western blotting",
+        "procedures": "Band intensities normalized to corresponding loading control.",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "TP-dual-luciferase",
+        "name": "Dual-luciferase reporter assay for Spp1 3′UTR/miR-396",
+        "technique": "dual-luciferase reporter assay",
+        "procedures": "WT and mutant firefly luciferase reporter constructs containing predicted miR-396-responsive sequence within Spp1 coding region co-transfected with miR-396 mimic or NC mimic into HEK293T cells; firefly luciferase normalized to Renilla luciferase.",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "TP-flow-cytometry",
+        "name": "Intracellular flow cytometry of TNF-α and IL-10",
+        "technique": "flow cytometry",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "TP-cellular-uptake-PKH67",
+        "name": "Fluorescence microscopy of PKH67-labeled GELNs uptake by BV2 cells",
+        "technique": "fluorescence microscopy",
+        "procedures": "GELNs labeled with PKH67, unbound dye removed, incubated with BV2 cells; cells washed, fixed, counterstained with DAPI, examined by fluorescence microscopy.",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "TP-OFT",
+        "name": "Open-field test",
+        "technique": "open-field behavioral test with automated video tracking",
+        "conditions": {
+          "duration": "5 min"
+        },
+        "procedures": "Mice freely explore open-field arena for 5 min; center-zone entries and time in center recorded.",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "TP-TCST",
+        "name": "Three-chamber social test",
+        "technique": "three-chamber social test",
+        "procedures": "Habituation, sociability and social-novelty phases; interaction times with empty cage, familiar mouse, novel mouse recorded; sociability and social-novelty indices calculated.",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "TP-MWM",
+        "name": "Morris water maze",
+        "technique": "Morris water maze",
+        "procedures": "Acquisition training to locate submerged platform followed by probe trial with platform removed; crossings over former platform location and latency to first reach it recorded.",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "TP-Histology-staining",
+        "name": "H&E, Masson's trichrome, Picrosirius Red and immunofluorescence histology",
+        "technique": "histopathological staining and immunofluorescence",
+        "procedures": "H&E for general morphology; Masson's trichrome and Picrosirius Red for collagen deposition/fibrosis; immunofluorescence for COL-I, COL-III, α-SMA, vimentin, GFAP, Iba1, TNF-α, IL-1β, IL-6, ZO-1, claudin-5, occludin, AQP4, 4-HNE/NeuN, BDNF, and double stainings.",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "TP-Golgi-Cox",
+        "name": "Golgi-Cox staining and Sholl analysis",
+        "technique": "Golgi-Cox staining",
+        "procedures": "Visualization of neuronal dendrites and dendritic spines; quantification of dendritic branch length, Sholl intersections, and spine density.",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "TP-Evans-blue",
+        "name": "Evans blue extravasation assay for BBB integrity",
+        "technique": "Evans blue extravasation",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "TP-brain-water-content",
+        "name": "Brain water content by wet/dry weight",
+        "technique": "wet/dry weight method",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "TP-TEM-tissue",
+        "name": "TEM of peri-lesional cortical tissue",
+        "technique": "transmission electron microscopy",
+        "procedures": "Ultrastructural examination of blood–brain barrier, mitochondria, synapses, and postsynaptic densities; quantitative image analyses under consistent acquisition settings.",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-TEM-GELNs",
+        "property": "particle_diameter_TEM",
+        "value_range": "50-100",
+        "unit": "nm",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-DLS-zeta-GELNs",
+        "property": "hydrodynamic_size_peak",
+        "value": 183.4,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-DLS-zeta-GELNs",
+        "property": "zeta_potential",
+        "value": -18.8,
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-SDS-PAGE-agarose-RNA",
+        "property": "protein_molecular_weight_range_SDS-PAGE",
+        "value_range": "15-100",
+        "unit": "kDa",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-DLS-zeta-GELNs",
+        "property": "hydrodynamic_size_peak_pH7.0",
+        "value": 183.5,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-GELNs-stability-pH-enzyme",
+        "property": "hydrodynamic_size_peak_pH5.5",
+        "value": 225.9,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-GELNs-stability-pH-enzyme",
+        "property": "particle_size_populations_pH2.0",
+        "value": "51.7, 297.7, 5310",
+        "unit": "nm",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-AUTO-007",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-GELNs-stability-pH-enzyme",
+        "property": "hydrodynamic_size_peak_pH12.0",
+        "value": 31.48,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-AUTO-008",
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "material": "MC-GELNs",
+        "process": "PC-GELNs-isolation",
+        "protocol": "TP-hemolysis-sheep-erythrocyte",
+        "property": "hemolysis_rate",
+        "value": "<5",
+        "unit": "%",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-CS-GMA",
+        "process": "PC-CS-GMA-synthesis",
+        "protocol": "TP-NMR-CS-GMA",
+        "property": "degree_of_methacrylation",
+        "value": 33.32,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-CG3-GELNs",
+        "process": "PC-CG3-GELNs-lyophilization",
+        "protocol": "TP-swelling-gravimetric",
+        "property": "swelling_ratio",
+        "value_range": "~318",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-CG3-GELNs",
+        "process": "PC-CG3-GELNs-lyophilization",
+        "protocol": "TP-release-BCA",
+        "property": "cumulative_release_at_day1",
+        "value": "~50",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-CG3-GELNs",
+        "process": "PC-CG3-GELNs-lyophilization",
+        "protocol": "TP-release-BCA",
+        "property": "cumulative_release_plateau",
+        "value": "~90",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "PR-AUTO-013"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-CG-GELNs-physical-retention",
+        "name": "CG-GELNs local retention via physical conformability rather than chemical adhesion",
+        "driver": "physical conformability governed by bulk rheological properties and interfacial behavior (high viscosity, shear-thinning and structural recovery, interfacial wetting of the precursor solution, and cohesive dissipation during deformation)",
+        "response_property": "local retention at the injured cortical surface",
+        "direction": "up",
+        "material_family": "CS-GMA/MPC zwitterionic photocrosslinked hydrogel (CG-GELNs)",
+        "scope_features": "Retention relies on physical conformability, not chemical adhesion to tissue; reversible interactions within the CS-GMA/MPC network (hydrogen bonding and electrostatic interactions) are stated as likely contributors.",
+        "mechanism_category": "author interpretation / empirical rationale",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-MPC-antifouling",
+        "name": "Zwitterionic phosphorylcholine hydration layer limits nonspecific cellular attachment and fibrotic adhesion",
+        "driver": "highly hydrated antifouling interface formed by the zwitterionic phosphorylcholine groups of MPC",
+        "response_property": "nonspecific cellular attachment and subsequent fibrotic brain-skull adhesion",
+        "direction": "down",
+        "material_family": "MPC-containing zwitterionic hydrogels (CG and CG-GELNs)",
+        "scope_features": "Described for the MPC-based hydrated interface; supported by the authors' reduced attachment of HT22, C8-D1A and BV2 cells on CG and CG-GELNs surfaces.",
+        "mechanism_category": "author interpretation / empirical rationale",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "ME-CG-GELNs-biphasic-release",
+        "name": "Porous hydrogel network delivery temporally aligning GELNs release with the secondary injury cascade",
+        "driver": "porous CG-GELNs network regulating molecular diffusion, hydrogel-cargo interactions and matrix degradation, giving a biphasic release profile",
+        "response_property": "temporal local availability of GELNs during acute and early subacute phases of TBI",
+        "direction": "non_monotonic",
+        "material_family": "CS-GMA/MPC hydrogel delivering GELNs",
+        "scope_features": "Initial rapid release intended to cover the acute phase (BBB disruption, inflammatory signaling, microglial activation, oxidative stress); slower phase extends availability into the early subacute period; authors state this is a design rationale, not proof of efficacy.",
+        "mechanism_category": "author interpretation / design rationale",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "ME-miR-396-SPP1-axis",
+        "name": "GELNs-associated miR-396 suppresses Spp1/SPP1 to attenuate microglial inflammatory phenotype",
+        "driver": "GELNs-associated microRNA-396 targeting the Spp1 coding region and reducing SPP1 protein expression",
+        "response_property": "microglial inflammatory phenotype (pro-inflammatory TNF-alpha and IL-1beta versus anti-inflammatory IL-10 and TGF-beta1)",
+        "direction": "down",
+        "material_family": "GELNs (ginger-derived exosome-like nanoparticles) in BV2 microglial cells",
+        "scope_features": "Supported by dual-luciferase reporter assay with WT versus mutant Spp1 responsive sequence, Western blot of SPP1, and partial reversal of the miR-396 phenotype by Spp1 overexpression; authors state the axis is an important contributor rather than the sole mechanism, since GELNs contain multiple bioactive components.",
+        "mechanism_category": "author interpretation supported by functional experiments",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-secondary-injury-coupling",
+        "name": "Interconnected neuroinflammation, mitochondrial dysfunction and oxidative stress amplify each other after TBI",
+        "driver": "inflammatory signaling impairing mitochondrial homeostasis, and mitochondrial damage/oxidative stress amplifying inflammatory responses",
+        "response_property": "synaptic dysfunction and neurological deficit after TBI",
+        "direction": "up",
+        "material_family": "TBI secondary injury pathology (authors' synthesis of cited literature)",
+        "scope_features": "Presented as an interconnected, self-propagating cascade; the authors attribute the advantage of multi-target CG-GELNs treatment to this coupling, without establishing causality experimentally.",
+        "mechanism_category": "author interpretation / literature synthesis",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-early-intervention-downstream-benefit",
+        "name": "Early acute/early-subacute intervention interrupts the self-amplifying cascade, yielding later synaptic and behavioral benefit",
+        "driver": "early suppression of SPP1-dependent microglial inflammatory signaling together with preservation of BBB integrity and reduction of neuroinflammation, mitochondrial dysfunction and oxidative stress during the early phase",
+        "response_property": "later synaptic preservation and behavioral recovery",
+        "direction": "up",
+        "material_family": "CG-GELNs locally applied after TBI",
+        "scope_features": "Proposed interpretation to reconcile the decline of detectable Cy7 signal by day 4 with later benefits; authors state later recovery is a downstream consequence of early microenvironmental remodeling rather than requiring continuous presence of the formulation.",
+        "mechanism_category": "author interpretation / hypothesis",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-GELNs-pH-stability",
+        "name": "GELNs colloidal integrity retained under mildly acidic conditions but disrupted under strongly acidic or alkaline conditions",
+        "driver": "environmental pH (moderate swelling at mildly acidic pH; aggregation/heterogeneity at pH 2.0; disassembly at pH 12.0)",
+        "response_property": "colloidal/structural integrity of GELNs",
+        "direction": "non_monotonic",
+        "material_family": "GELNs (ginger-derived exosome-like nanoparticles)",
+        "scope_features": "Based on 30-min pH incubation with DLS/TEM readouts as described in the text; enzymatic challenge with DNase I, RNase A or proteinase K caused little or only modest change.",
+        "mechanism_category": "author interpretation of stability observations",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      }
+    ]
+  }
+}

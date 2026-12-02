@@ -1,0 +1,700 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PGD-hydrogel",
+        "material_type": "crosslinked",
+        "name": "PEGDA-gelatin-dopamine (PGD) composite hydrogel",
+        "components": [
+          {
+            "ref": "MC-PEGDA",
+            "role": "network_former_photosensitive"
+          },
+          {
+            "ref": "MC-gelatin-dopamine",
+            "role": "adhesive_component"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-PEGDA",
+        "material_type": "polymer_reagent",
+        "name": "poly(ethylene glycol) diacrylate (PEGDA)",
+        "notes": "Source describes PEGDA by molecular weight variants (4, 6, 10 and 20 kDa); no repeat-unit structure reported.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-gelatin-dopamine",
+        "material_type": "grafted_polymer",
+        "name": "gelatin-dopamine (GD)",
+        "components": [
+          {
+            "ref": "MC-gelatin",
+            "role": "backbone"
+          },
+          {
+            "ref": "MC-dopamine",
+            "role": "grafted_side_group"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-gelatin",
+        "material_type": "natural_polymer",
+        "name": "gelatin",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-dopamine",
+        "material_type": "small_molecule",
+        "name": "dopamine hydrochloride",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synthesis-GD",
+        "stage": "synthesis",
+        "name": "EDC/NHS-mediated grafting of dopamine onto gelatin",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve gelatin in PBS"
+          },
+          {
+            "order": 2,
+            "operation": "add EDC and NHS, adjust pH to 5 with HCl, stir 30 min to activate"
+          },
+          {
+            "order": 3,
+            "operation": "dissolve dopamine in deionized water and add dropwise"
+          },
+          {
+            "order": 4,
+            "operation": "shake overnight at 20–25 °C, 150 rpm"
+          },
+          {
+            "order": 5,
+            "operation": "dialyze using 3500 Da dialysis bag for 48 h with at least six fluid changes"
+          },
+          {
+            "order": 6,
+            "operation": "pre-lyophilize at -20 °C and freeze-dry for 48 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-gelatin",
+            "amount": "2",
+            "unit": "g"
+          },
+          {
+            "ref": "MC-dopamine",
+            "amount": "1",
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-gelatin-dopamine"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-synthesis-PGD-hydrogel",
+        "stage": "synthesis",
+        "name": "UV photo-crosslinking of PEGDA/GD solution into PGD hydrogel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve 10 mg lemon yellow in water to make 0.1% light absorber solution"
+          },
+          {
+            "order": 2,
+            "operation": "add 100 mg PEGDA to 1 mL light absorber solution and mix"
+          },
+          {
+            "order": 3,
+            "operation": "add 200 mg GD and 5 mg LAP photoinitiator; adjust pH with dilute HCl until dissolved"
+          },
+          {
+            "order": 4,
+            "operation": "pour into molds and irradiate with 365 nm UV light"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PEGDA",
+            "amount": "100",
+            "unit": "mg"
+          },
+          {
+            "ref": "MC-gelatin-dopamine",
+            "amount": "200",
+            "unit": "mg"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PGD-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-DLP-printing",
+        "stage": "processing",
+        "name": "DLP 3D printing of PGD hydrogel microcage modules",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "design model in UG NX 10.0 and export STL"
+          },
+          {
+            "order": 2,
+            "operation": "set printer parameters (layer height 20 µm, light intensity 14 mW cm-2, 10 base layers, base exposure 26 s, sheet exposure 24 s, Z speed 25 mm min-1, peeling distance 1 mm, peeling speed 10 mm min-1, peeling recovery 100 mm min-1)"
+          },
+          {
+            "order": 3,
+            "operation": "add configured solution to printer tank and print"
+          },
+          {
+            "order": 4,
+            "operation": "take out models and seal in EP tube at 4 °C"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PGD-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-adhesion-sodium-periodate",
+        "stage": "post-treatment",
+        "name": "oxidative crosslinking adhesion with sodium periodate",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "add sodium periodate solution dropwise to hydrogel adhesion interface"
+          },
+          {
+            "order": 2,
+            "operation": "press for 10 s to achieve oxidative crosslinking adhesion"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PGD-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-adhesion-ferric-chloride",
+        "stage": "post-treatment",
+        "name": "metal-chelation crosslinking adhesion with ferric chloride",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "add iron chloride solution dropwise to hydrogel adhesion interface"
+          },
+          {
+            "order": 2,
+            "operation": "press for 10 s to achieve crosslinked metal adhesion"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PGD-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-NMR-1H",
+        "name": "1H NMR spectroscopy",
+        "technique": "nuclear magnetic resonance hydrogen spectroscopy",
+        "instrument": "Bruker 600 MHz, Germany",
+        "sample_preparation": "20 mg composite material sample dissolved in heavy water and placed in NMR tube after full dissolution",
+        "data_processing": "MestReNova software",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "Fourier transform infrared spectroscopy",
+        "technique": "FTIR",
+        "instrument": "Thermo Scientific Nicolet 6700, USA",
+        "sample_preparation": "GD, gelatin, and dopamine prepared separately, mixed and ground with potassium bromide crystals",
+        "acquisition_range": "4000 to 400 cm-1",
+        "data_processing": "Origin software",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-rheology-oscillation",
+        "name": "Rheological modulus test (oscillation mode)",
+        "technique": "oscillation rheometry",
+        "instrument": "Haake Mars60, Germany",
+        "conditions": "fixed strain, frequency range 0.1 to 100 rad s-1",
+        "data_processing": "Origin software",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-tensile-compression",
+        "name": "Tensile and compression testing",
+        "technique": "tensile/compression testing",
+        "instrument": "ZHIQU ZQ770, China",
+        "sample_geometry": "cylindrical and flake shapes prepared by mold method",
+        "test_rate": "10 mm min-1",
+        "data_processing": "Origin software",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-swelling-water-absorption",
+        "name": "Swelling ratio and water absorption measurement",
+        "technique": "gravimetric/dimensional swelling measurement",
+        "sample_preparation": "flat sheets by mold method immersed in solutions to fully absorb water; diameters and weights measured before and after",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-SEM-cryo",
+        "name": "Cryo-SEM morphology observation",
+        "technique": "cold-field-emission scanning electron microscopy",
+        "instrument": "S-4800, HITACHI, Japan with Quorum PP3000T low-temperature sample carrier",
+        "sample_preparation": "hydrogels frozen in liquid nitrogen, transferred to sample carrier chamber, temperature raised to -90 °C then cooled to -180 °C to sublimate solid water; surfaces coated with platinum by sputter coater",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-adhesion-lap-shear-peel",
+        "name": "Lap shear and peel adhesion testing on pigskin",
+        "technique": "lap shear and peel tests",
+        "instrument": "ZHIQU ZQ770, China",
+        "sample_preparation": "pig skin with subcutaneous fat removed, cut into 1 cm × 2 cm rectangles, surface grease wiped with alcohol; 10 µL sodium periodate or iron chloride solution added dropwise to pigskin surface; PGD hydrogel placed and pressed to react",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-live-dead-CCK8",
+        "name": "Live/dead staining and CCK8 proliferation assay",
+        "technique": "live/dead cell staining and CCK8 assay",
+        "instrument": "laser confocal microscope (Nikon, Ni-E, Japan)",
+        "sample_preparation": "sterilized hydrogels in 24-well plates; HUVEC suspension 5 × 10^6 cells mL-1, 50 µL added dropwise to hydrogel surface, incubated 2 h; 1 mL culture medium added, changed on alternate days; live/dead staining at different time points; CCK8 (Beyotime, C0037) assays",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-immunofluorescence-CD31-vWF",
+        "name": "Immunofluorescence staining for CD31, vWF and cytoskeleton",
+        "technique": "immunofluorescence staining and laser confocal microscopy",
+        "sample_preparation": "FITC-Phalloidin cytoskeleton staining (Solarbio, CA1620), vWF (Servicebio GB11020) and CD31 (Servicebio, GB113151) immunofluorescence performed; compared with flat culture",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-3D-light-sheet-imaging",
+        "name": "3D light-sheet imaging of solvent-cleared organs",
+        "technique": "light sheet transparency imaging",
+        "instrument": "LiTone XL, Light innovation Technology, China",
+        "sample_preparation": "blood vessels stained with CD31 antibody; tissues made transparent using FDISCO kit (Jarvisbio, China)",
+        "acquisition": "depth imaging distance 5 µm",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-VonKossa-OCN",
+        "name": "Von Kossa and osteocalcin immunohistochemical staining",
+        "technique": "histological staining and immunohistochemistry",
+        "sample_preparation": "specimen dehydrated by ethanol gradient, paraffin-embedded, sectioned; Von Kossa: stained with 2% silver nitrate, rinsed with 5% Na2SO4 1–2 min, counterstained with alkaline magenta 10 s; OCN: incubated with rabbit anti-rat osteocalcin primary antibody overnight at 4 °C, then goat anti-rabbit secondary antibody, developed with diaminobenzidine tetrahydrochloride",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-statistics",
+        "name": "Statistical analysis",
+        "technique": "quantitative data analysis",
+        "software": "GraphPad Prism version 8.0",
+        "criteria": "minimum of three replicates per assay; significance at p < 0.05",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-adhesion-lap-shear-PGD1",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "lap_shear_adhesion_strength",
+        "value": 6.875,
+        "unit": "kPa",
+        "uncertainty": "± 2.316",
+        "value_type": "numerical",
+        "specimen": "PGD-1 (5% GD)",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-adhesion-lap-shear-PGD2",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "lap_shear_adhesion_strength",
+        "value": 5.775,
+        "unit": "kPa",
+        "uncertainty": "± 2.623",
+        "value_type": "numerical",
+        "specimen": "PGD-2 (10% GD)",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-adhesion-lap-shear-PGD3",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "lap_shear_adhesion_strength",
+        "value": 16.98,
+        "unit": "kPa",
+        "uncertainty": "± 2.192",
+        "value_type": "numerical",
+        "specimen": "PGD-3 (20% GD)",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-adhesion-peel-PGD1",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "peel_adhesion_strength",
+        "value": 4.37,
+        "unit": "kPa",
+        "uncertainty": "± 2.113",
+        "value_type": "numerical",
+        "specimen": "PGD-1 (5% GD)",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-adhesion-peel-PGD2",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "peel_adhesion_strength",
+        "value": 10.53,
+        "unit": "kPa",
+        "uncertainty": "± 3.366",
+        "value_type": "numerical",
+        "specimen": "PGD-2 (10% GD)",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-adhesion-peel-PGD3",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-adhesion-sodium-periodate",
+        "protocol": "TP-adhesion-lap-shear-peel",
+        "property": "peel_adhesion_strength",
+        "value": 15.34,
+        "unit": "kPa",
+        "uncertainty": "± 3.762",
+        "value_type": "numerical",
+        "specimen": "PGD-3 (20% GD)",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-spine-max-bending-angle",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "property": "maximum_bending_angle",
+        "value": 60,
+        "unit": "°",
+        "value_type": "numerical",
+        "specimen": "assembled 3D-printed spine models",
+        "notes": "Author states 'approximately 60°'; no test protocol reported for this mechanical manipulation.",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-spine-max-rotation-angle",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "property": "maximum_rotation_angle",
+        "value": 40,
+        "unit": "°",
+        "value_type": "numerical",
+        "specimen": "assembled 3D-printed spine models",
+        "notes": "Author states 'approximately 40°'; no test protocol reported.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-spine-compression-load-bearing",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "property": "compression_load_bearing_ratio",
+        "value": 136,
+        "unit": "times own weight",
+        "value_type": "numerical",
+        "specimen": "assembled 3D-printed spine models (hydrogel mass 147 mg)",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "conditions": {
+          "value_qualifier": "up to"
+        }
+      },
+      {
+        "id": "PR-printing-accuracy-PGD",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "property": "printable_feature_resolution",
+        "value": 600,
+        "unit": "µm",
+        "value_type": "numerical",
+        "specimen": "PGD hydrogels with different concentrations",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-VonKossa-positive-area-PGD-module",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "protocol": "TP-VonKossa-OCN",
+        "property": "Von_Kossa_positive_area_ratio",
+        "value": 35.5,
+        "unit": "%",
+        "uncertainty": "± 5.25",
+        "value_type": "numerical",
+        "specimen": "bone grafts in PGD hydrogel microcage modules, 4 weeks in nude mice",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "conditions": {
+          "value_qualifier": "about"
+        }
+      },
+      {
+        "id": "PR-OCN-positive-area-PGD-module",
+        "material": "MC-PGD-hydrogel",
+        "process": "PC-DLP-printing",
+        "protocol": "TP-VonKossa-OCN",
+        "property": "OCN_positive_area_ratio",
+        "value": 32.7,
+        "unit": "%",
+        "uncertainty": "± 5.005",
+        "value_type": "numerical",
+        "specimen": "bone grafts in PGD hydrogel microcage modules, 4 weeks in nude mice",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-catechol-concentration-adhesion",
+        "driver": "catechol group concentration in PGD hydrogel (GD content)",
+        "response_property": "adhesion strength (lap shear and peel) to pigskin",
+        "direction": "increase",
+        "material_family": "catechol-modified gelatin/PEGDA composite hydrogels",
+        "scope_features": "oxidative crosslinking adhesion with sodium periodate at the hydrogel-tissue interface; adhesion mediated by reaction between catechol groups and hydroxyl or sulfhydryl groups on skin",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-adhesion-lap-shear-PGD3",
+          "PR-adhesion-peel-PGD3"
+        ],
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "ME-oxidative-crosslink-bond-energy",
+        "driver": "crosslinking mode at the adhesion interface (oxidative crosslinking by sodium periodate vs metal chelation by ferric chloride)",
+        "response_property": "chemical bond energy formed at the adhesion interface",
+        "direction": "oxidative crosslinking yields higher bond energy than metal crosslinking",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "as concluded by the authors from FTIR of reacted hydrogels; reported to result in stable adhesion of oxidatively crosslinked hydrogels under stretching while metal-crosslinked hydrogels separated from the interface",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "ME-PEGDA-MW-self-healing",
+        "driver": "molecular weight of PEGDA in the hydrogel",
+        "response_property": "self-healing capability",
+        "direction": "increase (higher PEGDA molecular weight gives more pronounced self-healing)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "PEGDA of 4, 6, 10 and 20 kDa at 10% mass concentration with 20% mass concentration GD; author attributes behavior to hydrogen bonding",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "ME-PEGDA-MW-network-density-swelling",
+        "driver": "molecular weight of PEGDA (smaller molecular weight gives denser crosslinked network)",
+        "response_property": "swelling ratio",
+        "direction": "decrease (smaller PEGDA molecular weight gives denser network and lesser swelling)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "stated in figure caption text; swelling measured in distilled water and urea solution, with hydrogen bond formation inferred from increased swelling in urea",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "ME-PEGDA-MW-modulus",
+        "driver": "molecular weight of PEGDA (higher molecular weight)",
+        "response_property": "Young's modulus and stiffness (softer hydrogel)",
+        "direction": "decrease (higher PEGDA molecular weight gives lower Young's modulus and softer hydrogel)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "indicated by compressive strain-stress curve slope and tensile stress-strain behavior",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "ME-GD-concentration-softening",
+        "driver": "GD concentration",
+        "response_property": "hardness (Young's modulus / compression stress)",
+        "direction": "decrease (higher GD concentration gives softer PGD hydrogel)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "reported alongside no significant change in elongation fracture rate with GD addition",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "ME-GD-concentration-porosity",
+        "driver": "GD concentration",
+        "response_property": "porosity of PGD composite hydrogels",
+        "direction": "decrease (porosity gradually decreased with increasing GD concentration)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "observed by cryo-SEM morphology",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "ME-GD-hydrogen-bonding-urea",
+        "driver": "hydrogen bond formation within the hydrogel",
+        "response_property": "water absorption in urea solution",
+        "direction": "increase (greater water absorption in urea solution indicates hydrogen bond formation, as these bonds disassemble in urea)",
+        "material_family": "PGD composite hydrogels",
+        "scope_features": "urea solution versus PBS; effect especially at higher GD concentrations; hydrogen bonds attributed to PEGDA providing reversible hydrogen bonding at the hydrogel interface",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "ME-GD-concentration-precursor-viscosity",
+        "driver": "GD concentration in the hydrogel precursor solution",
+        "response_property": "loss modulus G'' (viscosity of precursor liquid)",
+        "direction": "increase (loss modulus increased, liquid became viscous)",
+        "material_family": "PGD composite hydrogel precursor solutions",
+        "scope_features": "measured by oscillatory rheometry in the frequency range 0.1 to 100 rad s-1",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-microcage-supportive-isolation-survival",
+        "driver": "microcage module shell structure providing mechanical support and partial isolation",
+        "response_property": "in vivo survival of tissue-engineered bone grafts",
+        "direction": "increase (higher graft survival within microcage modules than direct subcutaneous grafting)",
+        "material_family": "PGD hydrogel microcage modules in tissue engineering",
+        "scope_features": "author-stated possible attribution: supportive effect alleviates mechanical compression of graft by surrounding tissue, and partial isolation reduces infiltration of inflammatory cells",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-VonKossa-positive-area-PGD-module",
+          "PR-OCN-positive-area-PGD-module"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-HUVEC-microtissue-vascularization",
+        "driver": "addition of HUVEC-laden microtissues within the microcage module",
+        "response_property": "in vivo vascularization and vascular network formation within grafts",
+        "direction": "increase",
+        "material_family": "PGD hydrogel microcage modules",
+        "scope_features": "attributed to additional endothelial cells forming new blood vessels and connecting with tissue vessels in situ; even distribution of HUVEC microtissues proposed to induce vascular networks",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      }
+    ]
+  }
+}

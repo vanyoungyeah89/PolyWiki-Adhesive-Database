@@ -1,0 +1,878 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PBA-co-PIBA",
+        "name": "P(BA-co-IBA) viscoelastic elastomer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "SM-butyl-acrylate",
+            "role": "monomer, soft segment"
+          },
+          {
+            "ref": "SM-isobornyl-acrylate",
+            "role": "monomer, hard segment, molar ratio f = M_IBA/(M_IBA+M_BA)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "SM-butyl-acrylate",
+        "name": "n-butyl acrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "SM-isobornyl-acrylate",
+        "name": "isobornyl acrylate",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "SM-irgacure-2959",
+        "name": "Irgacure 2959 (2-hydroxy-4'-(2-hydroxyethoxy)-2-methylpropiophenone)",
+        "material_type": "photoinitiator",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "SM-benzophenone",
+        "name": "benzophenone (BP)",
+        "material_type": "photoinitiator",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "SM-acrylamide",
+        "name": "acrylamide",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "SM-MBA",
+        "name": "N,N′-methylenebis(acrylamide)",
+        "material_type": "crosslinker",
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "SM-BSA",
+        "name": "bovine serum albumin",
+        "material_type": "protein",
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "SM-NaCl",
+        "name": "sodium chloride",
+        "material_type": "salt",
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PBA-co-PIBA-UV-polymerization",
+        "name": "UV-initiated free-radical copolymerization of BA/IBA in glass cell",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "mix liquid monomers with initiator",
+            "details": "desired amount of two liquid monomers mixed with Irgacure 2959 (0.1 mol% of monomers), stirred evenly"
+          },
+          {
+            "operation": "inject into closed reaction cell",
+            "details": "two glass plates separated by a 1 mm silicon spacer"
+          },
+          {
+            "operation": "free-radical copolymerization under UV",
+            "details": "UV light intensity 50 W, wavelength 365 nm, 2 h"
+          }
+        ],
+        "input_components": [
+          {
+            "ref": "SM-butyl-acrylate"
+          },
+          {
+            "ref": "SM-isobornyl-acrylate"
+          },
+          {
+            "ref": "SM-irgacure-2959",
+            "amount": 0.1,
+            "unit": "mol% of monomers"
+          }
+        ],
+        "product_ref": "MC-PBA-co-PIBA",
+        "form": "elastomer sheet, 1 mm thick",
+        "evidence_refs": [
+          "EV-000010",
+          "EV-000062"
+        ],
+        "stage": "synthesis"
+      },
+      {
+        "id": "PC-multilayer-sensor-in-situ-polymerization",
+        "name": "In situ polymerization of BSA/PAAm double-network hydrogel between P(BA-co-IBA) elastomer layers",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "prepare precursor solution",
+            "details": "monomers BSA (300 mg mL-1) and AAm (20 wt%), crosslinker MBA (0.03 mol% of AAm), initiator BP (6 mg mL-1), NaCl (0.5 m) in 5 mL deionized water, stirred"
+          },
+          {
+            "operation": "remove oxygen",
+            "details": "nitrogen pumping"
+          },
+          {
+            "operation": "fill mold between two elastomer layers",
+            "details": "two pieces of f = 0.4 P(BA-co-IBA) elastomer on each inside"
+          },
+          {
+            "operation": "form BSA network",
+            "details": "water bath at 80 °C for 10 min"
+          },
+          {
+            "operation": "polymerize PAAm network",
+            "details": "BP under UV light (365 nm, 50 W) for 2 h"
+          }
+        ],
+        "input_components": [
+          {
+            "ref": "SM-BSA",
+            "amount": 300,
+            "unit": "mg mL^-1"
+          },
+          {
+            "ref": "SM-acrylamide",
+            "amount": 20,
+            "unit": "wt%"
+          },
+          {
+            "ref": "SM-MBA",
+            "amount": 0.03,
+            "unit": "mol% of AAm"
+          },
+          {
+            "ref": "SM-benzophenone",
+            "amount": 6,
+            "unit": "mg mL^-1"
+          },
+          {
+            "ref": "SM-NaCl",
+            "amount": 0.5,
+            "unit": "m"
+          },
+          {
+            "ref": "MC-PBA-co-PIBA",
+            "role": "encapsulating elastomer layers"
+          }
+        ],
+        "form": "sandwiched multilayer resistive sensor",
+        "evidence_refs": [
+          "EV-000011",
+          "EV-000063"
+        ],
+        "stage": "synthesis"
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-WAXS-SAXS",
+        "name": "WAXS/SAXS measurement",
+        "technique": "wide- and small-angle X-ray scattering",
+        "instrument": "modified Xeuss system (Xenocs France) with Pilatus 100K detector (DECTRIS), multilayer focused Cu Kα source (GeniX3D Cu ULD)",
+        "conditions": "50 kV, 0.6 mA, λ = 0.154 nm",
+        "specimen": "as-prepared P(BA-co-IBA) elastomers, thickness 1 mm",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-DSC",
+        "name": "Differential scanning calorimetry heat-cool cycle",
+        "technique": "DSC",
+        "conditions": "25 to 125 °C at 10 °C min-1; isothermal 125 °C 10 min; 125 to -100 °C at 10 °C min-1; -100 to 125 °C at 10 °C min-1; last heating cycle recorded",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-optical-microscope",
+        "name": "Polarizing optical microscope observation of cut healing",
+        "technique": "optical microscopy",
+        "instrument": "SMART-POL polarizing microscope; Canon EOS 7500 camera",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-tensile",
+        "name": "Uniaxial tensile test",
+        "technique": "uniaxial tensile",
+        "instrument": "WSM-10 kN tensile machine",
+        "conditions": "testing velocity 100 mm min-1, in air",
+        "specimen": "dumbbell-shaped samples 50 mm length, 4 mm width, 1 mm thickness",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-loading-unloading",
+        "name": "Loading-unloading test",
+        "technique": "loading-unloading tensile",
+        "instrument": "WSM-10 kN tensile machine",
+        "conditions": "stretched to a certain strain then unloaded at same velocity (10 to 200 mm min-1); recovery waiting time 0 to 10 min",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-trouser-tearing",
+        "name": "Trouser tearing test",
+        "technique": "trouser tearing",
+        "instrument": "WSM-10 kN tensile machine",
+        "conditions": "displacement velocity 50 mm min-1",
+        "specimen": "length 50 mm, width 8 mm, thickness 1 mm, initial notch 20 mm",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-90deg-peeling",
+        "name": "90° peeling test",
+        "technique": "90° peel test",
+        "instrument": "WSM-10 kN tensile machine",
+        "conditions": "testing velocity 50 mm min-1; sample backside glued to PET film; width 8-15 mm, thickness 0.2-3 mm; typical geometry 30 mm length, 10 mm width, 1 mm thickness; glass plate substrate",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "Lap shear test",
+        "technique": "lap shear",
+        "instrument": "WSM-10 kN tensile machine",
+        "conditions": "testing velocity 10 mm min-1; glass plate substrate",
+        "specimen": "20 x 20 mm2 square, thickness 10 mm",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-stress-relaxation",
+        "name": "Stress relaxation test on lap shear setup",
+        "technique": "stress relaxation",
+        "conditions": "fixed strain 10%",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-rheology-temperature-sweep",
+        "name": "Rheological temperature sweep",
+        "technique": "oscillatory rheology",
+        "instrument": "MCR 302 rheometer",
+        "conditions": "shear strain 0.1%, frequency 1 rad s-1",
+        "specimen": "disk shape, thickness 1 mm, diameter 25 mm",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-rheology-frequency-sweep-TTS",
+        "name": "Rheological frequency sweep with time-temperature superposition",
+        "technique": "oscillatory rheology, TTS",
+        "instrument": "MCR 302 rheometer",
+        "conditions": "frequency range 0.1-100 rad s-1, shear strain 0.1%, reference temperature 20 °C",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-conductivity",
+        "name": "Resistance measurement of resistive sensor",
+        "technique": "electrochemical resistance measurement",
+        "instrument": "Fluke 3000FC electrochemical workstation",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PBAcoIBA-optical-transmittance",
+        "material": "MC-PBA-co-PIBA",
+        "property": "optical_transmittance",
+        "value_range": "above 90",
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "1 mm thick sample",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.3-youngs-modulus",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 0.25,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.3",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.3-fracture-stress",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value": 0.16,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.3",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-youngs-modulus",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 0.94,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4",
+        "evidence_refs": [
+          "EV-000027"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-fracture-stress",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value": 2.04,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-youngs-modulus",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "youngs_modulus",
+        "value": 14.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5",
+        "evidence_refs": [
+          "EV-000029"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-fracture-stress",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-tensile",
+        "property": "fracture_stress",
+        "value": 5.05,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-enhancement-fracture-stress",
+        "material": "MC-PBA-co-PIBA",
+        "property": "fracture_stress_enhancement_factor_vs_f0",
+        "value": 130,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5 compared with f = 0",
+        "evidence_refs": [
+          "EV-000031"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-enhancement-youngs-modulus",
+        "material": "MC-PBA-co-PIBA",
+        "property": "youngs_modulus_enhancement_factor_vs_f0",
+        "value": 63,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5 compared with f = 0",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-PBA-f0-adhesion-toughness-peel",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value": 171,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "f = 0 (neat PBA); glass substrate",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-adhesion-toughness-peel",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value": 2026,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4; glass substrate",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-lap-shear-strength",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-lap-shear",
+        "property": "adhesion_strength",
+        "value": 877,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5; glass substrate",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-PBA-f0-lap-shear-strength",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-lap-shear",
+        "property": "adhesion_strength",
+        "value": 39,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "material_specification": "f = 0 (neat PBA); glass substrate",
+        "evidence_refs": [
+          "EV-000036"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-adhesion-toughness-precontact",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value": 2000,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4; glass substrate; varying precontact time at 1 N",
+        "evidence_refs": [
+          "EV-000037"
+        ]
+      },
+      {
+        "id": "PR-PBA-f0-hysteresis",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-loading-unloading",
+        "property": "hysteresis",
+        "value": 0.47,
+        "unit": "MJ m^-3",
+        "value_type": "numerical",
+        "material_specification": "f = 0 (neat BA); fixed strain 900%",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "conditions": {
+          "value_qualifier": "≈"
+        }
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-hysteresis",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-loading-unloading",
+        "property": "hysteresis",
+        "value": 30.97,
+        "unit": "MJ m^-3",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5; fixed strain 900%",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-gamma-T-slope",
+        "material": "MC-PBA-co-PIBA",
+        "property": "adhesion_to_fracture_toughness_slope",
+        "value": 1,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4 (optimal efficiency approaching 1)",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.5-gamma-T-slope",
+        "material": "MC-PBA-co-PIBA",
+        "property": "adhesion_to_fracture_toughness_slope",
+        "value": 0.03,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-tau_d-f0.2",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-rheology-frequency-sweep-TTS",
+        "property": "longest_relaxation_time",
+        "value": 1e-05,
+        "unit": "s",
+        "value_type": "numerical",
+        "material_specification": "f = 0.2; at 293 K",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-tau_d-f0.5",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-rheology-frequency-sweep-TTS",
+        "property": "longest_relaxation_time",
+        "value": 0.1,
+        "unit": "s",
+        "value_type": "numerical",
+        "material_specification": "f = 0.5; at 293 K",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-f0.4-adhesion-toughness-various-substrates-range",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value_range": "472-2026",
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4; various substrates (quartz, glass, rubber, aluminum, plastic, steel)",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-various-ABA-elastomers-adhesion-toughness-lower-bound",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value": 100,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "comparison": "lower bound; various P(A-co-B) elastomers with f = 0.4, glass substrate",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-hydrogel-elastomer-interfacial-toughness",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-multilayer-sensor-in-situ-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "interfacial_adhesion_toughness",
+        "value": 960,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "BSA/PAAm hydrogel adhered to f = 0.4 elastomer",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-elastomer-pigskin-adhesion-toughness",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-PBA-co-PIBA-UV-polymerization",
+        "protocol": "TP-90deg-peeling",
+        "property": "adhesion_toughness",
+        "value": 100,
+        "unit": "J m^-2",
+        "value_type": "numerical",
+        "material_specification": "f = 0.4; pigskin substrate (approaches 100)",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-multilayer-sensor-GF-small-strain",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-multilayer-sensor-in-situ-polymerization",
+        "protocol": "TP-conductivity",
+        "property": "gauge_factor",
+        "value": 1.29,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain 0-100%",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-multilayer-sensor-GF-large-strain",
+        "material": "MC-PBA-co-PIBA",
+        "process": "PC-multilayer-sensor-in-situ-polymerization",
+        "protocol": "TP-conductivity",
+        "property": "gauge_factor",
+        "value": 3.15,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain 100-700%",
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "PR-PBAcoIBA-Bragg-layer-spacing",
+        "material": "MC-PBA-co-PIBA",
+        "protocol": "TP-WAXS-SAXS",
+        "property": "layer_spacing_Bragg",
+        "value_range": "0.44-0.58",
+        "unit": "mm",
+        "value_type": "numerical",
+        "material_specification": "f from 0 to 1",
+        "review_issues": [
+          "The text reports the layer spacing range as 0.44 to 0.58 mm, an unusual unit for Bragg d-spacing of amorphous acrylate copolymers; preserved literally as reported."
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-Gamma-intrinsic-plus-dissipation",
+        "name": "Adhesion toughness as sum of intrinsic work of adhesion and interfacial mechanical dissipation",
+        "mechanism_category": "classical_theory",
+        "driver": "Synergy of reversible interfacial interaction (intrinsic work of adhesion) and mechanical dissipation of the adhesive highly deformed around the interface",
+        "response_property": "adhesion_toughness",
+        "direction": "↑",
+        "material_family": "viscoelastic elastomer adhesives",
+        "scope_features": "peeling geometry where the adhesive deforms significantly near the interface; expressed as Γ = Γ_i + Γ_d",
+        "description": "The authors state that adhesion toughness during peeling between an adhesive and a substrate can be expressed as Γ = Γ_i + Γ_d, with Γ_i the intrinsic work of adhesion from interfacial interaction and Γ_d the mechanical dissipation of the adhesive highly deformed around the interface; simultaneous repeatable and tough adhesion requires synergy of reversible interfacial interaction and high energy dissipation near the interface upon detachment.",
+        "support_list": [
+          "PR-PBA-f0-adhesion-toughness-peel",
+          "PR-PBAcoIBA-f0.4-adhesion-toughness-peel"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-short-relaxation-time-repeatable-adhesion",
+        "name": "Short polymer-chain relaxation time enabling repeatable adhesion via physical interactions",
+        "mechanism_category": "empirical_rule",
+        "driver": "High mobility of polymer chains associated with a short relaxation time and Tg slightly below room temperature",
+        "response_property": "repeatability_of_adhesion",
+        "direction": "↑",
+        "material_family": "P(BA-co-IBA) viscoelastic elastomers; acrylate copolymer elastomers with soft and hard segments",
+        "scope_features": "physical (van der Waals, hydrogen bonding) interactions between adhesive and substrate; author states introduction of IBA decreases chain mobility but chains remain flexible due to low Tg",
+        "description": "The authors attribute repeatable adhesion to the short relaxation time and high mobility of polymer chains, which allows reversible physical interactions with the substrate; DSC and rheology show all elastomers possess Tg lower than room temperature and short relaxation times, so chains remain quite mobile and endow the elastomer with desirable intrinsic work of adhesion.",
+        "support_list": [
+          "PR-PBAcoIBA-tau_d-f0.2",
+          "PR-PBAcoIBA-tau_d-f0.5"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-hard-segment-energy-dissipation",
+        "name": "Copolymerized hard segment enhancing energy dissipation and adhesion toughness",
+        "mechanism_category": "empirical_rule",
+        "driver": "Introduction of IBA hard segments into the PBA system through copolymerization, increasing hysteresis/energy dissipation near the interface",
+        "response_property": "adhesion_toughness",
+        "direction": "↑",
+        "material_family": "P(BA-co-IBA) viscoelastic elastomers",
+        "scope_features": "holds while stiffness remains low enough for conformable contact; authors note the f = 0.5 elastomer deviates because of its much higher stiffness",
+        "description": "Because adhesion between all elastomers and the substrate is physical, the authors attribute the dramatic enhancement in adhesion toughness with IBA content to intensified energy dissipation of the elastomer near the interface, supported by loading-unloading hysteresis increasing with f.",
+        "support_list": [
+          "PR-PBA-f0-hysteresis",
+          "PR-PBAcoIBA-f0.5-hysteresis",
+          "PR-PBA-f0-adhesion-toughness-peel",
+          "PR-PBAcoIBA-f0.4-adhesion-toughness-peel"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-stiffness-conformability-contact",
+        "name": "High stiffness deteriorating conformable contact and reducing effective bonding sites",
+        "mechanism_category": "empirical_rule",
+        "driver": "High Young's modulus of the adhesive reducing conformability and full contact with surface asperities, decreasing effective bonding sites and stress transfer for energy dissipation",
+        "response_property": "adhesion_toughness",
+        "direction": "↓",
+        "material_family": "elastomer adhesives on rough substrates",
+        "scope_features": "surface roughness always exists on substrates; low-modulus elastomer can deform and fill surface cavities while high-modulus elastomer contacts only near the highest asperities",
+        "description": "The authors explain the abnormally low adhesion toughness of the f = 0.5 elastomer, despite its optimal mechanical properties, by its rather high stiffness deteriorating conformability for effective contact; partial contact reduces binding sites and hampers efficient stress transfer for energy dissipation.",
+        "support_list": [
+          "PR-PBAcoIBA-f0.5-lap-shear-strength",
+          "PR-PBAcoIBA-f0.5-gamma-T-slope"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-dissipation-efficiency-slope",
+        "name": "Efficiency of converting bulk energy dissipation into adhesion energy",
+        "mechanism_category": "empirical_rule",
+        "driver": "Effective contribution of material energy dissipation to adhesion energy during interfacial separation, indicated by the slope of adhesion toughness versus fracture toughness (Γ/T)",
+        "response_property": "adhesion_toughness",
+        "direction": "↑",
+        "material_family": "P(BA-co-IBA) viscoelastic elastomers",
+        "scope_features": "slope approaching 1 indicates significant contribution of energy dissipation to adhesion toughness; highly dissipative but stiff elastomers exploit only a limited fraction of their dissipation",
+        "description": "The authors plot adhesion toughness versus fracture toughness for elastomers at varied f, interpreting the slope as the effective contribution of energy dissipation to adhesion energy; the f = 0.4 elastomer shows efficiency approaching 1, whereas for f = 0.5 only a limited fraction of its large dissipation is exploited for adhesion.",
+        "support_list": [
+          "PR-PBAcoIBA-f0.4-gamma-T-slope",
+          "PR-PBAcoIBA-f0.5-gamma-T-slope"
+        ],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-thickness-energy-dissipation-zone",
+        "name": "Sample thickness setting the size of the interfacial energy dissipation zone",
+        "mechanism_category": "empirical_rule",
+        "driver": "Sample thickness relative to the size of the energy dissipation zone near the interface",
+        "response_property": "adhesion_toughness",
+        "direction": "非单调",
+        "material_family": "P(BA-co-IBA) viscoelastic elastomers",
+        "scope_features": "adhesion toughness increases with thickness below ~1 mm and reaches a plateau above it; width change does not affect normalized adhesion toughness",
+        "description": "The authors state that because energy dissipation near the interface depends on the size of the energy dissipation zone, thickness change affects adhesion toughness; below 1 mm dissipation is insufficient, while above 1 mm a plateau indicates the dissipation zone size is around 1 mm.",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-rate-dependent-dissipation-stiffness-tradeoff",
+        "name": "Testing-rate tradeoff between improved dissipation and increased stiffness",
+        "mechanism_category": "empirical_rule",
+        "driver": "Viscoelastic rate dependence: higher testing rate improves energy dissipation capability but also raises Young's modulus",
+        "response_property": "adhesion_toughness",
+        "direction": "非单调",
+        "material_family": "P(BA-co-IBA) viscoelastic elastomers",
+        "scope_features": "plateau-like adhesion toughness at high testing rate where dissipation benefit is offset by stiffness-deteriorated contact",
+        "description": "The authors explain that the elastomer working at relatively high rate possesses improved energy dissipation capability and high Young's modulus; high dissipation benefits adhesion while high stiffness deteriorates contact, giving a tradeoff and plateau-like adhesion toughness at high testing rate.",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-self-recovery-repeatability",
+        "name": "Rapid self-recovery of physical elastomer enabling adhesion repeatability",
+        "mechanism_category": "empirical_rule",
+        "driver": "Rapid unloading-induced self-recovery of the physical elastomer restoring internal damage and hysteresis",
+        "response_property": "repeatability_of_adhesion",
+        "direction": "↑",
+        "material_family": "P(BA-co-IBA) physical viscoelastic elastomers",
+        "scope_features": "adhesion to substrate is physical (van der Waals interaction, hydrogen bonding)",
+        "description": "The authors attribute the satisfactory repeatability of tough adhesion to two reasons: the adhesion between elastomer and substrate is physical, and the elastomer can rapidly self-recover once unloaded, quickly recovering internal damage and allowing reusability.",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-hydrogel-elastomer-chemical-grafting",
+        "name": "Chemical grafting origin of in situ polymerized hydrogel-elastomer interfacial adhesion",
+        "mechanism_category": "empirical_rule",
+        "driver": "In situ polymerization of the hydrogel between elastomer layers using benzophenone as initiator, producing chemical grafting across the interface",
+        "response_property": "interfacial_adhesion_toughness",
+        "direction": "↑",
+        "material_family": "hydrogel-elastomer hybrid interfaces (BSA/PAAm hydrogel on P(BA-co-IBA) elastomer)",
+        "scope_features": "applies to hydrogels in situ polymerized between elastomer pieces with BP photoinitiator",
+        "description": "The authors report that because the gel is in situ polymerized between two pieces of the elastomer using benzophenone as initiator, the gel-elastomer intrinsic adhesion originates from chemical grafting as reported in previous work.",
+        "support_list": [
+          "PR-hydrogel-elastomer-interfacial-toughness"
+        ],
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      },
+      {
+        "id": "ME-viscoelasticity-residual-resistance",
+        "name": "Slow viscoelastic recovery of the elastomer layer causing residual resistance in the sensor",
+        "mechanism_category": "empirical_rule",
+        "driver": "Viscoelasticity of the elastomer layer causing relatively slow recovery once stretched",
+        "response_property": "residual_strain_and_resistance_recovery",
+        "direction": "↑",
+        "material_family": "elastomer-encapsulated resistive sensors based on P(BA-co-IBA)",
+        "scope_features": "sensor does not immediately restore original resistance when strain becomes high; full elastomer recovery within minutes",
+        "description": "The authors state that the sensor does not immediately restore the original resistance value once strain is high (residual strain exists) because of the viscoelasticity of the elastomer layer, which recovers relatively slowly after stretching; they suggest matching the elastomer to applications operating at a temperature or frequency where elastic behavior dominates.",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "ME-hard-segment-mechanical-reinforcement",
+        "name": "Hard-segment content reinforcing modulus, strength and tearing energy",
+        "mechanism_category": "empirical_rule",
+        "driver": "Introduction of the stiff IBA hard segment into the elastomer system",
+        "response_property": "mechanical_strength_and_tearing_energy",
+        "direction": "↑",
+        "material_family": "P(BA-co-IBA) elastomers",
+        "scope_features": "authors state the enhancement comes at the expense of fracture strain at high IBA content",
+        "description": "The authors report that tearing energy is proportional to the added amount of IBA, indicating that introduction of a hard segment into the elastomer system benefits the mechanical performance; stiffness and strength increase with f while stretchability is sacrificed at high f.",
+        "support_list": [
+          "PR-PBAcoIBA-f0.3-fracture-stress",
+          "PR-PBAcoIBA-f0.4-fracture-stress",
+          "PR-PBAcoIBA-f0.5-fracture-stress"
+        ],
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      }
+    ]
+  }
+}

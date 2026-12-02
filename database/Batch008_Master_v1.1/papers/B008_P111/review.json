@@ -1,0 +1,634 @@
+{
+  "paper_id": "B008_P111",
+  "status": "round2_remediated_candidate_pending_independent_and_human_review",
+  "scientifically_verified": false,
+  "knowledge_base_approved": false,
+  "source_candidate_dir": "03_AI抽取候选/Batch008_Official_v01/B008_P111",
+  "official_review_items": [
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-DECM-AMINE-UNTREATED].process",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    },
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-DECM-THIOL-PRETREATMENT].process",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    },
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-3D-ENCAPSULATION-VIABILITY-DAY1].protocol",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    },
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-3D-ENCAPSULATION-VIABILITY-DAY3].protocol",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    }
+  ],
+  "original_review_snapshot": {
+    "status": "candidate_scientific_review_required",
+    "model_reported_issues": [
+      {
+        "stage": "properties",
+        "issue": {
+          "issue_type": "range_reported_not_midpoint",
+          "description": "Soft hybrid-hydrogel elastic modulus is reported in text as a rhetorical range (1.51 ± 0.16 to 73.41 ± 2.56 kPa) spanning multiple formulations. Both bounds were recorded as separate PropertyRecords rather than a midpoint. The same applies to the stiffened range (3.93 ± 0.32 to 94.42 ± 1.98 kPa).",
+          "source_loc": "RESULTS AND DISCUSSION, Hybrid-Hydrogel Fabrication and Characterization"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "issue_type": "text_table_reference_only",
+          "description": "Table 1 (theoretical vs measured shear moduli) was not supplied as a text table; only the narrative summary in the Results text is available. Only narrative-reported values were extracted; no cell-level table values were invented.",
+          "source_loc": "RESULTS AND DISCUSSION, Hybrid-Hydrogel Fabrication and Characterization (Table 1 discussion)"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "issue_type": "unlinked_protocol_for_viability",
+          "description": "The live/dead viability assay protocol is referenced only via Figure S6 (SI not supplied). No TestProtocol entity was fabricated for these two PropertyRecords.",
+          "source_loc": "RESULTS AND DISCUSSION, Cell Activation"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "issue_type": "not_reported_uncertainty_in_qualitative_statement",
+          "description": "Some properties (e.g., qualitative collagen/GAG staining observations) are described only qualitatively in text and were not converted to PropertyRecords because no specimen-level protocol link could be grounded from supplied text alone."
+        }
+      }
+    ],
+    "separated_annotations": {},
+    "text_table_layout_findings": [],
+    "knowledge_base_approved": false
+  },
+  "cleanup_stats": {
+    "excerpt_verbatim_recovered": 3,
+    "comparator_preserved_in_conditions": 1,
+    "obs_param_quarantined": 1,
+    "broken_ref_quarantined": 7
+  },
+  "quarantined_count": 8,
+  "audit_actions": [
+    {
+      "action": "VERBATIM_EXCERPT_ALIGNED",
+      "evidence_id": "EV-000061",
+      "old_excerpt": "stiffening resulted in a greater proportion of activated (noncircular, αSMA+) fibroblasts from 25.8% on soft hybrid-hydr",
+      "new_excerpt": "Similarly, stiffening resulted in a greater proportion of activated (noncircular, αSMA+) fibroblasts^32 from 25.8% on so"
+    },
+    {
+      "action": "VERBATIM_EXCERPT_ALIGNED",
+      "evidence_id": "EV-000070",
+      "old_excerpt": "Synthetic hydrogels contain only DTT, a short crosslinker (154 g mol−1), which could have led to dangling chains because",
+      "new_excerpt": "synthetic hydrogels contain only dtt, a short crosslinker (154 g mol^−1), which could have led to dangling chains becaus"
+    },
+    {
+      "action": "VERBATIM_EXCERPT_ALIGNED",
+      "evidence_id": "EV-000073",
+      "old_excerpt": "stiffening resulted in a greater proportion of activated (noncircular, αSMA+) fibroblasts from 25.8% on soft hybrid-hydr",
+      "new_excerpt": "Similarly, stiffening resulted in a greater proportion of activated (noncircular, αSMA+) fibroblasts^32 from 25.8% on so"
+    },
+    {
+      "action": "PRESERVE_COMPARATOR_QUALIFIER",
+      "entity_id": "PR-HYBRID-SOFT-RANGE-HIGH",
+      "comparator": "up to",
+      "matched_literal": "73.41"
+    },
+    {
+      "action": "ROUND1_SCIENTIFIC_REMEDIATION",
+      "patch_count": 4,
+      "patches": [
+        {
+          "paper_id": "B008_P111",
+          "action": "UPDATE_PR_FIELD",
+          "entity_type": "PropertyRecord",
+          "entity_id": "PR-SYNTHETIC-THEORY-G-SOFT",
+          "field": "conditions",
+          "old_value": null,
+          "new_value": {
+            "state": "soft"
+          },
+          "source_loc": "Results",
+          "source_excerpt": "soft",
+          "rationale": "Distinguish soft vs stiffened state (soft)."
+        },
+        {
+          "paper_id": "B008_P111",
+          "action": "UPDATE_PR_FIELD",
+          "entity_type": "PropertyRecord",
+          "entity_id": "PR-SYNTHETIC-THEORY-G-STIFFENED",
+          "field": "conditions",
+          "old_value": null,
+          "new_value": {
+            "state": "stiffened"
+          },
+          "source_loc": "Results",
+          "source_excerpt": "stiffened",
+          "rationale": "Distinguish soft vs stiffened state (stiffened)."
+        },
+        {
+          "paper_id": "B008_P111",
+          "action": "UPDATE_PR_FIELD",
+          "entity_type": "PropertyRecord",
+          "entity_id": "PR-SYNTHETIC-MEASURED-G-SOFT",
+          "field": "conditions",
+          "old_value": null,
+          "new_value": {
+            "state": "soft"
+          },
+          "source_loc": "Results",
+          "source_excerpt": "soft",
+          "rationale": "Distinguish soft vs stiffened state (soft)."
+        },
+        {
+          "paper_id": "B008_P111",
+          "action": "UPDATE_PR_FIELD",
+          "entity_type": "PropertyRecord",
+          "entity_id": "PR-SYNTHETIC-MEASURED-G-STIFFENED",
+          "field": "conditions",
+          "old_value": null,
+          "new_value": {
+            "state": "stiffened"
+          },
+          "source_loc": "Results",
+          "source_excerpt": "stiffened",
+          "rationale": "Distinguish soft vs stiffened state (stiffened)."
+        }
+      ]
+    }
+  ],
+  "round2_actions": [
+    {
+      "finding_id": "F-0445",
+      "paper_id": "B008_P111",
+      "kind": "ProcessCondition",
+      "id": "PC-DECM-THIOLATION",
+      "before": {
+        "id": "PC-DECM-THIOLATION",
+        "name": "thiolation of human dECM with Traut's reagent",
+        "process_stage": "synthesis",
+        "description": "Free primary amines on human dECM converted to thiols by reaction with Traut's reagent in PBS (pH 7.4) with 3 mM EDTA for 1 h at room temperature; Traut's reagent molar excess screened (5-100); purified by dialysis (100-500 Da MWCO) against deionized water and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-HUMAN-DECM"
+          },
+          {
+            "ref": "REAGENT-TRAUTS",
+            "amount": 75,
+            "unit": "mol/mol amine"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "ninhydrin assay of amine content",
+          "reaction with Traut's reagent in PBS pH 7.4 with 3 mM EDTA for 1 h at RT",
+          "dialysis (100-500 Da MWCO) against deionized water",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "1 h",
+        "form": "solid powder",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      "after": {
+        "id": "PC-DECM-THIOLATION",
+        "name": "thiolation of human dECM with Traut's reagent",
+        "process_stage": "synthesis",
+        "description": "Free primary amines on human dECM converted to thiols by reaction with Traut's reagent in PBS (pH 7.4) with 3 mM EDTA for 1 h at room temperature; Traut's reagent molar excess screened (5-100); purified by dialysis (100-500 Da MWCO) against deionized water and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-HUMAN-DECM"
+          },
+          {
+            "ref": "REAGENT-TRAUTS",
+            "amount": 75,
+            "unit": "mol/mol amine"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "ninhydrin assay of amine content",
+          "reaction with Traut's reagent in PBS pH 7.4 with 3 mM EDTA for 1 h at RT",
+          "dialysis (100-500 Da MWCO) against deionized water",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "1 h",
+        "form": "solid powder",
+        "evidence_refs": [
+          "EV-000015",
+          "EV-000074"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source explicitly reacts Traut reagent with dECM amines or polymerizes the precursor to form a hybrid gel. Reagent-only entries remain unresolved.",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "finding_id": "F-0449",
+      "paper_id": "B008_P111",
+      "kind": "ProcessCondition",
+      "id": "PC-SOFT-HYBRID-GEL-MICHAEL",
+      "before": {
+        "id": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "name": "soft hybrid-hydrogel formation by off-stoichiometry thiol-ene Michael addition",
+        "process_stage": "synthesis",
+        "description": "Precursor solution of PEGαMA (0.4 mg/µL), 250 mM DTT, thiolated dECM and 75 mM CGRGDS in 0.3 M pH 8 HEPES combined; 40 µL drops placed between hydrophobic glass slides covered with parafilm and kept 30 min at 37 °C to polymerize; base-catalyzed Michael addition between free thiols and α-methacrylates at 3:8 thiol:αMA.",
+        "inputs": [
+          {
+            "ref": "MC-PEGALPHA-MA",
+            "amount": 15,
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC-THIOLATED-DECM"
+          },
+          {
+            "ref": "REAGENT-DTT"
+          },
+          {
+            "ref": "REAGENT-CGRGDS"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "preparation of stock solutions in 0.3 M pH 8 HEPES",
+          "combining crosslinkers and CGRGDS with PEGαMA precursor solution",
+          "40 µL drops between hydrophobic glass slides with parafilm",
+          "30 min at 37 °C polymerization"
+        ],
+        "temperature": "37 °C",
+        "duration": "30 min",
+        "atmosphere": "pH 8 HEPES buffer",
+        "form": "hydrogel drops",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      "after": {
+        "id": "PC-SOFT-HYBRID-GEL-MICHAEL",
+        "name": "soft hybrid-hydrogel formation by off-stoichiometry thiol-ene Michael addition",
+        "process_stage": "synthesis",
+        "description": "Precursor solution of PEGαMA (0.4 mg/µL), 250 mM DTT, thiolated dECM and 75 mM CGRGDS in 0.3 M pH 8 HEPES combined; 40 µL drops placed between hydrophobic glass slides covered with parafilm and kept 30 min at 37 °C to polymerize; base-catalyzed Michael addition between free thiols and α-methacrylates at 3:8 thiol:αMA.",
+        "inputs": [
+          {
+            "ref": "MC-PEGALPHA-MA",
+            "amount": 15,
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC-THIOLATED-DECM"
+          },
+          {
+            "ref": "REAGENT-DTT"
+          },
+          {
+            "ref": "REAGENT-CGRGDS"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "preparation of stock solutions in 0.3 M pH 8 HEPES",
+          "combining crosslinkers and CGRGDS with PEGαMA precursor solution",
+          "40 µL drops between hydrophobic glass slides with parafilm",
+          "30 min at 37 °C polymerization"
+        ],
+        "temperature": "37 °C",
+        "duration": "30 min",
+        "atmosphere": "pH 8 HEPES buffer",
+        "form": "hydrogel drops",
+        "evidence_refs": [
+          "EV-000019",
+          "EV-000075"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source explicitly reacts Traut reagent with dECM amines or polymerizes the precursor to form a hybrid gel. Reagent-only entries remain unresolved.",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "finding_id": "F-0451",
+      "paper_id": "B008_P111",
+      "kind": "ProcessCondition",
+      "id": "PC-PHOTO-STIFFENING",
+      "before": {
+        "id": "PC-PHOTO-STIFFENING",
+        "name": "photoinitiated free-radical homopolymerization of excess α-methacrylates (dynamic stiffening)",
+        "process_stage": "post-treatment",
+        "description": "Polymerized hydrogels equilibrated in PBS with 2.2 mM LAP photoinitiator (0.06 wt%) overnight; exposed to UV light (365 nm, 10 mW/cm²) for 5 min using OmniCure Series 2000 UV lamp to homopolymerize free excess αMA moieties.",
+        "inputs": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "overnight equilibration in PBS with LAP",
+          "UV exposure 365 nm, 10 mW/cm², 5 min"
+        ],
+        "wavelength": "365 nm",
+        "irradiance": "10 mW/cm²",
+        "duration": "5 min",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      "after": {
+        "id": "PC-PHOTO-STIFFENING",
+        "name": "photoinitiated free-radical homopolymerization of excess α-methacrylates (dynamic stiffening)",
+        "process_stage": "synthesis",
+        "description": "Polymerized hydrogels equilibrated in PBS with 2.2 mM LAP photoinitiator (0.06 wt%) overnight; exposed to UV light (365 nm, 10 mW/cm²) for 5 min using OmniCure Series 2000 UV lamp to homopolymerize free excess αMA moieties.",
+        "inputs": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HYBRID-HYDROGEL-15PEG-DECM"
+          }
+        ],
+        "operations": [
+          "overnight equilibration in PBS with LAP",
+          "UV exposure 365 nm, 10 mW/cm², 5 min"
+        ],
+        "wavelength": "365 nm",
+        "irradiance": "10 mW/cm²",
+        "duration": "5 min",
+        "evidence_refs": [
+          "EV-000021",
+          "EV-000076"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source explicitly attributes stiffening to homopolymerization of excess αMA moieties. Chemical polymerization is not classified as physical post-treatment merely because an existing hydrogel is the substrate.",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "finding_id": "F-0442",
+      "paper_id": "B008_P111",
+      "kind": "ProcessCondition",
+      "id": "PC-PEGALPHA-MA-SYNTHESIS",
+      "before": {
+        "id": "PC-PEGALPHA-MA-SYNTHESIS",
+        "name": "PEGαMA synthesis by reaction of PEG-OH with EBrMA under NaH",
+        "process_stage": "synthesis",
+        "description": "PEG-OH (5 g, 0.004 mol -OH) dissolved in 80 mL anhydrous THF; NaH (0.38 g, 0.015 mol, 3.75 molar excess) added, stirred 30 min RT; EBrMA (3.68 mL, 0.026 mol, 6.5 molar excess) added dropwise; protected from light, stirred 48 h at room temperature; quenched with 1 N acetic acid; filtered through celite 545; concentrated; precipitated with diethyl ether at 4 °C; dialyzed (1 kDa MWCO) and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-PEGOH-8ARM"
+          },
+          {
+            "ref": "MON-EBRMA",
+            "amount": 6.5,
+            "unit": "mol/mol -OH"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PEGALPHA-MA"
+          }
+        ],
+        "operations": [
+          "dissolution in anhydrous THF",
+          "NaH addition and 30 min stirring at RT",
+          "dropwise EBrMA addition",
+          "48 h stirring at RT protected from light",
+          "quench with 1 N acetic acid",
+          "filtration through celite 545",
+          "concentration under reduced pressure",
+          "precipitation in diethyl ether at 4 °C",
+          "dialysis (1 kDa MWCO)",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "48 h",
+        "form": "white solid powder",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      "after": {
+        "id": "PC-PEGALPHA-MA-SYNTHESIS",
+        "name": "PEGαMA synthesis by reaction of PEG-OH with EBrMA under NaH",
+        "process_stage": "synthesis",
+        "description": "PEG-OH (5 g, 0.004 mol -OH) dissolved in 80 mL anhydrous THF; NaH (0.38 g, 0.015 mol, 3.75 molar excess) added, stirred 30 min RT; EBrMA (3.68 mL, 0.026 mol, 6.5 molar excess) added dropwise; protected from light, stirred 48 h at room temperature; quenched with 1 N acetic acid; filtered through celite 545; concentrated; precipitated with diethyl ether at 4 °C; dialyzed (1 kDa MWCO) and lyophilized.",
+        "inputs": [
+          {
+            "ref": "MC-PEGOH-8ARM"
+          },
+          {
+            "ref": "MON-EBRMA",
+            "amount": 6.5,
+            "unit": "mol/mol -OH"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PEGALPHA-MA"
+          }
+        ],
+        "operations": [
+          "dissolution in anhydrous THF",
+          "NaH addition and 30 min stirring at RT",
+          "dropwise EBrMA addition",
+          "48 h stirring at RT protected from light",
+          "quench with 1 N acetic acid",
+          "filtration through celite 545",
+          "concentration under reduced pressure",
+          "precipitation in diethyl ether at 4 °C",
+          "dialysis (1 kDa MWCO)",
+          "lyophilization"
+        ],
+        "temperature": "25 °C",
+        "duration": "48 h",
+        "form": "white solid powder",
+        "evidence_refs": [
+          "EV-000012",
+          "EV-000077"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Expanded PEGαMA method reports the moisture-free reaction, NaH/EBrMA addition, reaction quench, purification and NMR-verified functionalized product.",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "finding_id": "F-0447",
+      "paper_id": "B008_P111",
+      "kind": "ProcessCondition",
+      "id": "PC-TCEP-REDUCTION-THIOLATED-DECM",
+      "before": {
+        "id": "PC-TCEP-REDUCTION-THIOLATED-DECM",
+        "name": "TCEP reduction of thiolated human dECM prior to hydrogel fabrication",
+        "process_stage": "synthesis",
+        "description": "Thiolated human dECM (0.012 mg/µL) dissolved in 250 mM TCEP and incubated 1 h at a 20 molar excess to thiol concentration.",
+        "inputs": [
+          {
+            "ref": "MC-THIOLATED-DECM",
+            "amount": 0.012,
+            "unit": "mg/µL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "dissolution in 250 mM TCEP",
+          "1 h incubation"
+        ],
+        "duration": "1 h",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      "after": {
+        "id": "PC-TCEP-REDUCTION-THIOLATED-DECM",
+        "name": "TCEP reduction of thiolated human dECM prior to hydrogel fabrication",
+        "process_stage": "synthesis",
+        "description": "Thiolated human dECM (0.012 mg/µL) dissolved in 250 mM TCEP and incubated 1 h at a 20 molar excess to thiol concentration.",
+        "inputs": [
+          {
+            "ref": "MC-THIOLATED-DECM",
+            "amount": 0.012,
+            "unit": "mg/µL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-THIOLATED-DECM"
+          }
+        ],
+        "operations": [
+          "dissolution in 250 mM TCEP",
+          "1 h incubation"
+        ],
+        "duration": "1 h",
+        "evidence_refs": [
+          "EV-000017",
+          "EV-000078"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Expanded hybrid-gel method explicitly identifies TCEP as the reducing agent used to maximize free thiols, with a documented pre-incubation step. Classify reported reduction as chemical transformation without inventing disulfide counts.",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    }
+  ],
+  "round2_unresolved_findings": [
+    {
+      "finding_id": "F-0443",
+      "target": "ProcessCondition::REAGENT-NAH",
+      "source_loc": "B008_P111.md:L25-L25; EXPERIMENTAL SECTION, Materials",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0444",
+      "target": "ProcessCondition::SOLVENT-THF",
+      "source_loc": "B008_P111.md:L31-L31; METHODS, Poly(ethylene glycol)-α Methacrylate (PEGαMA) Synthesis",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0446",
+      "target": "ProcessCondition::REAGENT-EDTA",
+      "source_loc": "B008_P111.md:L39-L39; METHODS, Human dECM Functionalization",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0448",
+      "target": "ProcessCondition::REAGENT-TCEP",
+      "source_loc": "B008_P111.md:L47-L47; METHODS, Hybrid-Hydrogel Fabrication",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0450",
+      "target": "ProcessCondition::SOLVENT-HEPES",
+      "source_loc": "B008_P111.md:L47-L47; METHODS, Hybrid-Hydrogel Fabrication",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0452",
+      "target": "ProcessCondition::REAGENT-LAP",
+      "source_loc": "B008_P111.md:L47-L47; METHODS, Hybrid-Hydrogel Fabrication",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0453",
+      "target": "ProcessCondition::PC-COVERSLIP-SILANATION",
+      "source_loc": "B008_P111.md:L106-L106; METHODS, Fibroblast Activation Experiments",
+      "rationale": "Source reports immobilization/functionalization, reversible material response, association, or densification. Current source-to-entity scope does not uniquely settle chemical-identity conversion versus physical/surface-state treatment under the locked taxonomy. Preserve pending human adjudication; do not infer covalent chemistry from the reagent or stimulus alone.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0454",
+      "target": "ProcessCondition::REAGENT-TMSPMA",
+      "source_loc": "B008_P111.md:L25-L25; EXPERIMENTAL SECTION, Materials",
+      "rationale": "The ProcessCondition record is a reagent or solvent descriptor, not a separately demonstrated operation. Assigning a stage would conceal the entity-role defect; requires dependency-aware human relocation review.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0455",
+      "target": "PropertyRecord::PR-HYBRID-SOFT-SELECTED",
+      "source_loc": "B008_P111.md:L140-L140; RESULTS AND DISCUSSION, Hybrid-Hydrogel Fabrication and Characterization || B008_P111.md:L142-L142; RESULTS AND DISCUSSION, Hybrid-Hydrogel Fabrication and Characterization || B008_P111.md:L134-L134; RESULTS AND DISCUSSION, Hybrid-Hydrogel Fabrication and Characterization",
+      "rationale": "A shared PropertyRecord appears in several author-proposed or empirical mechanisms. Fan-out count alone establishes neither valid causal support nor a wrong link. Preserve links and request human review of each mechanism scope; no causal proof asserted.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    }
+  ],
+  "round2_scientific_review_status": "pending_independent_review; no owner approval",
+  "baseline_archival_status": "MASTER_ARCHIVED_PROVISIONAL",
+  "round2_master_disposition": "NOT_MERGED; baseline archival status unchanged"
+}

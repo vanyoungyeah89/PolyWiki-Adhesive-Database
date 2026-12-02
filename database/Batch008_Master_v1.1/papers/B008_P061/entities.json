@@ -1,0 +1,1231 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GELMA",
+        "material_type": "polymer_derivative",
+        "name": "GelMA (methacrylated gelatin)",
+        "notes": "Porcine skin gelatin reacted with methacrylic anhydride; degree of methacrylation approximately 40% (reported as measured by 1H NMR).",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-BG",
+        "material_type": "inorganic_glass",
+        "name": "1393 bioactive glass (BG)",
+        "notes": "Melt-quenched glass; Na2O:K2O:MgO:CaO:SiO2 molar ratio 1:1:1:1:9; 2 mg/mL used in microsphere precursor.",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-PEO",
+        "material_type": "homopolymer",
+        "name": "poly(ethylene oxide) (PEO)",
+        "notes": "Used at 0.5 wt% as transient phase-separating porogen; no repeat-unit structure inferred.",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-PEO-BG-PRECURSOR",
+        "material_type": "formulation",
+        "name": "PEO/BG/GelMA microsphere precursor",
+        "components": [
+          {
+            "ref": "MC-GELMA",
+            "role": "hydrogel_backbone",
+            "amount": "10",
+            "unit": "wt%",
+            "basis": "precursor_solution"
+          },
+          {
+            "ref": "MC-PEO",
+            "role": "porogen",
+            "amount": "0.5",
+            "unit": "wt%",
+            "basis": "precursor_solution"
+          },
+          {
+            "ref": "MC-BG",
+            "role": "bioactive_filler",
+            "amount": "2",
+            "unit": "mg/mL",
+            "basis": "precursor_solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-PEO-BG-AMS",
+        "material_type": "scaffold",
+        "name": "PEO/BG assembled microspheres (aMS)",
+        "components": [
+          {
+            "ref": "MC-PEO-BG-PRECURSOR",
+            "role": "matrix"
+          }
+        ],
+        "notes": "Photocrosslinked microsphere clusters with PEO leached to generate macroporosity; porous assembled architecture.",
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-BMSC-BMP4-VEGFA",
+        "material_type": "engineered_cell_population",
+        "name": "BMSC^BMP4+VEGFA",
+        "notes": "Transiently transfected BMSCs; plasmid DNA: Lipo8000 complex.",
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-BONE-VASCULAR-OLC",
+        "material_type": "cellular_construct",
+        "name": "bone–vascular organoid-like construct (OLC)",
+        "components": [
+          {
+            "ref": "MC-PEO-BG-AMS",
+            "role": "scaffold"
+          },
+          {
+            "ref": "MC-BMSC-BMP4-VEGFA",
+            "role": "paracrine_cell_source"
+          },
+          {
+            "ref": "MC-VECs",
+            "role": "vascular_cells"
+          },
+          {
+            "ref": "MC-OPCs",
+            "role": "osteoprogenitor_cells"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007",
+          "EV-000090"
+        ]
+      },
+      {
+        "id": "MC-BMSC-BMP4",
+        "name": "BMSC^BMP4",
+        "material_type": "engineered_cell_population",
+        "evidence_refs": [
+          "EV-000074"
+        ]
+      },
+      {
+        "id": "MC-BONE-OLC-BMP4-BG",
+        "name": "Bone OLC: BMSC^BMP4/BG (PEO/BG aMS seeded with BMP4-engineered BMSCs)",
+        "material_type": "cellular_construct",
+        "components": [
+          {
+            "ref": "MC-PEO-BG-AMS",
+            "role": "scaffold"
+          },
+          {
+            "ref": "MC-BMSC-BMP4",
+            "role": "paracrine_cell_source"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000075"
+        ]
+      },
+      {
+        "id": "MC-DEFECT-ONLY-CONTROL",
+        "name": "Defect-only rabbit distal femoral defect specimen (no OLC implant)",
+        "material_type": "biological_specimen",
+        "evidence_refs": [
+          "EV-000081"
+        ]
+      },
+      {
+        "id": "MC-VECs",
+        "name": "vascular endothelial cells (VECs)",
+        "material_type": "cell_population",
+        "evidence_refs": [
+          "EV-000086"
+        ]
+      },
+      {
+        "id": "MC-OPCs",
+        "name": "osteoprogenitor cells (OPCs)",
+        "material_type": "cell_population",
+        "evidence_refs": [
+          "EV-000087"
+        ]
+      },
+      {
+        "id": "MC-DMEM-F12",
+        "name": "DMEM/F12",
+        "material_type": "culture_medium",
+        "evidence_refs": [
+          "EV-000088"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GELMA-SYNTHESIS",
+        "stage": "synthesis",
+        "name": "GelMA synthesis (gelatin methacrylation)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve gelatin in PBS at 37°C"
+          },
+          {
+            "order": 2,
+            "operation": "add methacrylic anhydride dropwise; react 3 h at 37°C"
+          },
+          {
+            "order": 3,
+            "operation": "dialyze against deionized water at 37°C for 4 days (MWCO 8–10 kDa)"
+          },
+          {
+            "order": 4,
+            "operation": "lyophilize to white porous foam"
+          }
+        ],
+        "form": "white porous foam",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA"
+          }
+        ]
+      },
+      {
+        "id": "PC-BG-SYNTHESIS",
+        "stage": "synthesis",
+        "name": "Bioactive glass melt-quenching synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "weigh oxides/carbonates at molar ratio 1:1:1:1:9; ball mill mix"
+          },
+          {
+            "order": 2,
+            "operation": "heat in alumina crucible at 1100°C for 5 h"
+          },
+          {
+            "order": 3,
+            "operation": "rapidly quench to room temperature"
+          },
+          {
+            "order": 4,
+            "operation": "crush, grind, sieve; dry and store in desiccator"
+          }
+        ],
+        "form": "micron-scale particles",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "products": [
+          {
+            "ref": "MC-BG"
+          }
+        ]
+      },
+      {
+        "id": "PC-AMS-FABRICATION",
+        "stage": "processing",
+        "name": "Microfluidic fabrication and assembly of PEO/BG aMS",
+        "inputs": [
+          {
+            "ref": "MC-PEO-BG-PRECURSOR"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "inject aqueous precursor into PDMS flow-focusing microfluidic chip with mineral oil continuous phase to form monodisperse droplets"
+          },
+          {
+            "order": 2,
+            "operation": "collect droplets into mineral-oil-filled tubes; spontaneous close-packing into clusters"
+          },
+          {
+            "order": 3,
+            "operation": "photocrosslink under 405 nm light (10 mW cm^-2, 30 s)"
+          },
+          {
+            "order": 4,
+            "operation": "wash with PBS to remove residual oil"
+          },
+          {
+            "order": 5,
+            "operation": "incubate at 37°C to extract PEO porogen, generating macroporous architecture"
+          }
+        ],
+        "form": "assembled microsphere clusters (porous)",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "products": [
+          {
+            "ref": "MC-PEO-BG-AMS"
+          }
+        ]
+      },
+      {
+        "id": "PC-BMSC-TRANSFECTION",
+        "stage": "synthesis",
+        "name": "Transient plasmid transfection of BMSCs",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "seed BMSCs (passages 3–5) at 5×10^4 cells/well, culture to 70–80% confluence"
+          },
+          {
+            "order": 2,
+            "operation": "complex plasmid mixture with Lipo8000 in serum-free DMEM/F-12 for 15 min at 25°C"
+          },
+          {
+            "order": 3,
+            "operation": "transfect overnight under serum-free conditions"
+          },
+          {
+            "order": 4,
+            "operation": "replace with complete DMEM/F-12 after 12 h; culture additional 24–72 h"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "products": [
+          {
+            "ref": "MC-BMSC-BMP4-VEGFA"
+          }
+        ]
+      },
+      {
+        "id": "PC-OLC-CONSTRUCTION",
+        "stage": "processing",
+        "name": "Co-seeding and culture of bone–vascular OLCs on aMS",
+        "inputs": [
+          {
+            "ref": "MC-PEO-BG-AMS"
+          },
+          {
+            "ref": "MC-BMSC-BMP4-VEGFA"
+          },
+          {
+            "ref": "MC-VECs"
+          },
+          {
+            "ref": "MC-OPCs"
+          },
+          {
+            "ref": "MC-DMEM-F12",
+            "role": "culture_medium"
+          },
+          {
+            "ref": "MC-GELMA",
+            "amount": 2,
+            "unit": "%",
+            "role": "culture_supportive_matrix"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "co-seed engineered BMSCs, VECs and osteoprogenitors onto aMS under ultra-low-attachment conditions"
+          },
+          {
+            "order": 2,
+            "operation": "culture in DMEM/F12 containing 2% GelMA for 72 h"
+          },
+          {
+            "order": 3,
+            "operation": "continue culture with observations at Day 3: cell adhesion/proliferation; Day 7: capillary-like network formation; Day 14: maturation into a 3D vascular-like architecture"
+          }
+        ],
+        "form": "3D multicellular organoid-like construct",
+        "evidence_refs": [
+          "EV-000012",
+          "EV-000089",
+          "EV-000092",
+          "EV-000093"
+        ],
+        "products": [
+          {
+            "ref": "MC-BONE-VASCULAR-OLC"
+          }
+        ]
+      },
+      {
+        "id": "PC-BONE-OLC-BMP4-BG-seeding",
+        "name": "Seed PEO/BG assembled microspheres with BMP4-engineered BMSCs for Bone OLCs",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-PEO-BG-AMS"
+          },
+          {
+            "ref": "MC-BMSC-BMP4"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-BONE-OLC-BMP4-BG"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "Seed PEO/BG aMS with BMP4-engineered BMSCs for the BMSC^BMP4/BG group in the indirect Transwell experiment"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000076"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-NMR-DOM",
+        "name": "1H NMR determination of degree of methacrylation",
+        "technique": "1H NMR spectroscopy",
+        "instrument": "AVANCE III 400 (Bruker)",
+        "conditions": "400 MHz, 25°C, D2O solvent",
+        "analysis": "Integration of methacrylate vinyl protons (5.3–6.1 ppm) vs gelatin α-CH protons (3.9–4.5 ppm); MestReNova v14.0",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "ATR-FTIR spectroscopy of gelatin and GelMA",
+        "technique": "FTIR with ATR",
+        "instrument": "Nicolet iS 50 (Thermo Fisher Scientific)",
+        "conditions": "Room temperature; 4000–500 cm^-1; 4 cm^-1 resolution; 32 scans averaged",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-SEM-EDS-BG",
+        "name": "SEM-EDS of bioactive glass particles",
+        "technique": "Field-emission SEM with EDS",
+        "instrument": "SEM4000X (CIQTEK) with Oxford Instruments EDS",
+        "preparation": "Dispersed on conductive carbon tape; 10 nm Pt sputter coating",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-RHEOLOGY",
+        "name": "Photocuring and oscillatory rheology of hydrogel formulations",
+        "technique": "Oscillatory rheology",
+        "instrument": "HR-20 rheometer (TA Instruments), 20-mm parallel plate, solvent trap",
+        "conditions": "37°C, 1.0 mm gap; in situ 405 nm photocuring; time sweep at 1% strain, 10 rad s^-1; frequency sweep 0.1–100 rad s^-1; strain sweep 0.01–100%",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "Swelling ratio measurement",
+        "technique": "Gravimetric swelling",
+        "specimen": "Hydrogel discs, four formulations (Control, BG, PEO, PEO/BG), n=5",
+        "conditions": "PBS at 37°C, refreshed every 2 days",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-DEGRADATION",
+        "name": "In vitro mass-loss degradation test",
+        "technique": "Gravimetric mass loss",
+        "specimen": "Disc hydrogels (8 mm diameter, ~2 mm thickness), n=5 per formulation",
+        "conditions": "10 mL PBS pH 7.4 at 37°C, ~60 rpm, PBS refreshed every 48 h; time points Day 0,1,3,7,10,14",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-TRANSWELL-OSTEOGENESIS",
+        "name": "Transwell indirect osteogenesis assay",
+        "technique": "Transwell indirect co-culture",
+        "specimen": "12-well Transwell inserts (0.4 µm pore); 100 mg construct per insert; osteoprogenitors 5×10^4 cells/well in bottom chamber",
+        "conditions": "Osteogenic medium, 14 d; ARS and ALP staining; immunofluorescence for BMP2/OCN/Runx2",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-ELISA",
+        "name": "Sandwich ELISA for secreted cytokines",
+        "technique": "Sandwich ELISA",
+        "instrument": "Microplate spectrophotometer (Thermo Fisher), absorbance 450 nm",
+        "conditions": "Standards 3000–46.875 pg/mL, 2-fold serial dilution; 120 min capture; biotin detection 60 min; HRP 20 min; TMB 15–20 min",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-QRTPCR",
+        "name": "qRT-PCR",
+        "technique": "Real-time quantitative PCR",
+        "instrument": "LightCycler 480 Instrument II (Roche)",
+        "conditions": "SYBR Green (PerfectStart Green qPCR SuperMix); GAPDH internal reference; 2^-ΔΔCt method; n=3 biological replicates",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "id": "TP-WESTERN-BLOT",
+        "name": "Western blotting",
+        "technique": "SDS-PAGE and immunoblotting",
+        "conditions": "20 µg protein per well; 0.45 µm PVDF; 5% milk block 1 h; primary overnight 4°C; HRP secondary 1 h; ECL detection (ChemiDoc, Bio-RAD)",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "TP-OLC-IMMUNOFLUORESCENCE",
+        "name": "Whole-mount immunofluorescence confocal imaging of OLCs",
+        "technique": "Confocal laser scanning microscopy",
+        "instrument": "Nikon AXR with NSPARC, 10× water-immersion objective",
+        "preparation": "Fixation 4°C 8 h in 4% PFA + 0.05% glutaraldehyde; permeabilization 0.5% Triton X-100 2 h; 3% BSA block 3 h; primary 4°C 8 h; TRITC-phalloidin; DAPI; mounted in 0.5% sodium alginate",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "TP-MICROCT",
+        "name": "Micro-CT evaluation of femoral defects",
+        "technique": "Micro-computed tomography",
+        "instrument": "Duper Nova (PINGSENG Healthcare Inc.)",
+        "specimen": "Rabbit distal femoral specimens fixed in 4% PFA 48 h",
+        "conditions": "Voxel size 20 µm; standardized ROIs; BV/TV and BMD quantified",
+        "evidence_refs": [
+          "EV-000024"
+        ]
+      },
+      {
+        "id": "TP-RNA-SEQ",
+        "name": "RNA sequencing and bioinformatic analysis",
+        "technique": "Bulk RNA-seq",
+        "instrument": "Illumina NovaSeq 6000 (OE Biotech)",
+        "preparation": "GelMA dissolution/lysis buffer (EFL-GM-LS-001) to release cells; TRIzol RNA isolation",
+        "conditions": "FDR-corrected differential expression (Benjamini–Hochberg); GO and KEGG enrichment",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "TP-SIRNA-KNOCKDOWN",
+        "name": "siRNA knockdown of BMP4 and VEGFA",
+        "technique": "Lipofectamine Stem-mediated siRNA transfection",
+        "conditions": "60–70% confluence BMSCs; Opti-MEM pre-incubation 30 min; 5 µL siRNA + 5 µL Lipofectamine Stem; 20 min complexation; 6–8 h exposure; harvest 24–48 h",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-DOM-GELMA-NMR",
+        "material": "MC-GELMA",
+        "process": "PC-GELMA-SYNTHESIS",
+        "protocol": "TP-NMR-DOM",
+        "property": "degree_of_methacrylation",
+        "value": 40,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Reported as approximately 40%; n=3 independent batches, mean ± SD, but SD value not stated in supplied text.",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-BMD-OLC-4WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "protocol": "TP-MICROCT",
+        "property": "bone_mineral_density",
+        "value": 1530,
+        "unit": "mg HA/cm^3",
+        "value_type": "numerical",
+        "comparison": "Defect group approximately 1040 mg HA/cm^3; both below Sham",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Value reported as approximate in body text; n=6 animals per group.",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-BMD-DEFECT-4WK",
+        "material": "MC-DEFECT-ONLY-CONTROL",
+        "protocol": "TP-MICROCT",
+        "property": "bone_mineral_density",
+        "value": 1040,
+        "unit": "mg HA/cm^3",
+        "value_type": "numerical",
+        "specimen": "Defect-only (empty defect) group comparator",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Recorded as the comparator group value quoted in the same sentence.",
+        "evidence_refs": [
+          "EV-000029",
+          "EV-000082"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-BVTV-OLC-4WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "protocol": "TP-MICROCT",
+        "property": "bone_volume_fraction_BV_TV",
+        "value": 49,
+        "unit": "%",
+        "value_type": "numerical",
+        "comparison": "Defect group approximately 32%; both below Sham",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Value reported as approximate in body text; n=6 animals per group.",
+        "evidence_refs": [
+          "EV-000030"
+        ]
+      },
+      {
+        "id": "PR-BVTV-DEFECT-4WK",
+        "material": "MC-DEFECT-ONLY-CONTROL",
+        "protocol": "TP-MICROCT",
+        "property": "bone_volume_fraction_BV_TV",
+        "value": 32,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Defect-only (empty defect) group comparator",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Recorded as the comparator group value quoted in the same sentence.",
+        "evidence_refs": [
+          "EV-000031",
+          "EV-000083"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-BMD-OLC-8WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "protocol": "TP-MICROCT",
+        "property": "bone_mineral_density",
+        "value": 1790,
+        "unit": "mg HA/cm^3",
+        "value_type": "numerical",
+        "comparison": "Approaching Sham reference levels; significantly higher than Defect group approximately 1100 mg HA/cm^3",
+        "time_point": "8 weeks post-implantation",
+        "notes": "Value reported as approximate in body text; n=6 animals per group.",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-BMD-DEFECT-8WK",
+        "material": "MC-DEFECT-ONLY-CONTROL",
+        "protocol": "TP-MICROCT",
+        "property": "bone_mineral_density",
+        "value": 1100,
+        "unit": "mg HA/cm^3",
+        "value_type": "numerical",
+        "specimen": "Defect-only (empty defect) group comparator",
+        "time_point": "8 weeks post-implantation",
+        "notes": "Recorded as the comparator group value quoted in the same sentence.",
+        "evidence_refs": [
+          "EV-000033",
+          "EV-000084"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-BVTV-OLC-8WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "protocol": "TP-MICROCT",
+        "property": "bone_volume_fraction_BV_TV",
+        "value": 57,
+        "unit": "%",
+        "value_type": "numerical",
+        "comparison": "Approaching Sham reference levels; significantly higher than Defect group 39%",
+        "time_point": "8 weeks post-implantation",
+        "notes": "n=6 animals per group.",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-BVTV-DEFECT-8WK",
+        "material": "MC-DEFECT-ONLY-CONTROL",
+        "protocol": "TP-MICROCT",
+        "property": "bone_volume_fraction_BV_TV",
+        "value": 39,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "Defect-only (empty defect) group comparator",
+        "time_point": "8 weeks post-implantation",
+        "notes": "Recorded as the comparator group value quoted in the same sentence.",
+        "evidence_refs": [
+          "EV-000035",
+          "EV-000085",
+          "EV-000091"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-ARS-FOLD-BMP4BG-VS-BMP4",
+        "material": "MC-BONE-OLC-BMP4-BG",
+        "process": "PC-BONE-OLC-BMP4-BG-seeding",
+        "protocol": "TP-TRANSWELL-OSTEOGENESIS",
+        "property": "alizarin_red_S_positive_area_fold_change",
+        "value": 9,
+        "value_type": "numerical",
+        "comparison_group": "BMSC^BMP4",
+        "time_point": "14 days indirect co-culture",
+        "notes": "Author reports approximately ninefold relative increase; original English wording retained in evidence; no exact-ratio interpretation imposed.",
+        "evidence_refs": [
+          "EV-000036",
+          "EV-000077"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-ARS-FOLD-BMP4BG-VS-BG",
+        "material": "MC-BONE-OLC-BMP4-BG",
+        "process": "PC-BONE-OLC-BMP4-BG-seeding",
+        "protocol": "TP-TRANSWELL-OSTEOGENESIS",
+        "property": "alizarin_red_S_positive_area_fold_change",
+        "value": 3,
+        "value_type": "numerical",
+        "comparison_group": "BMSC/BG",
+        "time_point": "14 days indirect co-culture",
+        "notes": "Author reports approximately threefold relative increase; original English wording retained in evidence; no exact-ratio interpretation imposed.",
+        "evidence_refs": [
+          "EV-000037",
+          "EV-000078"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-ALP-FOLD-BMP4BG-VS-BMP4",
+        "material": "MC-BONE-OLC-BMP4-BG",
+        "process": "PC-BONE-OLC-BMP4-BG-seeding",
+        "protocol": "TP-TRANSWELL-OSTEOGENESIS",
+        "property": "alkaline_phosphatase_area_fold_change",
+        "value": 2.1,
+        "value_type": "numerical",
+        "comparison_group": "BMSC^BMP4",
+        "time_point": "14 days indirect co-culture",
+        "notes": "n=3.",
+        "evidence_refs": [
+          "EV-000038",
+          "EV-000079"
+        ]
+      },
+      {
+        "id": "PR-ALP-FOLD-BMP4BG-VS-BG",
+        "material": "MC-BONE-OLC-BMP4-BG",
+        "process": "PC-BONE-OLC-BMP4-BG-seeding",
+        "protocol": "TP-TRANSWELL-OSTEOGENESIS",
+        "property": "alkaline_phosphatase_area_fold_change",
+        "value": 1.7,
+        "value_type": "numerical",
+        "comparison_group": "BMSC/BG",
+        "time_point": "14 days indirect co-culture",
+        "notes": "n=3.",
+        "evidence_refs": [
+          "EV-000039",
+          "EV-000080"
+        ]
+      },
+      {
+        "id": "PR-VEC-MIGRATION-CM-CONC",
+        "material": "MC-BMSC-BMP4-VEGFA",
+        "protocol": "TP-TRANSWELL-OSTEOGENESIS",
+        "property": "VEC_migration_response",
+        "value": "concentration- and time-dependent increase with maximal response at 48 h",
+        "value_type": "categorical",
+        "time_point": "24 and 48 h",
+        "notes": "Conditioned medium concentrations tested: basal medium, 10%, 25%, 50%. Migration assay performed in Transwell chambers; exact protocol for this assay not separately registered.",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-VEC-TUBE-25PCT",
+        "material": "MC-BMSC-BMP4-VEGFA",
+        "property": "VEC_tube_formation_total_capillary_length",
+        "value": "highest among groups at 25% BMSC^BMP4+VEGFA",
+        "value_type": "categorical",
+        "time_point": "48 h on Matrigel",
+        "notes": "Greatest sprouting vessel length in 25% BMSC^BMP4+VEGFA group; n=5 independent experiments stated in Figure 6 caption but no numerical value given in text.",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-VEC-CD34-CD36-PHENOTYPE",
+        "material": "MC-BMSC-BMP4-VEGFA",
+        "property": "VEC_CD34_CD36_phenotype_shift",
+        "value": "CD34^high/CD36^low activated phenotype increased",
+        "value_type": "categorical",
+        "time_point": "72 h in 25% conditioned medium",
+        "notes": "Flow cytometry; significant increase in CD34^high cells with concomitant decrease in CD36 relative to control.",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-BMP4-SECRETION-PEAK",
+        "material": "MC-BMSC-BMP4-VEGFA",
+        "process": "PC-BMSC-TRANSFECTION",
+        "protocol": "TP-ELISA",
+        "property": "BMP4_secretion_time_to_maximum",
+        "unit": "days",
+        "value_type": "numerical_range",
+        "value_range": "approximately 3-5 days post-transfection",
+        "notes": "Reported as approximate peak window; decline began around day 7; detectable through day 10.",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-PCA-VARIANCE",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "protocol": "TP-RNA-SEQ",
+        "property": "principal_component_variance_explained",
+        "value": 97.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "PC1+PC2 combined variance across four microsphere constructs (BMSC, BMSC^BMP4, BMSC/BG, BMSC^BMP4/BG).",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      },
+      {
+        "id": "PR-SCRNA-CELLS",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "property": "integrative_scRNAseq_cell_number",
+        "value": 18652,
+        "value_type": "numerical",
+        "notes": "Integrated GSE156635 dataset, BSC1-BSC4.",
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "PR-SCRNA-POPULATIONS",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "property": "scRNAseq_cell_population_composition",
+        "value": "BMSCs 6296 (33.8%), chondrocytes 6990 (37.5%), endothelial cells 4903 (26.3%), smooth muscle cells 463 (2.5%)",
+        "value_type": "categorical",
+        "notes": "Counts and percentages reported in Figure 2 caption text.",
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "PR-CANDIDATE-GENES-OSTEO",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "property": "candidate_gene_intersection_count",
+        "value": 11,
+        "value_type": "numerical",
+        "notes": "Osteogenic axis: intersection of BMSC upregulated DEGs, blue module genes, and bone mineralization GO gene set.",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "PR-CANDIDATE-GENES-ANGIO",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "property": "candidate_gene_intersection_count",
+        "value": 4,
+        "value_type": "numerical",
+        "notes": "Angiogenic/endothelial axis: intersection of BMSC upregulated DEGs, blue module genes, and endothelial cell differentiation GO gene set.",
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "PR-DEG-THRESHOLD",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "protocol": "TP-RNA-SEQ",
+        "property": "differential_expression_threshold",
+        "value": "|log2FC| > 1 and FDR < 0.05",
+        "value_type": "categorical",
+        "notes": "Statistical threshold used for transcriptomic differential expression analysis.",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "conditions": {
+          "value_qualifier": ">"
+        }
+      },
+      {
+        "id": "PR-SURGICAL-DEFECT-SIZE",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "protocol": "TP-MICROCT",
+        "property": "created_defect_dimensions",
+        "value": "5 mm diameter × 7 mm depth",
+        "value_type": "categorical",
+        "notes": "Cylindrical distal femoral defect in rabbit model.",
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "PR-OCL-IMPLANT-MATURITY",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "property": "implanted_construct_prematuration_time",
+        "value": 7,
+        "unit": "days",
+        "value_type": "numerical",
+        "notes": "7-day pre-matured bone-vascular OLCs implanted.",
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "PR-ANIMAL-N",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "protocol": "TP-MICROCT",
+        "property": "animal_sample_size_per_group_per_timepoint",
+        "value": 6,
+        "value_type": "numerical",
+        "notes": "36 rabbits total, 3 groups × 12; six euthanized at 4 weeks and six at 8 weeks per group.",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "PR-NEOVESSEL-NUMBER-4WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "property": "neovessel_number_per_HPF",
+        "value": "significantly increased vs Defect group",
+        "value_type": "categorical",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Quantified from CD31 immunofluorescence (Figure 9k); numerical value not given in text. Three sections from three defect regions per animal; subset of three animals per group.",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "PR-NEW-BONE-AREA-4WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "property": "newly_formed_trabecular_bone_area",
+        "value": "larger than Defect group",
+        "value_type": "categorical",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Figure 9l; numerical value not given in text.",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "PR-COL1-INTENSITY-4WK",
+        "material": "MC-BONE-VASCULAR-OLC",
+        "process": "PC-OLC-CONSTRUCTION",
+        "property": "type_I_collagen_fluorescence_intensity",
+        "value": "higher than Defect group",
+        "value_type": "categorical",
+        "time_point": "4 weeks post-implantation",
+        "notes": "Figure 9m; numerical value not given in text.",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "PR-POROSITY-RANKING",
+        "material": "MC-PEO-BG-AMS",
+        "protocol": "TP-RHEOLOGY",
+        "property": "porosity_ranking_by_formulation",
+        "value": "PEO/BG > others; highest among four formulations",
+        "value_type": "categorical",
+        "notes": "Quantitative porosity values not given in text; quantified in Figure 3j.",
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "PR-LIVEDEAD-RANKING",
+        "material": "MC-PEO-BG-AMS",
+        "property": "BMSC_viability_after_60_days_ranking",
+        "value": "PEO/BG aMS highest among all groups",
+        "value_type": "categorical",
+        "time_point": "60 days culture",
+        "notes": "Live/dead staining; quantitative viability values not given in text.",
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "PR-RHEOLOGY-GELATION-405",
+        "material": "MC-PEO-BG-AMS",
+        "protocol": "TP-RHEOLOGY",
+        "property": "photocrosslinking_gelation",
+        "value": "rapid gelation after 405 nm light exposure with G′ > G″ maintained",
+        "value_type": "categorical",
+        "notes": "Time-sweep rheology; numerical moduli values not given in text.",
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "PR-SWELLING-DEGRADATION-TREND",
+        "material": "MC-PEO-BG-AMS",
+        "protocol": "TP-SWELLING",
+        "property": "swelling_trend",
+        "value": "BG and PEO/BG groups exhibited lower swelling than Control and PEO; rapid changes from day 1 to day 3 followed by near-plateau behavior from day 3 to day 14",
+        "value_type": "categorical",
+        "notes": "Qualitative swelling trend stated in body text; no numeric swelling value inferred.",
+        "evidence_refs": [
+          "EV-000059",
+          "EV-000072"
+        ]
+      },
+      {
+        "id": "PR-MASS-LOSS-TREND",
+        "material": "MC-PEO-BG-AMS",
+        "property": "mass_loss_trend",
+        "value": "BG and PEO/BG groups exhibited slower mass loss than Control and PEO; rapid changes from day 1 to day 3 followed by near-plateau behavior from day 3 to day 14",
+        "value_type": "categorical",
+        "notes": "Qualitative comparative mass-loss trend only; no unreported numerical degradation value or unsupported protocol link added.",
+        "evidence_refs": [
+          "EV-000073"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-BMP4-VEGFA-TRANSIENT-PARACRINE",
+        "name": "Transient plasmid-derived BMP4/VEGFA paracrine secretion provides an early-high, late-low osteoangiogenic stimulus",
+        "driver": "Transient plasmid transfection of BMSCs with BMP4- and VEGFA-encoding plasmids; plasmid copies progressively degraded or diluted during cell proliferation, producing a self-limiting expression profile",
+        "response_property": "BMP4/VEGFA secretion kinetics profile (early-high, late-low) and downstream osteogenic priming/vascular activation",
+        "direction": "non_monotonic",
+        "material_family": "engineered BMSC paracrine units in a Matrigel-free microsphere-based bone–vascular OLC",
+        "scope_features": "Intended therapeutic window restricted to approximately the first postoperative week; sustained constitutive (e.g., lentiviral stable) expression considered undesirable for potent developmental regulators BMP4/VEGFA",
+        "mechanism_category": "author_proposed empirically-supported mechanism",
+        "support_list": [
+          "PR-BMP4-SECRETION-PEAK"
+        ],
+        "notes": "Authors state transient strategy reduces integration-related safety concerns and matches early biological requirements of bone repair; secretion reached maximum approximately 3–5 days post-transfection and declined from around day 7. Authors do not claim proven causality for in vivo outcome.",
+        "evidence_refs": [
+          "EV-000060"
+        ]
+      },
+      {
+        "id": "ME-BMP4-OSTEOGENIC-BMP2",
+        "name": "BMP4 drives the osteogenic-associated BMP2 response",
+        "driver": "BMP4 expression status (overexpression vs knockdown)",
+        "response_property": "BMP2 expression",
+        "direction": "increase",
+        "material_family": "engineered BMSCs (BMP4/VEGFA knockdown and overexpression combinations)",
+        "scope_features": "BMP2 expression was primarily dependent on BMP4 status; VEGFA overexpression alone did not compensate for BMP4 knockdown; dual BMP4/VEGFA overexpression gave highest BMP2",
+        "mechanism_category": "author-supported experimental observation",
+        "notes": "Based on immunofluorescence assessment of BMP2 under BMP4/VEGFA KD/OE combinations; no PropertyRecord was registered for these protein-level comparisons in prior extraction.",
+        "evidence_refs": [
+          "EV-000061"
+        ]
+      },
+      {
+        "id": "ME-VEGFA-VASCULAR-PDGFB",
+        "name": "VEGFA predominantly enhances PDGFB-associated vascular signaling",
+        "driver": "VEGFA expression status (overexpression vs knockdown)",
+        "response_property": "PDGFB expression",
+        "direction": "increase",
+        "material_family": "engineered BMSCs (BMP4/VEGFA knockdown and overexpression combinations)",
+        "scope_features": "PDGFB expression was predominantly associated with VEGFA status; BMP4 overexpression alone did not significantly alter PDGFB; additional effect of BMP4 on this vascular marker was limited",
+        "mechanism_category": "author-supported experimental observation",
+        "notes": "Based on immunofluorescence assessment of PDGFB under BMP4/VEGFA KD/OE combinations.",
+        "evidence_refs": [
+          "EV-000062"
+        ]
+      },
+      {
+        "id": "ME-BMP4-VEGFA-VEC-PROANGIOGENIC",
+        "name": "BMSC^BMP4+VEGFA paracrine cues convert quiescent VECs into an activated, sprouting-competent phenotype",
+        "driver": "BMSC^BMP4+VEGFA-derived paracrine factors (BMP4, VEGFA) in conditioned medium, without direct cell–cell contact",
+        "response_property": "VEC migration, proliferation, angiogenin/TGF-β1 expression, 2D tube formation, 3D sprouting, and CD34^high/CD36^low phenotypic switch",
+        "direction": "increase",
+        "material_family": "vascular endothelial cells co-cultured with engineered BMSCs in Matrigel-free microsphere OLCs",
+        "scope_features": "Requires indirect/paracrine delivery; 25% conditioned medium produced the strongest tubulogenic activity; response was concentration- and time-dependent (maximal after 48 h migration)",
+        "mechanism_category": "author-proposed mechanistic model supported by in vitro assays",
+        "support_list": [
+          "PR-VEC-MIGRATION-CM-CONC",
+          "PR-VEC-CD34-CD36-PHENOTYPE",
+          "PR-VEC-TUBE-25PCT"
+        ],
+        "notes": "Authors propose engineered microspheres provide sustained VEGFA/BMP4 release that converts quiescent VECs into sprouting-competent activated cells; a synergistic contribution of engineered cytokines with matrix/ionic cues is asserted but not isolated.",
+        "evidence_refs": [
+          "EV-000063"
+        ]
+      },
+      {
+        "id": "ME-PEO-PHASE-SEPARATION-POROGEN",
+        "name": "PEO acts as a transient phase-separating porogen that generates microcavities and vascular-permissive porosity",
+        "driver": "Liquid–liquid phase separation between PEO-rich domains and the GelMA-rich network, followed by PEO leaching",
+        "response_property": "Microsphere porosity / honeycomb-like interconnected macroporous architecture; porosity ranking",
+        "direction": "increase",
+        "material_family": "GelMA/PEO/BG assembled microspheres",
+        "scope_features": "PEO considered to contribute primarily via porogen-mediated architectural effect rather than direct osteoinductive activity; effect present in PEO-containing formulations, highest in PEO/BG",
+        "mechanism_category": "author-stated material design mechanism",
+        "support_list": [
+          "PR-POROSITY-RANKING"
+        ],
+        "notes": "PEO also promoted mesoscale droplet clustering through inter-droplet bridging before photocrosslinking (dual structural roles). Pore architecture is proposed to support nutrient diffusion, cell migration, and endothelial invasion; this functional link is author-proposed, not causally isolated.",
+        "evidence_refs": [
+          "EV-000064"
+        ]
+      },
+      {
+        "id": "ME-BG-ION-OSTEOINDUCTIVE",
+        "name": "BG-derived Ca2+/Mg2+ ionic release provides osteoinductive and mineralization cues",
+        "driver": "Sustained low-dose release of Ca2+ and Mg2+ from 1393 bioactive glass dissolution",
+        "response_property": "Osteogenic differentiation, extracellular matrix production, biomineralization and osteogenic maturation markers (OCN, Runx2)",
+        "direction": "increase",
+        "material_family": "GelMA/BG and GelMA/PEO/BG microsphere constructs",
+        "scope_features": "BG-derived ionic products proposed to upregulate BMP2, Runx2, SP7/Osterix; modest BMP2 contribution from BG alone but increases in OCN and Runx2 suggest contribution to osteogenic maturation and matrix development; ionic effects not separated from paracrine effects in Transwell experiments",
+        "mechanism_category": "author-proposed mechanism with literature support and in vitro correlation",
+        "support_list": [
+          "PR-ARS-FOLD-BMP4BG-VS-BMP4",
+          "PR-ALP-FOLD-BMP4BG-VS-BMP4"
+        ],
+        "notes": "Authors explicitly state Transwell experiments do not fully distinguish BMP4/VEGFA protein effects from BG-derived ionic products; combined soluble-factor mechanism proposed.",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      },
+      {
+        "id": "ME-AMS-TOPOLOGY-BMP2",
+        "name": "Assembled-microsphere porosity and multicellular clustering elevate BMP2 protein expression",
+        "driver": "Porous microsphere surfaces and interconnected interstitial spaces (topology-mediated cell–matrix mechanosensing), plus clustering-dependent multicellular communication and BG ionic stimulation",
+        "response_property": "Cell-associated BMP2 protein expression",
+        "direction": "increase",
+        "material_family": "PEO/BG assembled microspheres (aMS) vs composition-matched mono-microspheres (mMS)",
+        "scope_features": "Proposed convergence of structural, ionic and multicellular cues; cell spreading and RhoA/ROCK-dependent cytoskeletal tension implicated via cited literature; PEO itself considered non-osteoinductive",
+        "mechanism_category": "author-proposed explanatory mechanism",
+        "notes": "Authors explicitly note the BMP2 fluorescence indicates increased BMP2 protein expression rather than directly demonstrating transcriptional activation.",
+        "evidence_refs": [
+          "EV-000066"
+        ]
+      },
+      {
+        "id": "ME-BMP4-BG-COOPERATIVE-OSTEOGENESIS",
+        "name": "Cooperative BMP4 paracrine priming with BG ionic cues enhances osteogenic commitment and mineralization",
+        "driver": "Combined BMP4-mediated paracrine signaling and BG-derived ionic cues (soluble factors, indirect Transwell co-culture)",
+        "response_property": "Alizarin Red S-positive mineralized area, ALP activity, BMP2/Runx2/OCN expression, osteogenic transcriptional program and matrix maturation",
+        "direction": "increase",
+        "material_family": "BMSC^BMP4/BG-loaded PEO/BG aMS bone OLCs vs single-factor BMSC^BMP4 or BMSC/BG",
+        "scope_features": "Requires a mineral-supportive ionic microenvironment; BMP4-driven priming alone (BMSC^BMP4) or ionic cues alone (BMSC/BG) give weaker mineralization; indirect co-culture indicates diffusible factors are sufficient without direct cell–material contact",
+        "mechanism_category": "author-proposed cooperative mechanism supported by in vitro data",
+        "support_list": [
+          "PR-ARS-FOLD-BMP4BG-VS-BMP4",
+          "PR-ARS-FOLD-BMP4BG-VS-BG",
+          "PR-ALP-FOLD-BMP4BG-VS-BMP4",
+          "PR-ALP-FOLD-BMP4BG-VS-BG"
+        ],
+        "notes": "Authors state BMP4-driven osteogenic priming requires a mineral-supportive ionic microenvironment to efficiently progress toward matrix mineralization; combined treatment produced the most pronounced and directionally distinct transcriptional shift.",
+        "evidence_refs": [
+          "EV-000067"
+        ]
+      },
+      {
+        "id": "ME-BMP4-SMAD-WNT-MODEL",
+        "name": "Hypothetical working model: BMP4 activates BMPR-mediated Smad signaling while BG ions and matrix sensing engage Wnt/PI3K–Akt pathways",
+        "driver": "BMP4 secreted by engineered BMSCs activating BMPR-mediated Smad signaling; BG-derived Ca2+/Mg2+ and adhesion-dependent extracellular matrix sensing acting on Wnt-associated and PI3K–Akt-related signaling",
+        "response_property": "Runx2/Osterix-associated osteogenic transcription, collagen I deposition, extracellular matrix organization and mineral-associated maturation",
+        "direction": "increase",
+        "material_family": "BMSC^BMP4-loaded PEO/BG aMS bone OLCs",
+        "scope_features": "Explicitly hypothetical; supported by transcriptomic enrichment, gene-expression analysis and protein-level validation but NOT establishing direct causal relationships among pathways; authors state pathway-specific inhibitors, receptor blockade or targeted knockdown are required to determine causal contributions",
+        "mechanism_category": "hypothesized working model",
+        "notes": "KEGG enrichment suggested ECM–receptor interaction, PI3K–Akt, TGF-β and Wnt-related pathways; Wnt-related genes WNT2/WNT3A and proteins were upregulated in the combined group. Authors caution the data do not establish a fully resolved causal network or formal molecular synergy.",
+        "evidence_refs": [
+          "EV-000068"
+        ]
+      },
+      {
+        "id": "ME-AMS-ARCHITECTURE-SECRETOME-MATRIX",
+        "name": "Architectural scale and macropore connectivity reinforce paracrine flux, COL1–PDGFB matrix remodeling and canal stabilization",
+        "driver": "Macropore-interconnected topology of assembled/larger microsphere clusters (aMS and enlarged aMS) influencing paracrine flux and local factor retention",
+        "response_property": "Sustained secretion of VEGFA, BMP4, BMP2, FGF2, PDGF and CXCL12; type I collagen sheath-like condensation enveloping PDGFB+ cell clusters; vascular-like microchannel maturation",
+        "direction": "increase",
+        "material_family": "PEO/BG assembled microsphere bone–vascular OLCs (mMS vs aMS vs enlarged aMS)",
+        "scope_features": "Effect stronger in aMS and enlarged aMS than mMS; mMS showed more pronounced decline in pro-angiogenic/pro-osteogenic factors by day 14; PDGFB and COL I co-expression interpreted as synchronized matrix deposition with pericyte recruitment/stabilization",
+        "mechanism_category": "author-proposed mechanism supported by secretome profiling and histology",
+        "support_list": [
+          "PR-LIVEDEAD-RANKING"
+        ],
+        "notes": "Authors describe a unified mechanism coupling dual-gene-engineered cells with an embryo-mimetic self-assembling scaffold within 14 days; 'verifiable causal loop' is the authors' wording, not an independently verified causal claim.",
+        "evidence_refs": [
+          "EV-000069"
+        ]
+      },
+      {
+        "id": "ME-OLC-OSTEOANGIOGENIC-COUPLING-INVIVO",
+        "name": "Implanted prevascularized bone–vascular OLCs act as living osteoangiogenic units coupling osteogenesis and angiogenesis",
+        "driver": "BMSC^BMP4+VEGFA-derived paracrine cues (BMP4, VEGFA) plus bioglass-derived Ca2+/Mg2+ ions and porous microsphere-guided spatial organization / preformed vascular-like architecture",
+        "response_property": "Neovessel number, TGF-β1 signal, BMP2/COL1 deposition, newly formed trabecular bone area, and micro-CT BMD/BVTV",
+        "direction": "increase",
+        "material_family": "bone–vascular OLCs implanted in rabbit distal femoral defects",
+        "scope_features": "Proposed repair mechanism coupled to a spatially organized osteo-angiogenic template; authors note mechanical properties insufficient for load-bearing defects; osteoclast-mediated remodeling and fully perfusable hierarchically organized vascular networks not achieved; pathway-specific causal separation not performed",
+        "mechanism_category": "author-proposed in vivo repair mechanism supported by histology and micro-CT",
+        "support_list": [
+          "PR-BMD-OLC-4WK",
+          "PR-BVTV-OLC-4WK",
+          "PR-NEOVESSEL-NUMBER-4WK",
+          "PR-NEW-BONE-AREA-4WK",
+          "PR-COL1-INTENSITY-4WK"
+        ],
+        "notes": "Authors describe cooperative integration of paracrine, ion-mediated, matrix-mediated and architecture-mediated cues rather than a single dominant pathway; causality not established because ion-specific controls, pathway inhibitors and full factorial separation were not performed.",
+        "evidence_refs": [
+          "EV-000070"
+        ]
+      },
+      {
+        "id": "ME-GELMA-ADHESIVE-RGD-NICHE",
+        "name": "GelMA RGD motifs and adhesive matrix provide cell-adhesion and matrix-engagement cues supporting osteogenic maturation and vascular permissiveness",
+        "driver": "Cell-adhesive motifs in GelMA and the defined Matrigel-free matrix context (adhesion-dependent extracellular matrix engagement)",
+        "response_property": "Cell attachment, cytoskeletal organization, extracellular matrix deposition, and permissiveness to endothelial invasion",
+        "direction": "increase",
+        "material_family": "GelMA/PEO/BG assembled-microsphere matrix in bone and bone–vascular OLCs",
+        "scope_features": "Matrix proposed to act actively rather than as a passive carrier; avoids Matrigel's tumor-derived origin, undefined composition and batch-to-batch variability; direct causal separation from paracrine and ionic effects not performed",
+        "mechanism_category": "author-stated material design mechanism",
+        "notes": "Author text: 'The porous topology of aMS, together with intrinsic RGD motifs in GelMA, promoted cell adhesion, proliferation, and inter-microsphere bridging' and discussion frames matrix as actively contributing to adhesion, osteogenic maturation, vascular permissiveness and tissue-scale remodeling.",
+        "evidence_refs": [
+          "EV-000071"
+        ]
+      }
+    ]
+  }
+}

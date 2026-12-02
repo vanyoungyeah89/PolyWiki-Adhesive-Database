@@ -1,0 +1,566 @@
+{
+  "paper_id": "B008_P018",
+  "status": "round2_remediated_candidate_pending_independent_and_human_review",
+  "scientifically_verified": false,
+  "knowledge_base_approved": false,
+  "source_candidate_dir": "03_AI抽取候选/Batch008_Official_v01/B008_P018",
+  "official_review_items": [
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-CONTACT-ANGLE-PCL].process",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    },
+    {
+      "severity": "review",
+      "code": "SOURCE_LINK_NOT_PROVIDED",
+      "location": "PropertyRecord[PR-CONTACT-ANGLE-PECL].process",
+      "detail": "No source-supported link. Do not fabricate a placeholder entity."
+    }
+  ],
+  "original_review_snapshot": {
+    "status": "candidate_scientific_review_required",
+    "model_reported_issues": [
+      {
+        "stage": "properties",
+        "issue": {
+          "id": "RI-001",
+          "issue_type": "material_id_mismatch",
+          "severity": "high",
+          "description": "The only registered fiber-hydrogel MaterialComposition is MC-FIBER-HYDROGEL-100G (100G spacing). Text reports property values for 50G, 200G, 300G, 400G, and 500G constructs, which have no registered MaterialComposition. Records for 50G and 200G were linked to MC-FIBER-HYDROGEL-100G with source_column_literal preserving the actual sample label; this is not a valid compositional link. New MaterialComposition entities for each spacing (or a parameterized spacing attribute) are required before these can be treated as complete scientific facts.",
+          "source_loc": "Results - Physiochemical characterization of fiber hydrogel"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "id": "RI-002",
+          "issue_type": "missing_registered_process",
+          "severity": "medium",
+          "description": "TP-CONTACT-ANGLE specimens are described only as 'vacuum-dried casting copolymers membrane'; no registered ProcessCondition covers casting/vacuum drying of PCL or PECL membranes. Contact-angle records therefore carry process=null.",
+          "source_loc": "Methods - Synthesis and characterization of PECL copolymer"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "id": "RI-003",
+          "issue_type": "missing_registered_material",
+          "severity": "medium",
+          "description": "Native (acellular) cornea reference specimens appear in swelling, tensile, compressive and transmittance comparisons but have no registered MaterialComposition; only the native-cornea swelling value was extracted (material=null).",
+          "source_loc": "Results - Physiochemical characterization of fiber hydrogel"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "id": "RI-004",
+          "issue_type": "data_extraction_scope",
+          "severity": "low",
+          "description": "Property values existing only inside figures (Fig. 2a-f curves/histograms for 200G-500G tensile, compressive modulus of all constructs, transmittance spectra) were not extracted per text-only policy. Only numbers stated in body prose were recorded.",
+          "source_loc": "Fig. 2 caption"
+        }
+      },
+      {
+        "stage": "properties",
+        "issue": {
+          "id": "RI-005",
+          "issue_type": "unit_fidelity",
+          "severity": "low",
+          "description": "Text reports compressive modulus in 'KPa' and the PECL molecular weight as '8 WDa'; literals retained as printed (KPa; 8 WDa, presumably kDa) without silent correction.",
+          "source_loc": "Results - Physiochemical characterization of fiber hydrogel"
+        }
+      }
+    ],
+    "separated_annotations": {},
+    "text_table_layout_findings": [],
+    "knowledge_base_approved": false
+  },
+  "cleanup_stats": {
+    "comparator_preserved_in_conditions": 1,
+    "broken_ref_quarantined": 4,
+    "pr_quarantined": 1
+  },
+  "quarantined_count": 5,
+  "audit_actions": [
+    {
+      "action": "PRESERVE_COMPARATOR_QUALIFIER",
+      "entity_id": "PR-FIBER-DIAMETER-PECL",
+      "comparator": "~",
+      "matched_literal": "5"
+    }
+  ],
+  "round2_actions": [
+    {
+      "finding_id": "F-0059",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-PECL-SYNTHESIS",
+      "before": {
+        "id": "PC-PECL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "ring-opening polymerization of ε-caprolactone initiated by HO-PEG-OH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "purify ε-CL by reduced pressure distillation"
+          },
+          {
+            "order": 2,
+            "operation": "charge PEG (Mw 10 kDa) and ε-CL into dried polymeric tubing"
+          },
+          {
+            "order": 3,
+            "operation": "add 100 μl 5% Sn(Oct)2"
+          },
+          {
+            "order": 4,
+            "operation": "evacuate and seal three times"
+          },
+          {
+            "order": 5,
+            "operation": "react in oil bath at 130 °C for 18 h"
+          },
+          {
+            "order": 6,
+            "operation": "cool to room temperature and dissolve in chloroform"
+          },
+          {
+            "order": 7,
+            "operation": "precipitate in excess cold ethanol with mechanical stirring"
+          },
+          {
+            "order": 8,
+            "operation": "dry at 38 °C under vacuum for 48 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "epsilon-caprolactone"
+          },
+          {
+            "ref": "PEG"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PECL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      "after": {
+        "id": "PC-PECL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "ring-opening polymerization of ε-caprolactone initiated by HO-PEG-OH",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "purify ε-CL by reduced pressure distillation"
+          },
+          {
+            "order": 2,
+            "operation": "charge PEG (Mw 10 kDa) and ε-CL into dried polymeric tubing"
+          },
+          {
+            "order": 3,
+            "operation": "add 100 μl 5% Sn(Oct)2"
+          },
+          {
+            "order": 4,
+            "operation": "evacuate and seal three times"
+          },
+          {
+            "order": 5,
+            "operation": "react in oil bath at 130 °C for 18 h"
+          },
+          {
+            "order": 6,
+            "operation": "cool to room temperature and dissolve in chloroform"
+          },
+          {
+            "order": 7,
+            "operation": "precipitate in excess cold ethanol with mechanical stirring"
+          },
+          {
+            "order": 8,
+            "operation": "dry at 38 °C under vacuum for 48 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "epsilon-caprolactone"
+          },
+          {
+            "ref": "PEG"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PECL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009",
+          "EV-000052"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source identifies UV/radical polymerization, methacrylation, or formation of the reported copolymer/GelMA. Physical preparation/workup does not replace the explicitly reported chemical transformation.",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "finding_id": "F-0060",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-CPCL-SYNTHESIS",
+      "before": {
+        "id": "PC-CPCL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "cetyl alcohol initiated CL polymerization (CPCL, control)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "polymerization with same method as PECL using cetyl alcohol initiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      "after": {
+        "id": "PC-CPCL-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "cetyl alcohol initiated CL polymerization (CPCL, control)",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "polymerization with same method as PECL using cetyl alcohol initiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010",
+          "EV-000053"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source identifies UV/radical polymerization, methacrylation, or formation of the reported copolymer/GelMA. Physical preparation/workup does not replace the explicitly reported chemical transformation.",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "finding_id": "F-0062",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-GELMA-SYNTHESIS",
+      "before": {
+        "id": "PC-GELMA-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "methacrylation of gelatin to GelMA",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve 10 g type-A gelatin in 100 mL DPBS at 60 °C, stir 3 h"
+          },
+          {
+            "order": 2,
+            "operation": "add 6 mL methacrylic anhydride at 0.1 mL/min, react 4 h at 50 °C"
+          },
+          {
+            "order": 3,
+            "operation": "dilute with 300 mL warm DPBS to stop reaction"
+          },
+          {
+            "order": 4,
+            "operation": "dialyze against deionized water at 40 °C for 7 days (12-14 kDa membrane)"
+          },
+          {
+            "order": 5,
+            "operation": "adjust pH to 7.4 with 1 M NaHCO3"
+          },
+          {
+            "order": 6,
+            "operation": "sterilize through 0.2 μm syringe filter and lyophilize 72 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "gelatin",
+            "amount": 10,
+            "unit": "g"
+          },
+          {
+            "ref": "methacrylic-anhydride",
+            "amount": 6,
+            "unit": "mL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA",
+            "form": "sponge"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      "after": {
+        "id": "PC-GELMA-SYNTHESIS",
+        "process_stage": "synthesis",
+        "name": "methacrylation of gelatin to GelMA",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve 10 g type-A gelatin in 100 mL DPBS at 60 °C, stir 3 h"
+          },
+          {
+            "order": 2,
+            "operation": "add 6 mL methacrylic anhydride at 0.1 mL/min, react 4 h at 50 °C"
+          },
+          {
+            "order": 3,
+            "operation": "dilute with 300 mL warm DPBS to stop reaction"
+          },
+          {
+            "order": 4,
+            "operation": "dialyze against deionized water at 40 °C for 7 days (12-14 kDa membrane)"
+          },
+          {
+            "order": 5,
+            "operation": "adjust pH to 7.4 with 1 M NaHCO3"
+          },
+          {
+            "order": 6,
+            "operation": "sterilize through 0.2 μm syringe filter and lyophilize 72 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "gelatin",
+            "amount": 10,
+            "unit": "g"
+          },
+          {
+            "ref": "methacrylic-anhydride",
+            "amount": 6,
+            "unit": "mL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-GELMA",
+            "form": "sponge"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012",
+          "EV-000054"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source identifies UV/radical polymerization, methacrylation, or formation of the reported copolymer/GelMA. Physical preparation/workup does not replace the explicitly reported chemical transformation.",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "finding_id": "F-0063",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-GELMA-CROSSLINK",
+      "before": {
+        "id": "PC-GELMA-CROSSLINK",
+        "process_stage": "synthesis",
+        "name": "photo-crosslinking of GelMA hydrogel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve GelMA sponge in DPBS with 0.05% LAP at 60 °C at 5, 10, 15% (w/v)"
+          },
+          {
+            "order": 2,
+            "operation": "expose to 365 nm light for 90 s"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": "5, 10, 15",
+            "unit": "% w/v"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      "after": {
+        "id": "PC-GELMA-CROSSLINK",
+        "process_stage": "synthesis",
+        "name": "photo-crosslinking of GelMA hydrogel",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve GelMA sponge in DPBS with 0.05% LAP at 60 °C at 5, 10, 15% (w/v)"
+          },
+          {
+            "order": 2,
+            "operation": "expose to 365 nm light for 90 s"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-GELMA",
+            "amount": "5, 10, 15",
+            "unit": "% w/v"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013",
+          "EV-000055"
+        ],
+        "stage": "synthesis"
+      },
+      "rationale": "Source identifies UV/radical polymerization, methacrylation, or formation of the reported copolymer/GelMA. Physical preparation/workup does not replace the explicitly reported chemical transformation.",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "finding_id": "F-0061",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-DIRECT-WRITING-FIBER",
+      "before": {
+        "id": "PC-DIRECT-WRITING-FIBER",
+        "process_stage": "processing",
+        "name": "direct writing of PECL sub-microfibrous grid scaffold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heat 1 g PECL to 105 °C for 10 min"
+          },
+          {
+            "order": 2,
+            "operation": "extrude at air pressure 20 kPa through 30G stainless needle at 3 mm distance and 3.6 kV"
+          },
+          {
+            "order": 3,
+            "operation": "collect fibers on conductive glass at stage velocity 60 mm/s with spacings 50-500 μm, scaffold height 100 μm"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PECL",
+            "amount": 1,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      "after": {
+        "id": "PC-DIRECT-WRITING-FIBER",
+        "process_stage": "processing",
+        "name": "direct writing of PECL sub-microfibrous grid scaffold",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "heat 1 g PECL to 105 °C for 10 min"
+          },
+          {
+            "order": 2,
+            "operation": "extrude at air pressure 20 kPa through 30G stainless needle at 3 mm distance and 3.6 kV"
+          },
+          {
+            "order": 3,
+            "operation": "collect fibers on conductive glass at stage velocity 60 mm/s with spacings 50-500 μm, scaffold height 100 μm"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PECL",
+            "amount": 1,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011",
+          "EV-000056"
+        ],
+        "stage": "processing"
+      },
+      "rationale": "Source reports physical sandwich assembly or melt-jet/fiber fabrication; no new chemical identity is asserted for this operation.",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "finding_id": "F-0065",
+      "paper_id": "B008_P018",
+      "kind": "ProcessCondition",
+      "id": "PC-PBS-IMMERSION",
+      "before": {
+        "id": "PC-PBS-IMMERSION",
+        "process_stage": "post-treatment",
+        "name": "immersion in PBS (pH 7.4) at 37 °C",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse samples in PBS pH 7.4 at 37 °C for 0, 7, 14, or 28 days"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      "after": {
+        "id": "PC-PBS-IMMERSION",
+        "process_stage": "post-treatment",
+        "name": "immersion in PBS (pH 7.4) at 37 °C",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse samples in PBS pH 7.4 at 37 °C for 0, 7, 14, or 28 days"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015",
+          "EV-000057"
+        ],
+        "stage": "post-treatment"
+      },
+      "rationale": "Source explicitly immerses already prepared specimens in PBS for a specified exposure history; no recovered chemical product is reported.",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    }
+  ],
+  "round2_unresolved_findings": [
+    {
+      "finding_id": "F-0064",
+      "target": "ProcessCondition::PC-FIBER-HYDROGEL-FABRICATION",
+      "source_loc": "B008_P018.md:L83-L83; Methods - Preparation of GelMA hydrogel and fiber hydrogel construct",
+      "rationale": "A single current operation combines physical filling/casting/printing/assembly with curing or another material transformation. A scalar stage would hide distinct operations; retain for human review of source-backed splitting and route/material dependencies. No advisory-only reassignment.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    },
+    {
+      "finding_id": "F-0066",
+      "target": "ProcessCondition::PC-IN-VIVO-IMPLANTATION",
+      "source_loc": "B008_P018.md:L115-L115; Methods - Rat intrastromal keratoplasty and evaluation",
+      "rationale": "The record mixes biological implantation/maturation or analytical test operations with preparation history. Human review must establish the ProcessCondition–TestProtocol boundary before a stage is imposed.",
+      "decision": "NEEDS_HUMAN_REVIEW",
+      "human_approval_required": "True"
+    }
+  ],
+  "round2_scientific_review_status": "pending_independent_review; no owner approval",
+  "baseline_archival_status": "MASTER_ARCHIVED_PROVISIONAL",
+  "round2_master_disposition": "NOT_MERGED; baseline archival status unchanged"
+}

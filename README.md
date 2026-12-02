@@ -5,9 +5,9 @@ Structured five-entity scientific database for polymer adhesives, functional coa
 ## Database Overview (281 Verified CAS Q1/Q2 Papers)
 
 - **Journal Quality Gate**: **216** CAS 1区 Top + **65** CAS 2区 (JCR Q1) + **0** CAS 3区 (empirically verified via 2025 CAS Partition Table & JCR Q1).
-- **Scale**: **19231** structured five-entity records (**9214** `PropertyRecord`s) + **19899** verbatim text evidence records.
-- **Official Dual Validation**: **281 / 281** pass unmodified official `validate_current.py` (`0 structural_errors`), and all newly added batches (`Batch005`–`Batch008`) pass official `validate_text_evidence.py` (`0 text_evidence_errors`).
-- **Governance Status**: `scientifically_verified = false`, `knowledge_base_approved = false` (awaiting final human expert review). Substantive non-empty gate enforced: `45` papers with `0` `PropertyRecord`s after lossless evidence quarantine are held back in offline review (`HELD_BACK_PAPERS.csv`).
+- **Scale**: **19441** structured five-entity records (**9277** `PropertyRecord`s) + **20489** verbatim text evidence records.
+- **Official Dual Validation**: **281 / 281** pass unmodified official `validate_current.py` (`0 structural_errors`), and all newly added batches (`Batch005`–`Batch008`, including full `164/164` Batch008 effective view) pass official `validate_text_evidence.py` (`0 text_evidence_errors`).
+- **Governance Status**: Versioned **provisional archive** (`scientifically_verified = false`, `knowledge_base_approved = false`, awaiting final human expert sign-off before formal knowledge-base release). Substantive non-empty gate enforced: `45` papers with `0` `PropertyRecord`s after lossless evidence quarantine are held back in offline review (`HELD_BACK_PAPERS.csv`).
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -17,7 +17,7 @@ Structured five-entity scientific database for polymer adhesives, functional coa
 | `database/Batch005_Master_v1.0/` | 49 | 41 CAS 1区 Top + 8 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (`11` 0-PR papers held back) |
 | `database/Batch006_PSA_Master_v1.0/` | 4 | 1 CAS 1区 Top + 3 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (PSA-focused; `1` held back) |
 | `database/Batch007_Acrylate_Master_v1.0/` | 13 | 9 CAS 1区 Top + 4 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (2022-2026 Acrylate all-domain OA; `3` held back) |
-| `database/Batch008_Master_v1.0/` | 134 | 90 CAS 1区 Top + 44 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (2020-2026 Acrylate adhesives/coatings/hydrogels; `30` held back) |
+| `database/Batch008_Master_v1.1/` | 134 | 90 CAS 1区 Top + 44 CAS 2区 (JCR Q1) | `OWNER_ADJUDICATED_PROVISIONAL_V1_1` (61 papers upgraded from frozen `Batch008_Master_v1.0`; 140/140 closure ledger; `30` held back) |
 
 ## Key Engineering & Quality-Gate Assets
 

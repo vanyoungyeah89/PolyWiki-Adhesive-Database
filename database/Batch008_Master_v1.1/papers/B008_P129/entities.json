@@ -1,0 +1,786 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-gelma",
+        "material_type": "homopolymer",
+        "name": "gelatin methacryloyl (GelMA)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-lap",
+        "material_type": "small_molecule",
+        "name": "lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP)",
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-tartrazine",
+        "material_type": "small_molecule",
+        "name": "tartrazine",
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-microgel-photocrosslinked",
+        "material_type": "crosslinked",
+        "name": "photo-cross-linked GelMA microgel",
+        "components": [
+          {
+            "ref": "MC-gelma"
+          },
+          {
+            "ref": "MC-lap",
+            "role": "photoinitiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      },
+      {
+        "id": "MC-microgel-physical",
+        "material_type": "crosslinked",
+        "name": "physically cross-linked GelMA microgel",
+        "components": [
+          {
+            "ref": "MC-gelma"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "MC-bioink-precursor",
+        "material_type": "blend",
+        "name": "GelMA-based bioink precursor",
+        "components": [
+          {
+            "ref": "MC-gelma",
+            "amount": "12.5",
+            "unit": "wt%",
+            "basis": "precursor"
+          },
+          {
+            "ref": "MC-lap",
+            "amount": "15",
+            "unit": "mM",
+            "basis": "precursor"
+          },
+          {
+            "ref": "MC-tartrazine",
+            "amount": "1",
+            "unit": "mM",
+            "basis": "precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "MC-composite-hydrogel",
+        "material_type": "composite",
+        "name": "heterogeneous hydrogel composite (microgel-in-GelMA matrix)",
+        "components": [
+          {
+            "ref": "MC-microgel-photocrosslinked",
+            "role": "dispersed microgel phase"
+          },
+          {
+            "ref": "MC-bioink-precursor",
+            "role": "continuous matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-gelma-synthesis",
+        "stage": "synthesis",
+        "name": "GelMA synthesis by methacrylation of gelatin",
+        "operations": [
+          "dissolve gelatin in DI water and heat to 50 °C",
+          "adjust pH to 8.5",
+          "slowly add methacrylic anhydride and stir 3 h",
+          "centrifuge to remove unreacted MA",
+          "dialyze 3 days in DI water",
+          "freeze at −80 °C and lyophilize 5 days"
+        ],
+        "products": [
+          {
+            "ref": "MC-gelma"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-pdms-device-fab",
+        "stage": "processing",
+        "name": "microfluidic device fabrication from PDMS",
+        "operations": [
+          "soft lithography master molds on 4-in. silicon wafer with SU8 2000",
+          "pour degassed PDMS over master molds",
+          "cure at 80 °C for 2 h",
+          "plasma treat and adhere to glass slide"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      },
+      {
+        "id": "PC-microgel-photocrosslink",
+        "stage": "synthesis",
+        "name": "microfluidic droplet generation and UV photo-cross-linking of GelMA microgels",
+        "inputs": [
+          {
+            "ref": "MC-gelma",
+            "note": "7.5, 10, or 12.5% GelMA precursor"
+          },
+          {
+            "ref": "MC-lap",
+            "role": "cross-linker"
+          }
+        ],
+        "operations": [
+          "generate droplets at 100 vertical step junctions with oil:precursor flow ratio 2:1 at 1.13 × 10^6 droplets/h",
+          "photo-cross-link droplets with 365 nm UV at 30 mW/cm^2 for 2 min"
+        ],
+        "products": [
+          {
+            "ref": "MC-microgel-photocrosslinked"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "PC-microgel-physical",
+        "stage": "synthesis",
+        "name": "physical cross-linking of GelMA microgels by cooling",
+        "inputs": [
+          {
+            "ref": "MC-gelma"
+          }
+        ],
+        "operations": [
+          "generate droplets and collect without UV exposure",
+          "cool at 4 °C overnight"
+        ],
+        "products": [
+          {
+            "ref": "MC-microgel-physical"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "PC-composite-mixing",
+        "stage": "processing",
+        "name": "mixing precross-linked microgels with bioink precursor",
+        "inputs": [
+          {
+            "ref": "MC-microgel-photocrosslinked"
+          },
+          {
+            "ref": "MC-bioink-precursor",
+            "note": "GelMA, LAP, and tartrazine"
+          }
+        ],
+        "operations": [
+          "mix microgels with bioink precursor at varying μgel/bulk volume ratios (1:5, 1:1, 3:1) prior to UV cross-linking"
+        ],
+        "products": [
+          {
+            "ref": "MC-composite-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "PC-dlp-printing",
+        "stage": "processing",
+        "name": "DLP 3D printing of hydrogel composites",
+        "inputs": [
+          {
+            "ref": "MC-composite-hydrogel"
+          }
+        ],
+        "operations": [
+          "print using commercial DLP printer (LumenX+, CELLINK) with 100 μm layers, 80% power, 6 s exposure per layer, 2× base multiplier"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-hnmr-ds",
+        "name": "1H NMR determination of methacrylate substitution",
+        "technique": "1H NMR",
+        "instrument": "Avance Neo 400",
+        "sample_preparation": "Lyophilized GelMA dissolved in D2O at 15 mg/mL",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-confocal",
+        "name": "confocal microscopy of microgel distribution",
+        "technique": "confocal microscopy",
+        "instrument": "Olympus FV1000",
+        "sample_preparation": "Rhodamine-isothiocyanate dextran added to microgel precursor; bulk unmodified",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-sem",
+        "name": "SEM of composite microstructure",
+        "technique": "scanning electron microscopy",
+        "instrument": "JSM-7500F, JEOL, Japan",
+        "sample_preparation": "sectioned into thin slices and sputter coated with platinum–palladium (Sputter Coater 208 HR, Cressington U.K.)",
+        "parameters": "5 kV electron beam",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-uniaxial-compression",
+        "name": "uniaxial compression test of hydrogel composites",
+        "technique": "uniaxial compression",
+        "instrument": "ADMET eXpert 7600, 50 lb load cell",
+        "sample_preparation": "6 mm biopsy punch, 3 mm-thick cylindrical samples",
+        "parameters": "compress to 60% strain at 1 mm/min; compressive modulus from slope of linear region",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-rheology",
+        "name": "oscillatory rheology of composite bioinks",
+        "technique": "oscillatory rheology",
+        "instrument": "Discovery HR-2, TA Instruments",
+        "sample_preparation": "8 mm parallel plate geometry, 200 μm gap",
+        "parameters": "temperature sweeps 5–45 °C; time sweeps with delayed UV exposure; strain sweeps 0.1–100% at 2 Hz",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      },
+      {
+        "id": "TP-degradation",
+        "name": "degradation evaluation by gravimetry in PBS",
+        "technique": "gravimetric degradation",
+        "sample_preparation": "12 mm diameter, 4 mm thickness samples fabricated by DLP",
+        "parameters": "immersed in 2 mL PBS; weighed at time points after washing and wiping",
+        "evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "id": "TP-photopolymerization-depth",
+        "name": "maximum photopolymerization depth measurement",
+        "technique": "cure depth measurement",
+        "sample_preparation": "1 mL bioink in ink reservoir",
+        "parameters": "UV exposure equivalent to printing exposure time; thickness of cross-linked layer measured",
+        "evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "id": "TP-alamarblue",
+        "name": "Alamar Blue cytocompatibility assay",
+        "technique": "Alamar Blue assay",
+        "instrument": "Tecan Infinite 200Pro M Plex plate reader",
+        "parameters": "readings at 570 and 600 nm; days 1, 3, 5, 7",
+        "evidence_refs": [
+          "EV-000021"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-compressive-modulus-range-29-244",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value_range": "29-244",
+        "unit": "kPa",
+        "value_type": "numerical_range",
+        "evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "id": "PR-conc-microgel-12.5-composite-modulus",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 244,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ]
+      },
+      {
+        "id": "PR-tartrazine-0.5mM-modulus",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 250,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-tartrazine-2mM-modulus-decline",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus_relative_decline",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ]
+      },
+      {
+        "id": "PR-tartrazine-2mM-failure-strain-increase",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "failure_strain_relative_increase",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ]
+      },
+      {
+        "id": "PR-microgel-12.5-modulus-reduction",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-composite-mixing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus_relative_reduction",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-microgel-7.5-modulus-reduction",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-composite-mixing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus_relative_reduction",
+        "value": 55,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ]
+      },
+      {
+        "id": "PR-volratio-1to5-modulus",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-composite-mixing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 140,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-volratio-3to1-modulus",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-composite-mixing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "compressive_modulus",
+        "value": 66,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-microgel-diameter",
+        "material": "MC-microgel-photocrosslinked",
+        "process": "PC-microgel-photocrosslink",
+        "protocol": "TP-confocal",
+        "property": "microgel_diameter",
+        "value": 120,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "conditions": {
+          "value_qualifier": "∼"
+        }
+      },
+      {
+        "id": "PR-droplet-generation-speed",
+        "material": "MC-microgel-photocrosslinked",
+        "process": "PC-microgel-photocrosslink",
+        "property": "droplet_generation_rate",
+        "value": 1130000,
+        "unit": "droplets/h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ]
+      },
+      {
+        "id": "PR-droplet-flow-rate",
+        "material": "MC-microgel-photocrosslinked",
+        "process": "PC-microgel-photocrosslink",
+        "property": "droplet_volumetric_rate",
+        "value": 2,
+        "unit": "mL/h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ]
+      },
+      {
+        "id": "PR-cure-depth-tartrazine-0.5mM",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-photopolymerization-depth",
+        "property": "maximum_cure_depth",
+        "value_range": ">1000",
+        "unit": "μm",
+        "value_type": "numerical_range",
+        "evidence_refs": [
+          "EV-000034"
+        ]
+      },
+      {
+        "id": "PR-cure-depth-tartrazine-2mM",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-photopolymerization-depth",
+        "property": "maximum_cure_depth",
+        "value": 250,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ]
+      },
+      {
+        "id": "PR-cure-depth-uv80",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-photopolymerization-depth",
+        "property": "maximum_cure_depth",
+        "value": 600,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "conditions": {
+          "value_qualifier": "approximately"
+        }
+      },
+      {
+        "id": "PR-cure-depth-uv40",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-photopolymerization-depth",
+        "property": "maximum_cure_depth",
+        "value": 250,
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "conditions": {
+          "value_qualifier": "around"
+        }
+      },
+      {
+        "id": "PR-uv-power-40",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "protocol": "TP-uniaxial-compression",
+        "property": "uv_intensity",
+        "value": 4,
+        "unit": "mW/cm2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ]
+      },
+      {
+        "id": "PR-uv-power-60",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "property": "uv_intensity",
+        "value": 7.8,
+        "unit": "mW/cm2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ]
+      },
+      {
+        "id": "PR-uv-power-80",
+        "material": "MC-composite-hydrogel",
+        "process": "PC-dlp-printing",
+        "property": "uv_intensity",
+        "value": 11,
+        "unit": "mW/cm2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ]
+      },
+      {
+        "id": "PR-gelma-concentration",
+        "material": "MC-bioink-precursor",
+        "property": "gelma_concentration",
+        "value": 12.5,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ]
+      },
+      {
+        "id": "PR-lap-concentration",
+        "material": "MC-bioink-precursor",
+        "property": "lap_concentration",
+        "value": 15,
+        "unit": "mM",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ]
+      },
+      {
+        "id": "PR-tartrazine-concentration",
+        "material": "MC-bioink-precursor",
+        "property": "tartrazine_concentration",
+        "value": 1,
+        "unit": "mM",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ]
+      },
+      {
+        "id": "PR-microgel-gelma-range",
+        "material": "MC-microgel-photocrosslinked",
+        "process": "PC-microgel-photocrosslink",
+        "property": "gelma_concentration_in_microgel",
+        "value_range": "7.5-12.5",
+        "unit": "%",
+        "value_type": "numerical_range",
+        "evidence_refs": [
+          "EV-000044"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-microgel-defects-reduce-modulus",
+        "driver": "presence of microgel inclusions acting as defects that disrupt cross-linking throughout the network and weaken structural stability",
+        "response_property": "compressive_modulus",
+        "direction": "decrease",
+        "material_family": "heterogeneous hydrogel composite (GelMA microgels in GelMA matrix)",
+        "scope_features": "composites at μgel/bulk volume ratio 1:5; effect becomes more pronounced as the difference in polymer concentration between microgel and bulk increases",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-microgel-12.5-modulus-reduction",
+          "PR-microgel-7.5-modulus-reduction"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ]
+      },
+      {
+        "id": "ME-low-microgel-stiffness-reduces-deformation-resistance",
+        "driver": "low stiffness of the microgels preventing effective resistance to permanent deformation within the composite",
+        "response_property": "compressive_modulus",
+        "direction": "decrease",
+        "material_family": "heterogeneous hydrogel composite (GelMA microgels in GelMA matrix)",
+        "scope_features": "microgels with lower GelMA concentration (e.g., 7.5%) embedded in a bulk precursor",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-microgel-7.5-modulus-reduction"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ]
+      },
+      {
+        "id": "ME-bulk-polymer-concentration-increases-modulus",
+        "driver": "polymer concentration in the bulk increasing chain entanglements and cross-link density",
+        "response_property": "compressive_modulus",
+        "direction": "increase",
+        "material_family": "heterogeneous hydrogel composite (GelMA microgels in GelMA matrix)",
+        "scope_features": "bulk GelMA concentrations within 10-15%; reduction to 10% significantly lowers modulus while increase to 15% shows no significant further effect",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000047"
+        ]
+      },
+      {
+        "id": "ME-photoabsorber-delays-gelation",
+        "driver": "photoabsorber absorbing UV light energy, reducing energy available for photoinitiation",
+        "response_property": "gelation_time",
+        "direction": "increase",
+        "material_family": "GelMA composite bioink with tartrazine photoabsorber",
+        "scope_features": "tartrazine concentrations from 0.5 to 2 mM under 80% projector power; at high concentration the storage modulus cannot reach comparable levels",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-tartrazine-2mM-modulus-decline"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ]
+      },
+      {
+        "id": "ME-tartrazine-reduces-crosslink-density",
+        "driver": "excess tartrazine absorbing a significant portion of UV energy, causing a decrease in cross-link density",
+        "response_property": "crosslink_density",
+        "direction": "decrease",
+        "material_family": "GelMA composite bioink with tartrazine photoabsorber",
+        "scope_features": "elevated tartrazine concentration (2 mM); leads to softer construct with greater deformation at same failure stress",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-tartrazine-2mM-modulus-decline",
+          "PR-tartrazine-2mM-failure-strain-increase"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ]
+      },
+      {
+        "id": "ME-uv-intensity-increases-crosslink-density",
+        "driver": "UV intensity delivering more energy to the same unit area",
+        "response_property": "crosslinking_kinetics",
+        "direction": "increase",
+        "material_family": "GelMA composite bioink for DLP printing",
+        "scope_features": "40-80% projector power (4-11 mW/cm2); insufficient intensity results in incomplete cross-linking and reduced mechanical strength",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-cure-depth-uv80",
+          "PR-cure-depth-uv40"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-microgel-volume-fraction-reduces-modulus",
+        "driver": "increasing microgel volume fraction replacing load-bearing bulk matrix with granular, loosely connected microgel packing",
+        "response_property": "compressive_modulus",
+        "direction": "decrease",
+        "material_family": "heterogeneous hydrogel composite (GelMA microgels in GelMA matrix)",
+        "scope_features": "μgel/bulk volume ratios 1:5 to 3:1; at 3:1 microgels occupy majority of volume and bulk appears as thin mesh-like coating",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-volratio-1to5-modulus",
+          "PR-volratio-3to1-modulus"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-physical-crosslink-enhances-interfacial-bonding",
+        "driver": "more unreacted methacrylate groups available in physically cross-linked microgels to react with the matrix under UV exposure",
+        "response_property": "compressive_modulus",
+        "direction": "increase",
+        "material_family": "heterogeneous hydrogel composite with physically cross-linked GelMA microgels",
+        "scope_features": "comparison at similar volume ratios against photo-cross-linked microgels; leads to stronger microgel-bulk bonding and higher failure stress",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-microgel-blocks-uniform-network-formation",
+        "driver": "microgels preventing the formation of a uniform network",
+        "response_property": "gelation_kinetics",
+        "direction": "decrease",
+        "material_family": "heterogeneous hydrogel composite (GelMA microgels in GelMA matrix)",
+        "scope_features": "high microgel volume fraction (3:1 μgel/bulk ratio); longer exposure time required before modulus increase is observed",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-soft-microgels-reduce-printing-accuracy",
+        "driver": "soft microgels introducing discontinuities within the matrix, limiting the structure's ability to support the weight of layers during printing",
+        "response_property": "print_fidelity",
+        "direction": "decrease",
+        "material_family": "GelMA composite bioink for DLP printing",
+        "scope_features": "printing of shapes with 0.5 mm line width; fluctuation diminishes as microgel polymer concentration increases",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-bulk-viscosity-aggregation-overcrosslinking",
+        "driver": "increased bioink viscosity at higher bulk GelMA concentration causing bioink aggregation in localized areas during printing",
+        "response_property": "print_fidelity",
+        "direction": "decrease",
+        "material_family": "GelMA composite bioink for DLP printing",
+        "scope_features": "bulk GelMA concentration increased to 15%; results in increased overcrosslinking risk and less ideal printability",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,859 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PEG-BUM35k",
+        "material_type": "macromer",
+        "name": "poly(ethylene glycol)-bisurethane methacrylate (PEG-BUM, Mn = 35,000 Da)",
+        "evidence_refs": [
+          "EV-000001"
+        ]
+      },
+      {
+        "id": "MC-resin-optimized",
+        "material_type": "resin_formulation",
+        "name": "optimized photopolymerizable liquid resin (30 wt% PEG-BUM35k, 1 wt% BAPO, 44 wt% AAc, 10 wt% AAm, 10 wt% glycerol, 5 wt% water)",
+        "components": [
+          {
+            "ref": "MC-PEG-BUM35k",
+            "role": "cross-linker",
+            "amount": "30",
+            "unit": "wt%",
+            "basis": "resin"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ]
+      },
+      {
+        "id": "MC-hydrogel-network",
+        "material_type": "crosslinked",
+        "name": "photopolymerized PEG-BUM/AAc/AAm hydrogel network",
+        "components": [
+          {
+            "ref": "MC-PEG-BUM35k",
+            "role": "cross-linker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ]
+      },
+      {
+        "id": "MC-lactate-assay",
+        "material_type": "assay_formulation",
+        "name": "immobilized lactate assay layer",
+        "evidence_refs": [
+          "EV-000004"
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PEG-BUM-synthesis",
+        "stage": "synthesis",
+        "name": "PEG-BUM synthesis via urethane methacrylate end-capping of PEG",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve PEG in anhydrous DCM under nitrogen"
+          },
+          {
+            "order": 2,
+            "operation": "add dibutyltin dilaurate catalyst"
+          },
+          {
+            "order": 3,
+            "operation": "slowly add dropwise 2-isocyanatoethyl methacrylate in DCM"
+          },
+          {
+            "order": 4,
+            "operation": "stir 2 days under nitrogen"
+          },
+          {
+            "order": 5,
+            "operation": "concentrate by rotary evaporator to viscous residue"
+          },
+          {
+            "order": 6,
+            "operation": "precipitate in diethyl ether"
+          }
+        ],
+        "products": [
+          "MC-PEG-BUM35k"
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ]
+      },
+      {
+        "id": "PC-resin-preparation",
+        "stage": "processing",
+        "name": "liquid resin preparation by mixing and sonication",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix components in amber glass vials and sonicate 20-30 min"
+          },
+          {
+            "order": 2,
+            "operation": "add water and sonicate additional 10 min"
+          }
+        ],
+        "inputs": [
+          "MC-PEG-BUM35k"
+        ],
+        "products": [
+          "MC-resin-optimized"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ]
+      },
+      {
+        "id": "PC-3D-printing",
+        "stage": "processing",
+        "name": "LCD vat photopolymerization 3D printing and postcuring",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "load resin into tank and 3D print with 405 nm LCD printer"
+          },
+          {
+            "order": 2,
+            "operation": "remove uncured resin using 2-propanol"
+          },
+          {
+            "order": 3,
+            "operation": "postcure under 405 nm light 1 h, flipping object halfway"
+          }
+        ],
+        "inputs": [
+          "MC-resin-optimized"
+        ],
+        "products": [
+          "MC-hydrogel-network"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ]
+      },
+      {
+        "id": "PC-NaOH-treatment",
+        "stage": "post-treatment",
+        "name": "NaOH immersion to deprotonate PAA and introduce Na+ ions",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "immerse hydrogel in 0.01 M NaOH for 1 h"
+          },
+          {
+            "order": 2,
+            "operation": "store under ambient conditions 24 h to return to original dimensions"
+          }
+        ],
+        "inputs": [
+          "MC-hydrogel-network"
+        ],
+        "products": [
+          "MC-hydrogel-network"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ]
+      },
+      {
+        "id": "PC-lactate-assay-immobilization",
+        "stage": "post-treatment",
+        "name": "sequential immobilization of lactate assay onto hydrogel disks",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "3D print disks, wash with 2-propanol, postcure 405 nm 1 h"
+          },
+          {
+            "order": 2,
+            "operation": "submerge in 0.01 M NaOH, replace daily for 3 days until pH ~7"
+          },
+          {
+            "order": 3,
+            "operation": "immerse in PBS (pH 7.4) 24 h"
+          },
+          {
+            "order": 4,
+            "operation": "add TOOS, then 4-AAP, HRP, LOx sequentially with 5 min intervals"
+          }
+        ],
+        "inputs": [
+          "MC-hydrogel-network"
+        ],
+        "products": [
+          "MC-lactate-assay"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-rheology-viscosity",
+        "name": "resin viscosity measurement by rotational rheometry",
+        "technique": "rheometry",
+        "instrument": "Thermo Fisher Scientific HAAKE MARS rheometer, 25 mm stainless-steel parallel plate, 1 mm gap",
+        "conditions": "room temperature; shear rate 0.01 to 100 s^-1",
+        "evidence_refs": [
+          "EV-000010"
+        ]
+      },
+      {
+        "id": "TP-photorheology",
+        "name": "photorheology photocuring measurement",
+        "technique": "photorheometry",
+        "instrument": "Thermo Fisher Scientific HAAKE MARS rheometer with UV module, 8 mm stainless-steel geometry, 305-500 nm light source",
+        "conditions": "light exposure starting at 60 s; curing monitored up to 10 min",
+        "evidence_refs": [
+          "EV-000011"
+        ]
+      },
+      {
+        "id": "TP-tensile",
+        "name": "tensile testing of printed dogbones",
+        "technique": "uniaxial tensile test",
+        "instrument": "Shimadzu EZ-S universal testing machine",
+        "specimen": "3D-printed dogbone specimens",
+        "evidence_refs": [
+          "EV-000012"
+        ]
+      },
+      {
+        "id": "TP-TGA",
+        "name": "thermogravimetric analysis",
+        "technique": "TGA",
+        "instrument": "PerkinElmer Pyris 1 TGA",
+        "evidence_refs": [
+          "EV-000013"
+        ]
+      },
+      {
+        "id": "TP-hardness",
+        "name": "Shore A hardness measurement",
+        "technique": "durometer hardness",
+        "instrument": "GS-719N Type A Durometer",
+        "evidence_refs": [
+          "EV-000014"
+        ]
+      },
+      {
+        "id": "TP-EIS",
+        "name": "electrochemical impedance spectroscopy",
+        "technique": "EIS",
+        "instrument": "Gamry Interface 1010E potentiostat",
+        "evidence_refs": [
+          "EV-000015"
+        ]
+      },
+      {
+        "id": "TP-strain-sensing",
+        "name": "electromechanical strain sensor characterization",
+        "technique": "real-time resistance measurement under deformation",
+        "instrument": "Keithley 2450 source meter",
+        "specimen": "3D-printed dogbone (Type V, ASTM D638) and other structures from Phrozen Sonic Mini 8K",
+        "conditions": "constant applied potential; stretching and compression",
+        "evidence_refs": [
+          "EV-000016"
+        ]
+      },
+      {
+        "id": "TP-colorimetric-imaging",
+        "name": "colorimetric image capture and ImageJ analysis",
+        "technique": "digital image colorimetry",
+        "instrument": "iPhone 13 camera in a photography light box; ImageJ software",
+        "specimen": "hydrogel samples n = 3",
+        "conditions": "32-bit grayscale conversion, inverted; mean intensity of three replicates averaged",
+        "evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "id": "TP-CV",
+        "name": "cyclic voltammetry of lactate sensor",
+        "technique": "cyclic voltammetry",
+        "instrument": "PalmSens4 potentiostat with screen-printed carbon electrode (carbon WE, Ag/AgCl RE, carbon CE)",
+        "conditions": "0.1 M PBS (pH 7.4); scan rate 100 mV/s; potential range -0.5 to +1.0 V",
+        "evidence_refs": [
+          "EV-000018"
+        ]
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-resin-optimized",
+        "process": "PC-resin-preparation",
+        "protocol": "TP-rheology-viscosity",
+        "property": "viscosity",
+        "value": 4.9,
+        "unit": "Pa·s",
+        "value_type": "numerical",
+        "conditions": "formulation containing PEG-BUM35k; shear-rate sweep",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-AUTO-001"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 1167,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": {
+          "value_qualifier": "up to"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-AUTO-002"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 844,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 30 wt% PEG-BUM11k cross-linked hydrogel",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-AUTO-003"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 174,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 30 wt% PEG-BUM4k cross-linked hydrogel",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-AUTO-004"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "toughness",
+        "value": 7.42,
+        "unit": "MJ/m^3",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 30 wt% PEG-BUM35k cross-linked hydrogel",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-AUTO-005"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "toughness",
+        "value": 4.62,
+        "unit": "MJ/m^3",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 30 wt% PEG-BUM11k cross-linked hydrogel",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-AUTO-006"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "toughness",
+        "value": 1.84,
+        "unit": "MJ/m^3",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 30 wt% PEG-BUM4k cross-linked hydrogel",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-AUTO-007"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 15.4,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; formulation with 10 wt% PEG-BUM35k (64 wt% AAc)",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-AUTO-008"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 4.13,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; formulation with 20 wt% PEG-BUM35k",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-AUTO-009"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 1.16,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; formulation with 30 wt% PEG-BUM35k",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-AUTO-010"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 851,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; formulation with 10 wt% PEG-BUM35k",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-AUTO-011"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 988,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; formulation with 20 wt% PEG-BUM35k",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-AUTO-012"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "tensile_strength",
+        "value": 75.14,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; no water/glycerol additives",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-AUTO-013"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 9.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; no water/glycerol additives",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-AUTO-014"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 898,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 0 wt% glycerol additive level",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-AUTO-015"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 980,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 5 wt% glycerol",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-AUTO-016"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-tensile",
+        "property": "elongation_at_break",
+        "value": 1167,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "printed dogbone; 10 wt% glycerol",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-AUTO-017"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-hardness",
+        "property": "shore_A_hardness",
+        "value": 40,
+        "unit": "Shore A",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-AUTO-018"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-TGA",
+        "property": "decomposition_temperature",
+        "value": 418,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-AUTO-019"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-EIS",
+        "property": "ionic_conductivity",
+        "value": 0.0077,
+        "unit": "mS·cm^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-AUTO-020"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 0.06,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "0–600% strain",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-AUTO-021"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 0.14,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "600–800% strain",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "id": "PR-AUTO-022"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 0.19,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "800–1000% strain",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "id": "PR-AUTO-023"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor_linearity_R2",
+        "value": 0.979,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "0–300% strain range",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-AUTO-024"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "hysteresis",
+        "value": 5.94,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "loading/unloading to 1000% strain at 50 mm/min",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-AUTO-025"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 1.75,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "auxetic honeycomb structure; 0–50% strain",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-AUTO-026"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-NaOH-treatment",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 1.2,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "conditions": "solid structure; 0–50% strain",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-AUTO-027"
+      },
+      {
+        "material": "MC-lactate-assay",
+        "process": "PC-lactate-assay-immobilization",
+        "protocol": "TP-colorimetric-imaging",
+        "property": "lactate_detection_range",
+        "value_range": "0-25",
+        "unit": "mM",
+        "value_type": "numerical",
+        "conditions": "colorimetric response, lactate concentration 0 to 25 mM",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-AUTO-028"
+      },
+      {
+        "material": "MC-lactate-assay",
+        "process": "PC-lactate-assay-immobilization",
+        "protocol": "TP-CV",
+        "property": "peak_current",
+        "value": 12.9,
+        "unit": "μA",
+        "value_type": "numerical",
+        "conditions": "0 mM lactate; potential range +0.4 to +0.6 V",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-AUTO-029"
+      },
+      {
+        "material": "MC-lactate-assay",
+        "process": "PC-lactate-assay-immobilization",
+        "protocol": "TP-CV",
+        "property": "peak_current",
+        "value": 3.5,
+        "unit": "μA",
+        "value_type": "numerical",
+        "conditions": "50 mM lactate; potential range +0.4 to +0.6 V",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-AUTO-030"
+      },
+      {
+        "material": "MC-hydrogel-network",
+        "process": "PC-3D-printing",
+        "protocol": "TP-TGA",
+        "property": "weight_change_after_30_day_ambient_storage",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "weight increase plateauing after 3 days under ambient storage",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-AUTO-031"
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PEG-BUM-MW-stretchability",
+        "driver": "release of stored length of the longer polymeric cross-linker (PEG-BUM) during mechanical deformation",
+        "response_property": "elongation_at_break",
+        "direction": "increase",
+        "material_family": "PEG-BUM cross-linked photopolymerized PAA/PAAm hydrogels",
+        "scope_features": "cross-linker molecular weight varied (PEG-BUM4k, PEG-BUM11k, PEG-BUM35k) at 30 wt% in the resin",
+        "mechanism_category": "author hypothesis / empirical trend",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000050"
+        ]
+      },
+      {
+        "id": "ME-glycerol-H-bonding-extensibility",
+        "driver": "formation of hydrogen bonds between the hydrogel network and the hydroxyl groups of glycerol",
+        "response_property": "elongation_at_break",
+        "direction": "increase",
+        "material_family": "PEG-BUM35k cross-linked PAA/PAAm hydrogels with glycerol additive",
+        "scope_features": "glycerol content increased from 0 to 5 and 10 wt%",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ]
+      },
+      {
+        "id": "ME-AAC-content-tensile-strength",
+        "driver": "higher acrylic acid (AAc) content in the formulation",
+        "response_property": "tensile_strength",
+        "direction": "increase",
+        "material_family": "PEG-BUM35k cross-linked PAA/PAAm hydrogels",
+        "scope_features": "formulation with 10 wt% PEG-BUM35k and 64 wt% AAc versus formulations with 20 and 30 wt% PEG-BUM35k",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000052"
+        ]
+      },
+      {
+        "id": "ME-NaOH-deprotonation-conductivity",
+        "driver": "deprotonation of poly(acrylic acid) carboxyl groups to anionic carboxylate groups and introduction of Na+ ions, giving coexisting cationic and anionic species",
+        "response_property": "ionic_conductivity",
+        "direction": "increase",
+        "material_family": "3D-printed PAA/PAAm hydrogels treated with NaOH",
+        "scope_features": "postfabrication immersion in 0.01 M NaOH for 1 h",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000053"
+        ]
+      },
+      {
+        "id": "ME-compression-resistance-decrease",
+        "driver": "reduction in length and increase in cross-sectional area of the conductive lattice under compression",
+        "response_property": "electrical_resistance",
+        "direction": "decrease",
+        "material_family": "3D-printed conductive hydrogel lattice structures",
+        "scope_features": "compression of a 3D-printed lattice; described by R = ρ(L/A)",
+        "mechanism_category": "classical relation / author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000054"
+        ]
+      },
+      {
+        "id": "ME-ionic-pathway-hysteresis",
+        "driver": "continuous ionic pathways maintained during both stretching and relaxation",
+        "response_property": "hysteresis",
+        "direction": "decrease",
+        "material_family": "NaOH-treated 3D-printed conductive hydrogel strain sensors",
+        "scope_features": "loading/unloading to 1000% strain",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000055"
+        ]
+      },
+      {
+        "id": "ME-damage-tolerant-auxetic-conductivity",
+        "driver": "continuous ionically conductive pathways maintained by the undamaged portions of the 3D-printed architecture",
+        "response_property": "strain_sensor_functionality_after_damage",
+        "direction": "maintained",
+        "material_family": "3D-printed auxetic and cylindrical conductive hydrogel architectures",
+        "scope_features": "auxetic structures localize damage; solid structures show progressive failure",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000056"
+        ]
+      },
+      {
+        "id": "ME-lactate-oxidase-chromogenic",
+        "driver": "lactate oxidation catalyzed by lactate oxidase producing pyruvate and H2O2, followed by reaction of H2O2 with 4-AAP and TOOS catalyzed by horseradish peroxidase",
+        "response_property": "colorimetric_signal",
+        "direction": "increase",
+        "material_family": "hydrogel-immobilized enzymatic lactate assay (LOx/HRP/TOOS/4-AAP)",
+        "scope_features": "in the presence of lactate; purple-colored product formation",
+        "mechanism_category": "enzymatic/chromogenic reaction mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000057"
+        ]
+      },
+      {
+        "id": "ME-H2O2-consumption-CV-current",
+        "driver": "consumption of H2O2, generated from lactate oxidation, in the subsequent chromogenic reaction with 4-AAP and TOOS",
+        "response_property": "peak_current",
+        "direction": "decrease",
+        "material_family": "hydrogel-immobilized enzymatic lactate assay measured by cyclic voltammetry",
+        "scope_features": "lactate concentration 0 to 50 mM; current extracted from +0.4 to +0.6 V",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000058"
+        ]
+      },
+      {
+        "id": "ME-lactate-charged-product-resistance",
+        "driver": "formation of a positively charged, purple-colored product from the lactate assay reaction",
+        "response_property": "relative_resistance_change",
+        "direction": "decrease",
+        "material_family": "3D-printed conductive hydrogel dogbones containing immobilized lactate assay",
+        "scope_features": "lactate concentrations of 0, 3, and 12.5 mM during 100% strain stretching",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000059"
+        ]
+      }
+    ]
+  }
+}
