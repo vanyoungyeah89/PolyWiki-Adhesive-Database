@@ -1,0 +1,739 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_itPP",
+        "name": "isotactic polypropylene (it.PP)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ethylene",
+        "name": "ethylene",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_octene",
+        "name": "octene",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_LMW_EOR",
+        "name": "low molecular weight ethylene-octene rubber (LMW-EOR)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_ethylene",
+            "role": "comonomer",
+            "amount": 73,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          },
+          {
+            "ref": "MC_octene",
+            "role": "comonomer",
+            "amount": 27,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_r_EOR",
+        "name": "random copolymer ethylene-octene rubber (r-EOR)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_ethylene",
+            "role": "comonomer",
+            "amount": 58,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          },
+          {
+            "ref": "MC_octene",
+            "role": "comonomer",
+            "amount": 42,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_b_EOR",
+        "name": "block copolymer ethylene-octene rubber (b-EOR)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_ethylene",
+            "role": "comonomer",
+            "amount": 56,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          },
+          {
+            "ref": "MC_octene",
+            "role": "comonomer",
+            "amount": 44,
+            "unit": "mol%",
+            "basis": "copolymer composition"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_laminate_LMW_EOR",
+        "name": "it.PP/LMW-EOR/it.PP laminate",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_itPP",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_LMW_EOR",
+            "role": "adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_laminate_b_EOR",
+        "name": "it.PP/b-EOR/it.PP laminate",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_itPP",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_b_EOR",
+            "role": "adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_itPP_film_melt_press",
+        "name": "it.PP film melt-pressing and slow cooling",
+        "stage": "processing",
+        "input_material_refs": [
+          "MC_itPP"
+        ],
+        "output_material_refs": [
+          "MC_itPP"
+        ],
+        "product_form": "film",
+        "operations": [
+          {
+            "operation": "melt-pressing",
+            "temperature": "230 ℃",
+            "pressure_sequence": "0 MPa, 6 MPa, 0 MPa",
+            "time_per_step": "5 min"
+          },
+          {
+            "operation": "slow cooling",
+            "to": "room temperature"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_itPP_film_annealed",
+        "name": "quenched and annealed it.PP film",
+        "stage": "post-treatment",
+        "input_material_refs": [
+          "MC_itPP"
+        ],
+        "output_material_refs": [
+          "MC_itPP"
+        ],
+        "product_form": "film",
+        "operations": [
+          {
+            "operation": "hot-pressing",
+            "note": "same condition as melt-pressing"
+          },
+          {
+            "operation": "quenching",
+            "medium": "ice water"
+          },
+          {
+            "operation": "annealing",
+            "temperature_options": "100 ℃, 130 ℃, 150 ℃",
+            "time": "10 min"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_HMA_solution_cast",
+        "name": "EOR hot-melt adhesive layer by solution casting",
+        "stage": "processing",
+        "applies_to_material_refs": [
+          "MC_LMW_EOR",
+          "MC_r_EOR",
+          "MC_b_EOR"
+        ],
+        "product_form": "thin layer, 20 μm thickness",
+        "operations": [
+          {
+            "operation": "solution-casting",
+            "solution": "1%w/w xylene solution"
+          },
+          {
+            "operation": "drying",
+            "temperature": "room temperature",
+            "time": "1 week"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_laminate_hot_press",
+        "name": "it.PP/HMA/it.PP laminate hot-pressing",
+        "stage": "processing",
+        "input_material_refs": [
+          "MC_itPP",
+          "MC_LMW_EOR",
+          "MC_r_EOR",
+          "MC_b_EOR"
+        ],
+        "output_material_refs": [
+          "MC_laminate_LMW_EOR",
+          "MC_laminate_r_EOR",
+          "MC_laminate_b_EOR"
+        ],
+        "product_form": "laminate",
+        "operations": [
+          {
+            "operation": "sandwiching HMA layer between two it.PP films"
+          },
+          {
+            "operation": "pressing",
+            "temperature": "150 ℃",
+            "pressure": "1 MPa",
+            "time": "5 min"
+          },
+          {
+            "operation": "cooling",
+            "to": "room temperature"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_T_peel",
+        "name": "T-peel test",
+        "technique": "tensile tester",
+        "instrument": "Shimadzu Co., Ltd., Autograph AGS-1kND",
+        "parameters": {
+          "tensile_rate": "50 mm/min",
+          "substrate_dimensions": "60 mm × 15 mm rectangles",
+          "adhered_area": "40 mm × 15 mm",
+          "replicates": "averages of the peeling strength of more than five species"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_cross_section_prep",
+        "name": "cross-section sample preparation for Raman/AFM",
+        "technique": "epoxy embedding and ultramicrotomy",
+        "instrument": "Leica Microsystems GmbH., EM UC6; Syntek Co., Ltd., SYM Knife SYM2045",
+        "parameters": {
+          "embedding_resin": "Bisphenol A/Epichlorhydrin : Triethylenetetramine = 15 : 2 (vol)",
+          "curing": "40 ℃ for 12 h",
+          "cutting_speed": "10 mm/sec",
+          "cutting_thickness": "100 nm",
+          "knife": "diamond knife"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman_single_spot",
+        "name": "single spot Raman scattering measurement",
+        "technique": "confocal nano-Raman spectroscope",
+        "instrument": "WITec K. K., Alpha 300R",
+        "parameters": {
+          "excitation_laser": "Nd/YAG semiconductor laser, wavelength 532 nm",
+          "laser_intensity": "10 mW",
+          "objective_numerical_aperture": "0.75",
+          "exposure_time": "1 sec",
+          "accumulation": "10 times",
+          "diffraction_grating": "600 gr/mm"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman_line_scan",
+        "name": "line scanning Raman scattering measurement",
+        "technique": "confocal nano-Raman spectroscope",
+        "instrument": "WITec K. K., Alpha 300R",
+        "sample_preparation_ref": "TP_cross_section_prep",
+        "parameters": {
+          "scan_interval": "around 300 nm",
+          "spatial_resolution_dxy": "362 nm",
+          "laser_intensity": "10 mW",
+          "objective_numerical_aperture": "0.75",
+          "exposure_time": "1 sec",
+          "accumulation": "10 times",
+          "diffraction_grating": "600 gr/mm"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_AFM_dynamic_force",
+        "name": "AFM topological and phase imaging",
+        "technique": "atomic force microscopy, dynamic force mode",
+        "instrument": "Hitachi High-tech Science Co., Ltd., NanoNavi/E-sweep",
+        "sample_preparation_ref": "TP_cross_section_prep",
+        "parameters": {
+          "cantilever": "silicon cantilever Hitachi High-tech Science Co., Ltd., SI-DF20",
+          "spring_constant": "15 N/m",
+          "tip_radius": "10 nm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSC",
+        "name": "differential scanning calorimetry",
+        "technique": "DSC",
+        "instrument": "Rigaku Co., Ltd., DSC8230",
+        "parameters": {
+          "atmosphere": "nitrogen gas",
+          "heating_rate": "5 ℃/min",
+          "cooling_rate": "5 ℃/min",
+          "temperature_range": "room temperature to 200 ℃"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material_ref": "MC_itPP",
+        "property": "melt_flow_rate",
+        "value": 8.5,
+        "unit": "g/10 min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-B009-P23-0001",
+        "material": "MC_itPP",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_LMW_EOR",
+        "property": "melt_flow_rate",
+        "value": 1000,
+        "unit": "g/10 min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-B009-P23-0002",
+        "material": "MC_LMW_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_r_EOR",
+        "property": "melt_flow_rate",
+        "value": 13,
+        "unit": "g/10 min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-B009-P23-0003",
+        "material": "MC_r_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_b_EOR",
+        "property": "melt_flow_rate",
+        "value": 15,
+        "unit": "g/10 min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-B009-P23-0004",
+        "material": "MC_b_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_LMW_EOR",
+        "property": "density",
+        "value": 0.866,
+        "unit": "g/cm3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-B009-P23-0005",
+        "material": "MC_LMW_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_r_EOR",
+        "property": "density",
+        "value": 0.868,
+        "unit": "g/cm3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-B009-P23-0006",
+        "material": "MC_r_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_b_EOR",
+        "property": "density",
+        "value": 0.871,
+        "unit": "g/cm3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-B009-P23-0007",
+        "material": "MC_b_EOR",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_LMW_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_T_peel",
+        "property": "t_peel_strength",
+        "value": 0.2,
+        "uncertainty": "±0.0",
+        "unit": "N/cm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-B009-P23-0008",
+        "material": "MC_laminate_LMW_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_T_peel",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_b_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_T_peel",
+        "property": "t_peel_strength",
+        "value": 6.3,
+        "uncertainty": "±0.5",
+        "unit": "N/cm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-B009-P23-0010",
+        "material": "MC_laminate_b_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_T_peel",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_LMW_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_T_peel",
+        "property": "fracture_mode",
+        "value": "CF",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-B009-P23-0011",
+        "material": "MC_laminate_LMW_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_T_peel",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_b_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_T_peel",
+        "property": "fracture_mode",
+        "value": "IF",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-B009-P23-0013",
+        "material": "MC_laminate_b_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_T_peel",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_LMW_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_Raman_line_scan",
+        "property": "interphase_thickness",
+        "value": 2.0,
+        "uncertainty": "±0.3",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-B009-P23-0014",
+        "material": "MC_laminate_LMW_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_Raman_line_scan",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_LMW_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": null,
+        "property": "interphase_thickness",
+        "value": 4.2,
+        "uncertainty": "±0.8",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "id": "PR-B009-P23-0015",
+        "material": "MC_laminate_LMW_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": null,
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_LMW_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_AFM_dynamic_force",
+        "property": "interphase_thickness",
+        "value": 52,
+        "uncertainty": "±14",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "id": "PR-B009-P23-0016",
+        "material": "MC_laminate_LMW_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_AFM_dynamic_force",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_b_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_Raman_line_scan",
+        "property": "interphase_thickness",
+        "value": 4.1,
+        "uncertainty": "±0.4",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-B009-P23-0020",
+        "material": "MC_laminate_b_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_Raman_line_scan",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_b_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": null,
+        "property": "interphase_thickness",
+        "value": 5.2,
+        "uncertainty": "±1.5",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-B009-P23-0021",
+        "material": "MC_laminate_b_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": null,
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material_ref": "MC_laminate_b_EOR",
+        "process_ref": "PC_laminate_hot_press",
+        "protocol_ref": "TP_AFM_dynamic_force",
+        "property": "interphase_thickness",
+        "value": 620,
+        "uncertainty": "±33",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-B009-P23-0022",
+        "material": "MC_laminate_b_EOR",
+        "process": "PC_laminate_hot_press",
+        "protocol": "TP_AFM_dynamic_force",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_interphase_thickness_peel_strength",
+        "driver": "interphase thickness",
+        "response_property": "T-peel strength / adhesion strength",
+        "direction": "↑",
+        "material_family": "isotactic polypropylene/ethylene-octene rubber hot-melt adhesive laminates",
+        "scope_features": "observed for it.PP/EOR/it.PP laminates with LMW-EOR, r-EOR, and b-EOR adhesives; author reports correlation between larger interphase thickness and larger T-peel strength",
+        "mechanism_category": "empirical_regularity",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_lamellae_interlock_interphase",
+        "driver": "interlock of lamellae such as nanoanchor effect and crystalline growing",
+        "response_property": "formation and reinforcement of the interphase region",
+        "direction": "↑",
+        "material_family": "crystalline it.PP substrates with EOR hot-melt adhesives",
+        "scope_features": "author proposes that interphase formation is not solely diffusion-controlled; lamellae interlock involving crystalline growing is proposed to reinforce the interphase region",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_substrate_crystallinity_adhesion",
+        "driver": "surface crystallinity of it.PP substrate",
+        "response_property": "adhesive strength and interphase thickness",
+        "direction": "lower substrate crystallinity → higher adhesive strength and larger interphase thickness for b-EOR; no dependence for r-EOR",
+        "material_family": "it.PP/b-EOR and it.PP/r-EOR laminates",
+        "scope_features": "effect observed for crystalline b-EOR adhesive; adhesive strength independent of substrate crystallinity for r-EOR systems where r-EOR showed no crystalline structures",
+        "mechanism_category": "empirical_regularity",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_diffusion_insufficient_interphase",
+        "driver": "diffusion of molecular chains",
+        "response_property": "formation of the interphase region",
+        "direction": "not solely controlling",
+        "material_family": "it.PP/EOR hot-melt adhesive laminates",
+        "scope_features": "author states that interphase formation might not depend solely on molecular-chain diffusion; other processes such as crystalline growing and lamellae interlock are proposed",
+        "mechanism_category": "author_interpretation",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}
