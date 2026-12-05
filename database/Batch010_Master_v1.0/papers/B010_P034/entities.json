@@ -1,0 +1,921 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_SF",
+        "name": "silk fibroin",
+        "material_type": "natural",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVOH",
+        "name": "poly(vinyl alcohol)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SF_PVOH_1_1",
+        "name": "SF:PVOH 1:1 blend film",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_SF",
+            "basis": "SF:PVOH weight ratio 1:1"
+          },
+          {
+            "ref": "MC_PVOH",
+            "basis": "SF:PVOH weight ratio 1:1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SF_PVOH_AA",
+        "name": "SF:PVOH 1:1 with ascorbic acid",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_SF_PVOH_1_1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_SF_extraction",
+        "name": "silk fibroin extraction and dialysis",
+        "stage": "synthesis",
+        "operations": [
+          "degumming of 5 g silk cocoons in 2 L 0.02 M sodium carbonate boiling 30 min",
+          "dissolution in 9.3 M LiBr at 60 °C for 4 h",
+          "dialysis against DI water 48 h (3500 MWCO)",
+          "centrifugation twice at 4700 rpm 20 min"
+        ],
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_SF"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PVOH_solution",
+        "name": "PVOH dissolution",
+        "stage": "synthesis",
+        "operations": [
+          "dissolution of PVOH in DI water at 95 °C under magnetic stirring about 1 h"
+        ],
+        "products": [
+          {
+            "ref": "MC_PVOH"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_film_casting",
+        "name": "blend film solvent casting",
+        "stage": "processing",
+        "operations": [
+          "mixing 6% w/v SF and PVOH solutions at ratios 1:0, 4:1, 2:1, 1:1, 1:2, 1:4, 0:1",
+          "casting on flat PDMS surface and spreading with spatula",
+          "drying overnight at room temperature"
+        ],
+        "inputs": [
+          {
+            "ref": "MC_SF"
+          },
+          {
+            "ref": "MC_PVOH"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_SF_PVOH_1_1"
+          },
+          {
+            "ref": "MC_SF"
+          },
+          {
+            "ref": "MC_PVOH"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_apple_dip_coating",
+        "name": "dip coating of fresh-cut apples",
+        "stage": "processing",
+        "operations": [
+          "dipping apple pieces 5 min in SF:PVOH suspension",
+          "drying at room temperature 4 h",
+          "storage at 4 °C up to 14 days"
+        ],
+        "products": [
+          {
+            "ref": "MC_SF_PVOH_1_1"
+          },
+          {
+            "ref": "MC_SF_PVOH_AA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_SEM",
+        "name": "SEM cross-section",
+        "technique": "scanning electron microscopy",
+        "instrument": "Zeiss Merlin High-resolution SEM",
+        "parameters": {
+          "acceleration_voltage": "2 kV",
+          "sputter_coating": "10 nm gold"
+        },
+        "sample_spec": "10 mm × 10 mm film pieces",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_fluorescence",
+        "name": "fluorescence microscopy",
+        "technique": "epifluorescence microscopy",
+        "instrument": "Eclipse TE2000-E, Nikon",
+        "parameters": {
+          "configuration": "FITC"
+        },
+        "sample_spec": "10 mm × 30 mm specimens, n = 3",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UVVis",
+        "name": "UV-Vis transmittance",
+        "technique": "UV-vis spectrophotometry",
+        "instrument": "VWR UV-vis spectrophotometer",
+        "parameters": {
+          "wavelength_range": "220–1000 nm"
+        },
+        "sample_spec": "2 mm × 20 mm film strips in semimicro Vis cuvette, triplicate",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_tensile",
+        "name": "uniaxial tensile test",
+        "technique": "tensile testing",
+        "instrument": "5943 Instron with 1 kN load cell",
+        "parameters": {
+          "crosshead_speed": "2 mm min−1",
+          "gauge_length": "15 mm"
+        },
+        "standard": "ASTM D 882-18",
+        "sample_spec": "5 mm × 25 mm strips, triplicate",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR",
+        "name": "ATR-FTIR",
+        "technique": "FTIR with universal ATR accessory",
+        "instrument": "Spectrum 65 PerkinElmer",
+        "parameters": {
+          "wavenumber_range": "4000–500 cm−1",
+          "scans": "32"
+        },
+        "sample_spec": "10 mm × 30 mm film strips",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSC",
+        "name": "DSC thermal analysis",
+        "technique": "differential scanning calorimetry",
+        "instrument": "Discovery DSC, TA Instruments",
+        "parameters": {
+          "heating_rate": "5 °C min−1",
+          "atmosphere": "nitrogen",
+          "preheat": "105 °C for 15 min",
+          "range": "30–270 °C"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TGA",
+        "name": "TGA",
+        "technique": "thermogravimetric analysis",
+        "instrument": "Discovery TGA, TA Instruments",
+        "parameters": {
+          "heating_rate": "10 °C min−1",
+          "range": "30–800 °C",
+          "atmosphere": "nitrogen"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_WVP",
+        "name": "water vapor permeability",
+        "technique": "test cup method",
+        "standard": "ASTM E96-E96M",
+        "parameters": {
+          "temperature": "22 °C",
+          "RH_outside": "75% RH",
+          "RH_inside": "0% RH (CaCl2)",
+          "permeation_area": "5 × 10−5 m2"
+        },
+        "sample_spec": "films n = 3 between glass vials and PP hole cap",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_O2_permeability",
+        "name": "oxygen permeability",
+        "technique": "dynamic accumulation oxygen transmission",
+        "instrument": "Fibox 4 fiber optic oxygen meter with PSt3 sensor",
+        "standard": "ASTM F3136-15",
+        "parameters": {
+          "measurement_interval": "10 min"
+        },
+        "sample_spec": "three specimens of each film type",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_weight_loss",
+        "name": "moisture loss gravimetry",
+        "technique": "gravimetric analysis",
+        "parameters": {
+          "measurement_days": "1, 2, 5, 9, 12, 14",
+          "storage_temperature": "4 °C"
+        },
+        "sample_spec": "apple pieces, triplicate",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_colorimetry",
+        "name": "CIELAB colorimetry",
+        "technique": "colorimetry",
+        "instrument": "WR10–8 colorimeter, FRU Instruments",
+        "parameters": {
+          "measurement_days": "1, 2, 5, 9, 14"
+        },
+        "sample_spec": "three locations per sample piece",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_SF_film_transmittance_400nm",
+        "material": "MC_SF",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 83.4,
+        "unit": "%",
+        "uncertainty": "± 5.8",
+        "value_type": "numerical",
+        "conditions": "400 nm",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_film_transmittance_780nm",
+        "material": "MC_SF",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 94.9,
+        "unit": "%",
+        "uncertainty": "± 3.5",
+        "value_type": "numerical",
+        "conditions": "780 nm",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_film_transmittance_400nm",
+        "material": "MC_PVOH",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 71.5,
+        "unit": "%",
+        "uncertainty": "± 4.8",
+        "value_type": "numerical",
+        "conditions": "400 nm",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_film_transmittance_780nm",
+        "material": "MC_PVOH",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 90.4,
+        "unit": "%",
+        "uncertainty": "± 1.0",
+        "value_type": "numerical",
+        "conditions": "780 nm",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_transmittance_low",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 70.9,
+        "unit": "%",
+        "uncertainty": "± 3.3",
+        "value_type": "numerical",
+        "conditions": "blend films, lower bound",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_transmittance_high",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_UVVis",
+        "property": "light_transmittance",
+        "value": 89.9,
+        "unit": "%",
+        "uncertainty": "± 0.5",
+        "value_type": "numerical",
+        "conditions": "blend films, upper bound",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_film_WVP",
+        "material": "MC_SF",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_permeability",
+        "value": 6.86e-11,
+        "unit": "g m−1 s−1 Pa−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_film_WVTR",
+        "material": "MC_SF",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_transmission_rate",
+        "value": 588.0,
+        "unit": "g m–2 day–1",
+        "value_type": "numerical",
+        "conditions": "X = 20 μm",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_film_WVP",
+        "material": "MC_PVOH",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_permeability",
+        "value": 2.76e-11,
+        "unit": "g m−1 s−1 Pa−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_film_WVTR",
+        "material": "MC_PVOH",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_transmission_rate",
+        "value": 237.0,
+        "unit": "g m–2 day–1",
+        "value_type": "numerical",
+        "conditions": "X = 20 μm",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_PVOH_1_1_WVP",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_permeability",
+        "value": 5.7e-12,
+        "unit": "g m−1 s−1 Pa−1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_PVOH_1_1_WVTR",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_WVP",
+        "property": "water_vapor_transmission_rate",
+        "value": 49.0,
+        "unit": "g m–2 day–1",
+        "value_type": "numerical",
+        "conditions": "X = 20 μm",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_O2_permeability_low",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_O2_permeability",
+        "property": "oxygen_permeability",
+        "value": 1e-09,
+        "unit": "cm3STP cm cm−2 s−1 cmHg−1",
+        "value_type": "numerical",
+        "conditions": "all blend ratios, lower bound",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_O2_permeability_high",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_O2_permeability",
+        "property": "oxygen_permeability",
+        "value": 2.2e-09,
+        "unit": "cm3STP cm cm−2 s−1 cmHg−1",
+        "value_type": "numerical",
+        "conditions": "all blend ratios, upper bound",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_OTR_low",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_O2_permeability",
+        "property": "oxygen_transmission_rate",
+        "value": 34800.0,
+        "unit": "cm3 m–2 day–1",
+        "value_type": "numerical",
+        "conditions": "X = 20 μm, lower bound",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_blend_film_OTR_high",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_film_casting",
+        "protocol": "TP_O2_permeability",
+        "property": "oxygen_transmission_rate",
+        "value": 73200.0,
+        "unit": "cm3 m–2 day–1",
+        "value_type": "numerical",
+        "conditions": "X = 20 μm, upper bound",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_PVOH_1_1_coated_apple_L_star_14d",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "CIELAB_lightness_L_star",
+        "value": 66.17,
+        "unit": "dimensionless",
+        "uncertainty": "± 2.56",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_coated_apple_L_star_14d",
+        "material": "MC_SF",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "CIELAB_lightness_L_star",
+        "value": 64.3,
+        "unit": "dimensionless",
+        "uncertainty": "± 1.05",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_coated_apple_L_star_14d",
+        "material": "MC_PVOH",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "CIELAB_lightness_L_star",
+        "value": 58.96,
+        "unit": "dimensionless",
+        "uncertainty": "± 3.13",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_PVOH_1_1_coated_apple_BI_14d",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "browning_index",
+        "value": 26.7,
+        "unit": "dimensionless",
+        "uncertainty": "± 1.8",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_coated_apple_BI_14d",
+        "material": "MC_PVOH",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "browning_index",
+        "value": 51.49,
+        "unit": "dimensionless",
+        "uncertainty": "± 8.08",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_coated_apple_BI_14d",
+        "material": "MC_SF",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_colorimetry",
+        "property": "browning_index",
+        "value": 34.96,
+        "unit": "dimensionless",
+        "uncertainty": "± 6.36",
+        "value_type": "numerical",
+        "conditions": "14 days post cut, 4 °C storage",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_PVOH_1_1_coated_apple_weight_loss_14d",
+        "material": "MC_SF_PVOH_1_1",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_weight_loss",
+        "property": "weight_loss",
+        "value": 8.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "14 days cold storage, 4 °C",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_coated_apple_weight_loss_14d",
+        "material": "MC_PVOH",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_weight_loss",
+        "property": "weight_loss",
+        "value": 13,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "14 days cold storage, 4 °C",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_coated_apple_weight_loss_14d",
+        "material": "MC_SF",
+        "process": "PC_apple_dip_coating",
+        "protocol": "TP_weight_loss",
+        "property": "weight_loss",
+        "value_range": ">15",
+        "unit": "%",
+        "value": 15,
+        "value_type": "numerical",
+        "conditions": "14 days cold storage, 4 °C; lower bound (more than 15%)",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SF_film_Tg_onset",
+        "material": "MC_SF",
+        "process": "PC_film_casting",
+        "protocol": "TP_DSC",
+        "property": "glass_transition_temperature",
+        "value": 175,
+        "unit": "°C",
+        "value_type": "numerical",
+        "conditions": "onset point",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVOH_film_Tg_onset",
+        "material": "MC_PVOH",
+        "process": "PC_film_casting",
+        "protocol": "TP_DSC",
+        "property": "glass_transition_temperature",
+        "value": 70,
+        "unit": "°C",
+        "value_type": "numerical",
+        "conditions": "onset point",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_SF_PVOH_bilayer_phase_separation",
+        "name": "SF/PVOH phase separation and self-assembly into bilayered structure during drying",
+        "driver": "different density of the two polymers in well-mixed water suspensions during drying (ρsilk = 1.30–1.38 g cm–3 and ρPVOH = 1.19–1.31 g cm–3)",
+        "response_property": "bilayered film structure (SF bottom layer, PVOH top layer) and layer thickness",
+        "direction": "↑ (increasing PVOH content increases top layer thickness; decreasing SF content decreases bottom layer thickness)",
+        "material_family": "silk fibroin / poly(vinyl alcohol) blend films",
+        "scope_features": "holds for materials concentration, time scales for solvent evaporation, and membrane thickness used here; surface phase separation seen at ratios other than 1:1",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_SF_PVOH_1_1_WVP_interface_barrier",
+        "name": "Interface water barrier in homogeneous bilayered SF:PVOH 1:1 minimizing superficial phase separation",
+        "driver": "homogeneous bilayered structure of the 1:1 blend forming an effective water barrier at the SF/PVOH interface and minimizing superficial phase separation",
+        "response_property": "water_vapor_permeability",
+        "direction": "↓ (lower WVP at SF:PVOH 1:1 than other ratios and pure polymers)",
+        "material_family": "silk fibroin / poly(vinyl alcohol) blend films",
+        "scope_features": "series model cannot predict barrier properties of the multilayer coating; enhanced barrier tied to the homogeneous bilayered structure of the 1:1 blend",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR_SF_PVOH_1_1_WVP",
+          "PR_SF_film_WVP",
+          "PR_PVOH_film_WVP"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_superficial_phase_separation_light_scattering",
+        "name": "Superficial phase separation causing light scattering and reduced transmittance",
+        "driver": "presence of superficial phase separation",
+        "response_property": "light_transmittance",
+        "direction": "↓ (light scattering decreases transmittance)",
+        "material_family": "silk fibroin / poly(vinyl alcohol) blend films",
+        "scope_features": "proposed as probable cause for blend films showing lower transmittance than pure SF or PVOH films",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR_blend_film_transmittance_low",
+          "PR_blend_film_transmittance_high"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_bilayer_structure_higher_transparency",
+        "name": "Bilayered homogeneous structure yielding higher transparency (lower A600 nm/X)",
+        "driver": "formation of a bilayered structure consisting of two homogeneous layers",
+        "response_property": "transparency (A600 nm/X)",
+        "direction": "↓ (lower A600 nm/X, hence higher transparency, for SF:PVOH 1:1)",
+        "material_family": "silk fibroin / poly(vinyl alcohol) blend films",
+        "scope_features": "attributed to the 1:1 bilayered structure compared to other blend ratios",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PVOH_content_ductility",
+        "name": "PVOH content increasing blend ductility",
+        "driver": "increasing PVOH content in the blend films",
+        "response_property": "elongation_at_break and Young's modulus",
+        "direction": "elongation at break ↑ and Young's modulus ↓ with increasing PVOH content",
+        "material_family": "silk fibroin / poly(vinyl alcohol) blend films",
+        "scope_features": "SF:PVOH blend films with PVOH content ⩾50 wt % show ductile behavior; mixing ratio had no significant effect on tensile strength",
+        "mechanism_category": "empirical_mechanism",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_SF_PVOH_coating_apple_preservation",
+        "name": "Bilayered SF:PVOH 1:1 coating preserving apple freshness via SF infiltration and PVOH outer protective layer",
+        "driver": "bilayered coating formation in which SF infiltrates the apple flesh and coats the apple fibers while PVOH forms an outer protective layer",
+        "response_property": "weight_loss and browning_index of coated fresh-cut apples",
+        "direction": "↓ (lower weight loss and lower browning index vs uncoated controls)",
+        "material_family": "silk fibroin / poly(vinyl alcohol) edible coatings on fresh-cut produce",
+        "scope_features": "proposed explanation for the higher efficacy of SF:PVOH 1:1 coating during 14 days cold storage; authors note further investigations required",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR_SF_PVOH_1_1_coated_apple_weight_loss_14d",
+          "PR_SF_PVOH_1_1_coated_apple_BI_14d"
+        ],
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_enzymatic_browning_PPO",
+        "name": "Enzymatic browning catalyzed by polyphenol oxidases",
+        "driver": "polyphenol oxidase (PPO) activity on phenolic compounds released upon tissue cell breakage",
+        "response_property": "color changes (decrease in L*, increase in a* and browning index)",
+        "direction": "phenolic compounds oxidize to o-quinones which polymerize to form pigments, causing browning",
+        "material_family": "fresh-cut apple tissue",
+        "scope_features": "enzymatic browning process in cut fruit flesh",
+        "mechanism_category": "established_theory",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_AA_antioxidant_oxygen_scavenging",
+        "name": "Ascorbic acid addition providing antioxidant/oxygen scavenging activity in coating",
+        "driver": "ascorbic acid (AA) antioxidant addition",
+        "response_property": "color changes (L*, a*, browning index) of coated apples",
+        "direction": "slightly positive effect in preventing color changes; no significant differences with AA concentration",
+        "material_family": "SF:PVOH edible coatings with ascorbic acid",
+        "scope_features": "probably due to the low AA concentration used; higher AA amounts caused pH-induced gelation of SF",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

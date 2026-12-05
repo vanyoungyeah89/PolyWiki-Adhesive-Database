@@ -1,0 +1,901 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_thiol_collagen",
+        "name": "acetyl thiol collagen",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC_porcine_type_I_collagen",
+            "role": "base polymer"
+          },
+          {
+            "ref": "MC_AHTL",
+            "role": "thiolating reagent"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_porcine_type_I_collagen",
+        "name": "porcine type I collagen",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AHTL",
+        "name": "DL-N-acetylhomocysteine thiolactone (AHTL)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_thiol_collagen_hydrogel_r1",
+        "name": "thiol collagen–PEG-maleimide hydrogel (r1, 1:1 thiol:maleimide)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_thiol_collagen",
+            "role": "network component",
+            "amount": "2",
+            "unit": "% w/w"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_synthesis_thiol_collagen",
+        "name": "Synthesis of thiol collagen from porcine type I collagen and AHTL",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve collagen at 0.5% w/v in deionized water and adjust pH to 10 with NaOH"
+          },
+          {
+            "order": 2,
+            "operation": "deoxygenate with argon and add 5 molar equivalents of AHTL (in DMSO) in aliquots"
+          },
+          {
+            "order": 3,
+            "operation": "stir at room temperature, pH 10, 2–3 h then overnight"
+          },
+          {
+            "order": 4,
+            "operation": "dilute to three times original volume and dialyze 6–7 days against pH 4.5 water (12–14 kDa MWCO)"
+          },
+          {
+            "order": 5,
+            "operation": "lyophilize to obtain thiol collagen white powder, store at −20 °C under argon"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_porcine_type_I_collagen",
+            "amount": "0.5",
+            "unit": "% w/v"
+          },
+          {
+            "ref": "MC_AHTL",
+            "amount": "5",
+            "unit": "molar equivalents relative to lysine and arginine amines"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_thiol_collagen"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_hydrogel_preparation_r1",
+        "name": "Preparation of r1 thiol collagen hydrogel by thiol-maleimide click crosslinking",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix 10% w/w thiol collagen stock solution with 8-arm 10 kDa PEG-maleimide in deionized water at thiol:maleimide 1:1 using syringe mixing system"
+          },
+          {
+            "order": 2,
+            "operation": "cast between glass slides with 0.5 mm spacers"
+          },
+          {
+            "order": 3,
+            "operation": "cure overnight at room temperature in humid environment"
+          },
+          {
+            "order": 4,
+            "operation": "demold and incubate in PBS for three days at room temperature"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_thiol_collagen",
+            "amount": "2",
+            "unit": "% w/w final concentration"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_thiol_collagen_hydrogel_r1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_hydrogel_casting_curing",
+        "name": "Casting and curing of thiol collagen hydrogels between glass slides",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "cast mixed hydrogel precursor between glass slides with 0.5 mm thickness spacers"
+          },
+          {
+            "order": 2,
+            "operation": "cure overnight at room temperature in humid environment"
+          },
+          {
+            "order": 3,
+            "operation": "demold"
+          },
+          {
+            "order": 4,
+            "operation": "incubate in PBS three days at room temperature"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_Ellmans_assay",
+        "name": "Ellman's assay for degree of thiol modification",
+        "technique": "UV/Vis spectrophotometry",
+        "instrument": "Lambda 35 UV/Vis spectrophotometer (PerkinElmer, Sweden)",
+        "parameters": {
+          "wavelength": "412 nm",
+          "sample_volume": "150 µL of 0.5% w/v thiol collagen",
+          "DTNB_concentration": "2 mg/mL",
+          "PBS_volume": "1200 µL"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CD_spectroscopy",
+        "name": "Circular dichroism spectroscopy of collagen triple helix",
+        "technique": "circular dichroism",
+        "instrument": "Jasco J-1500 spectrometer (JASCO Corporation, Tokyo, Japan)",
+        "parameters": {
+          "temperature": "25 °C",
+          "path_length": "0.1 cm",
+          "scanning_speed": "50 nm/min",
+          "bandwidth": "1 nm",
+          "accumulations": "3–4",
+          "wavelength_range": "260 nm down to 190 nm",
+          "HT_voltage_limit": "<600 V"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_rheology_amplitude_sweep",
+        "name": "Oscillatory amplitude sweep rheology",
+        "technique": "oscillatory rheology",
+        "instrument": "Discovery Hybrid Rheometer 2 (TA instruments, Sollentuna, Sweden)",
+        "parameters": {
+          "strain_range": "0.1–50%",
+          "frequency": "0.5 or 1 Hz",
+          "geometry": "8 mm parallel plate stainless steel"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_rheology_time_sweep",
+        "name": "Gelation time sweep rheology",
+        "technique": "oscillatory rheology time sweep",
+        "instrument": "Discovery Hybrid Rheometer 2",
+        "parameters": {
+          "strain": "1%",
+          "frequency": "1 Hz",
+          "duration": "93 h",
+          "geometry": "20 mm parallel plate stainless steel"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_swelling_test",
+        "name": "Hydrogel swelling in PBS",
+        "technique": "gravimetric swelling measurement",
+        "parameters": {
+          "disc_diameter": "8 mm",
+          "temperature": "25 °C or 37 °C",
+          "medium": "PBS",
+          "duration": "30 days"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_collagenase_degradation",
+        "name": "In vitro collagenase degradation assay",
+        "technique": "enzymatic degradation gravimetry",
+        "parameters": {
+          "buffer": "Tris–HCl 100 mM, pH 7.4, 5 mM CaCl2",
+          "preincubation": "37 °C, 1.5 h",
+          "collagenase_concentration": "5 U/mL",
+          "temperature": "37 °C"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_transparency_UVvis",
+        "name": "Transparency measurement by UV–vis absorbance",
+        "technique": "UV–vis microplate spectrophotometry",
+        "instrument": "Tecan Microplate Reader Spark",
+        "parameters": {
+          "wavelength_range": "400–800 nm",
+          "hydrogel_diameter": "6 mm",
+          "PBS_volume": "36 µL"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap_shear",
+        "name": "Lap shear adhesion test on porcine skin (ASTM F2255-05)",
+        "technique": "tensile lap shear test",
+        "instrument": "INSTRON 5943 universal testing machine with 50 N load cell",
+        "parameters": {
+          "skin_dimensions": "30 × 25 mm",
+          "overlap_area": "10 × 25 mm",
+          "hydrogel_mass": "~25 mg",
+          "crosshead_speed": "5 mm/min",
+          "curing_before_test": "1 h at 25 °C humid"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_burst_pressure",
+        "name": "Ex vivo corneal burst pressure test",
+        "technique": "burst pressure test",
+        "instrument": "syringe pump (74900-15, Cole Parmer) and pressure sensor (PS-3203, PASCO)",
+        "parameters": {
+          "perforation_diameter": "1 mm",
+          "thinning": "6 mm diameter, 0.4 mm thickness",
+          "pump_rate": "0.2 mL/min",
+          "sampling_rate": "20 Hz",
+          "max_pressure": "~90 mmHg"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_rpn_thiol_collagen_CD",
+        "material": "MC_thiol_collagen",
+        "process": "PC_synthesis_thiol_collagen",
+        "protocol": "TP_CD_spectroscopy",
+        "property": "ratio_of_positive_to_negative_CD_peaks_rpn",
+        "value": 0.129,
+        "uncertainty": "± 0.006",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "thiol collagen, n = 2",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_rpn_native_collagen_CD",
+        "material": "MC_porcine_type_I_collagen",
+        "protocol": "TP_CD_spectroscopy",
+        "property": "ratio_of_positive_to_negative_CD_peaks_rpn",
+        "value": 0.124,
+        "uncertainty": "± 0.002",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "native collagen, n = 2",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_degree_thiol_modification_Ellman",
+        "material": "MC_thiol_collagen",
+        "process": "PC_synthesis_thiol_collagen",
+        "protocol": "TP_Ellmans_assay",
+        "property": "degree_of_thiol_modification",
+        "value": 7,
+        "uncertainty": "± 1.6",
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "thiol collagen, n = 7",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_transmittance_thiol_collagen_hydrogel_400_800",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_transparency_UVvis",
+        "property": "transmittance_visible",
+        "value_range": "96-98",
+        "unit": "%",
+        "value_type": "range",
+        "specimen": "r1 hydrogel, n = 4",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_storage_modulus_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "storage_modulus_G_prime",
+        "value": 4.4,
+        "uncertainty": "± 0.3",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel, amplitude sweep average 0.5-5% strain, 0.5 or 1 Hz, 25 °C, n ≥ 9",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_loss_modulus_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "loss_modulus_G_double_prime",
+        "value": 170.0,
+        "uncertainty": "± 8.7",
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel, amplitude sweep average 0.5-5% strain, 25 °C, n ≥ 9",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_tan_delta_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "loss_tangent_tan_delta",
+        "value": 0.0387,
+        "uncertainty": "± 0.003",
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel, amplitude sweep average 0.5-5% strain, 25 °C, n ≥ 9",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gelation_time_to_max_G_prime_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_preparation_r1",
+        "protocol": "TP_rheology_time_sweep",
+        "property": "time_to_maximum_storage_modulus",
+        "value": 60,
+        "unit": "h",
+        "value_type": "numerical",
+        "qualifier": "minimum",
+        "specimen": "r1 formulation, time sweep 1% strain 1 Hz, 20 mm parallel plate",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_swelling_37C_initial_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_swelling_test",
+        "property": "swelling_initial",
+        "value": 5,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "specimen": "r1 hydrogel discs 8 mm, PBS 37 °C, n = 6",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_weight_remaining_37C_30d_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_swelling_test",
+        "property": "weight_remaining_percent_initial",
+        "value": 71,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "around",
+        "specimen": "r1 hydrogel discs 8 mm, PBS 37 °C, 30 days, n = 6",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_swelling_25C_initial_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_swelling_test",
+        "property": "swelling_initial",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "specimen": "r1 hydrogel discs 8 mm, PBS 25 °C, n = 8",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_weight_remaining_25C_30d_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_swelling_test",
+        "property": "weight_remaining_percent_initial",
+        "value": 102,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "around",
+        "specimen": "r1 hydrogel discs 8 mm, PBS 25 °C, 30 days, n = 8",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_collagenase_complete_degradation_time_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_collagenase_degradation",
+        "property": "time_to_complete_degradation",
+        "value": 3,
+        "unit": "h",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel discs 8 mm, collagenase 5 U/mL, 37 °C",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_injectability_window_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_preparation_r1",
+        "property": "injectability_time_window_at_room_temperature",
+        "value": 72,
+        "unit": "h",
+        "value_type": "numerical",
+        "specimen": "r1 precursor in syringe, 27G needle, room temperature",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_power_law_coefficient_as_prepared_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_preparation_r1",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "power_law_coefficient",
+        "value": -0.85,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel as-prepared state, complex viscosity vs oscillation strain rate",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_power_law_coefficient_cured3d_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "power_law_coefficient",
+        "value": -0.89,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel cured 3 days in humid atmosphere",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_power_law_constant_as_prepared_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_preparation_r1",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "power_law_constant",
+        "value": 16.5,
+        "unit": "Pa·s",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel as-prepared state",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_power_law_constant_cured3d_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_rheology_amplitude_sweep",
+        "property": "power_law_constant",
+        "value": 26.1,
+        "unit": "Pa·s",
+        "value_type": "numerical",
+        "specimen": "r1 hydrogel cured 3 days in humid atmosphere",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_cell_viability_day1_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": null,
+        "property": "cell_viability_relative_to_TCP",
+        "value": 70,
+        "uncertainty": "± 15",
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "specimen": "immortalized human corneal epithelial cells on r1 hydrogel, day 1, n ≥ 3",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_cell_viability_day7_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": null,
+        "property": "cell_viability_relative_to_TCP",
+        "value": 95,
+        "uncertainty": "± 7",
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "specimen": "immortalized human corneal epithelial cells on r1 hydrogel, day 7, n ≥ 3",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_strength_thiol_collagen_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": 8.5,
+        "uncertainty": "± 2.8",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "porcine skin, n = 21",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_breaking_strain_thiol_collagen_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_lap_shear",
+        "property": "breaking_strain",
+        "value": 2.7,
+        "uncertainty": "± 0.6",
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "porcine skin lap shear, r1 hydrogel, n = 21",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_burst_pressure_r1",
+        "material": "MC_thiol_collagen_hydrogel_r1",
+        "process": "PC_hydrogel_casting_curing",
+        "protocol": "TP_burst_pressure",
+        "property": "burst_pressure",
+        "value": 71.1,
+        "uncertainty": "± 29.5",
+        "unit": "mmHg",
+        "value_type": "numerical",
+        "specimen": "ex vivo porcine cornea with 1 mm penetrating perforation sealed with r1 hydrogel",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_acetyl_steric_hindrance_slows_crosslinking",
+        "driver": "steric hindrance from the bulky acetyl group installed near the thiol reaction site during Michael addition with maleimide",
+        "response_property": "cross-linking reaction rate / gelation kinetics (time to reach maximum storage modulus)",
+        "direction": "↓",
+        "material_family": "acetyl thiol collagen–PEG-maleimide hydrogels",
+        "scope_features": "applies to thiolated collagen bearing an acetyl group adjacent to the thiol reacting with maleimide; comparison made against the authors' previously developed thiol collagen hydrogel",
+        "mechanism_category": "empirical_rule",
+        "statement": "The bulky acetyl group near the reaction site causes steric hindrance during the Michael addition with maleimide, resulting in a slower cross-linking reaction.",
+        "support_list": [
+          "PR_gelation_time_to_max_G_prime_r1"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_acetyl_hbond_acceptor_improves_solubility",
+        "driver": "polar acetyl group acting as an H-bond acceptor",
+        "response_property": "water solubility of the functionalized collagen",
+        "direction": "↑",
+        "material_family": "thiolated (acetyl thiol) collagen",
+        "scope_features": "rationale stated by the authors for the acetyl group; compared with pristine collagen and the earlier thiol collagen that lost amine functionalities",
+        "mechanism_category": "empirical_rule",
+        "statement": "Loss of amine functionalities by thiolation lowers positive charge at neutral pH and reduces water solubility; adding a polar acetyl group that can act as an H-bond acceptor is expected to improve water solubility of the functionalized collagen.",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_homogeneity_improves_light_transmission",
+        "driver": "hydrogel homogeneity (absence of light-scattering fibrillar assemblies or aggregates)",
+        "response_property": "transparency / light transmission",
+        "direction": "↑",
+        "material_family": "thiol collagen–PEG-maleimide hydrogels",
+        "scope_features": "author interpretation; aggregates must be small enough not to scatter visible light",
+        "mechanism_category": "empirical_rule",
+        "statement": "Homogeneous hydrogels with sufficiently small collagen assemblies or aggregates transmit light better, so high transparency indicates better homogeneity.",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_thiol_maleimide_ratio_effective_crosslinks_G_prime",
+        "driver": "reactant stoichiometry (thiol:maleimide molar ratio) controlling the probability of forming effective cross-links",
+        "response_property": "storage modulus (G′)",
+        "direction": "non_monotonic",
+        "material_family": "thiol collagen–PEG-maleimide hydrogels",
+        "scope_features": "G′ rises with increasing maleimide up to the r1 (1:1) formulation and then progressively decreases at higher maleimide ratios",
+        "mechanism_category": "empirical_rule",
+        "statement": "Changing the thiol:maleimide ratio from 1:0.01 to 1:1 increases the storage modulus to a maximum at r1; further increases give progressively lower storage modulus in accordance with a lower probability of forming effective cross-links.",
+        "support_list": [
+          "PR_storage_modulus_r1",
+          "PR_loss_modulus_r1",
+          "PR_tan_delta_r1"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_covalent_crosslinking_mechanical_integrity",
+        "driver": "covalent chemical cross-linking (in contrast to physical interhelix assembly)",
+        "response_property": "mechanical integrity / handleability and shape retention",
+        "direction": "↑",
+        "material_family": "chemically cross-linked collagen hydrogels",
+        "scope_features": "used as an indication of covalent cross-linking; physically cross-linked collagen hydrogels are soft, swell and gradually dissolve",
+        "mechanism_category": "empirical_rule",
+        "statement": "Chemically cross-linked collagen hydrogels withstand surgical manipulation, whereas physically cross-linked collagen hydrogels are soft, swell and gradually dissolve, so mechanical integrity was used as an indication of covalent cross-linking.",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_covalent_crosslinking_tightens_network_viscosity",
+        "driver": "covalent cross-linking tightening the overall network over time",
+        "response_property": "complex viscosity as a function of oscillation strain rate",
+        "direction": "↑",
+        "material_family": "thiol collagen–PEG-maleimide hydrogels",
+        "scope_features": "hydrogels in as-prepared state versus after curing three days in humid atmosphere; starting complex viscosity higher for samples allowed to cross-link longer",
+        "mechanism_category": "empirical_rule",
+        "statement": "Covalent cross-linking gradually tightens the overall network, which plausibly explains the higher starting complex viscosity for samples allowed to cross-link for a longer duration.",
+        "support_list": [
+          "PR_power_law_constant_as_prepared_r1",
+          "PR_power_law_constant_cured3d_r1",
+          "PR_power_law_coefficient_as_prepared_r1",
+          "PR_power_law_coefficient_cured3d_r1"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_slow_gelation_thiosuccinimide_kinetics",
+        "driver": "slow formation of the thiosuccinimide intermediate, partial reversibility of thiol-maleimide conjugation and thiol exchange, followed by irreversible ring-opening hydrolysis of the thiosuccinimide intermediate",
+        "response_property": "gelation kinetics (rise in storage modulus over time)",
+        "direction": "↓",
+        "material_family": "thiol-maleimide cross-linked collagen hydrogels",
+        "scope_features": "authors' interpretation combining slow conjugation kinetics with collagen self-assembly; ring-opening hydrolysis makes the cross-linking stable and irreversible",
+        "mechanism_category": "empirical_rule",
+        "statement": "The slow formation of the thiosuccinimide intermediate, its partial reversibility and thiol exchange, followed by irreversible ring-opening hydrolysis that stabilizes the linkage, combined with collagen self-assembly, are proposed to cause the slow gelation of the developed hydrogels.",
+        "support_list": [
+          "PR_gelation_time_to_max_G_prime_r1"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_collagen_self_assembly_elastic_dominance",
+        "driver": "self-assembling ability of collagen via intermolecular physical interactions between triple-helical collagen molecules",
+        "response_property": "elastic dominance (storage modulus higher than loss modulus) of the non-cross-linked collagen solution",
+        "direction": "↑",
+        "material_family": "collagen solutions and collagen hydrogels",
+        "scope_features": "observed even at the very beginning of the cross-linking reaction; noncross-linked collagen solution reported to behave like a hydrogel above 0.5% concentration at 1 Hz",
+        "mechanism_category": "empirical_rule",
+        "statement": "The elastic property of collagen solutions originates from intermolecular physical interactions between triple-helical collagen molecules, explaining elastic dominance over viscous behavior even before covalent cross-linking.",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_partial_self_healing_after_extrusion",
+        "driver": "extrusion shear force disrupting the network versus progressive covalent cross-linking before extrusion",
+        "response_property": "recovery of storage modulus after extrusion (self-healing)",
+        "direction": "non_monotonic",
+        "material_family": "thiol collagen–PEG-maleimide hydrogels",
+        "scope_features": "samples extruded after 0–96 h incubation; storage modulus of extruded hydrogels decreased progressively with longer incubation before extrusion, indicating only partial self-healing",
+        "mechanism_category": "empirical_rule",
+        "statement": "All extruded samples could recover from extrusion shear force to reform a hydrogel, but the storage modulus decreased progressively with longer incubation before extrusion, indicating only partial self-healing.",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_ductile_adhesive_failure_sustained_pressure",
+        "driver": "ductile nature of the hydrogel adhesive (gradual stress decrease after maximum, large area under the curve)",
+        "response_property": "adhesive failure behavior under sustained ocular pressure",
+        "direction": "categorical",
+        "material_family": "thiol collagen–PEG-maleimide hydrogel versus fibrin glue and cyanoacrylate tissue adhesive",
+        "scope_features": "author interpretation for sealing corneal perforations where pressure rises slowly and is sustained rather than abruptly",
+        "mechanism_category": "empirical_rule",
+        "statement": "The slow, ductile adhesive failure of the developed hydrogel, in contrast to brittle cyanoacrylate, can be useful in sealing corneal perforations that face slow and sustained ocular pressure.",
+        "support_list": [
+          "PR_lap_shear_strength_thiol_collagen_r1",
+          "PR_breaking_strain_thiol_collagen_r1"
+        ],
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

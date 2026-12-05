@@ -1,0 +1,664 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PIA-HYDROGEL-CXL-CA",
+        "name": "Poly(itaconic acid) hydrogel, CXL dynamic covalent cross-links, Ca2+ supramolecular cross-links, glycerol plasticized",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "CXL",
+            "role": "dynamic_covalent_crosslinker",
+            "amount": 4,
+            "unit": "wt%",
+            "basis": "vs IA monomer weight"
+          },
+          {
+            "ref": "glycerol",
+            "role": "plasticizer",
+            "amount": 42,
+            "unit": "wt%",
+            "basis": "total aqueous mixture"
+          },
+          {
+            "ref": "CaCl2",
+            "role": "supramolecular_crosslinker",
+            "amount": 0.5,
+            "unit": "mol%",
+            "basis": "vs IA monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "CXL",
+        "name": "Itaconic acid-glycerol ester condensate cross-linker",
+        "material_type": "oligomer",
+        "components": [
+          {
+            "ref": "itaconic-acid",
+            "amount": 3.0,
+            "unit": "equiv"
+          },
+          {
+            "ref": "glycerol",
+            "amount": 1.0,
+            "unit": "equiv"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "itaconic-acid",
+        "name": "Itaconic acid",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "glycerol",
+        "name": "Glycerol",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "CaCl2",
+        "name": "Calcium chloride",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "alpha-ketoglutaric-acid",
+        "name": "alpha-Ketoglutaric acid (photoinitiator)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CXL-SYNTHESIS",
+        "name": "Ester condensation synthesis of CXL cross-linker",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "itaconic-acid",
+            "amount": 3.0,
+            "unit": "equiv"
+          },
+          {
+            "ref": "glycerol",
+            "amount": 1.0,
+            "unit": "equiv"
+          }
+        ],
+        "operations": [
+          "Stir IA (3.0 equiv) and GLY (1.0 equiv) at 170 °C for homogeneous mixing",
+          "Cool mixture to 120 °C",
+          "Add condensation catalyst methanesulfonic acid (MSA)",
+          "Add hydroquinone to inhibit vinyl group reaction"
+        ],
+        "products": [
+          {
+            "ref": "CXL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "name": "Photopolymerization of PIA hydrogel with CXL, glycerol and Ca2+",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "itaconic-acid",
+            "role": "monomer, 50% Na-neutralized"
+          },
+          {
+            "ref": "CXL",
+            "amount": 4,
+            "unit": "wt%",
+            "basis": "vs IA"
+          },
+          {
+            "ref": "glycerol",
+            "amount": 42,
+            "unit": "wt%",
+            "basis": "total aqueous mixture"
+          },
+          {
+            "ref": "CaCl2",
+            "amount": 0.5,
+            "unit": "mol%",
+            "basis": "vs IA"
+          },
+          {
+            "ref": "alpha-ketoglutaric-acid",
+            "role": "photoinitiator"
+          }
+        ],
+        "operations": [
+          "Mix aqueous Na+-half-neutralized IA solution with CXL cross-linker mixture",
+          "Add glycerol plasticizer prior to polymerization",
+          "Add metal salt (CaCl2) to the mixture",
+          "Photopolymerize under UV irradiation"
+        ],
+        "products": [
+          {
+            "ref": "MC-PIA-HYDROGEL-CXL-CA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-3D-PRINT-THERMAL-EXTRUSION",
+        "name": "3D-printing by thermal extrusion at 65 °C",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-PIA-HYDROGEL-CXL-CA"
+          }
+        ],
+        "operations": [
+          "Heat hydrogel to 65 °C for gel-to-sol melting",
+          "Thermal extrusion printing of stripes",
+          "Cool to room temperature to fix shape"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-MELT-RECONSTITUTION",
+        "name": "Thermal melting and remolding of hydrogel at 85 °C",
+        "stage": "post_treatment",
+        "inputs": [
+          {
+            "ref": "MC-PIA-HYDROGEL-CXL-CA"
+          }
+        ],
+        "operations": [
+          "Heat hydrogel pieces to 85 °C for melting",
+          "Mix and mold into circular sample",
+          "Cool to reconstitute gel"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-TENSILE",
+        "name": "Tensile stress-strain testing of hydrogel",
+        "technique": "tensile test",
+        "notes": "At least n = 3 independently synthesized samples measured; cross-linking density derived using theory of rubber elasticity",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DYNAMIC-RHEOLOGY",
+        "name": "Dynamic plate-and-plate rheology",
+        "technique": "dynamic rheology, parallel plate geometry",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DSC",
+        "name": "Differential scanning calorimetry",
+        "technique": "DSC",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SWELLING",
+        "name": "Aqueous swelling measurement",
+        "technique": "swelling (gravimetric)",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR spectroscopy of CXL condensation",
+        "technique": "FTIR",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-NMR",
+        "name": "1H NMR spectroscopy in D2O and DMSO-d6",
+        "technique": "1H NMR",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-ESI-QTOF",
+        "name": "ESI-QTOF mass spectrometry",
+        "technique": "ESI-QTOF MS",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "tensile_strength",
+        "value": 600,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Composition: PIA 42 wt %, CXL/IA 4 wt %, no GLY, Ca2+/IA 0.5 mol %; brittle, no yield. Same composition restated in Figure 4a discussion.",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-B010-P196-0001",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "tensile_strength",
+        "value": 75.8,
+        "uncertainty": "± 30.0",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "notes": "Tensile stress at break of the composition also used for 3D-printing.",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-B010-P196-0002",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "tensile_strain_at_break",
+        "value": 1.5,
+        "uncertainty": "± 0.4",
+        "unit": "mm/mm",
+        "value_type": "numerical",
+        "notes": "Same composition as the 75.8 kPa strength record.",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-B010-P196-0003",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "effective_crosslink_density",
+        "value": 6.9,
+        "uncertainty": "± 0.4",
+        "unit": "mol/cm-3",
+        "value_type": "numerical",
+        "notes": "Derived using mechanical data from theory of rubber elasticity. Uncertainty ±0.4 as printed here; the BIS comparison quotes the same value as ±0.3.",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-B010-P196-0004",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "effective_crosslink_density",
+        "value_range": "2.5-4.5",
+        "unit": "mol/cm-3",
+        "value_type": "numerical",
+        "notes": "Series of three CXL concentrations (value order corresponding to increasing CXL) reported as one sentence; individual midpoint not reported. Source literal for the third value lacks a '+/-' sign.",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-B010-P196-0005",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-TENSILE",
+        "property": "effective_crosslink_density",
+        "value": 15.7,
+        "uncertainty": "± 0.8",
+        "unit": "mol/cm-3",
+        "value_type": "numerical",
+        "notes": "Reported for the BIS (permanent covalent) cross-linker comparator, not for the CXL sample. Uncertainty here ±0.8; the CXL value ±0.3 in this sentence conflicts with ±0.4 at Figure 2e.",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-B010-P196-0006",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-DYNAMIC-RHEOLOGY",
+        "property": "gel_to_sol_transition_temperature",
+        "value": 64,
+        "unit": "°C",
+        "value_type": "numerical",
+        "notes": "Gel-to-sol temperature reported as approximate ('ca.'). Storage/loss moduli symbols corrupted in text layer.",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-B010-P196-0009",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-DYNAMIC-RHEOLOGY",
+        "property": "storage_modulus",
+        "value": 60000,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "notes": "Approximate value at room temperature; loss modulus only qualitatively reported as about one order of magnitude smaller.",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "id": "PR-B010-P196-0010",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-DYNAMIC-RHEOLOGY",
+        "property": "transesterification_activation_energy",
+        "value": 44.8,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "notes": "Uncertainty not reported. Note figure S10 belongs to unpublished SI; statement appears in supplied main text.",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "id": "PR-B010-P196-0011",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-SWELLING",
+        "property": "swelling_capacity",
+        "value": 188,
+        "uncertainty": "± 80",
+        "unit": "g/g",
+        "value_type": "numerical",
+        "notes": "Na+ neutralization degree 50%.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "id": "PR-B010-P196-0012",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-SWELLING",
+        "property": "swelling_capacity",
+        "value": 175,
+        "uncertainty": "± 24",
+        "unit": "g/g",
+        "value_type": "numerical",
+        "notes": "Ca2+ supramolecular cross-links removed, Na+ neutralization 75%.",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "id": "PR-B010-P196-0013",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC-PIA-HYDROGEL-CXL-CA",
+        "process": "PC-PIA-HYDROGEL-PHOTOPOLYMERIZATION",
+        "protocol": "TP-SWELLING",
+        "property": "swelling_capacity",
+        "value": 384,
+        "uncertainty": "± 92",
+        "unit": "g/g",
+        "value_type": "numerical",
+        "notes": "Fully Na-neutralized, Ca2+-free composition; compared to commercial PAA superabsorbents. Also quoted in Abstract as 'relatively high water absorption of 384 g/g'.",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "id": "PR-B010-P196-0014",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "CXL",
+        "process": "PC-CXL-SYNTHESIS",
+        "protocol": "TP-NMR",
+        "property": "carboxylic_acid_conversion",
+        "value": 31,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Conversion of IA carboxylic acids by GLY upon ester condensation, estimated from 1H NMR peak integrals; approximate, no uncertainty reported. Not a final-chain composition of the hydrogel.",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-B010-P196-0015",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-PIA-DYNAMIC-ESTER-MELTING",
+        "name": "Dynamic covalent ester transesterification enables thermally driven gel-to-sol melting of the CXL-cross-linked PIA hydrogel",
+        "driver": "Carboxylate-catalyzed transesterification exchange of the dynamic covalent ester bonds introduced by the CXL cross-linker at slightly elevated temperature",
+        "response_property": "thermoreversible gel-to-sol transition / gel melting enabling thermal-extrusion 3D printing",
+        "direction": "non_monotonic",
+        "material_family": "poly(itaconic acid) hydrogels with dynamic covalent ester cross-links (CXL) and metal-ion supramolecular cross-links",
+        "scope_features": "Requires dynamic covalent ester cross-links from CXL together with abundant free carboxylates from the partially neutralized PIA; an exclusively permanent covalent BIS-cross-linked network does not melt; scope limited to dynamic covalent networks with exchangeable ester bonds",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author interpretation supported in text by comparison of CXL and BIS networks; no numerical values recorded here. Activation energy of transesterification is measured separately (PropertyRecord).",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-DYNAMIC-VS-PERMANENT-CROSSLINK",
+        "name": "Dynamic cross-linking permits gel melting and reprocessing whereas permanent covalent cross-linking does not",
+        "driver": "Presence of exchangeable dynamic covalent ester cross-links (CXL) rather than permanent covalent cross-links (BIS)",
+        "response_property": "gel melting / reprocessability and 3D-printability",
+        "direction": "non_monotonic",
+        "material_family": "PIA hydrogels with dynamic covalent versus permanent covalent cross-linkers",
+        "scope_features": "Holds for networks whose cross-links undergo transesterification; a permanent BIS-cross-linked analogue shows storage modulus exceeding loss modulus at all temperatures and no gel-to-sol transition",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author-stated contrast; no causality beyond author claim asserted.",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-CA-LABILE-BRIDGING",
+        "name": "Ca2+ forms labile bridging supramolecular cross-links between carboxylates, raising mechanical properties while permitting melting",
+        "driver": "Weak ionic bridging interactions of Ca2+ with carboxylate groups (valence electrons not in d orbitals, weak bonding energies)",
+        "response_property": "mechanical properties (strength, elastomeric behavior) and thermally driven gel-to-sol transition",
+        "direction": "non_monotonic",
+        "material_family": "metal-ion supramolecular cross-linked carboxylate hydrogels (PIA-based)",
+        "scope_features": "Ca2+ bridging is labile and easily broken, enabling melting already at 65 °C; limited achievable Ca2+ concentration due to low solubility; absent Ca2+ the hydrogels are brittle and not reliably tensile-testable",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author interpretation of cation binding; no numerical values stored here.",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-ZN-STRONGER-COORDINATION",
+        "name": "Stronger Zn2+ coordination stiffens/plasticizes the network but prevents low-temperature melting",
+        "driver": "Stronger coordination bonds of Zn2+ to carboxylates (higher electron binding affinity, d-orbital valence electrons)",
+        "response_property": "tensile stretchability/plasticity and high-temperature melting behavior",
+        "direction": "non_monotonic",
+        "material_family": "metal-ion supramolecular cross-linked carboxylate hydrogels (PIA-based)",
+        "scope_features": "Stronger Zn2+ interactions prevent network melting at ~65 °C, prohibiting low-temperature 3D printing; increasing Zn2+ amount governs stretchability but not ultimate tensile strength; specific to divalent Zn2+ binding",
+        "mechanism_category": "empirical_regularity",
+        "notes": "SI Figure S9 belongs to unpublished SI; statement appears in supplied main text.",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-NA-NONBRIDGING",
+        "name": "Na+ interacts weakly and non-bridgingly with carboxylates, giving higher ionic strength and swelling without cross-linking",
+        "driver": "Weak, non-bridging monodentate interaction of Na+ with carboxylate groups (water outcompetes carboxylates for Na+ binding sites in water-rich environments)",
+        "response_property": "mechanical properties and water retention/swelling capacity",
+        "direction": "decrease",
+        "material_family": "metal-ion-containing carboxylate hydrogels (PIA-based)",
+        "scope_features": "Applies to monovalent non-coordinating Na+; noncoordinating behavior gives low mechanical properties despite high achievable Na+ concentration, and higher ionic strength leads to higher water retention without ion-induced chain stiffening",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author-stated mechanism, not an independently verified causality.",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-GLY-PLASTICIZATION",
+        "name": "Glycerol plasticizes the network via hydrogen bonding with carboxylic acid/carboxylate groups, promoting stretchability",
+        "driver": "Hydrogen bonding of glycerol with carboxylic acid and carboxylate groups of PIA",
+        "response_property": "stretchability / ductility and mechanical properties of the hydrogel",
+        "direction": "increase",
+        "material_family": "PIA hydrogels plasticized with glycerol",
+        "scope_features": "Glycerol acts as both plasticizer and potential reactant forming new ester bonds upon thermal treatment; higher glycerol fractions lower PIA fraction and increase ductility",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author interpretation; no numerical values stored.",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-CXL-VS-BIS-REACTIVITY",
+        "name": "Mismatched acrylate/itaconate reaction rates with BIS cause nonuniform cross-linking and poorer mechanical performance",
+        "driver": "Significantly higher reaction rates of acrylates relative to itaconates, causing inhomogeneous network formation with the acrylate BIS cross-linker",
+        "response_property": "mechanical performance (stretchability/strength) and uniformity of cross-link density distribution",
+        "direction": "decrease",
+        "material_family": "itaconate-based hydrogels cross-linked with BIS versus itaconate-based CXL",
+        "scope_features": "Proposed as a factor for poor BIS performance; itaconate-based cross-linkers match the monomer reaction rate, giving a more uniform cross-linking density distribution",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author offers a possible ('could be') explanation; not causally proven. Measured effective cross-link densities recorded separately as PropertyRecord from theory of rubber elasticity.",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-NEUTRALIZATION-SWELLING",
+        "name": "Higher Na+ neutralization raises ionic strength and swelling of the hydrogel network",
+        "driver": "Increased Na+ neutralization degree of the PIA carboxylic acids (50% to 100%)",
+        "response_property": "swelling capacity in aqueous media",
+        "direction": "increase",
+        "material_family": "Na+-neutralized PIA hydrogels",
+        "scope_features": "Obvious increase occurs at 100% neutralization (presumably due to increased ionic strength) with Ca2+ supramolecular cross-links removed to reduce cross-link density; intermediate 75% neutralization shows essentially unchanged swelling",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author hedges with 'presumably'; measured swelling values are separate PropertyRecords.",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PIA-MELT-RECONSTITUTION",
+        "name": "Reversible dynamic covalent and supramolecular cross-links allow melting, mixing and reconstitution of swelled gels",
+        "driver": "Reversibility of ester bonds via transesterification plus dynamic metal coordination",
+        "response_property": "network reconstitution after melting and re-cross-linking (insoluble swelled gel after remolding)",
+        "direction": "increase",
+        "material_family": "PIA hydrogels with dynamic covalent ester and metal-ion supramolecular cross-links",
+        "scope_features": "Demonstrated on swelled triangular/rectangular pieces heated to 85 °C, mixed, molded and cooled; omission of CXL leads to quick dissolution showing covalent cross-links are relevant for stabilization",
+        "mechanism_category": "empirical_regularity",
+        "notes": "Author describes indirect evidence; no cacity inferred as proven.",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

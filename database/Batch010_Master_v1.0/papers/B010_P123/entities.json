@@ -1,0 +1,353 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PAAc-hydrogel",
+        "name": "Polyacrylic acid hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MON-AAc",
+            "role": "monomer",
+            "basis": "precursor solution"
+          },
+          {
+            "ref": "XL-MBAA",
+            "role": "crosslinker",
+            "amount": "2.5e-4 / 1.0e-3",
+            "unit": "mol/mol monomer",
+            "basis": "cross-linker-to-monomer molar ratio for LC/MC PAAc"
+          },
+          {
+            "ref": "Water",
+            "role": "solvent",
+            "basis": "precursor solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MON-AAm",
+        "name": "Acrylamide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MON-AAc",
+        "name": "Acrylic acid",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "XL-MBAA",
+        "name": "N,N′-Methylenebis(acrylamide)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "Water",
+        "name": "Deionized water",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PAAm-polymerization-UV",
+        "name": "PAAm precursor polymerization under UV",
+        "stage": "synthesis",
+        "material_ref": "MC-PAAm-hydrogel",
+        "inputs": [
+          "MON-AAm",
+          "XL-MBAA",
+          "Water"
+        ],
+        "operations": [
+          "stirred for 3 minutes without degassing",
+          "poured into molds",
+          "placed inside a UV light box for 3 hours to complete the polymerization"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "material": null,
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PAAc-polymerization-UV",
+        "name": "PAAc precursor polymerization under UV",
+        "stage": "synthesis",
+        "material_ref": "MC-PAAc-hydrogel",
+        "inputs": [
+          "MON-AAc",
+          "XL-MBAA",
+          "Water"
+        ],
+        "operations": [
+          "poured into molds",
+          "placed inside a UV light box for 3 hours to complete the polymerization"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "material": "MC-PAAc-hydrogel",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-dehydration-low-humidity",
+        "name": "Slight dehydration in low-humidity box",
+        "stage": "post-treatment",
+        "material_ref": "MC-PAAm-hydrogel",
+        "inputs": [],
+        "operations": [
+          "positioned on an acrylic plate inside a low-humidity box",
+          "upper and lower surfaces periodically inverted to mitigate warping",
+          "weight monitored until targeted water content reached",
+          "sealed in bags for 72 hours"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "material": null,
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-swelling-water",
+        "name": "Swelling in water",
+        "stage": "post-treatment",
+        "material_ref": "MC-PAAm-hydrogel",
+        "inputs": [],
+        "operations": [
+          "swollen in water to higher water contents"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "material": null,
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [],
+    "PropertyRecord": [
+      {
+        "id": "PR-PAAc-regular-toughness",
+        "material": "MC-PAAc-hydrogel",
+        "process": "PC-PAAc-polymerization-UV",
+        "protocol": null,
+        "property": "fracture_toughness",
+        "value": 116.8,
+        "unit": "J m^-2",
+        "value_measurement_scope": "regular PAAc hydrogel (MC, phi_w0 = 87%)",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PAAc-hydrogelC-toughness",
+        "material": "MC-PAAc-hydrogel",
+        "process": "PC-dehydration-low-humidity",
+        "protocol": null,
+        "property": "fracture_toughness",
+        "value": 6753.7,
+        "unit": "J m^-2",
+        "value_measurement_scope": "PAAc hydrogel C (LC, phi_w0 = 87%, phi_w = 70%)",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PAAc-hydrogelC-toughness-improvement",
+        "material": "MC-PAAc-hydrogel",
+        "process": "PC-dehydration-low-humidity",
+        "protocol": null,
+        "property": "fracture_toughness_improvement_factor",
+        "value": 57.8,
+        "unit": "dimensionless",
+        "value_measurement_scope": "PAAc hydrogel C vs regular PAAc hydrogel",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PAAc-hydrogelC-modulus-improvement",
+        "material": "MC-PAAc-hydrogel",
+        "process": "PC-dehydration-low-humidity",
+        "protocol": null,
+        "property": "elastic_modulus_improvement_factor",
+        "value": 3.0,
+        "unit": "dimensionless",
+        "value_measurement_scope": "PAAc hydrogel C vs regular PAAc hydrogel",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PAAc-hydrogelC-threshold-improvement",
+        "material": "MC-PAAc-hydrogel",
+        "process": "PC-dehydration-low-humidity",
+        "protocol": null,
+        "property": "fatigue_threshold_improvement_factor",
+        "value": 10.5,
+        "unit": "dimensionless",
+        "value_measurement_scope": "PAAc hydrogel C vs regular PAAc hydrogel",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-DIE-stiffening",
+        "name": "Dehydration-induced entanglements stiffen loosely cross-linked hydrogels",
+        "driver": "Dehydration brings polymer chains closer together and introduces dense dehydration-induced entanglements (DIEs)",
+        "response_property": "elastic_modulus",
+        "direction": "increase",
+        "material_family": "single-network polyacrylamide hydrogels (LC/MC/HC cross-linking degrees); demonstrated also for polyacrylic acid hydrogels",
+        "scope_features": "requires low degree of cross-linking (long chains) and current polymer content above the critical polymer content phi_e; effect weakens with shorter chains (higher cross-linking) and reverses toward reduced toughness when dehydration is excessive",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-DIE-strain-softening",
+        "name": "DIE disentanglement causes strain-softening under stretch",
+        "driver": "Progressive removal (disentanglement) of dehydration-induced entanglements as external load increases",
+        "response_property": "tangent_modulus_during_stretching",
+        "direction": "decrease",
+        "material_family": "loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "more pronounced at lower water content (more DIEs); weaker in MC/HC hydrogels because shorter chains form fewer interchain entanglements",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-DIE-toughness-energy-dissipation",
+        "name": "DIE disentanglement dissipates energy and toughens the hydrogel",
+        "driver": "Disentanglement of dehydration-induced entanglements (chain movement and friction) within a large fracture process zone at the crack tip",
+        "response_property": "fracture_toughness",
+        "direction": "increase",
+        "material_family": "loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "requires large fracture process zone (large fractocohesive length) and effective energy dissipation; fails when entanglements are too dense to unravel at the applied strain rate (excessive dehydration lowers toughness)",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-FPZ-stress-concentration",
+        "name": "Large fracture process zone alleviates crack-tip stress concentration",
+        "driver": "Large fracture process zone dissipating substantial energy around the crack tip",
+        "response_property": "crack_tip_stress_concentration_and_toughness",
+        "direction": "decrease (stress concentration) / increase (toughness)",
+        "material_family": "slightly-dehydrated loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "depends on fractocohesive length (process-zone size) exceeding sample crack length; larger samples with larger process zone give higher measured toughness",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-longchain-fatigue-threshold",
+        "name": "Long chains combined with dehydration-increased chain density raise the fatigue threshold",
+        "driver": "Long-chain structure (low cross-linking) plus dehydration-induced increase in chain density",
+        "response_property": "fatigue_threshold",
+        "direction": "increase",
+        "material_family": "loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "fatigue crack breaks only a single layer of chains across the crack plane; long chains alone give limited improvement, chain-density increase from dehydration provides additional contribution; described via modified scaling law with nu = 0.506",
+        "mechanism_category": "author mechanistic interpretation (Lake-Thomas based scaling)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-reversible-entanglements-hysteresis",
+        "name": "Reversible entanglements produce stable hysteresis loops under cyclic loading",
+        "driver": "Some entanglements are removed during loading and reformed during unloading",
+        "response_property": "hysteresis_loop_stability_under_cyclic_loading",
+        "direction": "stabilize (non-monotonic stress attenuation then steady loop)",
+        "material_family": "slightly-dehydrated loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "progressive removal of some entanglements causes maximal-stress attenuation over initial cycles; remaining reversible entanglements give stable hysteresis loop",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-excessive-DIE-toughness-loss",
+        "name": "Excessive dehydration-induced entanglements reduce toughness",
+        "driver": "Too dense interchain entanglements that cannot unravel in time at the applied strain rate, acting as topological physical cross-linkers",
+        "response_property": "fracture_toughness",
+        "direction": "decrease (non-monotonic toughness with dehydration; maximum near phi_w = 70%)",
+        "material_family": "loosely cross-linked polyacrylamide hydrogels",
+        "scope_features": "occurs on heavy dehydration (e.g. below phi_w = 70%); reduced stretchability, reduced energy dissipation, smaller fracture process zone; excessive DIEs are not conducive to high toughness",
+        "mechanism_category": "author mechanistic interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

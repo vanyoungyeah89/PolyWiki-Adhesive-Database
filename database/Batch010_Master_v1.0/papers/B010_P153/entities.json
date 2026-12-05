@@ -1,0 +1,278 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PNaAMPS_PAAm_DN",
+        "material_type": "crosslinked",
+        "name": "PNaAMPS/PAAm double-network hydrogel",
+        "components": [
+          {
+            "ref": "MC_PNaAMPS_first_network",
+            "role": "first_network"
+          },
+          {
+            "ref": "MC_PAAm_second_network",
+            "role": "second_network"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PNaAMPS_PAAm_TN",
+        "material_type": "crosslinked",
+        "name": "PNaAMPS/PAAm/PAAm triple-network hydrogel",
+        "components": [
+          {
+            "ref": "MC_PNaAMPS_first_network",
+            "role": "first_network"
+          },
+          {
+            "ref": "MC_PAAm_second_network",
+            "role": "second_network"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PNaAMPS_first_network",
+        "material_type": "crosslinked",
+        "name": "PNaAMPS first network",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PAAm_second_network",
+        "material_type": "crosslinked",
+        "name": "PAAm second network",
+        "components": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_DN_synthesis_UV8h",
+        "process_stage": "synthesis",
+        "name": "Sequential two-step free radical polymerization of PNaAMPS/PAAm DN hydrogel",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_PNaAMPS_PAAm_DN"
+          }
+        ],
+        "operations": [
+          "Argon purging in glove box to remove dissolved oxygen",
+          "Transfer to reaction cell of paired glass plates with 0.5 mm spacing",
+          "UV irradiation (365 nm) for 8 h to form first network",
+          "Immersion in AAm solution (0.01 mol% MBAA, 0.01 mol% α-keto) for one day to swelling equilibrium",
+          "Second UV irradiation (365 nm) for 8 h to form second network"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_TN_synthesis_third_step",
+        "process_stage": "synthesis",
+        "name": "Third-step PAAm network synthesis in DN gel to form TN hydrogel",
+        "inputs": [
+          {
+            "ref": "MC_PNaAMPS_PAAm_DN"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PNaAMPS_PAAm_TN"
+          }
+        ],
+        "operations": [
+          "Repeat swelling/polymerization process with AAm solution (same composition as second network)",
+          "UV irradiation (365 nm) for 8 h"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_virgin_equilibration_water",
+        "process_stage": "post-treatment",
+        "name": "Immersion of as-prepared DN and TN gels in pure water to equilibrium",
+        "inputs": [
+          {
+            "ref": "MC_PNaAMPS_PAAm_DN"
+          },
+          {
+            "ref": "MC_PNaAMPS_PAAm_TN"
+          }
+        ],
+        "operations": [
+          "Immerse as-prepared gels in pure water to reach equilibrium"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_tensile_INSTRON5965_JISK6251_7",
+        "name": "Uniaxial tensile test, JIS K6251-7 dumbbell, 100 mm/min",
+        "technique": "uniaxial tensile test",
+        "instrument": "INSTRON 5965, Instron Co.",
+        "specimen": "dumbbell JISK6251-7 size, gauge length 12 mm, width 2 mm; cut with gel cutting machine",
+        "conditions": "in air; room temperature ~25°C",
+        "parameters": [
+          {
+            "name": "stretching velocity",
+            "value": "100",
+            "unit": "mm/min"
+          },
+          {
+            "name": "strain rate",
+            "value": "0.14",
+            "unit": "s-1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_pure_shear_fracture_birefringence",
+        "name": "Pure-shear fracture test with real-time birefringence observation",
+        "technique": "pure-shear fracture test; real-time birefringence imaging",
+        "instrument": "Tensilon RTC-1150A, Orientec Co.; Sony α7S E-mount video camera (24 frames/s, 1920 × 1080 pixels)",
+        "specimen": "rectangular gel, length L=50 mm, width=40 mm, pre-notch length c0=10 mm; cut with laser cutter ULTRA R5000, Universal Laser Systems",
+        "conditions": "initial clamp distance H0 ~10 mm; crosshead velocity 50 mm/min; room temperature ~25°C; dark room; between crossed circular polarized films",
+        "parameters": [
+          {
+            "name": "crosshead velocity",
+            "value": "50",
+            "unit": "mm/min"
+          },
+          {
+            "name": "frame rate",
+            "value": "24",
+            "unit": "frames/s"
+          },
+          {
+            "name": "resolution",
+            "value": "1920 × 1080",
+            "unit": "pixels"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_Gamma_hy_vs_sigmaTy_slope",
+        "property": "slope of Γ/h_y versus true yielding stress σ_T,y",
+        "value": "5.2",
+        "value_type": "numerical",
+        "unit": "dimensionless",
+        "description": "All experimental data of Γ/h_y vs σ_y λ_y fall on a single linear line with a slope of 5.2",
+        "material": "MC_PNaAMPS_PAAm_DN",
+        "process": "PC_virgin_equilibration_water",
+        "protocol": "TP_pure_shear_fracture_birefringence",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_fracture_energy_DN_general_range",
+        "property": "fracture energy of typical DN hydrogels (literature-reported range)",
+        "value": "between 10^3 and 10^4",
+        "value_type": "numerical",
+        "unit": "J m-2",
+        "description": "Literature general range for optimized DN hydrogels as stated in Introduction",
+        "material": "MC_PNaAMPS_PAAm_DN",
+        "process": "PC_virgin_equilibration_water",
+        "protocol": "TP_pure_shear_fracture_birefringence",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_fracture_energy_conventional_weak_gels_range",
+        "property": "fracture energy of conventional weak gels (literature-reported range)",
+        "value": "between 100 and 10^2",
+        "value_type": "numerical",
+        "unit": "J m-2",
+        "description": "Literature quoted range for conventional weak gels as stated in Introduction",
+        "material": "MC_PNaAMPS_PAAm_DN",
+        "process": "PC_virgin_equilibration_water",
+        "protocol": "TP_pure_shear_fracture_birefringence",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "driver": "Sacrificial rupture of brittle first-network strands dissipating energy before fracture of stretchable second network",
+        "response_property": "toughness / high fracture energy of DN material",
+        "direction": "increase",
+        "material_family": "DN hydrogels and elastomers (interpenetrating networks with contrasting brittle sparse first network and stretchable dense second network)",
+        "scope_features": "Sacrificial fracture of first network occurs in wide spatial region, accompanied by yielding-like phenomenon, strain-hardening before global fracture, and irreversible mechanical hysteresis; stated as established context from prior literature",
+        "mechanism_category": "empirical mechanism (background/literature)",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "ME-B010-P153-0014",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "driver": "Global internal fracture of first network perpendicular to tensile direction (yielding) versus internal fracture in tensile direction at further deformation (strain-hardening)",
+        "response_property": "yielding and strain-hardening regimes of DN hydrogels",
+        "direction": "regime transition",
+        "material_family": "DN hydrogels",
+        "scope_features": "Yielding related to global internal fracture of first network perpendicular to tensile direction; at further increased deformation in strain-hardening regime, internal fracture in tensile direction dominant; stated as established literature",
+        "mechanism_category": "empirical mechanism (background/literature)",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "ME-B010-P153-0015",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -1,0 +1,809 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PVK",
+        "name": "poly(N-vinylcarbazole) (PVK)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MON-VK",
+            "role": "monomer_derived_repeat_unit"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MON-VK",
+        "name": "N-vinylcarbazole repeat unit",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-AQ",
+        "name": "Aquivion (perfluorinated ionomer, DB79)",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PS-DYE",
+        "name": "recycled polystyrene-based fluorescent blend (ice cream spoon) with xanthenic dye",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC-PS",
+            "role": "matrix"
+          },
+          {
+            "ref": "SM-XANTHENE-DYE",
+            "role": "fluorescent_dye"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PS",
+        "name": "polystyrene",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-XANTHENE-DYE",
+        "name": "xanthenic dye (assumed fluorescein-related)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-DBR-PVK-AQ",
+        "name": "PVK/AQ distributed Bragg reflector multilayer ((PVK-AQ)5PVK)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PVK",
+            "role": "high_refractive_index_layer"
+          },
+          {
+            "ref": "MC-AQ",
+            "role": "low_refractive_index_layer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-MICROCAVITY",
+        "name": "all-polymer planar microcavity (PVK-AQ)5 / PS-dye defect / (AQ-PVK)5",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-DBR-PVK-AQ",
+            "role": "bottom_mirror"
+          },
+          {
+            "ref": "MC-PS-DYE",
+            "role": "defect_emitter_layer"
+          },
+          {
+            "ref": "MC-DBR-PVK-AQ",
+            "role": "top_mirror"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-DIPCOAT-DBR",
+        "name": "dip-coating of PVK/AQ DBR multilayers on glass substrate",
+        "process_stage": "processing",
+        "description": "Alternate dip-coating of AQ dispersion (diluted 1:10 in EtOH) and PVK in toluene (10 mg mL-1) on 25 mm x 75 mm x 1 mm glass substrate using converted FDM 3D printer; withdrawal speeds 1, 2, 4 mm s-1; each layer dried and IR-irradiated 3 min; IR lamps 50, 100, 250 W tested.",
+        "inputs": [
+          "MC-PVK",
+          "MC-AQ"
+        ],
+        "products": [
+          "MC-DBR-PVK-AQ"
+        ],
+        "withdrawal_speed": "1, 2, 4",
+        "withdrawal_speed_unit": "mm s-1",
+        "drying_time": "3",
+        "drying_time_unit": "min",
+        "ir_lamp_power": "50, 100, 250",
+        "ir_lamp_power_unit": "W",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DIPCOAT-MICROCAVITY",
+        "name": "sequential dip-coating of planar microcavity",
+        "process_stage": "processing",
+        "description": "Two (PVK-AQ)5 DBRs deposited sequentially with a PS-dye defect layer dip-coated from 1 mg mL-1 toluene solution between them; microcavity removed from one glass side.",
+        "inputs": [
+          "MC-DBR-PVK-AQ",
+          "MC-PS-DYE"
+        ],
+        "products": [
+          "MC-MICROCAVITY"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-SPINCOAT-REF",
+        "name": "spin-coating of reference PVK/AQ sample",
+        "process_stage": "processing",
+        "description": "Spin-coated sample with same number of layers and similar spectrum, from 30 mg mL-1 PVK solution and 1:10 AQ solutions, cast at 100 rotations per second.",
+        "inputs": [
+          "MC-PVK",
+          "MC-AQ"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DROPCAST-DEFECT",
+        "name": "drop-casting of defect-layer film",
+        "process_stage": "processing",
+        "description": "Drop-casting 0.5 mL of the same solution used for the microcavity defect layer on a glass substrate for FTIR measurement.",
+        "inputs": [
+          "MC-PS-DYE"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-AFM",
+        "name": "AFM dynamic force mode in air",
+        "technique": "Atomic force microscopy",
+        "instrument": "Nanosurf FlexAFM",
+        "scan_area": "10 x 10",
+        "scan_area_unit": "um",
+        "mode": "dynamic force mode in air",
+        "analysis_software": "Gwyddion",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-REFLECTANCE",
+        "name": "normal incidence reflectance spectroscopy",
+        "technique": "Normal incidence reflectance",
+        "instrument": "AvaSpecULS4096CL-EVO and AvaSpec-NIR spectrometers with fiber optic setup",
+        "spectral_range_vis": "250-1100",
+        "spectral_range_vis_unit": "nm",
+        "resolution_vis": "1.4",
+        "resolution_vis_unit": "nm",
+        "reference_mirror": "UV-enhanced aluminum or protected silver mirror",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-ANGLE-RESOLVED",
+        "name": "angle-resolved transmission and photoluminescence",
+        "technique": "Angle-resolved transmission and PL spectroscopy",
+        "angular_resolution": "2",
+        "angular_resolution_unit": "degree",
+        "excitation_wavelength": "405",
+        "excitation_wavelength_unit": "nm",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-STEADY-STATE-PL",
+        "name": "steady-state photoluminescence",
+        "technique": "Steady-state PL",
+        "excitation": "405 nm CW laser MatchBox, 1 mm spot",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-PL-DECAY",
+        "name": "time-correlated single-photon counting PL decay",
+        "technique": "TCSPC photoluminescence decay",
+        "instrument": "PicoQuant TimeHarp 260 PICO, PMA Hybrid 40 detector",
+        "temporal_resolution": "150",
+        "temporal_resolution_unit": "ps",
+        "excitation": "405 nm LDH-P-C-405 laser, PDL 800B driver, 5-80 MHz",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR-ATR",
+        "name": "FTIR-ATR spectroscopy",
+        "technique": "FTIR in ATR mode",
+        "instrument": "Bruker Vertex 70, diamond prism",
+        "range": "400-4000",
+        "range_unit": "cm-1",
+        "temperature": "room temperature",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-THERMAL",
+        "name": "thermal imaging of drying process",
+        "technique": "Thermal imaging",
+        "instrument": "FLIR T560 with germanium lens",
+        "framerate": "7.5",
+        "framerate_unit": "Hz",
+        "resolution": "640 x 580",
+        "accuracy": "±2",
+        "accuracy_unit": "K",
+        "sensitivity": "<40 mK @ 30 °C",
+        "analysis_software": "FLIR Research Studio",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-DBR-V1-NOPEAK",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_observability",
+        "value": "no features assignable to a photonic structure; interference pattern only",
+        "value_type": "categorical",
+        "specimen": "multilayer of 5.5 bilayers dip-coated at withdrawal speed 1 mm s-1 without heating",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-V2-BANDGAP",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_center_wavelength",
+        "value": 448,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "5.5 bilayer multilayer dip-coated at 2 mm s-1, measurement positions 2 and 3",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-V2-REFLECTANCE",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_maximum_reflectance",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "comparator": "greater_than",
+        "specimen": "5.5 bilayer multilayer dip-coated at 2 mm s-1, measurement positions 2 and 3",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-V4-BANDGAP-RANGE",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_position_range_across_surface",
+        "value_range": "470-800",
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "5.5 bilayer multilayer dip-coated at 4 mm s-1 without heating",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-IR50-BANDGAP-RANGE",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_position_range",
+        "value_range": "605-675",
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "3.5 bilayer DBR, withdrawal speed 4 mm s-1, 50 W IR lamp",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-IR100-BANDGAP-RANGE",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_position_range",
+        "value_range": "564-633",
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "3.5 bilayer DBR, withdrawal speed 4 mm s-1, 100 W IR lamp",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-IR250-BANDGAP-RANGE",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_position_range",
+        "value_range": "628-662",
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "3.5 bilayer DBR, withdrawal speed 4 mm s-1, 250 W IR lamp",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-IR250-SPECTRAL-SHIFT",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_spectral_shift_across_surface",
+        "value": 30,
+        "unit": "nm",
+        "value_type": "numerical",
+        "comparator": "approximately",
+        "specimen": "3.5 bilayer DBR, withdrawal speed 4 mm s-1, 250 W IR lamp",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-REPRO-S1-BANDGAP",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_center_wavelength",
+        "value": 620,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "repeatability sample S1: AQ dilution 1:20, PVK 10 mg mL-1, withdrawal speed 3 mm s-1",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-REPRO-S2-BANDGAP",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_center_wavelength",
+        "value": 1250,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "repeatability sample S2: AQ dilution 1:20, PVK 10 mg mL-1, withdrawal speed 4 mm s-1",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-REPRO-S3-BANDGAP",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_center_wavelength",
+        "value": 1600,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "repeatability sample S3: AQ dilution 1:10, PVK 11 mg mL-1, withdrawal speed 6 mm s-1",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-DIP-RMS-ROUGHNESS",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-AFM",
+        "property": "root_mean_square_surface_roughness",
+        "value": 0.8,
+        "unit": "nm",
+        "value_type": "numerical",
+        "comparator": "approximately",
+        "specimen": "dip-coated DBR",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-SPIN-RMS-ROUGHNESS",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-SPINCOAT-REF",
+        "protocol": "TP-AFM",
+        "property": "root_mean_square_surface_roughness",
+        "value": 0.3,
+        "unit": "nm",
+        "value_type": "numerical",
+        "comparator": "approximately",
+        "specimen": "spin-coated DBR (30 mg mL-1 PVK, 1:10 AQ, 100 rotations per second)",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-THERMAL-PVK-MIN-TEMP",
+        "material": "MC-PVK",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-THERMAL",
+        "property": "minimum_sample_temperature_during_drying",
+        "value": 24.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "comparator": "approximately",
+        "specimen": "PVK layers during dip-coating of first 2.5 bilayers",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-THERMAL-AQ-MIN-TEMP",
+        "material": "MC-AQ",
+        "process": "PC-DIPCOAT-DBR",
+        "protocol": "TP-THERMAL",
+        "property": "minimum_sample_temperature_during_drying",
+        "value": 19,
+        "unit": "°C",
+        "value_type": "numerical",
+        "comparator": "approximately",
+        "specimen": "AQ layers during dip-coating of first 2.5 bilayers",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-FTIR-PS-CH-STRETCH-ALIPHATIC",
+        "material": "MC-PS-DYE",
+        "process": "PC-DROPCAST-DEFECT",
+        "protocol": "TP-FTIR-ATR",
+        "property": "ftir_absorption_peak_position",
+        "value": 2924,
+        "unit": "cm-1",
+        "value_type": "numerical",
+        "assignment": "aliphatic C-H stretching",
+        "specimen": "drop-cast defect-layer film (recycled polystyrene-based blend)",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-FTIR-PS-CH-STRETCH-AROMATIC",
+        "material": "MC-PS-DYE",
+        "process": "PC-DROPCAST-DEFECT",
+        "protocol": "TP-FTIR-ATR",
+        "property": "ftir_absorption_peak_position",
+        "value": 3026,
+        "unit": "cm-1",
+        "value_type": "numerical",
+        "assignment": "aromatic C-H stretching",
+        "specimen": "drop-cast defect-layer film (recycled polystyrene-based blend)",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-FTIR-PS-CC-AROMATIC",
+        "material": "MC-PS-DYE",
+        "process": "PC-DROPCAST-DEFECT",
+        "protocol": "TP-FTIR-ATR",
+        "property": "ftir_absorption_peak_position_range",
+        "value_range": "1605, 1585",
+        "unit": "cm-1",
+        "value_type": "numerical",
+        "assignment": "aromatic C=C stretching vibrations",
+        "specimen": "drop-cast defect-layer film (recycled polystyrene-based blend)",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DBR-MICROCAVITY-BOTTOM-BANDGAP",
+        "material": "MC-DBR-PVK-AQ",
+        "process": "PC-DIPCOAT-MICROCAVITY",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_center_wavelength",
+        "value": 603,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "first (PVK-AQ)5 DBR constituting the planar microcavity",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MICROCAVITY-BANDGAP-TRANSMITTANCE-RANGE",
+        "material": "MC-MICROCAVITY",
+        "process": "PC-DIPCOAT-MICROCAVITY",
+        "protocol": "TP-REFLECTANCE",
+        "property": "photonic_bandgap_low_transmittance_range",
+        "value_range": "400-600",
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "all-polymer planar microcavity",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MICROCAVITY-CAVITY-MODE-1",
+        "material": "MC-MICROCAVITY",
+        "process": "PC-DIPCOAT-MICROCAVITY",
+        "protocol": "TP-REFLECTANCE",
+        "property": "cavity_mode_wavelength",
+        "value": 470,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "all-polymer planar microcavity, normal incidence",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MICROCAVITY-CAVITY-MODE-2",
+        "material": "MC-MICROCAVITY",
+        "process": "PC-DIPCOAT-MICROCAVITY",
+        "protocol": "TP-REFLECTANCE",
+        "property": "cavity_mode_wavelength",
+        "value": 550,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "all-polymer planar microcavity, normal incidence",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DYE-FILM-PL-PEAK",
+        "material": "MC-PS-DYE",
+        "process": "PC-DIPCOAT-MICROCAVITY",
+        "protocol": "TP-STEADY-STATE-PL",
+        "property": "photoluminescence_peak_wavelength",
+        "value": 480,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "thin film of PS-dye blend cast with same conditions as the cavity defect layer",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-DIPCOATING-DRAINING-REGIME",
+        "name": "Withdrawal speed controls film thickness in the draining regime of dip-coating",
+        "driver": "Balance between draining forces and entraining forces during substrate withdrawal at different withdrawal speeds; the system operating in the draining regime",
+        "response_property": "photonic_bandgap_position (film layer thickness and thus photon bandgap wavelength)",
+        "direction": "increase",
+        "material_family": "all-polymer PVK/AQ multilayers deposited by dip-coating",
+        "scope_features": "Holds for the reported dip-coating setup at comparable withdrawal speeds; in the draining regime film thickness increases with withdrawal speed, so the photon bandgap moves to longer wavelength and becomes undetectable at the slowest speed.",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DBR-V1-NOPEAK",
+          "PR-DBR-V2-BANDGAP",
+          "PR-DBR-V4-BANDGAP-RANGE"
+        ],
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-IR-DRYING-HOMOGENEITY",
+        "name": "Infrared-assisted drying homogenizes layer thickness and optical response",
+        "driver": "Infrared lamp heating of the substrate during withdrawal, speeding solvent drying",
+        "response_property": "homogeneity of layer thickness and spectral homogeneity of the photonic bandgap",
+        "direction": "increase",
+        "material_family": "all-polymer PVK/AQ distributed Bragg reflectors",
+        "scope_features": "Observed for the tested IR lamp powers (50, 100, 250 W) at constant withdrawal speed; higher lamp power optimizes drying conditions and reduces spectral shift across the sample surface.",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DBR-IR50-BANDGAP-RANGE",
+          "PR-DBR-IR100-BANDGAP-RANGE",
+          "PR-DBR-IR250-BANDGAP-RANGE",
+          "PR-DBR-IR250-SPECTRAL-SHIFT"
+        ],
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-SOLVENT-EVAPORATION-TEMPERATURE-DROP",
+        "name": "Solvent latent heat of evaporation governs the temperature drop during drying",
+        "driver": "Difference in enthalpy of evaporation of the solvents (toluene vs ethanol) in the PVK and AQ solutions",
+        "response_property": "minimum_sample_temperature_during_drying and duration of the temperature decrease",
+        "direction": "decrease",
+        "material_family": "PVK (toluene) and Aquivion (ethanol/water) layers in dip-coated multilayers",
+        "scope_features": "Interprets the difference between PVK and AQ layers; toluene evaporates faster so the temperature drop is short, ethanol evaporates more slowly requiring more energy and time, lowering temperature more.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-THERMAL-PVK-MIN-TEMP",
+          "PR-THERMAL-AQ-MIN-TEMP"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-MICROCAVITY-DENSITY-OF-STATES",
+        "name": "Microcavity modifies local photonic density of states and redistributes dye fluorescence",
+        "driver": "Periodic refractive-index modulation of the two DBRs with a defect layer, modifying the local photonic density of states and the cavity modes",
+        "response_property": "fluorescence spectrum of the dye (spectral redistribution of photoluminescence)",
+        "direction": "non-monotonic",
+        "material_family": "all-polymer planar microcavities with a defect emitter layer",
+        "scope_features": "Emission is suppressed at the photon bandgap and enhanced at the cavity modes; behavior is confirmed by angle-resolved measurements where the cavity mode and emission blueshift with increasing collection angle.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-DYE-FILM-PL-PEAK",
+          "PR-MICROCAVITY-CAVITY-MODE-1",
+          "PR-MICROCAVITY-CAVITY-MODE-2",
+          "PR-MICROCAVITY-BANDGAP-TRANSMITTANCE-RANGE"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-ANGLE-BLUESHIFT",
+        "name": "Photonic bandgap and cavity mode blueshift with increasing collection angle",
+        "driver": "Increase of the angle of incidence/collection angle in the photonic structure",
+        "response_property": "spectral position of the photonic bandgap and cavity mode (and the corresponding photoluminescence peak)",
+        "direction": "decrease",
+        "material_family": "all-polymer distributed Bragg reflectors and planar microcavities",
+        "scope_features": "Standard behavior for photonic structures of this kind; the cavity mode shift is mirrored by the photoluminescence peak, confirming emission redistribution by the cavity.",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-MICROCAVITY-CAVITY-MODE-1",
+          "PR-MICROCAVITY-CAVITY-MODE-2"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-SURFACE-ROUGHNESS-SCATTERING",
+        "name": "Sub-nanometric roughness does not degrade optical spectra via scattering",
+        "driver": "Root-mean-square surface roughness of the dip-coated DBR compared with the spin-coated one",
+        "response_property": "optical spectra (absence of observable negative scattering effect)",
+        "direction": "no_effect",
+        "material_family": "dip-coated and spin-coated all-polymer PVK/AQ DBRs",
+        "scope_features": "Roughness of both samples is of the same order and extremely low; this roughness is compatible with fabrication of polymer DBRs reported for spin-coated samples.",
+        "mechanism_category": "author_interpretation",
+        "support_list": [
+          "PR-DBR-DIP-RMS-ROUGHNESS",
+          "PR-DBR-SPIN-RMS-ROUGHNESS"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

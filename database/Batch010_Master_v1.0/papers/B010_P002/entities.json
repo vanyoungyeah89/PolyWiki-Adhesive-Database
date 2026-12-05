@@ -1,0 +1,507 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-polyacrylate-PSA-base",
+        "name": "polyacrylate PSA base copolymer (EHA/MA/AA)",
+        "material_type": "copolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PSA-A",
+        "name": "model PSA polymer A (0.2 wt% aluminium acetylacetonate crosslinker)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-polyacrylate-PSA-base",
+            "role": "network_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PSA-B",
+        "name": "model PSA polymer B (0.4 wt% aluminium acetylacetonate crosslinker)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-polyacrylate-PSA-base",
+            "role": "network_precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PSA-synthesis",
+        "material_ref": "MC-polyacrylate-PSA-base",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "free radical polymerization in solution of EHA/MA/AA"
+          },
+          {
+            "order": 2,
+            "operation": "addition of aluminium acetylacetonate crosslinker after synthesis"
+          },
+          {
+            "order": 3,
+            "operation": "coating of adhesive layer between two silicone release liners"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "material": "MC-polyacrylate-PSA-base",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PSA-tape-lamination",
+        "material_ref": "MC-PSA-A",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "coating adhesive on 38 µm PET film, adhesive layer thickness a0 = 19 µm"
+          },
+          {
+            "order": 2,
+            "operation": "bonding adhesive tapes to release side of commercial adhesive tape"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "material": "MC-PSA-A",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PSA-tape-lamination-B",
+        "evidence_refs": [
+          "EV-STAGE2-PC-PSA-tape-lamination-B"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "Lamination of PSA B peel tape",
+        "material": "MC-PSA-B",
+        "material_ref": "MC-PSA-B",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "coating adhesive on 38 µm PET film, adhesive layer thickness a0 = 19 µm"
+          },
+          {
+            "order": 2,
+            "operation": "bonding adhesive tapes to release side of commercial adhesive tape"
+          }
+        ]
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-instrumented-peel-test",
+        "technique": "instrumented 90° peel test with lateral optical microscopy",
+        "conditions": {
+          "peel_angle": "90°",
+          "peel_rate_range": "1 µm/s to 4 m/s",
+          "temperature": "23 °C",
+          "tape_width": "b = 20 mm",
+          "adhesive_thickness": "a0 = 19 µm"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-linear-rheology",
+        "technique": "dynamic mechanical analysis (parallel plate rheometer)",
+        "instrument": "Anton-Paar rheometer MCR-301, parallel plate geometry",
+        "conditions": {
+          "pulsation_range": "2·10^-1 to 60 rad/s",
+          "temperature_range": "-40 to 120 °C",
+          "max_shear_strain": "γ = 2·10^-2"
+        },
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-extensional-rheology",
+        "technique": "uniaxial extensional rheology (Sentmanat extensional rheometer)",
+        "instrument": "SER mounted on MCR-301 rheometer",
+        "specimen": {
+          "width": "W = 5 mm",
+          "thickness": "e = 600 µm"
+        },
+        "conditions": {
+          "strain_rate_range": "10^-2 to 4 s^-1",
+          "temperature_range": "0 to 40 °C"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-WLF-C1-polymer-A",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-linear-rheology",
+        "property": "WLF_C1_parameter",
+        "value": 19.5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-WLF-C2-polymer-A",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-linear-rheology",
+        "property": "WLF_C2_parameter",
+        "value": 154.4,
+        "unit": "K",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-WLF-C1-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-linear-rheology",
+        "property": "WLF_C1_parameter",
+        "value": 12.6,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-WLF-C2-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-linear-rheology",
+        "property": "WLF_C2_parameter",
+        "value": 118.6,
+        "unit": "K",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-strainhardening-onset-lambda-polymer-A",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-extensional-rheology",
+        "property": "onset_stretch_of_strain_hardening",
+        "value": 7,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-strainhardening-onset-lambda-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-extensional-rheology",
+        "property": "onset_stretch_of_strain_hardening",
+        "value": 5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-extensional-prefactor-exponent",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-extensional-rheology",
+        "property": "extensional_prefactor_power_law_exponent",
+        "value": 0.27,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-extensional-prefactor-exponent-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-synthesis",
+        "protocol": "TP-extensional-rheology",
+        "property": "extensional_prefactor_power_law_exponent",
+        "value": 0.27,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-stickslip-critical-velocity",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-tape-lamination",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "critical_peeling_velocity_for_stick_slip",
+        "value": 13,
+        "unit": "mm/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-stickslip-critical-velocity-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-tape-lamination-B",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "critical_peeling_velocity_for_stick_slip",
+        "value": 13,
+        "unit": "mm/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lateral-size-exponent-polymer-A",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-tape-lamination",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "reduced_lateral_size_power_law_exponent",
+        "value": 0.16,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lateral-size-exponent-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-tape-lamination-B",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "reduced_lateral_size_power_law_exponent",
+        "value": 0.1,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-final-strain-exponent-polymer-A",
+        "material": "MC-PSA-A",
+        "process": "PC-PSA-tape-lamination",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "final_fibril_strain_power_law_exponent",
+        "value": 0.05,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-final-strain-exponent-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-tape-lamination-B",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "final_fibril_strain_power_law_exponent",
+        "value": 0.007,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-adherence-rate-exponent-polymer-B",
+        "material": "MC-PSA-B",
+        "process": "PC-PSA-tape-lamination-B",
+        "protocol": "TP-instrumented-peel-test",
+        "property": "adherence_rate_power_law_exponent",
+        "value": 0.3,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-extensional-strain-hardening-adherence",
+        "driver": "more pronounced strain hardening in uniaxial extension (nonlinear extensional rheology, chain architecture)",
+        "response_property": "adherence energy (peeling force) and its rate dependence",
+        "direction": "down for adherence level, up for rate dependence",
+        "material_family": "lightly cross-linked polyacrylate pressure-sensitive adhesives",
+        "scope_features": "stated for lightly crosslinked PSAs where nonlinear extensional response dominates before fibril debonding; authors note linear-rheology-based models cannot explain the difference between polymers A and B",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-strainhardening-onset-lambda-polymer-A",
+          "PR-strainhardening-onset-lambda-polymer-B",
+          "PR-stickslip-critical-velocity",
+          "PR-stickslip-critical-velocity-B"
+        ],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-rate-dependence-via-linear-rheology-polymer-B",
+        "driver": "rate-dependent linear viscoelastic factor (monomer friction / glass transition) when the debonding criterion is rate-independent",
+        "response_property": "adherence energy rate dependence (exponent of adherence curve)",
+        "direction": "increase",
+        "material_family": "crosslinked polyacrylate PSAs with essentially rate-independent maximum fibril stretch",
+        "scope_features": "authors state this applies to polymer B, for which the maximum fibril stretch at debonding is essentially rate independent; not for the less elastic polymer A",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-adherence-rate-exponent-polymer-B",
+          "PR-extensional-prefactor-exponent"
+        ],
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-competing-stress-and-maximum-stretch-polymer-A",
+        "driver": "competition between the increase in stress level with strain rate and the decrease of the maximum fibril stretch at debonding",
+        "response_property": "adherence energy trend",
+        "direction": "non-monotonic (competition of two opposing contributions)",
+        "material_family": "soft, weakly crosslinked viscoelastic polyacrylate PSAs",
+        "scope_features": "authors state that for polymer A, which is less elastic, the maximum fibril stretch becomes rate dependent; this deep nonlinear competition affects the adherence curve in a strongly nonlinear manner",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-final-strain-exponent-polymer-A",
+          "PR-final-strain-exponent-polymer-B"
+        ],
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-nonlinear-rheology-limits-of-linear-models",
+        "driver": "large (nonlinear) fibril stretch beyond the linear viscoelastic regime at low peeling rates",
+        "response_property": "applicability/validity of linear viscoelastic models for adherence energy",
+        "direction": "decrease in validity",
+        "material_family": "extremely soft viscoelastic PSAs",
+        "scope_features": "authors state that even in the low-speed regime where LEFM-based approaches are usually considered more appropriate, such materials are stretched increasingly outside their linear viscoelastic regime, precluding use of linear models",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-triaxiality-prefactor-k-interpretation",
+        "driver": "higher stress triaxiality during fibril drawing from the bulk adhesive layer than in uniaxial extension tests",
+        "response_property": "adherence energy model prefactor (dimensionaless factor k relating model prediction to peel measurement)",
+        "direction": "increase",
+        "material_family": "model crosslinked polyacrylate PSAs",
+        "scope_features": "stated as an interpretation for the dimensionless prefactor; authors state this will be the focus of further investigation (not yet established)",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-shared-TTS-linear-nonlinear",
+        "driver": "time-temperature superposition of the monomer friction coefficient shared between linear and nonlinear rheology",
+        "response_property": "temperature and rate dependence of nonlinear extensional response (prefactor A) and TTS superposition of adherence curves",
+        "direction": "increase (rescaling by same shift factor aT collapses data)",
+        "material_family": "model polyacrylate PSAs",
+        "scope_features": "authors state that linear and nonlinear rheology share the same TTS, so most rate and temperature dependence of both polymers is encapsulated in a single linear rheology function A, in the range relevant for the measured peeling curves",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-WLF-C1-polymer-A",
+          "PR-WLF-C2-polymer-A",
+          "PR-WLF-C1-polymer-B",
+          "PR-WLF-C2-polymer-B",
+          "PR-extensional-prefactor-exponent"
+        ],
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -1,0 +1,827 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PVA_PH",
+        "name": "tyramine-modified poly(vinyl alcohol) (PVA-Ph)",
+        "material_type": "homopolymer_derivative",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVA_PH_1PCT",
+        "name": "PVA-1% Ph (PVA with 1% phenol in molecular structure)",
+        "material_type": "homopolymer_derivative",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEDOT",
+        "name": "poly(3,4-ethylenedioxythiophene) (PEDOT)",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_TCH",
+        "name": "tough conductive hydrogel (TCH)",
+        "material_type": "crosslinked_multi_network_hydrogel",
+        "components": [
+          {
+            "ref": "MC_PVA_PH_1PCT",
+            "role": "network_pva_crystallite_crosslinked",
+            "amount": 10,
+            "unit": "wt%",
+            "basis": "PVA-Ph concentration in precursor"
+          },
+          {
+            "ref": "MC_PEDOT",
+            "role": "conductive_network"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEDOT_PSS",
+        "name": "PEDOT/PSS",
+        "material_type": "polymer_complex",
+        "components": [
+          {
+            "ref": "MC_PEDOT",
+            "role": "conductive_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_PVA_PH_SYNTHESIS",
+        "name": "Synthesis of tyramine-modified PVA (PVA-1% Ph)",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve PVA in N-methylpyrrolidone at 100 °C"
+          },
+          {
+            "order": 2,
+            "operation": "react with succinic anhydride and 4-dimethylaminopyridine at 70 °C for 24 h"
+          },
+          {
+            "order": 3,
+            "operation": "precipitate in ethyl acetate, collect and dry at 70 °C for 2 h"
+          },
+          {
+            "order": 4,
+            "operation": "re-dissolve in DI water at 70 °C"
+          },
+          {
+            "order": 5,
+            "operation": "react with N-hydroxysuccinimide, tyramine and EDC at 30 °C for 24 h"
+          },
+          {
+            "order": 6,
+            "operation": "precipitate in ethanol, wash, dry at 70 °C"
+          }
+        ],
+        "inputs": [],
+        "products": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_TCH_FABRICATION",
+        "name": "One-pot fabrication of TCH via orthogonal photochemistry (OPAP)",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dissolve PVA-xPh in DI water/TEG mixture at 70 °C"
+          },
+          {
+            "order": 2,
+            "operation": "add PSS, EDOT and TBA (in DMSO), stir 30 min at 70 °C"
+          },
+          {
+            "order": 3,
+            "operation": "cool to room temperature, add p-toluenesulfonic acid to adjust pH to 1–2"
+          },
+          {
+            "order": 4,
+            "operation": "add Ru(II) and APS catalysts, stir ~5 min"
+          },
+          {
+            "order": 5,
+            "operation": "degas by centrifugation at 13,000 rpm"
+          },
+          {
+            "order": 6,
+            "operation": "cast into Teflon mold and expose to visible light (452 nm) to form TCH"
+          }
+        ],
+        "inputs": [],
+        "products": [
+          "MC_TCH"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_TCH_FREEZING",
+        "name": "Freezing post-treatment of TCH",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "store at −22 °C for 30 min"
+          },
+          {
+            "order": 2,
+            "operation": "slowly warm to room temperature"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_TCH_3D_PRINTING",
+        "name": "Extrusion 3D printing of TCH",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mix precursor with 3 wt% hydroxyethylcellulose to adjust viscosity"
+          },
+          {
+            "order": 2,
+            "operation": "degas by centrifugation at 13,000 rpm and load into syringe"
+          },
+          {
+            "order": 3,
+            "operation": "extrude layer-by-layer through nozzle (390 μm, 22 G) at 5 mm/min, ~0.4 MPa under blue-light irradiation on nozzle"
+          }
+        ],
+        "inputs": [],
+        "products": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_COAXIAL_PRINTING",
+        "name": "Co-axial 3D printing of helical TCH with polylactic acid outer layer",
+        "stage": "processing",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "co-extrude dichloromethane solution of polylactic acid (outer channel) with TCH precursor (inner channel) through co-axial nozzle (16G/12G) under visible light"
+          },
+          {
+            "order": 2,
+            "operation": "outer polymer hardens in air via solvent evaporation"
+          }
+        ],
+        "inputs": [],
+        "products": [],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_FTIR_EDOT",
+        "name": "In situ real-time FT-IR of EDOT photopolymerization",
+        "technique": "FT-IR",
+        "instrument": "Bruker INVENIO R",
+        "parameters": {
+          "irradiation_wavelength": "452 nm",
+          "scan_interval": "3 s",
+          "resolution": "4 cm−1",
+          "total_monitoring_time": "15 min"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_RHEOLOGY_GELATION",
+        "name": "Rotational rheometry of gelation under blue light",
+        "technique": "rotational rheometry",
+        "instrument": "Anton Paar MCR302 with optical modules",
+        "parameters": {
+          "geometry": "20-mm diameter steel parallel plate",
+          "strain": "1%",
+          "frequency": "10 Hz",
+          "temperature": "room temperature",
+          "equilibration": "1 min"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UV_VIS",
+        "name": "UV-vis spectrophotometry",
+        "technique": "UV-vis spectrophotometry",
+        "instrument": "PRESEE TU-1810",
+        "parameters": {
+          "scan_rate": "50 nm min−1"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSC",
+        "name": "Differential scanning calorimetry of freezing point",
+        "technique": "DSC",
+        "instrument": "TA Instruments",
+        "parameters": {
+          "atmosphere": "nitrogen",
+          "flow_rate": "50 mL min−1",
+          "temperature_range": "25–70 °C",
+          "rate": "5 °C min−1"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DMA",
+        "name": "Dynamic mechanical analysis",
+        "technique": "DMA",
+        "instrument": "Netzsch",
+        "parameters": {
+          "frequency": "1 Hz",
+          "temperature_range": "−70~60 °C",
+          "rate": "3 °C min−1"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XRD",
+        "name": "X-ray diffraction of PVA crystallites",
+        "technique": "XRD",
+        "instrument": "D8 Advance",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "Scanning electron microscopy of freeze-dried hydrogels",
+        "technique": "SEM",
+        "sample_preparation": "freeze-dried after immersion in DI water for 24 h to remove TEG; gold sputter-coated",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CONDUCTIVITY",
+        "name": "Two-probe conductivity measurement",
+        "technique": "two-probe electrical conductivity",
+        "instrument": "Keithley 6517B digital multimeter",
+        "parameters": {
+          "specimen_dimensions": "10 mm × 50 mm × 1 mm"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CAPACITANCE",
+        "name": "Capacitance measurement",
+        "technique": "LCR meter",
+        "instrument": "precision LCR meter TH2829B",
+        "parameters": {
+          "applied_voltage": "1.0 V",
+          "frequency": "1 kHz"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TENSILE",
+        "name": "Tensile mechanical test",
+        "technique": "tensile test",
+        "instrument": "MTS Insight 50 with tensile clamp",
+        "parameters": {
+          "specimen_dimensions": "10 mm × 50 mm × 1 mm",
+          "speed": "20 mm min−1",
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_TCH_TENSILE_STRESS_MAX",
+        "property": "tensile_stress_at_maximum_strain",
+        "value": 0.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_TENSILE",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_TENSILE_STRAIN_MAX",
+        "property": "maximum_tensile_strain",
+        "value": 550,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_TENSILE",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_TOUGHNESS",
+        "property": "toughness",
+        "value": 2.25,
+        "unit": "MJ m−3",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_TENSILE",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_CONDUCTIVITY_INTRO",
+        "property": "electrical_conductivity",
+        "value": 2.0,
+        "unit": "S m−1",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_CONDUCTIVITY",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_FREEZING_POINT",
+        "property": "freezing_point",
+        "value": -36,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "protocol": "TP_DSC",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_ANTIFREEZE_TEMP",
+        "property": "anti_freezing_operating_temperature",
+        "value": -36,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_GELATION_TIME",
+        "property": "gelation_time",
+        "value": 27,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_RHEOLOGY_GELATION",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_GELATION_TIME_RANGE",
+        "property": "gelation_time",
+        "value_range": "25-39",
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_RHEOLOGY_GELATION",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PEDOT_CONDUCTIVITY_RANGE_APS",
+        "property": "electrical_conductivity",
+        "value_range": "0.9-2.0",
+        "unit": "S m−1",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_CONDUCTIVITY",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_CONDUCTIVITY_PUREWATER",
+        "property": "electrical_conductivity",
+        "value": 50,
+        "unit": "S/m",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_CONDUCTIVITY",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_CONDUCTIVITY_TEMP_RANGE",
+        "property": "electrical_conductivity",
+        "value_range": "0.5-3.5",
+        "unit": "S m−1",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_CONDUCTIVITY",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_SHAPE_MEMORY_RECOVERY_TIME",
+        "property": "shape_memory_recovery_time",
+        "value": 4,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_LED_DECAY_20S",
+        "property": "led_intensity_decrease_ratio",
+        "value": 2.3,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_LED_RECOVERY_8S",
+        "property": "led_intensity_recovery_time",
+        "value": 8,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PEDOT_YIELD",
+        "property": "photopolymerization_yield",
+        "value": ">95",
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_PEDOT",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_FTIR_EDOT",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PEDOT_POLYMERIZATION_TIME",
+        "property": "photopolymerization_time",
+        "value": 150,
+        "unit": "s",
+        "value_type": "numerical",
+        "material": "MC_PEDOT",
+        "process": "PC_TCH_FABRICATION",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PEDOT_TRANSMITTANCE_30S",
+        "property": "uv_vis_transmittance_at_550nm",
+        "value": 0,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_PEDOT",
+        "process": "PC_TCH_FABRICATION",
+        "protocol": "TP_UV_VIS",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PEDOT_RATE_RATIO_RU_FE",
+        "property": "polymerization_rate_ratio_Ru_vs_Fe",
+        "value": 150,
+        "unit": "fold",
+        "value_type": "numerical",
+        "material": "MC_PEDOT",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_FATIGUE_CYCLES",
+        "property": "fatigue_resistance_cycles",
+        "value": 500,
+        "unit": "cycles",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_FREEZING",
+        "protocol": "TP_TENSILE",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TCH_PRINTING_RESOLUTION",
+        "property": "printing_pattern_resolution",
+        "value": 100,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_TCH_3D_PRINTING",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_HELICAL_TCH_STRETCH",
+        "property": "maximum_tensile_strain",
+        "value": 130,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_TCH",
+        "process": "PC_COAXIAL_PRINTING",
+        "protocol": "TP_TENSILE",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_PHENOL_RETARDS_PVA_CRYSTALLITE",
+        "driver": "High content of phenol residues increasing the crosslinking density of polymeric networks",
+        "response_property": "mechanical_properties_and_stretchability",
+        "direction": "non_monotonic (initial improvement then deterioration with increasing phenol content from 0 to 3%; noticeable decrease in stretchability)",
+        "material_family": "phenol-modified PVA tough conductive hydrogels (PVA-Ph networks)",
+        "mechanism_category": "empirical",
+        "scope_features": "Phenol content varied from 0 to 3% in PVA; mechanism stated as limiting the mobility of PVA chains to generate PVA crystallites",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_EDOT_TBA_RIGID_PEDOT_REINFORCEMENT",
+        "driver": "Increasing EDOT content and its molar ratio with respect to PSS increasing the amount of rigid conductive PEDOT in the hydrogels",
+        "response_property": "mechanical_properties_and_toughness",
+        "direction": "up",
+        "material_family": "PEDOT-containing tough conductive hydrogels",
+        "mechanism_category": "empirical",
+        "scope_features": "TBA held constant while increasing EDOT and EDOT:PSS ratio",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_APS_EDOT_TBA_CONDUCTIVITY",
+        "driver": "More APS generating more oxidizing agent Ru(III) that triggers EDOT polymerization, and larger amounts of EDOT and TBA increasing the amount of conductive PEDOT",
+        "response_property": "electrical_conductivity",
+        "direction": "up",
+        "material_family": "PEDOT/PSS tough conductive hydrogels",
+        "mechanism_category": "empirical",
+        "scope_features": "Conductivity varied with APS, EDOT and TBA concentrations; no observable change with Ru(II) concentration or EDOT:PSS molar ratio; in TEG/H2O solvent",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_RU_OXIDATION_POTENTIAL_FAST_POLYMERIZATION",
+        "driver": "Higher oxidation potential of Ru3+/2+ compared with Fe3+/2+",
+        "response_property": "polymerization_rate",
+        "direction": "up",
+        "material_family": "PEDOT photopolymerization catalyzed by Ru(II)/APS",
+        "mechanism_category": "empirical",
+        "scope_features": "Same molar ratio comparison of Ru(II)/APS versus FeCl3/APS",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_COMMERCIAL_PEDOT_LIGHT_ABSORPTION_SLOW_GELATION",
+        "driver": "Dark-blue PEDOT strongly absorbing blue light and hindering penetration into samples, lowering phenol-coupling rate of PVA-Ph",
+        "response_property": "gelation_time",
+        "direction": "up",
+        "material_family": "PVA-Ph hydrogels using commercial PEDOT instead of EDOT monomer",
+        "mechanism_category": "empirical",
+        "scope_features": "Comparison of TCH with EDOT monomer versus commercial PEDOT-containing precursor",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PSS_HOMOGENEOUS_PEDOT_DISTRIBUTION",
+        "driver": "PSS assisting homogeneous distribution of PEDOT",
+        "response_property": "pedot_dispersion_stability",
+        "direction": "up",
+        "material_family": "PEDOT/PSS in TEG/H2O solution",
+        "mechanism_category": "empirical",
+        "scope_features": "Control sample without PSS showed PEDOT aggregation immediately after irradiation",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_TBA_COVALENT_IMMOBILIZATION_INTEGRITY",
+        "driver": "Difunctional TBA polymerizing with EDOTs and covalently immobilizing PEDOT chains on PVA networks via boronic acid ester chemistry",
+        "response_property": "structural_integrity_in_solvents",
+        "direction": "up",
+        "material_family": "PEDOT-containing tough conductive hydrogels with TBA",
+        "mechanism_category": "empirical",
+        "scope_features": "Evaluated by immersing TCHs in DMSO for 48 h; control without TBA",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_TEG_SOLUBILIZES_EDOT_UNIFORM_NETWORK",
+        "driver": "TEG significantly enhancing solubility of EDOT and eliminating emulsified monomer droplets, leading to more extended PEDOT chains",
+        "response_property": "hydrogel_uniformity_and_stretchability",
+        "direction": "up",
+        "material_family": "PEDOT/PSS tough conductive hydrogels in TEG/H2O",
+        "mechanism_category": "empirical",
+        "scope_features": "TEG/H2O volume ratio 2/3; without TEG, emulsified EDOT droplets <30 µm led to large PEDOT particles in brittle dense hydrogels",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_FREEZING_FORMATION_PVA_CRYSTALLITES_TOUGHNESS",
+        "driver": "Freezing post-treatment at low temperature forming more PVA crystallites",
+        "response_property": "mechanical_properties_and_toughness",
+        "direction": "up",
+        "material_family": "PVA-based tough conductive hydrogels",
+        "mechanism_category": "empirical",
+        "scope_features": "Storage at −22 °C for 30 min then slow warming to room temperature",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_RIGID_NETWORK_BREAKAGE_CYCLIC_TOUGHENING",
+        "driver": "Breakage of rigid networks",
+        "response_property": "toughening_behavior_under_cyclic_extension",
+        "direction": "up",
+        "material_family": "multinetwork tough conductive hydrogels",
+        "mechanism_category": "empirical",
+        "scope_features": "Observed under cyclical extension to different strains",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

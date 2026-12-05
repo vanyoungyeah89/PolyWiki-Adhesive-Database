@@ -1,0 +1,929 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_starch_CS",
+        "name": "corn starch (CS)",
+        "material_type": "natural",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AM",
+        "name": "acrylamide (AM)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_CAN",
+        "name": "ceric ammonium nitrate (CAN)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_starch_g_PAM_borax",
+        "name": "borax cross-linked acrylamide-grafted starch hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_starch_CS",
+            "role": "grafting_substrate"
+          },
+          {
+            "ref": "MC_AM",
+            "role": "graft_monomer"
+          },
+          {
+            "ref": "MC_CAN",
+            "role": "initiator"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_hydrogel_synthesis",
+        "name": "graft copolymerization and borax cross-linking of starch hydrogel",
+        "process_stage": "synthesis",
+        "description": "Starch gelatinized in deionized water at 80 °C for 30 min under nitrogen; CAN solution added at 60 °C for 10 min to form radicals on starch; acrylamide and borax solutions added at 60 °C and reacted 2 h under nitrogen; product rinsed with distilled water and soaked in acetone.",
+        "inputs": [
+          {
+            "ref": "MC_starch_CS"
+          },
+          {
+            "ref": "MC_AM"
+          },
+          {
+            "ref": "MC_CAN"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_starch_g_PAM_borax"
+          }
+        ],
+        "temperature": "80 °C (gelatinization); 60 °C (initiation and grafting)",
+        "duration": "30 min; 10 min; 2 h",
+        "atmosphere": "nitrogen",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_hydrogel_purification",
+        "name": "rinsing and acetone soaking of hydrogel",
+        "process_stage": "post-treatment",
+        "description": "Final product rinsed with distilled water and soaked in acetone to remove unreacted borax and ungrafted monomers.",
+        "inputs": [
+          {
+            "ref": "MC_starch_g_PAM_borax"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_freeze_drying",
+        "name": "freeze-drying of hydrogel",
+        "process_stage": "processing",
+        "description": "Hydrogels freeze-dried prior to SEM examination.",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_drying_60C",
+        "name": "drying of hydrogels at 60 °C",
+        "process_stage": "post-treatment",
+        "description": "Synthesized hydrogels dried at 60 °C for initial weight and again after water immersion for gel fraction determination.",
+        "temperature": "60 °C",
+        "duration": "3 days water immersion",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "Fourier transform infrared spectroscopy",
+        "instrument": "vertex 70 Bruker spectrometer, ATR mode",
+        "parameters": {
+          "scans": "64",
+          "resolution": "4 cm-1",
+          "spectral_range": "4000–400 cm-1"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_1H_NMR",
+        "name": "1H NMR spectroscopy",
+        "technique": "proton nuclear magnetic resonance",
+        "instrument": "Bruker Ascend NMR600 spectrometer (600 MHz)",
+        "parameters": {
+          "frequency": "600 MHz",
+          "solvent_starch": "DMSO-d6",
+          "solvent_hydrogel": "D2O",
+          "preparation": "65 °C for 2 h"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XRD",
+        "name": "X-ray diffractometry",
+        "technique": "X-ray diffraction",
+        "instrument": "Bruker D8 Advanced apparatus",
+        "parameters": {
+          "scanning_range": "5–50° (2θ)",
+          "voltage": "40 kV",
+          "current": "40 mA",
+          "radiation": "Cu Kα (λ = 0.1542 nm)"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "scanning electron microscopy",
+        "technique": "scanning electron microscopy",
+        "instrument": "Philips XL30 field emission scanning electron microscope with EDAX EDS/EBSD detectors",
+        "parameters": {
+          "accelerating_voltage": "10 kV",
+          "coating": "gold"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TGA",
+        "name": "thermogravimetric analysis",
+        "technique": "thermogravimetric analysis",
+        "instrument": "TA Instruments (5500)",
+        "parameters": {
+          "atmosphere": "nitrogen (N2)",
+          "temperature_range": "30 to 650 °C",
+          "heating_rate": "10 °C per minute"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_rheology",
+        "name": "dynamic rheological analysis",
+        "technique": "dynamic rheology",
+        "instrument": "Anton Paar MCR302 Rheometer with 25 mm parallel plate geometry",
+        "parameters": {
+          "strain_sweep": "0.1 to 100% at ω = 10 rad/s",
+          "frequency_sweep": "0.1–100 rad/s at γ = 1%",
+          "time_sweep": "ω = 10 rad/s, γ = 1%, 0 to 600 s",
+          "continuous_step_strain": "γ = 1% (700 s) → 100% (700 s) → 1% (700 s) → 100% (700 s) → 1% (900 s) at ω = 10 rad/s",
+          "temperature_sweep": "20–95–20–95 °C at ω = 10 rad/s, γ = 1%, 5 °C/min",
+          "environment": "silicone oil applied to prevent moisture loss"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_pore_B2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_freeze_drying",
+        "protocol": "TP_SEM",
+        "property": "pore_diameter",
+        "value": 4.52,
+        "unit": "μm",
+        "uncertainty": "± 1.46",
+        "value_type": "numerical",
+        "specimen_note": "sample B2 (starch 5.000 g, CAN 0.700 g, borax 0.375 g, AM 15.000 g)",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_A1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 62.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A1",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_A1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 165.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A1",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_A2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 52.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A2",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_A2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 112.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A2",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_A3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 47.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A3",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_A3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 89.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A3",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_A4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 43.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A4",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_A4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 76.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample A4",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_B0",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 63.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B0",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_B0",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 173.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B0",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_B1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 64.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B1",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_B1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 181.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B1",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_B2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 65.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B2",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_B2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 191.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B2",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_B3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 66.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B3",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_B3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 197.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B3",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_B4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 65.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B4",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_B4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 186.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample B4",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_C1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 48.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C1",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_C1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 95.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C1",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_C2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 63.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C2",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_C2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 175.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C2",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_C3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 66.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C3",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_C3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 197.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C3",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AO_C4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "percentage_add_on",
+        "value": 66.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C4",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GR_C4",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_TGA",
+        "property": "grafting_ratio",
+        "value": 200.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen_note": "sample C4",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gmax_B2",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_maximum",
+        "value": 5072,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample B2, strain sweep at ω = 10 rad/s",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gmax_B0",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_maximum",
+        "value": 2816,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample B0, strain sweep at ω = 10 rad/s",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gmax_C3",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_maximum",
+        "value": 4596,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample C3, strain sweep at ω = 10 rad/s",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gmax_C1",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_maximum",
+        "value": 261,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample C1, strain sweep at ω = 10 rad/s",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gprime_B3_lowstrain",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_at_low_strain",
+        "value": 5500,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample B3, continuous step strain at γ = 1%",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gdoubleprime_B3_lowstrain",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "loss_modulus_at_low_strain",
+        "value": 650,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample B3, continuous step strain at γ = 1%",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gprime_B3_highstrain",
+        "material": "MC_starch_g_PAM_borax",
+        "process": "PC_hydrogel_synthesis",
+        "protocol": "TP_rheology",
+        "property": "storage_modulus_at_high_strain",
+        "value": 1000,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "specimen_note": "sample B3, continuous step strain at γ = 100%",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_borate_ester_hydrogen_bond_self_healing",
+        "driver": "presence of hydrogen bonds and reversible borate ester bonds within the hydrogel network",
+        "response_property": "self-healing capability (mechanical/structural recovery after damage)",
+        "direction": "increase",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "hydrogels containing borax (B1–B4); the borax-free B0 hydrogel, relying solely on hydrogen bonds, only partially restored its mechanical properties",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_Gprime_B3_lowstrain",
+          "PR_Gdoubleprime_B3_lowstrain",
+          "PR_Gprime_B3_highstrain"
+        ],
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_borax_reinforcement_storage_modulus",
+        "driver": "borax cross-linking (borate ions forming dynamic ester bonds with starch hydroxyl groups, raising cross-link density)",
+        "response_property": "storage modulus (G′max)",
+        "direction": "increase",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "moderate borax levels increase cross-link density and reduce acrylamide homopolymerization; beyond a certain borax concentration free radicals are trapped in cages and strength decreases (non-monotonic)",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_Gmax_B2",
+          "PR_Gmax_B0"
+        ],
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_borax_cage_trapping_grafting",
+        "driver": "borate ions rapidly forming borate ester bonds with starch hydroxyls, producing a high-viscosity starch-borax complex that traps free radicals in cages and restricts acrylamide access to radicals",
+        "response_property": "grafting (percentage add-on and grafting ratio)",
+        "direction": "non-monotonic",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "applies at elevated borax concentrations beyond a certain point; at moderate borax levels homopolymerization of acrylamide decreases and AO/GR increase",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_CAN_initiator_graft_polymerization",
+        "driver": "increasing ceric ammonium nitrate (CAN) concentration producing more free radicals on the starch chains",
+        "response_property": "graft polymerization (percentage add-on, grafting ratio and storage modulus)",
+        "direction": "increase",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "at low CAN concentration too few free radicals limit grafting so an efficient three-dimensional network cannot form; further increases in CAN raise cross-link density",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_Gmax_C3",
+          "PR_Gmax_C1"
+        ],
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_starch_hydroxyl_borate_thermoresponsiveness",
+        "driver": "hydrogen bonding and reversible, exothermic interactions between starch hydroxyl groups and borate ions (dissociation of hydrogen and borate ester bonds on heating)",
+        "response_property": "thermal responsiveness (temperature-dependent storage modulus and variable-temperature FTIR O–H and carbonyl bands)",
+        "direction": "decrease",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "observed over heating–cooling–heating cycle 20–95 °C; borate ester bonds are pH-sensitive and lower pH converts B(OH)4− to weaker B(OH)3 cross-linker",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_starch_hydrophilicity_pore_size",
+        "driver": "increased starch content and strong hydrophilicity of starch molecules restricting free water movement, reducing ice crystal formation during freeze-drying",
+        "response_property": "pore diameter",
+        "direction": "decrease",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "for starch-to-monomer ratio variation (samples A1–A4); increased borax restricts acrylamide access to radicals while predominant starch limits free water mobility, also reducing pore diameter",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_crosslink_density_pore_preservation",
+        "driver": "higher degree of cross-linking producing a robust network capable of preserving pore structure during ice crystal formation and sublimation",
+        "response_property": "pore diameter / pore structure preservation",
+        "direction": "increase",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "explains the larger pore diameter of B3 relative to other B samples; a further increase in cross-link density decreases pore diameter",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_borax_crosslink_density_swelling",
+        "driver": "higher borax levels raising cross-link density and reducing spacing between polymer chains",
+        "response_property": "swelling ratio",
+        "direction": "decrease",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "as borax concentration increases; limited network expansion ability reduces swelling ratio",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_borax_ester_bond_amylose_retrogradation",
+        "driver": "bonding reaction between starch hydroxyl groups and borax decreasing hydrogen bonding",
+        "response_property": "starch crystallinity (A-type crystalline to amorphous transition)",
+        "direction": "decrease",
+        "material_family": "borax cross-linked acrylamide-grafted starch hydrogels",
+        "scope_features": "hinders retrogradation of amylose and/or amylopectin; inferred from absence of crystalline peaks in XRD patterns of all hydrogels",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

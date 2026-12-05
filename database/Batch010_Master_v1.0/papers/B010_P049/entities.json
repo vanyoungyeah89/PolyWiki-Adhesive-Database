@@ -1,0 +1,1071 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_GRADIENT_PV4D4_PPFA",
+        "name": "gradient polymer coating pV4D4–p(V4D4-co-PFDA)–pPFDA",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_PV4D4_NETWORK",
+            "role": "bottom homopolymer section"
+          },
+          {
+            "ref": "MC_PV4D4_CO_PFDA",
+            "role": "middle copolymer bridge section"
+          },
+          {
+            "ref": "MC_PPFA",
+            "role": "top homopolymer section"
+          }
+        ],
+        "description": "Vertical gradient polymer deposited by iCVD with a bottom pV4D4 section, a middle p(V4D4-co-PFDA) copolymer section, and a top pPFDA section; no sharp interfaces between sections. Variants Grad100, Grad200 and Grad300 differ in top pPFDA thickness.",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PV4D4_NETWORK",
+        "name": "poly(1,3,5,7-tetravinyl-1,3,5,7-tetramethylcyclotetrasiloxane) (pV4D4) network",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "SM_V4D4",
+            "role": "monomer"
+          }
+        ],
+        "description": "Highly cross-linked network formed from V4D4 due to its four vinyl groups; constitutes the bottom section in direct contact with the substrate.",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PV4D4_CO_PFDA",
+        "name": "poly(V4D4-co-PFDA) gradient copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "SM_V4D4",
+            "role": "comonomer"
+          },
+          {
+            "ref": "SM_PFDA",
+            "role": "comonomer"
+          }
+        ],
+        "description": "Middle section formed when PFDA is gradually introduced, starting V4D4-rich and ending PFDA-rich; acts as a bridge between the two homopolymer sections.",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PPFA",
+        "name": "poly(1H,1H,2H,2H-perfluorodecyl acrylate) (pPFDA)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "SM_PFDA",
+            "role": "monomer"
+          }
+        ],
+        "description": "Fluorinated homopolymer forming the top section of the gradient polymer and also deposited as a reference homopolymer coating.",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM_V4D4",
+        "name": "2,4,6,8-tetraethenyl-2,4,6,8-tetramethylcyclotetrasiloxane (V4D4)",
+        "material_type": "small_molecule",
+        "description": "Vinyl-functional cyclotetrasiloxane monomer, purchased from Sigma-Aldrich and used without further purification.",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM_PFDA",
+        "name": "1H,1H,2H,2H-perfluorodecyl acrylate (PFDA)",
+        "material_type": "small_molecule",
+        "description": "Fluorinated acrylate monomer, purchased from Sigma-Aldrich and used without further purification.",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM_TBPO",
+        "name": "di-tert-butyl peroxide (TBPO)",
+        "material_type": "small_molecule",
+        "description": "Free-radical initiator for iCVD, purchased from Sigma-Aldrich and used without further purification.",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_ICVD_GRADIENT_DEPOSITION",
+        "name": "one-step iCVD gradient polymer deposition",
+        "process_stage": "synthesis",
+        "description": "Initiated chemical vapor deposition in a custom-made continuous-flow reactor. TBPO initiator and V4D4 introduced first to grow the bottom pV4D4 section to 50 nm; PFDA then gradually introduced to build a 150 nm p(V4D4-co-PFDA) copolymer section; V4D4 flow gradually stopped and pPFDA top section grown to 100, 200 or 300 nm (Grad100/Grad200/Grad300). Filament temperature ~200 °C, substrate temperature 40 °C, reactor pressure 500 mTorr. Monomers heated to 80 °C (V4D4) and 95 °C (PFDA).",
+        "inputs": [
+          {
+            "ref": "SM_TBPO",
+            "role": "initiator",
+            "amount": 1.0,
+            "unit": "sccm",
+            "basis": "flow rate ± 0.1"
+          },
+          {
+            "ref": "SM_V4D4",
+            "role": "monomer",
+            "amount": 0.2,
+            "unit": "sccm",
+            "basis": "flow rate ± 0.05"
+          },
+          {
+            "ref": "SM_PFDA",
+            "role": "monomer",
+            "amount": 0.2,
+            "unit": "sccm",
+            "basis": "flow rate ± 0.05"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_GRADIENT_PV4D4_PPFA",
+            "role": "gradient polymer coating"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pressure",
+            "value": "500",
+            "unit": "mTorr"
+          },
+          {
+            "name": "filament_temperature",
+            "value": "~200",
+            "unit": "°C"
+          },
+          {
+            "name": "substrate_temperature",
+            "value": "40",
+            "unit": "°C"
+          },
+          {
+            "name": "V4D4_monomer_heating",
+            "value": "up to 80",
+            "unit": "°C"
+          },
+          {
+            "name": "PFDA_monomer_heating",
+            "value": "up to 95",
+            "unit": "°C"
+          },
+          {
+            "name": "bottom_pV4D4_thickness",
+            "value": "50",
+            "unit": "nm"
+          },
+          {
+            "name": "copolymer_section_thickness",
+            "value": "150",
+            "unit": "nm"
+          },
+          {
+            "name": "top_pPFDA_thickness",
+            "value": "100, 200, 300",
+            "unit": "nm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ICVD_PPFDA_HOMOPOLYMER",
+        "name": "iCVD pPFDA homopolymer deposition",
+        "process_stage": "synthesis",
+        "description": "Reference pPFDA homopolymer coating deposited by iCVD on silicon substrate (100 nm) for comparison.",
+        "products": [
+          {
+            "ref": "MC_PPFA",
+            "role": "homopolymer coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_ELLIPSOMETRY",
+        "name": "ellipsometry thickness measurement",
+        "technique": "spectroscopic ellipsometry",
+        "instrument": "M-2000 V ellipsometer, J.A. Woollam Co.",
+        "description": "Coating thickness determined via ellipsometry.",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CONTACT_ANGLE",
+        "name": "static/advancing/receding water contact angle and roll-off",
+        "technique": "optical tensiometry",
+        "instrument": "Biolin Scientific Optical Tensiometer Theta Flow",
+        "description": "Static, advancing and receding water contact angles measured with 10 µL deionized water at advancing–receding rates of 0.4 µL/s; roll-off angle measured with 10, 15 and 20 µL drops.",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR",
+        "name": "FTIR spectroscopy under vacuum",
+        "technique": "FTIR",
+        "instrument": "Bruker IFS 66 V spectrometer",
+        "description": "Fourier transform infrared analysis performed under vacuum.",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_AFM",
+        "name": "tapping-mode AFM",
+        "technique": "atomic force microscopy",
+        "instrument": "Nanosurf Easyscan 2 AFM, PPP-NCLR-20 probe",
+        "description": "AFM analysis in tapping mode.",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CROSSHATCH_ASTM_D3359",
+        "name": "cross-hatch adhesion test ASTM D3359 method B",
+        "technique": "cross-hatch tape adhesion test",
+        "standard": "ASTM D3359 method B",
+        "description": "11 patterned cuts along the sample and 11 perpendicular cuts to form a squared mesh; ASTM pressure-sensitive tape applied and removed; adhesion evaluated against standardized images and descriptions.",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XPS",
+        "name": "XPS atomic composition analysis",
+        "technique": "X-ray photoelectron spectroscopy",
+        "instrument": "non-monochromatic Mg Kα radiation (1253 eV), Casa XPS software",
+        "description": "Survey scans pass energy 50 eV, high-resolution scans 20 eV, takeoff angle 55°.",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_GIXD",
+        "name": "grazing-incidence X-ray diffraction",
+        "technique": "GIXD",
+        "instrument": "Elettra XRD1 beamline, Pilatus 2M detector, GIDVis software",
+        "description": "Primary X-ray beam wavelength 1.4 Å; Pilatus 2M detector at 200 mm from sample; data transformed into reciprocal space using GIDVis.",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FROST_NUCLEATION",
+        "name": "frost nucleation microscopy",
+        "technique": "optical microscopy on cooling stage",
+        "instrument": "Linkam horizontal heatcell stage M-2000 coupled with Leica Wild M3B microscope",
+        "description": "Substrates cooled from room temperature to −20 °C at RH ~50%, held until observable area fully covered with frost, then heated; process recorded and analyzed with ImageJ.",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DROP_FREEZING_DELAY",
+        "name": "drop freezing delay with IR thermography",
+        "technique": "infrared thermography",
+        "instrument": "Optris PI160 infrared camera, Linkam stage",
+        "description": "10 µL deionized water drops cooled from room temperature to −20, −25 and −30 °C and held until freezing; recalescence detected by IR camera; repeated at RH <10%, ~50% and >70%; cooling rate varied 10–50 °C/min.",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FREEZING_POINT_XRD",
+        "name": "in situ XRD freezing point determination",
+        "technique": "in situ X-ray diffraction",
+        "instrument": "Anton Paar XRDynamic 500 with TTK 600 low-temperature chamber, Cu anode, Pixos 2000 detector",
+        "description": "Cooling rate 1 °C/min from 10 to −25 °C in air and under N2 atmosphere, with Kα1,2 monochromator in Bragg–Brentano geometry.",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ICE_ADHESION",
+        "name": "custom ice adhesion force measurement",
+        "technique": "push-off ice adhesion test",
+        "instrument": "custom-built setup with force gauge and high-speed camera PHOTRON NOVA FASTCAM S6",
+        "description": "Cylindrical molds (inner diameters 8, 10, 12, 14 mm) filled with distilled water, frozen at −15 °C; metallic rod pushed mold at 0.01 mm/s; chamber with nitrogen supply at Tamb = 20 °C, RH < 3%.",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_RMS_PPFA_TOPSECTION",
+        "material": "MC_PPFA",
+        "process": "PC_ICVD_PPFDA_HOMOPOLYMER",
+        "protocol": "TP_AFM",
+        "property": "surface RMS roughness",
+        "value": 8,
+        "unit": "nm",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_RMS_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_AFM",
+        "property": "surface RMS roughness",
+        "value": 20,
+        "unit": "nm",
+        "uncertainty": "± 4",
+        "value_type": "numerical",
+        "notes": "Grad100 top pPFDA section 100 nm",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_RMS_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_AFM",
+        "property": "surface RMS roughness",
+        "value": 43,
+        "unit": "nm",
+        "uncertainty": "± 6",
+        "value_type": "numerical",
+        "notes": "Grad200 top pPFDA section 200 nm",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_RMS_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_AFM",
+        "property": "surface RMS roughness",
+        "value": 53,
+        "unit": "nm",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "notes": "Grad300 top pPFDA section 300 nm",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CAH_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_CONTACT_ANGLE",
+        "property": "contact angle hysteresis",
+        "value": 45,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CAH_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_CONTACT_ANGLE",
+        "property": "contact angle hysteresis",
+        "value": 83,
+        "unit": "°",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CAH_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_CONTACT_ANGLE",
+        "property": "contact angle hysteresis",
+        "value": 82,
+        "unit": "°",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_ORIENT_PPFA_OUTOFP",
+        "material": "MC_PPFA",
+        "process": "PC_ICVD_PPFDA_HOMOPOLYMER",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (out-of-plane)",
+        "value": 84,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD100_RANDOM",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (random)",
+        "value": 41,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD100_INPLANE",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (in-plane)",
+        "value": 46,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD100_OUTOFP",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (out-of-plane)",
+        "value": 13,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD200_RANDOM",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (random)",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD200_INPLANE",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (in-plane)",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD200_OUTOFP",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (out-of-plane)",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD300_RANDOM",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (random)",
+        "value": 93,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD300_INPLANE",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (in-plane)",
+        "value": 6,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_CRYST_GRAD300_OUTOFP",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_GIXD",
+        "property": "crystallite orientation fraction (out-of-plane)",
+        "value": 1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ICE_ADH_FORCE_PPFA",
+        "material": "MC_PPFA",
+        "process": "PC_ICVD_PPFDA_HOMOPOLYMER",
+        "protocol": "TP_ICE_ADHESION",
+        "property": "ice adhesion force",
+        "value": 10,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ICE_ADH_FORCE_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_ICE_ADHESION",
+        "property": "ice adhesion force",
+        "value": 6,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ICE_ARF_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_ICE_ADHESION",
+        "property": "ice adhesion reduction factor vs silicon",
+        "value": 20,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "notes": "Lower bound 'at least 20 times'",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FREEZEPT_SI",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FREEZING_POINT_XRD",
+        "property": "water freezing point on silicon reference",
+        "value": -9,
+        "unit": "°C",
+        "value_type": "numerical",
+        "notes": "Silicon blank reference value reported alongside gradient polymers",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FREEZEPT_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FREEZING_POINT_XRD",
+        "property": "water freezing point",
+        "value": -22,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FREEZEPT_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FREEZING_POINT_XRD",
+        "property": "water freezing point",
+        "value": -24,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FREEZEPT_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FREEZING_POINT_XRD",
+        "property": "water freezing point",
+        "value": -23,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TMIN_SI",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "lowest average surface temperature at −20 °C set point",
+        "value": -18,
+        "unit": "°C",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "notes": "Silicon reference measured with infrared camera",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TMIN_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "lowest average surface temperature at −20 °C set point",
+        "value": -15,
+        "unit": "°C",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TMIN_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "lowest average surface temperature at −20 °C set point",
+        "value": -12,
+        "unit": "°C",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TMIN_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "lowest average surface temperature at −20 °C set point",
+        "value": -8,
+        "unit": "°C",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER10S_SI",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost area coverage after 10 s",
+        "value": 95,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "Silicon reference",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER10S_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost area coverage after 10 s",
+        "value": 3.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER10S_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost area coverage after 10 s",
+        "value": 3.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER10S_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost area coverage after 10 s",
+        "value": 1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER50_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "time for 50% frost area coverage",
+        "value": 115,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER50_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "time for 50% frost area coverage",
+        "value": 120,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTCOVER50_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "time for 50% frost area coverage",
+        "value": 280,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTRATE_SI",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost propagation rate",
+        "value": 0.28,
+        "unit": "mm2/s",
+        "value_type": "numerical",
+        "notes": "Silicon reference",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTRATE_GRAD100",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost formation rate",
+        "value": 0.015,
+        "unit": "mm2/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTRATE_GRAD200",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost formation rate",
+        "value": 0.011,
+        "unit": "mm2/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FROSTRATE_GRAD300",
+        "material": "MC_GRADIENT_PV4D4_PPFA",
+        "process": "PC_ICVD_GRADIENT_DEPOSITION",
+        "protocol": "TP_FROST_NUCLEATION",
+        "property": "frost formation rate",
+        "value": 0.006,
+        "unit": "mm2/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_SURFACE_ENERGY_DISCONTINUITY_ICEPHOBICITY",
+        "name": "Surface energy discontinuity from random fluorinated-group orientation drives icephobicity",
+        "driver": "surface energy discontinuity at the surface plane resulting from random orientation of the fluorinated groups of PFDA (regions with carbon backbone exposed coexisting with regions with fluorinated groups exposed on the same plane)",
+        "response_property": "ice adhesion (icephobicity)",
+        "direction": "decrease",
+        "material_family": "gradient fluorinated/siloxane iCVD copolymer coatings (pV4D4–p(V4D4-co-PFDA)–pPFDA)",
+        "scope_features": "Established for gradient polymers with random crystallite orientation; proposed as primary factor over chemistry, topography, wettability and thermal conductivity; atomistic origin stated as still undetermined and requiring MD simulation.",
+        "mechanism_category": "empirical_hypothesis",
+        "description": "Authors hypothesize that the surface energy discontinuity, resulting from crystallographic orientation variations induced by top section thickness, is the primary factor responsible for the icephobic properties; altered electrostatic interactions between coating and water reduce ice adhesion.",
+        "support_list": [
+          "PR_ICE_ADH_FORCE_GRAD300",
+          "PR_ICE_ADH_FORCE_PPFA",
+          "PR_CRYST_GRAD300_RANDOM",
+          "PR_CRYST_ORIENT_PPFA_OUTOFP"
+        ],
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_CRYSTAL_ORIENTATION_ICE_ADHESION",
+        "name": "Random crystal orientation lowers ice adhesion independent of wettability",
+        "driver": "random crystal (crystallite) orientation of the pPFDA top section",
+        "response_property": "ice adhesion force",
+        "direction": "decrease",
+        "material_family": "pPFDA-containing gradient polymer coatings",
+        "scope_features": "Comparison of pPFDA and Grad300 at equal total thickness with no surface chemical differences; authors state the difference cannot be described in terms of hydrophobicity and that crystal random orientation appears responsible.",
+        "mechanism_category": "empirical_observation",
+        "description": "Authors attribute the lower ice adhesion of Grad300 versus pPFDA (same total thickness, no chemical difference) to the difference in crystal orientation, with random orientation giving the lowest ice adhesion.",
+        "support_list": [
+          "PR_ICE_ADH_FORCE_GRAD300",
+          "PR_ICE_ADH_FORCE_PPFA",
+          "PR_CRYST_GRAD300_RANDOM",
+          "PR_CRYST_ORIENT_PPFA_OUTOFP"
+        ],
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_DRY_ZONES_PINNING_FROST_DELAY",
+        "name": "Strong pinning and dry zones delay condensation frosting propagation",
+        "driver": "limited droplet mobility from strong pinning on the low-energy surface, producing stable dry zones around droplets",
+        "response_property": "condensation frost propagation rate / frost coverage",
+        "direction": "decrease",
+        "material_family": "gradient fluorinated polymer coatings",
+        "scope_features": "Heterogeneous nucleation governs frosting on gradient surfaces; no interdrop ice propagation or chain-reaction front observed; larger stable dry zones raise the propagation thermodynamic barrier.",
+        "mechanism_category": "empirical_observation",
+        "description": "Authors report that reduced contact area with the substrate and restricted droplet mobility (strong pinning, low-energy surface) create larger stable dry zones, increasing the thermodynamic barrier to propagation and delaying condensation frosting.",
+        "support_list": [
+          "PR_FROSTRATE_GRAD100",
+          "PR_FROSTRATE_GRAD200",
+          "PR_FROSTRATE_GRAD300",
+          "PR_FROSTCOVER50_GRAD300"
+        ],
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_DENDRITE_DESUBLIMATION_VAPOR_HARVESTING",
+        "name": "Out-of-plane dendrite growth by direct desublimation of water vapor",
+        "driver": "direct desublimation of surrounding water vapor onto dendrite tips (lower vapor pressure of ice and higher vapor content at the top)",
+        "response_property": "frost dendrite growth",
+        "direction": "increase",
+        "material_family": "gradient fluorinated polymer coatings",
+        "scope_features": "Dendrite growth faster than lateral propagation; frost formation at droplet level lags; observed on gradient polymer surfaces during condensation frosting.",
+        "mechanism_category": "empirical_observation",
+        "description": "Authors state that instant out-of-plane dendrite growth from droplet tips occurred faster than lateral propagation as a result of direct desublimation of water vapor from surroundings to the dendrites, with dendrites acting as water vapor harvesting points.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_THERMAL_INSULATION_FREEZING_DEPRESSION",
+        "name": "Thermal insulation of gradient coatings stabilizes liquid water at lower temperatures",
+        "driver": "thermal insulating behavior of the gradient polymer coatings (surface temperature offset from set point)",
+        "response_property": "water freezing point / ice nucleation delay",
+        "direction": "decrease (freezing point); delay (nucleation)",
+        "material_family": "gradient fluorinated polymer coatings",
+        "scope_features": "Attributed as partly contributing to stability of liquid water at low temperature and consequently to ice nucleation delay in condensed water; based on infrared-measured surface temperature offset.",
+        "mechanism_category": "empirical_hypothesis",
+        "description": "Authors suggest the coatings thermally insulate the surface, allowing liquid water to remain stable at colder temperatures and thereby delaying ice nucleation.",
+        "support_list": [
+          "PR_FREEZEPT_GRAD100",
+          "PR_FREEZEPT_GRAD200",
+          "PR_FREEZEPT_GRAD300",
+          "PR_TMIN_GRAD300",
+          "PR_TMIN_SI"
+        ],
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

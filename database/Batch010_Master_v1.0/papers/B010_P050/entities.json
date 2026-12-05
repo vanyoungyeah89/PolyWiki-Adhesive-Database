@@ -1,0 +1,716 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PDMS_SUBSTRATE",
+        "name": "polydimethyl/vinylmethyl siloxane (VMQ, PDMS) catheter substrate",
+        "material_type": "polymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AgPLigNP",
+        "name": "silver-phenolated lignin nanoparticles (AgPLigNPs)",
+        "material_type": "composite",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_CBMA_MONOMER",
+        "name": "carboxybetaine methacrylate (CBMA) monomer",
+        "material_type": "monomer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AMINATED_PDMS",
+        "name": "APTES-aminated PDMS surface",
+        "material_type": "surface_modified_polymer",
+        "components": [
+          {
+            "ref": "MC_PDMS_SUBSTRATE",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AgPLigNP_grafted_PDMS",
+        "name": "AgPLigNP-grafted aminated PDMS",
+        "material_type": "grafted_polymer_composite",
+        "components": [
+          {
+            "ref": "MC_AMINATED_PDMS",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_AgPLigNP",
+            "role": "grafted_nanoparticles"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AgPLigNP_pCBMA_COATING",
+        "name": "AgPLigNPs_pCBMA hybrid coating on PDMS",
+        "material_type": "grafted_polymer_composite",
+        "components": [
+          {
+            "ref": "MC_AgPLigNP",
+            "role": "antimicrobial_nanoparticles"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_CBMA_SYNTHESIS",
+        "name": "CBMA monomer synthesis from DAEM and β-propiolactone",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "dissolve DAEM in 2-butanone to 50% (v/v) and cool to 5 °C",
+            "temperature": "5 °C"
+          },
+          {
+            "operation": "gradually add β-propiolactone solution (0.25 g/mL in 2-butanone) at 6:1 ratio over 3 h at 5 °C in ice bath",
+            "duration": "3 h",
+            "temperature": "5 °C"
+          },
+          {
+            "operation": "keep solution for 12 h at 5 °C to complete synthesis",
+            "duration": "12 h",
+            "temperature": "5 °C"
+          },
+          {
+            "operation": "clean with diethyl ether and dry 24 h at 25 °C",
+            "duration": "24 h",
+            "temperature": "25 °C"
+          }
+        ],
+        "inputs": [],
+        "products": [
+          "MC_CBMA_MONOMER"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_AgPLigNP_SYNTHESIS",
+        "name": "Synthesis of silver-phenolated lignin nanoparticles",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "mix aqueous phenolated lignin (10 mg/mL, pH 8) with 4 mg/mL AgNO3 at 3:2 lignin/silver volume ratio and ultrasonicate 2 h at 60 °C",
+            "duration": "2 h",
+            "temperature": "60 °C"
+          },
+          {
+            "operation": "centrifuge at 20,000g for 20 min",
+            "duration": "20 min"
+          },
+          {
+            "operation": "resuspend in water and centrifuge at 500g for 10 min to remove unreacted lignin",
+            "duration": "10 min"
+          },
+          {
+            "operation": "disperse NPs by low-intensity ultrasound"
+          }
+        ],
+        "inputs": [],
+        "products": [
+          "MC_AgPLigNP"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PDMS_AMINATION",
+        "name": "O2 plasma activation and APTES amination of PDMS",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "wash PDMS pieces in 0.1% (w/v) SDS solution, water, and ethanol"
+          },
+          {
+            "operation": "O2 plasma treatment at 13.56 MHz, 100 W for 10 min",
+            "duration": "10 min"
+          },
+          {
+            "operation": "immerse in 5% (v/v) APTES in ethanol at room temperature for 24 h, then wash with ethanol",
+            "duration": "24 h"
+          }
+        ],
+        "inputs": [
+          "MC_PDMS_SUBSTRATE"
+        ],
+        "products": [
+          "MC_AMINATED_PDMS"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ENZYMATIC_GRAFTING",
+        "name": "Laccase-mediated enzymatic grafting of AgPLigNPs onto aminated PDMS",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "incubate APTES-treated PDMS in acetate buffer (pH 5, 0.05 M) with 1.5 mg/mL acetosyringone, 13.12 U/mL laccase, and 30% (v/v) AgPLig-NPs, 50 °C, 1.5 h, 350 rpm",
+            "duration": "1.5 h",
+            "temperature": "50 °C",
+            "agitation": "350 rpm"
+          }
+        ],
+        "inputs": [
+          "MC_AMINATED_PDMS",
+          "MC_AgPLigNP"
+        ],
+        "products": [
+          "MC_AgPLigNP_grafted_PDMS"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "name": "Laccase-initiated in situ radical polymerization of CBMA on grafted PDMS",
+        "process_stage": "synthesis",
+        "operations": [
+          {
+            "operation": "add carboxybetaine monomers (1 M) and incubate at 50 °C for 22.5 h at 350 rpm",
+            "duration": "22.5 h",
+            "temperature": "50 °C",
+            "agitation": "350 rpm"
+          },
+          {
+            "operation": "wash samples with water to eliminate unbound reagents"
+          }
+        ],
+        "inputs": [
+          "MC_AgPLigNP_grafted_PDMS",
+          "MC_CBMA_MONOMER"
+        ],
+        "products": [
+          "MC_AgPLigNP_pCBMA_COATING"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_URINE_INCUBATION_STABILITY",
+        "name": "Coating durability incubation in artificial urine",
+        "process_stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "incubate samples in artificial urine (pH 6.8, UNE EN1616) at 37 °C with mild agitation (100 rpm) for one week",
+            "duration": "1 week",
+            "temperature": "37 °C",
+            "agitation": "100 rpm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_ATR_FTIR",
+        "name": "ATR-FTIR spectroscopy of silicone samples",
+        "technique": "attenuated total reflectance-Fourier transformed infrared spectroscopy (ATR-FTIR)",
+        "instrument": "PerkinElmer Spectrum 100 FTIR spectrometer",
+        "parameters": "4 cm-1 resolution",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XPS",
+        "name": "X-ray photoelectron spectroscopy of coatings",
+        "technique": "X-ray photoelectron spectroscopy (XPS)",
+        "instrument": "XR50 source and Phoibos 150 MCD-9 detector",
+        "parameters": "pass energy 25 eV, pressure < 6 × 10-9 mbar, C 1s reference at 285 eV",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM_EDX",
+        "name": "Scanning electron microscopy with EDX of sample surfaces",
+        "technique": "scanning electron microscopy (SEM) with energy dispersive X-ray (EDX)",
+        "instrument": "field-emission scanning electron microscope (Merlin Zeiss)",
+        "parameters": "1 kV",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_AFM",
+        "name": "Atomic force microscopy surface morphology",
+        "technique": "atomic force microscopy (AFM) in tapping mode",
+        "instrument": "Dimension 3100 instrument (Veeco)",
+        "parameters": "tapping mode; data analyzed with Nanotec WSxM",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_WCA",
+        "name": "Water contact angle by sessile drop method",
+        "technique": "sessile drop water contact angle (WCA)",
+        "instrument": "DSA 25 (Krüss)",
+        "parameters": "Krüss Advanced v1.13.0.21301 software; tangential method",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ICP_MS_SILVER_RELEASE",
+        "name": "Silver content and release by ICP-MS",
+        "technique": "inductively coupled plasma mass spectrometry (ICP-MS)",
+        "instrument": "Agilent Model 7800 ICP-MS",
+        "parameters": "1 × 1 cm PDMS samples immersed in 2 mL artificial urine (pH 6.8, UNE EN1616), 37 °C, 100 rpm, medium exchanged every 24 h; 1 mL 2% HNO3 added prior to analysis",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_PROTEIN_ADSORPTION",
+        "name": "FITC-BSA protein adsorption test",
+        "technique": "fluorescence microscopy of FITC-labeled BSA adsorption",
+        "instrument": "NIKON/Eclipse Ti–S fluorescence microscope",
+        "parameters": "immerse samples in 1 mg/mL FITC-BSA in water for 30 min, rinse, dry with nitrogen",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ASTM_E2149_ANTIMICROBIAL",
+        "name": "Antimicrobial activity test following ASTM-E2149-01",
+        "technique": "ASTM-E2149-01 antimicrobial assay with colony counting",
+        "parameters": "single S. aureus and P. aeruginosa colonies grown in MHB at 230 rpm, 37 °C overnight; diluted in PBS to OD600 = 0.28; thousand-fold dilution; 1.5 mL bacterial suspension per sample; 24 h incubation; plating on cetrimide and Baird-Parker agar",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ANTIBIOFILM_STATIC",
+        "name": "Static antibiofilm viability assay",
+        "technique": "static biofilm viability assay with Live/Dead BacLight kit and colony counting",
+        "instrument": "fluorescence microscope; Live/Dead BacLight kit (L7012)",
+        "parameters": "bacteria grown in TSB 24 h at 37 °C; inoculate 1 mL (0.01 OD in TSB) in 24-well plate, 24 h at 37 °C; wash 3× PBS; vortex 2 min, sonicate 20 min; Live/Dead micrographs at 480ex/500em (Syto 9) and 490ex/635em (propidium iodide)",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_HYDRODYNAMIC_BLADDER_MODEL",
+        "name": "Hydrodynamic in vitro catheterized bladder biofilm model",
+        "technique": "dynamic in vitro bladder model with colony counting",
+        "parameters": "Foley catheters fixed by balloon inflation with 5 mL PBS; bladder filled with sterile artificial urine plus 1 mg/mL P. aeruginosa and S. aureus in TSB (OD600 = 0.01); 1 week at 37 °C, perfusion 1 mL/min; bacterial viability by colony counting",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CYTOTOXICITY_ALAMARBLUE",
+        "name": "Cytotoxicity evaluation with human foreskin fibroblasts",
+        "technique": "AlamarBlue viability assay and Live/Dead assay on BJ-5ta fibroblasts",
+        "instrument": "alamarBlue cell viability reagent (Invitrogen)",
+        "parameters": "BJ-5ta (ATCC-CRL4001) seeded at 1.2 × 105 cells/well on tissue culture polystyrene; silicone samples cut into 1 cm round pieces placed in contact with cells",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_IN_VIVO_RABBIT",
+        "name": "In vivo 7-day rabbit catheterization study",
+        "technique": "in vivo catheterization in New Zealand rabbits with hematology, urinalysis, microbiology and histology",
+        "parameters": "New Zealand male rabbits 4–5 months (3–4 kg), 2 weeks quarantine; pristine (control, n = 3) and treated (n = 3) French size 8 catheters for 7 days under general anesthesia; tissues fixed in 10% formalin, paraffin embedded, 3–5 μm sections stained H/E, examined with Leica DM 5000B",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ZETASIZER",
+        "name": "Surface charge measurement of nanoparticles",
+        "technique": "dynamic light scattering zeta potential measurement",
+        "instrument": "Zetasizer Nano Z (Malvern Instruments Inc.)",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TEM_EDX_NPS",
+        "name": "Transmission electron microscopy with EDX of AgPLigNPs",
+        "technique": "transmission electron microscopy (TEM) with energy dispersive X-ray (EDX) spectroscopy",
+        "instrument": "JEOL JEM-2100 LaB6 at 200 kV",
+        "parameters": "200 kV; size distribution extracted with ImageJ",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_AGPLIGNP_TEM_SIZE",
+        "material": "MC_AgPLigNP",
+        "process": "PC_AgPLigNP_SYNTHESIS",
+        "protocol": "TP_TEM_EDX_NPS",
+        "property": "particle_size",
+        "value": 13,
+        "uncertainty": "± 3",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AGPLIGNP_ZETA_POTENTIAL",
+        "material": "MC_AgPLigNP",
+        "process": "PC_AgPLigNP_SYNTHESIS",
+        "protocol": "TP_ZETASIZER",
+        "property": "zeta_potential",
+        "value": -35,
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AGPLIGNP_PHENOLIC_CONTENT",
+        "material": "MC_AgPLigNP",
+        "process": "PC_AgPLigNP_SYNTHESIS",
+        "property": "phenolic_content",
+        "value": 162,
+        "uncertainty": "± 6",
+        "unit": "mg GA equivalents per g of NP sample",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AGPLIG_SILVER_LOADING",
+        "material": "MC_AgPLigNP_grafted_PDMS",
+        "process": "PC_ENZYMATIC_GRAFTING",
+        "protocol": "TP_ICP_MS_SILVER_RELEASE",
+        "property": "silver_loading",
+        "value": 34,
+        "unit": "μg",
+        "value_type": "numerical",
+        "notes": "measured on 1 × 1 cm samples",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_SILVER_LOADING",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "protocol": "TP_ICP_MS_SILVER_RELEASE",
+        "property": "silver_loading",
+        "value": 46,
+        "unit": "μg",
+        "value_type": "numerical",
+        "notes": "measured on 1 × 1 cm samples",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_RESIDUAL_SILVER",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_URINE_INCUBATION_STABILITY",
+        "protocol": "TP_ICP_MS_SILVER_RELEASE",
+        "property": "residual_silver_loading",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "after a week-long incubation",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AGPLIG_LOG_REDUCTION",
+        "material": "MC_AgPLigNP_grafted_PDMS",
+        "process": "PC_ENZYMATIC_GRAFTING",
+        "protocol": "TP_ASTM_E2149_ANTIMICROBIAL",
+        "property": "log_reduction",
+        "value": 4,
+        "unit": "log",
+        "value_type": "numerical",
+        "comparator": ">",
+        "notes": "against both P. aeruginosa and S. aureus after 24 h incubation",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_LOG_REDUCTION",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "protocol": "TP_HYDRODYNAMIC_BLADDER_MODEL",
+        "property": "log_reduction",
+        "value": 2,
+        "unit": "log",
+        "value_type": "numerical",
+        "comparator": ">",
+        "notes": "under hydrodynamic flow",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_ANTIBIOFILM_LOG_REDUCTION_STATIC",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "protocol": "TP_ANTIBIOFILM_STATIC",
+        "property": "log_reduction",
+        "value": 2,
+        "unit": "log",
+        "value_type": "numerical",
+        "notes": "static biofilm viability; same reduction after 7 days",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_FIBROBLAST_VIABILITY",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "protocol": "TP_CYTOTOXICITY_ALAMARBLUE",
+        "property": "cell_viability",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "comparator": ">",
+        "notes": "human foreskin fibroblasts (BJ-5ta) after one and 7 days in direct contact",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AMINATED_WCA_DECREASE",
+        "material": "MC_AgPLigNP_grafted_PDMS",
+        "process": "PC_ENZYMATIC_GRAFTING",
+        "protocol": "TP_WCA",
+        "property": "water_contact_angle_change",
+        "value": 30,
+        "unit": "°",
+        "value_type": "numerical",
+        "notes": "decrease after grafting AgPLigNPs relative to prior step",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AFM_ROUGHNESS_DOUBLING",
+        "material": "MC_AgPLigNP_grafted_PDMS",
+        "process": "PC_ENZYMATIC_GRAFTING",
+        "protocol": "TP_AFM",
+        "property": "surface_roughness_increase_factor",
+        "value": 2,
+        "unit": "fold",
+        "value_type": "numerical",
+        "comparator": ">",
+        "notes": "both RQ and RA increased more than 2-fold after grafting AgPLigNPs",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PCBMA_AFM_ROUGHNESS",
+        "material": "MC_AgPLigNP_pCBMA_COATING",
+        "process": "PC_ENZYMATIC_pCBMA_POLYMERIZATION",
+        "protocol": "TP_AFM",
+        "property": "surface_roughness",
+        "value_range": "40-50",
+        "unit": "nm",
+        "value_type": "numerical",
+        "notes": "RA and RQ remained around this range after pCBMA polymerization",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_LACCASE_PHENOXY_RADICAL_GRAFTING",
+        "driver": "enzymatic oxidation of phenolic groups in the lignin shells producing highly reactive quinones that react with nucleophilic amino groups via Michael addition and Schiff base formation",
+        "response_property": "covalent grafting of AgPLigNPs onto aminated PDMS surface",
+        "direction": "increase",
+        "material_family": "lignin nanoparticle / aminated silicone composite coatings",
+        "scope_features": "requires laccase and free nonprotonated amino groups on the substrate; phenolic (catechol) substrates with oxidative enzyme activity",
+        "mechanism_category": "author-documented chemical mechanism",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_LACCASE_INITIATED_RADICAL_POLYMERIZATION",
+        "driver": "residual enzymatically generated phenoxy groups not consumed in grafting",
+        "response_property": "radical polymerization of carboxybetaine methacrylate monomers into pCBMA",
+        "direction": "increase",
+        "material_family": "zwitterionic poly(carboxybetaine) coatings on lignin-nanoparticle-modified silicone",
+        "scope_features": "requires laccase-generated phenoxy radicals on the lignin nanoparticle surface; in situ conditions",
+        "mechanism_category": "author-documented chemical mechanism",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_ZWITTERION_HYDRATION_ANTIFOULING",
+        "driver": "establishment of a hydration layer through electrostatic interactions by zwitterions",
+        "response_property": "resistance to nonspecific protein adsorption (antifouling)",
+        "direction": "increase",
+        "material_family": "zwitterionic poly(carboxybetaine) coatings",
+        "scope_features": "mere hydrophilicity alone is insufficient; requires zwitterionic polymer layer",
+        "mechanism_category": "author-documented physical mechanism",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PCBMA_LIGNIN_DUAL_BARRIER_SILVER_RELEASE",
+        "driver": "pCBMA layer forming a dual barrier together with the lignin matrix",
+        "response_property": "slowed silver release / retained residual silver loading",
+        "direction": "decrease",
+        "material_family": "AgPLigNP/pCBMA hybrid coatings",
+        "scope_features": "applies when zwitterionic top layer is present over lignin nanoparticle matrix",
+        "mechanism_category": "author-documented physical mechanism",
+        "support_list": [
+          "PR_PCBMA_RESIDUAL_SILVER"
+        ],
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_AGPLIGNP_OXIDATIVE_CROSSLINKING_AGGREGATES",
+        "driver": "high reactivity of the oxidative phenol derivatives causing additional cross-linking of the lignin matrices",
+        "response_property": "formation of larger aggregates / increased surface heterogeneity after grafting",
+        "direction": "increase",
+        "material_family": "lignin-based nanoparticle coatings",
+        "scope_features": "attributed to oxidative phenol reactivity during grafting",
+        "mechanism_category": "author-documented chemical mechanism",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

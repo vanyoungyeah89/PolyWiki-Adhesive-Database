@@ -1,0 +1,852 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_AHPS",
+        "name": "aminopropyl-hybrid-phyllosilicate (AHPS) nanosheets",
+        "material_type": "inorganic-organic hybrid phyllosilicate",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PAM",
+        "name": "polyacrylamide (PAM) matrix",
+        "material_type": "homopolymer hydrogel network",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AHPS_PAM_NC",
+        "name": "AHPS/PAM nanocomposite hydrogel (AHPS_3)",
+        "material_type": "nanocomposite",
+        "components": [
+          {
+            "ref": "MC_PAM",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC_AHPS",
+            "role": "nanofiller",
+            "amount": 3,
+            "unit": "wt%",
+            "basis": "relative to AM"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_control_1",
+        "name": "pure PAM hydrogel (control_1)",
+        "material_type": "homopolymer hydrogel",
+        "components": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_control_2",
+        "name": "chemically crosslinked PAM hydrogel (control_2)",
+        "material_type": "crosslinked homopolymer hydrogel",
+        "components": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_AHPS_synthesis",
+        "material_ref": "MC_AHPS",
+        "stage": "synthesis",
+        "description": "Sol-gel condensation of ATES with CaCl2·2H2O in anhydrous ethanol, base-initiated with aqueous NaOH to pH 13.5, stirred 25°C for 24 h; precipitate centrifuged, washed, vacuum dried.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dropwise addition of ATES to CaCl2·2H2O solution in anhydrous ethanol with magnetic stirring at 25°C"
+          },
+          {
+            "order": 2,
+            "operation": "dropwise addition of aqueous NaOH (4.0 mol/L) until pH 13.5 ± 0.1 to initiate condensation"
+          },
+          {
+            "order": 3,
+            "operation": "stirring at 25°C for 24 h"
+          },
+          {
+            "order": 4,
+            "operation": "centrifugation (9000 rpm, 10 min)"
+          },
+          {
+            "order": 5,
+            "operation": "washing three times with ethanol/ultrapure water (1:1 volume ratio)"
+          },
+          {
+            "order": 6,
+            "operation": "vacuum drying at 40°C for 24 h"
+          }
+        ],
+        "inputs": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "material": "MC_AHPS",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_AHPS_PAM_polymerization",
+        "material_ref": "MC_AHPS_PAM_NC",
+        "stage": "synthesis",
+        "description": "In situ free-radical polymerization of acrylamide with MBAA crosslinker in AHPS dispersion, initiated by APS/TEMED at 25°C for 22 h in rectangular molds.",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "AHPS dispersed in ultrapure water by ultrasonication at 150 W for 15 min"
+          },
+          {
+            "order": 2,
+            "operation": "AM and MBAA added to AHPS dispersion"
+          },
+          {
+            "order": 3,
+            "operation": "sonication 10 min in ice bath (0–4°C) for dissolution and mixing"
+          },
+          {
+            "order": 4,
+            "operation": "addition of APS solution and TEMED sequentially"
+          },
+          {
+            "order": 5,
+            "operation": "vacuum degassing 10 min"
+          },
+          {
+            "order": 6,
+            "operation": "pouring into rectangular molds (2 × 10 × 50 mm³), sealing"
+          },
+          {
+            "order": 7,
+            "operation": "polymerization in controlled-temperature chamber at 25°C for 22 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_AHPS",
+            "amount": 30,
+            "unit": "mg",
+            "note": "for 3 wt.% AHPS/AM ratio, in 10 mL water"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC_AHPS_PAM_NC",
+            "note": "water content approximately 80 wt.% as determined by gravimetric analysis after drying"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "material": "MC_AHPS_PAM_NC",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_tensile",
+        "name": "tensile stress-strain test",
+        "method": "tensile testing",
+        "specimen": "rectangular mold-cast hydrogel specimens",
+        "description": "Tensile stress-strain measurements on hydrogel specimens; Young's modulus determined by linear fitting within the elastic regime (strain < 15%).",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_cyclic_tensile",
+        "name": "cyclic tensile loading test",
+        "method": "cyclic tensile testing",
+        "specimen": "AHPS_3 hydrogel",
+        "description": "Repeated tensile loading to 50%, 300%, and 1000% strains for five cycles; and 100 cycles at 100% maximum strain; rest time varied from 10 s to 10 min for recovery assessment.",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_swelling",
+        "name": "swelling ratio measurement",
+        "method": "gravimetric swelling measurement",
+        "description": "Swelling ratios of hydrogels as a function of AHPS content.",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XRD",
+        "name": "wide-angle X-ray diffraction (XRD)",
+        "method": "XRD",
+        "specimen": "swollen gels",
+        "description": "Wide-angle X-ray diffraction used to assess multiscale structure of swollen gels.",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SAXS",
+        "name": "small-angle X-ray scattering (SAXS)",
+        "method": "2D-SAXS",
+        "specimen": "swollen gels",
+        "description": "Swollen-state 2D-SAXS; azimuthally averaged profiles fitted with a two-level Unified Guinier–Porod model; Herman orientation factor determined.",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSC",
+        "name": "differential scanning calorimetry (DSC)",
+        "method": "DSC",
+        "description": "DSC used to assess glass transition temperature of hydrogels.",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman",
+        "name": "Raman spectroscopy",
+        "method": "Raman spectroscopy",
+        "specimen": "control_2 and AHPS_1-4 hydrogels",
+        "description": "Raman spectra acquired to follow NH2 and C=O vibrational modes and O-H stretching as a function of AHPS dosage.",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_solid_NMR",
+        "name": "solid-state 13C MAS-NMR",
+        "method": "solid-state 13C MAS-NMR",
+        "specimen": "control_2 and AHPS_3 hydrogels",
+        "description": "Solid-state 13C MAS-NMR spectra; additionally acquired under deformation states (original, stretched 1000%, ruptured) with PCA analysis.",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_LF_NMR",
+        "name": "low-field NMR (LF-NMR) T2 relaxation",
+        "method": "LF-NMR T2 relaxation analysis",
+        "specimen": "hydrogels",
+        "description": "T2 relaxation time distributions used to assess water mobility components.",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "scanning electron microscopy (SEM)",
+        "method": "SEM",
+        "specimen": "freeze-dried and critical-point-dried hydrogels",
+        "description": "SEM imaging of hydrogel networks; critical-point drying via ethanol gradient dehydration used to minimize ice-templating artifacts.",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_AHPS3_toughness",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "fracture_toughness",
+        "value": 6.91,
+        "unit": "MJ/m3",
+        "value_type": "numerical",
+        "note": "Reported both in Abstract and Results 2.2 ('fracture toughness of 6.91 MJ/m<sup>3</sup>')",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_toughness_fold_vs_PAM",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "toughness_enhancement_fold_vs_pristine_PAM",
+        "value": 173,
+        "unit": "fold",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_elongation_at_break",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "elongation_at_break",
+        "value": 3390,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_elongation_fold_vs_PAM",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "elongation_at_break_enhancement_fold_vs_pristine_PAM",
+        "value": 31,
+        "unit": "fold",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_yield_strength",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "yield_strength",
+        "value": 410,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_strain_second_softening_onset",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "onset_strain_of_second_softening",
+        "value": 1520,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_rehardening_strain",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_tensile",
+        "property": "rehardening_onset_strain",
+        "value": 1900,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_Tg_shift_vs_PAM",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_DSC",
+        "property": "glass_transition_temperature_shift_vs_pure_PAM",
+        "value": 0.753,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_stiffness_recovery_10s",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_cyclic_tensile",
+        "property": "stiffness_recovery",
+        "value": 35.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "note": "value corresponds to 10 s rest",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_stiffness_recovery_10min",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_cyclic_tensile",
+        "property": "stiffness_recovery",
+        "value": 98.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "note": "value corresponds to 10 min rest",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_toughness_recovery_10s",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_cyclic_tensile",
+        "property": "toughness_energy_dissipation_recovery",
+        "value": 44.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "note": "value corresponds to 10 s rest",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_toughness_recovery_10min",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_cyclic_tensile",
+        "property": "toughness_energy_dissipation_recovery",
+        "value": 96.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "note": "value corresponds to 10 min rest",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_mass_change_after_cycling",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_cyclic_tensile",
+        "property": "specimen_mass_change_after_cycling",
+        "value": 0.19,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PAM_control1_fH",
+        "material": "MC_control_1",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "herman_orientation_factor",
+        "value": 0.31,
+        "value_type": "numerical",
+        "note": "control_1 pure PAM; semi-quantitative approximate value as reported",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS1_fH",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "herman_orientation_factor",
+        "value": 0.18,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS2_fH",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "herman_orientation_factor",
+        "value": 0.17,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_fH",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "herman_orientation_factor",
+        "value": 0.01,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS4_fH",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "herman_orientation_factor",
+        "value": 0.3,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PAM_control1_Rg1",
+        "material": "MC_control_1",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "radius_of_gyration_level1_Rg1",
+        "value": 201.71,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS1_Rg1",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "radius_of_gyration_level1_Rg1",
+        "value": 136.34,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS1_n1",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "porod_power_law_exponent_n1",
+        "value": 1.0,
+        "value_type": "numerical",
+        "note": "Text reports approximate values; Table S2 absolute values not supplied",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS4_n1",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "porod_power_law_exponent_n1",
+        "value": 1.6,
+        "value_type": "numerical",
+        "note": "Text reports approximate values; Table S2 absolute values not supplied",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_Rg2_range",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SAXS",
+        "property": "radius_of_gyration_level2_Rg2",
+        "value_range": "16-20",
+        "unit": "nm",
+        "value_type": "numerical",
+        "note": "Author-reported range describing AHPS_1-4 series; no midpoint recorded",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_restricted_water_fraction",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_LF_NMR",
+        "property": "total_area_fraction_of_restricted_water_components_T21_T22",
+        "value": 0.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "note": "Reported as an upper bound (<0.1%); literal preserved",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_pore_size",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SEM",
+        "property": "average_pore_size",
+        "value": 2,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS3_pore_wall_thickness",
+        "material": "MC_AHPS_PAM_NC",
+        "process": "PC_AHPS_PAM_polymerization",
+        "protocol": "TP_SEM",
+        "property": "average_pore_wall_thickness",
+        "value": 0.5,
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_AHPS_nanosheet_dimensions",
+        "material": "MC_AHPS",
+        "process": "PC_AHPS_synthesis",
+        "protocol": "TP_SEM",
+        "property": "nanosheet_lateral_dimensions_and_thickness",
+        "value": "4 µm × 10 µm × 1.6 nm",
+        "value_type": "categorical",
+        "note": "Multiple dimensions from TEM (Figure S1) reported in body text; no single numeric value",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_hierarchical_energy_dissipation",
+        "driver": "Reversible rupture and reformation of interfacial hydrogen bonds between AHPS amine groups, PAM amide groups, and water molecules, combined with nanosheet sliding",
+        "response_property": "fracture toughness and stretchability",
+        "direction": "increase",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Effective when AHPS nanosheets are uniformly dispersed (optimal at 3 wt.%); above this loading, aggregation and reduced interfacial hydrogen bonding diminish the effect",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_AHPS3_toughness",
+          "PR_AHPS3_elongation_at_break",
+          "PR_AHPS3_toughness_recovery_10min",
+          "PR_AHPS3_stiffness_recovery_10min"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_first_softening_matrix_disentanglement",
+        "driver": "Matrix disentanglement and rupture/reformation of weak physical interactions",
+        "response_property": "stress-softening (first softening stage)",
+        "direction": "increase (softening)",
+        "material_family": "AHPS/PAM nanocomposite hydrogels and pristine PAM",
+        "scope_features": "Common to all compositions; occurs at low to moderate strains",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_second_softening_interfacial_rearrangement",
+        "driver": "Interfacial rearrangement and chain sliding within densified AHPS-PAM domains",
+        "response_property": "second softening stage at ultra-high strains",
+        "direction": "increase (softening)",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Develops only at the optimized 3 wt.% AHPS composition; not observed at other loadings",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_initial_stiffness_isotropic_nanosheet_skeleton",
+        "driver": "Static load-bearing and constraint effects of the isotropic nanosheet skeleton",
+        "response_property": "initial stiffness (Young's modulus)",
+        "direction": "increase",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Attributed when nanosheets are dispersed as a densified, isotropic physical network (f_H ≈ 0.01 at 3 wt.% AHPS)",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_AHPS1_fH",
+          "PR_AHPS3_fH"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_recovery_via_hydrogen_bond_reassociation",
+        "driver": "Re-association of dynamic physical interactions and chain rearrangement",
+        "response_property": "self-recovery (stiffness and toughness recovery after cyclic loading)",
+        "direction": "increase",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Time-dependent; observed without mass loss, ruling out dehydration-induced stiffening",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_AHPS3_stiffness_recovery_10s",
+          "PR_AHPS3_stiffness_recovery_10min",
+          "PR_AHPS3_toughness_recovery_10s",
+          "PR_AHPS3_toughness_recovery_10min",
+          "PR_AHPS3_mass_change_after_cycling"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_saturation_of_hydrogen_bonding_at_high_loading",
+        "driver": "Structural restacking, hydration competition, and charge effects",
+        "response_property": "interfacial hydrogen bonding strength (weakening/saturation)",
+        "direction": "decrease",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Observed at high AHPS loading (AHPS_4) where restacking and site crowding reduce amine accessibility",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_AHPS4_n1",
+          "PR_AHPS4_fH"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_nanosheet_sliding_and_polymer_alignment",
+        "driver": "Sliding of AHPS nanosheets facilitated by dynamic hydrogen bond rupture and reformation",
+        "response_property": "nanosheet alignment along strain direction and energy dissipation",
+        "direction": "increase",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Proposed based on NMR under deformation; occurs within elastic strain range before irreversible chain scission",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_water_confinement_via_hydrogen_bonding",
+        "driver": "Hydrogen bonding between water molecules and the AHPS/PAM network",
+        "response_property": "water confinement (restricted water mobility)",
+        "direction": "increase",
+        "material_family": "AHPS/PAM nanocomposite hydrogels",
+        "scope_features": "Verified by low-field NMR T2 relaxation; dominant water peak shifts to shorter times with increasing AHPS content",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_AHPS3_restricted_water_fraction"
+        ],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

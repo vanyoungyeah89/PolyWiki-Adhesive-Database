@@ -1,0 +1,518 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_AAC_Fe3+_hydrogel",
+        "name": "AAC–Fe3+ hydrogel (dually crosslinked)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_PAA_network",
+            "role": "covalently crosslinked acrylic acid network",
+            "basis": "reported as formed by free radical polymerization of AAC with MBA crosslinker and APS initiator"
+          },
+          {
+            "ref": "MC_Fe3+_ions",
+            "role": "physical crosslinker via ionic coordination with carboxyl groups",
+            "amount": 1.0,
+            "unit": "wt%",
+            "basis": "with respect to weight of AAC (optimized content)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PAA_network",
+        "name": "Covalently crosslinked poly(acrylic acid) network",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_AAC_monomer",
+            "role": "monomer forming the polymer network",
+            "amount": 30,
+            "unit": "wt%",
+            "basis": "weight ratio of AAC to DI water 30/70 (optimized)"
+          },
+          {
+            "ref": "MC_MBA_crosslinker",
+            "role": "covalent crosslinker",
+            "amount": 0.1,
+            "unit": "wt%",
+            "basis": "with respect to weight of AAC (optimized)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AAC_monomer",
+        "name": "Acrylic acid (AAC) monomer",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_MBA_crosslinker",
+        "name": "N,N'-methylenebisacrylamide (MBA) crosslinker",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Fe3+_ions",
+        "name": "Fe3+ ions from iron(III) nitrate nonahydrate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_DLP_printing",
+        "name": "DLP 3D printing of AAC–Fe3+ hydrogel ink",
+        "stage": "processing",
+        "description": "DLP 3D printing using an Asiga MAX printer with 385 nm LED light source (18 mW cm−2). Ink formulation: AAC/DI water = 30/70, MBA 0.1 wt%, Fe(NO3)3·9H2O 1.0 wt%, photoinitiator LAP 0.5 wt% (based on AAC weight). Curing time per layer 10 s, layer thickness 10 µm.",
+        "ordered_operations": [
+          {
+            "step": 1,
+            "operation": "Prepare hydrogel ink with AAC/DI water 30/70, MBA 0.1 wt%, Fe3+ 1.0 wt%, LAP 0.5 wt% (based on AAC)"
+          },
+          {
+            "step": 2,
+            "operation": "DLP 3D print with 385 nm LED (18 mW cm−2), 10 s per layer, 10 µm layer thickness"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_AAC_monomer",
+            "amount": 30,
+            "unit": "wt%",
+            "basis": "ratio AAC to DI water 30/70 in ink"
+          },
+          {
+            "ref": "MC_MBA_crosslinker",
+            "amount": 0.1,
+            "unit": "wt%",
+            "basis": "based on AAC weight"
+          },
+          {
+            "ref": "MC_Fe3+_ions",
+            "amount": 1.0,
+            "unit": "wt%",
+            "basis": "based on AAC weight"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_AAC_Fe3+_hydrogel",
+            "role": "printed 3D/4D structures"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_self_healing",
+        "name": "Self-healing by contacting freshly cut surfaces at room temperature",
+        "stage": "post-treatment",
+        "description": "Two freshly cut hydrogel pieces are brought into contact without adding any chemicals at room temperature for a specified healing time (e.g., 60 min for mechanical, 10 min for electrical).",
+        "ordered_operations": [
+          {
+            "step": 1,
+            "operation": "Cut hydrogel sample into two pieces"
+          },
+          {
+            "step": 2,
+            "operation": "Bring freshly cut surfaces into contact at room temperature without chemicals"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_AAC_Fe3+_hydrogel"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_AAC_Fe3+_hydrogel",
+            "role": "healed hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_shape_memory_programming",
+        "name": "Shape-memory programming and recovery",
+        "stage": "post-treatment",
+        "description": "Deform hydrogel under external force in 0.1 wt% Fe(NO3)3·9H2O solution for 30 s at room temperature to fix temporary shape; recover original shape by soaking in 0.1 wt% citric acid (CA) solution for 210 min.",
+        "ordered_operations": [
+          {
+            "step": 1,
+            "operation": "Deform hydrogel under external force in 0.1 wt% Fe(NO3)3·9H2O solution for 30 s at room temperature"
+          },
+          {
+            "step": 2,
+            "operation": "Soak in 0.1 wt% citric acid solution for 210 min to recover original shape"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_AAC_Fe3+_hydrogel"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_AAC_Fe3+_hydrogel",
+            "role": "shape-programmed / recovered hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_tensile_test",
+        "name": "Tensile test of hydrogel",
+        "description": "Tensile tests performed on hydrogels using Instron 5569 tensile tester with 100 N load cell at constant loading rate of 40 mm/min. Samples: thickness 3 mm, width 5 mm, initial gauge length 10 mm. Fracture strain and ultimate tensile strength estimated from stress–strain curves (at least six separate tests).",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity_measurement",
+        "name": "Conductivity measurement",
+        "description": "Hydrogel sample cut into circular sheet with thickness 3 mm and diameter 10 mm. Conductivity calculated as σ = t/(R·A), where t, R, and A are thickness, resistance, and cross-sectional area. Average from at least six independent samples.",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_strain_sensor_electrical",
+        "name": "Electrical characterization of strain sensor",
+        "description": "Electrical characteristics analyzed using programmable digital multimeter (Keithley 2450). Two copper wires attached to both ends of AAC–Fe3+ hydrogel. Resistance recorded under different tensile strains; sensor attached to robotic bending assembly to monitor response at different bending angles.",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_touch_panel_electrical",
+        "name": "Electrical characterization of 1D touch strip",
+        "description": "1D hydrogel touch strips (70 mm × 10 mm) fabricated. Both ends connected to digital multimeters via copper electrodes. Function generator (Agilent 33210A) connected to both multimeters to create same-phase AC (1 V, 100 Hz). Data acquisition board (NI USB-9162 with NI 9229) and LabVIEW script record and process signals.",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_fracture_strain_AAC_Fe3",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "fracture_strain",
+        "value": 1708.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_UTS_AAC_Fe3",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "ultimate_tensile_strength",
+        "value": 146.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_fracture_strain_20_80",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "fracture_strain",
+        "value": 728.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_UTS_20_80",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "ultimate_tensile_strength",
+        "value": 27.8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_fracture_strain_Fe05",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "fracture_strain",
+        "value": 1037.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_UTS_Fe05",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_tensile_test",
+        "property": "ultimate_tensile_strength",
+        "value": 73.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_self_healing_efficiency_mechanical",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": "PC_self_healing",
+        "protocol": "TP_tensile_test",
+        "property": "self_healing_efficiency_mechanical",
+        "value": 88,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gauge_factor_100",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_strain_sensor_electrical",
+        "property": "gauge_factor",
+        "value": 0.83,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gauge_factor_1500",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_strain_sensor_electrical",
+        "property": "gauge_factor",
+        "value": 3.93,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": null,
+        "protocol": "TP_conductivity_measurement",
+        "property": "conductivity",
+        "value": 1.22,
+        "unit": "S m^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_self_healing_efficiency_electrical",
+        "material": "MC_AAC_Fe3+_hydrogel",
+        "process": "PC_self_healing",
+        "protocol": "TP_strain_sensor_electrical",
+        "property": "self_healing_efficiency_electrical",
+        "value": 97,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_ionic_sacrificial_bonds",
+        "name": "Ionic bonds as sacrificial components dissipate energy to enhance stretchability",
+        "driver": "Breaking of ionic bonds (physical crosslinks) as sacrificial components under large deformation prior to covalent bond fracture",
+        "response_property": "fracture_strain",
+        "direction": "↑",
+        "material_family": "dually crosslinked hydrogels (covalently crosslinked polymer network with dynamic ionic metal–carboxyl coordination)",
+        "scope_features": "In the dually crosslinked AAC–Fe3+ hydrogel; the authors invoke it to explain stretchability exceeding the control AAC hydrogel and comparable reported systems",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_fracture_strain_AAC_Fe3"
+        ],
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_Fe3_coordination_mechanical",
+        "name": "Fe3+–carboxyl ionic coordination enhances mechanical properties",
+        "driver": "Formation of ionic coordination interactions between Fe3+ ions and carboxyl groups of AAC chains",
+        "response_property": "ultimate_tensile_strength",
+        "direction": "↑",
+        "material_family": "metal-ion crosslinked poly(acrylic acid) hydrogels",
+        "scope_features": "Effective up to about 1.0 wt% Fe3+; a further increase (1.5–2.0 wt%) lowers mechanical properties because excess metal ions retard radical polymerization and decrease poly(AAC) molecular weight",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_fracture_strain_Fe05",
+          "PR_UTS_Fe05"
+        ],
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_metal_coordination_self_healing",
+        "name": "Rebuilding of reversible Fe3+–carboxyl coordination enables self-healing",
+        "driver": "Formation of metal coordination between Fe3+ ions and carboxylic acid groups in the AAC network, together with the sticky property of AAC",
+        "response_property": "self_healing_efficiency_mechanical",
+        "direction": "↑",
+        "material_family": "dynamic ionically crosslinked hydrogels (AAC–Fe3+)",
+        "scope_features": "At freshly cut surfaces brought into contact at room temperature without added chemicals; time-dependent, reaching high healing efficiency after 60 min mechanical / 10 min electrical healing",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_self_healing_efficiency_mechanical",
+          "PR_self_healing_efficiency_electrical"
+        ],
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_mobile_ions_conductivity",
+        "name": "Abundant mobile Fe3+ ions impart ionic conductivity",
+        "driver": "Abundant mobile ions (Fe3+) within the hydrogel network",
+        "response_property": "conductivity",
+        "direction": "↑",
+        "material_family": "ion-containing hydrogels (AAC–Fe3+)",
+        "scope_features": "Hydrogels contain plenty of mobile ions; conductivity arises from these mobile Fe3+ ions in the network",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_conductivity"
+        ],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_differential_swelling_4D",
+        "name": "Differential swelling across layers of differing crosslinking density drives water-responsive shape change",
+        "driver": "Differential swelling between layers with different crosslinking density (break of top–bottom symmetry)",
+        "response_property": "shape_morphing_water_responsive",
+        "direction": "↑",
+        "material_family": "DLP-printed multi-layer hydrogel structures (AAC–Fe3+)",
+        "scope_features": "In printed multi-layered structures where each layer has different crosslinking density and hence different swelling, generating curvature as layers are forced to remain in contact along the midplane",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_MBA_density_limits_physical_network",
+        "name": "Higher covalent crosslinking density hinders formation of the Fe3+ physical network",
+        "driver": "Higher MBA covalent crosslinker concentration (higher covalent crosslinking density)",
+        "response_property": "mechanical_properties",
+        "direction": "↓",
+        "material_family": "dually crosslinked poly(acrylic acid) hydrogels with metal-ion physical network",
+        "scope_features": "Fe3+ ions are said to be easier to create a physical network within a sparse AAC network than a dense one, motivating the optimum MBA content of 0.1 wt%",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

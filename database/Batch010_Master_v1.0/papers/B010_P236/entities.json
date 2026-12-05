@@ -1,0 +1,580 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PGLADMA-PDMH5",
+        "name": "PDMH-coated PGLADMA Janus periosteum (5 mg/mL PDMH)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PDMH",
+            "role": "surface_coating",
+            "amount": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PDMH",
+        "name": "poly(dopamine methacrylamide-co-hydroxyethyl methacrylate) (PDMH)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "SM-DMA",
+            "role": "comonomer"
+          },
+          {
+            "ref": "SM-HEMA",
+            "role": "comonomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-precast-PGLADMA-solution",
+        "name": "PGLADMA precrosslinking solution",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "SM-HEMA",
+            "role": "reactive_diluent",
+            "amount": 9,
+            "unit": "wt%"
+          },
+          {
+            "ref": "SM-Irgacure819",
+            "role": "photoinitiator",
+            "amount": 1,
+            "unit": "wt%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-PPG",
+        "name": "polypropylene glycol (PPG)",
+        "material_type": "oligomer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-LA",
+        "name": "lactide (LA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-MAC",
+        "name": "methacryloyl chloride",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-DMA",
+        "name": "dopamine methacrylamide (DMA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-HEMA",
+        "name": "hydroxyethyl methacrylate (HEMA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-Irgacure819",
+        "name": "phenylbis(2,4,6-trimethylbenzoyl)phosphine oxide (Irgacure 819)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-synth-PGLADMA",
+        "name": "two-step synthesis of PGLADMA",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "step": 1,
+            "description": "ring-opening reaction of PPG with LA",
+            "reagents": [
+              "SM-PPG",
+              "SM-LA",
+              "SM-SnOct"
+            ],
+            "conditions": "6 h at 150 °C under nitrogen protection",
+            "product": "PGLA"
+          },
+          {
+            "step": 2,
+            "description": "grafting of methacrylate moieties onto PGLA chain",
+            "reagents": [
+              "PGLA",
+              "SM-MAC"
+            ],
+            "conditions": "0 °C, in dichloromethane",
+            "product": "PGLADMA"
+          },
+          {
+            "step": 3,
+            "description": "purification: vacuum filtration after dissolving in diethyl ether, rotary evaporation",
+            "product": "purified PGLADMA"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "SM-PPG",
+            "amount": 40,
+            "unit": "g"
+          },
+          {
+            "ref": "SM-LA",
+            "amount": 23,
+            "unit": "g"
+          },
+          {
+            "ref": "SM-MAC",
+            "amount": 4.22,
+            "unit": "g"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-synth-PDMH",
+        "name": "copolymerization synthesis of PDMH",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "step": 1,
+            "description": "removal of inhibitor of HEMA by basic alumina"
+          },
+          {
+            "step": 2,
+            "description": "free-radical copolymerization of HEMA and DMA in DMF",
+            "reagents": [
+              "SM-HEMA",
+              "SM-DMA",
+              "AIBN"
+            ],
+            "conditions": "nitrogen bubbling 30 min, 60 °C",
+            "product": "PDMH copolymer"
+          },
+          {
+            "step": 3,
+            "description": "precipitation in diethyl ether, vacuum drying",
+            "product": "purified PDMH"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "SM-HEMA",
+            "amount": 1.7,
+            "unit": "mL"
+          },
+          {
+            "ref": "SM-DMA",
+            "amount": 0.62,
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PDMH"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-dipcoat-PDMH5",
+        "name": "PDMH dip-coating of Janus periosteum (5 mg/mL)",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "step": 1,
+            "description": "immersion of naked Janus periosteum in PDMH/ethanol solution for 2 h"
+          },
+          {
+            "step": 2,
+            "description": "vacuum drying overnight at room temperature"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC-PDMH",
+            "amount": 5,
+            "unit": "mg/mL",
+            "basis": "ethanol solution"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PGLADMA-PDMH5"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy of surfaces",
+        "technique": "XPS",
+        "specimen": "PGLADMA surfaces with varying PDMH coating",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-protein-absorption",
+        "name": "FITC-BSA protein absorption test",
+        "technique": "fluorescence microscopy (Nikon, Japan) with Image J analysis",
+        "specimen": "samples 10 mm in diameter",
+        "conditions": "immersed in 0.5 mg/mL FITC-BSA solution 12 h at 37 °C",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-JANUS-DRY-SHEAR-ADHESION",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "shear adhesion strength",
+        "value": 3.6,
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "conditions": "dry condition",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-JANUS-DRY-NORMAL-ADHESION",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "normal adhesion strength",
+        "value": 2.8,
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "conditions": "dry condition",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-JANUS-WET-SHEAR-ADHESION",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "shear adhesion strength",
+        "value": 1.9,
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "conditions": "wet condition (under water)",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-JANUS-WET-NORMAL-ADHESION",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "normal adhesion strength",
+        "value": 1.6,
+        "unit": "N/cm2",
+        "value_type": "numerical",
+        "conditions": "wet condition (under water)",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-JANUS-BONE-WEIGHT-BEARING",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "weight bearing capacity on fresh bone",
+        "value": 800,
+        "unit": "g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-RMSC-VIABILITY",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "rMSC viability",
+        "value": "over 90",
+        "unit": "%",
+        "value_type": "categorical",
+        "conditions": "all materials groups; day 1",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-RMSC-ALIGNMENT-40UM",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "rMSC alignment in 0-10 degree",
+        "value": 65,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "40 μm microgrooved pattern, 3 days incubation",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-RMSC-ALIGNMENT-80UM",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "rMSC alignment in 0-10 degree",
+        "value": 46,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "80 μm microgrooved pattern, 3 days incubation",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HUVEC-ALIGNMENT-40UM",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "HUVEC alignment in 0-10 degree",
+        "value": 61,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "40 μm microgrooved pattern",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-BLOOD-VESSEL-FOLD",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "blood vessel numbers relative to blank",
+        "value": 4.1,
+        "unit": "folds",
+        "value_type": "numerical",
+        "conditions": "microgroove/PDMH-GP group, 4 and 8 week post-operation",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-OCN-INTENSITY-FOLD",
+        "material": "MC-PGLADMA-PDMH5",
+        "process": null,
+        "protocol": null,
+        "property": "relative OCN intensity relative to blank",
+        "value": 3.4,
+        "unit": "folds",
+        "value_type": "numerical",
+        "conditions": "microgroove/PDMH-GP group, 4 and 8 week post-operation",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-GECKO-VDW-FRICTION-ADHESION",
+        "name": "Gecko-inspired fibrillar setae array generating friction and adhesion via Van der Waals interaction",
+        "driver": "gecko-inspired fibrillar setae arrays (2 μm diameter, 4 μm height) exploiting Van der Waals interaction and interfacial friction",
+        "response_property": "shear and normal tissue adhesion strength",
+        "direction": "increase",
+        "material_family": "photo-crosslinked PGLADMA Janus periosteum with fibrillar setae surface",
+        "scope_features": "dry contact adhesion testing against porcine skin; gecko-inspired pattern surface used for adhesion test",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-CATECHOL-BONDING-ADHESION",
+        "name": "Mussel-inspired catechol-rich PDMH coating bonding to tissue through hydrogen bonding, π-π interactions and thiol reduction",
+        "driver": "catechol groups of mussel-inspired PDMH coating forming hydrogen bonding, π-π interactions and thiol reduction with tissue",
+        "response_property": "shear and normal tissue adhesion strength (including underwater adhesion)",
+        "direction": "increase",
+        "material_family": "PDMH-coated PGLADMA Janus periosteum",
+        "scope_features": "attributed to catechol-rich surface chemical structure; PDMH coating reported to improve water-resistant capacity relative to gecko pattern alone",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-COORDINATED-FRICTION-BONDING",
+        "name": "Coordinated interfacial friction and bonding from combined gecko setae and PDMH coating",
+        "driver": "combined gecko-inspired fibrillar pattern and mussel-inspired PDMH catechol coating producing coordinated interfacial friction and bonding",
+        "response_property": "shear and normal tissue adhesion strength (dry and wet)",
+        "direction": "increase",
+        "material_family": "Janus periosteum combining fibrillar setae arrays and PDMH coating",
+        "scope_features": "strongest adhesion achieved when both designs combined; applies to dry and underwater adhesion evaluation",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PDMH-PROTEIN-ADSORPTION-PROLIFERATION",
+        "name": "PDMH coating enhancing cell proliferation attributed to bioactive protein adsorption",
+        "driver": "bioactive protein adsorption on PDMH-coated surfaces during cell culture",
+        "response_property": "rMSC proliferation",
+        "direction": "increase",
+        "material_family": "PDMH-coated PGLADMA Janus periosteum",
+        "scope_features": "attributed by authors to protein adsorption during cell culture; PGLADMA/PDMH-5 group showed highest proliferation rate",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-MICROGROOVE-CELL-ALIGNMENT",
+        "name": "Microgrooved topographic patterns inducing cell alignment via biophysical cues",
+        "driver": "periosteum-mimicking microgrooved topological patterns (narrow widths) providing biophysical cues",
+        "response_property": "cell alignment / oriented arrangement of rMSCs and HUVECs",
+        "direction": "increase",
+        "material_family": "microgrooved PGLADMA/PDMH-5 periosteum surfaces",
+        "scope_features": "narrow-width patterns (40 μm) beneficial for cell alignment; cell alignment decreases drastically at 120 μm pattern; authors state agreement with former literature that narrow widths favor alignment",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-MICROGROOVE-STRESS-ANGIOGENESIS",
+        "name": "Microgroove-induced alignment morphology promoting angiogenic gene expression through transmitting contraction stresses",
+        "driver": "transmitting contraction stresses and mechanically balanced structure in the aligned cell morphology",
+        "response_property": "angiogenic gene expression (VEGF-A and eNOS)",
+        "direction": "increase",
+        "material_family": "microgrooved periosteum-mimicking surfaces with longitudinally oriented HUVECs",
+        "scope_features": "attributed to alignment morphology in 40 μm microgrooved pattern; author interpretation of in vitro qRT-PCR results",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-BIOPHYSICAL-CUES-OSTEOGENESIS-ANGIOGENESIS",
+        "name": "Biophysical cues of anatomical patterned periosteum promoting osteogenesis and angiogenesis via cell morphology and focal adhesion modulation",
+        "driver": "biophysical cues of the anatomical patterned periosteum modulating cell morphology and cell focal adhesion",
+        "response_property": "osteogenesis and angiogenesis (new bone formation and neovascularization in vivo)",
+        "direction": "increase",
+        "material_family": "anatomically microgrooved Janus periosteum",
+        "scope_features": "attributed interpretation of in vivo immunofluorescence results in rat calvarial defect model; author states modulation of cell morphology and cell focal adhesion",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

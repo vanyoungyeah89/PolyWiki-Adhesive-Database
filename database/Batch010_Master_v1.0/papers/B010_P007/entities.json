@@ -1,0 +1,1064 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_3Asphere_HA-AMA",
+        "name": "3Asphere (hyaluronic acid-2-aminoethyl methacrylate crosslinked microspheres)",
+        "material_type": "crosslinked",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_HA-AMA",
+        "name": "hyaluronic acid-g-2-aminoethyl methacrylate (HA-AMA)",
+        "material_type": "copolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Th-3Asphere",
+        "name": "thrombin-loaded 3Asphere (Th-3Asphere)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_3Asphere_HA-AMA",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_EPI-3Asphere",
+        "name": "epirubicin-loaded 3Asphere (EPI-3Asphere)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_3Asphere_HA-AMA",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_iodixanol_suspension",
+        "name": "3Asphere-90 dispersed in iodixanol contrast solution",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_3Asphere_HA-AMA",
+            "role": "dispersed_phase"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_HA-AMA_synthesis",
+        "name": "Amidation synthesis of HA-AMA",
+        "stage": "synthesis",
+        "description": "HA coupled with 2-aminoethyl methacrylate via amidation using DMTMM in H2O/DMSO 9/1 at 35 °C.",
+        "inputs": [],
+        "solvent": "H2O/DMSO (v/v, 9/1)",
+        "temperature": "35 °C",
+        "products": [
+          {
+            "ref": "MC_HA-AMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_3Asphere_microfluidic_photopolymerization",
+        "name": "Microfluidic droplet formation and UV radical polymerization of 3Asphere",
+        "stage": "synthesis",
+        "description": "Aqueous HA-AMA (45 mg/mL) with I2959 (6.0 mg/mL) in PB 10 mM pH 8.5 sheared by mineral oil with 9.0 wt% Span 80 in a microchannel; droplets photocrosslinked under UV (365 nm, 30 mW/cm²); purified by sequential washes.",
+        "inputs": [
+          {
+            "ref": "MC_HA-AMA",
+            "amount": 45,
+            "unit": "mg/mL",
+            "basis": "aqueous phase"
+          }
+        ],
+        "equipment": "microfluidic chip",
+        "wavelength": "365 nm",
+        "irradiance": "30 mW/cm²",
+        "purification": "sequential washes with isopropyl alcohol, hexane, and PBS",
+        "products": [
+          {
+            "ref": "MC_3Asphere_HA-AMA"
+          }
+        ],
+        "form": "microspheres 40–180 μm",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Th_loading",
+        "name": "Thrombin loading into 3Asphere",
+        "stage": "post-treatment",
+        "description": "Thrombin solution added to 3Asphere suspension; drug loading tracked over 2–60 min.",
+        "inputs": [
+          {
+            "ref": "MC_3Asphere_HA-AMA",
+            "amount": 10,
+            "unit": "mg/mL",
+            "basis": "suspension"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_Th-3Asphere"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_EPI_loading",
+        "name": "Epirubicin loading into 3Asphere",
+        "stage": "post-treatment",
+        "description": "EPI solution mixed with 3Asphere suspension; nearly complete loading within 1 min.",
+        "inputs": [
+          {
+            "ref": "MC_3Asphere_HA-AMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_EPI-3Asphere"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_shear_rate_sweep_rheology",
+        "name": "Viscosity shear-rate sweep on rheometer",
+        "technique": "rotational rheometry",
+        "instrument": "RS6000 rheometer (Thermo Fisher Scientific)",
+        "sample": "0.2 mL microspheres on parallel plate",
+        "temperature": "37 °C",
+        "shear_rate_range": "0.1–100 s^-1",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_oscillatory_strain_sweep",
+        "name": "Oscillatory strain sweep (G′, G″)",
+        "technique": "oscillatory rheometry",
+        "instrument": "RS6000 rheometer (Thermo Fisher Scientific)",
+        "temperature": "37 °C",
+        "strain_range": "10^-3–1%",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_compression_texture_analyzer",
+        "name": "Compression test with texture analyzer",
+        "technique": "compression testing",
+        "instrument": "texture analyzer (CT-3-1500 g, BrookField) with cylindrical probe (6.0 mm diameter) and load cell (5.0 g)",
+        "initial_force": "0.01 N",
+        "probe_rate": "0.01 mm/s",
+        "max_deformation": "50%",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_invitro_degradation_HAase",
+        "name": "In vitro enzymatic degradation in HAase",
+        "technique": "gravimetric degradation assay",
+        "sample_mass": "5.0 mg 3Asphere",
+        "medium": "HAase in PBS (20 or 50 U/mL, pH 7.4, 1.0 mL)",
+        "conditions": "37 °C, 100 rpm; medium replaced daily; lyophilized and weighed",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_invivo_degradation_subcutaneous",
+        "name": "Subcutaneous implantation degradation test in rats",
+        "technique": "in vivo implantation with gravimetric follow-up",
+        "sample": "microspheres (90 μm, 200 μL) implanted subcutaneously in SD rat back",
+        "time_points": "2, 7, 14, 28, and 56 days",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_capillary_embolization",
+        "name": "Embolization in semiclosed capillary glass tubes",
+        "technique": "injection into capillary tube with CLSM observation",
+        "sample": "25 μL 3Asphere or Embosphere",
+        "tube": "semiclosed capillary glass, inner diameter 0.7 mm",
+        "injection_rate": "0.2 mL/min",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CD44_binding_plate",
+        "name": "CD44-coated plate binding assay",
+        "technique": "fluorescence microscopy quantification of bound microspheres",
+        "plate": "Protein G-coated plates treated with recombinant human CD44 Fc (1.0 μg/mL, 25 °C, 60 min), crosslinked with BS3 (1.0 mM, 30 min)",
+        "microspheres_per_well": 50,
+        "incubation": "30 min",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_flow_cytometry_CD44",
+        "name": "Flow cytometry of CD44 expression",
+        "technique": "flow cytometry",
+        "instrument": "FACS Verse (BD Biosciences)",
+        "antibody": "PE anti-mouse/human CD44 (clone IM7, 1:200)",
+        "incubation": "4 °C, 30 min, dark",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_cell_binding_assay",
+        "name": "Microsphere binding to CD44-positive cells",
+        "technique": "inverted fluorescence microscopy counting",
+        "sample": "100 Cy3-labeled microspheres in 10 μL PBS per well of 5×10^4 cells",
+        "incubation": "37 °C, 4 h",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_drug_loading_BCA",
+        "name": "Thrombin loading quantification by Micro BCA",
+        "technique": "Micro BCA protein assay",
+        "time_points": "2, 5, 10, 20, 40, and 60 min",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_thrombin_release_transwell",
+        "name": "In vitro thrombin release in transwell system",
+        "technique": "transwell release with Micro BCA quantification",
+        "transwell": "pore size 8.0 μm (Corning, cat. No. 3422)",
+        "sample": "300 μL Th-3Asphere (500 μg thrombin)",
+        "medium": "PBS pH 7.4 or 6.5",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_drug_loading_UV",
+        "name": "Chemotherapeutic loading quantification by UV spectrophotometry",
+        "technique": "UV spectrophotometry",
+        "instrument": "UH5300 (Hitachi)",
+        "drugs": "EPI, irinotecan, cisplatin (after reaction with 1,2-diaminobenzene)",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_EPI_release",
+        "name": "In vitro EPI release media series",
+        "technique": "drug release with UV quantification",
+        "media": "PBS pH 7.4; PBS pH 6.5; PBS pH 6.5 + HAase 50 U/mL; PBS pH 6.5 + 10% FBS; PBS pH 6.5 + 10% FBS + HAase 50 U/mL",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_procoagulant_fibrinogen",
+        "name": "Fibrinogen conversion assay (turbidity)",
+        "technique": "UV spectrophotometry transmittance",
+        "sample": "thrombin 10 U/mL with fibrinogen 10 mg/mL",
+        "incubation": "37 °C, 10 min",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_whole_blood_clotting",
+        "name": "Whole-blood clotting assay",
+        "technique": "clot formation with hemoglobin absorbance at 545 nm",
+        "sample": "250 µL thrombin or Th-3Asphere (10 U/mL) mixed with equal volume rabbit whole blood",
+        "incubation": "37 °C, 10 min",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CCK8_cytotoxicity",
+        "name": "CCK-8 cytotoxicity assay",
+        "technique": "CCK-8 colorimetric assay",
+        "plate": "96-well, 3×10^3 cells per well",
+        "incubation": "48 h at 37 °C; CCK-8 2 h",
+        "wavelength": "450 nm",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_live_dead_staining",
+        "name": "Live/dead staining assay",
+        "technique": "calcein-AM/PI staining with fluorescence microscopy",
+        "plate": "24-well, 2×10^4 cells per well",
+        "microsphere_concentration": "200 μg/mL",
+        "incubation": "48 h at 37 °C",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_hemolysis",
+        "name": "Hemolysis assay with rabbit red blood cells",
+        "technique": "UV absorbance at 545 nm",
+        "sample": "red blood cells with 3Asphere at 200 or 1000 µg/mL",
+        "incubation": "37 °C, 20 min",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_MTT_EPI_cytotoxicity",
+        "name": "MTT cytotoxicity assay of EPI-3Asphere",
+        "technique": "MTT colorimetric assay",
+        "plate": "96-well, 3×10^3 cells per well",
+        "incubation": "48 h at 37 °C; MTT 4 h",
+        "wavelength": "570 nm",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_renal_embolization_DSA",
+        "name": "Rabbit renal artery embolization with DSA/CT follow-up",
+        "technique": "digital subtraction angiography and contrast-enhanced CT",
+        "instrument": "DSA (Siemens Bicor Top., Germany)",
+        "injection": "1.0 mL mixture of 3Asphere-90 and iodixanol (1:1, v/v) at 1.0 mL/min into right renal artery",
+        "catheter": "microcatheter",
+        "followup": "days 3, 7, 14, 28",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_liver_tumor_embolization",
+        "name": "In vivo liver tumor embolization and imaging follow-up",
+        "technique": "DSA-guided hepatic artery injection; CT and MRI follow-up",
+        "catheter": "2.4-F microcatheter (Progreat, Terumo)",
+        "injection": "0.2 mL mixture of microspheres and iodixanol (3:7, v/v) into PHA",
+        "mri": "3.0 T Magnetom Skyra (Siemens); T1WI, T2WI, DWI, Gd-DTPA enhanced T1WI",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_IVIS_biodistribution",
+        "name": "Liver distribution imaging by IVIS",
+        "technique": "near-infrared fluorescence imaging",
+        "instrument": "IVIS Lumina II, Ex. 620 nm and Em. 670 nm",
+        "sample": "Cy5-labeled 3Asphere-60/90/150; liver harvested 3 days after embolization",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_histopathology",
+        "name": "Histopathology and immunofluorescence staining",
+        "technique": "H&E, TUNEL, Ki67, CD31 staining",
+        "fixation": "4% paraformaldehyde overnight",
+        "microscopy": "inverted fluorescence microscope; CLSM",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": "PC_3Asphere_microfluidic_photopolymerization",
+        "protocol": null,
+        "property": "size_range",
+        "value_literal": "40–180",
+        "value": 40,
+        "value_range": "40–180",
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "id": "PR-B010-P007-0001",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": "PC_3Asphere_microfluidic_photopolymerization",
+        "protocol": null,
+        "property": "mean_diameter",
+        "value": 60,
+        "unit": "μm",
+        "value_type": "numerical",
+        "specimen": "3Asphere-60",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "id": "PR-B010-P007-0002",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": "PC_3Asphere_microfluidic_photopolymerization",
+        "protocol": null,
+        "property": "mean_diameter",
+        "value": 90,
+        "unit": "μm",
+        "value_type": "numerical",
+        "specimen": "3Asphere-90",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "id": "PR-B010-P007-0003",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": "PC_3Asphere_microfluidic_photopolymerization",
+        "protocol": null,
+        "property": "mean_diameter",
+        "value": 150,
+        "unit": "μm",
+        "value_type": "numerical",
+        "specimen": "3Asphere-150",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "id": "PR-B010-P007-0004",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": "PC_3Asphere_microfluidic_photopolymerization",
+        "protocol": null,
+        "property": "coefficient_of_variation_of_size",
+        "value": 2.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "less than",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "id": "PR-B010-P007-0005",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_invitro_degradation_HAase",
+        "property": "degradation_percentage",
+        "value": 35,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "conditions": "HAase 20 U/mL, within first 2 weeks",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "id": "PR-B010-P007-0010",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_invitro_degradation_HAase",
+        "property": "degradation_percentage",
+        "value": 73,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "HAase 20 U/mL, after 8 weeks",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "id": "PR-B010-P007-0011",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_invivo_degradation_subcutaneous",
+        "property": "degradation_percentage",
+        "value": 17,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "conditions": "subcutaneous implantation in rats, first week",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "id": "PR-B010-P007-0012",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_invivo_degradation_subcutaneous",
+        "property": "degradation_percentage",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "more than",
+        "conditions": "subcutaneous implantation in rats, after 8 weeks",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "id": "PR-B010-P007-0013",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_CCK8_cytotoxicity",
+        "property": "cell_viability",
+        "value": 95,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "over",
+        "conditions": "48 h incubation, L929, Hepa1-6, SMMC-7721, HepG2, VX2",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "id": "PR-B010-P007-0014",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_hemolysis",
+        "property": "hemolysis_rate",
+        "value": 1.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "below",
+        "conditions": "3Asphere concentration 0.2–1.0 mg/mL",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "id": "PR-B010-P007-0015",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_shear_rate_sweep_rheology",
+        "property": "viscosity",
+        "value": 20,
+        "value_range": "20–1400",
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "conditions": "varying shear rates, 37 °C",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "id": "PR-B010-P007-0016",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_oscillatory_strain_sweep",
+        "property": "storage_modulus",
+        "value": 90,
+        "value_range": "90–100",
+        "unit": "Pa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "id": "PR-B010-P007-0017",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_compression_texture_analyzer",
+        "property": "compression_force_at_50pct_strain",
+        "value": 0.8,
+        "unit": "N",
+        "value_type": "numerical",
+        "qualifier": "ca.",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "id": "PR-B010-P007-0018",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_capillary_embolization",
+        "property": "ratio_embolized_to_theoretical_volume",
+        "value": 1.3,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "3Asphere-90",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "id": "PR-B010-P007-0021",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_capillary_embolization",
+        "property": "void_fraction",
+        "value": 28,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "id": "PR-B010-P007-0022",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_capillary_embolization",
+        "property": "aspect_ratio",
+        "value": 1.17,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "id": "PR-B010-P007-0023",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_Th-3Asphere",
+        "process": "PC_Th_loading",
+        "protocol": "TP_drug_loading_BCA",
+        "property": "drug_loading_efficiency",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "conditions": "theoretical DLC 2.5–7.5 wt.%",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "id": "PR-B010-P007-0024",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_Th-3Asphere",
+        "process": null,
+        "protocol": "TP_CCK8_cytotoxicity",
+        "property": "cell_viability",
+        "value": 95,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "more than",
+        "conditions": "Hepa1-6, HepG2, L929, 48 h",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "id": "PR-B010-P007-0025",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": "PC_EPI_loading",
+        "protocol": null,
+        "property": "drug_loading_time",
+        "value": 1,
+        "unit": "min",
+        "value_type": "numerical",
+        "qualifier": "within",
+        "conditions": "theoretical DLC 30 wt.%",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "id": "PR-B010-P007-0026",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": "TP_drug_loading_UV",
+        "property": "drug_concentration_loaded",
+        "value": 100,
+        "unit": "mg/mL",
+        "value_type": "numerical",
+        "qualifier": "up to",
+        "conditions": "theoretical DLC 10–50 wt.%",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "id": "PR-B010-P007-0027",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": "TP_drug_loading_UV",
+        "property": "drug_loading_efficiency",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "150 mM NaCl",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "id": "PR-B010-P007-0028",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": "TP_EPI_release",
+        "property": "cumulative_drug_release",
+        "value": 95,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "more than",
+        "conditions": "PBS pH 6.5 with 50 U/mL HAase, over 56 days",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "id": "PR-B010-P007-0029",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": "TP_EPI_release",
+        "property": "cumulative_drug_release",
+        "value": 13,
+        "unit": "%",
+        "value_type": "numerical",
+        "qualifier": "approximately",
+        "conditions": "PBS pH 6.5 + 10% FBS + HAase, 24 h",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "id": "PR-B010-P007-0030",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": "TP_EPI_release",
+        "property": "cumulative_drug_release",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "conditions": "PBS pH 6.5 + 10% FBS + HAase, 48 h",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "id": "PR-B010-P007-0031",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_EPI-3Asphere",
+        "process": null,
+        "protocol": null,
+        "property": "median_survival_time",
+        "value": 63,
+        "unit": "days",
+        "value_type": "numerical",
+        "specimen": "VX2 tumor-bearing rabbits, EPI-3Asphere group",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "id": "PR-B010-P007-0032",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": null,
+        "property": "median_survival_time",
+        "value": 47,
+        "unit": "days",
+        "value_type": "numerical",
+        "specimen": "VX2 tumor-bearing rabbits treated with 3Asphere-90",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "id": "PR-B010-P007-0033",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_IVIS_biodistribution",
+        "property": "tumor_accumulation_percentage_of_total_liver",
+        "value": 45.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "3Asphere-60",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "id": "PR-B010-P007-0034",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_IVIS_biodistribution",
+        "property": "tumor_accumulation_percentage_of_total_liver",
+        "value": 33.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "3Asphere-90",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "id": "PR-B010-P007-0035",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": "TP_IVIS_biodistribution",
+        "property": "tumor_accumulation_percentage_of_total_liver",
+        "value": 10.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "3Asphere-150",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "id": "PR-B010-P007-0036",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_3Asphere_HA-AMA",
+        "process": null,
+        "protocol": null,
+        "property": "embolized_vessel_diameter",
+        "value": 20,
+        "value_range": "20–60",
+        "unit": "μm",
+        "value_type": "numerical",
+        "qualifier": "down to",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "id": "PR-B010-P007-0037",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_HA_CD44_adhesion",
+        "name": "HA-CD44 ligand-receptor binding mediates active adhesion of 3Asphere to CD44-positive tumor vessel endothelial cells",
+        "driver": "specific ligand-receptor interaction between hyaluronic acid (HA) in 3Asphere and CD44 overexpressed on tumor-associated vessel endothelial cells",
+        "response_property": "active adhesion/binding of microspheres to CD44-positive endothelial cells and tumor vasculature",
+        "direction": "increase",
+        "material_family": "hyaluronic acid-based crosslinked microspheres (3Asphere)",
+        "scope_features": "requires CD44 overexpression on target cells; HA must be accessible on microsphere surface; authors note blocking CD44 may also inhibit endothelial proliferation/migration and pathological angiogenesis",
+        "mechanism_category": "author interpretation (ligand-receptor mediated active targeting)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_HAase_degradation",
+        "name": "Endogenous hyaluronidase degrades HA-based 3Asphere",
+        "driver": "enzymatic cleavage of hyaluronic acid by hyaluronidase (HAase)",
+        "response_property": "in vitro and in vivo degradation of 3Asphere",
+        "direction": "increase with HAase concentration and time",
+        "material_family": "hyaluronic acid-based crosslinked microspheres (3Asphere)",
+        "scope_features": "degradation rate depends on HAase concentration; in vivo subcutaneous degradation progressive; authors conclude enzymatic degradation by endogenous HAase makes it absorbable in vivo",
+        "mechanism_category": "author interpretation (enzymatic biodegradation)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_EPI_loading_electrostatic_Hbond",
+        "name": "Electrostatic and hydrogen-bond interactions drive epirubicin loading into 3Asphere",
+        "driver": "electrostatic and hydrogen-bond interactions between epirubicin and 3Asphere",
+        "response_property": "drug loading efficiency (DLE) of epirubicin in 3Asphere",
+        "direction": "decrease when ionic strength (NaCl) or urea is added",
+        "material_family": "hyaluronic acid-based crosslinked microspheres (3Asphere) with anthracycline payloads",
+        "scope_features": "inferred from reduced DLE upon addition of NaCl or urea; authors state loading is predominantly driven by electrostatic and hydrogen-bond interactions",
+        "mechanism_category": "author interpretation (interaction-based loading mechanism)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_thrombin_fibrin_clotting",
+        "name": "Encapsulated thrombin cleaves fibrinogen to fibrin, promoting obstructive thrombosis and tumor vascular infarction",
+        "driver": "proteolytic cleavage of fibrinogen to fibrin by released thrombin",
+        "response_property": "blood clot/thrombus formation and occlusion of distal and fine tumor vessels",
+        "direction": "increase (thrombin addition enhances thrombosis and vessel infarction relative to 3Asphere alone)",
+        "material_family": "thrombin-loaded hyaluronic acid-based microspheres (Th-3Asphere)",
+        "scope_features": "released thrombin mainly localized at tumor sites with little effect on systemic coagulation indices (APTT, TT, PT, FIB not obviously affected)",
+        "mechanism_category": "author interpretation (enzymatic coagulation cascade)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_elasticity_vessel_adaptable_embolization",
+        "name": "High viscoelastic deformability enables vessel-adaptable compact stacking and distal embolization",
+        "driver": "high elasticity and deformability (low compression force, low storage modulus) of 3Asphere",
+        "response_property": "compact vascular stacking and embolization of fine vessels down to 20–60 μm",
+        "direction": "increase (greater deformability promotes tight aggregation and distal penetration)",
+        "material_family": "hyaluronic acid-based crosslinked microspheres (3Asphere)",
+        "scope_features": "authors note blood vessels in rabbits are considerably smaller than in humans; smaller-sized microspheres could enter normal distal liver vessels causing necrosis",
+        "mechanism_category": "author interpretation (mechanical deformation-mediated embolization)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

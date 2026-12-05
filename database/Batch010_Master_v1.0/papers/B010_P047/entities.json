@@ -1,0 +1,918 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GRAPHENE-PVP-INK",
+        "name": "graphene/PVP ink (graphene flakes stabilized by polyvinylpyrrolidone)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PVP",
+            "role": "stabilizer",
+            "amount": 1.2,
+            "unit": "mg/mL",
+            "basis": "ethanol dispersion"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PVP",
+        "name": "polyvinylpyrrolidone (PVP)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PEDOT-PSS",
+        "name": "PEDOT:PSS",
+        "material_type": "polymer_complex",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PEDOT-PSS-INK",
+        "name": "PEDOT:PSS ink (diluted in water/ethanol)",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC-PEDOT-PSS",
+            "role": "solute",
+            "amount": 0.5,
+            "unit": "mg/mL",
+            "basis": "final ink concentration"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PE",
+        "name": "polyethylene (PE) substrate",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-G-PE",
+        "name": "graphene-coated PE (G-PE)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PE",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-GRAPHENE-PVP-INK",
+            "role": "coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-GP-PE",
+        "name": "graphene/PEDOT:PSS multilayer on PE (G/P-PE)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-PE",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-PEDOT-PSS-INK",
+            "role": "conductive layer"
+          },
+          {
+            "ref": "MC-GRAPHENE-PVP-INK",
+            "role": "top coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GRAPHENE-INK-PREP",
+        "name": "graphene ink preparation (LPE with PVP)",
+        "stage": "synthesis",
+        "operations": [
+          "dispersion of graphite flakes in ethanol (10 mg/mL) with PVP (1.2 mg/mL)",
+          "sonication in ultrasonic bath at 10 °C for 9 h",
+          "centrifugation 1 h at 1400 RCF",
+          "collect top 80% of dispersion",
+          "sonication 10 min before deposition"
+        ],
+        "inputs": [
+          "MC-PVP"
+        ],
+        "products": [
+          "MC-GRAPHENE-PVP-INK"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PEDOT-PSS-INK-PREP",
+        "name": "PEDOT:PSS ink preparation",
+        "stage": "processing",
+        "operations": [
+          "dilution of PEDOT:PSS aqueous solution (1 mg/mL) with ethanol to 0.50 mg/mL",
+          "sonication 10 min before deposition"
+        ],
+        "inputs": [
+          "MC-PEDOT-PSS"
+        ],
+        "products": [
+          "MC-PEDOT-PSS-INK"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PE-UVOZONE",
+        "name": "PE substrate cleaning and UV-ozone treatment",
+        "stage": "post-treatment",
+        "operations": [
+          "wash PE in ethanol 30 s, dry under nitrogen",
+          "cut PE into 1.5 cm x 1.5 cm pieces",
+          "UV-ozone treatment 10 min"
+        ],
+        "inputs": [
+          "MC-PE"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-SPRAY-GRAPHENE",
+        "name": "spray coating of graphene ink onto PE",
+        "stage": "processing",
+        "operations": [
+          "spray coating of graphene ink at various deposition times (5 s to 5 min)",
+          "airbrush 45° angle, 1 bar compressed air, distance 13 cm, sample holder rotating ~30 rpm"
+        ],
+        "inputs": [
+          "MC-PE",
+          "MC-GRAPHENE-PVP-INK"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PHOTONIC-ANNEAL",
+        "name": "photonic annealing of graphene coating",
+        "stage": "post-treatment",
+        "operations": [
+          "pulsed light annealing, spectral range 530–1400 nm, <1.5 ms flash, dose 2.5–5 J/cm2, 3 repetitions",
+          "dry in chemical fume hood"
+        ],
+        "inputs": [],
+        "products": [
+          "MC-G-PE"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-SPRAY-PEDOT-PSS",
+        "name": "spray coating of PEDOT:PSS onto PE",
+        "stage": "processing",
+        "operations": [
+          "spray coating 1 min 30 s, distance 20 cm",
+          "dry in chemical fume hood"
+        ],
+        "inputs": [
+          "MC-PE",
+          "MC-PEDOT-PSS-INK"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "name": "spray coating of graphene ink over PEDOT:PSS layer",
+        "stage": "processing",
+        "operations": [
+          "spray coating of graphene ink for 30 s"
+        ],
+        "inputs": [
+          "MC-GRAPHENE-PVP-INK"
+        ],
+        "products": [
+          "MC-GP-PE"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-UV-VIS",
+        "name": "UV–vis transmittance/absorption spectroscopy",
+        "technique": "UV–vis spectroscopy",
+        "instrument": "Agilent Cary 60 UV–vis",
+        "conditions": {
+          "spectral_range": "200–800 nm",
+          "measurement_points": "three different points per sample",
+          "cuvette_path_length": "10 mm"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-CONTACT-ANGLE",
+        "name": "static contact angle measurement",
+        "technique": "sessile drop contact angle",
+        "instrument": "First Ten Angstroms (FTA1000B)",
+        "conditions": {
+          "droplet_volume": "5 μL",
+          "temperature": "ambient",
+          "measurement_points": "three different points per sample"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-WATER-SPRAY-STABILITY",
+        "name": "water spray resistance test",
+        "technique": "continuous water spray exposure with transmittance monitoring",
+        "conditions": {
+          "spray_time": "5 min to 1 h",
+          "compressor_pressure": "2 bar",
+          "distance": "10 cm",
+          "rotation": "30 rpm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SHEET-RESISTANCE",
+        "name": "sheet resistance / I–V measurement",
+        "technique": "Van der Pauw four-point probe",
+        "instrument": "Karl Suss/Microtec PMF8 probe station with Keithley 4200-SCS",
+        "conditions": {
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-BENDING",
+        "name": "bending test with resistance monitoring",
+        "technique": "repeated bending between −180° and 180° with resistance measurement",
+        "conditions": {
+          "cycles": "10"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-THERMOELECTRIC",
+        "name": "thermoelectric/heater test",
+        "technique": "voltage bias with infrared thermography",
+        "instrument": "Keithley 2200-30-5 power source; FLIR ThermoCam B4",
+        "conditions": {
+          "bias_range": "0–30 V",
+          "dissipation_time": "3 min per point"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "name": "steady-state method thermal conductivity (SSM)",
+        "technique": "steady-state thermal conductivity",
+        "instrument": "PPMS DynaCool with TTO (Quantum Design)",
+        "conditions": {
+          "temperatures": "278, 303, 328 K",
+          "configuration": "four-probe lead, ultrahigh vacuum, copper isothermal shield",
+          "equation": "κ = −qΔx/ΔT"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-TENSILE-YM-PE-BARE",
+        "material": "MC-PE",
+        "process": "PC-PE-UVOZONE",
+        "protocol": null,
+        "property": "youngs_modulus",
+        "value": 59,
+        "unit": "MPa",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-YS-PE-BARE",
+        "material": "MC-PE",
+        "process": "PC-PE-UVOZONE",
+        "protocol": null,
+        "property": "yield_strength",
+        "value": 8,
+        "unit": "MPa",
+        "uncertainty": "± 0.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-UTS-PE-BARE",
+        "material": "MC-PE",
+        "process": "PC-PE-UVOZONE",
+        "protocol": null,
+        "property": "ultimate_tensile_strength",
+        "value": 11.5,
+        "unit": "MPa",
+        "uncertainty": "± 0.2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-YM-COMM-ANTIFOG-PE",
+        "material": "MC-PE",
+        "process": null,
+        "protocol": null,
+        "property": "youngs_modulus",
+        "value": 36,
+        "unit": "MPa",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-YS-COMM-ANTIFOG-PE",
+        "material": "MC-PE",
+        "process": null,
+        "protocol": null,
+        "property": "yield_strength",
+        "value": 4,
+        "unit": "MPa",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-UTS-COMM-ANTIFOG-PE",
+        "material": "MC-PE",
+        "process": null,
+        "protocol": null,
+        "property": "ultimate_tensile_strength",
+        "value": 5,
+        "unit": "MPa",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-YM-G-PE-30S",
+        "material": "MC-G-PE",
+        "process": "PC-SPRAY-GRAPHENE",
+        "protocol": null,
+        "property": "youngs_modulus",
+        "value": 108,
+        "unit": "MPa",
+        "uncertainty": "± 5",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-YS-G-PE-30S",
+        "material": "MC-G-PE",
+        "process": "PC-SPRAY-GRAPHENE",
+        "protocol": null,
+        "property": "yield_strength",
+        "value": 11,
+        "unit": "MPa",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TENSILE-UTS-G-PE-30S",
+        "material": "MC-G-PE",
+        "process": "PC-SPRAY-GRAPHENE",
+        "protocol": null,
+        "property": "ultimate_tensile_strength",
+        "value": 13,
+        "unit": "MPa",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-SR-PEDOT-PSS-CLEVIOS",
+        "material": "MC-PEDOT-PSS",
+        "process": "PC-SPRAY-PEDOT-PSS",
+        "protocol": "TP-SHEET-RESISTANCE",
+        "property": "sheet_resistance",
+        "value": 570,
+        "unit": "Ω/sq",
+        "uncertainty": "± 30",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-SR-GP-PE",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-SHEET-RESISTANCE",
+        "property": "sheet_resistance",
+        "value": 330,
+        "unit": "Ω/sq",
+        "uncertainty": "± 40",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TC-PE-303K",
+        "material": "MC-PE",
+        "process": "PC-PE-UVOZONE",
+        "protocol": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "property": "thermal_conductivity",
+        "value": 0.419,
+        "unit": "W m^-1 K^-1",
+        "uncertainty": "± 0.150",
+        "value_type": "numerical",
+        "value_condition": "303 K",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TC-PEDOT-PSS-PE-303K",
+        "material": "MC-PEDOT-PSS",
+        "process": "PC-SPRAY-PEDOT-PSS",
+        "protocol": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "property": "thermal_conductivity",
+        "value": 0.684,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "value_condition": "303 K",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TC-G-PE-303K",
+        "material": "MC-G-PE",
+        "process": "PC-PHOTONIC-ANNEAL",
+        "protocol": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "property": "thermal_conductivity",
+        "value": 0.828,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "value_condition": "303 K",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TC-GP-PE-303K",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "property": "thermal_conductivity",
+        "value": 1.606,
+        "unit": "W m^-1 K^-1",
+        "value_type": "numerical",
+        "value_condition": "303 K",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TC-GP-PE-328K",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-SSM-THERMAL-CONDUCTIVITY",
+        "property": "thermal_conductivity",
+        "value": 2,
+        "unit": "W m^-1 K^-1",
+        "uncertainty": "± 0.4",
+        "value_type": "numerical",
+        "value_condition": "328 K",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-SEEBECK-GP-PE",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "seebeck_coefficient",
+        "value": 596.5,
+        "unit": "μV/K",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-5V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 24,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "5 V bias",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-10V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 26.3,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "10 V bias",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-15V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 29,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "15 V bias",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-20V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 34.7,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "20 V bias",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-25V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 40.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "25 V bias",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HEATER-TEMP-30V",
+        "material": "MC-GP-PE",
+        "process": "PC-SPRAY-GRAPHENE-MULTILAYER",
+        "protocol": "TP-THERMOELECTRIC",
+        "property": "heater_temperature",
+        "value": 48.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "value_condition": "30 V bias",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-PE-BARE",
+        "material": "MC-PE",
+        "process": "PC-PE-UVOZONE",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 90,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-COMM-ANTIFOG-PE",
+        "material": "MC-PE",
+        "process": null,
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 70,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-G-PE-30S",
+        "material": "MC-G-PE",
+        "process": "PC-PHOTONIC-ANNEAL",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 45,
+        "unit": "°",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-G-PE-30S-AGED-2W",
+        "material": "MC-G-PE",
+        "process": "PC-PHOTONIC-ANNEAL",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 44,
+        "unit": "°",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "value_condition": "as-prepared",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-G-PE-AGED-2M",
+        "material": "MC-G-PE",
+        "process": "PC-PHOTONIC-ANNEAL",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 46,
+        "unit": "°",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "value_condition": "after 2 months",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CA-G-PE-AGED-4M",
+        "material": "MC-G-PE",
+        "process": "PC-PHOTONIC-ANNEAL",
+        "protocol": "TP-CONTACT-ANGLE",
+        "property": "water_contact_angle",
+        "value": 47,
+        "unit": "°",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "value_condition": "after 4 months",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-ANTIFOG-PVP-HYDROPHILICITY",
+        "name": "PVP component of graphene-PVP coating lowers PE water contact angle (antifog)",
+        "driver": "hydrophilic character of the PVP used as graphene stabilizer in the graphene coating",
+        "response_property": "water_contact_angle",
+        "direction": "decrease",
+        "material_family": "graphene/PVP coating on polyethylene",
+        "scope_features": "authors state graphene itself is intrinsically hydrophobic and believe the PVP-stabilized coating is primarily responsible for the hydrophilic character; detailed mechanism investigation was beyond scope",
+        "mechanism_category": "empirical_observation",
+        "description": "The authors adopted a strategy of using a graphene coating as a stabilizer for PE, which they believe is primarily responsible for the hydrophilic character of the coating, given graphene's intrinsic hydrophobicity. The graphene-PVP coating lowers the water contact angle of PE.",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-ANTIFOG-LOW-CA-LOW-SCATTERING",
+        "name": "Lower contact angle reduces light angular dispersion/scattering from droplets",
+        "driver": "contact angle (wetting properties) of water on the surface",
+        "response_property": "optical_transmittance",
+        "direction": "increase",
+        "material_family": "antifog-coated greenhouse polymer panels",
+        "scope_features": "passive antifog strategy based on engineering surface-water affinity; higher CA gives higher droplet radius of curvature and higher angular dispersion of transmitted light, so lower CA reduces optical losses",
+        "mechanism_category": "classical_physics",
+        "description": "The higher the CA, the higher the radius of curvature of drops on the greenhouse surface, meaning a higher angular dispersion of the light passing through the drops and thus higher optical losses; reducing CA via a hydrophilic coating reduces light scattering and realizes the antifog effect.",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PHOTONIC-ANNEAL-CARBONIZES-PVP-STABILITY",
+        "name": "Photonic annealing carbonizes PVP and improves graphene coating water stability/adhesion",
+        "driver": "pulsed-light photonic annealing (local surface thermal annealing, carbonization of PVP, surface polymer softening)",
+        "response_property": "coating_stability_under_water_exposure",
+        "direction": "increase",
+        "material_family": "PVP-stabilized graphene coatings on thermally sensitive polymer (PE) substrates",
+        "scope_features": "designed to locally anneal the surface without damaging PE (melting 90-110 C); photonic annealing proved successful for improving graphene coating stability in aqueous solution",
+        "mechanism_category": "author_interpretation",
+        "description": "Photonic annealing is designed to achieve local thermal annealing limited to the surface, carbonizing the PVP and probably increasing graphene adhesion as an effect of surface polymer softening, thereby improving coating stability under water exposure; a coating without photonic annealing showed transmittance increase after water spray, while annealed samples showed negligible variation.",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-GRAPHENE-CONDUCTION-NETWORK-TC",
+        "name": "Graphene provides efficient thermally conductive network; PEDOT:PSS enhances interfacial phonon transport",
+        "driver": "graphene percolating conduction network and PEDOT:PSS-mediated interfacial phonon transport in the multilayer coating",
+        "response_property": "thermal_conductivity",
+        "direction": "increase",
+        "material_family": "graphene and graphene/PEDOT:PSS multilayer coatings on polyethylene",
+        "scope_features": "author states complementary effects of PEDOT:PSS enhancing interfacial phonon transport and graphene providing efficient conduction networks, particularly at elevated temperatures",
+        "mechanism_category": "author_interpretation",
+        "description": "The G/P-PE sample exhibits the steepest temperature dependence of thermal conductivity, which the authors attribute to complementary effects of PEDOT:PSS enhancing interfacial phonon transport and graphene providing efficient conduction networks, particularly at elevated temperatures; the graphene layer plays a more important role in providing thermal conductivity than the PEDOT:PSS layer.",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-HEATER-JOULE-DISSIPATION",
+        "name": "Resistive Joule heating of conductive G/P-PE film under voltage bias raises temperature",
+        "driver": "dissipated electrical power (Joule heating, Q = V^2/R x t) under applied voltage bias",
+        "response_property": "heater_temperature",
+        "direction": "increase",
+        "material_family": "conductive graphene/PEDOT:PSS multilayer on flexible polymer substrate",
+        "scope_features": "low-temperature (<100 C) heater regime; at low voltages a nonuniform percolation-like regime produces hot spots, at higher voltages a more gradual temperature increase",
+        "mechanism_category": "classical_physics",
+        "description": "Biasing the conductive G/P-PE film with a power source dissipates heat according to Q = V^2/R x t, raising the film temperature; the temperature trend as a function of voltage is similar to literature, with a nonuniform percolation regime at low voltages and a more gradual increase at higher voltages.",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

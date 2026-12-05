@@ -2,12 +2,12 @@
 
 Structured five-entity scientific database for polymer adhesives, functional coatings, and hydrogels built strictly under the locked upstream PolyWiki Skill (`PolyFT/PolyWiki-Extraction-Skill` @ `v1.0-rc2`, Commit `a5852abc7457fa745e732d5116ff9274fdf849ba`, `SUPPLIED-CORPUS TEXT ONLY`, `active=0`).
 
-## Database Overview (286 CAS Q1/Q2 Papers; Provisional Versioned Archive)
+## Database Overview (462 Papers; Provisional Versioned Archive)
 
-- **Journal Quality Gate**: **221** CAS 1区 Top + **65** CAS 2区 (JCR Q1) + **0** CAS 3区 (empirically verified via 2025 CAS Partition Table & JCR Q1).
-- **Scale**: **19738** structured five-entity records (**9426** `PropertyRecord`s) + **20805** verbatim text evidence records.
-- **Official Dual Validation**: **286 / 286** pass unmodified official `validate_current.py` (`0 structural_errors`), and all newly added batches (`Batch005`–`Batch009`, including full `164/164` Batch008 effective view) pass official `validate_text_evidence.py` (`0 text_evidence_errors`).
-- **Governance Status**: **Provisional Versioned Archive** (`provisional_versioned_archive`) (`scientifically_verified = false`, `knowledge_base_approved = false`, awaiting final human expert sign-off before formal knowledge-base release). Substantive non-empty gate enforced: `49` papers with `0` `PropertyRecord`s after lossless evidence quarantine are held back in offline review (`HELD_BACK_PAPERS.csv`).
+- **Journal Quality Gate (legacy 286-paper archive)**: **221** CAS 1区 Top + **65** CAS 2区 (JCR Q1) + **0** CAS 3区 (empirically verified via 2025 CAS Partition Table & JCR Q1).
+- **Scale**: **28930** structured five-entity records (**13686** `PropertyRecord`s) + **30148** verbatim text evidence records.
+- **Official Dual Validation**: **462 / 462** pass unmodified official `validate_current.py` (`0 structural_errors`), and all newly added batches (`Batch005`–`Batch009`, including full `164/164` Batch008 effective view) pass official `validate_text_evidence.py` (`0 text_evidence_errors`).
+- **Governance Status**: **Provisional Versioned Archive** (`provisional_versioned_archive`) (`scientifically_verified = false`, `knowledge_base_approved = false`, awaiting final human expert sign-off before formal knowledge-base release). For Batch002 through Batch009, the substantive non-empty gate holds back `49` papers with `0` `PropertyRecord`s after lossless evidence quarantine in offline review (`HELD_BACK_PAPERS.csv`).
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -19,11 +19,14 @@ Structured five-entity scientific database for polymer adhesives, functional coa
 | `database/Batch007_Acrylate_Master_v1.0/` | 13 | 9 CAS 1区 Top + 4 CAS 2区 (JCR Q1) | `OWNER_TARGETED_REMEDIATED_PROVISIONAL` (2022-2026 Acrylate all-domain OA; `3` held back) |
 | `database/Batch008_Master_v1.1/` | 134 | 90 CAS 1区 Top + 44 CAS 2区 (JCR Q1) | `OWNER_ADJUDICATED_PROVISIONAL_V1_1` (61 papers upgraded from frozen `Batch008_Master_v1.0`; 140/140 closure ledger; `30` held back) |
 | `database/Batch009_Master_v1.0/` | 5 | 5 CAS 1区 Top + JCR Q1 | `OWNER_AUTHORIZED_PROVISIONAL_VERSIONED_ARCHIVE` (Provisional Versioned Archive; first 5 `GATE_PASS_READY`; `4` held back; `scientifically_verified = false`, `knowledge_base_approved = false`) |
+| `database/Batch010_Master_v1.0/` | 176 | 120 `Core_Research` / 56 `CrossDomain_Reference` | **Provisional Versioned Archive**; `OWNER_AUTHORIZED_PROVISIONAL_VERSIONED_ARCHIVE`; `scientifically_verified = false`, `knowledge_base_approved = false` |
+
+Batch010 source: `Batch010_Remediation_v02_1`; 61 papers held back and `B010_P001` excluded. The frozen Batch008 v1.0 remains historical; the active 462-paper view uses Batch008 v1.1.
 
 ## Key Engineering & Quality-Gate Assets
 
 - **Strict Upstream Skill Lock**: `UPSTREAM_SKILL_LOCK.md` & `skill/upstream/UPSTREAM_REFERENCE.md` — strictly follows unmodified official `PolyWiki-Extraction-Skill` (`v1.0-rc2`, Commit `a5852ab`) with no custom prompt/rule overrides.
-- **Unified 286-Paper Indexes**: `database/ALL_286_PAPERS_MASTER_INDEX.csv` & `database/ALL_286_ENTITIES_UNIFIED_INDEX.csv` (includes explicit `scientific_review_tier` column).
+- **Latest release entrypoints (462 papers)**: [`ALL_462_PAPERS_MASTER_INDEX.csv`](database/ALL_462_PAPERS_MASTER_INDEX.csv) & [`ALL_462_ENTITIES_UNIFIED_INDEX.csv`](database/ALL_462_ENTITIES_UNIFIED_INDEX.csv): 462 papers and 28,930 entities, with explicit `scientific_review_tier`. Frozen `ALL_286_*` indexes remain unchanged.
 - **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `21/21 OK`):
   - `scripts/pmc_xml_to_clean_md.py` — Gate 1 clean text-only XML-to-Markdown converter
   - `scripts/readonly_quality_gate.py` — Gates 2 & 3 strictly read-only 6-check anti-contamination gate (with in-process official `validate_text_evidence()` parity)

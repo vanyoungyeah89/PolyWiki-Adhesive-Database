@@ -1,0 +1,471 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PNIPAM-AM-hydrogel",
+        "name": "Poly(N-isopropylacrylamide-co-acrylamide) hydrogel",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "NIPAM",
+            "role": "monomer",
+            "amount": 2.0,
+            "unit": "g"
+          },
+          {
+            "ref": "AM",
+            "role": "monomer",
+            "amount": 0.315,
+            "unit": "g"
+          },
+          {
+            "ref": "MBAA",
+            "role": "crosslinker",
+            "amount": 0.224,
+            "unit": "g"
+          }
+        ],
+        "sequence_structure": "copolymer",
+        "notes": "Molar ratio of NIPAM:AM ≈4:1 reported in synthesis.",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "NIPAM",
+        "name": "N-isopropylacrylamide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "AM",
+        "name": "Acrylamide",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MBAA",
+        "name": "Methylene-bis-acrylamide",
+        "material_type": "small_molecule",
+        "role": "crosslinker",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "nanodiamond-NV",
+        "name": "Nanodiamond with NV ensemble",
+        "material_type": "inorganic_particle",
+        "notes": "Purchased from NaBond Technologies; ≈1600 NV centers per nanocrystal; dispersed in ethanol at 10 μg mL−1; surface dominated by ─OH.",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PNIPAM-AM-ND-hydrogel",
+        "name": "ND-containing PNIPAM-AM hydrogel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "PNIPAM-AM-hydrogel",
+            "role": "matrix"
+          },
+          {
+            "ref": "nanodiamond-NV",
+            "role": "sensor",
+            "amount": 10,
+            "unit": "μg mL−1"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PNIPAM-AM-ZnSO4-electrolyte",
+        "name": "PNIPAM-AM hydrogel ZnSO4 electrolyte",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "PNIPAM-AM-hydrogel",
+            "role": "polymer",
+            "amount": 1,
+            "unit": "g"
+          },
+          {
+            "ref": "ZnSO4",
+            "role": "electrolyte_salt",
+            "amount": 0.1,
+            "unit": "M"
+          }
+        ],
+        "notes": "Hydrogel electrolyte concentration 0.2 g mL−1; also prepared at 0.1 g mL−1 and other concentrations.",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ZnSO4",
+        "name": "Zinc sulfate",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "synthesis-PNIPAM-AM",
+        "process_stage": "synthesis",
+        "name": "Free radical copolymerization of NIPAM, AM and MBAA",
+        "inputs": [
+          "NIPAM",
+          "AM",
+          "MBAA"
+        ],
+        "products": [
+          "PNIPAM-AM-hydrogel"
+        ],
+        "conditions": "Stirred at 70 °C under nitrogen for 0.5 h; KPS 0.033 g added as initiator; reaction continued 8 h at 70 °C with stirring at 300 r min−1; stopped by cooling in ice water.",
+        "operations": [
+          "mixing monomers in DMF",
+          "nitrogen purging and stirring at 70 °C for 0.5 h",
+          "adding KPS initiator",
+          "reaction 8 h at 70 °C, 300 r min−1",
+          "cooling in ice water to stop"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "purification-PNIPAM-AM",
+        "process_stage": "synthesis",
+        "name": "Precipitation and vacuum drying of PNIPAM-AM copolymer",
+        "inputs": [
+          "PNIPAM-AM-hydrogel"
+        ],
+        "products": [
+          "PNIPAM-AM-hydrogel"
+        ],
+        "operations": [
+          "precipitation with acetone",
+          "placing precipitate in Teflon pan",
+          "vacuum drying at 50 °C for 12 h"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ODMR-device-assembly",
+        "process_stage": "processing",
+        "name": "Assembly of ODMR measurement device with ND-hydrogel",
+        "inputs": [
+          "PNIPAM-AM-ND-hydrogel"
+        ],
+        "operations": [
+          "cell built on PCB with pre-glued cover glass",
+          "Cu wire ≈25 µm for microwave introduction",
+          "ND-hydrogel mixture dropped on substrate",
+          "another cover glass placed over",
+          "edge sealed with epoxy resin",
+          "heating ceramic placed on top"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "hydrogel-electrolyte-preparation",
+        "process_stage": "processing",
+        "name": "Preparation of ND-containing hydrogel electrolyte",
+        "inputs": [
+          "nanodiamond-NV",
+          "ZnSO4",
+          "PNIPAM-AM-hydrogel"
+        ],
+        "products": [
+          "PNIPAM-AM-ZnSO4-electrolyte"
+        ],
+        "operations": [
+          "diluting ND stock to 10 µg mL−1 in deionized water",
+          "mixing with ZnSO4·7H2O and sonicating 10 min",
+          "adding dried PNIPAM-AM powder",
+          "sealing and sonicating 30 min",
+          "drying oven at 25 °C for 3 h",
+          "repeating sonication and stewing three times",
+          "sonication 30 min before each experiment"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "confocal-fluorescence-imaging",
+        "name": "Confocal fluorescence imaging of FITC-labelled hydrogel",
+        "technique": "Confocal laser scanning microscopy",
+        "instrument": "Leica TCS SP8 X confocal microscope",
+        "parameters": "473 nm excitation laser; temperature controlled by heating ceramic",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "raman-spectroscopy",
+        "name": "Raman spectroscopy of hydrogel",
+        "technique": "Raman spectroscopy",
+        "instrument": "Renishaw inVia confocal Raman spectrometer; Olympus BX40 microscope 50x long working distance objective; Cobalt Samba 300 532 nm laser; iVac 316 CCD at −70 °C",
+        "parameters": "Spectral resolution 1 cm−1; wavenumber range 50–4000 cm−1; backscattering geometry",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "differential-phonon-spectra",
+        "name": "Differential phonon spectra analysis of OH stretching",
+        "technique": "Data processing of Raman spectra",
+        "parameters": "3050–3800 cm−1 range selected; exponential baseline subtraction; normalized by integrated area A",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "property": "lower critical solution temperature",
+        "value": 45,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "PNIPAM-AM aqueous solution at concentration 0.2 g mL−1",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-B010-P142-0001",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "zero_field_splitting",
+        "value": 2869.34,
+        "unit": "MHz",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "individual NDs in hydrogel at room temperature",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-B010-P142-0002",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "zero_field_splitting",
+        "value": 2866.75,
+        "unit": "MHz",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "individual NDs in hydrogel after sol-gel transition at ≈60 °C",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-B010-P142-0003",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "local_temperature",
+        "value": 59.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "individual NDs in hydrogel after sol-gel transition at ≈60 °C",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-B010-P142-0004",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "particle_translation_speed_limit",
+        "value": 1,
+        "unit": "µm s−1",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "ND tracking in hydrogel at room temperature",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-B010-P142-0005",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "particle_displacement",
+        "value_range": "a few micrometers in 350 s",
+        "value": "few",
+        "unit": "µm",
+        "value_type": "categorical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "representative ND in hydrogel at room temperature",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-B010-P142-0006",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "particle_displacement",
+        "value": 0.5,
+        "unit": "µm",
+        "value_type": "numerical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "ND in water poor phase after sol-gel transition at ≈60 °C",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "id": "PR-B010-P142-0007",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "property": "particle_displacement",
+        "value": 1,
+        "unit": "µm in 300 s",
+        "value_type": "categorical",
+        "material": "PNIPAM-AM-ND-hydrogel",
+        "process": null,
+        "protocol": null,
+        "specimen": "ND at interface of water rich and poor phases after sol-gel transition at ≈60 °C",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-B010-P142-0008",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "mech-phase-separation-blocks-ion-conduction",
+        "driver": "Inhomogeneous phase separation at microscopic scale after sol-gel transition, forming a physical 'wall' of water poor phase that blocks ion conduction pathways",
+        "response_property": "ion conduction / ion migration",
+        "direction": "↓",
+        "material_family": "PNIPAM-AM hydrogel electrolyte",
+        "scope_features": "Requires a specific hydrogel concentration; at low hydrogel concentration the water poor phase cannot completely block ion transference due to existing ion-conductive pathways; at high concentration the water poor phase covers the electrode surface and blocks pathways, shutting down the switch above LCST.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "mech-water-poor-phase-local-temperature-variation",
+        "driver": "Fast heat transfer with the water rich phase when NDs are located at the interface of the two phases",
+        "response_property": "local temperature distribution",
+        "direction": "↓ (standard deviation of local temperatures in water poor phase smaller than at the boundary)",
+        "material_family": "PNIPAM-AM hydrogel after sol-gel transition",
+        "scope_features": "Observed for NDs located in water poor phase vs at the boundary of water rich/poor phases at ≈60 °C.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "mech-water-poor-phase-viscosity-enhancement",
+        "driver": "NDs in water poor phase are almost in a fixed state with little rotation and translation, indicating a significant enhancement in viscosity",
+        "response_property": "viscosity",
+        "direction": "↑",
+        "material_family": "PNIPAM-AM hydrogel after sol-gel transition",
+        "scope_features": "Observed for NDs located in water poor phase after sol-gel transition at ≈60 °C.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "mech-confined-water-not-major-contributor-to-ion-shut-down",
+        "driver": "Confined or frozen state of water molecules",
+        "response_property": "ion migration shut-down",
+        "direction": "not a major contributor",
+        "material_family": "PNIPAM-AM hydrogel",
+        "scope_features": "Although water molecules were in a confined state, physical and chemical activities remained high, enabling free particle rotation and translation in water rich phase after sol-gel transition; thus the confined/frozen state of water molecules was not a major contributor to ion migration shut-down at high temperatures.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

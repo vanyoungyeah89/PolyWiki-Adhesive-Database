@@ -1,0 +1,759 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-pHEMA-hydrogel",
+        "name": "poly(2-hydroxyethyl methacrylate) hydrogel (pHEMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-Irgacure184",
+            "role": "photoinitiator",
+            "amount": 7,
+            "unit": "mg"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-Irgacure184",
+        "name": "Irgacure 184 photoinitiator",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-Ox-pHEMA",
+        "name": "laccase/TEMPO-oxidized pHEMA hydrogel (Ox-pHEMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-pHEMA-hydrogel",
+            "role": "base_network"
+          },
+          {
+            "ref": "MC-TEMPO",
+            "role": "oxidation_mediator"
+          },
+          {
+            "ref": "MC-laccase",
+            "role": "oxidation_catalyst"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-TEMPO",
+        "name": "TEMPO (2,2,6,6-tetramethylpiperidinyl-1-oxy)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-laccase",
+        "name": "laccase from Trametes versicolor",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-sodium-hyaluronate",
+        "name": "sodium hyaluronate (HA)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-ADH",
+        "name": "adipic acid dihydrazide (ADH)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-EDC",
+        "name": "N'-ethyl-N-(3-(dimethylamino)propyl)carbodiimide (EDC)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-HA-pHEMA",
+        "name": "HA-Hzd coated Ox-pHEMA hydrogel (HA-pHEMA)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-Ox-pHEMA",
+            "role": "base_network"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-laccase-TEMPO-oxidation",
+        "name": "laccase/TEMPO-mediated oxidation of pHEMA to Ox-pHEMA",
+        "process_stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-pHEMA-hydrogel"
+          },
+          {
+            "ref": "MC-TEMPO"
+          },
+          {
+            "ref": "MC-laccase"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-Ox-pHEMA"
+          }
+        ],
+        "operations": [
+          "Immersion of pHEMA hydrogel in sodium acetate buffer (50 mM, pH 5.0) containing TEMPO for 30 min",
+          "Addition of laccase to 250 mg/L TEMPO and 250 mg/L laccase under oxygen purging (1 bubble/s)",
+          "Stirring at room temperature for 24 h",
+          "Rinsing in sodium acetate buffer (3 × 5 min)",
+          "Immersion in water for 8 h to remove TEMPO and laccase"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-HA-Hzd-synthesis",
+        "name": "EDC-mediated coupling of ADH to HA to form HA-Hzd",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-sodium-hyaluronate"
+          },
+          {
+            "ref": "MC-ADH"
+          },
+          {
+            "ref": "MC-EDC"
+          }
+        ],
+        "products": [],
+        "operations": [
+          "Dissolving sodium hyaluronate (60 mg) at 5 mg/mL in DIW",
+          "Dissolving ADH (1.1 g) in 12 mL water and adding to HA solution after syringe filtration (5 μm)",
+          "Magnetic stirring 30 min",
+          "Adjusting pH to 4.75 with HCl",
+          "Adding EDC (0.1 g in 1 mL water) dropwise",
+          "Maintaining pH 4.75−4.80 with 0.1 M HCl over 4 h reaction",
+          "Stopping reaction by raising pH to 7.0 with NaOH",
+          "Dialysis (MWCO 14 kDa): 100 mM NaCl (3 × 24 h), 1:3 ethanol:water (24 h), DIW (3 × 24 h)",
+          "Filtration (5 μm) and lyophilization"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-HA-coating",
+        "name": "HA-Hzd dip-coating of Ox-pHEMA via hydrazone/amide click coupling",
+        "process_stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-Ox-pHEMA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-HA-pHEMA"
+          }
+        ],
+        "operations": [
+          "Dissolving HA-Hzd at 2 mg/mL in DIW overnight",
+          "Cutting/punching pHEMA hydrogel into disks (0.65 cm diameter, ~1 mm thickness)",
+          "Immersion of gel disk in 25 mL HA-Hzd solution at room temperature for 8 h",
+          "Rinsing with DIW (3 × 5 min)"
+        ],
+        "form": "coated hydrogel disk",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-FITC-HA-Hzd-labeling",
+        "name": "FITC labeling of HA-Hzd",
+        "process_stage": "synthesis",
+        "inputs": [],
+        "operations": [
+          "Reacting 50 mg HA-Hzd with 0.25 mg FITC (1.1 mol% of Hzd groups) overnight (≥12 h) in carbonate buffer pH 9 at room temperature under mechanical agitation",
+          "Dialysis against DIW (MWCO 14 kDa, 6 × 6 h)",
+          "Lyophilization and dissolution to 2 mg/mL, storage at 4 °C in dark"
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-water-contact-angle",
+        "name": "Water contact angle by sessile drop goniometry",
+        "technique": "contact angle goniometry",
+        "instrument": "Model 100-00-115 NRL contact angle goniometer (Ramé-Hart) with Sanyo VC8-3512T camera",
+        "parameters": {
+          "droplet_volume": "25 μL DIW",
+          "temperature": "23 °C",
+          "soaking_medium": "OPTI-FREE Replenish contact lens solution",
+          "soak_duration": "1, 4, 7, 14 days"
+        },
+        "specimen": "pHEMA hydrogel surface, excess water wicked off with KimWipe",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-dehydration-kinetics",
+        "name": "Dehydration (evaporation) kinetics gravimetry",
+        "technique": "gravimetric water evaporation measurement",
+        "instrument": "Platinous Sterling Series, ESL-2CA, ESPEC North America constant temperature/humidity chamber",
+        "parameters": {
+          "relative_humidity": "50% RH",
+          "temperature": "23 °C",
+          "weighing_intervals": "0, 5, 10, 15, 20, 30, 60, 90, 120 min",
+          "swelling_precondition": "24 h in Milli-Q water"
+        },
+        "specimen": "pHEMA hydrogels incubated vertically enabling two-sided evaporation",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-refractive-index",
+        "name": "Refractive index measurement",
+        "technique": "refractometry",
+        "instrument": "Atago digital hand-held pocket refractometer",
+        "parameters": {
+          "replicates": "triplicate"
+        },
+        "specimen": "pHEMA hydrogel disks",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-UV-vis-transmittance",
+        "name": "UV-vis light transmittance",
+        "technique": "UV-vis spectrophotometry",
+        "instrument": "Beckman Coulter DU800 spectrophotometer",
+        "parameters": {
+          "wavelength_range": "380−750 nm",
+          "scan_rate": "0.5 nm/s"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-shore-hardness",
+        "name": "Shore hardness by durometers",
+        "technique": "durometer hardness",
+        "instrument": "Shore A (MFG. Co. Inc.) and Shore OO (Rex Gauge Company) durometers",
+        "specimen": "freshly prepared pHEMA samples soaked in Milli-Q water 24 h",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-MTT-cytotoxicity",
+        "name": "MTT cell viability assay with NIH 3T3 fibroblasts",
+        "technique": "MTT colorimetric assay",
+        "instrument": "Tecan infinite-200M Pro colorimeter",
+        "parameters": {
+          "cell_line": "NIH 3T3 mouse fibroblasts",
+          "seeding_density": "5 × 10^4 cells/well in 24-well plates",
+          "incubation": "24 h at 37 °C, 5% CO2",
+          "MTT_concentration": "5.0 mg/mL",
+          "absorbance_wavelength": "570 nm",
+          "replicates": "6 per sample"
+        },
+        "specimen": "pHEMA, Ox-pHEMA, HA-pHEMA disks sterilized in 70% ethanol 4 h and rinsed with PBS",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-protein-adsorption",
+        "name": "Radiolabeled protein adsorption assay (HSA and lysozyme)",
+        "technique": "125I radiolabeled protein adsorption counting",
+        "instrument": "Wizard 3 1480 Automatic Gamma Counter (PerkinElmer)",
+        "parameters": {
+          "protein_concentration": "1 mg/mL",
+          "radiolabeled_fraction": "10% (w/w)",
+          "volume": "250 μL",
+          "incubation": "4 h at 23 °C",
+          "rinsing": "PBS (3 × 5 min)",
+          "replicates": "n = 4",
+          "radiolabeling_method": "iodine monochloride (ICl)"
+        },
+        "specimen": "pHEMA hydrogel disks equilibrated in PBS 24 h",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-ATR-FTIR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "attenuated total reflection FTIR",
+        "instrument": "Nexus 6700 FTIR spectrometer with ATR attachment (Thermo Fisher Scientific)",
+        "specimen": "noncoated pHEMA, Ox-pHEMA, and HA-grafted hydrogel",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy",
+        "technique": "XPS",
+        "instrument": "PHI Quantera II XPS scanning microprobe (Physical Electronics)",
+        "parameters": {
+          "X-ray_source": "monochromatic Al Kα, 1486.7 eV",
+          "beam_diameter": "200 μm",
+          "pass_energy": "280 eV"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR spectroscopy of HA and HA-Hzd",
+        "technique": "1H NMR",
+        "instrument": "Bruker AVANCE 600 MHz spectrometer",
+        "parameters": {
+          "solvent": "D2O (D, 99.96%)"
+        },
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-hydroxylamine-titration",
+        "name": "Hydroxylamine hydrochloride titration of aldehyde content",
+        "technique": "hydroxylamine hydrochloride titration",
+        "specimen": "native pHEMA and Ox-pHEMA",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-silver-mirror-assay",
+        "name": "Tollens' silver mirror assay for aldehyde detection",
+        "technique": "Tollens' reaction (silver mirror)",
+        "parameters": {
+          "AgNO3_concentration": "0.02 M",
+          "ammonia_hydroxide": "2.5 wt%",
+          "water_bath_temperature": "50 °C",
+          "immersion_time": "3 min"
+        },
+        "specimen": "unmodified pHEMA and TEMPO-oxidized pHEMA (1 cm × 2 cm × ~1 mm)",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-5-FTSC-fluorescence",
+        "name": "Fluorescent labeling of aldehydes with 5-FTSC and imaging",
+        "technique": "fluorescent labeling and imaging",
+        "instrument": "BioRad ChemiDoc imaging system (excitation 488 nm)",
+        "parameters": {
+          "5-FTSC_concentration": "0.05 g/L",
+          "buffer": "carbonate buffer pH 9.0",
+          "labelling_time": "4 h",
+          "rinsing": "2 mL buffer, 15 × 5 min"
+        },
+        "specimen": "pHEMA hydrogels (1 cm × 2 cm × ~1 mm)",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-confocal-microscopy",
+        "name": "Confocal fluorescence microscopy of FITC-HA-Hzd coating",
+        "technique": "confocal fluorescence microscopy",
+        "instrument": "Zeiss 510 inverted confocal microscope",
+        "parameters": {
+          "excitation_wavelength": "488 nm"
+        },
+        "specimen": "cross-sectioned HA-pHEMA hydrogel modified with FITC-HA-Hzd",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-aldehyde-content-Ox-pHEMA",
+        "material": "MC-Ox-pHEMA",
+        "process": "PC-laccase-TEMPO-oxidation",
+        "protocol": "TP-hydroxylamine-titration",
+        "property": "aldehyde_content",
+        "value": 26.7,
+        "uncertainty": "± 3.3",
+        "unit": "μM aldehydes/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-carboxyl-HA",
+        "material": "MC-sodium-hyaluronate",
+        "property": "carboxyl_group_content",
+        "value": 2.23,
+        "uncertainty": "± 0.13",
+        "unit": "mM/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-nitrogen-XPS-HA-pHEMA",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-XPS",
+        "property": "surface_nitrogen_content",
+        "value": 1,
+        "unit": "atom %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-refractive-index-pHEMA",
+        "material": "MC-pHEMA-hydrogel",
+        "process": null,
+        "protocol": "TP-refractive-index",
+        "property": "refractive_index",
+        "value": 1.332,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "value_range": "1.332-1.334",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-transmittance-HA-pHEMA",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-UV-vis-transmittance",
+        "property": "visible_light_transmittance",
+        "value_type": "categorical",
+        "value": ">88% transmittance over the full visible range",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-pHEMA-day0",
+        "material": "MC-pHEMA-hydrogel",
+        "process": null,
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 69.7,
+        "uncertainty": "± 1.5",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-Ox-pHEMA-day0",
+        "material": "MC-Ox-pHEMA",
+        "process": "PC-laccase-TEMPO-oxidation",
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 41.5,
+        "uncertainty": "± 0.9",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-HA-pHEMA-day0",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 35.0,
+        "uncertainty": "± 1.0",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-pHEMA-day14",
+        "material": "MC-pHEMA-hydrogel",
+        "process": null,
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 52.5,
+        "uncertainty": "± 0.3",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-HA-pHEMA-day7",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 31.3,
+        "uncertainty": "± 1.2",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-HA-pHEMA-day14",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-water-contact-angle",
+        "property": "water_contact_angle",
+        "value": 31.6,
+        "uncertainty": "± 1.9",
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-HSA-adsorption-reduction-HA-pHEMA",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-protein-adsorption",
+        "property": "relative_HSA_adsorption_reduction",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lysozyme-adsorption-reduction-HA-pHEMA",
+        "material": "MC-HA-pHEMA",
+        "process": "PC-HA-coating",
+        "protocol": "TP-protein-adsorption",
+        "property": "relative_lysozyme_adsorption_reduction",
+        "value": 35,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-oxidation-generates-aldehyde",
+        "driver": "laccase/TEMPO-mediated catalytic oxidation of primary hydroxyl groups in pHEMA",
+        "response_property": "aldehyde group content at the hydrogel surface",
+        "direction": "↑",
+        "material_family": "synthetic poly(2-hydroxyethyl methacrylate) hydrogels",
+        "scope_features": "laccase/TEMPO oxidation at pH 5.0 under oxygen; oxidizes primary alcohols to aldehydes (with some carboxyl groups also reported)",
+        "mechanism_category": "empirical/catalytic oxidation",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydrazone-click-tethering",
+        "driver": "reaction between aldehyde groups on Ox-pHEMA and hydrazide groups on HA-Hzd forming hydrazone bonds",
+        "response_property": "covalent surface tethering (immobilization) of HA on Ox-pHEMA",
+        "direction": "↑",
+        "material_family": "aldehyde-functionalized pHEMA hydrogels with hydrazide-functionalized hyaluronic acid",
+        "scope_features": "requires aldehyde groups generated by prior oxidation; unfunctionalized HA shows only weak physical adsorption on native or Ox-pHEMA",
+        "mechanism_category": "chemical (hydrazone click reaction)",
+        "support_list": [
+          "PR-nitrogen-XPS-HA-pHEMA"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-surface-grafting-not-bulk",
+        "driver": "surface grafting of HA coupled with high HA molecular weight limiting bulk penetration",
+        "response_property": "localization of the modification at the lens surface (maintenance of bulk transparency/absence of phase-separated domains)",
+        "direction": "↑",
+        "material_family": "HA-modified pHEMA contact lens hydrogels",
+        "scope_features": "HA molecular weight >300 kDa, making bulk penetration unlikely",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-oxidation-depolymerization-elongation",
+        "driver": "depolymerization during oxidation caused by in situ generation of active species such as hydroxyl radicals in side reactions of the hydroxylamine structure with oxygen during the oxidative treatment",
+        "response_property": "elongation-at-break (elasticity)",
+        "direction": "↓",
+        "material_family": "laccase/TEMPO-oxidized pHEMA hydrogels",
+        "scope_features": "attributed to depolymerization/chain scission during oxidative treatment",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydrophilicity-surface-chemistry",
+        "driver": "introduction of oxidized (aldehyde) groups and HA grafting",
+        "response_property": "surface hydrophilicity (water contact angle)",
+        "direction": "↓ (contact angle decreases; hydrophilicity increases)",
+        "material_family": "pHEMA-based contact lens hydrogels",
+        "scope_features": "oxidation followed by HA grafting; more stable contact angles for oxidized and HA-grafted surfaces than native pHEMA over storage in care solution",
+        "mechanism_category": "empirical",
+        "support_list": [
+          "PR-contact-angle-pHEMA-day0",
+          "PR-contact-angle-Ox-pHEMA-day0",
+          "PR-contact-angle-HA-pHEMA-day0"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydrophilicity-retards-evaporation",
+        "driver": "higher interfacial hydrophilicity from HA modification",
+        "response_property": "water evaporation rate from the hydrogel (water retention)",
+        "direction": "↓ (evaporation rate decreases; water retention increases)",
+        "material_family": "HA-modified pHEMA hydrogels",
+        "scope_features": "measured at 50% RH in air at 23 °C",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

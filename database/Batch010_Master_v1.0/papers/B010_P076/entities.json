@@ -1,0 +1,525 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_DEMM",
+        "name": "diethyl methylene malonate (DEMM)",
+        "material_type": "monomer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_polyDEMM",
+        "name": "polyDEMM (anionic polymer of DEMM)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "MC_DEMM",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_DEMM6",
+        "name": "(DEMM)6 macromer (Forza B3000 XP)",
+        "material_type": "oligomer",
+        "components": [
+          {
+            "ref": "MC_DEMM",
+            "role": "repeat_unit"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_crosslinked_coating",
+        "name": "(DEMM)6-cross-linked MAA latex coating",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_DEMM6",
+            "role": "crosslinker",
+            "amount": 15,
+            "unit": "wt%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_polyDEMM_water",
+        "name": "Anionic polymerization of DEMM in water at controlled pH",
+        "process_stage": "synthesis",
+        "description": "DEMM added into DI water at pH 1-8; initiation by OH- and termination by H+, stirred 2 h at room temperature.",
+        "inputs": [
+          {
+            "ref": "MC_DEMM",
+            "amount": 10,
+            "unit": "wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_polyDEMM"
+          }
+        ],
+        "parameters": {
+          "temperature": "room temperature",
+          "stirring_rate": "1000 rpm",
+          "reaction_time": "2 h",
+          "pH": "1-8"
+        },
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_polyDEMM_salt",
+        "name": "DEMM polymerization initiated by functional monomer salts",
+        "process_stage": "synthesis",
+        "description": "DEMM mixed with 0.1 g monomer salt (MAA-Na, VBA-Na, AA-Na, BBA-Na, catechol-Na) at room temperature.",
+        "inputs": [
+          {
+            "ref": "MC_DEMM",
+            "amount": 1,
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_polyDEMM"
+          }
+        ],
+        "parameters": {
+          "temperature": "room temperature"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_latex_emulsion",
+        "name": "Seeded semicontinuous emulsion polymerization of MMA/BA/MAA latex",
+        "process_stage": "synthesis",
+        "description": "Seeded semicontinuous emulsion polymerization at 80-85 °C with AIBI initiator and Triton X-405 surfactant; solid content 38 wt%; Tg controlled at 15 °C.",
+        "inputs": [],
+        "products": [],
+        "parameters": {
+          "temperature": "80 °C then 85 °C",
+          "solid_content": "38 wt%",
+          "Tg": 15
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_film_casting_cure",
+        "name": "Drawdown coating and air cure of (DEMM)6/latex dispersion",
+        "process_stage": "processing",
+        "description": "(DEMM)6 dispersed in MAA latex at pH 7, mixed 2 h at room temperature, applied with 100 μm drawdown tool onto stainless-steel plates, cured in air.",
+        "inputs": [
+          {
+            "ref": "MC_DEMM6"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_crosslinked_coating"
+          }
+        ],
+        "parameters": {
+          "wet_thickness": "100 μm",
+          "mix_time": "2 h",
+          "cure_time": "0.5 to 72 h"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_SEC",
+        "name": "SEC molecular weight determination in THF",
+        "technique": "size-exclusion chromatography",
+        "instrument": "Agilent technologies 1200 series",
+        "sample_preparation": "polyDEMM dried at 60 °C, dissolved 3 mg/mL in THF and filtered",
+        "conditions": {
+          "eluent": "THF",
+          "flow_rate": "1 mL/min",
+          "column_temperature": "25 °C",
+          "calibration": "PMMA standards, 650 to 1 541 000"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_1H_NMR",
+        "name": "1H NMR conversion measurement",
+        "technique": "1H NMR",
+        "instrument": "Bruker Avance-III 400 MHz",
+        "sample_preparation": "15 wt % DEMM in D2O, dissolved in DMSO-d6:CDCl3 = 1:2",
+        "conditions": {
+          "frequency": "400 MHz"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_MALDI",
+        "name": "MALDI-TOF mass spectrometry",
+        "technique": "MALDI-TOF MS",
+        "instrument": "ultrafleXtreme (Bruker Scientific)",
+        "sample_preparation": "1 mg/mL in chloroform, 2,5-dihydroxybenzoic acid matrix 10 mg/mL in methanol, 10:1 ratio, 1 μL spotted",
+        "conditions": {
+          "laser": "smart beam 355 nm",
+          "shots": 5000,
+          "mode": "reflection",
+          "mass_range": "100–5000 m/z"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UVvis",
+        "name": "UV-vis spectroscopy of carboxylate-DEMM bond",
+        "technique": "UV-vis spectroscopy",
+        "instrument": "Genesys 10S UV-vis, Thermo Scientific",
+        "sample_preparation": "product dissolved in chloroform; controls pure DEMM, pure carboxylate, mixture",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_rheology",
+        "name": "Rheological gel point measurement",
+        "technique": "rheometry",
+        "instrument": "AR2000 ETC, TA Instruments",
+        "sample_preparation": "0.1 g sodium methacrylate mixed with 1.0 g (DEMM)6 applied to plate",
+        "conditions": {
+          "frequency": "1 Hz",
+          "strain": "1",
+          "temperature": "25 °C"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_gel_content",
+        "name": "Gel content determination by DMF extraction",
+        "technique": "solvent extraction gravimetry",
+        "sample_preparation": "coating dried overnight at 60 °C, immersed in DMF 48 h, DMF exchanged three times, dried at 200 °C",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_contact_angle",
+        "name": "Contact angle measurement",
+        "technique": "sessile drop contact angle",
+        "instrument": "home-built apparatus, Nikon D5100 camera, ImageJ",
+        "conditions": {
+          "probe_liquid": "DI water",
+          "drop_volume": "4 μL",
+          "replicates": 20
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_MEK_rub",
+        "name": "MEK double rub test (ASTM D4752)",
+        "technique": "MEK double rub",
+        "conditions": {
+          "standard": "ASTM D4752",
+          "weight": "1 kg",
+          "rate": "1 rub/s",
+          "replicates": 3
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "material": "MC_polyDEMM",
+        "process": "PC_polyDEMM_water",
+        "protocol": "TP_SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 327000,
+        "unit": "Da",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "id": "PR-B010-P076-0001",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_polyDEMM",
+        "process": "PC_polyDEMM_water",
+        "protocol": "TP_SEC",
+        "property": "weight_average_molecular_weight",
+        "value": 441000,
+        "unit": "Da",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "id": "PR-B010-P076-0002",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_polyDEMM",
+        "process": "PC_polyDEMM_water",
+        "protocol": "TP_1H_NMR",
+        "property": "monomer_conversion",
+        "value": 97.95,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "id": "PR-B010-P076-0003",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_polyDEMM",
+        "process": "PC_polyDEMM_salt",
+        "protocol": "TP_1H_NMR",
+        "property": "monomer_conversion",
+        "value": 96.81,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "id": "PR-B010-P076-0004",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_polyDEMM",
+        "process": "PC_polyDEMM_salt",
+        "protocol": "TP_1H_NMR",
+        "property": "monomer_conversion",
+        "value": 84.71,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "id": "PR-B010-P076-0005",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_crosslinked_coating",
+        "process": "PC_film_casting_cure",
+        "protocol": "TP_gel_content",
+        "property": "gel_content",
+        "value": 76.25,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "id": "PR-B010-P076-0006",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_crosslinked_coating",
+        "process": "PC_film_casting_cure",
+        "protocol": "TP_MEK_rub",
+        "property": "rub_resistance_improvement",
+        "value": 289,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "id": "PR-B010-P076-0007",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_crosslinked_coating",
+        "process": "PC_film_casting_cure",
+        "protocol": "TP_contact_angle",
+        "property": "contact_angle_increase",
+        "value": 10.13,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "id": "PR-B010-P076-0008",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "material": "MC_DEMM6",
+        "process": null,
+        "protocol": "TP_rheology",
+        "property": "gel_point_time",
+        "value": 30,
+        "unit": "s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "id": "PR-B010-P076-0010",
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_DEMM_ester_electropositivity",
+        "name": "Electron-withdrawing ester groups activate vinyl group toward anionic attack",
+        "driver": "two electronegative ester groups facilitate imbalance in electron distribution; negative charges delocalize onto two ester groups, causing electropositivity of the vinyl groups",
+        "response_property": "anionic polymerizability of DEMM",
+        "direction": "increase",
+        "material_family": "methylene malonate monomers (DEMM)",
+        "scope_features": "DEMM incorporates two electronegative ester groups that provide a site for anionic functional group attack to form an active center",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_pH_competition_initiation_termination",
+        "name": "pH controls DEMM polymerization via competition of OH- initiation and H+ termination",
+        "driver": "concentration of OH- (anionic initiator) versus H+ (terminator) in water as set by pH",
+        "response_property": "weight_average_molecular_weight",
+        "direction": "non-monotonic",
+        "material_family": "polyDEMM polymerized in water",
+        "scope_features": "at acidic conditions termination dominates; at pH higher than 7 initiation dominates and MW decreases with increasing pH; positive correlation between pH (3 to 7) and polyDEMM MW",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_carboxylate_covalent_bonding",
+        "name": "Carboxylate initiator covalently bonds to polyDEMM",
+        "driver": "formation of a covalent COO-DEMM bond between the carboxyl functional group and DEMM",
+        "response_property": "covalent coupling of functional group initiator to polyDEMM",
+        "direction": "increase",
+        "material_family": "carboxylate-initiated polyDEMM",
+        "scope_features": "verified using 5-fluoresceincarboxylate model initiator; absorbance absent from control samples",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_DEMM6_multifunctional_crosslinking",
+        "name": "Multifunctionality of (DEMM)6 provides cross-linking points forming a network",
+        "driver": "multiple unsaturated reactive methylidene malonate groups in the (DEMM)6 backbone",
+        "response_property": "gel_content",
+        "direction": "increase",
+        "material_family": "(DEMM)6-cross-linked MAA latex coatings",
+        "scope_features": "homopolymerization of (DEMM)6 results in a three-dimensional cross-linked network; higher (DEMM)6 content contributes to higher cross-linking density",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_hydrophobic_contact_angle",
+        "name": "Hydrophobic contribution of (DEMM)6 increases coating contact angle",
+        "driver": "hydrophobic contribution of (DEMM)6",
+        "response_property": "contact_angle_increase",
+        "direction": "increase",
+        "material_family": "(DEMM)6-containing latex coatings",
+        "scope_features": "compared to MAA control latex coating; MAA hydrophilicity lowers contact angle of MAA-containing coatings relative to base latex",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_gel_content_rub_resistance",
+        "name": "Higher gel content leads to better rub resistance",
+        "driver": "cross-link density as reflected by gel content",
+        "response_property": "rub_resistance_improvement",
+        "direction": "increase",
+        "material_family": "(DEMM)6-cross-linked MAA latex coatings",
+        "scope_features": "higher gel content leads to better rub resistance; effect consistent with gel content results",
+        "mechanism_category": "empirical regularity",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

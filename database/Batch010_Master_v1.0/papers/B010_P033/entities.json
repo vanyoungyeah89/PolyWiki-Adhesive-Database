@@ -1,0 +1,464 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PAAm-hydrogel",
+        "name": "polyacrylamide hydrogel",
+        "material_type": "crosslinked",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "Ca-alginate-PAAm-DN-hydrogel",
+        "name": "Ca-alginate/polyacrylamide double-network hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PAAm-hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "DA-SA-copolymer",
+        "name": "dodecyl acrylate/stearyl acrylate copolymer (DA/SA 1:1 by volume)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "dodecyl-acrylate",
+            "amount": "1",
+            "basis": "volume ratio in DA/SA mixture"
+          },
+          {
+            "ref": "stearyl-acrylate",
+            "amount": "1",
+            "basis": "volume ratio in DA/SA mixture"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "dodecyl-acrylate",
+        "name": "dodecyl acrylate (DA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "stearyl-acrylate",
+        "name": "stearyl acrylate (SA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "octyl-acrylate",
+        "name": "octyl acrylate (OA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "AIBN",
+        "name": "2,2-azobisisobutyronitrile (AIBN)",
+        "material_type": "initiator",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "silicone-oil",
+        "name": "silicone oil",
+        "material_type": "oil",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "castor-oil",
+        "name": "castor oil",
+        "material_type": "oil",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-DC-DA-SA-oil-PAAm",
+        "evidence_refs": [
+          "EV-STAGE2-MC-DC-DA-SA-oil-PAAm"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "DC(DA/SA-oil)@PAAm hydrogel",
+        "material_type": "coated_hydrogel",
+        "components": [
+          {
+            "ref": "PAAm-hydrogel",
+            "role": "substrate"
+          }
+        ]
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "surface-polymerization-hydrophobic-layer",
+        "name": "surface polymerization of hydrophobic acrylate monomers at 120 °C",
+        "process_stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "AIBN"
+          },
+          {
+            "ref": "DA-SA-copolymer"
+          }
+        ],
+        "operations": [
+          "immerse gel into hydrophobic monomer bath at 120 °C",
+          "AIBN initiates polymerization leading to outward growth of hydrophobic polymer from surface layer",
+          "polymerization carried out ~30 min at 120 °C"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "hot-oil-treatment",
+        "name": "hot silicone oil immersion treatment",
+        "process_stage": "processing",
+        "inputs": [
+          {
+            "ref": "silicone-oil"
+          }
+        ],
+        "operations": [
+          "immerse gel in hot silicone oil bath (120 °C) for 15 min",
+          "oil absorbed by outermost hydrophobic polymer layer while washing away unreacted monomer"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "quenching-room-temperature-oil",
+        "name": "rapid quenching in room-temperature silicone oil (25 °C)",
+        "process_stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "silicone-oil"
+          }
+        ],
+        "operations": [
+          "remove gel from hot silicone oil bath",
+          "quench quickly by immersing in room temperature silicone oil bath (25 °C)",
+          "expanded surface shrinks and locks oil in polymer layer forming permanent shield"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "DC-DA-SA-oil-fabrication",
+        "name": "fabrication of double-hydrophobic-coated DC(DA/SA-oil)@PAAm hydrogel",
+        "process_stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "PAAm-hydrogel"
+          },
+          {
+            "ref": "DA-SA-copolymer"
+          },
+          {
+            "ref": "silicone-oil"
+          },
+          {
+            "ref": "AIBN"
+          }
+        ],
+        "operations": [
+          "AIBN/benzene surface entrapment",
+          "evaporate benzene 120 °C ~2 min",
+          "surface polymerization in DA/SA monomer bath 120 °C ~30 min",
+          "hot silicone oil immersion 120 °C 15 min",
+          "quench in 25 °C silicone oil bath"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "air-drying-weight-loss-test",
+        "name": "air-drying weight change test at ~25 °C",
+        "method": "gravimetric monitoring of gel weight in air up to 7 d",
+        "conditions": "air, ~25 °C, up to 7 d",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "swelling-ratio-immersion-test",
+        "name": "swelling test in water, seawater and physiological saline",
+        "method": "immersion of hydrogel and measurement of volume/diameter ratio and weight increase",
+        "conditions": "water (25 °C), seawater (25 °C), 0.16 m NaCl (37 °C), up to 7 d",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tensile-test-hydrogels",
+        "name": "tensile testing of hydrogels",
+        "method": "tensile testing",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "compression-test-hydrogels",
+        "name": "compression testing of hydrogels",
+        "method": "compression testing",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "loading-unloading-cycles",
+        "name": "ten consecutive loading–unloading cycles at 50% compressive strain",
+        "method": "cyclic compressive loading–unloading",
+        "conditions": "compressive strain 0.5, ten cycles",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "water-contact-angle",
+        "name": "water contact angle measurement",
+        "method": "water contact angle measurement on hydrogel surface",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tack-test-adhesion",
+        "name": "standard tack test using glass substrate",
+        "method": "tack test measuring adhesive force vs displacement using a glass substrate",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SEM-imaging",
+        "name": "scanning electron microscopy of air-dried hydrogel (xerogel)",
+        "method": "SEM on air-dried sample (xerogel) for surface and cross-sectional structure",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-adhesive-strength-DC-DA-SA-oil-PAAm",
+        "material": "MC-DC-DA-SA-oil-PAAm",
+        "process": "DC-DA-SA-oil-fabrication",
+        "protocol": "tack-test-adhesion",
+        "property": "adhesive_strength",
+        "value": 6.4,
+        "unit": "kPa",
+        "uncertainty": "± 0.4",
+        "value_type": "numerical",
+        "specimen": "DC(DA/SA-oil)@PAAm hydrogel on glass substrate",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-adhesive-force-DC-DA-SA-oil-PAAm",
+        "material": "MC-DC-DA-SA-oil-PAAm",
+        "process": "DC-DA-SA-oil-fabrication",
+        "protocol": "tack-test-adhesion",
+        "property": "adhesive_force",
+        "value": 0.5,
+        "unit": "N",
+        "uncertainty": "± 0.03",
+        "value_type": "numerical",
+        "specimen": "DC(DA/SA-oil)@PAAm hydrogel on glass substrate",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-debonding-energy-DC-DA-SA-oil-PAAm",
+        "material": "MC-DC-DA-SA-oil-PAAm",
+        "process": "DC-DA-SA-oil-fabrication",
+        "protocol": "tack-test-adhesion",
+        "property": "debonding_energy",
+        "value": 2.2,
+        "unit": "J m^-2",
+        "uncertainty": "± 0.2",
+        "value_type": "numerical",
+        "specimen": "DC(DA/SA-oil)@PAAm hydrogel on glass substrate",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-synergistic-polymer-oil-barrier",
+        "driver": "continuous oil medium within the hydrophobic polymer layer forming a homogeneous shield on the hydrogel surface",
+        "response_property": "air_drying_weight_loss",
+        "direction": "decrease",
+        "material_family": "hydrophobic-polymer/oil double-hydrophobic-coated hydrogels",
+        "scope_features": "requires both the hydrophobic polymer and the oil present together; single hydrophobic component (polymer only or oil only) does not achieve the same drying resistance",
+        "mechanism_category": "empirical rule",
+        "statement": "The authors attribute the strong drying resistance to a synergistic effect: the continuous oil medium within the hydrophobic polymer layer produces a homogeneous shield preventing air-drying, which is described as impossible to achieve with either hydrophobic component alone.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-quenching-shrinkage-locks-oil",
+        "driver": "rapid quenching from high temperature (120 °C) to low temperature (25 °C) causing sudden shrinkage of the surface structure",
+        "response_property": "oil_absorbed_fraction_of_coating",
+        "direction": "increase",
+        "material_family": "double-hydrophobic-coated hydrogels",
+        "scope_features": "requires a sufficiently high treatment temperature before quenching; not realized if treatment temperature is too low",
+        "mechanism_category": "empirical rule",
+        "statement": "The authors state that a sufficiently high treatment temperature followed by rapid quenching causes sudden shrinkage of the surface structure, trapping oil within the hydrophobic polymer layer and producing a robust polymer–oil homogeneous surface; too low a treatment temperature prevents this.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-SA-Tg-inhomogeneous-hard-surface",
+        "driver": "glass transition temperature of the SA homopolymer (≈48 °C) being higher than ambient temperature (≈25 °C)",
+        "response_property": "air_drying_weight_loss",
+        "direction": "increase",
+        "material_family": "hydrophobic acrylate-coated hydrogels",
+        "scope_features": "applies to the long-chain SA homopolymer coating under ambient conditions; combining DA with SA lowers copolymer Tg and restores homogeneity",
+        "mechanism_category": "empirical rule",
+        "statement": "The authors attribute the unexpectedly poor drying performance of the SA coating to its Tg (≈48 °C) exceeding ambient temperature, creating an inhomogeneous hard structure on the hydrogel surface; DA/SA copolymerization avoids this because the DA homopolymer has a very low Tg (−55 °C).",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-high-viscosity-oil-entanglement",
+        "driver": "longer polymer chain of high-viscosity silicone oil producing a more stable entangled structure with the hydrophobic polymer in the coating region",
+        "response_property": "air_drying_weight_loss",
+        "direction": "decrease",
+        "material_family": "oil-containing double-hydrophobic-coated hydrogels",
+        "scope_features": "high-viscosity oils (1000 and 2000 cSt) outperform low-viscosity oil (100 cSt)",
+        "mechanism_category": "empirical rule",
+        "statement": "The authors propose that the longer polymer chain of high-viscosity oil probably produces a more stable entangled structure with the hydrophobic polymer in the coating region, resulting in better air-drying performance.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-surface-barrier-prevents-water-transfer",
+        "driver": "double-hydrophobic-coated shield on the hydrogel surface preventing inward and outward diffusion of water",
+        "response_property": "weight_increase_on_immersion",
+        "direction": "decrease",
+        "material_family": "double-hydrophobic-coated hydrogels",
+        "scope_features": "independent of hydrogel surface chemistry and type of oil; does not alter the internal chemical structure",
+        "mechanism_category": "empirical rule",
+        "statement": "The authors state the double-hydrophobic-coated shield simultaneously prevents water molecules from evaporating out of the hydrogel in air or entering it in water, making the hydrogel resistant to both drying and swelling.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-alkyl-chain-adsorption-adhesion",
+        "driver": "physical adsorption process of the free long alkyl chain of the hydrophobic polymer on the hydrogel surface",
+        "response_property": "adhesive_strength",
+        "direction": "increase",
+        "material_family": "double-hydrophobic-coated hydrogels",
+        "scope_features": "authors note this is a likely origin and that future extensive studies are needed to clarify it; potentially applicable to dry and wet surfaces",
+        "mechanism_category": "author hypothesis",
+        "statement": "The authors attribute the serendipitous surface adhesion to physical adsorption of the free long alkyl chains of the hydrophobic polymer on the hydrogel surface, and note this requires further study.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -1,0 +1,2066 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PEGDA700",
+        "name": "poly(ethylene glycol) diacrylate (PEG-DA, Mn = 700 g/mol)",
+        "material_type": "macromonomer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PPy",
+        "name": "polypyrrole (PPy)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEG-PPy_hydrogel",
+        "name": "PEG-PPy conductive composite hydrogel",
+        "material_type": "crosslinked network composite",
+        "components": [
+          {
+            "ref": "MC_PEGDA700",
+            "role": "crosslinked hydrogel matrix",
+            "amount": 20,
+            "unit": "wt%",
+            "basis": "PEG-DA concentration in precursor solution"
+          },
+          {
+            "ref": "MC_PPy",
+            "role": "conductive filler",
+            "amount": 2,
+            "unit": "wt%",
+            "basis": "PPy loading in precursor solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEG-PPy_ink",
+        "name": "PEG-PPy extrusion-printing ink with Pluronic F127 sacrificial template",
+        "material_type": "composite ink",
+        "components": [
+          {
+            "ref": "MC_PEGDA700",
+            "role": "photocrosslinkable matrix precursor",
+            "amount": 2,
+            "unit": "g",
+            "basis": "per 10 g Milli-Q water"
+          },
+          {
+            "ref": "MC_PPy",
+            "role": "conductive filler",
+            "basis": "up to 2 wt% PPy"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_GOx-loaded_PEG-PPy",
+        "name": "glucose oxidase-loaded PEG-PPy hydrogel",
+        "material_type": "crosslinked network composite",
+        "components": [
+          {
+            "ref": "MC_PEG-PPy_hydrogel",
+            "role": "enzyme-encapsulating matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEDOT-PSS_channel",
+        "name": "PEDOT:PSS OECT channel with ethylene glycol, DBSA and GOPS additives",
+        "material_type": "composite",
+        "components": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_PPy_synthesis",
+        "name": "Oxidative polymerization of pyrrole with FeCl3 in water",
+        "stage": "synthesis",
+        "description": "Pyrrole distilled, dissolved in 150 mL water; FeCl3 (8.49 g in 45 mL water) slowly added; reaction under N2 at room temperature for 22 h; precipitate collected and purified by 8 cycles of centrifugation/redispersion in water; lyophilized 72 h (black powder, 88% yield).",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_PPy",
+            "role": "product",
+            "note": "black powder, 88% yield"
+          }
+        ],
+        "temperature": "room temperature",
+        "atmosphere": "N2",
+        "duration": "22 h",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PEG-PPy_photopolymerization",
+        "name": "UV photopolymerization of PEG-DA/PPy precursor in molds",
+        "stage": "synthesis",
+        "description": "Pre-hydrogel mixture (PEG-DA 10-20 wt%, PPy 0-4 wt%, 2 vol% Irgacure 2959) sonicated 5 min then stirred 10 min; transferred to polystyrene molds and irradiated in UV chamber (365 nm, ~135 mW/cm2) for 120 s (16.2 J/cm2).",
+        "inputs": [
+          {
+            "ref": "MC_PEGDA700",
+            "amount": "10-20",
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC_PPy",
+            "amount": "0-4",
+            "unit": "wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PEG-PPy_hydrogel",
+            "role": "crosslinked product"
+          }
+        ],
+        "temperature": "ambient",
+        "irradiation": {
+          "wavelength": "365 nm",
+          "intensity": "~135 mW/cm2",
+          "dose": "16.2 J/cm2",
+          "time": "120 s"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ink_preparation",
+        "name": "Ink preparation (mixing of PEG-DA, Pluronic F127, Irgacure 2959 and PPy in water on ice)",
+        "stage": "processing",
+        "description": "Components thoroughly mixed on ice and transferred into a 10 mL syringe; ink preserved at 4°C.",
+        "inputs": [
+          {
+            "ref": "MC_PEGDA700"
+          },
+          {
+            "ref": "MC_PPy"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PEG-PPy_ink",
+            "role": "printable ink"
+          }
+        ],
+        "temperature": "on ice / 4°C",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_3D_extrusion_printing",
+        "name": "Extrusion-based 3D bioprinting of PEG-PPy ink followed by UV post-curing",
+        "stage": "processing",
+        "description": "Printed with extrusion-based 3D bioprinter (Brinter One) using 18G stainless steel needle at 37°C ink temperature, printing speed 6 mm/s; printed construct moved into UV chamber (365 nm, 135 mW/cm2) for 120 s.",
+        "inputs": [
+          {
+            "ref": "MC_PEG-PPy_ink"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PEG-PPy_hydrogel",
+            "role": "printed crosslinked construct",
+            "note": "scaffolds up to nine layers"
+          }
+        ],
+        "temperature": "37°C (ink)",
+        "atmosphere": "air",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_swelling_treatment",
+        "name": "Swelling and drying of hydrogels (swelling/gel content workup)",
+        "stage": "post-treatment",
+        "description": "Hydrogels submerged in MilliQ water with water exchanged at 24 and 48 h; swollen 72 h to equilibrium; dried at 50°C for 72 h.",
+        "temperature": "50°C drying",
+        "duration": "72 h swelling; 72 h drying",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_enzyme_loading",
+        "name": "Enzyme loading of PEG-PPy precursor prior to photopolymerization",
+        "stage": "synthesis",
+        "description": "Pre-hydrogel mixture with PEG-DA (10-20 wt%), PPy (0 or 2 wt%), 2 vol% photoinitiator, plus GOx and HRP solutions, cast into molds and photopolymerized.",
+        "inputs": [
+          {
+            "ref": "MC_PEGDA700"
+          },
+          {
+            "ref": "MC_PPy"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_GOx-loaded_PEG-PPy",
+            "role": "enzyme-immobilized hydrogel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_OECT_fabrication",
+        "name": "OECT microfabrication with PEDOT:PSS channel",
+        "stage": "processing",
+        "description": "Cr/Au (7/100 nm) source-drain contacts on glass by photolithography/lift-off; two parylene layers (insulation and sacrificial); channel defined by photolithography and O2 plasma; PEDOT:PSS spin-coated at 3000 rpm 60 s; sacrificial layer peeled; annealed 140°C 1 h; rinsed in ultrapure water overnight.",
+        "products": [
+          {
+            "ref": "MC_PEDOT-PSS_channel",
+            "role": "OECT channel"
+          }
+        ],
+        "temperature": "140°C annealing",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_degradation_study",
+        "name": "In vitro degradation incubation of hydrogels in PBS or cell culture medium",
+        "stage": "post-treatment",
+        "description": "14 mm diameter gels submerged in 2 mL PBS (1X, pH 7.4) or DMEM+10% FBS+1% P/S, incubated at 25°C or 37°C, weighed periodically up to 2 months.",
+        "temperature": "25°C or 37°C",
+        "duration": "up to 2 months",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_1H-MAS-NMR",
+        "name": "Solid-state 1H MAS NMR of PPy",
+        "technique": "solid-state 1H magic angle spinning NMR",
+        "instrument": "Bruker Avance III",
+        "parameters": {
+          "Larmor frequency": "700 MHz 1H",
+          "MAS": "25 kHz",
+          "rf": "100 kHz",
+          "CP contact time": "3 ms"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "Scanning electron microscopy of PPy particles",
+        "technique": "SEM",
+        "instrument": "Zeiss GeminiSEM 560",
+        "sample_preparation": "sample applied onto sticky EM-holder, non-adherent particles removed by nitrogen blow",
+        "analysis": "ImageJ",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FT-IR",
+        "name": "FT-IR spectroscopy of PPy (KBr pellet)",
+        "technique": "FT-IR",
+        "instrument": "Bruker VERTEX 70",
+        "sample_preparation": "KBr pellet: 5 mg sample with 360 mg KBr",
+        "analysis_software": "OPUS (baseline-corrected absorbance)",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSS_ink_rheology",
+        "name": "Dynamic strain sweeps of PEG-PPy inks",
+        "technique": "oscillatory rheology (dynamic strain sweep)",
+        "instrument": "Discovery HR-3 hybrid rheometer, 8 mm plate-plate, solvent trap",
+        "parameters": {
+          "frequency": "10 rad/s",
+          "temperature": "37°C",
+          "strain range": "0.01%-10%"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DTS_ink_rheology",
+        "name": "Dynamic time sweeps of PEG-PPy inks (strain alternation 0.1%-100%)",
+        "technique": "oscillatory rheology (dynamic time sweep)",
+        "instrument": "Discovery HR-3 hybrid rheometer, 8 mm plate-plate, solvent trap",
+        "parameters": {
+          "frequency": "10 rad/s",
+          "temperature": "37°C",
+          "oscillation strain": "alternating 0.1% and 100% every 1 min"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_hydrogel_rheology",
+        "name": "DFS/DSS/DTS rheology of PEG-PPy hydrogels",
+        "technique": "oscillatory rheology",
+        "instrument": "Discovery HR-3 hybrid rheometer, 8 mm plate-plate with solvent trap",
+        "parameters": {
+          "DFS": "0.1-100 rad/s, 0.1% strain",
+          "DSS": "0.01%-10% strain, 10 rad/s",
+          "DTS": "0.1% strain, 5 rad/s, axial force 0.3 N",
+          "temperature": "25°C or 40°C"
+        },
+        "sample_preparation": "8 mm discs punched from hydrogels",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_compression",
+        "name": "Uniaxial compression test of printed hydrogel cylinders",
+        "technique": "compression test",
+        "instrument": "ZwickRoell universal testing machine, 50 N load cell, 10 mm indentation compression module",
+        "parameters": {
+          "pre-load": "0.02 N",
+          "pre-load speed": "2 mm/min",
+          "compression speed": "5 mm/min",
+          "max strain": "60%"
+        },
+        "sample_preparation": "printed cylinders 15 mm diameter x 5 mm height, 100% infill, UV cured",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_printability",
+        "name": "Printability assessment of printed lattice cylinders",
+        "technique": "printability analysis (Ouyang method)",
+        "parameters": {
+          "cylinder diameter": "15 mm",
+          "infill density": "50%",
+          "needle": "18G",
+          "layers": "two"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity",
+        "name": "Two-probe conductivity measurement of hydrogel rectangles",
+        "technique": "DC resistance / conductivity (two-probe)",
+        "instrument": "Keithley 2000 Multimeter",
+        "sample_preparation": "hydrogel cut into rectangle, form factor measured with caliper, placed on glass slide with two electrodes",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_IV",
+        "name": "Current-voltage characteristics of PEG-PPy hydrogels",
+        "technique": "I-V sweep",
+        "instrument": "Keithley 4200 semiconductor parameter analyzer",
+        "parameters": {
+          "voltage sweep": "-1 to +1 V",
+          "repeats": "5"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CV_EIS",
+        "name": "Cyclic voltammetry and electrochemical impedance spectroscopy of hydrogel electrodes",
+        "technique": "CV and EIS",
+        "instrument": "PalmSens4 potentiostat",
+        "setup": "three-electrode: hydrogel working electrode, Ag/AgCl pellet reference, Pt counter; PBS 1X pH 7.4 electrolyte",
+        "parameters": {
+          "CV": "-0.7 to 0.7 V, 100 mV/s",
+          "EIS": "OCP, 50 kHz to 0.5 Hz, Eac 10 mV"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_live_dead_assay",
+        "name": "LIVE/DEAD cytotoxicity assay with NIH-3T3 fibroblasts",
+        "technique": "fluorescence live/dead assay (Calcein AM / propidium iodide)",
+        "instrument": "Leica TCS SP5 II confocal laser scanning microscope (STED)",
+        "parameters": {
+          "seeding": "~20 000 NIH-3T3 cells, overnight",
+          "hydrogel exposure": "20 h, 37°C, 5% CO2",
+          "staining": "1 µM Calcein AM and 1 µM PI, 13 min",
+          "calcein excitation/emission": "488 nm / 502-546 nm",
+          "PI excitation/emission": "561 nm / 591-790 nm"
+        },
+        "sample_preparation": "hydrogel cut to 40 mg pieces, sterilized in 70% ethanol 10 min, washed with PBS",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_fluorescence_glucose_assay",
+        "name": "Fluorescence glucose assay (GOx/HRP/Amplex Red cascade)",
+        "technique": "fluorescence spectroscopy (plate reader)",
+        "parameters": {
+          "HEPES": "5 mM",
+          "glucose": "100 mM",
+          "Amplex Red": "1 mM in DMSO",
+          "excitation": "555 nm (10 nm bandwidth)",
+          "emission": "595 nm (10 nm bandwidth)",
+          "shaking": "5 s, 1 mm amplitude, 1440 rpm"
+        },
+        "sample_preparation": "14 mm diameter enzyme-loaded hydrogel discs submerged in 900 µL HEPES with 100 µL glucose (1 M), 10 min; Amplex Red added 5 min",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_enzyme_leakage",
+        "name": "GOx-Cy5 leakage measurement from hydrogels",
+        "technique": "fluorescence spectroscopy (plate reader)",
+        "parameters": {
+          "excitation": "600 nm",
+          "emission": "670 nm (10 nm bandwidth each)",
+          "timepoints": "1, 2, 3, 7, 10, 14 days"
+        },
+        "sample_preparation": "GOx-Cy5 loaded hydrogels (10 wt% PEG-DA, 2 wt% PPy) immersed in 3 mL PBS 1X pH 7.4",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_glucose_sensing_electrochemistry",
+        "name": "Electrochemical glucose sensing by CV and chronoamperometry",
+        "technique": "CV and chronoamperometry",
+        "instrument": "PalmSens4 potentiostat/galvanostat",
+        "setup": "three-electrode: Pt working electrode, Ag/AgCl reference, GOx-loaded hydrogel counter electrode; PBS 1X pH 7.4",
+        "parameters": {
+          "CV": "-0.5 to 1.0 V, 100 mV/s",
+          "chronoamperometry": "0.6 V, 60 s",
+          "glucose": "1, 5, 10, 15, 20, 50 mM",
+          "equilibration": "2 min"
+        },
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_OECT_electrical",
+        "name": "OECT transfer/output and stability measurements",
+        "technique": "OECT electrical characterization",
+        "instrument": "Keithley 2604B source meter with SweepMe! software",
+        "parameters": {
+          "output sweep": "VDS 0.1 to -0.5 V, VGS -0.1 to 0.5 V in 0.1 V steps",
+          "transfer sweep": "VGS -0.2 to 0.6 V, VDS stepped -0.2 to -0.4 V",
+          "stability": "250 transfer cycles at VDS = -0.2 V",
+          "pulsed": "VDS -0.2 V, VGS 0.5 V square wave, period 0.1 s (transient) and 0.01 s (stability), 50% duty cycle"
+        },
+        "setup": "PBS electrolyte, Ag/AgCl pellet or hydrogel gate electrode",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_PPy_SEM_diameter",
+        "material": "MC_PPy",
+        "process": "PC_PPy_synthesis",
+        "protocol": "TP_SEM",
+        "property": "particle_diameter_average",
+        "value": 550,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_swelling_PEGDA10",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_swelling_treatment",
+        "property": "swelling_ratio",
+        "value": 862,
+        "unit": "%",
+        "uncertainty": "± 29",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 10 wt%, no PPy",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_swelling_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_swelling_treatment",
+        "property": "swelling_ratio",
+        "value": 371,
+        "unit": "%",
+        "uncertainty": "± 28",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20 wt%, no PPy",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_swelling_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_swelling_treatment",
+        "property": "swelling_ratio",
+        "value": 578,
+        "unit": "%",
+        "uncertainty": "± 29",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15 wt%, no PPy",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_swelling_PEGDA15_PPy3",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_swelling_treatment",
+        "property": "swelling_ratio",
+        "value": 962,
+        "unit": "%",
+        "uncertainty": "± 52",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15 wt% with 3 wt% PPy",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_swelling_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_swelling_treatment",
+        "property": "swelling_ratio",
+        "value": 661,
+        "unit": "%",
+        "uncertainty": "± 46",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20 wt% with 2 wt% PPy",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_compressive_strength_PPy0.15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_compression",
+        "property": "compressive_strength",
+        "value": 101.44,
+        "unit": "kPa",
+        "uncertainty": "± 1.97",
+        "value_type": "numerical",
+        "specimen": "printed photocrosslinked hydrogel, 0.15 wt% PPy, n = 3",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_compressive_strength_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_compression",
+        "property": "compressive_strength",
+        "value": 24.53,
+        "unit": "kPa",
+        "uncertainty": "± 2.29",
+        "value_type": "numerical",
+        "specimen": "printed photocrosslinked hydrogel, 2 wt% PPy, n = 3",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_printability_PPy0",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_printability",
+        "property": "printability",
+        "value": 1.01,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.03",
+        "value_type": "numerical",
+        "specimen": "0% PPy, n = 5",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_printability_PPy0.15",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_printability",
+        "property": "printability",
+        "value": 1.03,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.04",
+        "value_type": "numerical",
+        "specimen": "0.15% PPy, n = 5",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_printability_PPy0.25",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_printability",
+        "property": "printability",
+        "value": 0.98,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.01",
+        "value_type": "numerical",
+        "specimen": "0.25% PPy, n = 5",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_printability_PPy0.5",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_printability",
+        "property": "printability",
+        "value": 1.03,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.03",
+        "value_type": "numerical",
+        "specimen": "0.5% PPy, n = 5",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_printability_PPy2",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_3D_extrusion_printing",
+        "protocol": "TP_printability",
+        "property": "printability",
+        "value": 1.02,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.03",
+        "value_type": "numerical",
+        "specimen": "2% PPy, n = 5",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ink_Gprime_PPy0",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_ink_preparation",
+        "protocol": "TP_DSS_ink_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 17,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "approximately",
+        "specimen": "ink without PPy",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ink_Gprime_PPy0.15",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_ink_preparation",
+        "protocol": "TP_DSS_ink_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 30,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "approximately",
+        "specimen": "ink with 0.15 wt% PPy",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ink_Gprime_PPy0.5",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_ink_preparation",
+        "protocol": "TP_DSS_ink_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 12,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "approximately",
+        "specimen": "ink with 0.5 wt% PPy",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ink_Gprime_PPy2",
+        "material": "MC_PEG-PPy_ink",
+        "process": "PC_ink_preparation",
+        "protocol": "TP_DSS_ink_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 18,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "value_qualifier": "approximately",
+        "specimen": "ink with 2 wt% PPy",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA10",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "loss_modulus_G_double_prime_as_quoted",
+        "value": 8,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 10 wt%, no PPy, 25°C",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "source_symbol_conflict": true
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "loss_modulus_G_double_prime_as_quoted",
+        "value": 20,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15 wt%, no PPy, 25°C",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "source_symbol_conflict": true
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "loss_modulus_G_double_prime_as_quoted",
+        "value": 42,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20 wt%, no PPy, 25°C",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "source_symbol_conflict": true
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA10_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 10 wt% with 2 wt% PPy, 25°C",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 12,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15 wt% with 2 wt% PPy, 25°C",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_Gprime_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "storage_modulus_G_prime",
+        "value": 30,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20 wt% with 2 wt% PPy, 25°C",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA10_PPy0",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 24,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 10 wt%, 0% PPy",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA10_PPy2.5",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 15,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 10 wt%, 2.5% PPy",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA15_PPy0",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 60,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 15 wt%, 0% PPy",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA15_PPy3.5",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 40,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 15 wt%, 3.5% PPy",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA20_PPy0",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 127,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 20 wt%, 0% PPy",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_PEGDA20_PPy4",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_hydrogel_rheology",
+        "property": "youngs_modulus",
+        "value": 66,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "derivation": "calculated from G′ and Poisson's ratio ~0.5 (Equation 2)",
+        "specimen": "PEG-DA 20 wt%, 4% PPy",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_PEGDA10_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_conductivity",
+        "property": "electrical_conductivity",
+        "value": 0.0007,
+        "unit": "S cm-1",
+        "uncertainty": "± 7e-5",
+        "value_type": "numerical",
+        "specimen": "10% PEG-DA with 2% PPy peak, n = 4",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_conductivity",
+        "property": "electrical_conductivity",
+        "value": 0.0004,
+        "unit": "S cm-1",
+        "uncertainty": "± 4e-5",
+        "value_type": "numerical",
+        "specimen": "15% PEG-DA with 2% PPy peak, n = 4",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_conductivity",
+        "property": "electrical_conductivity",
+        "value": 0.0003,
+        "unit": "S cm-1",
+        "uncertainty": "± 5e-5",
+        "value_type": "numerical",
+        "specimen": "20% PEG-DA with 2% PPy peak, n = 4",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_IV_stability_deviation",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_IV",
+        "property": "current_voltage_stability_deviation",
+        "value": 2,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "less than",
+        "specimen": "2% PPy gels, five consecutive sweeps",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rs_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_series_resistance_Rs",
+        "value": 581.3,
+        "unit": "Ω",
+        "uncertainty": "± 0.8",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R1_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R1",
+        "value": 28,
+        "unit": "kΩ",
+        "uncertainty": "± 4",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Q_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_Q",
+        "value": 157,
+        "unit": "µS s^n",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_n_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_exponent_n",
+        "value": 0.981,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.006",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R2_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R2",
+        "value": 291,
+        "unit": "Ω",
+        "uncertainty": "± 9",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_W_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_Warburg_W",
+        "value": 2.16,
+        "unit": "kΩ s^1/2",
+        "uncertainty": "± 0.05",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rsquared_PEGDA15",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_fit_R_squared",
+        "value": 0.9999,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15%",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rs_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_series_resistance_Rs",
+        "value": 711,
+        "unit": "Ω",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R1_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R1",
+        "value": 80,
+        "unit": "kΩ",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Q_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_Q",
+        "value": 105,
+        "unit": "µS s^n",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_n_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_exponent_n",
+        "value": 0.939,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.004",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R2_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R2",
+        "value": 309,
+        "unit": "Ω",
+        "uncertainty": "± 5",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_W_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_Warburg_W",
+        "value": 4.15,
+        "unit": "kΩ s^1/2",
+        "uncertainty": "± 0.09",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000076"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rsquared_PEGDA20",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_fit_R_squared",
+        "value": 0.9999,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20%",
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rs_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_series_resistance_Rs",
+        "value": 491,
+        "unit": "Ω",
+        "uncertainty": "± 1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000078"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R1_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R1",
+        "value": 2.8,
+        "unit": "kΩ",
+        "uncertainty": "± 0.2",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000079"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Q_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_Q",
+        "value": 370,
+        "unit": "µS s^n",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000080"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_n_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_exponent_n",
+        "value": 0.75,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.02",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000081"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R2_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R2",
+        "value": 270,
+        "unit": "Ω",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000082"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_W_PEGDA15_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_Warburg_W",
+        "value": 4.3,
+        "unit": "kΩ s^1/2",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 15% / PPy 2%",
+        "evidence_refs": [
+          "EV-000083"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rs_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_series_resistance_Rs",
+        "value": 494,
+        "unit": "Ω",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000084"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R1_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R1",
+        "value": 2.3,
+        "unit": "kΩ",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000085"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Q_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_Q",
+        "value": 241,
+        "unit": "µS s^n",
+        "uncertainty": "± 9",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000086"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_n_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_CPE_exponent_n",
+        "value": 0.79,
+        "unit": "dimensionless",
+        "uncertainty": "± 0.02",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000087"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_R2_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_R2",
+        "value": 300,
+        "unit": "Ω",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000088"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_W_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_Warburg_W",
+        "value": 5.6,
+        "unit": "kΩ s^1/2",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000089"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_EIS_Rsquared_PEGDA20_PPy2",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_CV_EIS",
+        "property": "EIS_fit_R_squared",
+        "value": 0.9991,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "PEG-DA 20% / PPy 2%",
+        "evidence_refs": [
+          "EV-000090"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_gm_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_peak_transconductance",
+        "value": 3.2,
+        "unit": "mS",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000091"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_Vgs_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_gate_voltage_at_peak_transconductance",
+        "value": 150,
+        "unit": "mV",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000092"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_OCP_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_open_circuit_potential",
+        "value": 93,
+        "unit": "mV",
+        "uncertainty": "± 8",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000093"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_Ion_Ioff_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_Ion_Ioff_ratio",
+        "value": 12,
+        "unit": "dimensionless",
+        "uncertainty": "± 3",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000094"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_tau_off_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_turn_off_response_time",
+        "value": 0.5,
+        "unit": "ms",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000095"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_tau_on_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_turn_on_response_time",
+        "value": 0.7,
+        "unit": "ms",
+        "uncertainty": "± 0.2",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 3",
+        "evidence_refs": [
+          "EV-000096"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_stability_hydrogel_gate",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_transconductance_change_after_250_cycles",
+        "value": -4.83,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, n = 1",
+        "evidence_refs": [
+          "EV-000097"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OECT_pulsed_stability_hydrogel",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_OECT_electrical",
+        "property": "OECT_transconductance_change_after_4h_pulsed_operation",
+        "value": -4.83,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "hydrogel-gated OECT, ~7.5k pulses, 4 h",
+        "evidence_refs": [
+          "EV-000103"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_cell_viability",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_PEG-PPy_photopolymerization",
+        "protocol": "TP_live_dead_assay",
+        "property": "cell_viability",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "greater than",
+        "specimen": "NIH-3T3 fibroblasts, 20 h exposure, n = 2",
+        "evidence_refs": [
+          "EV-000104"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resorufin_fluorescence_PEGDA10_PPy2",
+        "material": "MC_GOx-loaded_PEG-PPy",
+        "process": "PC_enzyme_loading",
+        "protocol": "TP_fluorescence_glucose_assay",
+        "property": "resorufin_fluorescence_intensity",
+        "value": 1116,
+        "unit": "RFU",
+        "value_type": "numerical",
+        "specimen": "10% PEG-DA + 2% PPy, 100 mM glucose",
+        "evidence_refs": [
+          "EV-000106"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resorufin_fluorescence_PEGDA15_PPy2",
+        "material": "MC_GOx-loaded_PEG-PPy",
+        "process": "PC_enzyme_loading",
+        "protocol": "TP_fluorescence_glucose_assay",
+        "property": "resorufin_fluorescence_intensity",
+        "value": 4745,
+        "unit": "RFU",
+        "value_type": "numerical",
+        "specimen": "15% PEG-DA + 2% PPy, 100 mM glucose",
+        "evidence_refs": [
+          "EV-000107"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resorufin_fluorescence_PEGDA20_PPy2",
+        "material": "MC_GOx-loaded_PEG-PPy",
+        "process": "PC_enzyme_loading",
+        "protocol": "TP_fluorescence_glucose_assay",
+        "property": "resorufin_fluorescence_intensity",
+        "value": 1410,
+        "unit": "RFU",
+        "value_type": "numerical",
+        "specimen": "20% PEG-DA + 2% PPy, 100 mM glucose",
+        "evidence_refs": [
+          "EV-000108"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_glucose_LOD_three_electrode",
+        "material": "MC_GOx-loaded_PEG-PPy",
+        "process": "PC_enzyme_loading",
+        "protocol": "TP_glucose_sensing_electrochemistry",
+        "property": "glucose_limit_of_detection",
+        "value": 1.4,
+        "unit": "mM",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "specimen": "three-electrode configuration, n = 4 devices",
+        "evidence_refs": [
+          "EV-000109"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_glucose_saturation_three_electrode",
+        "material": "MC_GOx-loaded_PEG-PPy",
+        "process": "PC_enzyme_loading",
+        "protocol": "TP_glucose_sensing_electrochemistry",
+        "property": "glucose_saturation_concentration",
+        "value": 50,
+        "unit": "mM",
+        "value_type": "numerical",
+        "specimen": "three-electrode configuration",
+        "evidence_refs": [
+          "EV-000110"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_hydrogel_degradation_PEGDA10",
+        "material": "MC_PEG-PPy_hydrogel",
+        "process": "PC_degradation_study",
+        "property": "mass_degraded_after_70_days",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_qualifier": "approximately",
+        "specimen": "10% PEG-DA hydrogel, PBS 37°C, 70 days",
+        "evidence_refs": [
+          "EV-000111"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_PPy_UV_attenuation_crosslinking",
+        "driver": "PPy absorption and scattering of UV light lowering the efficiency of photoinitiation within the hydrogel matrix, together with PPy particles acting as physical barriers restricting mobility and interaction of PEG-DA monomers",
+        "response_property": "crosslinking density (and consequent hydrogel stiffness, gel content, swelling, and compressive strength)",
+        "direction": "↓",
+        "material_family": "PEG-DA/PPy photo-crosslinked composite hydrogels",
+        "scope_features": "within the applied UV dose/irradiation time (120 s, 365 nm, ~135 mW/cm2); at PPy concentrations beyond 4% gelation did not occur",
+        "description": "The authors attribute the impaired gelation and reduced crosslinking at higher PPy loading to UV absorption/scattering by PPy and to physical hindrance of PEG-DA monomer mobility, producing softer gels with lower gel content and higher swelling.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_hydrogel_swelling_PEGDA15_PPy3",
+          "PR_hydrogel_swelling_PEGDA20_PPy2",
+          "PR_hydrogel_Gprime_PEGDA10_PPy2",
+          "PR_hydrogel_Gprime_PEGDA15_PPy2",
+          "PR_hydrogel_Gprime_PEGDA20_PPy2",
+          "PR_compressive_strength_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000112"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEGDA_concentration_crosslinking",
+        "driver": "increasing PEG-DA crosslinker concentration raising network density (denser crosslinked network)",
+        "response_property": "swelling ratio",
+        "direction": "↓",
+        "material_family": "PEG-DA based hydrogels",
+        "scope_features": "PEG-DA 10-20 wt% range",
+        "description": "The authors attribute the decrease in swelling with increasing PEG-DA concentration to a denser crosslinked network.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_hydrogel_swelling_PEGDA10",
+          "PR_hydrogel_swelling_PEGDA15",
+          "PR_hydrogel_swelling_PEGDA20"
+        ],
+        "evidence_refs": [
+          "EV-000113"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEGDA_concentration_stiffness",
+        "driver": "increasing PEG-DA concentration enhancing crosslinking",
+        "response_property": "storage modulus / Young's modulus (stiffness)",
+        "direction": "↑",
+        "material_family": "PEG-DA based hydrogels",
+        "scope_features": "PEG-DA 10-20 wt%",
+        "description": "The authors state that increasing the PEG-DA concentration typically enhances crosslinking, resulting in a stiffer material.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_hydrogel_Gprime_PEGDA10",
+          "PR_hydrogel_Gprime_PEGDA15",
+          "PR_hydrogel_Gprime_PEGDA20",
+          "PR_youngs_modulus_PEGDA10_PPy0",
+          "PR_youngs_modulus_PEGDA15_PPy0",
+          "PR_youngs_modulus_PEGDA20_PPy0"
+        ],
+        "evidence_refs": [
+          "EV-000114"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PPy_conductive_network_hopping",
+        "driver": "increasing PPy concentration improving connection of PPy aggregates throughout the PEG-DA matrix (variable range hopping of charge carriers between localized states)",
+        "response_property": "electrical conductivity",
+        "direction": "↑",
+        "material_family": "conjugated polymer (PPy) / hydrogel composites",
+        "scope_features": "applies up to ~2% PPy; beyond 2% the conductivity declined and plateaued, attributed mainly to inadequate photocuring",
+        "description": "The authors relate the conductivity increase with PPy content up to 2% to better connection of PPy aggregates facilitating hopping of mobile charges, following the VRH model; beyond 2% PPy the decline is attributed primarily to inadequate photocuring.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_conductivity_PEGDA10_PPy2",
+          "PR_conductivity_PEGDA15_PPy2",
+          "PR_conductivity_PEGDA20_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000115"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEGDA_R1_ion_transport",
+        "driver": "higher PEG-DA content giving higher crosslinking density",
+        "response_property": "EIS first resistance R1 (ion transport into the hydrogel)",
+        "direction": "↑",
+        "material_family": "PEG-DA based hydrogels",
+        "scope_features": "PEG-DA 15% and 20% compositions",
+        "description": "The authors attribute the increase of R1 with PEG-DA content to higher crosslinking density restricting ion mobility; PPy addition decreases R1 through improved swelling and higher electrical conductivity.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_EIS_R1_PEGDA15",
+          "PR_EIS_R1_PEGDA20",
+          "PR_EIS_R1_PEGDA15_PPy2",
+          "PR_EIS_R1_PEGDA20_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000116"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PPy_R2_electronic_pathways",
+        "driver": "PPy forming electronic pathways through the matrix that facilitate ion compensation",
+        "response_property": "EIS second resistance R2",
+        "direction": "↓",
+        "material_family": "PEG-DA/PPy composite hydrogels",
+        "scope_features": "PPy compared with PPy-free PEG-DA hydrogels at 15% and 20% PEG-DA",
+        "description": "The authors attribute the reduction of R2 upon PPy addition to electronic pathways enabling ion compensation and electrostatic neutrality; they note that Warburg impedance increased about 100% with PPy, suggesting hindered ionic diffusion.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_EIS_R2_PEGDA15",
+          "PR_EIS_R2_PEGDA20",
+          "PR_EIS_R2_PEGDA15_PPy2",
+          "PR_EIS_R2_PEGDA20_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000117"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_OECT_gate_voltage_shift_OCP",
+        "driver": "different electrochemical potentials of the two gate materials (difference in open circuit potential)",
+        "response_property": "OECT gate voltage at peak transconductance (positive shift of transconductance peak)",
+        "direction": "non-monotonic",
+        "material_family": "PEDOT:PSS-channel OECTs gated with PEG-PPy hydrogel vs Ag/AgCl",
+        "scope_features": "PBS electrolyte; PEDOT:PSS channel 0.3 mm x 1 mm; comparison of hydrogel-gated and Ag/AgCl-gated devices",
+        "description": "The authors attribute the positive shift in the transconductance peak of hydrogel-gated versus Ag/AgCl-gated OECTs to the different electrochemical potentials of the two gate materials, noting the measured OCP difference is consistent with the observed voltage shift.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_OECT_Vgs_hydrogel_gate",
+          "PR_OECT_OCP_hydrogel_gate"
+        ],
+        "evidence_refs": [
+          "EV-000118"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_GOx_HRP_cascade",
+        "driver": "GOx-catalyzed oxidation of glucose to gluconolactone generating H2O2, which HRP uses to oxidize non-fluorescent Amplex Red into fluorescent resorufin",
+        "response_property": "resorufin fluorescence intensity (proportional to glucose concentration)",
+        "direction": "↑",
+        "material_family": "enzyme-loaded PEG-PPy hydrogels",
+        "scope_features": "coupled GOx/HRP cascade with Amplex Red substrate; fluorescence readout in HEPES buffer",
+        "description": "The authors describe the enzymatic cascade in which GOx oxidizes glucose producing H2O2, which HRP then uses to oxidize Amplex Red to resorufin, with fluorescence intensity directly proportional to glucose concentration.",
+        "mechanism_category": "classical mechanism",
+        "support_list": [
+          "PR_resorufin_fluorescence_PEGDA10_PPy2",
+          "PR_resorufin_fluorescence_PEGDA15_PPy2",
+          "PR_resorufin_fluorescence_PEGDA20_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000119"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_H2O2_oxidizes_PEDOT",
+        "driver": "H2O2 generated by the GOx enzymatic reaction oxidizing neutral PEDOT",
+        "response_property": "OECT drain current",
+        "direction": "↑",
+        "material_family": "PEDOT:PSS-channel OECTs gated with GOx-loaded PEG-PPy hydrogel",
+        "scope_features": "hydrogel-gated OECT operated at Vds = -0.3 V and Vgs = 0.3 V; glucose 1-100 mM; mechanism also shown by direct H2O2 addition in Ag/AgCl-gated OECT",
+        "description": "The authors attribute the increase in drain current upon glucose addition to generation of H2O2, which can oxidize neutral PEDOT in the channel.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_OECT_gm_hydrogel_gate"
+        ],
+        "evidence_refs": [
+          "EV-000120"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_H2O2_electrooxidation_Pt",
+        "driver": "electrochemical oxidation of H2O2 (generated by GOx-catalyzed glucose oxidation) at the platinum working electrode",
+        "response_property": "oxidation peak current in CV / steady-state current in chronoamperometry",
+        "direction": "↑",
+        "material_family": "three-electrode cell with Pt working electrode and GOx-loaded PEG-PPy hydrogel counter electrode",
+        "scope_features": "PBS 1X pH 7.4; CV -0.5 to 1.0 V at 100 mV/s; chronoamperometry at 0.6 V; glucose 1-50 mM; hydrogel does not efficiently catalyze H2O2 oxidation and therefore cannot serve as working electrode",
+        "description": "The authors attribute the concentration-dependent current increase to greater H2O2 generation and its subsequent oxidation at the Pt electrode, platinum being selected for its electrocatalytic activity toward H2O2 oxidation.",
+        "mechanism_category": "classical mechanism",
+        "support_list": [
+          "PR_glucose_LOD_three_electrode",
+          "PR_glucose_saturation_three_electrode"
+        ],
+        "evidence_refs": [
+          "EV-000121"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_OECT_volumetric_amplification",
+        "driver": "intrinsic volumetric signal amplification of OECTs (efficient ion-electron coupling in soft hydrated materials)",
+        "response_property": "detection limit (glucose sensing sensitivity)",
+        "direction": "↓",
+        "material_family": "organic electrochemical transistors with hydrogel gate electrodes",
+        "scope_features": "hydrogel-gated OECT compared with conventional three-electrode sensors",
+        "description": "The authors state that hydrogel-gated OECTs benefit from the intrinsic signal amplification of OECTs and are therefore capable of reaching lower detection limits than conventional three-electrode sensors.",
+        "mechanism_category": "empirical mechanism",
+        "evidence_refs": [
+          "EV-000122"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PPy_slows_degradation",
+        "driver": "incorporation of PPy into the PEG-DA network",
+        "response_property": "degradation rate (mass loss over time)",
+        "direction": "↓",
+        "material_family": "PEG-DA hydrogels with and without PPy",
+        "scope_features": "PBS at 37°C over 70 days; degradation notable only in 10% PEG-DA hydrogels",
+        "description": "The authors report that the composite hydrogel containing 2% PPy exhibited a slower degradation profile compared to the unmodified PEG-DA hydrogel; no causal molecular mechanism is stated.",
+        "mechanism_category": "empirical observation",
+        "support_list": [
+          "PR_hydrogel_degradation_PEGDA10"
+        ],
+        "evidence_refs": [
+          "EV-000123"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PPy_ionic_transport_modulation",
+        "driver": "relative concentrations of PEG (mechanical scaffold) and PPy (electronic conductor) in the composite",
+        "response_property": "ionic transport and electrochemical functionality (charge storage/diffusive transport)",
+        "direction": "non-monotonic",
+        "material_family": "PEG-PPy composite hydrogels",
+        "scope_features": "dependent on relative PEG and PPy concentrations; CPE exponent decreased with PPy addition owing to increased morphological disorder or ion-polymer interactions",
+        "description": "The authors describe complementary roles: PEG forms the mechanical scaffold regulating structural integrity, morphology and diffusive transport, while PPy introduces electronic conductivity and modulates ionic transport and biointerface interactions; CV loops increase with PPy indicating enhanced charge storage attributed to improved electronic conductivity and swelling.",
+        "mechanism_category": "empirical mechanism",
+        "support_list": [
+          "PR_EIS_Q_PEGDA15_PPy2",
+          "PR_EIS_Q_PEGDA20_PPy2",
+          "PR_EIS_n_PEGDA15_PPy2",
+          "PR_EIS_n_PEGDA20_PPy2"
+        ],
+        "evidence_refs": [
+          "EV-000124"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

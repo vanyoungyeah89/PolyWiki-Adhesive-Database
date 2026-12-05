@@ -1,0 +1,882 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_TRIEGMA",
+        "name": "triethylene glycol dimethacrylate (TRIEGMA)",
+        "material_type": "monomer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Cu_II",
+        "name": "copper(II) tetrafluoroborate hydrate",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_TBPB",
+        "name": "tert-butyl peroxybenzoate (peroxide)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_MnO2_NP",
+        "name": "oleic acid stabilised MnO2 nanoparticles",
+        "material_type": "inorganic_nanoparticle",
+        "components": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_CoFe2O4_NP",
+        "name": "CoFe2O4 nanoparticles",
+        "material_type": "inorganic_nanoparticle",
+        "components": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_CoFe2O4_MnO2_CS",
+        "name": "CoFe2O4@MnO2 core@shell nanoparticles",
+        "material_type": "core_shell_nanoparticle",
+        "components": [
+          {
+            "ref": "MC_CoFe2O4_NP",
+            "role": "core"
+          },
+          {
+            "ref": "MC_MnO2_NP",
+            "role": "shell"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Adhesive_Formulation",
+        "name": "TRIEGMA anaerobic adhesive formulation with initiators",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC_TRIEGMA",
+            "role": "monomer",
+            "amount": "10",
+            "unit": "mL",
+            "basis": "batch"
+          },
+          {
+            "ref": "MC_Cu_II",
+            "role": "initiator",
+            "amount": "0.088",
+            "unit": "g",
+            "basis": "batch"
+          },
+          {
+            "ref": "MC_TBPB",
+            "role": "initiator",
+            "amount": "1",
+            "unit": "mL",
+            "basis": "batch"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Adhesive_Formulation_CS",
+        "name": "adhesive formulation containing CoFe2O4@MnO2 core@shell nanoparticles (3.5:1 to CuII)",
+        "material_type": "formulation",
+        "components": [
+          {
+            "ref": "MC_Adhesive_Formulation",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC_CoFe2O4_MnO2_CS",
+            "role": "stabiliser",
+            "basis": "mass_ratio_to_CuII_salt",
+            "amount": "3.5"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PTRIEGMA",
+        "name": "polymerised TRIEGMA network",
+        "material_type": "crosslinked_polymer",
+        "components": [
+          {
+            "ref": "MC_TRIEGMA",
+            "role": "repeat_unit"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Adhesive_Formulation_After_Magnetic_Removal",
+        "evidence_refs": [
+          "EV-STAGE2-MC_Adhesive_Formulation_After_Magnetic_Removal"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "TRIEGMA adhesive after magnetic removal of the 3.5:1 stabilizer",
+        "material_type": "formulation_state"
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_Synth_MnO2",
+        "name": "Ultrasonication synthesis of MnO2 nanoparticles",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_MnO2_NP"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "ultrasonication of KMnO4 with oleic acid in water",
+            "duration": "40 min"
+          },
+          {
+            "order": 2,
+            "operation": "stirring at room temperature",
+            "duration": "2.5 h"
+          },
+          {
+            "order": 3,
+            "operation": "washing with ethanol by centrifugation (3x)"
+          },
+          {
+            "order": 4,
+            "operation": "drying under vacuum",
+            "temperature": "80 °C"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Synth_CoFe2O4",
+        "name": "Basic co-precipitation of CoFe2O4 nanoparticles",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_CoFe2O4_NP"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "basic co-precipitation of cobalt(II) nitrate hexahydrate and iron(II) chloride tetrahydrate in deoxygenated water using ammonium hydroxide solution to pH 11, 80-90 °C",
+            "duration": "1 h"
+          },
+          {
+            "order": 2,
+            "operation": "washing with Millipore water"
+          },
+          {
+            "order": 3,
+            "operation": "isolation by centrifugation"
+          },
+          {
+            "order": 4,
+            "operation": "drying under vacuum at room temperature"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Synth_CoFe2O4_MnO2_CS",
+        "name": "Controlled deposition of MnO2 shell on CoFe2O4 nanoparticles",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_CoFe2O4_NP",
+            "amount": "0.15",
+            "unit": "g",
+            "basis": "batch"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dispersion of CoFe2O4 nanoparticles in degassed water (153 mL)"
+          },
+          {
+            "order": 2,
+            "operation": "addition of KMnO4 (0.31 g, 1.95 mmol) with stirring"
+          },
+          {
+            "order": 3,
+            "operation": "heating to 80 °C with vigorous stirring"
+          },
+          {
+            "order": 4,
+            "operation": "addition of oleic acid (3.06 mL, 9.7 mmol) and stirring at 80 °C",
+            "duration": "1 h"
+          },
+          {
+            "order": 5,
+            "operation": "stirring at room temperature overnight"
+          },
+          {
+            "order": 6,
+            "operation": "isolation by magnetic separation and washing four times with ethanol"
+          },
+          {
+            "order": 7,
+            "operation": "drying under vacuum"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC_CoFe2O4_MnO2_CS"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Formulation_Mixing",
+        "name": "Mixing of anaerobic adhesive formulation",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_TRIEGMA",
+            "amount": "10",
+            "unit": "mL",
+            "basis": "batch"
+          },
+          {
+            "ref": "MC_Cu_II",
+            "amount": "0.088",
+            "unit": "g",
+            "basis": "batch"
+          },
+          {
+            "ref": "MC_TBPB",
+            "amount": "1",
+            "unit": "mL",
+            "basis": "batch"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing TRIEGMA, copper(II) tetrafluoroborate hydrate and tert-butyl peroxybenzoate"
+          },
+          {
+            "order": 2,
+            "operation": "adding nanoparticles in various ratios"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC_Adhesive_Formulation_CS"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "material": "MC_Adhesive_Formulation_CS"
+      },
+      {
+        "id": "PC_Anaerobic_Curing",
+        "name": "Anaerobic redox-radical polymerisation/curing of TRIEGMA adhesive between substrates",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_Adhesive_Formulation"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "application of adhesive formulation to steel/aluminium/glass panels"
+          },
+          {
+            "order": 2,
+            "operation": "assembly with clip",
+            "duration": "30 s"
+          },
+          {
+            "order": 3,
+            "operation": "CuII reduction to CuI by metal substrate under anaerobic conditions initiating polymerisation"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC_PTRIEGMA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Magnetic_Removal_CS",
+        "evidence_refs": [
+          "EV-STAGE2-PC_Magnetic_Removal_CS"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "Magnetic removal of core@shell particles",
+        "material": "MC_Adhesive_Formulation_After_Magnetic_Removal",
+        "preparation_inputs": [
+          "MC_Adhesive_Formulation_CS"
+        ],
+        "products": [
+          "MC_Adhesive_Formulation_After_Magnetic_Removal"
+        ],
+        "parameters": {
+          "magnetic_field": "∼0.5 T",
+          "time": "1–3 min"
+        }
+      },
+      {
+        "id": "PC_Ambient_Storage_CS_3weeks",
+        "evidence_refs": [
+          "EV-STAGE2-PC_Ambient_Storage_CS_3weeks"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "Ambient standing of 3.5:1 formulation",
+        "material": "MC_Adhesive_Formulation_CS",
+        "parameters": {
+          "duration": "three weeks",
+          "temperature": "ambient"
+        }
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_XRD",
+        "name": "X-ray powder diffraction",
+        "technique": "XRD",
+        "instrument": "Siemens-500 X-ray diffractometer",
+        "parameters": {
+          "sample_prep": "powder samples adhered on silica glass using silica gel",
+          "acquisition": "overnight spectra",
+          "comparison": "JCPDS database"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_ATR",
+        "name": "Real-time FTIR spectroscopy (ATR) of adhesive curing",
+        "technique": "ATR-FTIR",
+        "instrument": "Perkin Elmer Spectrum 100 FTIR spectrometer with diamond ATR attachment",
+        "parameters": {
+          "monitored_band": "1637 cm-1 (C=C stretch)",
+          "interval": "every 30 seconds",
+          "duration": "30 minutes total",
+          "sample_prep": "droplet of adhesive formulation on diamond ATR with steel plate substrate attached"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_SpectrumOne",
+        "name": "FTIR spectroscopy of nanoparticle powders",
+        "technique": "FTIR",
+        "instrument": "Perkin Elmer Spectrum One NTS FTIR spectrometer",
+        "parameters": {},
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman",
+        "name": "Micro-Raman spectroscopy",
+        "technique": "Raman",
+        "instrument": "Renishaw 1000 micro-Raman system fitted with a Leica microscope and Grams Research analysis software",
+        "parameters": {
+          "excitation_wavelength": "633 nm",
+          "laser": "Renishaw RL633 He-Ne laser"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_VSM",
+        "name": "Vibrating sample magnetometry",
+        "technique": "VSM",
+        "instrument": "home-built magnetometer",
+        "parameters": {
+          "temperature": "room temperature",
+          "applied_field": "up to 1 Tesla",
+          "calibration": "nickel sample of known mass",
+          "magnetisation_basis": "total mass of the sample"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XPS",
+        "name": "X-ray photoelectron spectroscopy",
+        "technique": "XPS",
+        "instrument": "Omicron ESCA system with EA 125 analyser and XM1000MK II monochromated Al K X-ray source",
+        "parameters": {
+          "source_energy": "1486.7 eV"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Adhesion_Test",
+        "name": "Adhesion shear/hanging test with 3 kg weight",
+        "technique": "adhesion test",
+        "instrument": "3 kg weight; stainless steel or aluminium or glass test panels (Q-Panel RS-14, Q-Lab)",
+        "parameters": {
+          "hold_time": "30 s",
+          "load_hold": "20 s",
+          "pass_criterion": "joint remained intact for minimum 20 s",
+          "replicates": "at least 5 times",
+          "panel_cleaning": "acetone"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Accelerated_Stability",
+        "name": "Accelerated ageing stability test (Henkel Loctite STM-08 modified)",
+        "technique": "accelerated ageing gelation test",
+        "instrument": "12 mm diameter test-tube, applicator stick, aluminium heating block at 82 °C",
+        "parameters": {
+          "temperature": "82 °C",
+          "sample_volume": "~1 mL",
+          "replicates": "minimum 2",
+          "protocol": "Henkel Loctite STM-08 with alterations"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Ambient_Storage_Observation",
+        "evidence_refs": [
+          "EV-STAGE2-TP_Ambient_Storage_Observation"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "name": "Ambient storage and gelation observation",
+        "technique": "Ambient storage and gelation observation",
+        "parameters": {
+          "environment": "ambient conditions"
+        }
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_TEM_MnO2_size",
+        "material": "MC_MnO2_NP",
+        "process": "PC_Synth_MnO2",
+        "protocol": null,
+        "property": "particle_diameter",
+        "value": "46.7",
+        "uncertainty": "± 8.1",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TEM_MnO2_size_body",
+        "material": "MC_MnO2_NP",
+        "process": "PC_Synth_MnO2",
+        "protocol": null,
+        "property": "particle_diameter",
+        "value": "46.7",
+        "uncertainty": "± 8.1",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TEM_CoFe2O4_size_body",
+        "material": "MC_CoFe2O4_NP",
+        "process": "PC_Synth_CoFe2O4",
+        "protocol": null,
+        "property": "particle_diameter",
+        "value": "41.0",
+        "uncertainty": "± 15.1",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TEM_CS_size",
+        "material": "MC_CoFe2O4_MnO2_CS",
+        "process": "PC_Synth_CoFe2O4_MnO2_CS",
+        "protocol": null,
+        "property": "particle_diameter",
+        "value": "52.8",
+        "uncertainty": "± 19.6",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TEM_CS_size_body",
+        "material": "MC_CoFe2O4_MnO2_CS",
+        "process": "PC_Synth_CoFe2O4_MnO2_CS",
+        "protocol": null,
+        "property": "particle_diameter",
+        "value": "52.8",
+        "uncertainty": "± 19.6",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_TEM_CS_shell_thickness",
+        "material": "MC_CoFe2O4_MnO2_CS",
+        "process": "PC_Synth_CoFe2O4_MnO2_CS",
+        "protocol": null,
+        "property": "shell_thickness",
+        "value": "7",
+        "uncertainty": "± 3",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_VSM_Ms_CoFe2O4",
+        "material": "MC_CoFe2O4_NP",
+        "process": "PC_Synth_CoFe2O4",
+        "protocol": "TP_VSM",
+        "property": "saturation_magnetisation",
+        "value": "54.2",
+        "unit": "emu g-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_VSM_Ms_CS",
+        "material": "MC_CoFe2O4_MnO2_CS",
+        "process": "PC_Synth_CoFe2O4_MnO2_CS",
+        "protocol": "TP_VSM",
+        "property": "saturation_magnetisation",
+        "value": "38.2",
+        "unit": "emu g-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_XPS_O1s_MnO2_fraction",
+        "material": "MC_CoFe2O4_MnO2_CS",
+        "process": "PC_Synth_CoFe2O4_MnO2_CS",
+        "protocol": "TP_XPS",
+        "property": "O1s_MnO2_species_fraction",
+        "value": "≈80",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FTIR_conversion_unmodified",
+        "material": "MC_Adhesive_Formulation",
+        "process": "PC_Anaerobic_Curing",
+        "protocol": "TP_FTIR_ATR",
+        "property": "vinyl_monomer_conversion_after_30_min",
+        "value": "17.9",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FTIR_conversion_with_CS",
+        "material": "MC_Adhesive_Formulation_CS",
+        "process": "PC_Formulation_Mixing",
+        "protocol": "TP_FTIR_ATR",
+        "property": "vinyl_monomer_conversion_after_30_min",
+        "value": "8.0",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_FTIR_conversion_after_magnetic_removal",
+        "material": "MC_Adhesive_Formulation_After_Magnetic_Removal",
+        "process": "PC_Magnetic_Removal_CS",
+        "protocol": "TP_FTIR_ATR",
+        "property": "vinyl_monomer_conversion_after_30_min",
+        "value": "17.2",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Inhibition_ratio_MnO2",
+        "material": "MC_Adhesive_Formulation",
+        "process": "PC_Formulation_Mixing",
+        "protocol": "TP_Adhesion_Test",
+        "property": "minimum_mass_ratio_MnO2_to_CuII_for_polymerisation_inhibition",
+        "value": "2",
+        "unit": "mass_ratio",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Inhibition_ratio_CS",
+        "material": "MC_Adhesive_Formulation_CS",
+        "process": "PC_Formulation_Mixing",
+        "protocol": "TP_Adhesion_Test",
+        "property": "minimum_mass_ratio_CS_to_CuII_for_polymerisation_inhibition",
+        "value": "3.5",
+        "unit": "mass_ratio",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Adhesion_after_removal_30s",
+        "material": "MC_Adhesive_Formulation_After_Magnetic_Removal",
+        "process": "PC_Magnetic_Removal_CS",
+        "protocol": "TP_Adhesion_Test",
+        "property": "adhesion_after_magnetic_removal",
+        "value": "successful fixation of metal substrates within 30 s",
+        "value_type": "categorical",
+        "value_range": "30 s",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Storage_stability_native",
+        "material": "MC_Adhesive_Formulation",
+        "process": null,
+        "protocol": "TP_Ambient_Storage_Observation",
+        "property": "ambient_storage_gelation_time",
+        "value": 24,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false,
+        "unit": "h",
+        "qualifier": "within"
+      },
+      {
+        "id": "PR_Storage_stability_CS_3weeks",
+        "material": "MC_Adhesive_Formulation_CS",
+        "process": "PC_Ambient_Storage_CS_3weeks",
+        "protocol": "TP_Ambient_Storage_Observation",
+        "property": "ambient_storage_stability",
+        "value": "stable for three weeks with retained deactivation and magnetic triggering",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Magnetic_activation_joint_adhesion",
+        "material": "MC_Adhesive_Formulation_CS",
+        "process": null,
+        "protocol": "TP_Adhesion_Test",
+        "property": "joint_adhesion_after_magnetic_activation",
+        "value": "strong adhesive joint formed after 30 s magnet application",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_No_adhesion_without_magnet",
+        "material": "MC_Adhesive_Formulation_CS",
+        "process": "PC_Formulation_Mixing",
+        "protocol": "TP_Adhesion_Test",
+        "property": "joint_adhesion_without_magnetic_field",
+        "value": "no adhesion",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_Oxidising_Shell_Prevents_CuII_Reduction",
+        "driver": "oxidising MnO2 shell consuming/reoxidising the CuI produced by substrate-driven reduction (MnO2 is a strong oxidant, E° = +1.23 V vs. NHE, able to prevent reduction of CuII (+0.15 V vs. NHE) to CuI)",
+        "response_property": "polymerisation of TRIEGMA / adhesion of substrates (vinyl monomer conversion and adhesive joint formation)",
+        "direction": "↓",
+        "material_family": "anaerobic methacrylate (TRIEGMA) redox-radical initiated adhesive formulations stabilised with oxidising-shell magnetic nanoparticles",
+        "scope_features": "requires sufficient oxidising shell in suspension (mass ratio of CoFe2O4@MnO2 to CuII salt of 3.5:1 and above; MnO2:CuII of 2:1 and above) and absence of a magnetic field; oleic acid, KMnO4 and non-coated CoFe2O4 did not produce deactivation",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_Magnet_Removal_Restores_Polymerisation",
+        "driver": "magnetic removal of the colloidal CoFe2O4@MnO2 particles from the formulation using an external permanent magnet (~0.5 T)",
+        "response_property": "polymerisation of TRIEGMA proceeding via CuII-mediated reduction and subsequent adhesion",
+        "direction": "↑",
+        "material_family": "anaerobic methacrylate (TRIEGMA) adhesive formulations with magnetic core@shell stabilising nanoparticles",
+        "scope_features": "particle removal within 1–3 min; restoration of polymerisation/adhesion equivalent to unmodified formulation; at ratios >3.5:1 incomplete removal limits adhesive properties",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_CuI_Initiated_Anaerobic_Polymerisation",
+        "driver": "reduction of CuII to CuI by the metal substrate (steel or aluminium) under anaerobic conditions",
+        "response_property": "polymerisation of TRIEGMA and bond formation between the plates",
+        "direction": "↑",
+        "material_family": "anaerobic redox radical initiated dimethacrylate adhesives on active metal substrates",
+        "scope_features": "occurs when oxygen is excluded upon assembly of active substrates and when CuII reduction is not blocked by the oxidising shell",
+        "mechanism_category": "author interpretation / empirical mechanism",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

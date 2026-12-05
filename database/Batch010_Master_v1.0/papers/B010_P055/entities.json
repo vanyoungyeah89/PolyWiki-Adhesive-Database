@@ -1,0 +1,929 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-ChCl-AA-DES",
+        "name": "Choline chloride/acrylic acid deep eutectic solvent (DES)",
+        "material_type": "eutectic_solvent_mixture",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-HYP",
+        "name": "High yield pulp (bleached eucalyptus chemi-thermomechanical pulp)",
+        "material_type": "natural_lignocellulosic_pulp",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-LCNF-DES",
+        "name": "Lignocellulosic nanofiber/DES mixture (LCNF30, LCNF60, LCNF120)",
+        "material_type": "fiber_solvent_mixture",
+        "components": [
+          {
+            "ref": "MC-HYP",
+            "role": "lignocellulosic fiber source treated by DES",
+            "amount": 5,
+            "unit": "g",
+            "basis": "per 100 mL DES"
+          },
+          {
+            "ref": "MC-ChCl-AA-DES",
+            "role": "solvent and polymerizable medium",
+            "amount": 100,
+            "unit": "mL",
+            "basis": "per 5 g HYP powder"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-LCNF-PDES-coating",
+        "name": "LCNF/PDES coating formulation (with crosslinker and photoinitiator)",
+        "material_type": "photopolymerizable_coating_formulation",
+        "components": [
+          {
+            "ref": "MC-LCNF-DES",
+            "role": "base coating mixture",
+            "amount": 50,
+            "unit": "%",
+            "basis": "concentration after dilution with deionized water"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-LCNF-PDES-coated-paper",
+        "name": "LCNF/PDES coated paper",
+        "material_type": "coated_composite_paper",
+        "components": [
+          {
+            "ref": "MC-LCNF-PDES-coating",
+            "role": "coating",
+            "role_detail": "UV-cured LCNF/PDES coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-Prep-DES",
+        "name": "Preparation of ChCl/AA DES",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "stirring",
+            "details": "ChCl and AA mixed at 1:2 molar ratio, stirred at 85 °C for 30 min until transparent eutectic solvent obtained"
+          }
+        ],
+        "inputs": [],
+        "products": [
+          "MC-ChCl-AA-DES"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DES-treatment-HYP",
+        "name": "DES treatment of HYP to produce LCNF",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "mixing",
+            "details": "Dry HYP powder (30, 60 or 120 mesh) added to DES (5 g HYP per 100 mL DES)"
+          },
+          {
+            "order": 2,
+            "operation": "heating with stirring",
+            "details": "95 °C for 6 h"
+          }
+        ],
+        "inputs": [
+          "MC-HYP",
+          "MC-ChCl-AA-DES"
+        ],
+        "products": [
+          "MC-LCNF-DES"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-Coating-UV-Cure",
+        "name": "Coating and UV curing of LCNF/DES on paper",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "order": 1,
+            "operation": "dilution",
+            "details": "LCNF/DES mixture diluted with deionized water to 50% concentration"
+          },
+          {
+            "order": 2,
+            "operation": "additive addition",
+            "details": "PEG400DA (0.015 wt%) and Omnirad 184D photoinitiator (0.015 wt%) added"
+          },
+          {
+            "order": 3,
+            "operation": "ultrasonication",
+            "details": "until uniform"
+          },
+          {
+            "order": 4,
+            "operation": "coating",
+            "details": "coated on paper"
+          },
+          {
+            "order": 5,
+            "operation": "UV polymerization",
+            "details": "UV light, wavelength 365 nm"
+          }
+        ],
+        "inputs": [
+          "MC-LCNF-DES"
+        ],
+        "products": [
+          "MC-LCNF-PDES-coated-paper"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-Rheology-LCNF-DES",
+        "name": "Steady-state shear rheology of LCNF/DES mixtures",
+        "technique": "steady state shear test",
+        "instrument": "Discovery HR-1 hybrid rheometer (TA Instruments), conical plate geometry (cone diameter 40 mm, cone plate angle 1.999°)",
+        "temperature": "25 °C",
+        "parameters": {
+          "shear rate": "0.1–100 s−1"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SEM",
+        "name": "SEM morphology of HYP before/after DES treatment",
+        "technique": "scanning electron microscopy",
+        "instrument": "JSM-IT300LV (Japan)",
+        "parameters": {
+          "accelerating voltage": "10 kV",
+          "pre-treatment": "freeze-dried at −45 °C and −3.7 mbar, glued to conductive adhesive, sputtered with Pd-Au alloy"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XRD",
+        "name": "XRD crystal structure of LCNF",
+        "technique": "X-ray diffraction",
+        "instrument": "D8Advance diffractometer (Bruker AXS, Germany), Cu-Kα radiation (λ = 0.154 nm)",
+        "parameters": {
+          "accelerating voltage": "36 kV",
+          "current": "20 mA",
+          "2θ range": "5°–35°",
+          "scan speed": "2°/min"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR spectroscopy",
+        "technique": "Fourier transform infrared spectroscopy",
+        "instrument": "FTIR-650 spectrometer (Guangdong Co., LTD., Tianjin, China)",
+        "parameters": {
+          "scanning range": "4000–400 cm−1",
+          "sample preparation": "0.001 ± 0.0002 g sample dried, mixed with 0.1 ± 0.02 g KBr, pressed into transparent sheet"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-TGA",
+        "name": "Thermogravimetric analysis of coated paper",
+        "technique": "TGA",
+        "instrument": "LINDEIS (GmbH, Germany)",
+        "parameters": {
+          "temperature range": "30–600 °C",
+          "heating rate": "10 °C/min",
+          "atmosphere": "nitrogen"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-Tensile",
+        "name": "Tensile testing of coated paper",
+        "technique": "tensile test",
+        "instrument": "universal material testing machine with 500 N sensor (D0724587, Zwick, Switzerland)",
+        "parameters": {
+          "crosshead rate": "15 mm/min",
+          "conditioning": "23 ± 1 °C, 50 ± 2% RH",
+          "thickness measurement": "average of three random locations via precision thickness gauge (Hanatek Instruments, East Sussex, UK)"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-EIS-Conductivity",
+        "name": "Electrical conductivity by EIS",
+        "technique": "electrochemical impedance spectroscopy (EIS)",
+        "instrument": "PGSTAT302N (Princeton Applied Research Institute)",
+        "parameters": {
+          "frequency range": "0.01 to 10^5 Hz",
+          "temperature": "25 °C",
+          "relative humidity": "35%",
+          "sample configuration": "sandwiched by a copper strip"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-TGA-T5-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5%_weight_loss",
+        "value": 252.7,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T30-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_30%_weight_loss",
+        "value": 321.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Tmax-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "maximum_decomposition_temperature",
+        "value": 333.7,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Residue-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "char_residue_at_600C",
+        "value": 14.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T5-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5%_weight_loss",
+        "value": 210.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T30-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_30%_weight_loss",
+        "value": 268.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Tmax-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "maximum_decomposition_temperature",
+        "value": "263.3/374.1",
+        "unit": "°C",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Residue-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "char_residue_at_600C",
+        "value": 29.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T5-LCNF30",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5%_weight_loss",
+        "value": 186.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T30-LCNF30",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_30%_weight_loss",
+        "value": 292.8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Tmax-LCNF30",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "maximum_decomposition_temperature",
+        "value": "265.9/361.6",
+        "unit": "°C",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Residue-LCNF30",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "char_residue_at_600C",
+        "value": 31.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T5-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5%_weight_loss",
+        "value": 193.4,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T30-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_30%_weight_loss",
+        "value": 292.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Tmax-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "maximum_decomposition_temperature",
+        "value": "265.7/369.7",
+        "unit": "°C",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Residue-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "char_residue_at_600C",
+        "value": 31.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T5-LCNF120",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_5%_weight_loss",
+        "value": 192.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-T30-LCNF120",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "temperature_at_30%_weight_loss",
+        "value": 295.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Tmax-LCNF120",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "maximum_decomposition_temperature",
+        "value": "268.9/366.9",
+        "unit": "°C",
+        "value_type": "categorical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-Residue-LCNF120",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-TGA",
+        "property": "char_residue_at_600C",
+        "value": 31,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tensile-Strain-LCNF-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "tensile_strain_at_break",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tensile-Strain-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "tensile_strain_at_break",
+        "value": 3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tensile-Stress-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "tensile_stress_at_break",
+        "value": 16,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tensile-Stress-LCNF-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "tensile_stress_at_break",
+        "value": 6.7,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-WaterContactAngle-LCNF30-max",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "water_contact_angle",
+        "value": 114,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-LOI-RawPaper",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "limiting_oxygen_index",
+        "value": 17,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-LOI-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-Tensile",
+        "property": "limiting_oxygen_index",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Conductivity-LCNF60",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-EIS-Conductivity",
+        "property": "electrical_conductivity",
+        "value": 1.8,
+        "unit": "mS/m",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Conductivity-PDES",
+        "material": "MC-LCNF-PDES-coated-paper",
+        "process": "PC-Coating-UV-Cure",
+        "protocol": "TP-EIS-Conductivity",
+        "property": "electrical_conductivity",
+        "value": 0.2,
+        "unit": "mS/m",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-HydrogenBonding-Flexibility",
+        "driver": "hydrogen bonding between abundant hydroxyl/polar groups in the paper and the crosslinked LCNF/DES system",
+        "response_property": "tensile_strain_at_break",
+        "direction": "increase",
+        "material_family": "lignocellulosic nanofiber/PDES coated paper",
+        "scope_features": "paper coated with crosslinked LCNF/DES; attributed to hydrogen bonds formed between hydroxyl/polar groups of paper and the crosslinked coating",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-Tensile-Strain-LCNF-PDES",
+          "PR-Tensile-Strain-RawPaper"
+        ],
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-EntangledFiberNetwork-Reinforcement",
+        "driver": "entanglement of long chain micro-nano fiber chains forming a mechanically enhanced network",
+        "response_property": "flexibility and strain",
+        "direction": "increase",
+        "material_family": "LCNF/PDES coated paper",
+        "scope_features": "long chain micro-nano fiber chains in the coating; coating penetrates fiber gaps and binds fibers",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-Tensile-Strain-LCNF-PDES"
+        ],
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-DES-Wetting-StressReduction",
+        "driver": "presence of DES in the cellulose fiber gap moistening cellulose fibers and weakening interaction between cellulose fibers",
+        "response_property": "tensile_stress_at_break",
+        "direction": "decrease",
+        "material_family": "LCNF/PDES coated paper",
+        "scope_features": "author hypothesis; during DES polymerization the organic liquid wets cellulose fibers",
+        "mechanism_category": "author hypothesis",
+        "support_list": [
+          "PR-Tensile-Stress-LCNF-PDES",
+          "PR-Tensile-Stress-RawPaper"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-ShearThinning-FiberNetwork",
+        "driver": "breakdown of polymer tangled network structures with increasing shear rate",
+        "response_property": "viscosity",
+        "direction": "decrease",
+        "material_family": "LCNF/DES mixtures",
+        "scope_features": "fiber-matrix and fiber-fiber interactions affect formation of physical network structures; shear thinning in terminal region; observed over 0–100 s−1",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-HydrogenBonds-ViscosityIncrease",
+        "driver": "tangles and abundant hydrogen bonds in network structure of micro/nanofiber long fibers and aromatic rings restricting movement of rubber chains",
+        "response_property": "viscosity",
+        "direction": "increase",
+        "material_family": "LCNF/DES mixtures",
+        "scope_features": "LCNF30, LCNF60 and LCNF120 presented higher viscosity than raw DES; polymer chain dynamics changed with introduction of LCNF",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-CrosslinkedNetwork-FireResistance",
+        "driver": "synergetic contribution of the dense cross-linked polymeric network on the paper surface and penetration of LCNF60/PDES in the paper skeleton",
+        "response_property": "fire_resistance",
+        "direction": "increase",
+        "material_family": "LCNF60/PDES coated paper",
+        "scope_features": "dense crosslinked network and penetration preventing exposure to oxygen",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-LOI-LCNF60",
+          "PR-LOI-RawPaper"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-ResidualCarbon-Barrier",
+        "driver": "residual carbon acting as a barrier layer inhibiting heat transfer",
+        "response_property": "thermal_stability",
+        "direction": "increase",
+        "material_family": "LCNF/DES coated paper",
+        "scope_features": "at end of TGA measurement (600°C); higher residue than raw paper",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-TGA-Residue-LCNF30",
+          "PR-TGA-Residue-RawPaper"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-Lignin-ThermalResistance",
+        "driver": "thermal resistance of the lignin moiety in LCNF",
+        "response_property": "temperature_at_30%_weight_loss",
+        "direction": "increase",
+        "material_family": "LCNF/DES coated paper",
+        "scope_features": "compared to pristine DES coated paper",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-TGA-T30-LCNF30",
+          "PR-TGA-T30-LCNF60",
+          "PR-TGA-T30-LCNF120",
+          "PR-TGA-T30-PDES"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-ContinuousConductingNetwork-Conductivity",
+        "driver": "continuous conducting network formed in the composite",
+        "response_property": "electrical_conductivity",
+        "direction": "increase",
+        "material_family": "LCNF/PDES coated paper",
+        "scope_features": "highest conductivity of LC60/PDES functional coated paper base",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-Conductivity-LCNF60",
+          "PR-Conductivity-PDES"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-SurfacePolarGroups-Roughness-Hydrophobicity",
+        "driver": "change of polar groups and surface roughness of the coating surface",
+        "response_property": "hydrophobicity",
+        "direction": "decrease",
+        "material_family": "LCNF/PDES coated paper",
+        "scope_features": "hydrophobicity of coating surface dropped with increasing mesh number of HYP",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR-WaterContactAngle-LCNF30-max"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-DES-Swelling-CelluloseLoosening",
+        "driver": "excellent swelling ability of DES loosening the cellulose structure",
+        "response_property": "fiber_structure_uniformity",
+        "direction": "increase",
+        "material_family": "LCNF from DES treated HYP",
+        "scope_features": "evidenced by fiber size distribution; narrower fibril diameter distribution after DES pretreatment",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

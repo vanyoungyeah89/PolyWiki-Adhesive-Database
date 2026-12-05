@@ -1,0 +1,782 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PVDF",
+        "name": "poly(vinylidene fluoride)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "SM_PVDF",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_CNT_yarn",
+        "name": "carbon nanotube yarn",
+        "material_type": "source_limited",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVDF_CNT_coaxial_yarn",
+        "name": "PVDF–CNT coaxial triboelectric yarn",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_CNT_yarn",
+            "role": "core_electrode"
+          },
+          {
+            "ref": "MC_PVDF",
+            "role": "sheath_triboelectric_coating"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVDF30_fiber_mat",
+        "name": "PVDF30 electrospun fiber mat",
+        "material_type": "source_limited",
+        "components": [
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVDF60_fiber_mat",
+        "name": "PVDF60 electrospun fiber mat",
+        "material_type": "source_limited",
+        "components": [
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM_PVDF",
+        "name": "vinylidene fluoride",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_PVDF_solution",
+        "name": "PVDF spinning solution preparation",
+        "stage": "synthesis",
+        "description": "PVDF pellets dissolved in 1:1 DMAc/acetone to give 24 wt % solution, stirred 4 h at 700 rpm on a 50 °C hot plate.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF",
+            "role": "polymer_solute"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_electrospin_PVDF30_mat",
+        "name": "electrospinning of PVDF30 fiber mat",
+        "stage": "processing",
+        "description": "Electrospinning at 30% RH, 25 °C, +15 kV, 180 mm nozzle-to-collector, 0.1 mL/min, 8 min.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF30_fiber_mat",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_electrospin_PVDF60_mat",
+        "name": "electrospinning of PVDF60 fiber mat",
+        "stage": "processing",
+        "description": "Electrospinning at 60% RH, 25 °C, +15 kV, 180 mm nozzle-to-collector, 0.1 mL/min, 8 min.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF60_fiber_mat",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_electrospin_yarn_coating",
+        "name": "electrospinning PVDF onto rotating CNT yarn",
+        "stage": "processing",
+        "description": "Custom electrospinning with rotating grounded CNT yarn collector; 60% RH, 25 °C, +15 kV, 160 mm nozzle-to-yarn, 0.06 mL/min, 500 rpm rotation; deposition time varied to tune coating thickness.",
+        "inputs": [
+          {
+            "ref": "MC_CNT_yarn",
+            "role": "core_collector_electrode"
+          },
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_SEM_crosssection_prep",
+        "name": "freeze-fracture and gold coating of yarn for cross-sectional SEM",
+        "stage": "post-treatment",
+        "description": "Freeze-fracture in liquid nitrogen and 10 nm gold sputter coating prior to imaging.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "sample"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_KPFM_substrate_prep",
+        "name": "electrospinning PVDF fibers on gold-coated silicon for KPFM",
+        "stage": "processing",
+        "description": "PVDF fibers electrospun on gold-coated silicon substrate for KPFM.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF",
+            "role": "fiber_forming_polymer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF30_fiber_mat",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_fatigue_tapping_200k",
+        "name": "fatigue tapping testing (up to 200 000 cycles)",
+        "stage": "post-treatment",
+        "description": "Cyclic tapping at 10 N, 2 Hz against Nylon 6 film; yarn diameter increased from ~850 µm to 1.28 mm and PVDF fibers coalesced into film-like structure.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "sample"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_washing_cycles",
+        "name": "washing cycles (beaker, 30 °C water, 400 rpm, 10 min, air-dry)",
+        "stage": "post-treatment",
+        "description": "Each cycle 10 min washing in 30 °C water stirred at 400 rpm, no detergent, followed by air-drying; up to 10 cycles.",
+        "inputs": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "sample"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PVDF_CNT_coaxial_yarn",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_SEM_TM3000",
+        "name": "SEM imaging (Hitachi TM3000, 15 kV)",
+        "technique": "scanning electron microscopy",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM_Merlin_crosssection",
+        "name": "cross-sectional SEM (Zeiss Merlin Gemini II)",
+        "technique": "scanning electron microscopy",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ImageJ_fiber_diameter",
+        "name": "fiber diameter measurement with ImageJ v1.5",
+        "technique": "image analysis",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_KPFM",
+        "name": "frequency-modulated KPFM (Bruker MultiMode 8)",
+        "technique": "Kelvin probe force microscopy",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman",
+        "name": "Raman spectroscopy (785 nm, Bruker Senterra)",
+        "technique": "Raman spectroscopy",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_ATR",
+        "name": "ATR-FTIR (Bruker Tensor 27)",
+        "technique": "Fourier-transform infrared spectroscopy",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_energy_harvesting",
+        "name": "triboelectric energy harvesting measurement (linear motor, 10 N, 2 Hz)",
+        "technique": "energy harvesting electrical characterization",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_wear_rubbing",
+        "name": "bespoke rubbing wear test (steel ball, 0.98 N)",
+        "technique": "abrasion resistance testing",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_force_sensing",
+        "name": "force sensing with linear motor and load cell",
+        "technique": "force sensing characterization",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_PVDF60_surface_potential",
+        "property": "surface_potential",
+        "value": -0.94,
+        "unit": "V",
+        "value_type": "numerical",
+        "uncertainty": "± 0.02",
+        "material": "MC_PVDF60_fiber_mat",
+        "process": "PC_electrospin_PVDF60_mat",
+        "protocol": "TP_KPFM",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVDF30_surface_potential",
+        "property": "surface_potential",
+        "value": -0.73,
+        "unit": "V",
+        "value_type": "numerical",
+        "uncertainty": "± 0.02",
+        "material": "MC_PVDF30_fiber_mat",
+        "process": "PC_electrospin_PVDF30_mat",
+        "protocol": "TP_KPFM",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVDF30_initial_max_rms_power",
+        "property": "maximum_rms_power_output",
+        "value": 0.5,
+        "unit": "μW",
+        "value_type": "numerical",
+        "material": "MC_PVDF30_fiber_mat",
+        "process": "PC_electrospin_PVDF30_mat",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVDF60_initial_max_rms_power",
+        "property": "maximum_rms_power_output",
+        "value": 0.5,
+        "unit": "μW",
+        "value_type": "numerical",
+        "material": "MC_PVDF60_fiber_mat",
+        "process": "PC_electrospin_PVDF60_mat",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVDF60_max_rms_power_after_180k",
+        "property": "maximum_rms_power_output",
+        "value": 6,
+        "unit": "μW",
+        "value_type": "numerical",
+        "material": "MC_PVDF60_fiber_mat",
+        "process": "PC_electrospin_PVDF60_mat",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVDF30_max_rms_power_after_180k",
+        "property": "maximum_rms_power_output",
+        "value": 2.6,
+        "unit": "μW",
+        "value_type": "numerical",
+        "material": "MC_PVDF30_fiber_mat",
+        "process": "PC_electrospin_PVDF30_mat",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_initial_max_rms_power",
+        "property": "maximum_rms_power_output",
+        "value": 72,
+        "unit": "nW",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_max_rms_power_after_50k",
+        "property": "maximum_rms_power_output",
+        "value": 92.5,
+        "unit": "nW",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_max_rms_power_after_200k",
+        "property": "maximum_rms_power_output",
+        "value": 96,
+        "unit": "nW",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_diameter_as_fabricated",
+        "property": "yarn_diameter",
+        "value": 850,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_ImageJ_fiber_diameter",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_PVDF_coating_thickness",
+        "property": "coating_thickness",
+        "value": 575,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_ImageJ_fiber_diameter",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_CNT_core_diameter",
+        "property": "core_diameter",
+        "value": 275,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC_CNT_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_ImageJ_fiber_diameter",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_PVDF_fiber_mean_diameter",
+        "property": "fiber_mean_diameter",
+        "value": 2.4,
+        "unit": "μm",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_ImageJ_fiber_diameter",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_peak_power_density_after_200k",
+        "property": "peak_power_density",
+        "value": 20.7,
+        "unit": "μW cm–2",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_fatigue_power_improvement",
+        "property": "power_output_improvement",
+        "value": 33,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_diameter_after_200k",
+        "property": "yarn_diameter",
+        "value": 1.28,
+        "unit": "mm",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_SEM_TM3000",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_diameter_increase_after_200k",
+        "property": "yarn_diameter_increase",
+        "value": 67,
+        "unit": "%",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_SEM_TM3000",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_wear_failure_cycles",
+        "property": "rubbing_cycles_before_failure",
+        "value": 1200,
+        "unit": "cycles",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_electrospin_yarn_coating",
+        "protocol": "TP_wear_rubbing",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_yarn_contact_area_200k",
+        "property": "contact_area",
+        "value": 0.096,
+        "unit": "cm2",
+        "value_type": "numerical",
+        "material": "MC_PVDF_CNT_coaxial_yarn",
+        "process": "PC_fatigue_tapping_200k",
+        "protocol": "TP_energy_harvesting",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_contact_area_fatigue_power",
+        "driver": "increase in contact area due to deformation of PVDF fibers into a film-like structure and increase in yarn diameter upon repeated tapping",
+        "response_property": "triboelectric power output",
+        "direction": "increase",
+        "material_family": "electrospun PVDF fiber-coated triboelectric yarn",
+        "scope_features": "under repeated contact/tapping fatigue at realistic textile working conditions; both the PVDF fiber coalescence into a film and the yarn diameter increase contribute to the larger contact area",
+        "mechanism_category": "author-stated empirical mechanism",
+        "support_list": [
+          "PR_yarn_max_rms_power_after_50k",
+          "PR_yarn_max_rms_power_after_200k",
+          "PR_yarn_diameter_after_200k",
+          "PR_yarn_contact_area_200k",
+          "PR_yarn_peak_power_density_after_200k"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_humidity_roughness_vapor_phase_separation",
+        "driver": "high relative humidity during electrospinning of hydrophobic PVDF causing vapor-induced phase separation",
+        "response_property": "fiber surface roughness and internal porosity",
+        "direction": "increase",
+        "material_family": "electrospun PVDF fibers",
+        "scope_features": "applies to electrospinning of hydrophobic polymers such as PVDF; water vapor interacts with the liquid polymer jet and alters the fiber solidification process",
+        "mechanism_category": "author-stated empirical mechanism",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_tribonegativity_work_function",
+        "driver": "lower surface potential (higher work function)",
+        "response_property": "tribonegativity",
+        "direction": "increase",
+        "material_family": "fluorinated triboelectric polymers (PVDF fibers)",
+        "scope_features": "surface potential measured by KPFM as indicator of position on the triboelectric series; lower surface potential corresponds to higher work function",
+        "mechanism_category": "author-stated interpretation",
+        "support_list": [
+          "PR_PVDF60_surface_potential",
+          "PR_PVDF30_surface_potential"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_fiber_network_compliance_fatigue",
+        "driver": "network structure created by electrospun PVDF fibers providing high compliance, stress distribution, and toughness",
+        "response_property": "fatigue resistance",
+        "direction": "increase",
+        "material_family": "electrospun PVDF fiber coating on triboelectric yarn",
+        "scope_features": "electrospun fiber network morphology; enables the coating to avoid delamination or cracking under repeated tapping",
+        "mechanism_category": "author-stated mechanism",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_physical_bonding_CNT_PVDF",
+        "driver": "little significant chemical bonding between CNT yarn and PVDF coating, instead formation of a physical bond",
+        "response_property": "coating adhesion without reducing CNT conductivity and mechanical strength",
+        "direction": "physical bonding preferable over chemical bonding",
+        "material_family": "CNT yarn–PVDF coaxial triboelectric yarn",
+        "scope_features": "inferred from absence of shifts in graphitic G and 2D Raman peaks and near-exact FTIR peak match to PVDF; chemical bonding of CNT and polymers typically requires functionalization that alters the graphitic structure",
+        "mechanism_category": "author-stated interpretation",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_polymer_insolubility_washing_resistance",
+        "driver": "insolubility of PVDF and CNT in water and their high mechanical stability",
+        "response_property": "washing resistance",
+        "direction": "increase",
+        "material_family": "PVDF–CNT coaxial triboelectric yarn",
+        "scope_features": "in water without detergent; authors note alkaline detergent might cause minor degradation of the PVDF coating",
+        "mechanism_category": "author-stated explanation",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_higher_roughness_triboelectric_power",
+        "driver": "higher surface roughness in PVDF fibers",
+        "response_property": "triboelectric power output",
+        "direction": "increase",
+        "material_family": "electrospun PVDF fibers",
+        "scope_features": "as reported in prior work cited by the authors; roughness arises from humidity-induced porosity and surface morphology",
+        "mechanism_category": "author-cited empirical rule",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_motion_frequency_current",
+        "driver": "increasing tapping frequency",
+        "response_property": "short-circuit current",
+        "direction": "increase",
+        "material_family": "PVDF–CNT coaxial triboelectric yarn",
+        "scope_features": "observed under varying real-life motion frequencies; no full protocol described in text",
+        "mechanism_category": "author-stated empirical observation",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

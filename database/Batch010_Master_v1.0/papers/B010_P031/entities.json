@@ -1,0 +1,494 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_SIS",
+        "name": "styrene-isoprene block copolymer (SIS)",
+        "material_type": "copolymer",
+        "components": [],
+        "notes": "Physically cross-linked block copolymer; styrene content 14% reported by supplier (Sigma-Aldrich). Sequence/architecture not stated in text.",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ink",
+        "name": "Ag-EGaIn-SIS composite ink (Ag-In-Ga ink)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_SIS",
+            "role": "elastomeric matrix"
+          },
+          {
+            "ref": "SM_EGaIn",
+            "role": "liquid metal filler",
+            "amount": 15,
+            "unit": "g",
+            "basis": "per 5 g of BCP solution"
+          }
+        ],
+        "notes": "Ink prepared by dissolving SIS in toluene at 15 wt% SIS, then adding Ag flakes and EGaIn.",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM_EGaIn",
+        "name": "eutectic gallium-indium (EGaIn)",
+        "material_type": "liquid_metal_alloy",
+        "notes": "Composition stated in Introduction: 75.5 wt% Ga and 24.5 wt% In.",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_SIS_substrate_prep",
+        "name": "SIS substrate film casting from toluene solution",
+        "stage": "processing",
+        "operations": [
+          "dissolve SIS in toluene at 1:2 SIS:toluene ratio",
+          "apply with thin-film applicator set at 800 um over nonstick silicone paper"
+        ],
+        "inputs": [
+          "MC_SIS"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ink_synthesis",
+        "name": "Ag-In-Ga-SIS ink mixing",
+        "stage": "synthesis",
+        "operations": [
+          "dissolve SIS in toluene (15 wt% SIS) to clear solution",
+          "add 6.2 g Ag flakes and 15 g EGaIn per 5 g BCP solution",
+          "mix in planetary mixer at 2000 rpm"
+        ],
+        "inputs": [
+          "MC_SIS",
+          "SM_EGaIn"
+        ],
+        "products": [
+          "MC_ink"
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_printing",
+        "name": "extrusion printing of circuit and solvent evaporation",
+        "stage": "processing",
+        "operations": [
+          "fill ink cartridges with AgInGa ink",
+          "print using Voltera V-One (typically two layers)",
+          "leave 2 h at room temperature for solvent evaporation (or 30 min at 60 °C)"
+        ],
+        "inputs": [
+          "MC_ink",
+          "MC_SIS"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_pick_place",
+        "name": "pick and place of SMD chips",
+        "stage": "processing",
+        "operations": [
+          "place SMD chips on printed circuit with pick and place machine (eC-placer Eurocircuits)"
+        ],
+        "inputs": [],
+        "products": [],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_pol_gel",
+        "name": "toluene vapor exposure (Pol-Gel transition, self-soldering/self-coating/self-healing)",
+        "stage": "post-treatment",
+        "operations": [
+          "place circuit in enclosed chamber containing fabric/paper soaked with toluene",
+          "expose 45 min (0.125 L bottle for electromechanical samples; 1 L container for larger circuits)",
+          "peel circuit from surface"
+        ],
+        "inputs": [],
+        "products": [],
+        "conditions": {
+          "temperature": "room temperature",
+          "duration": "45 min (electromechanical samples); ~1 h (Results, circuit fabrication)"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_laser_patterning",
+        "name": "fiber laser patterning of conductive ink film",
+        "stage": "processing",
+        "operations": [
+          "spread conductive ink film over substrate with thin-film applicator",
+          "selectively ablate ink with pulsed fiber laser (1064 nm) to isolate traces"
+        ],
+        "inputs": [
+          "MC_ink",
+          "MC_SIS"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_dogbone_laser_cut",
+        "name": "dogbone specimen laser cutting (ASTM D412 die-C)",
+        "stage": "processing",
+        "operations": [
+          "laser patterning of dogbone specimens (VLS 3.50, Universal Laser Systems Inc.) using die-C ASTM D412 standard"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_electromechanical",
+        "name": "electromechanical tensile testing with in-situ resistance measurement",
+        "technique": "tensile testing with electrical resistance acquisition",
+        "instrument": {
+          "tensile": "Instron 5969 with 100 N load cell",
+          "multimeter": "gwInstek gdm-8351",
+          "daq": "NI USB 6002 (16-bit)"
+        },
+        "specimen": "dogbone specimens laser cut per die-C ASTM D412, interfaced with 10 Ohm SMD resistor (0805, 2.0 mm x 1.2 mm x 0.45 mm) over a 1 mm gap in ink track via 45 min vapor treatment",
+        "parameters": {
+          "strain_cycles": "1000 cycles at 40% and 100%; 540 cycles at 400%",
+          "resistance_measurement": "R/R0 with resistor value subtracted"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity",
+        "name": "four-point (two square leads) conductivity measurement",
+        "technique": "electrical resistance measurement at two square leads; conductivity calculated from resistance and SEM cross-section thickness",
+        "instrument": {
+          "multimeter": "Fluke 45"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM_EDS",
+        "name": "SEM and EDS surface/cross-section analysis",
+        "technique": "scanning electron microscopy (SE and BSE modes) with energy-dispersive X-ray spectroscopy",
+        "instrument": {
+          "sem": "FEI Quanta 400FEG ESEM",
+          "eds": "EDAX Genesis X4M"
+        },
+        "specimen_preparation": "cross-section: immersion 90 s in liquid nitrogen, fracture by mechanical impact",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_optical_profilometry",
+        "name": "optical profilometry of cut and healed surfaces",
+        "technique": "optical profilometry",
+        "instrument": {
+          "profilometer": "Profilm3D 205-0897, Filmetrics"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_max_strain_chip_resistor_0805",
+        "material": "MC_ink",
+        "process": "PC_printing",
+        "protocol": "TP_electromechanical",
+        "property": "maximum_strain_before_electrical_failure",
+        "value_range": {
+          "min": 500,
+          "max": 700
+        },
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "chip-integrated dogbone sample with integrated 0805 resistor package, interfaced via 45 min toluene vapor treatment",
+        "measurement_scope": "9 of 11 samples withstood between 500 and 700% strain",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_strain_cycles_100pct_chip",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_electromechanical",
+        "property": "strain_cycle_endurance_at_100pct_strain",
+        "value": 1000,
+        "unit": "cycles",
+        "value_type": "numerical",
+        "specimen": "chip-integrated dogbone sample with integrated resistor, after Pol-Gel",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_strain_cycles_400pct_chip",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_electromechanical",
+        "property": "strain_cycle_endurance_at_400pct_strain",
+        "value": 540,
+        "unit": "cycles",
+        "value_type": "numerical",
+        "specimen": "chip-integrated dogbone sample with integrated resistor, after Pol-Gel",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_max_strain_traces_before_polgel",
+        "material": "MC_ink",
+        "process": "PC_printing",
+        "protocol": "TP_electromechanical",
+        "property": "maximum_strain_tolerance",
+        "value": 950,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "printed traces without microchip, before vapor exposure",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_max_strain_traces_after_polgel",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_electromechanical",
+        "property": "maximum_strain_tolerance",
+        "value": 1200,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "printed traces without microchip, after vapor exposure",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gauge_factor_interconnects",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_electromechanical",
+        "property": "mean_gauge_factor",
+        "value": 0.96,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "specimen": "printed interconnects after vapor treatment",
+        "measurement_scope": "calculated at 200% strain",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_ink_thickness_reduction",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_SEM_EDS",
+        "property": "ink_thickness_reduction_after_treatment",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "printed ink cross-section before and after vapor exposure",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_max_strain_healed_circuit",
+        "material": "MC_ink",
+        "process": "PC_pol_gel",
+        "protocol": "TP_electromechanical",
+        "property": "maximum_strain_after_cut_and_heal",
+        "value": 900,
+        "unit": "%",
+        "value_type": "numerical",
+        "specimen": "fully cut circuit healed through Pol-Gel",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_polgel_self_soldering",
+        "name": "Solvent-vapor-induced polymer-gel transition enables self-soldering and self-encapsulation of microchips",
+        "driver": "toluene vapor exposure causing a reversible Pol–Gel transition in the physically cross-linked SIS block copolymer substrate and SIS-containing ink, turning both into soft, highly adhesive gels; capillary action also proposed to contribute",
+        "response_property": "chip integration quality / maximum strain tolerance of chip-integrated circuits (self-soldering, self-encapsulation)",
+        "direction": "↑",
+        "material_family": "physically cross-linked styrenic block copolymer (SIS) substrate with Ag–EGaIn–SIS composite conductive ink",
+        "scope_features": "Holds for SIS-based circuits where the solvent vapor is the polymer solvent; authors state the approach may extend to other polymers undergoing reversible phase transition via vapor or thermal stimulus. Requires adequate vapor intensity/exposure time; prolonged high-density solvent vapor exposure may damage circuits.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "Authors state that toluene vapor causes the Pol–Gel transition in both the SIS-containing printed ink and the underlying substrate; both turn into soft, highly adhesive gels owing to the adhesive properties of SIS. The SST component penetrates slightly into the softened ink, the conductive pads adhere to the gel-like ink, and component and ink penetrate into the softened SIS substrate; as the ink descends, a thin polymer layer covers the ink (self-encapsulation). In the gel state SIS ascends the walls of the microchip, which the authors relate to the capillary effect. This gives a seamless integration without conductive adhesives or sintering, and because the package is restricted from five faces this contributes to better mechanical locking and more uniform stress distribution at the rigid–soft interface, resulting in considerably higher strain tolerance than previous works.",
+        "support_list": [
+          "PR_max_strain_chip_resistor_0805"
+        ],
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_polgel_conductivity_percolation",
+        "name": "Gel-state particle re-assembly yields denser 3D percolating network and higher conductivity",
+        "driver": "softening of the SIS matrix in the ink during vapor exposure, allowing Ag flakes and other microparticles to re-assemble into a more compact form (microparticles moving downward under gravity push some SIS out of the ink)",
+        "response_property": "electrical conductivity",
+        "direction": "↑",
+        "material_family": "Ag–EGaIn–SIS (Ag–In–Ga) composite conductive ink",
+        "scope_features": "Observed for printed traces; authors attribute higher conductivity to improved percolation of the Ag–EGaIn (Ag–In–Ga) microstructure.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "The vapor exposure softens the SIS matrix in the ink, which provides an opportunity for the Ag flakes and other microparticles to re-assemble themselves in a more compact form, resulting in a better 3D percolating network and higher conductivity. During vapor exposure, as the SIS turns into a gel, microparticles move downward due to gravity, thus pushing some of the SIS out of the ink, resulting in a denser 3D percolating network and improving conductivity.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_polgel_strain_tolerance_microcrack_healing",
+        "name": "Vapor exposure heals substrate microcracks, improving maximum strain tolerance",
+        "driver": "vapor-exposure-induced disappearance of microcracks and imperfections (appearing to be undissolved SIS) on the SIS substrate surface",
+        "response_property": "maximum strain tolerance of printed traces",
+        "direction": "↑",
+        "material_family": "SIS substrate with printed Ag–EGaIn–SIS traces",
+        "scope_features": "Stated for printed traces without an IC; authors identify microcrack elimination as the main reason for improved maximum strain tolerance.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "The authors state that vapor exposure heals the microcracks of the substrate; these microcracks are starting points for propagation of larger cracks, and their elimination contributes to the improvement of the maximum strain tolerance. From SEM analysis they observed that microcracks and other imperfections that seem to be undissolved SIS on the substrate surface fully disappeared after vapor exposure, which they state should be the main reason for the improved maximum strain tolerance.",
+        "support_list": [
+          "PR_max_strain_traces_before_polgel",
+          "PR_max_strain_traces_after_polgel"
+        ],
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_polgel_self_healing_reconnection",
+        "name": "Reversible Pol–Gel transition reconnects cut substrate and ink, restoring conductivity and stretchability",
+        "driver": "toluene vapor exposure triggering the Pol–Gel transition after a deep cut in both substrate and ink; liquid metal microparticles contributing to restoration of electrical conductivity",
+        "response_property": "self-healing of cut circuits (restored electrical functionality and retained strain tolerance)",
+        "direction": "↑",
+        "material_family": "SIS substrate with Ag–EGaIn–SIS printed ink",
+        "scope_features": "Demonstrated for fully/deeply cut circuits; healed zone did not contribute to failure under strain.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "After a deep cut is made on the printed sample, both the substrate and the ink reconnect efficiently when the Pol–Gel transition is enabled by the vapor exposure. The liquid metal microparticles also contribute to the restoration of electrical conductivity. The healing not only restores electrical conductivity but the circuit can be stretched again after healing, and the healed zone did not contribute to the failure of the sample.",
+        "support_list": [
+          "PR_max_strain_healed_circuit"
+        ],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_polgel_self_coating_protection",
+        "name": "Gel-state SIS ascent covers printed traces (self-coating), protecting ink from corrosion/oxidation and sharp objects",
+        "driver": "Pol–Gel transition: as the ink descends into the SIS gel, a thin layer of SIS rises and covers the ink",
+        "response_property": "self-encapsulation/protection of printed traces (corrosion and oxidization resistance)",
+        "direction": "↑",
+        "material_family": "Ag–EGaIn–SIS ink on SIS substrate",
+        "scope_features": "Film thickness depends on exposure time and vapor intensity; eliminates the need for an additional encapsulation step.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "As the ink descends into the SIS gel, a thin layer of the polymer covers the ink, which protects the ink over time. A thin layer of SIS covers the ink, thus eliminating the need for an additional encapsulation step; this SIS layer not only protects the ink from corrosion and oxidization but is also very resilient to sharp objects. The thickness of this film depends on the exposure time and vapor intensity.",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_microchip_interface_degradation_at_400pct",
+        "name": "Interface instability between microchip and printed circuit develops at high strain",
+        "driver": "high applied strain (reaching 400%) developing instabilities on the interface between the microchip and the printed circuit",
+        "response_property": "electrical resistance stability under strain / electromechanical coupling",
+        "direction": "↑",
+        "material_family": "chip-integrated Ag–EGaIn–SIS stretchable circuits",
+        "scope_features": "Noticeable difference between resistances of traces with and without chip only when strain reaches 400%; consistent with 400% cycle endurance results.",
+        "mechanism_category": "empirical_mechanism",
+        "description": "The authors compared a printed trace with a chip-integrated sample over repeated cycles of 30–50–100–200–400% strain. Only when the strain reaches 400% is there a noticeable difference between the resistances of the two samples, which the authors state indicates that at this strain some instabilities develop on the interface between the microchip and the printed circuit.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

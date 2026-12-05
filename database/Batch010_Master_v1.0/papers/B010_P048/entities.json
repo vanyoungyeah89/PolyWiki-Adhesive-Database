@@ -1,0 +1,1001 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_rayon_fabric",
+        "name": "rayon fabric",
+        "material_type": "natural",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_polyester_fabric",
+        "name": "polyester fabric",
+        "material_type": "polyester",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SiNP_FAS",
+        "name": "FAS-modified silica nanoparticles",
+        "material_type": "surface_modified_nanoparticle",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_a_PVDF_HFP",
+        "name": "amorphous poly(vinylidene fluoride-co-hexafluoropropylene)",
+        "material_type": "copolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_c_PVDF_HFP",
+        "name": "crystalline poly(vinylidene fluoride-co-hexafluoropropylene)",
+        "material_type": "copolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PIG",
+        "name": "polymeric ionic gel (PVDF-HFP / EMITFSI)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_a_PVDF_HFP",
+            "role": "polymer_matrix"
+          },
+          {
+            "ref": "MC_c_PVDF_HFP",
+            "role": "polymer_matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PVDF_HFP_7_3",
+        "name": "PVDF-HFP blend (a-PVDF-HFP:c-PVDF-HFP = 7:3)",
+        "material_type": "blend",
+        "components": [
+          {
+            "ref": "MC_a_PVDF_HFP",
+            "amount": 70,
+            "unit": "wt%",
+            "basis": "blend_ratio"
+          },
+          {
+            "ref": "MC_c_PVDF_HFP",
+            "amount": 30,
+            "unit": "wt%",
+            "basis": "blend_ratio"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SH_fabric",
+        "name": "intrinsically self-healing coated fabric (SiNPs + PIG on rayon)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_rayon_fabric",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_SiNP_FAS",
+            "role": "coating_layer_1"
+          },
+          {
+            "ref": "MC_PIG",
+            "role": "coating_layer_2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SH_polyester_fabric",
+        "name": "intrinsically self-healing coated polyester fabric (SiNPs + PIG)",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_polyester_fabric",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_SiNP_FAS",
+            "role": "coating_layer_1"
+          },
+          {
+            "ref": "MC_PIG",
+            "role": "coating_layer_2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_SiNP_synthesis",
+        "name": "SiNP synthesis (Stöber, TEOS/ammonia/ethanol, then FAS functionalization)",
+        "stage": "synthesis",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_SiNP_FAS"
+          }
+        ],
+        "operations": [
+          "mix 4 mL ammonia with 50 mL ethanol and stir until homogeneous",
+          "add 4.5 mL TEOS and stir at room temperature for 2 h",
+          "add 0.25 mL FAS and stir for an additional hour at room temperature"
+        ],
+        "conditions": {
+          "temperature": "room temperature",
+          "time": "2 h + 1 h"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PIG_solution_prep",
+        "name": "PIG solution preparation (PVDF-HFP 7:3 in acetone + EMITFSI 7:3)",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC_a_PVDF_HFP"
+          },
+          {
+            "ref": "MC_c_PVDF_HFP"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PIG"
+          }
+        ],
+        "operations": [
+          "mix amorphous and crystalline PVDF-HFP at 7:3 ratio",
+          "dissolve mixture in acetone at 5, 10, 20, or 30 wt.%",
+          "add EMITFSI at PVDF-HFP:EMITFSI ratio of 7:3 to form PIG solutions"
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_two_step_dip_coating",
+        "name": "two-step dip-coating of fabric (SiNPs then PIG)",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_rayon_fabric",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_SiNP_FAS",
+            "role": "dip_bath_1"
+          },
+          {
+            "ref": "MC_PIG",
+            "role": "dip_bath_2"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_SH_fabric"
+          }
+        ],
+        "operations": [
+          "immerse fabric in SiNPs solution for 1 min",
+          "dry at room temperature for 10 min",
+          "dip fabric into PIG solution for 1 min",
+          "dry coated fabric at room temperature for 10 min"
+        ],
+        "conditions": {
+          "temperature": "room temperature",
+          "immersion_time": "1 min each step",
+          "drying_time": "10 min"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_two_step_dip_coating_polyester",
+        "name": "two-step dip-coating applied to polyester fabric",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_polyester_fabric",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC_SiNP_FAS",
+            "role": "dip_bath_1"
+          },
+          {
+            "ref": "MC_PIG",
+            "role": "dip_bath_2"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_SH_polyester_fabric"
+          }
+        ],
+        "operations": [
+          "immerse polyester fabric in SiNPs solution",
+          "dip into PIG solution",
+          "dry at room temperature"
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_plasma_heating_cycles",
+        "name": "O2 plasma and heating surface-repair cycles",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC_SH_fabric"
+          }
+        ],
+        "operations": [
+          "O2 plasma treatment (145 V, 10 min)",
+          "heating at 60 °C for 1 h"
+        ],
+        "conditions": {
+          "plasma_voltage": "145 V",
+          "plasma_time": "10 min",
+          "heating_temperature": "60 °C",
+          "heating_time": "1 h"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_self_healing_press",
+        "name": "self-healing joining of fabric pieces (overlap/T-shape, pressure + time)",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC_SH_fabric"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_SH_fabric",
+            "role": "healed_joint"
+          }
+        ],
+        "operations": [
+          "join two fabric pieces with contact area 1 cm2",
+          "apply pressure 0.5 kgf cm-2 for 3 h (or 0.5 kgf cm-2 for 30 min; varying pressure/time)"
+        ],
+        "conditions": {
+          "pressure": "0.5 kgf cm-2",
+          "time": "30 min to 3 h"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_glue_adhesion",
+        "name": "PIG solution used as glue between two fabric surfaces",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_PIG",
+            "role": "adhesive"
+          },
+          {
+            "ref": "MC_SH_fabric",
+            "role": "adherend"
+          }
+        ],
+        "operations": [
+          "apply small volume of PIG solution to 1 cm2 area of one fabric",
+          "place another fabric piece on top",
+          "allow to sit for 1 min"
+        ],
+        "conditions": {
+          "sitting_time": "1 min",
+          "bonding_area": "1 cm2"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_touch_fastener",
+        "name": "PIG-coated regions used as touch fastener",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC_PIG",
+            "role": "fastener_coating"
+          },
+          {
+            "ref": "MC_SH_fabric",
+            "role": "substrate"
+          }
+        ],
+        "operations": [
+          "selectively coat designated regions with PIG solution",
+          "press two coated regions together at 0.5 kgf cm-2 for 30 min"
+        ],
+        "conditions": {
+          "pressure": "0.5 kgf cm-2",
+          "time": "30 min"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_tensile_shimadzu_EZ",
+        "name": "tensile test of fabric samples (Shimadzu EZ)",
+        "technique": "tensile testing",
+        "instrument": "Shimadzu EZ tensile testing machine",
+        "specimen": {
+          "geometry": "fabric samples 1 cm × 3 cm fixed onto plates 3 cm × 8 cm with 1 cm × 2 cm stretching hole"
+        },
+        "parameters": {
+          "strain_rate": "5 mm min-1"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_self_healing_overlap",
+        "name": "overlap self-healing tensile assessment",
+        "technique": "tensile testing of healed overlapped samples",
+        "specimen": {
+          "geometry": "fabric pieces 1 cm × 2 cm overlapped by 1 cm2"
+        },
+        "parameters": {
+          "bonding_pressure": "0.5 kg weight (≈0.5 kgf cm-2)",
+          "bonding_time": "30 min",
+          "strain_rate": "5 mm min-1"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM_JEOL_JSM7401F",
+        "name": "SEM imaging of samples (JEOL JSM-7401F, 5 kV, Pt coated)",
+        "technique": "scanning electron microscopy",
+        "instrument": "JEOL JSM‐7401F",
+        "parameters": {
+          "accelerating_voltage": "5 kV",
+          "sputter_coating": "platinum (JEOL JFC‐1600 sputter coater, 20 mA, 50 s)",
+          "drying": "vacuum-dried 5 h"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TEM_JEOL_JEM2100",
+        "name": "TEM imaging of silica nanoparticles (JEOL JEM-2100, 160 kV)",
+        "technique": "transmission electron microscopy",
+        "instrument": "JEOL JEM‐2100",
+        "parameters": {
+          "accelerating_voltage": "160 kV"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_EDS_Oxford_7585",
+        "name": "energy dispersive spectroscopy (Oxford EDS 7585)",
+        "technique": "energy dispersive spectroscopy",
+        "instrument": "Oxford EDS 7585",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_PerkinElmer_SpectrumOne",
+        "name": "Fourier-transform infrared spectroscopy (PerkinElmer Spectrum One)",
+        "technique": "FTIR spectroscopy",
+        "instrument": "PerkinElmer Spectrum One",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XPS_ULVAC_PHI_QuanteraII",
+        "name": "X-ray photoelectron spectroscopy (ULVAC-PHI PHI Quantera II)",
+        "technique": "XPS",
+        "instrument": "ULVAC‐PHI PHI Quantera II",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FE_EPMA_JEOL_JXA8530F",
+        "name": "field-emission electron probe microanalysis (JEOL JXA-8530F Plus)",
+        "technique": "FE-EPMA elemental mapping",
+        "instrument": "JEOL JXA‐8530F Plus",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DLS_ELSZ2000S",
+        "name": "dynamic light scattering of SiNPs (ELSZ-2000S, tenfold ethanol dilution)",
+        "technique": "dynamic light scattering",
+        "instrument": "particle size analyzer ELSZ‐2000S",
+        "specimen": {
+          "preparation": "SiNPs diluted tenfold with ethanol"
+        },
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TGA_TA55",
+        "name": "thermogravimetric analysis (TA55, 50-700 °C, 5 mg)",
+        "technique": "TGA",
+        "instrument": "TA55",
+        "parameters": {
+          "temperature_range": "50 to 700 °C",
+          "sample_mass": "5 mg"
+        },
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_WCA_FTA125",
+        "name": "water contact angle measurement (FTA125)",
+        "technique": "water contact angle measurement",
+        "instrument": "First Ten Angstroms FTA125 contact angle analyzer",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_breathability_bubble",
+        "name": "breathability bubble test over filtering flask",
+        "technique": "breathability (bubble) test",
+        "specimen": {
+          "setup": "fabric sample placed over neck of filtering flask"
+        },
+        "parameters": {
+          "aeration": "air introduced through flask port"
+        },
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_mechanical_agitation",
+        "name": "mechanical agitation durability test (400 rpm stirring in water)",
+        "technique": "mechanical agitation in water",
+        "parameters": {
+          "stirring_rate": "400 rpm",
+          "stirrer_radius": "2.5 cm"
+        },
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_B010_P048_001",
+        "material": "MC_SiNP_FAS",
+        "process": "PC_SiNP_synthesis",
+        "protocol": "TP_DLS_ELSZ2000S",
+        "property": "particle_diameter",
+        "value_range": "100-200",
+        "unit": "nm",
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_002",
+        "material": "MC_a_PVDF_HFP",
+        "process": null,
+        "protocol": "TP_TGA_TA55",
+        "property": "decomposition_temperature",
+        "value": 454.5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_004",
+        "material": "MC_PIG",
+        "process": null,
+        "protocol": "TP_TGA_TA55",
+        "property": "decomposition_temperature",
+        "value": 399.4,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_005",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_WCA_FTA125",
+        "property": "water_contact_angle",
+        "value": 130,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_006",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_WCA_FTA125",
+        "property": "water_contact_angle",
+        "value": 110,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_007",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_EDS_Oxford_7585",
+        "property": "atomic_percentage_silicon",
+        "value": 5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_008",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_EDS_Oxford_7585",
+        "property": "atomic_percentage_fluorine",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_009",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_EDS_Oxford_7585",
+        "property": "atomic_percentage_fluorine",
+        "value": 49,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_010",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_EDS_Oxford_7585",
+        "property": "atomic_percentage_silicon",
+        "value": 4,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_011",
+        "material": "MC_SH_fabric",
+        "process": "PC_two_step_dip_coating",
+        "protocol": "TP_EDS_Oxford_7585",
+        "property": "atomic_percentage_fluorine",
+        "value": 31,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_013",
+        "material": "MC_SH_fabric",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "median_water_contact_angle_after_plasma",
+        "value": 90.3,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_014",
+        "material": "MC_SH_fabric",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "median_water_contact_angle_after_heating",
+        "value": 113.4,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_015",
+        "material": "MC_SH_fabric",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "median_water_contact_angle_after_plasma",
+        "value": 106.6,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_016",
+        "material": "MC_SH_fabric",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "median_water_contact_angle_after_heating",
+        "value": 117.9,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_017",
+        "material": "MC_SH_fabric",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "wca_range_max_minus_min",
+        "value": 24.5,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_018",
+        "material": "MC_PIG",
+        "process": "PC_plasma_heating_cycles",
+        "protocol": "TP_WCA_FTA125",
+        "property": "wca_range_max_minus_min",
+        "value": 66.7,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_019",
+        "material": "MC_SH_fabric",
+        "process": "PC_self_healing_press",
+        "protocol": "TP_self_healing_overlap",
+        "property": "maximum_stress",
+        "value": 8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_020",
+        "material": "MC_SH_fabric",
+        "process": "PC_glue_adhesion",
+        "protocol": "TP_tensile_shimadzu_EZ",
+        "property": "maximum_force",
+        "value": 14,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_021",
+        "material": "MC_SH_fabric",
+        "process": "PC_self_healing_press",
+        "protocol": "TP_tensile_shimadzu_EZ",
+        "property": "maximum_force",
+        "value": 8,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_022",
+        "material": "MC_SH_fabric",
+        "process": null,
+        "protocol": "TP_WCA_FTA125",
+        "property": "water_contact_angle",
+        "value": 117,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_B010_P048_023",
+        "material": "MC_SH_fabric",
+        "process": null,
+        "protocol": "TP_WCA_FTA125",
+        "property": "water_contact_angle",
+        "value": 112,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_B010_P048_001",
+        "name": "Ion-dipole interactions between EMI+ cations and CF3 groups impart intrinsic self-healing",
+        "driver": "ion-dipole interactions between [EMI]+ cations of EMITFSI and the ─CF3 groups of PVDF-HFP, acting as physical crosslinkers between polymer chains",
+        "response_property": "intrinsic self-healing capability",
+        "direction": "increase",
+        "material_family": "polymeric ionic gel (PVDF-HFP / EMITFSI) and coated fabrics",
+        "scope_features": "dynamic bonding within the gel network; requires sufficient PIG concentration to form adequate ion-dipole interactions (10 wt% PIG fails to form sufficient ion-dipole interactions)",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_002",
+        "name": "Low Tg and high segmental mobility of a-PVDF-HFP promote film fusion closing fabric voids",
+        "driver": "low glass transition temperature and high segmental mobility of a-PVDF-HFP",
+        "response_property": "breathability",
+        "direction": "decrease",
+        "material_family": "a-PVDF-HFP coated fabrics",
+        "scope_features": "occurs over time when coating uses only a-PVDF-HFP; addressed by increasing polymer crystallinity through blending with c-PVDF-HFP",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_004",
+        "name": "Fluorine in FAS enhances adhesion between SiNPs and the PIG layer and interfacial compatibility with fabric",
+        "driver": "presence of fluorine in FAS on surface-modified SiNPs; fluorinated groups lowering surface energy and promoting physical anchoring at the fiber-gel interface",
+        "response_property": "adhesion between SiNPs and PIG layer and interfacial compatibility between PIG and fabric substrate (coating durability)",
+        "direction": "increase",
+        "material_family": "FAS-modified silica nanoparticle / polymeric ionic gel coating on fabrics",
+        "scope_features": "interfacial enhancement contributes to overall durability of the coating",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_005",
+        "name": "Fluorinated SiNP surface provides hydrophobicity retained even if PIG is degraded or removed",
+        "driver": "fluorinated (FAS) surface of modified SiNPs",
+        "response_property": "water repellency / hydrophobicity",
+        "direction": "increase",
+        "material_family": "SiNP-coated fabrics",
+        "scope_features": "even when the PIG layer is degraded or removed, the fabrics can still retain their water-repellent properties",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_006",
+        "name": "Exposed SiNPs disrupt PIG-PIG contact and impair self-healing; full PIG coverage restores it",
+        "driver": "degree of SiNP coverage by PIG (exposed SiNPs versus fully encapsulated SiNPs allowing PIG-PIG contact)",
+        "response_property": "self-healing capability",
+        "direction": "non-monotonic",
+        "material_family": "SiNPs + PIG coated fabrics",
+        "scope_features": "at low PIG concentration SiNPs remain exposed and impair healing; at high PIG concentration SiNPs are fully covered and self-healing is restored",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_008",
+        "name": "Increased applied pressure and longer healing time improve bonding strength up to a plateau",
+        "driver": "applied pressure and healing time during contact of fabric pieces",
+        "response_property": "maximum stress / bonding strength of healed joint",
+        "direction": "increase",
+        "material_family": "self-healing coated fabrics",
+        "scope_features": "longer healing times improve bonding strength with a plateau reached after 3 h; beyond that up to 24 h no significant increase",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_B010_P048_009",
+        "name": "Adhesive strength increases with PIG solution volume up to ~100 µL then diminishes",
+        "driver": "volume of applied PIG solution",
+        "response_property": "adhesive (glue) strength",
+        "direction": "non-monotonic",
+        "material_family": "PIG solution used as adhesive between fabrics",
+        "scope_features": "increases with solution volume up to ≈100 µL, beyond which further increases yield diminishing returns, attributed to excess surface energy and reduced cohesion",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}
