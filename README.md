@@ -21,12 +21,12 @@ Structured five-entity scientific database for polymer adhesives, functional coa
 | `database/Batch009_Master_v1.0/` | 5 | 5 CAS 1区 Top + JCR Q1 | `OWNER_AUTHORIZED_PROVISIONAL_VERSIONED_ARCHIVE` (Provisional Versioned Archive; first 5 `GATE_PASS_READY`; `4` held back; `scientifically_verified = false`, `knowledge_base_approved = false`) |
 | `database/Batch010_Master_v1.0/` | 176 | 120 `Core_Research` / 56 `CrossDomain_Reference` | **Provisional Versioned Archive**; `OWNER_AUTHORIZED_PROVISIONAL_VERSIONED_ARCHIVE`; `scientifically_verified = false`, `knowledge_base_approved = false` |
 
-Batch010 source: `Batch010_Remediation_v02_1`; 61 papers held back and `B010_P001` excluded. The frozen Batch008 v1.0 remains historical; the active 462-paper view uses Batch008 v1.1.
+Batch010 source: `Batch010_Remediation_v02_1`; 61 papers held back and `B010_P001` excluded. Superseded `Batch008_Master_v1.0` is retained in Git history and local archive; `database/` keeps only the 9 active Master batches (462 papers).
 
 ## Key Engineering & Quality-Gate Assets
 
 - **Strict Upstream Skill Lock**: `UPSTREAM_SKILL_LOCK.md` & `skill/upstream/UPSTREAM_REFERENCE.md` — strictly follows unmodified official `PolyWiki-Extraction-Skill` (`v1.0-rc2`, Commit `a5852ab`) with no custom prompt/rule overrides.
-- **Latest release entrypoints (462 papers)**: [`ALL_462_PAPERS_MASTER_INDEX.csv`](database/ALL_462_PAPERS_MASTER_INDEX.csv) & [`ALL_462_ENTITIES_UNIFIED_INDEX.csv`](database/ALL_462_ENTITIES_UNIFIED_INDEX.csv): 462 papers and 28,930 entities, with explicit `scientific_review_tier`. Frozen `ALL_286_*` indexes remain unchanged.
+- **Latest release entrypoints (462 papers)**: [`ALL_462_PAPERS_MASTER_INDEX.csv`](database/ALL_462_PAPERS_MASTER_INDEX.csv) & [`ALL_462_ENTITIES_UNIFIED_INDEX.csv`](database/ALL_462_ENTITIES_UNIFIED_INDEX.csv): 462 papers and 28,930 entities, with explicit `scientific_review_tier` (prior `ALL_286_*` snapshots remain in Git history and local archive).
 - **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `21/21 OK`):
   - `scripts/pmc_xml_to_clean_md.py` — Gate 1 clean text-only XML-to-Markdown converter
   - `scripts/readonly_quality_gate.py` — Gates 2 & 3 strictly read-only 6-check anti-contamination gate (with in-process official `validate_text_evidence()` parity)
