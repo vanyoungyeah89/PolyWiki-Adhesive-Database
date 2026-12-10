@@ -1,0 +1,317 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-collagen",
+        "name": "collagen (Col)",
+        "material_type": "natural",
+        "description_note": "Cylindrical protein formed by supercoiled entanglement of three polypeptide chains; contains carboxyl, hydroxyl, amino functional groups; extracted from Achilles tendon of Simmental cattle",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PAA",
+        "name": "polyacrylic acid (PAA)",
+        "material_type": "homopolymer",
+        "components": [],
+        "description_note": "Formed in situ by polymerization of AA in the pre-gel solution",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-13PDO",
+        "name": "1,3-propylene glycol (1,3-PDO)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-CDPA-hydrogel",
+        "name": "CDPA hydrogel (without 1,3-PDO)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-collagen",
+            "role": "network_component"
+          },
+          {
+            "ref": "MC-PAA",
+            "role": "network_component"
+          }
+        ],
+        "description_note": "Comparator hydrogel prepared without 1,3-PDO",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-CDPAP-organohydrogel",
+        "name": "CDPAP organohydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-collagen",
+            "role": "network_component",
+            "amount": 100,
+            "unit": "mg"
+          },
+          {
+            "ref": "MC-PAA",
+            "role": "network_component"
+          },
+          {
+            "ref": "MC-13PDO",
+            "role": "solvent",
+            "amount": 11,
+            "unit": "vol%"
+          }
+        ],
+        "description_note": "Two dynamic cross-linking networks: Schiff base bonds between collagen side-chain amino groups and DCMC aldehyde groups; metal coordination of Al3+ with carboxyl groups of PAA (and DCMC, Col); hydrogen bonds involving 1,3-PDO",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-CDPAP-synthesis",
+        "name": "CDPAP organohydrogel synthesis (free-radical polymerization of AA + dynamic crosslinking)",
+        "process_stage": "synthesis",
+        "operations": [
+          "Dissolve Col (100 mg) in AA solution (400 mg/mL, 5 mL)",
+          "Add DCMC solution (100 mg/mL, 1 mL)",
+          "Add 1,3-PDO (0.8 mL)",
+          "Add APS solution (500 mg/mL, 40 μL)",
+          "Add AlCl3 solution (1 g/mL, 150 μL) under stirring",
+          "Stir fully for complete dissolution",
+          "Polymerize at 37 °C for 8 h"
+        ],
+        "temperature": "37",
+        "temperature_unit": "°C",
+        "duration": "8",
+        "duration_unit": "h",
+        "inputs": [
+          {
+            "ref": "MC-collagen",
+            "amount": 100,
+            "unit": "mg"
+          },
+          {
+            "ref": "MC-13PDO",
+            "amount": 0.8,
+            "unit": "mL"
+          }
+        ],
+        "products": [],
+        "form": "transparent organohydrogel",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DCMC-synthesis",
+        "name": "Synthesis of dialdehyde carboxymethyl cellulose (DCMC)",
+        "process_stage": "synthesis",
+        "inputs": [],
+        "products": [],
+        "description_note": "Preparation described in Supporting Information; periodate oxidation introducing aldehyde groups onto CMC (aldehyde formation confirmed by FTIR 1750 cm-1 C=O and 1H NMR 8.20 ppm)",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-CDPAP-freezing-treatment",
+        "name": "Low-temperature freezing treatment of CDPAP organohydrogel",
+        "process_stage": "post-treatment",
+        "operations": [
+          "Bond organohydrogel sample to substrate at 25 °C",
+          "Place at -24 °C for 24 h to freeze",
+          "Test adhesion strength"
+        ],
+        "temperature": "-24",
+        "temperature_unit": "°C",
+        "duration": "24",
+        "duration_unit": "h",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-adhesion-universal-tester",
+        "name": "Adhesion strength test using universal material tester",
+        "technique": "tensile pull-off adhesion test",
+        "instrument": "INSTRON5967 universal material tester (America)",
+        "specimen": "organohydrogel sample 3 × 3 × 2 mm (length × width × thickness), bonded to substrate for 2 min",
+        "strain_rate": "50",
+        "strain_rate_unit": "mm/min",
+        "environment": "air (25 and -24 °C) and water",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-self-healing-tensile",
+        "name": "Self-healing efficiency (SHE) tensile test",
+        "technique": "tensile breaking strength measurement (SHE = S/S0 × 100%)",
+        "specimen": "dumbbell-shape sample 30 × 5 × 3 mm",
+        "environment": "air (25 and -24 °C) and water",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DSC-anti-freezing",
+        "name": "DSC anti-freezing characterization",
+        "technique": "differential scanning calorimetry (crystallization/freezing behavior)",
+        "specimen": "CDPA hydrogel and CDPAP organohydrogel",
+        "environment": "cooling to -60 °C",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR characterization",
+        "technique": "Fourier transform infrared spectroscopy",
+        "specimen": "Col, DCMC, PAA, PAA-Al3+, and CDPAP organohydrogel",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-rheology",
+        "name": "Rheological test for self-healing (strain sweep cycling)",
+        "technique": "rheological measurement with reduplicative strain cycling at 1% and 300% strain",
+        "specimen": "CDPAP organohydrogel",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-CCK8",
+        "name": "CCK8 cytotoxicity assay",
+        "technique": "CCK8 cell viability assay with HeLa cells",
+        "specimen": "CDPAP organohydrogel extract at different concentrations; HeLa cells",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-moisturizing-weight-change",
+        "name": "Moisturizing (water evaporation) weight-change test",
+        "technique": "gravimetric water evaporation monitoring over 20 days",
+        "environment": "25 °C, relative humidity 39%",
+        "duration": "20",
+        "duration_unit": "days",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-CDPA-water-evaporation-20d",
+        "material": "MC-CDPA-hydrogel",
+        "process": "PC-CDPAP-synthesis",
+        "protocol": "TP-moisturizing-weight-change",
+        "property": "water_evaporation",
+        "value": 54,
+        "unit": "%",
+        "value_type": "numerical",
+        "environment_note": "25 °C, relative humidity 39%, 20 days",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CDPA-crystallization-peak",
+        "material": "MC-CDPA-hydrogel",
+        "process": "PC-CDPAP-synthesis",
+        "protocol": "TP-DSC-anti-freezing",
+        "property": "crystallization_temperature",
+        "value": 0,
+        "unit": "°C",
+        "value_type": "numerical",
+        "qualifier": "about 0 °C",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CDPAP-adhesion-pigskin-neg24C",
+        "material": "MC-CDPAP-organohydrogel",
+        "process": "PC-CDPAP-freezing-treatment",
+        "protocol": "TP-adhesion-universal-tester",
+        "property": "adhesion_strength",
+        "value": 27,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "pigskin",
+        "environment_note": "air, -24 °C",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-CDPAP-adhesion-wood-nitrile",
+        "driver": "hydrogen bonding and electrostatic interactions among surface carboxyl groups of organohydrogel and substrate",
+        "response_property": "adhesion_strength",
+        "direction": "increase",
+        "material_family": "collagen-based organohydrogel adhering to wood and nitrile glove",
+        "scope_features": "wood and nitrile glove substrates",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

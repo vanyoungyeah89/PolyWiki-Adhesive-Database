@@ -1,0 +1,801 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PBM-hydrogel",
+        "material_type": "composite",
+        "name": "PBM composite hydrogel (PVA/BC/MXene/borax)",
+        "components": [
+          {
+            "ref": "PVA",
+            "role": "polymer_matrix",
+            "amount": 1,
+            "unit": "g",
+            "basis": "formulation"
+          },
+          {
+            "ref": "bacterial-cellulose",
+            "role": "reinforcement",
+            "amount": 3,
+            "unit": "mg",
+            "basis": "formulation"
+          },
+          {
+            "ref": "MXene-Ti3C2Tx",
+            "role": "conductive_agent_filler",
+            "amount": 30,
+            "unit": "mg",
+            "basis": "formulation"
+          },
+          {
+            "ref": "borax",
+            "role": "crosslinking_agent",
+            "amount": 60,
+            "unit": "uL",
+            "basis": "formulation"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA",
+        "material_type": "homopolymer",
+        "name": "poly(vinyl alcohol)",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "bacterial-cellulose",
+        "material_type": "natural",
+        "name": "bacterial cellulose",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MXene-Ti3C2Tx",
+        "material_type": "inorganic_2d_nanomaterial",
+        "name": "few-layer Ti3C2Tx MXene nanosheets",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "borax",
+        "material_type": "small_molecule",
+        "name": "borax",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MAX-phase-Ti3AlC2",
+        "material_type": "inorganic_precursor",
+        "name": "Ti3AlC2 MAX phase",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "MXene-synthesis-etching",
+        "stage": "synthesis",
+        "name": "Selective Al etching of Ti3AlC2 MAX to MXene",
+        "operations": [
+          "Dissolve 2.0 g MAX powder in LiF/HCl mixture (3.2 g LiF in 40 mL of 9 M HCl)",
+          "Stir at room temperature for 24 h",
+          "Wash repeatedly with deionized water via centrifugation at 3500 rpm until supernatant pH near neutral",
+          "Redisperse sediment in DI water with vigorous agitation",
+          "Centrifuge 60 min at 3500 rpm to obtain few-layer MXene suspension",
+          "Collect supernatant and store in argon-sealed vials in refrigerator"
+        ],
+        "inputs": [
+          {
+            "ref": "MAX-phase-Ti3AlC2",
+            "amount": 2.0,
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MXene-Ti3C2Tx"
+          }
+        ],
+        "temperature": "room temperature",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-hydrogel-synthesis",
+        "stage": "synthesis",
+        "name": "Preparation of PVA/BC/MXene hydrogel via borax crosslinking and repeated freeze-thaw",
+        "operations": [
+          "Heat 1 g PVA and 3 mg BC in 9 mL deionized water at 90 °C for 2 h",
+          "Cool to room temperature",
+          "Add 30 mg MXene and stir continuously for 1 h for uniform dispersion",
+          "Add dropwise 60 uL (6 wt%) borax to yield hydrogel matrix",
+          "Undergo triple freeze-thaw at -18 °C to form PBM composite hydrogel"
+        ],
+        "inputs": [
+          {
+            "ref": "PVA",
+            "amount": 1,
+            "unit": "g"
+          },
+          {
+            "ref": "bacterial-cellulose",
+            "amount": 3,
+            "unit": "mg"
+          },
+          {
+            "ref": "MXene-Ti3C2Tx",
+            "amount": 30,
+            "unit": "mg"
+          },
+          {
+            "ref": "borax",
+            "amount": 60,
+            "unit": "uL",
+            "basis": "6 wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "PBM-hydrogel"
+          }
+        ],
+        "temperature": "90 °C heating; freeze-thaw at -18 °C",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "XRD-MXene",
+        "technique": "X-ray diffraction (XRD)",
+        "instrument": "Rigaku Smart Lab III",
+        "parameters": "λ = 1.54056 Å, 5−80°",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tensile-test-hydrogel",
+        "technique": "tensile test",
+        "instrument": "universal testing machine",
+        "specimen": "7.5 cm spline specimen",
+        "parameters": "tensile rate 10 mm/min",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "rheology-test",
+        "technique": "rotational rheometry",
+        "instrument": "TA AR2000 rotary rheometer, parallel plate mode",
+        "parameters": "gap size 1.5 mm; dynamic frequency sweep 0.1–10 Hz at fixed strain 1%; dynamic strain sweep 0.1–100% at fixed frequency 1 Hz",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "lap-shear-adhesion-test",
+        "technique": "lap shear test",
+        "instrument": "stretcher",
+        "specimen": "rectangular blocks 1 cm × 1 cm × 2 mm sandwiched between substrates",
+        "parameters": "stretching rate 50 mm/min; stand 2 min",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "conductivity-sensing-CHI660E",
+        "technique": "electrochemical conductivity and sensing measurement",
+        "instrument": "CHI660E electrochemical workstation",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "degradation-test",
+        "technique": "degradation immersion test",
+        "specimen": "circular PBM hydrogels diameter 1 cm, thickness 2 mm",
+        "parameters": "3% H2O2 and PBS at room temperature",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PBM-tensile-strain",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "tensile-test-hydrogel",
+        "property": "tensile_strain_at_break",
+        "value": 1014.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-tensile-strength",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "tensile-test-hydrogel",
+        "property": "tensile_strength",
+        "value": 67,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-tensile-strain",
+        "material": "PVA",
+        "process": null,
+        "protocol": "tensile-test-hydrogel",
+        "property": "tensile_strain_at_break",
+        "value": 884.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-tensile-strength",
+        "material": "PVA",
+        "process": null,
+        "protocol": "tensile-test-hydrogel",
+        "property": "tensile_strength",
+        "value": 11,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-compression-recovery-rate",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": null,
+        "property": "compression_recovery_rate",
+        "value": 100,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-storage-modulus",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "rheology-test",
+        "property": "storage_modulus_G_prime",
+        "value": 14.23,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-storage-modulus",
+        "material": "PVA",
+        "process": null,
+        "protocol": "rheology-test",
+        "property": "storage_modulus_G_prime",
+        "value": 11.59,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-Al",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 78.1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "aluminum",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-Ni",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 91.3,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "nickel",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-Zn",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 79.9,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "zinc",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-glass",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 168.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-paper",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 176.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "paper",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-glass-holding-time",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value_range": "120.7-174",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "note": "range as a function of holding time 30-300 s on glass substrate",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-glass-rate-20",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 49,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "test_parameter": "stretching rate 20 mm/min",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-glass-rate-50",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 172,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "test_parameter": "stretching rate 50 mm/min",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-glass-rate-200",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 189,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "test_parameter": "stretching rate 200 mm/min",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-adhesion-cyclic-glass",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "lap-shear-adhesion-test",
+        "property": "adhesion_strength",
+        "value": 165,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "note": "approximately, maintained over 10 repeated cyclic loading tests",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-gauge-factor-0-100",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "conductivity-sensing-CHI660E",
+        "property": "strain_sensitivity_gauge_factor",
+        "value": 1.45,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "tensile strain 0-100%",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-sensing-response-time",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "conductivity-sensing-CHI660E",
+        "property": "sensing_response_time",
+        "value": 10,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-sensing-recovery-time",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "conductivity-sensing-CHI660E",
+        "property": "sensing_recovery_time",
+        "value": 10,
+        "unit": "ms",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-cell-viability-24h",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": null,
+        "property": "cell_viability",
+        "value": 100.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "NIH3T3 cells, 24 h culture",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-cell-viability-72h",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": null,
+        "property": "cell_viability",
+        "value": 102.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "NIH3T3 cells, 72 h culture",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-degradation-time-H2O2",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "degradation-test",
+        "property": "degradation_time_to_complete_degradation",
+        "value": 53,
+        "unit": "min",
+        "value_type": "numerical",
+        "medium": "3% H2O2 solution",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-degradation-time-PBS",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": "degradation-test",
+        "property": "degradation_duration",
+        "value": 56,
+        "unit": "days",
+        "value_type": "numerical",
+        "medium": "PBS buffer solution",
+        "note": "notable degradation over this duration",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PBM-water-retention-5d",
+        "material": "PBM-hydrogel",
+        "process": "PBM-hydrogel-synthesis",
+        "protocol": null,
+        "property": "water_retention",
+        "value": 59,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "after 5 days, relative to initial water content",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-water-retention-5d",
+        "material": "PVA",
+        "process": null,
+        "protocol": null,
+        "property": "water_retention",
+        "value": 12.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "after 5 days",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "MECH-mechanical-hydrogen-bonding-MXene-BC",
+        "mechanism_category": "empirical_rule",
+        "driver": "incorporation of MXene and BC forming numerous hydrogen bonds among MXene, BC and PVA, and dynamic borax ester bonds adding physical cross-linking sites",
+        "response_property": "mechanical properties (tensile strength, tensile strain, viscoelastic storage modulus)",
+        "direction": "increase",
+        "material_family": "PVA/BC/MXene/borax composite hydrogel",
+        "scope_features": "enhancement observed on adding BC and MXene to PVA matrix; attributed to hydrogen-bond formation and increased physical cross-linking density",
+        "support_list": [
+          "PBM-storage-modulus",
+          "PBM-tensile-strength",
+          "PBM-tensile-strain"
+        ],
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-energy-dissipation-bond-breaking",
+        "mechanism_category": "empirical_rule",
+        "driver": "breaking of hydrogen bonds and dynamic covalent bonds under external force with energy consumption",
+        "response_property": "viscoelasticity",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax)",
+        "scope_features": "applies when hydrogel is subjected to external forces that break dynamic bonds",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-selfadhesion-hydrogen-bonding-substrate",
+        "mechanism_category": "empirical_rule",
+        "driver": "hydrogen-bonding interactions between hydroxyl and carboxyl groups on the hydrogel surface and functional groups on the substrate surface",
+        "response_property": "self-adhesion strength",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax)",
+        "scope_features": "rapid adhesion to diverse substrates under ambient conditions; substrate-dependent",
+        "support_list": [
+          "PBM-adhesion-Al",
+          "PBM-adhesion-Ni",
+          "PBM-adhesion-Zn",
+          "PBM-adhesion-glass",
+          "PBM-adhesion-paper"
+        ],
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-adhesion-holding-time-interface-conformation",
+        "mechanism_category": "empirical_rule",
+        "driver": "prolonged holding time allowing hydrogel to conform more effectively to material interface, promoting enhanced interaction and increased affinity",
+        "response_property": "adhesion strength",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax) on glass",
+        "scope_features": "observed over holding time 30 to 300 s on glass substrate",
+        "support_list": [
+          "PBM-adhesion-glass-holding-time"
+        ],
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-adhesion-rate-chain-relaxation",
+        "mechanism_category": "empirical_rule",
+        "driver": "insufficient relaxation time for molecular chains during hydrogel deformation at higher stretching rates, leading to heightened stress for the same strain",
+        "response_property": "adhesion strength",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax) on glass",
+        "scope_features": "observed as stretching rate increases from 20 to 200 mm/min",
+        "support_list": [
+          "PBM-adhesion-glass-rate-20",
+          "PBM-adhesion-glass-rate-50",
+          "PBM-adhesion-glass-rate-200"
+        ],
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-conductivity-MXene-3D-network",
+        "mechanism_category": "empirical_rule",
+        "driver": "homogeneous dispersion of MXene nanosheets within hydrogel matrix creating a 3D conductive network",
+        "response_property": "electrical conductivity and strain sensing sensitivity",
+        "direction": "increase",
+        "material_family": "MXene-based conductive hydrogel",
+        "scope_features": "requires homogeneous MXene dispersion forming percolating 3D conductive network",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-degradation-H2O2-oxidative",
+        "mechanism_category": "empirical_rule",
+        "driver": "oxidative modification of surface functional groups on the hydrogel induced by H2O2",
+        "response_property": "degradation (structural integrity loss)",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax)",
+        "scope_features": "in 3% H2O2 solution at room temperature",
+        "support_list": [
+          "PBM-degradation-time-H2O2"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MECH-degradation-PBS-hydrophilicity-swelling",
+        "mechanism_category": "empirical_rule",
+        "driver": "terminal groups of MXene nanosheets together with hydroxyl and carboxyl groups on BC and hydroxyl groups on PVA amplify hydrophilicity, imparting water absorption and causing structural collapse upon swelling",
+        "response_property": "degradation (structural collapse)",
+        "direction": "increase",
+        "material_family": "PBM composite hydrogel (PVA/BC/MXene/borax)",
+        "scope_features": "in PBS buffer solution at room temperature; mediated by enhanced hydrophilicity and swelling",
+        "support_list": [
+          "PBM-degradation-time-PBS"
+        ],
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

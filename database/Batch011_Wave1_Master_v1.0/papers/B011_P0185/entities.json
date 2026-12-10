@@ -1,0 +1,712 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_MFH_PAA_DHA_Fe",
+        "material_type": "crosslinked",
+        "name": "multifunctional conductive hydrogel (MFH), PAA/DHA/Fe3+ interpenetrating network",
+        "components": [
+          {
+            "ref": "MC_PAA_network",
+            "role": "covalent_crosslinked_matrix_polymer",
+            "amount": 25,
+            "unit": "wt%",
+            "basis": "AA concentration in feed, as reported in text (\"the concentration of AA and DHA was fixed at 25 and 1 wt %, respectively\")"
+          },
+          {
+            "ref": "MC_DHA_conjugate",
+            "role": "catechol_functional_polymer_adhesive_component",
+            "amount": 1,
+            "unit": "wt%",
+            "basis": "DHA concentration in feed"
+          },
+          {
+            "ref": "MC_Fe3_ion",
+            "role": "ionic_physical_crosslinker",
+            "amount": 1,
+            "unit": "mol%",
+            "basis": "Fe(NO3)3:AA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PAA_network",
+        "material_type": "crosslinked",
+        "name": "poly(acrylic acid) network chemically cross-linked with MBAA",
+        "components": [
+          {
+            "ref": "MC_AA_monomer",
+            "role": "monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_DHA_conjugate",
+        "material_type": "copolymer",
+        "name": "dopamine-functionalized hyaluronic acid (DHA) conjugate",
+        "components": [
+          {
+            "ref": "MC_SHA",
+            "role": "backbone_polymer"
+          },
+          {
+            "ref": "MC_dopamine",
+            "role": "grafted_catechol_functional_group",
+            "basis": "DA conjugated to SHA carboxyl groups via EDC/NHS, DA:SHA = 4:1 molar ratio in feed; DA substitution determined as 33.4 ± 0.3%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AA_monomer",
+        "material_type": "small_molecule",
+        "name": "acrylic acid",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_SHA",
+        "material_type": "natural",
+        "name": "sodium hyaluronic acid",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_dopamine",
+        "material_type": "small_molecule",
+        "name": "dopamine hydrochloride",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Fe3_ion",
+        "material_type": "small_molecule",
+        "name": "ferric nitrate nonahydrate (Fe3+ ionic cross-linker)",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_APS",
+        "material_type": "small_molecule",
+        "name": "ammonium persulfate (radical initiator)",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_DHA_synthesis",
+        "stage": "synthesis",
+        "name": "EDC/NHS coupling of dopamine to sodium hyaluronate to form DHA conjugate",
+        "inputs": [
+          {
+            "ref": "MC_SHA",
+            "amount": 500,
+            "unit": "mg"
+          },
+          {
+            "ref": "MC_dopamine",
+            "amount": 948,
+            "unit": "mg",
+            "basis": "DA:SHA = 4:1 molar ratio"
+          }
+        ],
+        "reagents_reported": [
+          "EDC 960 mg",
+          "NHS 576 mg",
+          "PBS pH 5.5",
+          "1 mol L-1 HCl to maintain pH 5.5"
+        ],
+        "ordered_operations": [
+          "dissolve DHA/SHA in 50 mL PBS at pH 5.5",
+          "add EDC (960 mg) and NHS (576 mg) at DHA:EDC:NHS = 1:4:4 and react 2 h to activate carboxylic groups",
+          "add DA (948 mg) at 4:1 molar ratio to DHA, stir vigorously, react at room temperature 9 h maintaining pH 5.5 with 1 mol L-1 HCl",
+          "dialyze (MWCO 8000 Da) against pH 5.0 HCl solution 3 days then against deionized water 2 days",
+          "lyophilize and store at -20 °C"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_MFH_synthesis",
+        "stage": "synthesis",
+        "name": "one-pot in situ free radical polymerization of acrylic acid in DHA/Fe3+/MBAA precursor solution",
+        "inputs": [
+          {
+            "ref": "MC_AA_monomer",
+            "amount": 500,
+            "unit": "μL"
+          },
+          {
+            "ref": "MC_DHA_conjugate",
+            "amount": 1,
+            "unit": "wt%"
+          },
+          {
+            "ref": "MC_Fe3_ion",
+            "amount": 1,
+            "unit": "mol%",
+            "basis": "Fe(NO3)3:AA"
+          },
+          {
+            "ref": "MC_APS",
+            "amount": 5,
+            "unit": "wt%",
+            "basis": "APS:AA"
+          }
+        ],
+        "ordered_operations": [
+          "mix 1 mL DHA (2 wt %), 500 μL AA, 0.2 mol% MBAA, 1 mol% Fe(NO3)3 homogeneously with vigorous stirring to form precursor solution",
+          "degas 10 min",
+          "add 800 μL of 5 wt% APS aqueous solution to initiate polymerization"
+        ],
+        "products": [],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PAA_Fe_control_synthesis",
+        "stage": "synthesis",
+        "name": "control single cross-linked PAA/Fe3+ hydrogel, same process without DHA",
+        "inputs": [
+          {
+            "ref": "MC_AA_monomer"
+          },
+          {
+            "ref": "MC_Fe3_ion"
+          }
+        ],
+        "products": [],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PAA_DHA_control_synthesis",
+        "stage": "synthesis",
+        "name": "control PAA/DHA hydrogel, same process without Fe3+",
+        "inputs": [
+          {
+            "ref": "MC_AA_monomer"
+          },
+          {
+            "ref": "MC_DHA_conjugate"
+          }
+        ],
+        "products": [],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_MFH_equilibration_25C_3days",
+        "stage": "post-treatment",
+        "name": "standing 3 days at 25 °C to develop fully cross-linked network before rheology",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_1H_NMR_Bruker_400",
+        "technique": "1H NMR spectroscopy",
+        "instrument": "Bruker Avance 400 spectrometer (Bruker, Germany)",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UV_vis_U4100",
+        "technique": "UV-vis absorption spectroscopy",
+        "instrument": "U-4100 UV-vis spectrometer",
+        "parameters": {
+          "scanning_speed": "600 nm/min"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_VERTEX70",
+        "technique": "FT-IR spectroscopy",
+        "instrument": "VERTEX-70/70v FT-IR spectrometer (Bruker Optics, Germany)",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM_Zeiss_G300",
+        "technique": "scanning electron microscopy of freeze-dried gold-coated cross sections",
+        "instrument": "SEM, Zeiss G300",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_WAXD_Rigaku_DMax2200PC",
+        "technique": "wide-angle X-ray diffraction",
+        "instrument": "Rigaku D/Max 2200PC diffractometer with graphite monochromator, Cu Kα radiation (λ = 0.15418 nm)",
+        "parameters": {
+          "2theta_range": "10° < θ < 60°"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_rheology_Haake_RheoStress6000",
+        "technique": "rheological measurements",
+        "instrument": "Haake RheoStress 6000 rheometer with cone-plate sensor system (C35/1° Ti L07116; diameter 35 mm; cone angle 1°)",
+        "parameters": {
+          "temperature_control": "cyclic water bath",
+          "default_temperature": "25 °C",
+          "amplitude_sweep_frequency": "1 Hz",
+          "frequency_sweep_range": "0.01 to 10 Hz",
+          "steady_shear_range": "1 to 1000 s-1",
+          "strain_sweep_small_stress": "1 Pa",
+          "strain_sweep_large_stress": "8000 Pa",
+          "strain_sweep_interval": "150 s"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_compression_TextureAnalyzer",
+        "technique": "compressive test",
+        "instrument": "Texture Analyzer (Food Technology Corporation)",
+        "parameters": {
+          "rate": "5 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_tensile_TextureAnalyzer",
+        "technique": "tensile test",
+        "instrument": "Texture Analyzer (Food Technology Corporation)",
+        "parameters": {
+          "rate": "50 mm/min"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap_shear_adhesion",
+        "technique": "lap shear adhesion test",
+        "instrument": "commercial tensile tester (Tensile Tester AG-2000A, Shimadzu)",
+        "parameters": {
+          "strain_rate": "5 mm/min",
+          "substrates": "glass, Teflon film, porcine skin, zinc sheet",
+          "substrate_strip_size": "4 × 2.5 cm2",
+          "overlap_area": "2.5 × 2.5 cm2",
+          "hydrogel_mass": "100 mg",
+          "compression": "100 g weight for 10 min"
+        },
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_EIS_CHI760D",
+        "technique": "electrochemical impedance spectroscopy",
+        "instrument": "CHI760D electrochemical workstation",
+        "parameters": {
+          "frequency_range": "0.01 Hz to 100 kHz",
+          "voltage_amplitude": "0.005 V",
+          "electrodes": "ITO glasses as cell electrodes",
+          "spacer": "Teflon",
+          "data_analysis": "Z-view software"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_capacitance_strain_sensor",
+        "technique": "capacitance measurement of capacitive strain sensor",
+        "instrument": "Hewlett-Packard 4192A LF impedance analyzer",
+        "parameters": {
+          "AC_voltage": "1 V",
+          "sweeping_frequency": "1 kHz",
+          "device_assembly": "two MFH hydrogel layers sandwiching VHB 4905 dielectric layer, wrapped in additional VHB"
+        },
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_DHA_DA_substitution_degree",
+        "material": "MC_DHA_conjugate",
+        "process": "PC_DHA_synthesis",
+        "protocol": "TP_UV_vis_U4100",
+        "property": "degree_of_dopamine_substitution",
+        "value": 33.4,
+        "uncertainty": "± 0.3",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_linear_viscoelastic_limit_1_to_8300_Pa",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_rheology_Haake_RheoStress6000",
+        "property": "linear_viscoelastic_region_stress_upper_bound",
+        "value": 8300,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_solid_liquid_transition_stress",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_rheology_Haake_RheoStress6000",
+        "property": "gel_solid_liquid_transition_stress",
+        "value": 8960,
+        "unit": "Pa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_self_healing_compression_strength_recovery_30s",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_compression_TextureAnalyzer",
+        "property": "self_healing_efficiency_compression_strength_after_30s",
+        "value": 97,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_self_healing_electrical_recovery_2s",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_EIS_CHI760D",
+        "property": "electrical_self_healing_recovery",
+        "value": 98,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_metal",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_metal",
+        "value": 33.2,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_porcine_skin",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_porcine_skin",
+        "value": 12.6,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_teflon",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_teflon",
+        "value": 11.1,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_metal_after_3cycles",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_metal_after_three_cycles",
+        "value": 32.3,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_porcine_skin_after_3cycles",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_porcine_skin_after_three_cycles",
+        "value": 11.4,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_MFH_adhesion_strength_teflon_after_3cycles",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_lap_shear_adhesion",
+        "property": "lap_shear_adhesion_strength_teflon_after_three_cycles",
+        "value": 10.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_capacitive_sensor_relative_capacitance_change_finger_30deg",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_capacitance_strain_sensor",
+        "property": "relative_capacitance_change_finger_bending_30deg",
+        "value": 111,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_capacitive_sensor_relative_capacitance_change_finger_90deg",
+        "material": "MC_MFH_PAA_DHA_Fe",
+        "process": "PC_MFH_equilibration_25C_3days",
+        "protocol": "TP_capacitance_strain_sensor",
+        "property": "relative_capacitance_change_finger_bending_90deg",
+        "value": 174,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_dual_crosslink_energy_dissipation_stretchability",
+        "name": "Synergistic chemical and noncovalent cross-linking enables high stretchability and toughness via energy dissipation",
+        "driver": "synergistic combination of covalent cross-linking (PAA chains and DHA permanent dense skeleton) with reversible noncovalent interactions (Fe3+ metal coordination with carboxylic/catechol groups and extensive hydrogen bonding) enabling efficient energy dissipation and smooth stress transfer",
+        "response_property": "stretchability, elasticity and toughness (elongation at break, compression strength, mechanical strength)",
+        "direction": "increase",
+        "material_family": "mussel-inspired PAA/DHA/Fe3+ interpenetrating network hydrogels",
+        "scope_features": "requires coexistence of covalent cross-linker (MBAA) and reversible noncovalent (Fe3+ coordination, hydrogen bonds); without MBAA hydrogels cannot be fabricated",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_covalent_crosslink_density_compression",
+        "name": "Increasing covalent cross-linker concentration densifies network and raises compression strength and stiffness",
+        "driver": "increasing MBAA (covalent cross-linking) concentration within the PAA network",
+        "response_property": "compression strength and stiffness",
+        "direction": "increase",
+        "material_family": "PAA-based hydrogels with MBAA covalent cross-linking",
+        "scope_features": "MBAA concentration increased from 0.08 to 0.2%; hydrogels cannot be fabricated without MBAA",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_reversible_bonds_self_healing",
+        "name": "Dynamic reversible bonds (Fe3+ coordination and hydrogen bonding) drive autonomous mechanical and electrical self-healing",
+        "driver": "diversely reversible bonds in the networks: dynamic metal coordination interactions between Fe3+, catechol and carboxylic groups allowing ferric ions to move freely, plus abundant hydrogen bonding from hydroxyl, catechol and carbonyl groups",
+        "response_property": "autonomous self-healing (mechanical healing efficiency and electrical recovery)",
+        "direction": "increase",
+        "material_family": "mussel-inspired PAA/DHA/Fe3+ hydrogels",
+        "scope_features": "healing under ambient conditions; healing efficiency enhanced with Fe3+ addition and increasing cFe3+; hydrogels without Fe3+ evidently destroyed",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR_MFH_self_healing_compression_strength_recovery_30s",
+          "PR_MFH_self_healing_electrical_recovery_2s"
+        ],
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_free_ions_porous_ionic_conductivity",
+        "name": "Free ferric ions and porous network provide ionic conductivity and strain-dependent conduction",
+        "driver": "free Fe3+ ions permeating the interpenetrating network and the porous structure serving as ion-diffusion pathway",
+        "response_property": "ionic conductivity and strain-dependent conductivity",
+        "direction": "increase",
+        "material_family": "PAA/DHA/Fe3+ hydrogels",
+        "scope_features": "hydrogels with Fe3+ show markedly smaller electrolyte and charge-transfer resistance than without Fe3+; Rp decreases with increasing Fe3+ content; stretching lengthens pathway and shrinks cross-section restricting ion transport",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_capacitive_strain_sensing",
+        "name": "Capacitive sensing responds to strain/twist through change in effective area and electrode distance",
+        "driver": "variation of effective conductive-layer area (S) and distance (d) between electrodes upon applied deformation",
+        "response_property": "relative capacitance change",
+        "direction": "increase",
+        "material_family": "capacitive strain sensors with MFH hydrogel electrodes",
+        "scope_features": "described by C = εS/4πkd; sensor responds to strain and twist angle",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR_capacitive_sensor_relative_capacitance_change_finger_30deg",
+          "PR_capacitive_sensor_relative_capacitance_change_finger_90deg"
+        ],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_fe3_chelation_carboxylate_ftir",
+        "name": "Carboxyl groups convert to ionized carboxylate upon chelation with Fe3+ as indicated by FT-IR",
+        "driver": "chelation of hydrogel carboxylic groups with Fe3+ converting -COOH to ionized -COO-",
+        "response_property": "metal-ligand coordination (FT-IR stretching vibration change, split of C=O peak)",
+        "direction": "change",
+        "material_family": "Fe3+-containing PAA/DHA hydrogels",
+        "scope_features": "indicated by a new peak assigned to asymmetric stretching of -COO- after Fe3+ addition, splitting the single -COOH peak",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

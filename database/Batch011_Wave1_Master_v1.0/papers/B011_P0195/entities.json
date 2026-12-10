@@ -1,0 +1,651 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-GQD",
+        "name": "graphene quantum dots (GQDs)",
+        "material_type": "carbon nanomaterial",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PVP-macroRAFT",
+        "name": "PVP-macro-RAFT (poly(1-vinyl-2-pyrrolidone) macro-RAFT agent)",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-BCP",
+        "name": "PVP-b-PGMA diblock copolymer",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC-PVP-macroRAFT",
+            "role": "macro-RAFT agent / PVP block precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-GQD-synthesis",
+        "name": "hydrothermal synthesis of GQDs from citric acid",
+        "stage": "synthesis",
+        "description": "Citric acid used as carbon source; GQDs synthesized in water by a bottom-up hydrothermal process at 180 °C.",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC-GQD"
+          }
+        ],
+        "temperature": "180 °C",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PVP-synthesis",
+        "name": "RAFT polymerization of vinyl pyrrolidone in water",
+        "stage": "synthesis",
+        "description": "DTMPA RAFT agent dissolved in saturated NaHCO3 solution; vinyl pyrrolidone and AMPD added; degassed with N2 15 min; polymerized at 70 °C for 4 h; stopped in ice water; purified by three precipitation-filtration cycles in acetone and dried in vacuum at room temperature.",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC-PVP-macroRAFT"
+          }
+        ],
+        "temperature": "70 °C",
+        "time": "4 h",
+        "atmosphere": "nitrogen",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-BCP-synthesis",
+        "name": "surfactant-free RAFT-mediated miniemulsion polymerization of GMA using PVP macro-RAFT (PISA)",
+        "stage": "synthesis",
+        "description": "PVP-macro-RAFT dissolved in water at pH 7.0; GMA added dropwise; ultrasonicated 5 min; AMPD added; degassed with N2 15 min; oil bath at 60 °C for 1 h; terminated in ice water; emulsion freeze-dried.",
+        "inputs": [
+          {
+            "ref": "MC-PVP-macroRAFT",
+            "amount": 0.71,
+            "unit": "g"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-BCP"
+          }
+        ],
+        "temperature": "60 °C",
+        "time": "1 h",
+        "ph": "7.0",
+        "atmosphere": "nitrogen",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-BCP-GQD-synthesis",
+        "name": "RAFT-mediated surfactant-free GQD-incorporated Pickering miniemulsion polymerization",
+        "stage": "synthesis",
+        "description": "PVP-macro-RAFT dissolved in water; GMA added dropwise followed by requisite GQD solution; ultrasonicated 5 min; AMPD added; degassed with N2 15 min; 60 °C for 1 h; terminated in ice water; freeze-dried.",
+        "inputs": [
+          {
+            "ref": "MC-PVP-macroRAFT",
+            "amount": 0.71,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-GQD",
+            "role": "Pickering stabilizer / fluorescent agent"
+          }
+        ],
+        "products": [],
+        "temperature": "60 °C",
+        "time": "1 h",
+        "ph": "7.0",
+        "atmosphere": "nitrogen",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-lap-shear-specimen-bonding",
+        "name": "bonding of glass/ceramic single-lap joint specimens with BCP or BCP/GQD emulsion",
+        "stage": "processing",
+        "description": "Substrates coated with adhesive and adhered by binder clips; dried at room temperature for one day then placed at 50 °C in a hot air oven for 6 h; lap shear area 20.0 mm × 25.0 mm.",
+        "inputs": [
+          {
+            "ref": "MC-BCP",
+            "role": "adhesive"
+          }
+        ],
+        "temperature": "50 °C",
+        "time": "6 h",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR spectroscopy of polymers",
+        "technique": "1H NMR",
+        "instrument": "Bruker 600 and 400 MHz spectrometers",
+        "solvents": "D2O, CDCl3, DMSO-d6",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-UV-vis-GQD",
+        "name": "UV-visible absorption spectroscopy of GQD solution",
+        "technique": "UV-vis spectrophotometry",
+        "instrument": "PerkinElmer lambda 35",
+        "wavelength_range": "200 to 800 nm",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-fluorescence-lifetime",
+        "name": "fluorescence lifetime measurement",
+        "technique": "time-resolved fluorescence",
+        "instrument": "diode laser (model EPL375, Edinburg Instruments, Life Spec II), wavelength 376.6 nm",
+        "condition": "room temperature",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XRD",
+        "name": "X-ray diffraction",
+        "technique": "XRD",
+        "instrument": "Bruker D2 phaser with Cu Kα radiation (λ = 0.15406 nm)",
+        "condition": "reflection mode, 1 min−1, 2θ = 0-60°",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-AFM",
+        "name": "atomic force microscopy",
+        "technique": "AFM",
+        "instrument": "Agilent Technologies model 5500, tapping mode",
+        "sample_prep": "diluted samples spin-coated on silicon wafer, kept at room temperature",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FESEM",
+        "name": "field-emission scanning electron microscopy",
+        "technique": "FESEM",
+        "instrument": "JEOL JSM 5800",
+        "sample_prep": "emulsion diluted with deionized water, drop-cast onto glass slide (1 mm × 1 mm), dried at room temperature for a day, coated with gold",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DLS",
+        "name": "dynamic light scattering",
+        "technique": "DLS",
+        "instrument": "Malvern Zetasizer ZS90 with 4 mW He-Ne laser (λ = 632.8 nm), scattering angle 90°",
+        "sample_prep": "diluted emulsion filtered with 0.20 μm membrane",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-nanoindentation",
+        "name": "nanoindentation test",
+        "technique": "nanoindentation",
+        "instrument": "TI 950 triboindenter (Hysitron, Inc., USA) with Berkovich triangular pyramid, triangular loading mode",
+        "sample_prep": "samples coated on glass slides and dried at room temperature",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-GQD-TEM-size",
+        "material": "MC-GQD",
+        "process": "PC-GQD-synthesis",
+        "protocol": null,
+        "property": "particle_size_average",
+        "value": 2.74,
+        "uncertainty": "± 0.8",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-GQD-AFM-size",
+        "material": "MC-GQD",
+        "process": "PC-GQD-synthesis",
+        "protocol": "TP-AFM",
+        "property": "particle_size_average",
+        "value": 2.1,
+        "uncertainty": "± 0.5",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-GQD-AFM-height-range",
+        "material": "MC-GQD",
+        "process": "PC-GQD-synthesis",
+        "protocol": "TP-AFM",
+        "property": "particle_height_range",
+        "value_range": "0.5-4.0 nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-GQD-lattice-fringe",
+        "material": "MC-GQD",
+        "process": "PC-GQD-synthesis",
+        "protocol": null,
+        "property": "crystal_lattice_parameter",
+        "value": 0.24,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-GQD-PL-emission",
+        "material": "MC-GQD",
+        "process": "PC-GQD-synthesis",
+        "protocol": null,
+        "property": "photoluminescence_emission_maximum",
+        "value": 460,
+        "unit": "nm",
+        "value_type": "numerical",
+        "qualifier": "excitation 360 nm",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-MnNMR",
+        "material": "MC-PVP-macroRAFT",
+        "process": "PC-PVP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "number_average_molecular_weight_NMR",
+        "value": 8020,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-Mnth",
+        "material": "MC-PVP-macroRAFT",
+        "process": "PC-PVP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "number_average_molecular_weight_theoretical",
+        "value": 10560,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-conversion",
+        "material": "MC-PVP-macroRAFT",
+        "process": "PC-PVP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "monomer_conversion",
+        "value": 92,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-MnNMR-BCP",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "number_average_molecular_weight_NMR_BCP",
+        "value": 11550,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-MnNMR-PGMA",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "number_average_molecular_weight_NMR_PGMA_block",
+        "value": 3530,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-Mnth-PGMA",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-1H-NMR",
+        "property": "number_average_molecular_weight_theoretical_PGMA_block",
+        "value": 4220,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-conversion",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-DLS",
+        "property": "GMA_conversion",
+        "value": 99,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-DLS-size",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-DLS",
+        "property": "z_average_diameter",
+        "value": 135,
+        "uncertainty": "± 8",
+        "unit": "nm",
+        "value_type": "numerical",
+        "qualifier": "PDI 0.168",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-BCP-SEM-size",
+        "material": "MC-BCP",
+        "process": "PC-BCP-synthesis",
+        "protocol": "TP-FESEM",
+        "property": "particle_diameter_SEM",
+        "value": 102,
+        "uncertainty": "± 4",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-ceramic-load",
+        "material": "MC-BCP",
+        "process": "PC-lap-shear-specimen-bonding",
+        "protocol": null,
+        "property": "lap_shear_failure_load",
+        "value": 177,
+        "unit": "N",
+        "value_type": "numerical",
+        "qualifier": "ceramic substrate",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-glass-load",
+        "material": "MC-BCP",
+        "process": "PC-lap-shear-specimen-bonding",
+        "protocol": null,
+        "property": "lap_shear_failure_load",
+        "value": 275,
+        "unit": "N",
+        "value_type": "numerical",
+        "qualifier": "glass substrate",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-ceramic-displacement",
+        "material": "MC-BCP",
+        "process": "PC-lap-shear-specimen-bonding",
+        "protocol": null,
+        "property": "adhesive_failure_displacement",
+        "value": 1.5,
+        "unit": "mm",
+        "value_type": "numerical",
+        "qualifier": "ceramic substrate",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-E3-glass-displacement",
+        "material": "MC-BCP",
+        "process": "PC-lap-shear-specimen-bonding",
+        "protocol": null,
+        "property": "adhesive_failure_displacement",
+        "value": 3.1,
+        "unit": "mm",
+        "value_type": "numerical",
+        "qualifier": "glass substrate",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-core-shell-amphiphilicity",
+        "driver": "amphiphilic nature of the BCP (hydrophobic PGMA core, hydrophilic PVP shell)",
+        "response_property": "spherical core−shell morphology of BCP nanoparticles",
+        "direction": "increase",
+        "material_family": "amphiphilic diblock copolymers in aqueous emulsion (PISA)",
+        "scope_features": "PVP-b-PGMA; hydrophobic segment masked in D2O 1H NMR while hydrophilic segment visible",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-honeycomb-Hbonding",
+        "driver": "H-bonding between GQD surface oxygen-functionalized groups (carboxyl and hydroxyl) and the nitrogen/oxygen of the PVP segment (shell), plus π−π and H-bonding between nanoparticles",
+        "response_property": "honeycomb-like core−shell morphology of BCP/GQD nanoparticles",
+        "direction": "increase",
+        "material_family": "PVP-b-PGMA/GQD nanocomposites",
+        "scope_features": "attributed to blueshift and intensity reduction in UV spectrum; absent in BCP without GQDs",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-UV-blueshift-complexation",
+        "driver": "complexation of GQDs with the PVP segment through hydrogen bonding between surface oxygen-functionalized groups of GQDs and nitrogen/oxygen of PVP",
+        "response_property": "UV absorption blueshift (new peak ~310 nm)",
+        "direction": "non-monotonic",
+        "material_family": "PVP-b-PGMA/GQD emulsions",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PL-quenching-charge-transfer",
+        "driver": "charge transfer complex between PVP and GQDs",
+        "response_property": "photoluminescence intensity decrease in BCP/GQD emulsion",
+        "direction": "decrease",
+        "material_family": "PVP-b-PGMA/GQD emulsions",
+        "scope_features": "emission maximum ~460 nm without shift at 360 nm excitation",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-GQD-emulsion-stability",
+        "driver": "increasing GQD loading",
+        "response_property": "emulsion stability / PDI and average particle size",
+        "direction": "non-monotonic",
+        "material_family": "PVP-b-PGMA/GQD emulsions",
+        "scope_features": "PDI and average particle size increased with increasing GQD loading, suggesting decreased emulsion stability",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-GQD-physisorption-ductility",
+        "driver": "physisorption phenomenon between the BCP and GQDs; physisorbed domain acting as a buffer to transfer load",
+        "response_property": "film ductility / enhanced flexibility",
+        "direction": "increase",
+        "material_family": "BCP/GQD nanocomposite films",
+        "scope_features": "when external mechanical stress is applied",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000076"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-GQD-adhesion-polar-groups",
+        "driver": "presence of additional polar groups in GQDs enabling improved covalent interaction between substrate and adhesive",
+        "response_property": "lap shear joint strength (adhesion strength)",
+        "direction": "increase",
+        "material_family": "BCP/GQD waterborne adhesives on glass and ceramic substrates",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PGMA-molar-mass-adhesion",
+        "driver": "increase in molar mass of the PGMA block (hard block)",
+        "response_property": "adhesive strength and stiffness",
+        "direction": "increase",
+        "material_family": "PVP-b-PGMA based adhesives",
+        "scope_features": "enhanced stiffness makes adhesives susceptible to crack generation",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000078"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

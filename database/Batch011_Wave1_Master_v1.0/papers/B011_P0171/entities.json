@@ -1,0 +1,643 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_ESBO",
+        "name": "Epoxidized soybean oil (ESBO)",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ESBO-Polyol",
+        "name": "ESBO-based polyhydric alcohols (ESBO-Polyol)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC_ESBO",
+            "role": "precursor"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ESBO-PPG",
+        "name": "ESBO-based polyether polyol (ESBO-PPG)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC_ESBO",
+            "role": "precursor",
+            "amount": 150.0,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ESBO-SWL",
+        "name": "Acetoacetate-functionalized soybean oil prepolymer (ESBO-SWL)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC_ESBO-PPG",
+            "role": "precursor",
+            "amount": 253.12,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_DMD",
+        "name": "1,10-Diaminodecane (DMD)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ESBO-VPU21%",
+        "name": "ESBO-VPU21% adhesive",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_ESBO-SWL",
+            "role": "network_precursor",
+            "amount": 2.0,
+            "unit": "g"
+          },
+          {
+            "ref": "MC_DMD",
+            "role": "crosslinker",
+            "amount": 0.5,
+            "unit": "g"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_ESBO-VPU-film-casting",
+        "name": "Synthesis and film casting of ESBO-VPUX% by dynamic enamine cross-linking in Teflon mold",
+        "stage": "synthesis",
+        "input_materials": [
+          {
+            "ref": "MC_ESBO-SWL"
+          },
+          {
+            "ref": "MC_DMD"
+          },
+          {
+            "ref": "MC_FDCH"
+          }
+        ],
+        "output_materials": [
+          {
+            "ref": "MC_ESBO-VPU0%"
+          },
+          {
+            "ref": "MC_ESBO-VPU14%"
+          },
+          {
+            "ref": "MC_ESBO-VPU21%"
+          },
+          {
+            "ref": "MC_ESBO-VPU28%"
+          }
+        ],
+        "operations": [
+          "mix ESBO-SWL with DMD (and FDCH at 14/21/28 wt% hard segment) by high-speed stirring",
+          "pour into 80 × 80 mm2 Teflon mold",
+          "cure to thin films at 50 °C"
+        ],
+        "temperature": 50,
+        "temperature_unit": "°C",
+        "product_form": "yellow solid thin films",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_hot-press-remolding",
+        "name": "Thermal debonding and compression-molding remolding of recovered ESBO-VPU21%",
+        "stage": "post-treatment",
+        "input_materials": [
+          {
+            "ref": "MC_ESBO-VPU21%"
+          }
+        ],
+        "output_materials": [
+          {
+            "ref": "MC_ESBO-VPU21%"
+          }
+        ],
+        "operations": [
+          "debond by targeted heating with hot-air gun (~120 °C)",
+          "collect residual adhesive from fractured surfaces",
+          "compression-mold remolded films"
+        ],
+        "temperature": 120,
+        "temperature_unit": "°C",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_wet-conditioning-of-plywood",
+        "name": "Water immersion of bonded double-layer plywood for wet shear strength",
+        "stage": "post-treatment",
+        "input_materials": [],
+        "output_materials": [],
+        "operations": [
+          "immerse double layer plywood samples (20 × 80 × 2 mm) in water at 63 ± 3 °C for 3 h"
+        ],
+        "temperature": 63,
+        "temperature_unit": "°C",
+        "duration": "3 h",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_hydroxyl-value-titration",
+        "name": "Hydroxyl value titration of ESBO-Polyol",
+        "technique": "titration",
+        "specimen": "ESBO-Polyol",
+        "measured_quantity": "hydroxyl value",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_oscillatory-frequency-sweep",
+        "name": "Oscillatory rheological frequency sweep at 50 °C",
+        "technique": "oscillatory rheology (frequency sweep)",
+        "specimen": "curing ESBO-VPU prepolymer",
+        "temperature": 50,
+        "temperature_unit": "°C",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "Scanning electron microscopy of cured adhesive and fracture surfaces",
+        "technique": "SEM",
+        "specimen": "curing ESBO-VPU21%; fracture surfaces of wood and bamboo bonds",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap-shear",
+        "name": "Lap shear strength testing of adhesive joints on wood and bamboo",
+        "technique": "lap shear test",
+        "specimen": "wood and bamboo bonded joints",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_wet-shear",
+        "name": "Wet shear strength testing per Chinese National Standard GB/T 9846-2015",
+        "technique": "wet lap shear test (GB/T 9846–2015, Tape II)",
+        "specimen": "double layer plywood samples (20 × 80 × 2 mm) after water immersion at 63 ± 3 °C for 3 h",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_Raman",
+        "name": "Raman spectroscopy of adhesive surface and adhesive-substrate interface",
+        "technique": "Raman spectroscopy",
+        "specimen": "ESBO-VPU21% at surface and at interface with substrates",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_2D-correlation-FTIR",
+        "name": "Two-dimensional correlation FT-IR spectroscopy",
+        "technique": "2D correlation FT-IR",
+        "specimen": "ESBO-VPU21% adhesive",
+        "parameters": {
+          "wavenumber_window": "1800–1550 cm-1"
+        },
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_cyclic-lap-shear",
+        "name": "Cyclic bonding/debonding lap shear test with thermal re-bonding at 120 °C",
+        "technique": "cyclic lap shear test",
+        "specimen": "wood lap joint",
+        "temperature": 120,
+        "temperature_unit": "°C",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_viscosity",
+        "name": "Prepolymer viscosity measurement",
+        "technique": "viscosity measurement",
+        "specimen": "ESBO-VPU prepolymers",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_ESBO-hydroxyl-value",
+        "material": "MC_ESBO",
+        "process": null,
+        "protocol": "TP_hydroxyl-value-titration",
+        "property": "hydroxyl_value",
+        "value": 175.81,
+        "unit": "mg KOH/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_SAXS-d-spacing-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": null,
+        "property": "phase_spacing_length_d",
+        "value": 3.92,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_rheology-gel-point-VPU",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_oscillatory-frequency-sweep",
+        "property": "viscoelastic_crossover_angular_frequency",
+        "value": 4.88,
+        "unit": "rad/s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap-shear-wood-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "lap_shear_strength_wood",
+        "value": 2.41,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap-shear-bamboo-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "lap_shear_strength_bamboo",
+        "value": 3.04,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_work-of-debonding-wood-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "work_of_debonding_wood",
+        "value": 1.78,
+        "unit": "J",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_work-of-debonding-bamboo-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "work_of_debonding_bamboo",
+        "value": 3.39,
+        "unit": "J",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_wet-shear-wood-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_wet-conditioning-of-plywood",
+        "protocol": "TP_wet-shear",
+        "property": "wet_lap_shear_strength_wood",
+        "value": 2.1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_wet-shear-bamboo-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_wet-conditioning-of-plywood",
+        "protocol": "TP_wet-shear",
+        "property": "wet_lap_shear_strength_bamboo",
+        "value": 3.03,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_prepolymer-viscosity-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_viscosity",
+        "property": "prepolymer_viscosity",
+        "value": 6325,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_contact-angle-wood-VPU21-40min",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": null,
+        "property": "contact_angle_wood_after_40min",
+        "value": 48.3,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_contact-angle-bamboo-VPU21-40min",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": null,
+        "property": "contact_angle_bamboo_after_40min",
+        "value": 52.3,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_substrate-failure-ratio-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "wood_bamboo_substrate_failure_ratio",
+        "value": "80-90",
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_cyclic-lap-shear-retention-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_hot-press-remolding",
+        "protocol": "TP_cyclic-lap-shear",
+        "property": "lap_shear_strength_retention_after_4_cycles_wood",
+        "value": 92.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_cyclic-lap-shear-strength-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_hot-press-remolding",
+        "protocol": "TP_cyclic-lap-shear",
+        "property": "lap_shear_strength_wood_after_4_cycles_min",
+        "value": 2.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap-shear-VPU21-abstract-wood",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": "TP_lap-shear",
+        "property": "lap_shear_strength_wood",
+        "value": 2.41,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_photoluminescence-emission-shift-VPU21",
+        "material": "MC_ESBO-VPU21%",
+        "process": "PC_ESBO-VPU-film-casting",
+        "protocol": null,
+        "property": "excitation_dependent_emission_wavelength",
+        "value_range": "526-620",
+        "unit": "nm",
+        "value_low": 526,
+        "value_high": 620,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000065"
+        ]
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_hydrogen-bonding-interfacial-adhesion",
+        "driver": "Hydrogen bonds between urethane groups in the adhesive and hydroxyl groups on wood or bamboo surfaces",
+        "response_property": "interfacial adhesion (lap shear strength, substrate failure ratio)",
+        "direction": "increase",
+        "material_family": "bio-based vinylogous polyurethane (ESBO-VPU) adhesives on lignocellulosic substrates",
+        "scope_features": "Wood and bamboo surfaces bearing hydroxyl groups; supported by Raman shift of C=O stretching attributed to hydrogen-bond-induced weakening of the C=O bond and by cohesive-to-substrate mixed failure mode",
+        "mechanism_category": "author interpretation (empirical)",
+        "support_list": [
+          "PR_substrate-failure-ratio-VPU21"
+        ],
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_multilevel-energy-dissipation",
+        "driver": "Multi-tier dynamic energy dissipation: sequential dissociation of sacrificial hydrogen bonds, conformational unfolding of soft polyether chains, and stress redistribution across rigid furan clusters",
+        "response_property": "bulk toughness / shear resistance (broad β-relaxation transition window)",
+        "direction": "increase",
+        "material_family": "bio-based vinylogous polyurethane (ESBO-VPU) adhesives",
+        "scope_features": "Attributed to broad segmental relaxation spectrum of ESBO-VPU21%; multi-level dissipation cascade arrests crack propagation",
+        "mechanism_category": "author interpretation (empirical)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_thermal-dissociation-VU",
+        "driver": "Thermal elevation causing hydrogen bond dissociation followed by cleavage/dynamic transamination exchange of vinylogous urethane covalent bonds (liberating free amines and β-ketoester)",
+        "response_property": "thermal de-cross-linking / solid-to-flowable transition and dynamic reversibility",
+        "direction": "increase",
+        "material_family": "bio-based vinylogous polyurethane (ESBO-VPU) adhesives (catalyst-free VU networks)",
+        "scope_features": "Upon heating hydrogen bonds (1605 cm-1 response) dissociate first, subsequently facilitating VU covalent bond exchange (1756 cm-1); upon cooling VU bonds reconstruct promptly followed by hydrogen bonding reorganization; catalyst-free",
+        "mechanism_category": "author interpretation (empirical)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_debonding-reprocessing",
+        "driver": "Dynamic exchange of vinylogous urethane bonds enabling molecular chain reorganization of the network",
+        "response_property": "on-demand thermal debonding and closed-loop reprocessability (retention of adhesion strength)",
+        "direction": "increase",
+        "material_family": "bio-based vinylogous polyurethane (ESBO-VPU) adhesives",
+        "scope_features": "Thermal debonding at ~120 °C within seconds; residual adhesive remoldable; slight decline on cycling attributed to mild oxidation, residue microcracks, and substrate surface changes",
+        "mechanism_category": "author interpretation (empirical)",
+        "support_list": [
+          "PR_cyclic-lap-shear-retention-VPU21",
+          "PR_cyclic-lap-shear-strength-VPU21"
+        ],
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_CTE-cluster-growth",
+        "driver": "Increased furan-ring quantity promoting more hydrogen bonds; luminescent clusters from vinylogous urethane and secondary amino moieties together with conjugated furan segments assembling into larger aggregates via hydrogen bonding, generating through-space conjugation",
+        "response_property": "fluorescence intensity and emission wavelength of cured ESBO-VPU adhesive",
+        "direction": "increase_up_to_optimum",
+        "material_family": "bio-based vinylogous polyurethane (ESBO-VPU) adhesives",
+        "scope_features": "Both intensity and emission wavelength increase with FDCH content, reaching maximum at 21 wt% FDCH; through-space conjugation reduces band gap and restrains nonradiative decay",
+        "mechanism_category": "author interpretation (empirical)",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -1,0 +1,398 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_alphaLA",
+        "material_type": "small_molecule",
+        "name": "alpha-lipoic acid",
+        "aliases": [
+          "α-lipoic acid",
+          "αLA"
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_AA",
+        "material_type": "small_molecule",
+        "name": "acrylic acid",
+        "aliases": [
+          "AA"
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Alacac3",
+        "material_type": "small_molecule",
+        "name": "aluminum acetylacetonate",
+        "aliases": [
+          "Al(acac)3"
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_TCEP",
+        "material_type": "small_molecule",
+        "name": "tris(2-carboxyethyl) phosphine",
+        "aliases": [
+          "TCEP"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_poly_LA_ELp_nBA",
+        "material_type": "copolymer",
+        "name": "poly(lipoic acid-co-ethyl lipoate-co-n-butyl acrylate)",
+        "aliases": [
+          "αLA-ELp-nBA",
+          "αLA/ELp/nBA"
+        ],
+        "sequence_structure": "statistical",
+        "components": [
+          {
+            "ref": "MC_alphaLA",
+            "role": "comonomer",
+            "amount": 3,
+            "unit": "mol%",
+            "basis": "author-reported composition of the analyzed terpolymer (αLA-ELp-nBA)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_poly_ELp_nBA",
+        "material_type": "copolymer",
+        "name": "poly(ethyl lipoate-co-n-butyl acrylate)",
+        "aliases": [
+          "ELp-nBA"
+        ],
+        "components": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_copolymerization_ELp_nBA",
+        "stage": "synthesis",
+        "name": "free-radical copolymerization of ELp and nBA",
+        "description": "Conventional free-radical polymerization of ethyl lipoate (ELp) and n-butyl acrylate (nBA) at 2 M total monomer concentration at 40 °C using V-65 as thermal azoinitiator.",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_poly_ELp_nBA"
+          }
+        ],
+        "parameters": {
+          "total_monomer_concentration": "2 M",
+          "temperature": "40 °C",
+          "initiator": "V-65",
+          "polymerization_type": "conventional free-radical polymerization"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_copolymerization_LA_ELp_nBA",
+        "stage": "synthesis",
+        "name": "statistical terpolymerization of αLA, ELp and nBA",
+        "description": "Statistical terpolymers synthesized from three components in various ratios: αLA, ELp, and nBA.",
+        "inputs": [
+          {
+            "ref": "MC_alphaLA",
+            "role": "monomer"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_poly_LA_ELp_nBA"
+          }
+        ],
+        "parameters": {
+          "sequence_structure": "statistical"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_reductive_degradation_TCEP",
+        "stage": "post-treatment",
+        "name": "reductive degradation of ELp-nBA by TCEP",
+        "description": "Reduction of disulfide bonds along as-synthesized polymer chains by TCEP yields telechelic fragments with thiols at each chain end.",
+        "inputs": [
+          {
+            "ref": "MC_poly_ELp_nBA",
+            "role": "polymer"
+          },
+          {
+            "ref": "MC_TCEP",
+            "role": "reducing_agent"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_rheology_frequency_sweep",
+        "name": "isothermal frequency sweep rheometry",
+        "technique": "rheometry",
+        "description": "Master curves generated via rheometry with isothermal frequency sweeps (0.1 ≤ ω ≤ 100 rad/s) at fixed strain amplitude over a temperature range from −35 to 85 °C.",
+        "parameters": {
+          "angular_frequency_range": "0.1–100 rad/s",
+          "temperature_range": "−35 to 85 °C",
+          "strain": "fixed strain amplitude"
+        },
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap_shear",
+        "name": "lap shear test",
+        "technique": "lap shear",
+        "description": "Lap shear test with a uniaxial extension rate of 0.5 mm min−1; error envelopes represent two standard deviations from replicate runs.",
+        "parameters": {
+          "uniaxial_extension_rate": "0.5 mm min−1"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_180_peel",
+        "name": "180° peel test",
+        "technique": "180° peel",
+        "description": "180° peel test with a uniaxial extension rate of 100 mm min−1; error envelopes represent two standard deviations from replicate runs.",
+        "parameters": {
+          "uniaxial_extension_rate": "100 mm min−1"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_lap_shear_LA_ELp_nBA",
+        "material": "MC_poly_LA_ELp_nBA",
+        "process": null,
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": 51,
+        "unit": "N cm^-1",
+        "uncertainty": "± 0.6",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_180_peel_LA_ELp_nBA",
+        "material": "MC_poly_LA_ELp_nBA",
+        "process": null,
+        "protocol": "TP_180_peel",
+        "property": "180_degree_peel_strength",
+        "value": 2.8,
+        "unit": "N cm^-1",
+        "uncertainty": "± 0.27",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_ELp_nBA_original",
+        "material": "MC_poly_ELp_nBA",
+        "process": "PC_copolymerization_ELp_nBA",
+        "property": "number_average_molecular_weight",
+        "value": 143,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_LA_ELp_nBA_optimal_degradation",
+        "material": "MC_poly_LA_ELp_nBA",
+        "process": "PC_reductive_degradation_TCEP",
+        "property": "number_average_molecular_weight",
+        "value": 2.6,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_LA_ELp_nBA_original_optimal",
+        "material": "MC_poly_LA_ELp_nBA",
+        "process": "PC_copolymerization_LA_ELp_nBA",
+        "property": "number_average_molecular_weight",
+        "value": 198,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_ELp_nBA_repolymerized_1x",
+        "material": "MC_poly_ELp_nBA",
+        "process": null,
+        "property": "number_average_molecular_weight",
+        "value": 142,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_ELp_nBA_redegraded_2nd",
+        "material": "MC_poly_ELp_nBA",
+        "process": "PC_reductive_degradation_TCEP",
+        "property": "number_average_molecular_weight",
+        "value": 11,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Mn_ELp_nBA_repolymerized_2x",
+        "material": "MC_poly_ELp_nBA",
+        "process": null,
+        "property": "number_average_molecular_weight",
+        "value": 119,
+        "unit": "kg mol^-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_reactivity_ratios_disulfide_formation",
+        "description": "Reactivity ratios r_ELp much greater than 1 and r_nBA below 1 indicate that lipoate is readily incorporated into growing chains and lipoate radicals preferentially add to lipoate monomer, both of which generate degradable disulfide bonds along the polymer backbone.",
+        "driver": "high reactivity ratio of ELp relative to nBA favoring consecutive lipoate incorporation",
+        "response_property": "formation of degradable disulfide bonds along the polymer backbone",
+        "direction": "higher r_ELp / lower r_nBA favors degradable disulfide bond formation",
+        "material_family": "acrylate-1,2-dithiolane copolymers",
+        "scope_features": "derived from low-conversion application of the reversible copolymerization equation to nBA-ELp copolymerizations",
+        "mechanism_category": "empirical/kinetic interpretation",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_sulfur_glass_interactions_peel",
+        "description": "The slightly superior adhesive (peel) performance of the degradable material relative to the nondegradable analogue is attributed to interactions between sulfur and the glass substrate.",
+        "driver": "interactions between sulfur (lipoate units) and the glass substrate",
+        "response_property": "180 degree peel strength (adhesive performance)",
+        "direction": "increase",
+        "material_family": "lipoate-containing degradable poly(acrylate) pressure-sensitive adhesives",
+        "scope_features": "author states 'likely'; specific to glass substrate adhesion",
+        "mechanism_category": "empirical interpretation",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_light_crosslinking_cohesive_strength",
+        "description": "Formulation with Al(acac)3 at low loadings improves cohesive strength through light cross-linking; similar cohesive performance of degradable and nondegradable analogues is attributed to similarities in their chemistry and cross-link density.",
+        "driver": "light cross-linking density (via Al(acac)3 chelate cross-linking)",
+        "response_property": "cohesive (lap shear) strength",
+        "direction": "increase with cross-linking; similar values for analogues due to similar chemistry and cross-link density",
+        "material_family": "poly(acrylate) pressure-sensitive adhesives",
+        "scope_features": "above 0.3 wt % Al(acac)3 formulations failed adhesively",
+        "mechanism_category": "empirical rule",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_thiol_oxidative_repolymerization",
+        "description": "Thiols generated at both chain ends after degradation can be exploited to cycle between high and low molecular weight copolymers: oxidative repolymerization using I2 and pyridine reforms disulfide bonds along the backbone and recovers high molecular weight material.",
+        "driver": "oxidative coupling of telechelic thiol chain ends (I2/pyridine) reforming backbone disulfides",
+        "response_property": "number-average molecular weight (repolymerization/recovery)",
+        "direction": "increase",
+        "material_family": "degraded lipoate-acrylate oligomers with thiol chain ends",
+        "scope_features": "modest molecular weight reduction after repeated cycling; mixture of primary/secondary thiol ends and possible thioether fragments not depicted",
+        "mechanism_category": "empirical/chemical mechanism",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

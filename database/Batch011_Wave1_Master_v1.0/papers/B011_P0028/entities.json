@@ -1,0 +1,475 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-BAB-center-crosslinkable",
+        "name": "Center-functionalized (BAB) norbornene-functionalized acrylic block copolymer",
+        "material_type": "copolymer",
+        "components": [],
+        "sequence_structure": "BAB triblock (center-functionalized)",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-random-crosslinkable",
+        "name": "Random norbornene-functionalized acrylic copolymer (n-butyl acrylate / acrylic acid / tetrafluorophenyl acrylate)",
+        "material_type": "copolymer",
+        "components": [],
+        "sequence_structure": "statistical random",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-crosslinker-1,8-octanedithiol",
+        "name": "1,8-Octanedithiol",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-photoinitiator-DMPA",
+        "name": "2,2-Dimethoxy-2-phenylacetophenone (DMPA) photoinitiator",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-norbornene-derivative",
+        "name": "5-Norbornene-2-methylamine (norbornene derivatization reagent)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-RAFT-block-copolymerization",
+        "name": "RAFT polymerization and chain extension of acrylic block copolymers",
+        "stage": "synthesis",
+        "description": "Reversible addition-fragmentation chain transfer polymerization used to grow a midblock of poly(tetrafluorophenyl acrylate-co-n-butyl acrylate) from a 1:1 mol ratio, followed by precipitation and chain extension with n-butyl acrylate and acrylic acid; end-functionalized material made by the reverse order.",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC-BAB-center-crosslinkable"
+          },
+          {
+            "ref": "MC-random-crosslinkable"
+          }
+        ],
+        "ordered_steps": [
+          "growth of midblock from 1:1 mol tetrafluorophenyl acrylate:n-butyl acrylate",
+          "precipitation",
+          "chain extension with n-butyl acrylate and acrylic acid"
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-trithiocarbonate-removal",
+        "name": "Trithiocarbonate chain-end removal",
+        "stage": "synthesis",
+        "description": "Trithiocarbonate chain ends cleaved with (TMS)3SiH and UV irradiation following established procedures.",
+        "inputs": [
+          {
+            "ref": "MC-BAB-center-crosslinkable"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-norbornene-derivatization",
+        "name": "Active-ester substitution with norbornene derivative",
+        "stage": "synthesis",
+        "description": "Tetrafluorophenol active-ester repeat units substituted with 5-norbornene-2-methylamine to install cross-linkable alkenes.",
+        "inputs": [
+          {
+            "ref": "MC-BAB-center-crosslinkable"
+          },
+          {
+            "ref": "MC-norbornene-derivative"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-BAB-center-crosslinkable",
+            "note": "norbornene-functionalized"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-UV-thiol-ene-curing",
+        "name": "UV-initiated thiol-ene curing with 1,8-octanedithiol and DMPA",
+        "stage": "post-treatment",
+        "description": "Formulations of the three cross-linkable copolymers mixed with 1,8-octanedithiol (1 mol % or 1-2.5 mol %) and DMPA (1 wt %) and irradiated with 365 nm UV light at 25 mW/cm2; broadband UV irradiation also used. Cross-link density modulated from 0 to 5 mol % based on norbornene content.",
+        "inputs": [
+          {
+            "ref": "MC-BAB-center-crosslinkable"
+          },
+          {
+            "ref": "MC-random-crosslinkable"
+          },
+          {
+            "ref": "MC-crosslinker-1,8-octanedithiol",
+            "amount": 1,
+            "unit": "mol %",
+            "basis": "relative to polymer"
+          },
+          {
+            "ref": "MC-photoinitiator-DMPA",
+            "amount": 1,
+            "unit": "wt %"
+          }
+        ],
+        "condition": {
+          "uv_wavelength": "365 nm",
+          "uv_intensity": "25 mW/cm2",
+          "crosslink_density_range": "0 to 5 mol %"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-drop-cast-PET-tape",
+        "name": "Drop-cast adhesive film on PET backing",
+        "stage": "processing",
+        "description": "Cross-linked samples drop cast onto PET films, dried overnight, and cured with UV light (25 mW/cm2) to prepare 180° peel test tapes.",
+        "inputs": [
+          {
+            "ref": "MC-BAB-center-crosslinkable"
+          },
+          {
+            "ref": "MC-random-crosslinkable"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-oscillatory-rheometry-UV-cure",
+        "name": "Oscillatory rheometry during UV curing",
+        "technique": "oscillatory rheometry",
+        "description": "Change in shear moduli monitored via oscillatory rheometry while samples were irradiated with UV light (365 nm) at 25 mW/cm2; isochronal frequency sweeps in the linear viscoelastic regime and time-temperature superposition master curves collected.",
+        "conditions": {
+          "uv_wavelength": "365 nm",
+          "uv_intensity": "25 mW/cm2",
+          "mode": "oscillatory, linear viscoelastic"
+        },
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-high-throughput-indenter",
+        "name": "High-throughput indenter modulus measurement",
+        "technique": "high-throughput indentation",
+        "description": "Modulus of cross-linked films measured with a high-throughput indenter; moduli calculated from the linear portion of the approach curves.",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-180-peel",
+        "name": "180 degree peel test",
+        "technique": "180° peel test",
+        "description": "Tape cast onto PET backing, adhered to a glass microscope slide (2.5 x 7.5 cm) substrate, removed using a TA Texture Analyzer at a uniaxial extension rate of 100 mm/min; average of 4 trials.",
+        "specimen": "adhesive tape on PET backing adhered to glass microscope slide (2.5 x 7.5 cm)",
+        "conditions": {
+          "extension_rate": "100 mm/min",
+          "substrate": "glass microscope slide",
+          "trials": 4
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "Lap shear test",
+        "technique": "lap shear",
+        "description": "Lap shear performed using aluminum slides as substrates at a uniaxial extension rate of 0.5 mm/min.",
+        "conditions": {
+          "extension_rate": "0.5 mm/min",
+          "substrate": "aluminum slides"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SEC-photodiode-array",
+        "name": "Size-exclusion chromatography with in situ photodiode array",
+        "technique": "size-exclusion chromatography (SEC) with photodiode array detector",
+        "description": "SEC with in situ photodiode array used to confirm aromatic tetrafluorophenyl groups (absorption at 264 nm) and loss of trithiocarbonate absorption at 307 nm.",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-peel-random-1mol",
+        "material": "MC-random-crosslinkable",
+        "process": "PC-drop-cast-PET-tape",
+        "protocol": "TP-180-peel",
+        "property": "average_peel_force",
+        "value": 2.8,
+        "unit": "N/cm",
+        "uncertainty": "± 0.4",
+        "value_type": "numerical",
+        "notes": "1 mol % cross-linker loading. Text body states random average peel force 2.5 N/cm; table value 2.8 N/cm retained (see review_issues).",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-peel-center-1mol",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-drop-cast-PET-tape",
+        "protocol": "TP-180-peel",
+        "property": "average_peel_force",
+        "value": 5.6,
+        "unit": "N/cm",
+        "uncertainty": "± 0.1",
+        "value_type": "numerical",
+        "notes": "1 mol % cross-linker loading.",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lapshear-random-1mol",
+        "material": "MC-random-crosslinkable",
+        "process": "PC-drop-cast-PET-tape",
+        "protocol": "TP-lap-shear",
+        "property": "average_lap_shear_strength",
+        "value": 21,
+        "unit": "N/cm^2",
+        "uncertainty": "± 4",
+        "value_type": "numerical",
+        "notes": "1 mol % cross-linker loading. Text body states 21 N/cm^2 at break.",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lapshear-center-1mol",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-drop-cast-PET-tape",
+        "protocol": "TP-lap-shear",
+        "property": "average_lap_shear_strength",
+        "value": 52,
+        "unit": "N/cm^2",
+        "uncertainty": "± 2",
+        "value_type": "numerical",
+        "notes": "1 mol % cross-linker loading.",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-chain-extension-after",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-RAFT-block-copolymerization",
+        "protocol": "TP-SEC-photodiode-array",
+        "property": "number_average_molecular_weight",
+        "value": 110,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "notes": "Mn after chain extension of the center-functionalized BAB copolymer.",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-crosslinkable-copolymers",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-RAFT-block-copolymerization",
+        "protocol": "TP-SEC-photodiode-array",
+        "property": "number_average_molecular_weight",
+        "value": 100,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "notes": "Approximate value common to all three cross-linkable copolymers; process/protocol underdetermined by text.",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-dispersity-crosslinkable-copolymers",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-RAFT-block-copolymerization",
+        "protocol": "TP-SEC-photodiode-array",
+        "property": "molar_mass_dispersity",
+        "value_range": "1.7-1.8",
+        "value_type": "numerical",
+        "notes": "Range reported for all three cross-linkable copolymers.",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-crosslinker-length-peel-optimal",
+        "material": "MC-random-crosslinkable",
+        "process": "PC-drop-cast-PET-tape",
+        "protocol": "TP-180-peel",
+        "property": "optimal_crosslinker_length_for_peel_strength",
+        "value": 5,
+        "unit": "carbons",
+        "value_type": "numerical",
+        "notes": "Attributed to a cross-linker-length study; exact formulation not fully specified in text.",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-static-shear-random",
+        "material": "MC-random-crosslinkable",
+        "process": "PC-UV-thiol-ene-curing",
+        "protocol": null,
+        "property": "static_shear_time_to_failure",
+        "value": "<5",
+        "unit": "min",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mc-random",
+        "material": "MC-random-crosslinkable",
+        "process": "PC-UV-thiol-ene-curing",
+        "protocol": "TP-oscillatory-rheometry-UV-cure",
+        "property": "molecular_weight_between_crosslinks",
+        "value": 14,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "notes": "Calculated from time-temperature superposition master curves.",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mc-center",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-UV-thiol-ene-curing",
+        "protocol": "TP-oscillatory-rheometry-UV-cure",
+        "property": "molecular_weight_between_crosslinks",
+        "value": 53,
+        "unit": "kg/mol",
+        "value_type": "numerical",
+        "notes": "Calculated from time-temperature superposition master curves.",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-norbornene-groups-per-chain",
+        "material": "MC-BAB-center-crosslinkable",
+        "process": "PC-norbornene-derivatization",
+        "protocol": "TP-SEC-photodiode-array",
+        "property": "norbornene_groups_per_chain",
+        "value": 75,
+        "unit": "groups/chain",
+        "value_type": "numerical",
+        "notes": "Stated as common to all three copolymers based on 1H NMR.",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-nBA-spacer-nonproductive-crosslinks",
+        "driver": "n-butyl acrylate spacer groups within the cross-linkable block",
+        "response_property": "effective (productive) network formation / cross-linking",
+        "direction": "increase (presence of n-butyl acrylate spacers promotes effective network formation; without spacers no cross-linking was observed)",
+        "material_family": "acrylic copolymers with tetrafluorophenyl acrylate active-ester units derivatized with norbornene and UV thiol-ene cured",
+        "scope_features": "controls on polymers lacking n-butyl acrylate spacers in the cross-linkable blocks: no cross-linking observed and polymers remained soluble despite loss of double-bond peaks",
+        "mechanism_category": "empirical observation with author attribution",
+        "description": "The authors attribute the absence of cross-linking in spacer-free polymers to nonproductive cross-linking, which the n-butyl acrylate spacer groups mitigate to promote effective network formation.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

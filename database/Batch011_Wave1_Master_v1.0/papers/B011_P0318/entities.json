@@ -1,0 +1,783 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-pFMA",
+        "name": "poly(furfuryl methacrylate)",
+        "material_type": "homopolymer",
+        "components": [],
+        "notes": "iCVD pFMA film reported as a nonlinear polymer with both acrylic and allylic radicals of FMA",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-DA-adhesive",
+        "name": "DA adhesive (pFMA/BMI cross-linked network)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-pFMA",
+            "role": "polymer matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-pGMA-control",
+        "name": "poly(glycidyl methacrylate) control film",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-iCVD-pFMA",
+        "name": "iCVD deposition of pFMA thin film",
+        "stage": "synthesis",
+        "description": "Initiated chemical vapor deposition of FMA with TBPO initiator on substrates (silicon wafer, Al, PC, PTFE).",
+        "inputs": [],
+        "parameters": "TBPO heated to 25 °C; FMA heated to 85 °C; I/M vapor feed ratio 0.43",
+        "form": "thin film, 500 ± 30 nm",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DA-bonding",
+        "name": "DA adhesive bonding/curing",
+        "stage": "processing",
+        "description": "BMI placed between two pFMA-coated substrates, clamped, thermally treated at 120 °C for 1 h then cured at room temperature for 1 day.",
+        "inputs": [
+          {
+            "ref": "MC-pFMA",
+            "role": "polymer film"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-DA-adhesive",
+            "role": "cross-linked adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-rDA-debonding",
+        "name": "retro-Diels–Alder debonding",
+        "stage": "post-treatment",
+        "description": "Thermal rDA at 120 °C for 1 h followed by washing with THF to debond substrates.",
+        "inputs": [
+          {
+            "ref": "MC-DA-adhesive",
+            "role": "bonded adhesive"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-profilometry",
+        "name": "film thickness profilometry",
+        "technique": "profilometry",
+        "instrument": "Bruker DektakXT",
+        "sample_spec": "pFMA film on silicon wafer, three regions per wafer",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FTIR absorbance spectroscopy",
+        "technique": "FTIR",
+        "instrument": "Shimadzu IRtracer-100",
+        "parameters": "absorbance mode, 500–4000 cm−1, 64 scans, resolution 2 cm−1; bare silicon wafer background",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-1H-NMR",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H NMR",
+        "instrument": "Varian Mercury Plus 400 MHz spectrometer",
+        "sample_spec": "pFMA film (200 cm2, ~300 nm) dissolved in THF, evaporated, redissolved in CDCl3",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XPS",
+        "name": "XPS analysis",
+        "technique": "XPS",
+        "instrument": "Surface Science Instruments SSX-100 ESCA spectrometer, monochromatic Al Kα (hν = 1486.6 eV)",
+        "parameters": "pressure < 5 × 10−9 mbar, electron takeoff angle 37° from surface normal, 1000 μm spot, energy resolution 1.3 eV; C1s at 284.8 eV reference; Winspec fitting",
+        "sample_spec": "coated aluminum substrates, two spots per sample",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "single lap shear test",
+        "technique": "lap shear",
+        "standard": "ASTM D1002−10",
+        "instrument": "Shimadzu AGX-V tensile tester",
+        "parameters": "motor speed 1.30 mm/min",
+        "sample_spec": "single-lap-joint specimen, contact area width 25 mm, length 12.5 mm; at least three tests per sample",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DOSY",
+        "name": "DOSY NMR",
+        "technique": "DOSY NMR",
+        "parameters": "diffusion coefficient; MestreNova calculations for molecular weight estimation",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-creep",
+        "name": "creep test",
+        "technique": "creep test",
+        "parameters": "oven 25 to 200 °C, increments of 25−50 °C, static load 1 kg, 24 h per temperature",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-DA-lapshear-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 3.07,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Aluminum substrates",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-Al-se",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_standard_error",
+        "value": 3.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-cyanoacrylate-lapshear-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 2.31,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Commercial cyanoacrylate control adhesive; material identity of commercial glue not registered as MaterialComposition",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-cyanoacrylate-lapshear-Al-se",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_standard_error",
+        "value": 7.1,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-epoxy-lapshear-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 2.82,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Commercial epoxy resin control adhesive",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-epoxy-lapshear-Al-se",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_standard_error",
+        "value": 14.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-max-force-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "maximum_force",
+        "value": 958,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-weightlifting-capacity",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "weightlifting_capacity",
+        "value": 97,
+        "unit": "kg",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-strain-at-break",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "strain_at_break",
+        "value": 4.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-cyanoacrylate-strain-at-break",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "strain_at_break",
+        "value": 4.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-epoxy-strain-at-break",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "strain_at_break",
+        "value": 6.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-fracture-energy-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "fracture_energy",
+        "value": 260,
+        "unit": "mJ",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-epoxy-fracture-energy-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "fracture_energy",
+        "value": 350,
+        "unit": "mJ",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-cyanoacrylate-fracture-energy-Al",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "fracture_energy",
+        "value": 207,
+        "unit": "mJ",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-PTFE",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value_range": "below 0.20 MPa",
+        "value": 0.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Upper-bound statement; PTFE substrate",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-PC",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 0.56,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "PC substrate",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-cyanoacrylate-lapshear-PC",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 1.11,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "PC substrate, cyanoacrylate control",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-cycle1",
+        "material": "MC-DA-adhesive",
+        "process": "PC-rDA-debonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 3.07,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Cycle 1 of adhesion-debonding reversibility; aluminum substrates",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-cycle2",
+        "material": "MC-DA-adhesive",
+        "process": "PC-rDA-debonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 1.97,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Cycle 2",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-lapshear-cycle3",
+        "material": "MC-DA-adhesive",
+        "process": "PC-rDA-debonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength",
+        "value": 0.82,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "Cycle 3",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-reversibility",
+        "material": "MC-DA-adhesive",
+        "process": "PC-rDA-debonding",
+        "protocol": "TP-lap-shear",
+        "property": "reversibility",
+        "value": 26.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-cycle3-force",
+        "material": "MC-DA-adhesive",
+        "process": "PC-rDA-debonding",
+        "protocol": "TP-lap-shear",
+        "property": "force_at_strain_at_break",
+        "value": 255.6,
+        "unit": "N",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DA-demonstration-force",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "demonstrated_load",
+        "value": 147,
+        "unit": "N",
+        "value_type": "numerical",
+        "notes": "Lifting demonstration; load equivalent of 15 kg extinguisher",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-pFMA-film-thickness",
+        "material": "MC-pFMA",
+        "process": "PC-iCVD-pFMA",
+        "protocol": "TP-profilometry",
+        "property": "film_thickness",
+        "value": 500,
+        "uncertainty": "± 30",
+        "unit": "nm",
+        "value_type": "numerical",
+        "notes": "Thickness measured on silicon wafer by profilometry; used as estimate for other substrates",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-pFMA-MW-DOSY",
+        "material": "MC-pFMA",
+        "process": "PC-iCVD-pFMA",
+        "protocol": "TP-DOSY",
+        "property": "molecular_weight_estimate",
+        "value_range": "smaller than 1000 g/mol",
+        "value": 1000,
+        "unit": "g/mol",
+        "value_type": "numerical",
+        "notes": "Upper bound; DOSY diffusion coefficients above 1 × 10^-6 cm2/sec; MestreNova calculation",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-C1s-sp3C-pFMA",
+        "material": "MC-pFMA",
+        "process": "PC-iCVD-pFMA",
+        "protocol": "TP-XPS",
+        "property": "C1s_component_relative_intensity_sp3_C_C",
+        "value": 51.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_binding_energy": "284.8 eV",
+        "notes": "As-deposited iCVD pFMA",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-C1s-CO-pFMA",
+        "material": "MC-pFMA",
+        "process": "PC-iCVD-pFMA",
+        "protocol": "TP-XPS",
+        "property": "C1s_component_relative_intensity_C_O",
+        "value": 36.6,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_binding_energy": "286.3 eV",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-O1s-OC-pFMA",
+        "material": "MC-pFMA",
+        "process": "PC-iCVD-pFMA",
+        "protocol": "TP-XPS",
+        "property": "O1s_component_relative_intensity_O_C_ester",
+        "value": 33.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_binding_energy": "532.1 eV",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-O1s-OC-surface1",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-XPS",
+        "property": "O1s_component_relative_intensity_O_C_532p1eV",
+        "value": 44.4,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_binding_energy": "532.1 eV",
+        "notes": "pFMA/BMI surface #1",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-O1s-OC-surface2",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-XPS",
+        "property": "O1s_component_relative_intensity_O_C_532p1eV",
+        "value": 50.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "source_binding_energy": "532.1 eV",
+        "notes": "pFMA/BMI surface #2",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-N1s-BE-DA",
+        "material": "MC-DA-adhesive",
+        "process": "PC-DA-bonding",
+        "protocol": "TP-XPS",
+        "property": "N1s_binding_energy_amide",
+        "value": 400.7,
+        "unit": "eV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-DA-crosslinking-adhesion",
+        "driver": "Diels–Alder cycloaddition between furan groups of the iCVD pFMA film and maleimide groups of BMI",
+        "response_property": "adhesion (cohesive bond strength / lap shear strength)",
+        "direction": "increase",
+        "material_family": "furan-functional acrylic (pFMA) thin film cross-linked with aliphatic bismaleimide",
+        "scope_features": "requires retained furan functionality in the pFMA film and mobile BMI cross-linker; in the absence of a DA-reactive partner (pGMA/epoxy vs maleimide, or BMI on clean Al) no curing and no adhesion occurs",
+        "mechanism_category": "experimental_rationalization",
+        "support_list": [
+          "PR-DA-lapshear-Al",
+          "PR-DA-lapshear-Al-se"
+        ],
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-DA-specificity-no-reaction-pGMA",
+        "driver": "absence of chemical reaction between epoxy groups and maleimide groups",
+        "response_property": "adhesion",
+        "direction": "decrease",
+        "material_family": "pGMA control film with BMI",
+        "scope_features": "mechanistic control demonstrating that adhesion requires the DA-reactive furan/maleimide pair; applies to epoxy-functional coatings with maleimide cross-linkers",
+        "mechanism_category": "experimental_rationalization",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-rDA-thermal-debonding",
+        "driver": "retro-Diels–Alder cleavage at elevated temperature (120 °C)",
+        "response_property": "debonding / reversibility of adhesion",
+        "direction": "decrease",
+        "material_family": "furan/maleimide DA cross-linked adhesive network",
+        "scope_features": "occurs on thermal treatment at 120 °C; DA cross-links are temperature-dependent and cleave at high temperature, enabling debonding and re-bonding",
+        "mechanism_category": "experimental_rationalization",
+        "support_list": [
+          "PR-DA-reversibility"
+        ],
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-allylic-radical-furan-loss",
+        "driver": "degradative chain transfer generating allylic radicals at the furan ring (favored by high iCVD initiator concentration / hot filaments) that participate in polymerization and cross-linking",
+        "response_property": "furan group retention / reversibility (re-cross-linking capacity)",
+        "direction": "decrease",
+        "material_family": "pFMA deposited by free-radical vapor-based (iCVD) polymerization",
+        "scope_features": "depends on initiator/monomer ratio; higher I/M ratio increases allylic radical generation and reduces available furan groups; may not apply to conventional liquid radical polymerization at low initiator fractions",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-pFMA-MW-DOSY"
+        ],
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-allylic-radical-low-MW",
+        "driver": "participation of allylic radicals causing steric hindrance that prevents linear chain propagation",
+        "response_property": "molecular weight / linearity of the iCVD pFMA film",
+        "direction": "decrease",
+        "material_family": "pFMA deposited by iCVD",
+        "scope_features": "proposed explanation for low degree of polymerization and nonlinear (cross-linked) structure of the vapor-deposited film; framed as inference from NMR/DOSY, not first-principles proof",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-pFMA-MW-DOSY"
+        ],
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-creep-note-epoxy-network",
+        "driver": "more robust cross-linking network formed by two components of the epoxy resin",
+        "response_property": "fracture energy",
+        "direction": "increase",
+        "material_family": "two-component epoxy resin adhesive",
+        "scope_features": "author's tentative interpretation (—likely—) for the higher fracture energy of epoxy relative to DA adhesive and cyanoacrylate; stated as comparison, not a quantified test",
+        "mechanism_category": "author_hypothesis",
+        "support_list": [
+          "PR-epoxy-fracture-energy-Al"
+        ],
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

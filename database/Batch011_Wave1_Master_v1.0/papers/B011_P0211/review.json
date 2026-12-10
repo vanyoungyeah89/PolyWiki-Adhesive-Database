@@ -1,0 +1,2818 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "material_loading_mismatch_control",
+        "description": "The text reports solution DLS/UV experiments with TA and PVA loadings of 40 wt% (Figure 1 caption), and states a PEDOT:PSS:PVA weight ratio of 0.5 in Section 2.2, but Section 3.3 states 'the weight ratio of PVA to PEDOT:PSS is kept at 2' — equivalent wording; conductivity and roughness control specimens' exact compositions are not fully specified.",
+        "source_loc": "Section 2.2; Section 3.3; Figure 1 caption"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "process_link_uncertain_for_control_films",
+        "description": "Roughness records for neat PEDOT:PSS, PEDOT:PSS/PVA, and PEDOT:PSS/TA control films are linked to PC_PPT_film_preparation, but the paper does not explicitly state that these control films were made by the identical drop-casting procedure for PPT; process linkage is an approximation.",
+        "source_loc": "Section 3.1; Figure S4 (referenced)"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "protocol_not_explicitly_specified_for_some_properties",
+        "description": "Heart rate and EMG amplitude values were obtained during biopotential detection, but individual processing/analysis conditions (gripping protocols, arm-wrestling match duration ~5 s per stage) are only partly described; the TP_biopotential_detection entry does not capture exercise/heart-rate extraction parameters.",
+        "source_loc": "Section 3.4"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "unit_notation",
+        "description": "Article prints 'KΩ cm2' and 'S cm−1' with superscript formatting; superscripts retained in unit literals. No numeric change made.",
+        "source_loc": "Section 3.4; Section 3.2"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "TP_tensile_test",
+          "name": "Tensile testing of PPT films with in situ resistance",
+          "technique": "tensile testing with four-probe resistance measurement",
+          "instrument": "Instron Model 5500 Materials Testing System; 100 N load cell",
+          "parameters": {
+            "ramp_rate": "0.5 mm min-1",
+            "sample_dimension": "8 × 2 mm2 between grips",
+            "resistance_meter": "Keithley 2450 source/meter"
+          },
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "TP_contact_impedance",
+          "name": "AC impedance spectroscopy of electrode-skin contact",
+          "technique": "AC impedance spectroscopy",
+          "parameters": {
+            "frequency_range": "1 to 10^4 Hz",
+            "electrode_separation": "5 cm",
+            "contact_area_normalization": "normalized to contact area of electrodes and skin"
+          },
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_surface_roughness_neat_PEDOT_PSS",
+          "material": "MC_PEDOT_PSS",
+          "process": "PC_PPT_film_preparation",
+          "protocol": "TP_AFM",
+          "property": "surface_roughness",
+          "value": 2.1,
+          "unit": "nm",
+          "value_type": "numerical",
+          "note": "neat PEDOT:PSS control film; S4 is SI figure (text statement in body)",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_surface_roughness_PEDOT_PSS_PVA",
+          "material": "MC_PEDOT_PSS",
+          "process": "PC_PPT_film_preparation",
+          "protocol": "TP_AFM",
+          "property": "surface_roughness",
+          "value": 2.3,
+          "unit": "nm",
+          "value_type": "numerical",
+          "note": "PEDOT:PSS/PVA control film",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_surface_roughness_PEDOT_PSS_TA",
+          "material": "MC_PEDOT_PSS",
+          "process": "PC_PPT_film_preparation",
+          "protocol": "TP_AFM",
+          "property": "surface_roughness",
+          "value": 2.5,
+          "unit": "nm",
+          "value_type": "numerical",
+          "note": "PEDOT:PSS/TA control film",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_EMG_baseline_noise_PPT",
+          "material": "MC_PPT_blend",
+          "process": "PC_PPT_film_preparation",
+          "protocol": "TP_biopotential_detection",
+          "property": "EMG_baseline_peak_to_peak_noise",
+          "value": 0.02,
+          "unit": "mV",
+          "value_type": "numerical",
+          "note": "skin vibration induced by vibrator",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+          "driver": "hydrogen bonding of TA hydroxyl groups with PSS combined with hydrophobic interaction of TA benzene rings with hydrophobic PEDOT chains",
+          "response_property": "component interaction/miscibility in the blend and gel particle hydrophobicity/size",
+          "direction": "non_monotonic",
+          "direction_detail": "TA association with PSS and PEDOT makes gel particles more hydrophobic and smaller",
+          "material_family": "PEDOT:PSS/PVA/TA aqueous blend and films",
+          "scope_features": "proposed as the interaction that also blocks hydrogen-bond formation between PVA and TA",
+          "mechanism_category": "author hypothesis (presumably stated)",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_PVA_increases_elongation",
+          "driver": "PVA as a soft polymer",
+          "response_property": "elongation_at_break",
+          "direction": "increase",
+          "direction_detail": "PVA used to increase elongation at break; optimal PEDOT:PSS:PVA ratio 1:2",
+          "material_family": "PEDOT:PSS/PVA blends",
+          "scope_features": "optimal ratio 1:2 in terms of elongation at break",
+          "mechanism_category": "literature-supported mechanism cited by authors",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_TA_PVA_joint_adhesion",
+          "driver": "TA hydroxyl groups and hydrophobic benzene rings bonding to dry and wet skin combined with PVA dissipating energy",
+          "response_property": "adhesion_force",
+          "direction": "increase",
+          "direction_detail": "adhesion property induced by both PVA and TA; largest adhesion at TA loading 40 wt%, decreasing when TA exceeds PVA loading",
+          "material_family": "PEDOT:PSS/PVA/TA films on glass, dry and wet porcine skin",
+          "scope_features": "presumed mechanism; neat PEDOT:PSS and PEDOT:PSS/PVA not adhesive and PEDOT:PSS/TA weak adhesion; above 57 wt% TA films too soft and show cohesive failure",
+          "mechanism_category": "author hypothesis",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "original_index": 0,
+        "record": {
+          "evidence_id": "EV-000001",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[0]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000001",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[0]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 1,
+        "record": {
+          "evidence_id": "EV-000002",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[1]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000002",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[1]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 2,
+        "record": {
+          "evidence_id": "EV-000003",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[2]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000003",
+          "target_ref": "MC_PPT_blend",
+          "target_field_path": "MaterialComposition.components[2]",
+          "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 21,
+        "record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "TP_tensile_test",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "The tensile tests were conducted using an Instron Model 5500 Materials Testing System with the load cell of 100 N at a ramp rate of 0.5 mm min−1. The polymer samples had a dimension of 8 × 2 mm2 between the two grips. The resistance variations of the polymer films during the tensile tests were recorded by the four-probe method with a Keithley 2450 sour/meter.",
+          "source_loc": "Section 2.3",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "TP_tensile_test",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "The tensile tests were conducted using an Instron Model 5500 Materials Testing System with the load cell of 100 N at a ramp rate of 0.5 mm min−1. The polymer samples had a dimension of 8 × 2 mm2 between the two grips. The resistance variations of the polymer films during the tensile tests were recorded by the four-probe method with a Keithley 2450 sour/meter.",
+          "source_loc": "Section 2.3",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 26,
+        "record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "TP_contact_impedance",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "the impedance of the PPT electrodes on the dry skin is always lower than that with the control Ag/AgCl gel electrodes in the whole frequency range from 1 to 10^4 Hz",
+          "source_loc": "Section 3.4",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "TP_contact_impedance",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "the impedance of the PPT electrodes on the dry skin is always lower than that with the control Ag/AgCl gel electrodes in the whole frequency range from 1 to 10^4 Hz",
+          "source_loc": "Section 3.4",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 38,
+        "record": {
+          "evidence_id": "EV-000039",
+          "target_ref": "PR_surface_roughness_neat_PEDOT_PSS",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.1",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000039",
+          "target_ref": "PR_surface_roughness_neat_PEDOT_PSS",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.1",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 39,
+        "record": {
+          "evidence_id": "EV-000040",
+          "target_ref": "PR_surface_roughness_PEDOT_PSS_PVA",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.3",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000040",
+          "target_ref": "PR_surface_roughness_PEDOT_PSS_PVA",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.3",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 40,
+        "record": {
+          "evidence_id": "EV-000041",
+          "target_ref": "PR_surface_roughness_PEDOT_PSS_TA",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.5",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000041",
+          "target_ref": "PR_surface_roughness_PEDOT_PSS_TA",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.5",
+          "source_unit_literal": "nm",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 52,
+        "record": {
+          "evidence_id": "EV-000053",
+          "target_ref": "PR_EMG_baseline_noise_PPT",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.02",
+          "source_unit_literal": "mV",
+          "source_loc": "Section 3.4",
+          "source_kind": "body_text",
+          "source_excerpt": "the peak-to-peak noise on the baseline detected by the PPT electrodes is 0.02 mV, much lower than that (0.06 mV) by the Ag/AgCl gel electrodes.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000053",
+          "target_ref": "PR_EMG_baseline_noise_PPT",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.02",
+          "source_unit_literal": "mV",
+          "source_loc": "Section 3.4",
+          "source_kind": "body_text",
+          "source_excerpt": "the peak-to-peak noise on the baseline detected by the PPT electrodes is 0.02 mV, much lower than that (0.06 mV) by the Ag/AgCl gel electrodes.",
+          "provenance": "extracted",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 56,
+        "record": {
+          "evidence_id": "EV-000057",
+          "target_ref": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Presumably, the hydroxyl groups of TA can form hydrogen bonds with PSS, while the hydrophobic benzene groups of TA can be close to the hydrophobic PEDOT chains. This can block the hydrogen bond formation between PVA and TA.",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000057",
+          "target_ref": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Presumably, the hydroxyl groups of TA can form hydrogen bonds with PSS, while the hydrophobic benzene groups of TA can be close to the hydrophobic PEDOT chains. This can block the hydrogen bond formation between PVA and TA.",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 60,
+        "record": {
+          "evidence_id": "EV-000061",
+          "target_ref": "ME_PVA_increases_elongation",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "PVA as a soft polymer is used to increase the elongation at break. As reported in the literature, the optimal ratio of PEDOT:PSS to PVA is 1:2 in terms of the elongation at break of the PEDOT:PSS/PVA blends.",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000061",
+          "target_ref": "ME_PVA_increases_elongation",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "PVA as a soft polymer is used to increase the elongation at break. As reported in the literature, the optimal ratio of PEDOT:PSS to PVA is 1:2 in terms of the elongation at break of the PEDOT:PSS/PVA blends.",
+          "source_loc": "Section 3.1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 63,
+        "record": {
+          "evidence_id": "EV-000064",
+          "target_ref": "ME_TA_PVA_joint_adhesion",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Because neat PEDOT:PSS and PEDOT:PSS/PVA are not adhesive and PEDOT:PSS/TA has very weak adhesion force, the adhesion property of PPT films should be induced by both PVA and TA. Presumably, TA can strongly bond to the dry and wet skin due to the hydroxyl group and the hydrophobic benzene ring, while PVA as a soft polymer can help dissipate energy.",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000064",
+          "target_ref": "ME_TA_PVA_joint_adhesion",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Because neat PEDOT:PSS and PEDOT:PSS/PVA are not adhesive and PEDOT:PSS/TA has very weak adhesion force, the adhesion property of PPT films should be induced by both PVA and TA. Presumably, TA can strongly bond to the dry and wet skin due to the hydroxyl group and the hydrophobic benzene ring, while PVA as a soft polymer can help dissipate energy.",
+          "source_loc": "Section 3.3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0211_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "PC_PPT_film_preparation",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000015"
+        ],
+        "after": [
+          "EV-000011",
+          "EV-000012",
+          "EV-000013",
+          "EV-000014",
+          "EV-000015"
+        ],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "TP_tensile_test",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000022"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "TP_contact_impedance",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000027"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_surface_roughness_neat_PEDOT_PSS",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000039"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_surface_roughness_PEDOT_PSS_PVA",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000040"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_surface_roughness_PEDOT_PSS_TA",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000041"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_EMG_baseline_noise_PPT",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000053"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000057"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_PVA_increases_elongation",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000061"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_TA_PVA_joint_adhesion",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000064"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_elongation_TA25",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_elongation_TA57",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_elongation_optimal",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_youngs_modulus_optimal",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_resistance_ratio_strain51",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_resistance_ratio_strain30",
+        "field": "protocol",
+        "before": "TP_tensile_test",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_contact_impedance_dryskin_10Hz",
+        "field": "protocol",
+        "before": "TP_contact_impedance",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_contact_impedance_wetskin_10Hz",
+        "field": "protocol",
+        "before": "TP_contact_impedance",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "MC_PPT_blend",
+        "field_path": [
+          "MaterialComposition",
+          "MC_PPT_blend",
+          "components",
+          0,
+          "evidence_refs"
+        ],
+        "before": [
+          "EV-000001"
+        ],
+        "after": [],
+        "reason": "recursive removal of dangling or nonreciprocal nested evidence_refs"
+      },
+      {
+        "target_ref": "MC_PPT_blend",
+        "field_path": [
+          "MaterialComposition",
+          "MC_PPT_blend",
+          "components",
+          1,
+          "evidence_refs"
+        ],
+        "before": [
+          "EV-000002"
+        ],
+        "after": [],
+        "reason": "recursive removal of dangling or nonreciprocal nested evidence_refs"
+      },
+      {
+        "target_ref": "MC_PPT_blend",
+        "field_path": [
+          "MaterialComposition",
+          "MC_PPT_blend",
+          "components",
+          2,
+          "evidence_refs"
+        ],
+        "before": [
+          "EV-000003"
+        ],
+        "after": [],
+        "reason": "recursive removal of dangling or nonreciprocal nested evidence_refs"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 14,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000015",
+        "before": "The films have a thickness of 20−25 μ m.",
+        "after": "The films have a thickness of 20−25 _μ_ m.",
+        "source_file": "B011_P0211_full.md",
+        "start": 18003,
+        "end": 18045,
+        "line_start": 369,
+        "line_end": 369,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 22,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000023",
+        "before": "The adhesion forces of the polymer films on various substrates were measured using an Instron Model 5500 Materials Testing System. A polymer film of 3 cm × 1 cm on substrate was peeled up at a rate of 5 mm min−1.",
+        "after": "The adhesion forces of the polymer films on various substrates were\nmeasured using an Instron Model 5500 Materials Testing System. A\npolymer film of 3 cm × 1 cm on substrate was peeled up at a rate of 5\nmm min <sup>−1</sup> .",
+        "source_file": "B011_P0211_full.md",
+        "start": 9612,
+        "end": 9837,
+        "line_start": 196,
+        "line_end": 199,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 24,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000025",
+        "before": "The EMG raw data detected from the volunteers A and B were transformed into spectrograms using a Tukey window with the shape parameter of 0.25 through Python. During the analysis, the EMG signals were cut into overlapped segments with the length of 256 × 10−4 s",
+        "after": "The EMG raw data\ndetected from the volunteers A and B were transformed into\nspectrograms using a Tukey window with the shape parameter of\n0.25 through Python. During the analysis, the EMG signals were cut\ninto overlapped segments with the length of 256 × 10 <sup>−4</sup> s",
+        "source_file": "B011_P0211_full.md",
+        "start": 10737,
+        "end": 11010,
+        "line_start": 229,
+        "line_end": 233,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 25,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000026",
+        "before": "The polymer films of 0.5 × 0.5 cm2 were used for the in vitro biocompatibility tests. NIH/3T3 mouse fibroblast cells were cultured in DMEM + 10% FBS, and they were seeded in 12-well plates at a density of 40 000 cells cm−2.",
+        "after": "The polymer films of 0.5 ×\n0.5 cm <sup>2</sup> were used for the in vitro biocompatibility tests. NIH/3T3\n\n\n\nmouse fibroblast cells were cultured in DMEM + 10% FBS, and they\nwere seeded in 12-well plates at a density of 40 000 cells cm <sup>−2</sup> .",
+        "source_file": "B011_P0211_full.md",
+        "start": 11303,
+        "end": 11554,
+        "line_start": 239,
+        "line_end": 245,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 27,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000028",
+        "before": "It is 86 S cm−1 at the PEDOT:PSS loading of 14 wt %, and it increases to 152 S cm−1 when the PEDOT:PSS loading is increased to 25 wt %.",
+        "after": "It\nis 86 S cm <sup>−1</sup> at the PEDOT:PSS loading of 14 wt %, and it\nincreases to 152 S cm <sup>−1</sup> when the PEDOT:PSS loading is\nincreased to 25 wt %.",
+        "source_file": "B011_P0211_full.md",
+        "start": 20542,
+        "end": 20701,
+        "line_start": 412,
+        "line_end": 415,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 28,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000029",
+        "before": "It is 86 S cm−1 at the PEDOT:PSS loading of 14 wt %, and it increases to 152 S cm−1 when the PEDOT:PSS loading is increased to 25 wt %.",
+        "after": "It\nis 86 S cm <sup>−1</sup> at the PEDOT:PSS loading of 14 wt %, and it\nincreases to 152 S cm <sup>−1</sup> when the PEDOT:PSS loading is\nincreased to 25 wt %.",
+        "source_file": "B011_P0211_full.md",
+        "start": 20542,
+        "end": 20701,
+        "line_start": 412,
+        "line_end": 415,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 29,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000030",
+        "before": "At the optimal loading, the blend can exhibit a conductivity of 122 S cm−1, elongation at break of 54%, and adhesive forces of 0.28 and 0.32 N cm−1 on dry and wet porcine skin, respectively.",
+        "after": "At the\noptimal loading, the blend can exhibit a conductivity of 122 S\ncm <sup>−1</sup>, elongation at break of 54%, and adhesive forces of 0.28\nand 0.32 N cm <sup>−1</sup> on dry and wet porcine skin, respectively.",
+        "source_file": "B011_P0211_full.md",
+        "start": 27418,
+        "end": 27632,
+        "line_start": 527,
+        "line_end": 530,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 32,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000033",
+        "before": "At the optimal loading, the blend can exhibit a conductivity of 122 S cm−1, elongation at break of 54%, and adhesive forces of 0.28 and 0.32 N cm−1 on dry and wet porcine skin, respectively.",
+        "after": "At the\noptimal loading, the blend can exhibit a conductivity of 122 S\ncm <sup>−1</sup>, elongation at break of 54%, and adhesive forces of 0.28\nand 0.32 N cm <sup>−1</sup> on dry and wet porcine skin, respectively.",
+        "source_file": "B011_P0211_full.md",
+        "start": 27418,
+        "end": 27632,
+        "line_start": 527,
+        "line_end": 530,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 34,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000035",
+        "before": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "after": "The values are 0.33,\n0.28, and 0.32 N cm <sup>−1</sup> on glass and dry and wet porcine skin,\nrespectively (Figure 5c).",
+        "source_file": "B011_P0211_full.md",
+        "start": 25208,
+        "end": 25327,
+        "line_start": 487,
+        "line_end": 489,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 35,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000036",
+        "before": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "after": "The values are 0.33,\n0.28, and 0.32 N cm <sup>−1</sup> on glass and dry and wet porcine skin,\nrespectively (Figure 5c).",
+        "source_file": "B011_P0211_full.md",
+        "start": 25208,
+        "end": 25327,
+        "line_start": 487,
+        "line_end": 489,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 36,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000037",
+        "before": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "after": "The values are 0.33,\n0.28, and 0.32 N cm <sup>−1</sup> on glass and dry and wet porcine skin,\nrespectively (Figure 5c).",
+        "source_file": "B011_P0211_full.md",
+        "start": 25208,
+        "end": 25327,
+        "line_start": 487,
+        "line_end": 489,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 43,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000044",
+        "before": "The impedance at 10 Hz is 256 KΩ cm2 for the former, while it increases to 410 KΩ cm2 for the latter.",
+        "after": "The impedance at 10 Hz is\n256 KΩ cm <sup>2</sup> for the former, while it increases to 410 KΩ cm <sup>2</sup> for\nthe latter.",
+        "source_file": "B011_P0211_full.md",
+        "start": 29262,
+        "end": 29387,
+        "line_start": 558,
+        "line_end": 560,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 44,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000045",
+        "before": "For instance, the contact impedance at 10 Hz is 100 KΩ cm2 on the wet skin, while it is 256 KΩ cm2 on the dry skin.",
+        "after": "For instance, the contact impedance at\n10 Hz is 100 KΩ cm <sup>2</sup> on the wet skin, while it is 256 KΩ cm <sup>2</sup> on\nthe dry skin.",
+        "source_file": "B011_P0211_full.md",
+        "start": 29898,
+        "end": 30037,
+        "line_start": 573,
+        "line_end": 575,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 45,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000046",
+        "before": "The RMS noises of the ECG signals are 11.8 and 12.6 μV for the PPT and Ag/AgCl gel electrodes, respectively (Figure 7b).",
+        "after": "The RMS noises of the\nECG signals are 11.8 and 12.6 _μ_ V for the PPT and Ag/AgCl gel\nelectrodes, respectively (Figure 7b).",
+        "source_file": "B011_P0211_full.md",
+        "start": 32274,
+        "end": 32397,
+        "line_start": 617,
+        "line_end": 619,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 46,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000047",
+        "before": "The RMS noise is 12.2 μV, almost the same as that on the dry skin.",
+        "after": "The RMS noise is 12.2 _μ_ V, almost\nthe same as that on the dry skin.",
+        "source_file": "B011_P0211_full.md",
+        "start": 32515,
+        "end": 32584,
+        "line_start": 621,
+        "line_end": 622,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 47,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000048",
+        "before": "The RMS noises are 14 and 21 μV for the PPT electrodes and Ag/AgCl gel electrodes, respectively.",
+        "after": "The RMS noises are 14 and 21 _μ_ V for the PPT electrodes and\nAg/AgCl gel electrodes, respectively.",
+        "source_file": "B011_P0211_full.md",
+        "start": 34650,
+        "end": 34749,
+        "line_start": 654,
+        "line_end": 655,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 48,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000049",
+        "before": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "after": "the volunteer’s heart rate\nincreases from 98 to 136 bpm after running at 8 km h <sup>−1</sup> for 5 min\nand then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "source_file": "B011_P0211_full.md",
+        "start": 35878,
+        "end": 36041,
+        "line_start": 676,
+        "line_end": 678,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 49,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000050",
+        "before": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "after": "the volunteer’s heart rate\nincreases from 98 to 136 bpm after running at 8 km h <sup>−1</sup> for 5 min\nand then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "source_file": "B011_P0211_full.md",
+        "start": 35878,
+        "end": 36041,
+        "line_start": 676,
+        "line_end": 678,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 50,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000051",
+        "before": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "after": "the volunteer’s heart rate\nincreases from 98 to 136 bpm after running at 8 km h <sup>−1</sup> for 5 min\nand then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "source_file": "B011_P0211_full.md",
+        "start": 35878,
+        "end": 36041,
+        "line_start": 676,
+        "line_end": 678,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 51,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000052",
+        "before": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "after": "the volunteer’s heart rate\nincreases from 98 to 136 bpm after running at 8 km h <sup>−1</sup> for 5 min\nand then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "source_file": "B011_P0211_full.md",
+        "start": 35878,
+        "end": 36041,
+        "line_start": 676,
+        "line_end": 678,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[0]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[1]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[2]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[14]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[21]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[22]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[24]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[25]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[26]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[27]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[28]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[29]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[32]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[34]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[35]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[36]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[38]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[39]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[40]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[43]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[44]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[45]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[46]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[47]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[48]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[49]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[50]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[51]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[52]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[56]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[60]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[63]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MC_PPT_blend",
+            "name": "PEDOT:PSS/PVA/TA blend (PPT film)",
+            "material_type": "blend",
+            "components": [
+              {
+                "ref": "MC_PEDOT_PSS",
+                "role": "conductive polymer",
+                "amount": 20,
+                "unit": "wt%",
+                "basis": "total weight of PEDOT:PSS, PVA, and TA",
+                "evidence_refs": [
+                  "EV-000001"
+                ]
+              },
+              {
+                "ref": "MC_PVA",
+                "role": "soft polymer / stretchability and energy dissipation",
+                "amount": 40,
+                "unit": "wt%",
+                "basis": "total weight of PEDOT:PSS, PVA, and TA",
+                "evidence_refs": [
+                  "EV-000002"
+                ]
+              },
+              {
+                "ref": "MC_TA",
+                "role": "adhesive component",
+                "amount": 40,
+                "unit": "wt%",
+                "basis": "total weight of PEDOT:PSS, PVA, and TA",
+                "evidence_refs": [
+                  "EV-000003"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "MC_PEDOT_PSS",
+            "name": "PEDOT:PSS",
+            "material_type": "polymer_complex",
+            "components": [
+              {
+                "ref": "MC_PEDOT",
+                "role": "conjugated polymer"
+              },
+              {
+                "ref": "MC_PSS",
+                "role": "polyelectrolyte counter-ion"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "MC_PEDOT",
+            "name": "poly(3,4-ethylenedioxythiophene) (PEDOT)",
+            "material_type": "homopolymer",
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "MC_PSS",
+            "name": "polystyrenesulfonate (PSS)",
+            "material_type": "homopolymer",
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "MC_PVA",
+            "name": "poly(vinyl alcohol) (PVA)",
+            "material_type": "homopolymer",
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          },
+          {
+            "id": "MC_TA",
+            "name": "tannic acid (TA)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "MC_EG",
+            "name": "ethylene glycol (EG)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "PC_PPT_film_preparation",
+            "name": "PPT film preparation by solution blending and drop casting",
+            "stage": "processing",
+            "operations": [
+              {
+                "operation": "PVA and EG (5 wt% with respect to PEDOT:PSS aqueous solution) added to PEDOT:PSS aqueous solution and stirred 1 h at room temperature",
+                "evidence_refs": [
+                  "EV-000011"
+                ]
+              },
+              {
+                "operation": "TA aqueous solution (10 wt%) added to the mixture and stirred 1 h at room temperature",
+                "evidence_refs": [
+                  "EV-000012"
+                ]
+              },
+              {
+                "operation": "drop casting on glass substrate and drying at 60 °C overnight",
+                "evidence_refs": [
+                  "EV-000013"
+                ]
+              },
+              {
+                "operation": "peeling free-standing films from substrate",
+                "evidence_refs": [
+                  "EV-000014"
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "ref": "MC_PEDOT_PSS"
+              },
+              {
+                "ref": "MC_PVA"
+              },
+              {
+                "ref": "MC_TA"
+              },
+              {
+                "ref": "MC_EG"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MC_PPT_blend"
+              }
+            ],
+            "form": "free-standing film",
+            "approximate_thickness": "20-25 μm",
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "TP_DLS",
+            "name": "Dynamic light scattering (DLS) of aqueous solutions",
+            "technique": "dynamic light scattering",
+            "instrument": "Zetasizer Nano ZS system by Malvern; HeNe laser (633 nm)",
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          },
+          {
+            "id": "TP_UVvis_NIR",
+            "name": "UV-vis-NIR absorption spectroscopy",
+            "technique": "UV-vis-NIR absorption spectroscopy",
+            "instrument": "Varian Cary 5000 UV-vis-NIR spectrometer",
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "TP_EDX",
+            "name": "Energy-dispersive X-ray spectroscopy (EDX)",
+            "technique": "energy-dispersive X-ray spectroscopy",
+            "instrument": "Zeiss Supra 40 field emission scanning electron microscope",
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          },
+          {
+            "id": "TP_AFM",
+            "name": "Atomic force microscopy (AFM) tapping mode",
+            "technique": "atomic force microscopy",
+            "instrument": "Bruker Dimension Icon AFM",
+            "parameters": {
+              "mode": "tapping mode"
+            },
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          },
+          {
+            "id": "TP_conductivity_four_point_probe",
+            "name": "Four-point probe conductivity measurement",
+            "technique": "four-point probe method",
+            "instrument": "Keithley 2400 source/meter",
+            "parameters": {
+              "number_of_samples": "at least eight samples"
+            },
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "TP_thickness_step_profiler",
+            "name": "Film thickness measurement by step profiler",
+            "technique": "step profilometry",
+            "instrument": "Alpha 500 step profiler",
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "TP_tensile_test",
+            "name": "Tensile testing of PPT films with in situ resistance",
+            "technique": "tensile testing with four-probe resistance measurement",
+            "instrument": "Instron Model 5500 Materials Testing System; 100 N load cell",
+            "parameters": {
+              "ramp_rate": "0.5 mm min-1",
+              "sample_dimension": "8 × 2 mm2 between grips",
+              "resistance_meter": "Keithley 2450 source/meter"
+            },
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "TP_adhesion_peel",
+            "name": "90° peel adhesion force testing (ASTM D2861)",
+            "technique": "90° peel testing (ASTM D2861)",
+            "instrument": "Instron Model 5500 Materials Testing System",
+            "parameters": {
+              "peel_rate": "5 mm min-1",
+              "sample_size": "3 cm × 1 cm film on substrate",
+              "number_of_samples": "10 samples",
+              "substrates": "glass and dry and wet porcine skin",
+              "wet_skin_simulation": "0.154 M NaCl solution sprayed on porcine skin"
+            },
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "TP_biopotential_detection",
+            "name": "ECG and EMG biopotential detection",
+            "technique": "biopotential recording",
+            "instrument": "Heart and Brain SpikerBox and Muscle SpikerBox Pro system by Backyard Brains",
+            "parameters": {
+              "rms_noise_samples": "five samples"
+            },
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "TP_EMG_spectrogram",
+            "name": "EMG spectrogram analysis",
+            "technique": "short-time Fourier transform (Tukey window) in Python",
+            "parameters": {
+              "window": "Tukey window, shape parameter 0.25",
+              "segment_length": "256 × 10-4 s"
+            },
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "TP_biocompatibility",
+            "name": "In vitro biocompatibility test with NIH/3T3 fibroblasts",
+            "technique": "LIVE/DEAD cytotoxicity assay with fluorescence microscopy",
+            "instrument": "fluorescent microscope (Olympus IX81)",
+            "parameters": {
+              "cell_line": "NIH/3T3 mouse fibroblast",
+              "medium": "DMEM + 10% FBS",
+              "seeding_density": "40 000 cells cm-2",
+              "incubation": "37 °C, 5% CO2, 2, 24, 48, 72 h",
+              "sample_size": "0.5 × 0.5 cm2 film",
+              "excitation": "490 nm"
+            },
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          },
+          {
+            "id": "TP_contact_impedance",
+            "name": "AC impedance spectroscopy of electrode-skin contact",
+            "technique": "AC impedance spectroscopy",
+            "parameters": {
+              "frequency_range": "1 to 10^4 Hz",
+              "electrode_separation": "5 cm",
+              "contact_area_normalization": "normalized to contact area of electrodes and skin"
+            },
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR_conductivity_PEDOT14",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_conductivity_four_point_probe",
+            "property": "electrical_conductivity",
+            "value": 86,
+            "unit": "S cm-1",
+            "value_type": "numerical",
+            "note": "PEDOT:PSS loading 14 wt%; PVA:PEDOT:PSS weight ratio kept at 2; TA loading not stated for this datum",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          },
+          {
+            "id": "PR_conductivity_PEDOT25",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_conductivity_four_point_probe",
+            "property": "electrical_conductivity",
+            "value": 152,
+            "unit": "S cm-1",
+            "value_type": "numerical",
+            "note": "PEDOT:PSS loading 25 wt%",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "PR_conductivity_optimal",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_conductivity_four_point_probe",
+            "property": "electrical_conductivity",
+            "value": 122,
+            "unit": "S cm-1",
+            "value_type": "numerical",
+            "note": "optimal loadings PEDOT:PSS 20 wt%, PVA 40 wt%, TA 40 wt%; also reported in abstract 'conductivity of 122 S cm−1'",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "PR_elongation_TA25",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "elongation_at_break",
+            "value": 63,
+            "unit": "%",
+            "value_type": "numerical",
+            "note": "TA loading 25 wt%",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "PR_elongation_TA57",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "elongation_at_break",
+            "value": 38,
+            "unit": "%",
+            "value_type": "numerical",
+            "note": "TA loading 57 wt%",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "PR_elongation_optimal",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "elongation_at_break",
+            "value": 54,
+            "unit": "%",
+            "value_type": "numerical",
+            "note": "optimal loadings PEDOT:PSS 20 wt%, PVA 40 wt%, TA 40 wt%",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          },
+          {
+            "id": "PR_youngs_modulus_optimal",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "youngs_modulus",
+            "value": 18.3,
+            "unit": "MPa",
+            "value_type": "numerical",
+            "note": "optimal loadings PEDOT:PSS 20 wt%, PVA 40 wt%, TA 40 wt%",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR_adhesion_glass_TA40",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_adhesion_peel",
+            "property": "adhesion_force",
+            "value": 0.33,
+            "unit": "N cm-1",
+            "value_type": "numerical",
+            "note": "substrate glass; TA loading 40 wt%",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR_adhesion_dryskin_TA40",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_adhesion_peel",
+            "property": "adhesion_force",
+            "value": 0.28,
+            "unit": "N cm-1",
+            "value_type": "numerical",
+            "note": "substrate dry porcine skin; TA loading 40 wt%",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          },
+          {
+            "id": "PR_adhesion_wetskin_TA40",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_adhesion_peel",
+            "property": "adhesion_force",
+            "value": 0.32,
+            "unit": "N cm-1",
+            "value_type": "numerical",
+            "note": "substrate wet porcine skin; TA loading 40 wt%",
+            "evidence_refs": [
+              "EV-000037"
+            ]
+          },
+          {
+            "id": "PR_surface_roughness_PPT",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_AFM",
+            "property": "surface_roughness",
+            "value": 2.6,
+            "unit": "nm",
+            "value_type": "numerical",
+            "note": "roughness parameter type not specified in text",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          {
+            "id": "PR_surface_roughness_neat_PEDOT_PSS",
+            "material": "MC_PEDOT_PSS",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_AFM",
+            "property": "surface_roughness",
+            "value": 2.1,
+            "unit": "nm",
+            "value_type": "numerical",
+            "note": "neat PEDOT:PSS control film; S4 is SI figure (text statement in body)",
+            "evidence_refs": [
+              "EV-000039"
+            ]
+          },
+          {
+            "id": "PR_surface_roughness_PEDOT_PSS_PVA",
+            "material": "MC_PEDOT_PSS",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_AFM",
+            "property": "surface_roughness",
+            "value": 2.3,
+            "unit": "nm",
+            "value_type": "numerical",
+            "note": "PEDOT:PSS/PVA control film",
+            "evidence_refs": [
+              "EV-000040"
+            ]
+          },
+          {
+            "id": "PR_surface_roughness_PEDOT_PSS_TA",
+            "material": "MC_PEDOT_PSS",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_AFM",
+            "property": "surface_roughness",
+            "value": 2.5,
+            "unit": "nm",
+            "value_type": "numerical",
+            "note": "PEDOT:PSS/TA control film",
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          },
+          {
+            "id": "PR_resistance_ratio_strain51",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "normalized_resistance_R_R0",
+            "value": 1.36,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "note": "tensile strain 51%; R/R0",
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          },
+          {
+            "id": "PR_resistance_ratio_strain30",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_tensile_test",
+            "property": "normalized_resistance_R_R0",
+            "value": 1.15,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "note": "tensile strain 30% (maximum human skin deformation); R/R0",
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          },
+          {
+            "id": "PR_contact_impedance_dryskin_10Hz",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_contact_impedance",
+            "property": "contact_impedance",
+            "value": 256,
+            "unit": "kOhm cm2",
+            "value_type": "numerical",
+            "note": "dry skin; 10 Hz; former = PPT electrode",
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "id": "PR_contact_impedance_wetskin_10Hz",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_contact_impedance",
+            "property": "contact_impedance",
+            "value": 100,
+            "unit": "kOhm cm2",
+            "value_type": "numerical",
+            "note": "wet skin (0.15 M NaCl spray); 10 Hz",
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          },
+          {
+            "id": "PR_RMS_noise_ECG_PPT_dry_rest",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "ECG_RMS_noise",
+            "value": 11.8,
+            "unit": "microV",
+            "value_type": "numerical",
+            "note": "volunteer sitting at rest, dry skin",
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          },
+          {
+            "id": "PR_RMS_noise_ECG_PPT_wet_rest",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "ECG_RMS_noise",
+            "value": 12.2,
+            "unit": "microV",
+            "value_type": "numerical",
+            "note": "wet skin (0.15 M NaCl)",
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "id": "PR_RMS_noise_ECG_PPT_walking",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "ECG_RMS_noise",
+            "value": 14,
+            "unit": "microV",
+            "value_type": "numerical",
+            "note": "during walking",
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          },
+          {
+            "id": "PR_heart_rate_rest_baseline",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "heart_rate",
+            "value": 98,
+            "unit": "bpm",
+            "value_type": "numerical",
+            "note": "volunteer A, baseline before exercise",
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          },
+          {
+            "id": "PR_heart_rate_after_running",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "heart_rate",
+            "value": 136,
+            "unit": "bpm",
+            "value_type": "numerical",
+            "note": "after running at 8 km/h for 5 min",
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "id": "PR_heart_rate_at6min",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "heart_rate",
+            "value": 116,
+            "unit": "bpm",
+            "value_type": "numerical",
+            "note": "at 6 min (after walking 1 min)",
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          },
+          {
+            "id": "PR_heart_rate_at8min",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "heart_rate",
+            "value": 100,
+            "unit": "bpm",
+            "value_type": "numerical",
+            "note": "at 8 min (after standing 2 min)",
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          },
+          {
+            "id": "PR_EMG_baseline_noise_PPT",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "EMG_baseline_peak_to_peak_noise",
+            "value": 0.02,
+            "unit": "mV",
+            "value_type": "numerical",
+            "note": "skin vibration induced by vibrator",
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          },
+          {
+            "id": "PR_EMG_amplitude_dry_25kg",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "EMG_signal_amplitude",
+            "value": 0.8,
+            "unit": "mV",
+            "value_type": "numerical",
+            "note": "dry skin, gripping force 25 kg",
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          },
+          {
+            "id": "PR_EMG_amplitude_A_stageI",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "EMG_peak_to_peak_amplitude",
+            "value": 1.5,
+            "unit": "mV",
+            "value_type": "numerical",
+            "note": "volunteer A, arm-wrestling stage I",
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          },
+          {
+            "id": "PR_EMG_amplitude_B_stageI",
+            "material": "MC_PPT_blend",
+            "process": "PC_PPT_film_preparation",
+            "protocol": "TP_biopotential_detection",
+            "property": "EMG_peak_to_peak_amplitude",
+            "value": 1.4,
+            "unit": "mV",
+            "value_type": "numerical",
+            "note": "volunteer B, arm-wrestling stage I",
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          }
+        ],
+        "MechanismEvidence": [
+          {
+            "id": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+            "driver": "hydrogen bonding of TA hydroxyl groups with PSS combined with hydrophobic interaction of TA benzene rings with hydrophobic PEDOT chains",
+            "response_property": "component interaction/miscibility in the blend and gel particle hydrophobicity/size",
+            "direction": "non_monotonic",
+            "direction_detail": "TA association with PSS and PEDOT makes gel particles more hydrophobic and smaller",
+            "material_family": "PEDOT:PSS/PVA/TA aqueous blend and films",
+            "scope_features": "proposed as the interaction that also blocks hydrogen-bond formation between PVA and TA",
+            "mechanism_category": "author hypothesis (presumably stated)",
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          },
+          {
+            "id": "ME_TA_reduces_gel_particle_size",
+            "driver": "presence of TA within PEDOT:PSS gel particles rendering them more hydrophobic",
+            "response_property": "gel particle size in aqueous solution",
+            "direction": "decrease",
+            "direction_detail": "addition of TA remarkably decreases the size of the large gel particles",
+            "material_family": "PEDOT:PSS and PEDOT:PSS/PVA aqueous solutions",
+            "scope_features": "DLS observation of solutions; based on TA hydrogen bonding to PSS and hydrophobic interaction with PEDOT",
+            "mechanism_category": "empirical observation with author interpretation",
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          },
+          {
+            "id": "ME_PVA_causes_TA_aggregation",
+            "driver": "hydrophilic PVA causing aggregation of TA molecules",
+            "response_property": "TA aggregation (UV absorption behavior of TA bands)",
+            "direction": "increase",
+            "direction_detail": "presumed aggregation of TA molecules",
+            "material_family": "PEDOT:PSS/TA/PVA aqueous solutions",
+            "scope_features": "presumed interpretation of UV absorption changes",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          },
+          {
+            "id": "ME_EG_secondary_doping",
+            "driver": "ethylene glycol inducing secondary doping of PEDOT:PSS",
+            "response_property": "electrical conductivity",
+            "direction": "increase",
+            "direction_detail": "EG added to improve conductivity",
+            "material_family": "PEDOT:PSS blends",
+            "scope_features": "EG loading 5 wt% with respect to PEDOT:PSS aqueous solution before mixing",
+            "mechanism_category": "literature-supported mechanism cited by authors",
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          },
+          {
+            "id": "ME_PVA_increases_elongation",
+            "driver": "PVA as a soft polymer",
+            "response_property": "elongation_at_break",
+            "direction": "increase",
+            "direction_detail": "PVA used to increase elongation at break; optimal PEDOT:PSS:PVA ratio 1:2",
+            "material_family": "PEDOT:PSS/PVA blends",
+            "scope_features": "optimal ratio 1:2 in terms of elongation at break",
+            "mechanism_category": "literature-supported mechanism cited by authors",
+            "evidence_refs": [
+              "EV-000061"
+            ]
+          },
+          {
+            "id": "ME_TA_decreases_elongation",
+            "driver": "TA small molecule lacking coil conformation, diluting the coil-structured polymers",
+            "response_property": "elongation_at_break",
+            "direction": "decrease",
+            "direction_detail": "elongation at break decreases with increasing TA loading",
+            "material_family": "PEDOT:PSS/PVA/TA films",
+            "scope_features": "attributed to mechanical stretchability being related to the coil structure of the polymers while TA as a small molecule does not have coil conformation",
+            "mechanism_category": "author interpretation",
+            "evidence_refs": [
+              "EV-000062"
+            ]
+          },
+          {
+            "id": "ME_PEDOT_loading_increases_conductivity",
+            "driver": "increasing PEDOT:PSS loading (conductive component content)",
+            "response_property": "electrical conductivity",
+            "direction": "increase",
+            "direction_detail": "conductivity almost linearly increases with PEDOT:PSS loading; correspondingly decreases with increasing TA loading because that lowers PEDOT:PSS fraction",
+            "material_family": "PEDOT:PSS/PVA/TA films",
+            "scope_features": "observed over PEDOT:PSS loading range studied",
+            "mechanism_category": "empirical observation",
+            "evidence_refs": [
+              "EV-000063"
+            ]
+          },
+          {
+            "id": "ME_TA_PVA_joint_adhesion",
+            "driver": "TA hydroxyl groups and hydrophobic benzene rings bonding to dry and wet skin combined with PVA dissipating energy",
+            "response_property": "adhesion_force",
+            "direction": "increase",
+            "direction_detail": "adhesion property induced by both PVA and TA; largest adhesion at TA loading 40 wt%, decreasing when TA exceeds PVA loading",
+            "material_family": "PEDOT:PSS/PVA/TA films on glass, dry and wet porcine skin",
+            "scope_features": "presumed mechanism; neat PEDOT:PSS and PEDOT:PSS/PVA not adhesive and PEDOT:PSS/TA weak adhesion; above 57 wt% TA films too soft and show cohesive failure",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000064"
+            ]
+          },
+          {
+            "id": "ME_conformability_and_conductivity_lower_contact_impedance",
+            "driver": "higher conductivity and better conformability of PPT electrode relative to Ag/AgCl gel electrode",
+            "response_property": "contact_impedance",
+            "direction": "decrease",
+            "direction_detail": "attributed to lower contact impedance of PPT on dry skin",
+            "material_family": "PPT dry electrodes vs Ag/AgCl gel electrodes",
+            "scope_features": "proposed explanation (probably) of impedance difference",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000065"
+            ]
+          },
+          {
+            "id": "ME_water_wetting_improves_contact",
+            "driver": "water wetting the skin surface improving contact between electrode and rough skin",
+            "response_property": "contact_impedance",
+            "direction": "decrease",
+            "direction_detail": "lower impedance on wet skin than dry skin at frequencies below 400 Hz",
+            "material_family": "PPT electrodes on wet (0.15 M NaCl) vs dry skin",
+            "scope_features": "no corresponding difference for Ag/AgCl gel electrodes",
+            "mechanism_category": "author interpretation",
+            "evidence_refs": [
+              "EV-000066"
+            ]
+          },
+          {
+            "id": "ME_adhesive_follows_deformation_stable_impedance",
+            "driver": "adhesive PPT electrodes always following skin deformation",
+            "response_property": "contact_impedance stability under skin deformation",
+            "direction": "stable",
+            "direction_detail": "impedance remains stable after skin deformation whereas Ag/AgCl gel loses contact",
+            "material_family": "PPT vs Ag/AgCl gel electrodes on deformed skin",
+            "scope_features": "skin deformed by gripping force of 25 kg",
+            "mechanism_category": "author interpretation",
+            "evidence_refs": [
+              "EV-000067"
+            ]
+          },
+          {
+            "id": "ME_conformal_contact_and_sweat_resistance_high_fidelity_ECG",
+            "driver": "conformal contact to skin and high resistance to sweat",
+            "response_property": "ECG signal fidelity (noise level)",
+            "direction": "improve",
+            "direction_detail": "high fidelity attributed to conformal contact and high sweat resistance; sweat insensitivity attributed to high resistance to sweat; ECG noise during exercise attributed to body motion rather than perspiration",
+            "material_family": "PPT dry electrodes for epidermal ECG",
+            "scope_features": "volunteer continuously sweats after exercise yet signals remain high quality; Ag/AgCl gel degrades",
+            "mechanism_category": "author interpretation",
+            "evidence_refs": [
+              "EV-000068"
+            ]
+          },
+          {
+            "id": "ME_lower_contact_impedance_higher_EMG_amplitude",
+            "driver": "lower contact impedance of PPT electrodes on deformed skin relative to Ag/AgCl gel electrodes",
+            "response_property": "EMG signal amplitude",
+            "direction": "increase",
+            "direction_detail": "higher EMG amplitude for PPT than Ag/AgCl ascribed to lower contact impedance",
+            "material_family": "PPT vs Ag/AgCl gel electrodes, forearm EMG",
+            "scope_features": "gripping force 25 kg, dry skin",
+            "mechanism_category": "author interpretation",
+            "evidence_refs": [
+              "EV-000069"
+            ]
+          },
+          {
+            "id": "ME_muscle_fatigue_spectral_frequency_decrease",
+            "driver": "muscle fatigue",
+            "response_property": "characteristic EMG spectral frequencies",
+            "direction": "decrease",
+            "direction_detail": "decrease in characteristic spectral frequencies as significant EMG feature of muscle fatigue; faster decay of 0-500 Hz range suggests higher fatigue",
+            "material_family": "surface EMG of human volunteers (PPT electrodes)",
+            "scope_features": "spectrogram interpretation for volunteers A and B during arm wrestling",
+            "mechanism_category": "literature-supported mechanism referenced by authors",
+            "evidence_refs": [
+              "EV-000070"
+            ]
+          }
+        ]
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MC_PPT_blend",
+        "target_field_path": "MaterialComposition.components[0]",
+        "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "MC_PPT_blend",
+        "target_field_path": "MaterialComposition.components[1]",
+        "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "MC_PPT_blend",
+        "target_field_path": "MaterialComposition.components[2]",
+        "source_excerpt": "the optimal loadings of PEDOT:PSS, PVA, and TA loadings in the PPT blends are 20%, 40%, and 40%, respectively",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "MC_PPT_blend",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "They are the blends of PEDOT:PSS, poly(vinyl alcohol) (PVA), and tannic acid (TA) prepared by drop casting the aqueous solution of the components.",
+        "source_loc": "Section 1 (Introduction)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "MC_PEDOT_PSS",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "PEDOT:PSS aqueous solution (Clevios PH 1000 Lot 2015P0052) was purchased from Heraeus Co. The concentration of PEDOT:PSS was 1.3 wt % in the solution, and the weight ratio of PSS to PEDOT is about 2.5.",
+        "source_loc": "Section 2.1 (Materials)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "MC_PEDOT",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "fully organic dry electrode made of blends of poly(3,4ethylenedioxythiophene):polystyrenesulfonate (PEDOT:PSS)",
+        "source_loc": "Section 1 (Introduction)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "MC_PSS",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "fully organic dry electrode made of blends of poly(3,4ethylenedioxythiophene):polystyrenesulfonate (PEDOT:PSS)",
+        "source_loc": "Section 1 (Introduction)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "MC_PVA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Poly(vinyl alcohol) (PVA, average molecular weight of 9−10 kDa, 80% hydrolyzed), tannic acid (TA), and ethylene glycol (EG) were supplied by Sigma-Aldrich.",
+        "source_loc": "Section 2.1 (Materials)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "MC_TA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Poly(vinyl alcohol) (PVA, average molecular weight of 9−10 kDa, 80% hydrolyzed), tannic acid (TA), and ethylene glycol (EG) were supplied by Sigma-Aldrich.",
+        "source_loc": "Section 2.1 (Materials)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "MC_EG",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "an aqueous solution of 10 wt % PVA was dropped into the PEDOT:PSS aqueous solution added with 5 wt % EG",
+        "source_loc": "Section 2.2 (Preparation of the Polymer Films)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "PC_PPT_film_preparation",
+        "target_field_path": "ProcessCondition.operations[0]",
+        "source_excerpt": "An aqueous solution of 10 wt % PVA was dropped into the PEDOT:PSS aqueous solution added with 5 wt % EG, and the mixture was vigorously stirred for 1 h at room temperature.",
+        "source_loc": "Section 2.2",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "PC_PPT_film_preparation",
+        "target_field_path": "ProcessCondition.operations[1]",
+        "source_excerpt": "Then, an aqueous solution of 10 wt % TA was added into the solution according to the different TA loading, and the mixture was vigorously stirred for 1 h at room temperature.",
+        "source_loc": "Section 2.2",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "PC_PPT_film_preparation",
+        "target_field_path": "ProcessCondition.operations[2]",
+        "source_excerpt": "A PPT film was prepared by drop casting the solution of PEDOT:PSS, EG, PVA, and TA on a glass substrate and then drying at 60 °C overnight.",
+        "source_loc": "Section 2.2",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "PC_PPT_film_preparation",
+        "target_field_path": "ProcessCondition.operations[3]",
+        "source_excerpt": "Free-standing polymer films were obtained by peeling off from the substrate.",
+        "source_loc": "Section 2.2",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "PC_PPT_film_preparation",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "The films have a thickness of 20−25 μ m.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "TP_DLS",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The dynamic light scattering (DLS) measurements were carried out using a Zetasizer Nano ZS system by Malvern with a HeNe laser (633 nm) as the light source.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "TP_UVvis_NIR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The UV−vis−NIR absorption spectra were recorded with a Varian Cary 5000 UV−vis−NIR spectrometer.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "TP_EDX",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The energy-dispersive X-ray spectroscopy (EDX) images were obtained with a Zeiss Supra 40 field emission scanning electron microscope.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "TP_AFM",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The atomic force microscopy (AFM) images were collected using a Bruker Dimension Icon AFM with the tapping mode.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "TP_conductivity_four_point_probe",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The conductivities of the PPT films were measured by the four-point probe method using a Keithley 2400 source/meter, and the experimental errors were obtained by analyzing at least eight samples under the same experimental conditions.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "TP_thickness_step_profiler",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The thicknesses of the polymer films were determined with an Alpha 500 step profiler.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "TP_tensile_test",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The tensile tests were conducted using an Instron Model 5500 Materials Testing System with the load cell of 100 N at a ramp rate of 0.5 mm min−1. The polymer samples had a dimension of 8 × 2 mm2 between the two grips. The resistance variations of the polymer films during the tensile tests were recorded by the four-probe method with a Keithley 2450 sour/meter.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "TP_adhesion_peel",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The adhesion forces of the polymer films on various substrates were measured using an Instron Model 5500 Materials Testing System. A polymer film of 3 cm × 1 cm on substrate was peeled up at a rate of 5 mm min−1.",
+        "source_loc": "Section 2.3",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "TP_biopotential_detection",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The ECG and EMG signals were collected with a Heart and Brain SpikerBox and a Muscle SpikerBox Pro system by Backyard Brains.",
+        "source_loc": "Section 2.4",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "TP_EMG_spectrogram",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The EMG raw data detected from the volunteers A and B were transformed into spectrograms using a Tukey window with the shape parameter of 0.25 through Python. During the analysis, the EMG signals were cut into overlapped segments with the length of 256 × 10−4 s",
+        "source_loc": "Section 2.5",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "TP_biocompatibility",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The polymer films of 0.5 × 0.5 cm2 were used for the in vitro biocompatibility tests. NIH/3T3 mouse fibroblast cells were cultured in DMEM + 10% FBS, and they were seeded in 12-well plates at a density of 40 000 cells cm−2.",
+        "source_loc": "Section 2.6",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "TP_contact_impedance",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "the impedance of the PPT electrodes on the dry skin is always lower than that with the control Ag/AgCl gel electrodes in the whole frequency range from 1 to 10^4 Hz",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "PR_conductivity_PEDOT14",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "86",
+        "source_unit_literal": "S cm-1",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "It is 86 S cm−1 at the PEDOT:PSS loading of 14 wt %, and it increases to 152 S cm−1 when the PEDOT:PSS loading is increased to 25 wt %.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "PR_conductivity_PEDOT25",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "152",
+        "source_unit_literal": "S cm-1",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "It is 86 S cm−1 at the PEDOT:PSS loading of 14 wt %, and it increases to 152 S cm−1 when the PEDOT:PSS loading is increased to 25 wt %.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "PR_conductivity_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "122",
+        "source_unit_literal": "S cm−1",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "At the optimal loading, the blend can exhibit a conductivity of 122 S cm−1, elongation at break of 54%, and adhesive forces of 0.28 and 0.32 N cm−1 on dry and wet porcine skin, respectively.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "PR_elongation_TA25",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "63",
+        "source_unit_literal": "%",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "It is 63% at the TA loading of 25 wt % and decreases to 38% at the TA loading of 57 wt %.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "PR_elongation_TA57",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "38",
+        "source_unit_literal": "%",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "It is 63% at the TA loading of 25 wt % and decreases to 38% at the TA loading of 57 wt %.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "PR_elongation_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "54",
+        "source_unit_literal": "%",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "At the optimal loading, the blend can exhibit a conductivity of 122 S cm−1, elongation at break of 54%, and adhesive forces of 0.28 and 0.32 N cm−1 on dry and wet porcine skin, respectively.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR_youngs_modulus_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "18.3",
+        "source_unit_literal": "MPa",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "The Young’s modulus is 18.3 MPa, similar to that of adhesive medical tape.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR_adhesion_glass_TA40",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.33",
+        "source_unit_literal": "N cm−1",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR_adhesion_dryskin_TA40",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.28",
+        "source_unit_literal": "N cm−1",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000037",
+        "target_ref": "PR_adhesion_wetskin_TA40",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.32",
+        "source_unit_literal": "N cm−1",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_excerpt": "The values are 0.33, 0.28, and 0.32 N cm−1 on glass and dry and wet porcine skin, respectively (Figure 5c).",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000038",
+        "target_ref": "PR_surface_roughness_PPT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.6",
+        "source_unit_literal": "nm",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_excerpt": "the surface of the PPT film is quite smooth and has a roughness of only 2.6 nm",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000039",
+        "target_ref": "PR_surface_roughness_neat_PEDOT_PSS",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.1",
+        "source_unit_literal": "nm",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000040",
+        "target_ref": "PR_surface_roughness_PEDOT_PSS_PVA",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.3",
+        "source_unit_literal": "nm",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000041",
+        "target_ref": "PR_surface_roughness_PEDOT_PSS_TA",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.5",
+        "source_unit_literal": "nm",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_excerpt": "The presence of PVA or TA only slightly increases the roughness of the neat PEDOT:PSS from 2.1 to 2.3 and 2.5 nm.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000042",
+        "target_ref": "PR_resistance_ratio_strain51",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.36",
+        "source_unit_literal": "times",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "The ratio of the resistance at a strain to that of the original resistance before the tensile testing increases to 1.36 times at the tensile strain of 51%, and it is only 1.15 at the tensile strain of 30%",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000043",
+        "target_ref": "PR_resistance_ratio_strain30",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.15",
+        "source_unit_literal": null,
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_excerpt": "The ratio of the resistance at a strain to that of the original resistance before the tensile testing increases to 1.36 times at the tensile strain of 51%, and it is only 1.15 at the tensile strain of 30%",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000044",
+        "target_ref": "PR_contact_impedance_dryskin_10Hz",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "256",
+        "source_unit_literal": "KΩ cm2",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The impedance at 10 Hz is 256 KΩ cm2 for the former, while it increases to 410 KΩ cm2 for the latter.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000045",
+        "target_ref": "PR_contact_impedance_wetskin_10Hz",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "100",
+        "source_unit_literal": "KΩ cm2",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "For instance, the contact impedance at 10 Hz is 100 KΩ cm2 on the wet skin, while it is 256 KΩ cm2 on the dry skin.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000046",
+        "target_ref": "PR_RMS_noise_ECG_PPT_dry_rest",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "11.8",
+        "source_unit_literal": "μV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The RMS noises of the ECG signals are 11.8 and 12.6 μV for the PPT and Ag/AgCl gel electrodes, respectively (Figure 7b).",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000047",
+        "target_ref": "PR_RMS_noise_ECG_PPT_wet_rest",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "12.2",
+        "source_unit_literal": "μV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The RMS noise is 12.2 μV, almost the same as that on the dry skin.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000048",
+        "target_ref": "PR_RMS_noise_ECG_PPT_walking",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "14",
+        "source_unit_literal": "μV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The RMS noises are 14 and 21 μV for the PPT electrodes and Ag/AgCl gel electrodes, respectively.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000049",
+        "target_ref": "PR_heart_rate_rest_baseline",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "98",
+        "source_unit_literal": "bpm",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000050",
+        "target_ref": "PR_heart_rate_after_running",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "136",
+        "source_unit_literal": "bpm",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000051",
+        "target_ref": "PR_heart_rate_at6min",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "116",
+        "source_unit_literal": "bpm",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000052",
+        "target_ref": "PR_heart_rate_at8min",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "100",
+        "source_unit_literal": "bpm",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "the volunteer’s heart rate increases from 98 to 136 bpm after running at 8 km h−1 for 5 min and then decreases to 116 bpm at 6 min and 100 bpm at 8 min",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000053",
+        "target_ref": "PR_EMG_baseline_noise_PPT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.02",
+        "source_unit_literal": "mV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "the peak-to-peak noise on the baseline detected by the PPT electrodes is 0.02 mV, much lower than that (0.06 mV) by the Ag/AgCl gel electrodes.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000054",
+        "target_ref": "PR_EMG_amplitude_dry_25kg",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.8",
+        "source_unit_literal": "mV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "At a gripping force of 25 kg, the amplitude of the EMG signals collected by the PPT electrodes on the dry skin is close to 0.8 mV.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000055",
+        "target_ref": "PR_EMG_amplitude_A_stageI",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.5",
+        "source_unit_literal": "mV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The highest EMG peak-to-peak intensity in the whole match appears at this stage for both volunteers, which is 1.5 mV for volunteer A and 1.4 mV for volunteer B.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000056",
+        "target_ref": "PR_EMG_amplitude_B_stageI",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.4",
+        "source_unit_literal": "mV",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_excerpt": "The highest EMG peak-to-peak intensity in the whole match appears at this stage for both volunteers, which is 1.5 mV for volunteer A and 1.4 mV for volunteer B.",
+        "provenance": "extracted",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000057",
+        "target_ref": "ME_TA_PSS_Hbond_hydrophobic_PEDOT",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Presumably, the hydroxyl groups of TA can form hydrogen bonds with PSS, while the hydrophobic benzene groups of TA can be close to the hydrophobic PEDOT chains. This can block the hydrogen bond formation between PVA and TA.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000058",
+        "target_ref": "ME_TA_reduces_gel_particle_size",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "the addition of TA into the aqueous solution of PEDOT:PSS or PEDOT:PSS/PVA can remarkably decrease the size of the large gel particles. Because TA can form a hydrogen bond to PSS while having a hydrophobic interaction with PEDOT, TA can be present in the gel particles and cause the particles to be more hydrophobic and thus smaller.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000059",
+        "target_ref": "ME_PVA_causes_TA_aggregation",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Presumably, the hydrophilic PVA can cause the aggregation of the TA molecules.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000060",
+        "target_ref": "ME_EG_secondary_doping",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "EG was added to improve the conductivity because it can induce the secondary doping of PEDOT:PSS, and the EG loading was 5 wt % with respect to the PEDOT:PSS aqueous solution before mixing.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000061",
+        "target_ref": "ME_PVA_increases_elongation",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "PVA as a soft polymer is used to increase the elongation at break. As reported in the literature, the optimal ratio of PEDOT:PSS to PVA is 1:2 in terms of the elongation at break of the PEDOT:PSS/PVA blends.",
+        "source_loc": "Section 3.1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000062",
+        "target_ref": "ME_TA_decreases_elongation",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This is understandable because the mechanical stretchability is related the coil structure of the polymers while TA as a small molecule does not have coil conformation.",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000063",
+        "target_ref": "ME_PEDOT_loading_increases_conductivity",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The conductivity of the PPT films almost linearly increases with the PEDOT:PSS loading.",
+        "source_loc": "Section 3.2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000064",
+        "target_ref": "ME_TA_PVA_joint_adhesion",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Because neat PEDOT:PSS and PEDOT:PSS/PVA are not adhesive and PEDOT:PSS/TA has very weak adhesion force, the adhesion property of PPT films should be induced by both PVA and TA. Presumably, TA can strongly bond to the dry and wet skin due to the hydroxyl group and the hydrophobic benzene ring, while PVA as a soft polymer can help dissipate energy.",
+        "source_loc": "Section 3.3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000065",
+        "target_ref": "ME_conformability_and_conductivity_lower_contact_impedance",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This difference is probably due to the higher conductivity and the better conformability of the former than the latter.",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000066",
+        "target_ref": "ME_water_wetting_improves_contact",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This can be understandable because water can wet the skin surface and thus improve the contact between the PPT electrodes and the rough skin surface.",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000067",
+        "target_ref": "ME_adhesive_follows_deformation_stable_impedance",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Because the adhesive PPT electrodes always follow the skin deformation, the impedance of the PPT electrodes remains stable after the skin deformation. In contrast, the skin deformation notably increases the contact impedance of the Ag/AgCl gel electrodes to the skin. After the skin deformation, part of the Ag/AgCl gel electrodes loses contact with the skin, thereby increasing the contact impedance.",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000068",
+        "target_ref": "ME_conformal_contact_and_sweat_resistance_high_fidelity_ECG",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The high fidelity of ECG signal measured by the PPT electrodes can be attributed to their conformal contact to skin and high resistance to sweat. The high-quality ECG signals before and after the exercise indicate that the ECG noise during the exercise is caused by the body motion instead of the perspiration because the volunteer continuously sweats after the exercise. The insensitivity of the ECG signals to the perspiration can be attributed to the high resistance of the PPT electrodes to sweat.",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000069",
+        "target_ref": "ME_lower_contact_impedance_higher_EMG_amplitude",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This intensity is higher than that (0.68 mV) by the Ag/AgCl gel electrodes. This can be ascribed to the lower contact-impedance of the PPT electrodes than the Ag/AgCl gel electrodes on the deformed skin (Figure 6d).",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      },
+      {
+        "evidence_id": "EV-000070",
+        "target_ref": "ME_muscle_fatigue_spectral_frequency_decrease",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "A significant EMG feature for the muscle fatigue is a decrease in its characteristic spectral frequencies.",
+        "source_loc": "Section 3.4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0211_full.md"
+      }
+    ],
+    "wikilink_repairs": [],
+    "spectral_migrations": []
+  },
+  "scientifically_verified": false
+}

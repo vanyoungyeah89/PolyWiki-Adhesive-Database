@@ -1,0 +1,4297 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "internal_source_conflict",
+        "description": "Abstract/Results state '3× longer average active adhesion times' (approximately threefold in mean TTF) and the Conclusions state 'up to threefold increase in hang time under static load', but the Results main-text body states the mean TTF maximum was 'over twofold that of the polymer-only control PSA at 45 ppm PGNPs' while the median TTF showed 'nearly threefold'. The two claims (mean 'over twofold' vs median/abstract 'threefold') are preserved separately; both are retained as their respective source-literal textual statements.",
+        "related_records": [
+          "PR_B011_P0035_STATIC_TTF_MEAN_INCREASE",
+          "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+          "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE"
+        ],
+        "source_loc": "Results vs Conclusions"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "table_vs_material_name_inconsistency",
+        "description": "Table 1 row is labeled '222 nm SiO2-g-207 kDa P(nBA-co-AA)' but the reported Mn value in the table is 107,360 g/mol, which does not correspond to a 207 kDa designation. The literal table value (107,360 g/mol) is recorded and the sample label is preserved; the discrepancy between the label '207 kDa' and the numeric Mn is flagged, not resolved.",
+        "source_loc": "Table 1, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "process_link_uncertainty",
+        "description": "Shear strengths in Figures 2-7 and the corresponding percentage differences in Results (binary mixture control, loading sweeps, graft Mn, core size) are reported in the SI Tables S3-S9, which were not supplied as text. Percentage differences stated in body text are recorded, but the numeric peak shear stress values themselves are not available in the supplied text and were not extracted.",
+        "source_loc": "Results and Figures 2-7"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "protocol_not_available_for_fracture_energy",
+        "description": "Fracture energy data are cited to Figure S1 and Table S4 (SI, not supplied as text); no numeric fracture energy values were extractable from the supplied text.",
+        "source_loc": "Results"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+          "material_type": "copolymer",
+          "name": "P(nBA-co-AA) graft copolymer (brush corona)",
+          "components": [
+            {
+              "ref": "MON_nBA",
+              "role": "comonomer"
+            },
+            {
+              "ref": "MON_AA",
+              "role": "comonomer"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MAT_SiO2_CORE",
+          "material_type": "inorganic",
+          "name": "silica (SiO2) nanoparticle core, Stöber process",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MAT_BHE",
+          "material_type": "small_molecule",
+          "name": "(2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE) surface-tetherable ATRP initiator",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_B011_P0035_BHE_SYNTHESIS",
+          "stage": "synthesis",
+          "name": "BHE ATRP initiator synthesis via esterification then hydrosilylation",
+          "operations": [
+            "esterification of 2-bromoisobutyryl bromide with 5-hexen-1-ol to 1-(2-bromo-2-methyl)propionyloxy-5-hexene",
+            "hydrosilylation with triethoxysilane to BHE"
+          ],
+          "inputs": [
+            {
+              "ref": "R_2BIBB",
+              "role": "reactant"
+            },
+            {
+              "ref": "R_5HEXENOL",
+              "role": "reactant"
+            },
+            {
+              "ref": "R_TEOS",
+              "role": "reactant"
+            }
+          ],
+          "products": [
+            {
+              "ref": "MAT_BHE",
+              "role": "product"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_B011_P0035_SI_ATRP",
+          "stage": "synthesis",
+          "name": "surface-initiated ATRP grafting of nBA/tBA from silica nanoparticles",
+          "operations": [
+            "combine BHE-functionalized SiO2 stock, CuBr2, Me6TREN, nBA, tBA, anisole in Schlenk flask",
+            "degas by four freeze-pump-thaw cycles with N2 backfill",
+            "inject tin(II) ethylhexanoate stock to activate (1:3 Cu/Sn)",
+            "immerse in 80 °C oil bath",
+            "terminate by opening to air and adding oxygenated THF",
+            "purify by three centrifugation/redispersion cycles in THF, precipitate in MeOH, dry under vacuum"
+          ],
+          "inputs": [
+            {
+              "ref": "MAT_SiO2_CORE",
+              "role": "grafting substrate"
+            },
+            {
+              "ref": "MON_nBA",
+              "role": "comonomer"
+            },
+            {
+              "ref": "MON_tBA",
+              "role": "comonomer"
+            },
+            {
+              "ref": "R_CuBr2",
+              "role": "catalyst"
+            },
+            {
+              "ref": "R_Me6TREN",
+              "role": "ligand"
+            },
+            {
+              "ref": "R_Sn_EH",
+              "role": "reducing agent (activator)"
+            },
+            {
+              "ref": "R_ANISOLE",
+              "role": "solvent"
+            }
+          ],
+          "products": [
+            {
+              "ref": "MC_B011_P0035_PGNP_52nm_93k",
+              "role": "P(nBA-co-tBA)-grafted nanoparticle precursor"
+            }
+          ],
+          "parameters": {
+            "temperature": "80 °C"
+          },
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+          "stage": "synthesis",
+          "name": "ARGET-ATRP of free P(nBA-co-tBA) followed by TFA deprotection",
+          "operations": [
+            "ARGET-ATRP with EBiB/Cu(II)/Me6TREN/Sn(II)/nBA/tBA = 1:0.35:1.75:1.05:2292:121 in anisole",
+            "precipitate into cold MeOH 2x and remove residual monomer under high vacuum at 160 °C",
+            "deprotect tBA to AA in dichloromethane with 160 equiv TFA at RT for 24 h",
+            "remove solvent and acid under reduced pressure"
+          ],
+          "inputs": [
+            {
+              "ref": "MON_nBA",
+              "role": "comonomer"
+            },
+            {
+              "ref": "MON_tBA",
+              "role": "comonomer"
+            },
+            {
+              "ref": "R_EBIB",
+              "role": "initiator"
+            },
+            {
+              "ref": "R_CuBr2",
+              "role": "catalyst"
+            },
+            {
+              "ref": "R_TFA",
+              "role": "deprotecting acid"
+            }
+          ],
+          "products": [
+            {
+              "ref": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+              "role": "free ungrafted copolymer"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_B011_P0035_PSA_FILM_CASTING",
+          "stage": "processing",
+          "name": "PSA film casting, solvent drying and thermal crosslinking",
+          "operations": [
+            "dissolve elastomer in toluene at 45 °C overnight",
+            "add Al(acac)3 (0.0-0.2 wt % relative to dry elastomer) and stir 2 h",
+            "cast onto release liner with 300 μm doctor blade",
+            "dry in 90 °C oven for 90 min",
+            "crosslink at 120 °C for 20 min then cool to RT",
+            "apply etched PET backing"
+          ],
+          "inputs": [
+            {
+              "ref": "MC_B011_P0035_PSA_ELASTOMER",
+              "role": "matrix"
+            },
+            {
+              "ref": "MAT_Al_acac3",
+              "role": "crosslinker",
+              "amount": 0.2,
+              "unit": "wt%",
+              "basis": "relative to dry elastomer"
+            },
+            {
+              "ref": "R_TOLUENE",
+              "role": "solvent"
+            }
+          ],
+          "products": [
+            {
+              "ref": "PC_B011_P0035_PSA_TAPE_REF",
+              "role": "PSA tape reference sample"
+            }
+          ],
+          "parameters": {
+            "film_thickness": "300 μm (wet)",
+            "drying_temperature": "90 °C",
+            "drying_time": "90 min",
+            "crosslinking_temperature": "120 °C",
+            "crosslinking_time": "20 min",
+            "coating_weight": "∼50 g m⁻²"
+          },
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "stage": "processing",
+          "name": "binary control film with bare 52 nm SiO2 and ungrafted 110 kDa P(nBa-co-AA)",
+          "operations": [
+            "mix 52 nm bare SiO2 and ungrafted 110 kDa P(nBa-co-AA) at amounts commensurate to organic/inorganic wt % of 52 nm/93 kDa PGNPs",
+            "nanoparticle filler fixed at ~80 ppm",
+            "prepare film as for reference films"
+          ],
+          "inputs": [
+            {
+              "ref": "MAT_SiO2_BARE",
+              "role": "filler"
+            },
+            {
+              "ref": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+              "role": "free ungrafted copolymer"
+            },
+            {
+              "ref": "MC_B011_P0035_PSA_ELASTOMER",
+              "role": "matrix"
+            }
+          ],
+          "products": [
+            {
+              "ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+              "role": "binary nanofiller control film"
+            }
+          ],
+          "parameters": {
+            "nanoparticle_loading": "∼80 ppm"
+          },
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "TP_B011_P0035_STATIC_SHEAR",
+          "name": "Static hanging shear test (time-to-failure)",
+          "technique": "static hanging shear",
+          "specimen": "6.35 mm wide double-bladed precision cut tape strips on precleaned stainless steel plates",
+          "procedure": "2.0 kg steel roller run back and forth for even contact; free ends secured to metal fasteners; 500 g steel weights hung shock-free; samples left to cohesively fail under static shear",
+          "replicates": "tested in triplicate; median time to failure used",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+          "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+          "property": "dynamic overlap shear strength relative to PGNP-filled PSA (non-crosslinked), relative difference",
+          "value": -15,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+          "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+          "property": "dynamic overlap shear strength relative to unfilled film (crosslinked), relative difference",
+          "value": -35,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+          "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+          "property": "dynamic overlap shear strength relative to PGNP-filled film (crosslinked), relative difference",
+          "value": -46,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+          "material": "MC_B011_P0035_PGNP_53nm_152k",
+          "process": "PC_B011_P0035_PGNP_PSA_FILM",
+          "protocol": "TP_B011_P0035_STATIC_SHEAR",
+          "property": "median static shear time-to-failure increase over polymer-only control",
+          "value": "nearly threefold",
+          "value_type": "categorical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+          "name": "Spatial distribution rather than total count of strain-resisting interactions governs improved shear resistance",
+          "driver": "differences in the distribution of strain-resisting interactions throughout the matrix (multivalent PGNP crosslinking/entanglement nodes) rather than a change in their total number",
+          "response_property": "dynamic overlap shear resistance",
+          "direction": "↑",
+          "material_family": "PGNP-filled acrylate PSA films crosslinked with Al(acac)3",
+          "scope_features": "supported by the absence of a consistent trend in fracture energies between unfilled, bare-SiO2-filled and PGNP-filled groups; PGNP-only, bare SiO2 controls showed no statistically significant shear increase with crosslinker loading",
+          "mechanism_category": "author interpretation of experimental comparison",
+          "support_list": [
+            "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+            "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+          "name": "Nanofiller aggregation beyond critical loading weakens PSA shear strength by acting as stress accumulators",
+          "driver": "aggregation of nanofiller beyond a critical filler concentration; agglomerated particles act as stress accumulators and nucleation sites for cohesive failure",
+          "response_property": "dynamic overlap shear strength",
+          "direction": "non-monotonic (increase up to ~50-80 ppm filler loading, then decline with further filler content)",
+          "material_family": "bare SiO2-filled and PGNP-filled acrylate PSA films, crosslinked and non-crosslinked",
+          "scope_features": "proposed common mechanism for the decline observed for both nanofiller types; author notes aggregation hypothesis is inferred by analogy to prior PSA studies rather than directly measured",
+          "mechanism_category": "author hypothesis",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+          "name": "Increasing graft length raises multivalency but longer grafts entropically collapse, giving diminishing returns",
+          "driver": "graft polymer molecular weight: longer grafts provide more crosslinking residues per PGNP and more effective chain entanglement, but longer brush-bound chains can entropically collapse and entangle with one another, reducing brush-matrix miscibility",
+          "response_property": "dynamic overlap shear resistance",
+          "direction": "non-monotonic (increase with graft Mn reaching a maximum near ~180 kDa for non-crosslinked, with an inflection at 93 kDa for highly crosslinked films)",
+          "material_family": "PGNP-filled acrylate PSA films with poly(nBA-co-AA) grafts of varying molecular weight",
+          "scope_features": "the author attributes the earlier inflection in crosslinked films to the self-entangled brush crosslinking preferentially with itself rather than the surrounding elastomer, turning the collapsed brush into a large volume-excluding filler particle",
+          "mechanism_category": "author hypothesis",
+          "support_list": [
+            "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+          "name": "Larger core size reduces surface curvature, keeping brush sterically extended and causing loss of mechanical strength",
+          "driver": "nanoparticle core size / surface curvature: grafts on larger cores sit at smaller normal angles relative to each other, and reduced surface curvature keeps the brush in a sterically extended configuration, leading to brush collapse; additionally the surface area/volume ratio decreases, offsetting interfacial slip resistance by reducing viscoelasticity/flexural modulus",
+          "response_property": "dynamic overlap shear strength",
+          "direction": "↓ (larger nanoparticle core size gives decreased mechanical strength)",
+          "material_family": "PGNP-filled and bare SiO2-filled acrylate PSA films with SiO2 cores of varying size",
+          "scope_features": "author notes the curvature/brush-collapse explanation does not account for the decline in bare SiO2-filled PSAs, so surface area/volume ratio is hypothesized as an additional factor",
+          "mechanism_category": "author hypothesis",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+          "name": "Viscoelastic flow into surface microfeatures creates large interfacial area for van der Waals adhesion",
+          "driver": "soft, viscoelastic nature of the PSA allowing it to flow into and permeate surface microfeatures of the substrate, creating a very large interface",
+          "response_property": "adhesion (substrate adhesion via van der Waals forces)",
+          "direction": "↑",
+          "material_family": "elastomeric pressure-sensitive adhesives generally",
+          "scope_features": "stated as the general adhesion mechanism of PSAs; author notes PSAs are only useful between Tg and Tm of the elastomer and rely on noncovalent interactions",
+          "mechanism_category": "background/established mechanism (stated in introduction, others' prior work)",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+          "name": "Elastomer crosslinking raises cohesive strength and extends temperature window at the cost of adhesive power",
+          "driver": "crosslinking of the elastomer (e.g., with acrylic acid moieties and metal salts)",
+          "response_property": "cohesive strength and functional temperature window versus adhesive power",
+          "direction": "cohesive strength ↑ and temperature window ↑; adhesive power ↓",
+          "material_family": "acrylate pressure-sensitive adhesive elastomers",
+          "scope_features": "stated as background from prior literature; the present work employs metal coordination crosslinking with Al(acac)3",
+          "mechanism_category": "background/established mechanism (prior literature, refs 4-6)",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "original_index": 11,
+        "record": {
+          "evidence_id": "EV-000012",
+          "target_ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "The PGNPs used in this study consisted of SiO2 NP cores grafted with an elastomer corona of poly(n-butyl acrylate-co-AA) (poly(nBA-co-AA)) chains, with the AA monomers representing ∼6 mol % of the polymer brush.",
+          "source_loc": "Results",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000012",
+          "target_ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "The PGNPs used in this study consisted of SiO2 NP cores grafted with an elastomer corona of poly(n-butyl acrylate-co-AA) (poly(nBA-co-AA)) chains, with the AA monomers representing ∼6 mol % of the polymer brush.",
+          "source_loc": "Results",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 12,
+        "record": {
+          "evidence_id": "EV-000013",
+          "target_ref": "MAT_SiO2_CORE",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "Monodisperse SiO2 NPs were obtained via the Stöber process.",
+          "source_loc": "Experimental Section, Synthesis of Silica Nanoparticles with Surface-Tethered ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000013",
+          "target_ref": "MAT_SiO2_CORE",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "Monodisperse SiO2 NPs were obtained via the Stöber process.",
+          "source_loc": "Experimental Section, Synthesis of Silica Nanoparticles with Surface-Tethered ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 13,
+        "record": {
+          "evidence_id": "EV-000014",
+          "target_ref": "MAT_BHE",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+          "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000014",
+          "target_ref": "MAT_BHE",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+          "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 16,
+        "record": {
+          "evidence_id": "EV-000017",
+          "target_ref": "PC_B011_P0035_BHE_SYNTHESIS",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+          "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000017",
+          "target_ref": "PC_B011_P0035_BHE_SYNTHESIS",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+          "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 18,
+        "record": {
+          "evidence_id": "EV-000019",
+          "target_ref": "PC_B011_P0035_SI_ATRP",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "nBA (7.8 mL/5.4 × 10 −2 mol), tBA (0.45 mL/3.1 × 10 −3 mol), and anisole (12.55 mL) were added to an oven-dried 25 mL Schlenk flask... the flask was immediately immersed in an 80 °C oil bath and allowed to proceed.",
+          "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000019",
+          "target_ref": "PC_B011_P0035_SI_ATRP",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "nBA (7.8 mL/5.4 × 10 −2 mol), tBA (0.45 mL/3.1 × 10 −3 mol), and anisole (12.55 mL) were added to an oven-dried 25 mL Schlenk flask... the flask was immediately immersed in an 80 °C oil bath and allowed to proceed.",
+          "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 20,
+        "record": {
+          "evidence_id": "EV-000021",
+          "target_ref": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "a ratio of EBiB/Cu(II)/Me6TREN/Sn(II)/nBA/tBA of 1:0.35:1.75:1.05:2292:121 along with an equal volume of anisole was added to a 100 mL Schlenk flask... Deprotection of tBA to AA took place in dichloromethane with 160 equiv of TFA at RT for 24 h",
+          "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000021",
+          "target_ref": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "a ratio of EBiB/Cu(II)/Me6TREN/Sn(II)/nBA/tBA of 1:0.35:1.75:1.05:2292:121 along with an equal volume of anisole was added to a 100 mL Schlenk flask... Deprotection of tBA to AA took place in dichloromethane with 160 equiv of TFA at RT for 24 h",
+          "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 21,
+        "record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "PC_B011_P0035_PSA_FILM_CASTING",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "The Al(acac)3 crosslinker (0.0−0.2 wt % relative to dry elastomer) was then added... The mixture was then poured out onto release liner and spread to a height of 300 μm with a doctor blade film applicator. The spread film was then placed in a drying oven preheated to 90 °C to remove solvent for 90 min. Dry films were then crosslinked at 120 °C for 20 min",
+          "source_loc": "Experimental Section, Preparation of PSA Tape Samples",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "PC_B011_P0035_PSA_FILM_CASTING",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "The Al(acac)3 crosslinker (0.0−0.2 wt % relative to dry elastomer) was then added... The mixture was then poured out onto release liner and spread to a height of 300 μm with a doctor blade film applicator. The spread film was then placed in a drying oven preheated to 90 °C to remove solvent for 90 min. Dry films were then crosslinked at 120 °C for 20 min",
+          "source_loc": "Experimental Section, Preparation of PSA Tape Samples",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 25,
+        "record": {
+          "evidence_id": "EV-000026",
+          "target_ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "Further testing of the multivalency concept was conducted with a binary mixture of 52 nm bare SiO2 and ungrafted 110 kDa P(nBa-co-AA) in respective amounts commensurate to the organic/inorganic wt % for the 52 nm/93 kDa PGNPs given in Table 1. In these samples, the concentration of the nanoparticle filler was fixed at ∼80 ppm",
+          "source_loc": "Results",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000026",
+          "target_ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "Further testing of the multivalency concept was conducted with a binary mixture of 52 nm bare SiO2 and ungrafted 110 kDa P(nBa-co-AA) in respective amounts commensurate to the organic/inorganic wt % for the 52 nm/93 kDa PGNPs given in Table 1. In these samples, the concentration of the nanoparticle filler was fixed at ∼80 ppm",
+          "source_loc": "Results",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 26,
+        "record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "TP_B011_P0035_STATIC_SHEAR",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "PSA tape samples were cut into 6.35 mm wide strips with a double-bladed precision sample cutter and fixed to precleaned stainless steel testing plates. A 2.0 kg steel roller was run back and forth along each tape sample... 500 g steel weights were then hung shock-free from the fastener ends of the tape samples.",
+          "source_loc": "Experimental Section, Static Shear Testing of PSA Tape Samples",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "TP_B011_P0035_STATIC_SHEAR",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "PSA tape samples were cut into 6.35 mm wide strips with a double-bladed precision sample cutter and fixed to precleaned stainless steel testing plates. A 2.0 kg steel roller was run back and forth along each tape sample... 500 g steel weights were then hung shock-free from the fastener ends of the tape samples.",
+          "source_loc": "Experimental Section, Static Shear Testing of PSA Tape Samples",
+          "source_kind": "methods_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 71,
+        "record": {
+          "evidence_id": "EV-000072",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "approximately 15% lower",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "Dynamic overlap shear testing revealed that, for non-crosslinked films, PSAs with the free polymer and bare silica nanofiller exhibited mechanical strengths approximately 15% lower than those of PGNP-filled PSAs",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000072",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "approximately 15% lower",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "Dynamic overlap shear testing revealed that, for non-crosslinked films, PSAs with the free polymer and bare silica nanofiller exhibited mechanical strengths approximately 15% lower than those of PGNP-filled PSAs",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 72,
+        "record": {
+          "evidence_id": "EV-000073",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "approximately 35",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000073",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "approximately 35",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 73,
+        "record": {
+          "evidence_id": "EV-000074",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "46%",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000074",
+          "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "46%",
+          "source_loc": "Results (paragraph on binary mixture control)",
+          "source_kind": "body_text",
+          "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 74,
+        "record": {
+          "evidence_id": "EV-000075",
+          "target_ref": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "nearly threefold over the median failure time of the control film",
+          "source_loc": "Results (paragraph on PGNP content / static shear)",
+          "source_kind": "body_text",
+          "source_excerpt": "showed an even greater increase of nearly threefold over the median failure time of the control film (Table S2).",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000075",
+          "target_ref": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "nearly threefold over the median failure time of the control film",
+          "source_loc": "Results (paragraph on PGNP content / static shear)",
+          "source_kind": "body_text",
+          "source_excerpt": "showed an even greater increase of nearly threefold over the median failure time of the control film (Table S2).",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 79,
+        "record": {
+          "evidence_id": "EV-000080",
+          "target_ref": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This hypothesis is further supported by the lack of a consistent trend in fracture energies between the three experimental groups, indicating that the total number of strain-resisting interactions is not changing to any significant degree, but rather that differences in their distribution throughout the matrix must therefore be responsible for the improved shear resistance.",
+          "source_loc": "Results (paragraph following dynamic shear of non-crosslinked films)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000080",
+          "target_ref": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This hypothesis is further supported by the lack of a consistent trend in fracture energies between the three experimental groups, indicating that the total number of strain-resisting interactions is not changing to any significant degree, but rather that differences in their distribution throughout the matrix must therefore be responsible for the improved shear resistance.",
+          "source_loc": "Results (paragraph following dynamic shear of non-crosslinked films)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 80,
+        "record": {
+          "evidence_id": "EV-000081",
+          "target_ref": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This suggests a common mechanism for decline such as aggregation due to chemical incompatibility, consistent with prior investigations on other composite PSAs. In these investigations, the agglomerated particles act as significant stress accumulators, thereby weakening PSA shear strength by serving as nucleation sites for cohesive failure.",
+          "source_loc": "Results (paragraph on filler content sweeps of non-crosslinked films)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000081",
+          "target_ref": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This suggests a common mechanism for decline such as aggregation due to chemical incompatibility, consistent with prior investigations on other composite PSAs. In these investigations, the agglomerated particles act as significant stress accumulators, thereby weakening PSA shear strength by serving as nucleation sites for cohesive failure.",
+          "source_loc": "Results (paragraph on filler content sweeps of non-crosslinked films)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 82,
+        "record": {
+          "evidence_id": "EV-000083",
+          "target_ref": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "However, longer brush-bound polymer chains can also result in entropic collapse in which they entangle with one another, resulting in lower brush-matrix miscibility as the entangled brush chains push the surrounding matrix away rather than engage in beneficial crosslinking interactions.",
+          "source_loc": "Results (paragraph introducing graft length dependence)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000083",
+          "target_ref": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "However, longer brush-bound polymer chains can also result in entropic collapse in which they entangle with one another, resulting in lower brush-matrix miscibility as the entangled brush chains push the surrounding matrix away rather than engage in beneficial crosslinking interactions.",
+          "source_loc": "Results (paragraph introducing graft length dependence)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 83,
+        "record": {
+          "evidence_id": "EV-000084",
+          "target_ref": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The reduced surface curvature would therefore keep the brush in a sterically extended configuration, leading to the same type of brush collapse and loss of mechanical strength as for long-graft PGNPs. This does not, however, explain the decline in mechanical strength for bare SiO2-filled PSAs. It is therefore hypothesized that the surface area/volume ratio is an important factor as well, in that the mechanical benefit from interfacial slip resistance is offset by the decrease in viscoelasticity/flexural modulus due to the increased size of the nanoparticle fillers.",
+          "source_loc": "Results (paragraph on core size dependence)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000084",
+          "target_ref": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The reduced surface curvature would therefore keep the brush in a sterically extended configuration, leading to the same type of brush collapse and loss of mechanical strength as for long-graft PGNPs. This does not, however, explain the decline in mechanical strength for bare SiO2-filled PSAs. It is therefore hypothesized that the surface area/volume ratio is an important factor as well, in that the mechanical benefit from interfacial slip resistance is offset by the decrease in viscoelasticity/flexural modulus due to the increased size of the nanoparticle fillers.",
+          "source_loc": "Results (paragraph on core size dependence)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 84,
+        "record": {
+          "evidence_id": "EV-000085",
+          "target_ref": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The soft, viscoelastic nature of PSAs allows them to flow into and permeate the surface microfeatures of a given substrate, providing a very large interface through which van der Waals forces act to hold the material in place.",
+          "source_loc": "Introduction (first paragraph)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000085",
+          "target_ref": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The soft, viscoelastic nature of PSAs allows them to flow into and permeate the surface microfeatures of a given substrate, providing a very large interface through which van der Waals forces act to hold the material in place.",
+          "source_loc": "Introduction (first paragraph)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 85,
+        "record": {
+          "evidence_id": "EV-000086",
+          "target_ref": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Crosslinking of the elastomer (such as with acrylic acid (AA) moieties and metal salts) has proven effective at increasing cohesive strength and extending the functional temperature window, but at the cost of adhesive power.",
+          "source_loc": "Introduction (first paragraph)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000086",
+          "target_ref": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "Crosslinking of the elastomer (such as with acrylic acid (AA) moieties and metal salts) has proven effective at increasing cohesive strength and extending the functional temperature window, but at the cost of adhesive power.",
+          "source_loc": "Introduction (first paragraph)",
+          "source_kind": "body_text",
+          "source_file": "B011_P0035_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000012"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MAT_SiO2_CORE",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000013"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MAT_BHE",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000014"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_B011_P0035_BHE_SYNTHESIS",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000017"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_B011_P0035_SI_ATRP",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000019"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000021"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_B011_P0035_PSA_FILM_CASTING",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000022"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000026"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "TP_B011_P0035_STATIC_SHEAR",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000027"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000072"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000073"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000074"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000075"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000080"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000081"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000083"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000084"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000085"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000086"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_53nm_152k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_52nm_44k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_52nm_93k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_52nm_183k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_99nm_111k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_B011_P0035_PGNP_222nm_207k",
+        "field": "components",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "core"
+          },
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "grafted brush corona"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "PC_B011_P0035_SIO2_SYNTHESIS",
+        "field": "inputs",
+        "before": [
+          {
+            "ref": "R_TEOS",
+            "role": "silica precursor"
+          },
+          {
+            "ref": "R_AMMONIA",
+            "role": "catalyst"
+          },
+          {
+            "ref": "R_ETHANOL",
+            "role": "solvent"
+          },
+          {
+            "ref": "MAT_BHE",
+            "role": "surface initiator"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_SIO2_SYNTHESIS",
+        "field": "products",
+        "before": [
+          {
+            "ref": "MAT_SiO2_CORE",
+            "role": "initiator-functionalized silica nanoparticles"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_TBA_DEPROTECTION",
+        "field": "inputs",
+        "before": [
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "P(nBA-co-tBA) precursor"
+          },
+          {
+            "ref": "R_TFA",
+            "role": "deprotecting acid"
+          },
+          {
+            "ref": "R_TOLUENE",
+            "role": "solvent"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_TBA_DEPROTECTION",
+        "field": "products",
+        "before": [
+          {
+            "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "role": "deprotected P(nBA-co-AA) brush"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_PSA_TAPE_REF",
+        "field": "inputs",
+        "before": [
+          {
+            "ref": "MC_B011_P0035_PSA_ELASTOMER",
+            "role": "adhesive layer"
+          },
+          {
+            "ref": "MAT_PET_BACKING",
+            "role": "backing"
+          }
+        ],
+        "after": [
+          {
+            "ref": "MC_B011_P0035_PSA_ELASTOMER",
+            "role": "adhesive layer"
+          }
+        ],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_PSA_TAPE_REF",
+        "field": "products",
+        "before": [
+          {
+            "ref": "PC_B011_P0035_PSA_TAPE_REF",
+            "role": "PSA tape sample"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_PGNP_PSA_FILM",
+        "field": "products",
+        "before": [
+          {
+            "ref": "PC_B011_P0035_PGNP_PSA_FILM",
+            "role": "PGNP-filled PSA film"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+        "field": "inputs",
+        "before": [
+          {
+            "ref": "MC_B011_P0035_PSA_ELASTOMER",
+            "role": "matrix"
+          },
+          {
+            "ref": "MAT_SiO2_BARE",
+            "role": "filler"
+          },
+          {
+            "ref": "MAT_Al_acac3",
+            "role": "crosslinker"
+          }
+        ],
+        "after": [
+          {
+            "ref": "MC_B011_P0035_PSA_ELASTOMER",
+            "role": "matrix"
+          },
+          {
+            "ref": "MAT_Al_acac3",
+            "role": "crosslinker"
+          }
+        ],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+        "field": "products",
+        "before": [
+          {
+            "ref": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+            "role": "bare SiO2-filled PSA control film"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_DISPERSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_GRAFT_DENSITY",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_SIO2_WT",
+        "field": "process",
+        "before": "PC_B011_P0035_SI_ATRP",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_FREE_POLYMER_MN",
+        "field": "process",
+        "before": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_FREE_POLYMER_NBA_AA",
+        "field": "process",
+        "before": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_STATIC_TTF_MEAN_INCREASE",
+        "field": "protocol",
+        "before": "TP_B011_P0035_STATIC_SHEAR",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+        "field": "protocol",
+        "before": "TP_B011_P0035_STATIC_SHEAR",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "ME_B011_P0035_MULTIVALENT_BRUSH_REINFORCEMENT",
+        "field": "support_list",
+        "before": [
+          "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+          "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+          "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE"
+        ],
+        "after": [
+          "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+          "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE"
+        ],
+        "reason": "unavailable property links"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 15,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000016",
+        "before": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "after": "The resulting\npolymer had a number-averaged molecular weight of Mn = 110,897 g/\nmol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_file": "B011_P0035_full.md",
+        "start": 32270,
+        "end": 32410,
+        "line_start": 626,
+        "line_end": 628,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 30,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000031",
+        "before": "grafting density (σ, chains nm −2 ) of polymer chains on the nanoparticle core surface was determined with thermogravimetric analysis",
+        "after": "grafting density (σ, chains nm <sup>−2</sup> ) of polymer\nchains on the nanoparticle core surface was determined with\nthermogravimetric analysis",
+        "source_file": "B011_P0035_full.md",
+        "start": 30619,
+        "end": 30763,
+        "line_start": 599,
+        "line_end": 601,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 31,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000032",
+        "before": "copolymer composition was assessed with high-resolution 1 H NMR",
+        "after": "copolymer composition was assessed\nwith high-resolution <sup>1</sup> H NMR",
+        "source_file": "B011_P0035_full.md",
+        "start": 30769,
+        "end": 30843,
+        "line_start": 601,
+        "line_end": 602,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 69,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000070",
+        "before": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "after": "The resulting\npolymer had a number-averaged molecular weight of Mn = 110,897 g/\nmol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_file": "B011_P0035_full.md",
+        "start": 32270,
+        "end": 32410,
+        "line_start": 626,
+        "line_end": 628,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 70,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000071",
+        "before": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "after": "The resulting\npolymer had a number-averaged molecular weight of Mn = 110,897 g/\nmol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_file": "B011_P0035_full.md",
+        "start": 32270,
+        "end": 32410,
+        "line_start": 626,
+        "line_end": 628,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BHE_SYNTHESIS].inputs[0]",
+          "detail": "R_2BIBB"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BHE_SYNTHESIS].inputs[1]",
+          "detail": "R_5HEXENOL"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BHE_SYNTHESIS].inputs[2]",
+          "detail": "R_TEOS"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SIO2_SYNTHESIS].inputs[0]",
+          "detail": "R_TEOS"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SIO2_SYNTHESIS].inputs[1]",
+          "detail": "R_AMMONIA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SIO2_SYNTHESIS].inputs[2]",
+          "detail": "R_ETHANOL"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SI_ATRP].inputs[3]",
+          "detail": "R_CuBr2"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SI_ATRP].inputs[4]",
+          "detail": "R_Me6TREN"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SI_ATRP].inputs[5]",
+          "detail": "R_Sn_EH"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_SI_ATRP].inputs[6]",
+          "detail": "R_ANISOLE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_TBA_DEPROTECTION].inputs[1]",
+          "detail": "R_TFA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_TBA_DEPROTECTION].inputs[2]",
+          "detail": "R_TOLUENE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_FREE_POLYMER_SYNTHESIS].inputs[2]",
+          "detail": "R_EBIB"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_FREE_POLYMER_SYNTHESIS].inputs[3]",
+          "detail": "R_CuBr2"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_FREE_POLYMER_SYNTHESIS].inputs[4]",
+          "detail": "R_TFA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_PSA_FILM_CASTING].inputs[2]",
+          "detail": "R_TOLUENE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_PSA_FILM_CASTING].products[0]",
+          "detail": "PC_B011_P0035_PSA_TAPE_REF"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_PSA_TAPE_REF].inputs[1]",
+          "detail": "MAT_PET_BACKING"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_PSA_TAPE_REF].products[0]",
+          "detail": "PC_B011_P0035_PSA_TAPE_REF"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_PGNP_PSA_FILM].products[0]",
+          "detail": "PC_B011_P0035_PGNP_PSA_FILM"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BARE_SIO2_CONTROL_FILM].inputs[1]",
+          "detail": "MAT_SiO2_BARE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BARE_SIO2_CONTROL_FILM].products[0]",
+          "detail": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BINARY_CONTROL_FILM].inputs[0]",
+          "detail": "MAT_SiO2_BARE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_B011_P0035_BINARY_CONTROL_FILM].products[0]",
+          "detail": "PC_B011_P0035_BINARY_CONTROL_FILM"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL].material",
+          "detail": "PC_B011_P0035_BINARY_CONTROL_FILM"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED].material",
+          "detail": "PC_B011_P0035_BINARY_CONTROL_FILM"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP].material",
+          "detail": "PC_B011_P0035_BINARY_CONTROL_FILM"
+        }
+      ],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[11]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[12]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[13]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[15]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[16]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[18]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[20]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[21]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[25]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[26]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[30]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[31]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[69]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[70]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[71]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[72]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[73]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[74]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[79]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[80]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[82]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[83]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[84]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[85]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MC_B011_P0035_PSA_ELASTOMER",
+            "material_type": "copolymer",
+            "name": "adhesive elastomer blend (67 wt % nBA, 30 wt % 2-ethylhexyl acrylate, 3 wt % AA)",
+            "components": [
+              {
+                "ref": "MON_nBA",
+                "role": "comonomer",
+                "amount": 67,
+                "unit": "wt%",
+                "basis": "as supplied blend composition"
+              },
+              {
+                "ref": "MON_2EHA",
+                "role": "comonomer",
+                "amount": 30,
+                "unit": "wt%",
+                "basis": "as supplied blend composition"
+              },
+              {
+                "ref": "MON_AA",
+                "role": "comonomer",
+                "amount": 3,
+                "unit": "wt%",
+                "basis": "as supplied blend composition"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000001"
+            ]
+          },
+          {
+            "id": "MON_nBA",
+            "material_type": "monomer",
+            "name": "n-butyl acrylate (nBA)",
+            "evidence_refs": [
+              "EV-000002"
+            ]
+          },
+          {
+            "id": "MON_2EHA",
+            "material_type": "monomer",
+            "name": "2-ethylhexyl acrylate",
+            "evidence_refs": [
+              "EV-000003"
+            ]
+          },
+          {
+            "id": "MON_AA",
+            "material_type": "monomer",
+            "name": "acrylic acid (AA)",
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "MON_tBA",
+            "material_type": "monomer",
+            "name": "tert-butyl acrylate (tBA)",
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_53nm_152k",
+            "material_type": "composite",
+            "name": "53 nm SiO2-g-152 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_52nm_44k",
+            "material_type": "composite",
+            "name": "52 nm SiO2-g-44 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_52nm_93k",
+            "material_type": "composite",
+            "name": "52 nm SiO2-g-93 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_52nm_183k",
+            "material_type": "composite",
+            "name": "52 nm SiO2-g-183 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_99nm_111k",
+            "material_type": "composite",
+            "name": "99 nm SiO2-g-111 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_PGNP_222nm_207k",
+            "material_type": "composite",
+            "name": "222 nm SiO2-g-207 kDa P(nBA-co-AA) polymer-grafted nanoparticle",
+            "components": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "core"
+              },
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "grafted brush corona"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000011"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+            "material_type": "copolymer",
+            "name": "P(nBA-co-AA) graft copolymer (brush corona)",
+            "components": [
+              {
+                "ref": "MON_nBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "MON_AA",
+                "role": "comonomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000012"
+            ]
+          },
+          {
+            "id": "MAT_SiO2_CORE",
+            "material_type": "inorganic",
+            "name": "silica (SiO2) nanoparticle core, Stöber process",
+            "evidence_refs": [
+              "EV-000013"
+            ]
+          },
+          {
+            "id": "MAT_BHE",
+            "material_type": "small_molecule",
+            "name": "(2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE) surface-tetherable ATRP initiator",
+            "evidence_refs": [
+              "EV-000014"
+            ]
+          },
+          {
+            "id": "MAT_Al_acac3",
+            "material_type": "small_molecule",
+            "name": "aluminium(III) acetylacetonate (Al(acac)3) crosslinker",
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          },
+          {
+            "id": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+            "material_type": "copolymer",
+            "name": "free P(nBA-co-AA) ungrafted copolymer, Mn = 110,897 g/mol, nBa/AA = 0.943:0.057",
+            "components": [
+              {
+                "ref": "MON_nBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "MON_AA",
+                "role": "comonomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "PC_B011_P0035_BHE_SYNTHESIS",
+            "stage": "synthesis",
+            "name": "BHE ATRP initiator synthesis via esterification then hydrosilylation",
+            "operations": [
+              "esterification of 2-bromoisobutyryl bromide with 5-hexen-1-ol to 1-(2-bromo-2-methyl)propionyloxy-5-hexene",
+              "hydrosilylation with triethoxysilane to BHE"
+            ],
+            "inputs": [
+              {
+                "ref": "R_2BIBB",
+                "role": "reactant"
+              },
+              {
+                "ref": "R_5HEXENOL",
+                "role": "reactant"
+              },
+              {
+                "ref": "R_TEOS",
+                "role": "reactant"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MAT_BHE",
+                "role": "product"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "stage": "synthesis",
+            "name": "Stöber silica nanoparticle synthesis with BHE surface functionalization",
+            "operations": [
+              "dissolve ammonia and water in ethanol, heat to 55 °C, equilibrate 1 h",
+              "add tetraethoxysilane under 400 rpm stirring, reduce to 150 rpm, react 3 h",
+              "reduce to 40 °C and add 10-fold excess BHE incrementally over 24 h",
+              "recover by centrifugation with three redispersions in ethanol and anisole"
+            ],
+            "inputs": [
+              {
+                "ref": "R_TEOS",
+                "role": "silica precursor"
+              },
+              {
+                "ref": "R_AMMONIA",
+                "role": "catalyst"
+              },
+              {
+                "ref": "R_ETHANOL",
+                "role": "solvent"
+              },
+              {
+                "ref": "MAT_BHE",
+                "role": "surface initiator"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "initiator-functionalized silica nanoparticles"
+              }
+            ],
+            "parameters": {
+              "temperature": "55 °C then 40 °C",
+              "reaction_time": "3 h then 24 h"
+            },
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_SI_ATRP",
+            "stage": "synthesis",
+            "name": "surface-initiated ATRP grafting of nBA/tBA from silica nanoparticles",
+            "operations": [
+              "combine BHE-functionalized SiO2 stock, CuBr2, Me6TREN, nBA, tBA, anisole in Schlenk flask",
+              "degas by four freeze-pump-thaw cycles with N2 backfill",
+              "inject tin(II) ethylhexanoate stock to activate (1:3 Cu/Sn)",
+              "immerse in 80 °C oil bath",
+              "terminate by opening to air and adding oxygenated THF",
+              "purify by three centrifugation/redispersion cycles in THF, precipitate in MeOH, dry under vacuum"
+            ],
+            "inputs": [
+              {
+                "ref": "MAT_SiO2_CORE",
+                "role": "grafting substrate"
+              },
+              {
+                "ref": "MON_nBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "MON_tBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "R_CuBr2",
+                "role": "catalyst"
+              },
+              {
+                "ref": "R_Me6TREN",
+                "role": "ligand"
+              },
+              {
+                "ref": "R_Sn_EH",
+                "role": "reducing agent (activator)"
+              },
+              {
+                "ref": "R_ANISOLE",
+                "role": "solvent"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MC_B011_P0035_PGNP_52nm_93k",
+                "role": "P(nBA-co-tBA)-grafted nanoparticle precursor"
+              }
+            ],
+            "parameters": {
+              "temperature": "80 °C"
+            },
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_TBA_DEPROTECTION",
+            "stage": "synthesis",
+            "name": "TFA deprotection of tBA to AA on grafted polymer brush",
+            "operations": [
+              "deprotect with ~160 equiv TFA in toluene 24 h at RT",
+              "recover after five centrifugation/redispersion cycles in THF"
+            ],
+            "inputs": [
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "P(nBA-co-tBA) precursor"
+              },
+              {
+                "ref": "R_TFA",
+                "role": "deprotecting acid"
+              },
+              {
+                "ref": "R_TOLUENE",
+                "role": "solvent"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+                "role": "deprotected P(nBA-co-AA) brush"
+              }
+            ],
+            "parameters": {
+              "temperature": "RT",
+              "reaction_time": "24 h"
+            },
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+            "stage": "synthesis",
+            "name": "ARGET-ATRP of free P(nBA-co-tBA) followed by TFA deprotection",
+            "operations": [
+              "ARGET-ATRP with EBiB/Cu(II)/Me6TREN/Sn(II)/nBA/tBA = 1:0.35:1.75:1.05:2292:121 in anisole",
+              "precipitate into cold MeOH 2x and remove residual monomer under high vacuum at 160 °C",
+              "deprotect tBA to AA in dichloromethane with 160 equiv TFA at RT for 24 h",
+              "remove solvent and acid under reduced pressure"
+            ],
+            "inputs": [
+              {
+                "ref": "MON_nBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "MON_tBA",
+                "role": "comonomer"
+              },
+              {
+                "ref": "R_EBIB",
+                "role": "initiator"
+              },
+              {
+                "ref": "R_CuBr2",
+                "role": "catalyst"
+              },
+              {
+                "ref": "R_TFA",
+                "role": "deprotecting acid"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+                "role": "free ungrafted copolymer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_PSA_FILM_CASTING",
+            "stage": "processing",
+            "name": "PSA film casting, solvent drying and thermal crosslinking",
+            "operations": [
+              "dissolve elastomer in toluene at 45 °C overnight",
+              "add Al(acac)3 (0.0-0.2 wt % relative to dry elastomer) and stir 2 h",
+              "cast onto release liner with 300 μm doctor blade",
+              "dry in 90 °C oven for 90 min",
+              "crosslink at 120 °C for 20 min then cool to RT",
+              "apply etched PET backing"
+            ],
+            "inputs": [
+              {
+                "ref": "MC_B011_P0035_PSA_ELASTOMER",
+                "role": "matrix"
+              },
+              {
+                "ref": "MAT_Al_acac3",
+                "role": "crosslinker",
+                "amount": 0.2,
+                "unit": "wt%",
+                "basis": "relative to dry elastomer"
+              },
+              {
+                "ref": "R_TOLUENE",
+                "role": "solvent"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PC_B011_P0035_PSA_TAPE_REF",
+                "role": "PSA tape reference sample"
+              }
+            ],
+            "parameters": {
+              "film_thickness": "300 μm (wet)",
+              "drying_temperature": "90 °C",
+              "drying_time": "90 min",
+              "crosslinking_temperature": "120 °C",
+              "crosslinking_time": "20 min",
+              "coating_weight": "∼50 g m⁻²"
+            },
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_PSA_TAPE_REF",
+            "stage": "processing",
+            "name": "reference PSA tape sample (dried, crosslinked elastomer film on etched PET)",
+            "operations": [
+              "apply etched PET backing to free side of elastomer film",
+              "double-sided tape prepared by fixing elastomer to both sides of PET backer"
+            ],
+            "inputs": [
+              {
+                "ref": "MC_B011_P0035_PSA_ELASTOMER",
+                "role": "adhesive layer"
+              },
+              {
+                "ref": "MAT_PET_BACKING",
+                "role": "backing"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PC_B011_P0035_PSA_TAPE_REF",
+                "role": "PSA tape sample"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_PGNP_PSA_FILM",
+            "stage": "processing",
+            "name": "PGNP-filled PSA film preparation (same general procedure as reference films)",
+            "operations": [
+              "mix PGNP and tesa elastomer at varying w/w ratios (total dry 2.0 g, solvent 8.0 g)",
+              "add Al(acac)3 relative to total dry polymeric material (excluding SiO2 cores)",
+              "cast, dry at 90 °C 90 min, crosslink at 120 °C 20 min"
+            ],
+            "inputs": [
+              {
+                "ref": "MC_B011_P0035_PSA_ELASTOMER",
+                "role": "matrix"
+              },
+              {
+                "ref": "MC_B011_P0035_PGNP_53nm_152k",
+                "role": "PGNP filler"
+              },
+              {
+                "ref": "MAT_Al_acac3",
+                "role": "crosslinker"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PC_B011_P0035_PGNP_PSA_FILM",
+                "role": "PGNP-filled PSA film"
+              }
+            ],
+            "parameters": {
+              "total_dry_weight": "2.0 g",
+              "total_solvent_weight": "8.0 g"
+            },
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+            "stage": "processing",
+            "name": "bare silanol-terminated SiO2-filled PSA control film preparation",
+            "operations": [
+              "mix bare SiO2 nanoparticles with tesa elastomer and Al(acac)3 crosslinker",
+              "cast, dry and crosslink as for reference films"
+            ],
+            "inputs": [
+              {
+                "ref": "MC_B011_P0035_PSA_ELASTOMER",
+                "role": "matrix"
+              },
+              {
+                "ref": "MAT_SiO2_BARE",
+                "role": "filler"
+              },
+              {
+                "ref": "MAT_Al_acac3",
+                "role": "crosslinker"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+                "role": "bare SiO2-filled PSA control film"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "stage": "processing",
+            "name": "binary control film with bare 52 nm SiO2 and ungrafted 110 kDa P(nBa-co-AA)",
+            "operations": [
+              "mix 52 nm bare SiO2 and ungrafted 110 kDa P(nBa-co-AA) at amounts commensurate to organic/inorganic wt % of 52 nm/93 kDa PGNPs",
+              "nanoparticle filler fixed at ~80 ppm",
+              "prepare film as for reference films"
+            ],
+            "inputs": [
+              {
+                "ref": "MAT_SiO2_BARE",
+                "role": "filler"
+              },
+              {
+                "ref": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+                "role": "free ungrafted copolymer"
+              },
+              {
+                "ref": "MC_B011_P0035_PSA_ELASTOMER",
+                "role": "matrix"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+                "role": "binary nanofiller control film"
+              }
+            ],
+            "parameters": {
+              "nanoparticle_loading": "∼80 ppm"
+            },
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "TP_B011_P0035_STATIC_SHEAR",
+            "name": "Static hanging shear test (time-to-failure)",
+            "technique": "static hanging shear",
+            "specimen": "6.35 mm wide double-bladed precision cut tape strips on precleaned stainless steel plates",
+            "procedure": "2.0 kg steel roller run back and forth for even contact; free ends secured to metal fasteners; 500 g steel weights hung shock-free; samples left to cohesively fail under static shear",
+            "replicates": "tested in triplicate; median time to failure used",
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_PEEL_ADHESION",
+            "name": "180° peel adhesion test per ASTM D3330 method B",
+            "technique": "180° peel adhesion",
+            "standard": "ASTM D3330 (method B)",
+            "instrument": "Imada MX-110 motorized test stand with 180° peel testing fixtures",
+            "specimen": "single-sided PSA tape specimens cut to uniform width with precision specimen cutters; one end to motorized actuator/force sensor via film grip, other end to stainless steel stage with weighted steel roller",
+            "data_collection": "force over displacement curve collected with Imada software; curve average used for average peel adhesion strength and adhesion energy",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_DYNAMIC_SHEAR",
+            "name": "Dynamic overlap shear test",
+            "technique": "dynamic overlap shear",
+            "specimen": "18 × 18 mm specimens cut with square steel punch from double-sided PSA samples, sandwiched between stainless steel test plates",
+            "procedure": "fixed with screw press under 100 N/cm2 for 4 min; one end fixed to base of tensile tester, free end held by motorized actuator/force sensor; sheared to failure at constant crosshead speed of 10 mm/min",
+            "replicates": "minimum of 10 replicate measurements per composition",
+            "data_collection": "force over displacement curves collected with Imada software; mean peak shear stress with 99% confidence interval reported",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_GPC",
+            "name": "Gel-permeation chromatography (GPC) for polymer chain molecular weight distribution",
+            "technique": "gel-permeation chromatography",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_TGA",
+            "name": "Thermogravimetric analysis for grafting density",
+            "technique": "thermogravimetric analysis",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_1H_NMR",
+            "name": "High-resolution 1H NMR for copolymer composition",
+            "technique": "high-resolution 1H NMR",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "TP_B011_P0035_TEM",
+            "name": "Transmission electron microscopy (TEM) for particle diameter analysis",
+            "technique": "transmission electron microscopy",
+            "procedure": "mean particle diameters and standard deviations obtained by ImageJ analysis of TEM images taken at MIT MRSEC",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 53.3,
+            "uncertainty": "± 6.6",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_MN",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight",
+            "value": 151610,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 2.228,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.951:0.049",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000037"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.123,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_53NM_152K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 33.049,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000039"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 51.8,
+            "uncertainty": "± 6.0",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000040"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_MN",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight",
+            "value": 43650,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 1.443,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.942:0.058",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.135,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_44K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_52nm_44k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 57.509,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 51.8,
+            "uncertainty": "± 6.0",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_MN",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight",
+            "value": 92752,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 1.271,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.944:0.056",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.129,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_93K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_52nm_93k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 41.923,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 51.8,
+            "uncertainty": "± 6.0",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_MN",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight",
+            "value": 183012,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 1.523,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.943:0.057",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.117,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_52NM_183K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_52nm_183k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 29.541,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 99.4,
+            "uncertainty": "± 11.1",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_MN",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight",
+            "value": 111393,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 1.292,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.942:0.058",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000061"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.147,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000062"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_99NM_111K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_99nm_111k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 50.18,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000063"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_CORE_DIAM",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_SIO2_SYNTHESIS",
+            "protocol": "TP_B011_P0035_TEM",
+            "property": "silica core diameter",
+            "value": 222,
+            "uncertainty": "± 10.5",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000064"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_MN",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "graft polymer number-average molecular weight (Table 1 literal)",
+            "value": 107360,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000065"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_DISPERSITY",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "molecular weight dispersity (Mw/Mn)",
+            "value": 2.224,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000066"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_NBA_AA_RATIO",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_TBA_DEPROTECTION",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBA/AA molar ratio of graft copolymer",
+            "value": "0.941:0.059",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000067"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_GRAFT_DENSITY",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "grafting density",
+            "value": 0.082,
+            "unit": "chains nm^-2",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000068"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_T1_222NM_207K_SIO2_WT",
+            "material": "MC_B011_P0035_PGNP_222nm_207k",
+            "process": "PC_B011_P0035_SI_ATRP",
+            "protocol": "TP_B011_P0035_TGA",
+            "property": "SiO2 weight fraction",
+            "value": 78.122,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000069"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_FREE_POLYMER_MN",
+            "material": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+            "process": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+            "protocol": "TP_B011_P0035_GPC",
+            "property": "number-average molecular weight",
+            "value": 110897,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000070"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_FREE_POLYMER_NBA_AA",
+            "material": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+            "process": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+            "protocol": "TP_B011_P0035_1H_NMR",
+            "property": "nBa/AA molar ratio",
+            "value": "0.943:0.057",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000071"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+            "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+            "property": "dynamic overlap shear strength relative to PGNP-filled PSA (non-crosslinked), relative difference",
+            "value": -15,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000072"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+            "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+            "property": "dynamic overlap shear strength relative to unfilled film (crosslinked), relative difference",
+            "value": -35,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000073"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+            "material": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "process": "PC_B011_P0035_BINARY_CONTROL_FILM",
+            "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+            "property": "dynamic overlap shear strength relative to PGNP-filled film (crosslinked), relative difference",
+            "value": -46,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000074"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_PGNP_PSA_FILM",
+            "protocol": "TP_B011_P0035_STATIC_SHEAR",
+            "property": "median static shear time-to-failure increase over polymer-only control",
+            "value": "nearly threefold",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000075"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_STATIC_TTF_MEAN_INCREASE",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_PGNP_PSA_FILM",
+            "protocol": "TP_B011_P0035_STATIC_SHEAR",
+            "property": "mean static shear time-to-failure increase over polymer-only control at 45 ppm PGNPs",
+            "value": "over twofold",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000076"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_PGNP_PSA_FILM",
+            "protocol": "TP_B011_P0035_STATIC_SHEAR",
+            "property": "static load hang time increase over control",
+            "value": "up to threefold",
+            "value_type": "categorical",
+            "evidence_refs": [
+              "EV-000077"
+            ]
+          },
+          {
+            "id": "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+            "material": "MC_B011_P0035_PGNP_53nm_152k",
+            "process": "PC_B011_P0035_PGNP_PSA_FILM",
+            "protocol": "TP_B011_P0035_DYNAMIC_SHEAR",
+            "property": "dynamic shear resistance increase over control",
+            "value": 33,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000078"
+            ]
+          }
+        ],
+        "MechanismEvidence": [
+          {
+            "id": "ME_B011_P0035_MULTIVALENT_BRUSH_REINFORCEMENT",
+            "name": "Polymer-grafted nanoparticle multivalency enhances PSA cohesive strength",
+            "driver": "covalent tethering of multiple polymer chains at their termini to an inorganic core, giving the PGNPs greater multivalency of interchain interactions (chain entanglements and metal salt-mediated crosslinking) than equivalent free chains; the particle acts as a central node allowing the brush to act as a collective unit",
+            "response_property": "cohesive strength (static shear time-to-failure and dynamic overlap shear resistance)",
+            "direction": "↑",
+            "material_family": "acrylate-based pressure-sensitive adhesive films crosslinked via metal coordination, filled with SiO2-g-poly(nBA-co-AA) polymer-grafted nanoparticles",
+            "scope_features": "proposed to apply at low particle concentrations (<5 wt %) where interfacial nanoparticle count stays low and adhesion is not adversely affected; bare silica nanoparticle control showed no statistically significant shear increase, supporting that conventional nanofiller energy dissipation cannot explain the effect",
+            "mechanism_category": "author hypothesis (multivalency concept)",
+            "support_list": [
+              "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+              "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+              "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE"
+            ],
+            "evidence_refs": [
+              "EV-000079"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+            "name": "Spatial distribution rather than total count of strain-resisting interactions governs improved shear resistance",
+            "driver": "differences in the distribution of strain-resisting interactions throughout the matrix (multivalent PGNP crosslinking/entanglement nodes) rather than a change in their total number",
+            "response_property": "dynamic overlap shear resistance",
+            "direction": "↑",
+            "material_family": "PGNP-filled acrylate PSA films crosslinked with Al(acac)3",
+            "scope_features": "supported by the absence of a consistent trend in fracture energies between unfilled, bare-SiO2-filled and PGNP-filled groups; PGNP-only, bare SiO2 controls showed no statistically significant shear increase with crosslinker loading",
+            "mechanism_category": "author interpretation of experimental comparison",
+            "support_list": [
+              "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+              "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP"
+            ],
+            "evidence_refs": [
+              "EV-000080"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+            "name": "Nanofiller aggregation beyond critical loading weakens PSA shear strength by acting as stress accumulators",
+            "driver": "aggregation of nanofiller beyond a critical filler concentration; agglomerated particles act as stress accumulators and nucleation sites for cohesive failure",
+            "response_property": "dynamic overlap shear strength",
+            "direction": "non-monotonic (increase up to ~50-80 ppm filler loading, then decline with further filler content)",
+            "material_family": "bare SiO2-filled and PGNP-filled acrylate PSA films, crosslinked and non-crosslinked",
+            "scope_features": "proposed common mechanism for the decline observed for both nanofiller types; author notes aggregation hypothesis is inferred by analogy to prior PSA studies rather than directly measured",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000081"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_CROSSLINKER_WORSENS_PGNP_AGGREGATION",
+            "name": "Crosslinker preferentially crosslinks PGNPs with each other, worsening aggregation beyond critical loading",
+            "driver": "inclusion of Al(acac)3 crosslinker causing PGNPs to preferentially crosslink with each other rather than with the surrounding matrix, worsening PGNP aggregation beyond the critical concentration",
+            "response_property": "dynamic overlap shear strength of PGNP-filled films at high filler loading",
+            "direction": "↓",
+            "material_family": "highly crosslinked PGNP-filled acrylate PSA films",
+            "scope_features": "proposed to explain the greater magnitude of strength decline beyond ~80 ppm in crosslinked films compared with non-crosslinked films, where PGNP-filled films remained stronger than control beyond the critical loading",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000082"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+            "name": "Increasing graft length raises multivalency but longer grafts entropically collapse, giving diminishing returns",
+            "driver": "graft polymer molecular weight: longer grafts provide more crosslinking residues per PGNP and more effective chain entanglement, but longer brush-bound chains can entropically collapse and entangle with one another, reducing brush-matrix miscibility",
+            "response_property": "dynamic overlap shear resistance",
+            "direction": "non-monotonic (increase with graft Mn reaching a maximum near ~180 kDa for non-crosslinked, with an inflection at 93 kDa for highly crosslinked films)",
+            "material_family": "PGNP-filled acrylate PSA films with poly(nBA-co-AA) grafts of varying molecular weight",
+            "scope_features": "the author attributes the earlier inflection in crosslinked films to the self-entangled brush crosslinking preferentially with itself rather than the surrounding elastomer, turning the collapsed brush into a large volume-excluding filler particle",
+            "mechanism_category": "author hypothesis",
+            "support_list": [
+              "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE"
+            ],
+            "evidence_refs": [
+              "EV-000083"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+            "name": "Larger core size reduces surface curvature, keeping brush sterically extended and causing loss of mechanical strength",
+            "driver": "nanoparticle core size / surface curvature: grafts on larger cores sit at smaller normal angles relative to each other, and reduced surface curvature keeps the brush in a sterically extended configuration, leading to brush collapse; additionally the surface area/volume ratio decreases, offsetting interfacial slip resistance by reducing viscoelasticity/flexural modulus",
+            "response_property": "dynamic overlap shear strength",
+            "direction": "↓ (larger nanoparticle core size gives decreased mechanical strength)",
+            "material_family": "PGNP-filled and bare SiO2-filled acrylate PSA films with SiO2 cores of varying size",
+            "scope_features": "author notes the curvature/brush-collapse explanation does not account for the decline in bare SiO2-filled PSAs, so surface area/volume ratio is hypothesized as an additional factor",
+            "mechanism_category": "author hypothesis",
+            "evidence_refs": [
+              "EV-000084"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+            "name": "Viscoelastic flow into surface microfeatures creates large interfacial area for van der Waals adhesion",
+            "driver": "soft, viscoelastic nature of the PSA allowing it to flow into and permeate surface microfeatures of the substrate, creating a very large interface",
+            "response_property": "adhesion (substrate adhesion via van der Waals forces)",
+            "direction": "↑",
+            "material_family": "elastomeric pressure-sensitive adhesives generally",
+            "scope_features": "stated as the general adhesion mechanism of PSAs; author notes PSAs are only useful between Tg and Tm of the elastomer and rely on noncovalent interactions",
+            "mechanism_category": "background/established mechanism (stated in introduction, others' prior work)",
+            "evidence_refs": [
+              "EV-000085"
+            ]
+          },
+          {
+            "id": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+            "name": "Elastomer crosslinking raises cohesive strength and extends temperature window at the cost of adhesive power",
+            "driver": "crosslinking of the elastomer (e.g., with acrylic acid moieties and metal salts)",
+            "response_property": "cohesive strength and functional temperature window versus adhesive power",
+            "direction": "cohesive strength ↑ and temperature window ↑; adhesive power ↓",
+            "material_family": "acrylate pressure-sensitive adhesive elastomers",
+            "scope_features": "stated as background from prior literature; the present work employs metal coordination crosslinking with Al(acac)3",
+            "mechanism_category": "background/established mechanism (prior literature, refs 4-6)",
+            "evidence_refs": [
+              "EV-000086"
+            ]
+          }
+        ]
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MC_B011_P0035_PSA_ELASTOMER",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The adhesive elastomer blend (67 wt % nBA, 30 wt % 2-ethylhexyl acrylate, and 3 wt % AA) and tape backing material (etched PET film and release liner) were provided by industry partners at tesa SE.",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "MON_nBA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The monomers nBA (≥99%) and tert-Butyl acrylate (tBA) (98%) were purchased from Sigma-Aldrich and were passed through a column of basic alumina to remove the inhibitor prior to all polymerizations.",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "MON_2EHA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The adhesive elastomer blend (67 wt % nBA, 30 wt % 2-ethylhexyl acrylate, and 3 wt % AA) and tape backing material (etched PET film and release liner) were provided by industry partners at tesa SE.",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "MON_AA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Crosslinking of the elastomer (such as with acrylic acid (AA) moieties and metal salts) has proven effective at increasing cohesive strength",
+        "source_loc": "Introduction",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "MON_tBA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The monomers nBA (≥99%) and tert-Butyl acrylate (tBA) (98%) were purchased from Sigma-Aldrich and were passed through a column of basic alumina to remove the inhibitor prior to all polymerizations.",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "MC_B011_P0035_PGNP_53nm_152k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "MC_B011_P0035_PGNP_52nm_44k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "MC_B011_P0035_PGNP_52nm_93k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "MC_B011_P0035_PGNP_52nm_183k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "MC_B011_P0035_PGNP_99nm_111k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "MC_B011_P0035_PGNP_222nm_207k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_loc": "Table 1, PGNP Compositional Information",
+        "source_kind": "text_table",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "MC_B011_P0035_GRAFT_PnBA_co_AA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The PGNPs used in this study consisted of SiO2 NP cores grafted with an elastomer corona of poly(n-butyl acrylate-co-AA) (poly(nBA-co-AA)) chains, with the AA monomers representing ∼6 mol % of the polymer brush.",
+        "source_loc": "Results",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "MAT_SiO2_CORE",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Monodisperse SiO2 NPs were obtained via the Stöber process.",
+        "source_loc": "Experimental Section, Synthesis of Silica Nanoparticles with Surface-Tethered ATRP Initiator",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "MAT_BHE",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+        "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "MAT_Al_acac3",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The crosslinking agent aluminium(III) acetylacetonate (Al(acac)3) (99%) was purchased from Sigma-Aldrich and was stored as a stock solution in acetone (3 wt %).",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "MC_B011_P0035_FREE_PnBA_co_AA_110k",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "PC_B011_P0035_BHE_SYNTHESIS",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "2-bromoisobutyryl bromide and 5-hexen-1-ol were combined via esterification to form the intermediate 1-(2-bromo-2-methyl)propionyloxy-5-hexene, which was subsequently reacted with triethoxysilane via hydrosilylation to yield (2-bromo-2-methyl)propionyloxyhexyltriethoxysilane (BHE).",
+        "source_loc": "Experimental Section, Synthesis of Surface-Tetherable ATRP Initiator",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "PC_B011_P0035_SIO2_SYNTHESIS",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "The solution was heated to 55 °C with a temperature-controlled heating mantle and allowed to equilibrate for 1 h. Tetraethoxysilane (57 mL) was then added quickly under 400 rpm stirring, at which point the stirring was reduced to 150 rpm and the reaction was allowed to proceed for 3 h. The temperature was then reduced to 40 °C and a 10-fold excess of BHE (∼16 g) was added incrementally over a 24 h period.",
+        "source_loc": "Experimental Section, Synthesis of Silica Nanoparticles with Surface-Tethered ATRP Initiator",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "PC_B011_P0035_SI_ATRP",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "nBA (7.8 mL/5.4 × 10 −2 mol), tBA (0.45 mL/3.1 × 10 −3 mol), and anisole (12.55 mL) were added to an oven-dried 25 mL Schlenk flask... the flask was immediately immersed in an 80 °C oil bath and allowed to proceed.",
+        "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "PC_B011_P0035_TBA_DEPROTECTION",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "To convert tBA units to AA, deprotection with ∼160 equiv TFA was carried out in toluene over 24 h at RT.",
+        "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "PC_B011_P0035_FREE_POLYMER_SYNTHESIS",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "a ratio of EBiB/Cu(II)/Me6TREN/Sn(II)/nBA/tBA of 1:0.35:1.75:1.05:2292:121 along with an equal volume of anisole was added to a 100 mL Schlenk flask... Deprotection of tBA to AA took place in dichloromethane with 160 equiv of TFA at RT for 24 h",
+        "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "PC_B011_P0035_PSA_FILM_CASTING",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "The Al(acac)3 crosslinker (0.0−0.2 wt % relative to dry elastomer) was then added... The mixture was then poured out onto release liner and spread to a height of 300 μm with a doctor blade film applicator. The spread film was then placed in a drying oven preheated to 90 °C to remove solvent for 90 min. Dry films were then crosslinked at 120 °C for 20 min",
+        "source_loc": "Experimental Section, Preparation of PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "PC_B011_P0035_PSA_TAPE_REF",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "The etched PET backing material was then applied to the free side of the elastomer film to produce PSA tape reference samples. Double-sided PSA tape samples for dynamic shear testing were prepared by fixing the elastomer to both sides of the PET backer.",
+        "source_loc": "Experimental Section, Preparation of PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "PC_B011_P0035_PGNP_PSA_FILM",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "Films of varying PGNP/tesa elastomer w/w ratios were prepared with a total dry weight of 2.0 g and a total solvent weight of 8.0 g using the same general procedure as for the reference films. Al(acac)3 crosslinker concentration was measured out relative to the total dry polymeric material (PGNP polymer grafts and free elastomer), not counting the SiO2 cores.",
+        "source_loc": "Experimental Section, Preparation of PGNP-PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "PC_B011_P0035_BARE_SIO2_CONTROL_FILM",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "the results were compared against control films of either neat polymer or polymer with added silanol-terminated SiO2 particles.",
+        "source_loc": "Results",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "PC_B011_P0035_BINARY_CONTROL_FILM",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "Further testing of the multivalency concept was conducted with a binary mixture of 52 nm bare SiO2 and ungrafted 110 kDa P(nBa-co-AA) in respective amounts commensurate to the organic/inorganic wt % for the 52 nm/93 kDa PGNPs given in Table 1. In these samples, the concentration of the nanoparticle filler was fixed at ∼80 ppm",
+        "source_loc": "Results",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "TP_B011_P0035_STATIC_SHEAR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "PSA tape samples were cut into 6.35 mm wide strips with a double-bladed precision sample cutter and fixed to precleaned stainless steel testing plates. A 2.0 kg steel roller was run back and forth along each tape sample... 500 g steel weights were then hung shock-free from the fastener ends of the tape samples.",
+        "source_loc": "Experimental Section, Static Shear Testing of PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "TP_B011_P0035_PEEL_ADHESION",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Peel adhesion testing was carried out with an Imada MX-110 motorized test stand equipped with 180° peel testing fixtures according to ASTM D3330 (method B).",
+        "source_loc": "Experimental Section, Peel Adhesion Testing of PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "TP_B011_P0035_DYNAMIC_SHEAR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The specimens were then subjected to shear stress until failure at a constant crosshead speed of 10 mm/min.",
+        "source_loc": "Experimental Section, Dynamic Shear Testing of PSA Tape Samples",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "TP_B011_P0035_GPC",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Polymer chain molecular weight distribution was assessed with gel-permeation chromatography (GPC)",
+        "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "TP_B011_P0035_TGA",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "grafting density (σ, chains nm −2 ) of polymer chains on the nanoparticle core surface was determined with thermogravimetric analysis",
+        "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "TP_B011_P0035_1H_NMR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "copolymer composition was assessed with high-resolution 1 H NMR",
+        "source_loc": "Experimental Section, Synthesis and Characterisation of Crosslinkable Nanocomposite Brushes",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "TP_B011_P0035_TEM",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Mean particle diameters and standard deviations were obtained by ImageJ analysis of transmission electron microscopy images taken at MIT MRSEC.",
+        "source_loc": "Experimental Section, Synthesis of Silica Nanoparticles with Surface-Tethered ATRP Initiator",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "53.3 ± 6.6",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "151,610",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.228",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000037",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.951:0.049",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000038",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.123",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000039",
+        "target_ref": "PR_B011_P0035_T1_53NM_152K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "33.049",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 53 nm SiO2-g-152 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "53 nm SiO2-g-152 kDa P(nBA-co-AA)|53.3 ± 6.6|151,610|2.228|0.951:0.049|0.123|33.049",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000040",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "51.8 ± 6.0",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000041",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "43,650",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000042",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.443",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000043",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.942:0.058",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000044",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.135",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000045",
+        "target_ref": "PR_B011_P0035_T1_52NM_44K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "57.509",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-44 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-44 kDa P(nBA-co-AA)|51.8 ± 6.0|43,650|1.443|0.942:0.058|0.135|57.509",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000046",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "51.8 ± 6.0",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000047",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "92,752",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000048",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.271",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000049",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.944:0.056",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000050",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.129",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000051",
+        "target_ref": "PR_B011_P0035_T1_52NM_93K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "41.923",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-93 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-93 kDa P(nBA-co-AA)|51.8 ± 6.0|92,752|1.271|0.944:0.056|0.129|41.923",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000052",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "51.8 ± 6.0",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000053",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "183,012",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000054",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.523",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000055",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.943:0.057",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000056",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.117",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000057",
+        "target_ref": "PR_B011_P0035_T1_52NM_183K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "29.541",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 52 nm SiO2-g-183 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "52 nm SiO2-g-183 kDa P(nBA-co-AA)|51.8 ± 6.0|183,012|1.523|0.943:0.057|0.117|29.541",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000058",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "99.4 ± 11.1",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000059",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "111,393",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000060",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.292",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000061",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.942:0.058",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000062",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.147",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000063",
+        "target_ref": "PR_B011_P0035_T1_99NM_111K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "50.180",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 99 nm SiO2-g-111 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "99 nm SiO2-g-111 kDa P(nBA-co-AA)|99.4 ± 11.1|111,393|1.292|0.942:0.058|0.147|50.180",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000064",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_CORE_DIAM",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "222 ± 10.5",
+        "source_column_literal": "SiO2 core diameter (nm)",
+        "source_unit_literal": "nm",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000065",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "107,360",
+        "source_column_literal": "P(nBA-co-AA) Mn (g/mol)",
+        "source_unit_literal": "g/mol",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000066",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_DISPERSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.224",
+        "source_column_literal": "Mw/Mn",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000067",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_NBA_AA_RATIO",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.941:0.059",
+        "source_column_literal": "nBA/AA molar ratio",
+        "source_unit_literal": "dimensionless",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000068",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_GRAFT_DENSITY",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.082",
+        "source_column_literal": "σ (chains nm−2)",
+        "source_unit_literal": "chains nm−2",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000069",
+        "target_ref": "PR_B011_P0035_T1_222NM_207K_SIO2_WT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "78.122",
+        "source_column_literal": "wt % SiO2",
+        "source_unit_literal": "wt %",
+        "source_loc": "Table 1, PGNP Compositional Information, row 222 nm SiO2-g-207 kDa P(nBA-co-AA)",
+        "source_kind": "text_table",
+        "source_excerpt": "222 nm SiO2-g-207 kDa P(nBA-co-AA)|222 ± 10.5|107,360|2.224|0.941:0.059|0.082|78.122",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000070",
+        "target_ref": "PR_B011_P0035_FREE_POLYMER_MN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "Mn = 110,897 g/mol",
+        "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+        "source_kind": "methods_text",
+        "source_excerpt": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000071",
+        "target_ref": "PR_B011_P0035_FREE_POLYMER_NBA_AA",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "nBa/AA = 0.943:0.057",
+        "source_loc": "Experimental Section, Synthesis of Free P(nBa-co-AA)",
+        "source_kind": "methods_text",
+        "source_excerpt": "The resulting polymer had a number-averaged molecular weight of Mn = 110,897 g/mol by GPC and a composition of nBa/AA = 0.943:0.057 by NMR.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000072",
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_NONXL",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "approximately 15% lower",
+        "source_loc": "Results (paragraph on binary mixture control)",
+        "source_kind": "body_text",
+        "source_excerpt": "Dynamic overlap shear testing revealed that, for non-crosslinked films, PSAs with the free polymer and bare silica nanofiller exhibited mechanical strengths approximately 15% lower than those of PGNP-filled PSAs",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000073",
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_UNFILLED",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "approximately 35",
+        "source_loc": "Results (paragraph on binary mixture control)",
+        "source_kind": "body_text",
+        "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000074",
+        "target_ref": "PR_B011_P0035_BINARY_CONTROL_SHEAR_XL_VS_PGNP",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "46%",
+        "source_loc": "Results (paragraph on binary mixture control)",
+        "source_kind": "body_text",
+        "source_excerpt": "in the case of crosslinked PSAs (Figure 3, red), the reduction in strength from the binary nanofiller was significantly more dramatic, falling approximately 35 and 46% below unfilled and PGNP-filled films, respectively.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000075",
+        "target_ref": "PR_B011_P0035_STATIC_TTF_MEDIAN_INCREASE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "nearly threefold over the median failure time of the control film",
+        "source_loc": "Results (paragraph on PGNP content / static shear)",
+        "source_kind": "body_text",
+        "source_excerpt": "showed an even greater increase of nearly threefold over the median failure time of the control film (Table S2).",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000076",
+        "target_ref": "PR_B011_P0035_STATIC_TTF_MEAN_INCREASE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "maximum of over twofold that of the polymer-only control PSA at 45 ppm PGNPs",
+        "source_loc": "Results (paragraph on PGNP content / static shear)",
+        "source_kind": "body_text",
+        "source_excerpt": "The mean time-tod-failure (TTF) of the PSA specimens concomitantly increased with PGNP content before reaching a maximum of over twofold that of the polymer-only control PSA at 45 ppm PGNPs.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000077",
+        "target_ref": "PR_B011_P0035_CONCLUSION_STATIC_HANG_INCREASE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "up to threefold increase in hang time under static load",
+        "source_loc": "Conclusions",
+        "source_kind": "body_text",
+        "source_excerpt": "PGNPs have been shown to significantly enhance cohesive strength over control films, as measured by an up to threefold increase in hang time under static load and an up to 33% increase in shear resistance under dynamic load.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000078",
+        "target_ref": "PR_B011_P0035_CONCLUSION_SHEAR_INCREASE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "up to 33% increase in shear resistance",
+        "source_loc": "Conclusions",
+        "source_kind": "body_text",
+        "source_excerpt": "PGNPs have been shown to significantly enhance cohesive strength over control films, as measured by an up to threefold increase in hang time under static load and an up to 33% increase in shear resistance under dynamic load.",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000079",
+        "target_ref": "ME_B011_P0035_MULTIVALENT_BRUSH_REINFORCEMENT",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Additionally, the particle acts as a central “node” for the polymer chains grafted to its surface, allowing the entire mass of a polymer brush to act as a collective unit, thereby increasing the multivalency of the interchain interactions (i.e., chain entanglements and metal salt-mediated crosslinking). Thus, the PGNPs can significantly improve the cohesive strength of the film even at low particle concentrations (<5 wt %) without adversely affecting material processability.",
+        "source_loc": "Introduction (final paragraph)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000080",
+        "target_ref": "ME_B011_P0035_DISTRIBUTION_OF_INTERACTIONS",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This hypothesis is further supported by the lack of a consistent trend in fracture energies between the three experimental groups, indicating that the total number of strain-resisting interactions is not changing to any significant degree, but rather that differences in their distribution throughout the matrix must therefore be responsible for the improved shear resistance.",
+        "source_loc": "Results (paragraph following dynamic shear of non-crosslinked films)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000081",
+        "target_ref": "ME_B011_P0035_FILLER_AGGREGATION_STRESS_ACCUMULATION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This suggests a common mechanism for decline such as aggregation due to chemical incompatibility, consistent with prior investigations on other composite PSAs. In these investigations, the agglomerated particles act as significant stress accumulators, thereby weakening PSA shear strength by serving as nucleation sites for cohesive failure.",
+        "source_loc": "Results (paragraph on filler content sweeps of non-crosslinked films)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000082",
+        "target_ref": "ME_B011_P0035_CROSSLINKER_WORSENS_PGNP_AGGREGATION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "We hypothesize that the inclusion of the crosslinker may worsen PGNP aggregation beyond the critical concentration, as the PGNPs may preferentially crosslink with each other rather than with the surrounding matrix.",
+        "source_loc": "Results (paragraph on highly crosslinked filler content sweeps)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000083",
+        "target_ref": "ME_B011_P0035_GRAFT_LENGTH_ENTROPIC_COLLAPSE",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "However, longer brush-bound polymer chains can also result in entropic collapse in which they entangle with one another, resulting in lower brush-matrix miscibility as the entangled brush chains push the surrounding matrix away rather than engage in beneficial crosslinking interactions.",
+        "source_loc": "Results (paragraph introducing graft length dependence)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000084",
+        "target_ref": "ME_B011_P0035_CORE_CURVATURE_BRUSH_CONFIGURATION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The reduced surface curvature would therefore keep the brush in a sterically extended configuration, leading to the same type of brush collapse and loss of mechanical strength as for long-graft PGNPs. This does not, however, explain the decline in mechanical strength for bare SiO2-filled PSAs. It is therefore hypothesized that the surface area/volume ratio is an important factor as well, in that the mechanical benefit from interfacial slip resistance is offset by the decrease in viscoelasticity/flexural modulus due to the increased size of the nanoparticle fillers.",
+        "source_loc": "Results (paragraph on core size dependence)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000085",
+        "target_ref": "ME_B011_P0035_PSA_FLOW_VAN_DER_WAALS_ADHESION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The soft, viscoelastic nature of PSAs allows them to flow into and permeate the surface microfeatures of a given substrate, providing a very large interface through which van der Waals forces act to hold the material in place.",
+        "source_loc": "Introduction (first paragraph)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      },
+      {
+        "evidence_id": "EV-000086",
+        "target_ref": "ME_B011_P0035_ELASTOMER_CROSSLINKING_TRADEOFF",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Crosslinking of the elastomer (such as with acrylic acid (AA) moieties and metal salts) has proven effective at increasing cohesive strength and extending the functional temperature window, but at the cost of adhesive power.",
+        "source_loc": "Introduction (first paragraph)",
+        "source_kind": "body_text",
+        "source_file": "B011_P0035_full.md"
+      }
+    ],
+    "wikilink_repairs": [],
+    "spectral_migrations": []
+  },
+  "scientifically_verified": false
+}

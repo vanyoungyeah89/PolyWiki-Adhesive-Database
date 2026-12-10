@@ -1,0 +1,823 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-PVA",
+        "name": "poly(vinyl alcohol)",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "SM-PVA-repeating-unit",
+            "role": "repeat_unit"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-PVA-repeating-unit",
+        "name": "vinyl alcohol repeating unit of PVA",
+        "material_type": "repeat_unit",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-pectin",
+        "name": "pectin from citrus peels",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-tannic-acid",
+        "name": "tannic acid",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SM-borax",
+        "name": "borax (sodium tetraborate decahydrate)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PVA-hydrogel",
+        "name": "PVA hydrogel (PVA + borax)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PVA",
+            "role": "network_polymer"
+          },
+          {
+            "ref": "SM-borax",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PP-hydrogel",
+        "name": "PVA-pectin (PP) hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PVA",
+            "role": "network_polymer"
+          },
+          {
+            "ref": "MC-pectin",
+            "role": "blend_component"
+          },
+          {
+            "ref": "SM-borax",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PPT-hydrogel",
+        "name": "PVA-pectin-tannic acid (PPT) ionotronic hydrogel, PP2.0T1.5",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC-PVA",
+            "role": "network_polymer"
+          },
+          {
+            "ref": "MC-pectin",
+            "role": "blend_component",
+            "amount": 2.0,
+            "unit": "g"
+          },
+          {
+            "ref": "MC-tannic-acid",
+            "role": "blend_component",
+            "amount": 1.5,
+            "unit": "g"
+          },
+          {
+            "ref": "SM-borax",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-PVA-solution",
+        "name": "PVA solution preparation",
+        "stage": "synthesis",
+        "components": [
+          {
+            "ref": "MC-PVA",
+            "amount": 10,
+            "unit": "g"
+          },
+          {
+            "ref": "SM-deionized-water",
+            "amount": 90,
+            "unit": "mL"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "temperature",
+            "value": "90",
+            "unit": "°C"
+          },
+          {
+            "name": "stirring_time",
+            "value": "2",
+            "unit": "h"
+          }
+        ],
+        "form": "solution",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-pH-adjustment",
+        "name": "pH adjustment to 8 with NaOH",
+        "stage": "synthesis",
+        "components": [
+          {
+            "ref": "MC-PVA"
+          },
+          {
+            "ref": "MC-pectin"
+          },
+          {
+            "ref": "MC-tannic-acid"
+          },
+          {
+            "ref": "SM-NaOH",
+            "amount": 0.1,
+            "unit": "M"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pH",
+            "value": "8"
+          }
+        ],
+        "form": "solution",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-borax-crosslinking",
+        "name": "addition of 0.1 M borax to form PPT hydrogel",
+        "stage": "synthesis",
+        "components": [
+          {
+            "ref": "SM-borax",
+            "amount": 0.1,
+            "unit": "M"
+          },
+          {
+            "ref": "MC-PPT-hydrogel"
+          }
+        ],
+        "form": "hydrogel",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-DIW-3D-printing",
+        "name": "extrusion-based direct ink writing (DIW) 3D printing of PPT hydrogel",
+        "stage": "processing",
+        "components": [
+          {
+            "ref": "MC-PPT-hydrogel"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "nozzle_tip_diameter",
+            "value": "0.41",
+            "unit": "mm"
+          },
+          {
+            "name": "horizontal_movement_speed",
+            "value": "1",
+            "unit": "mm s−1"
+          },
+          {
+            "name": "extrusion_pressure",
+            "value": "200",
+            "unit": "kPa"
+          }
+        ],
+        "form": "printed pattern",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy (SEM) of freeze-dried hydrogels",
+        "technique": "SEM",
+        "instrument": "Hitachi S-4800 scanning electron microscope",
+        "sample_preparation": "frozen at 0 °C for 24 h, freeze-dried (SCIENTZ-10N) at −20 °C for 24 h, coated with 5 nm-thick Pt layer by metal sputtering (K575X sputter coater, Quorum Emitech, UK)",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-FTIR",
+        "name": "FT-IR spectroscopy (KBr tablet)",
+        "technique": "FT-IR",
+        "instrument": "Nicolet iS10, Thermo Fisher Scientific, USA",
+        "parameters": [
+          {
+            "name": "wavenumber_range",
+            "value": "400-4000",
+            "unit": "cm−1"
+          },
+          {
+            "name": "sampling_method",
+            "value": "potassium bromide (KBr) tablet"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-TGA",
+        "name": "Thermogravimetric analysis (TGA)",
+        "technique": "TGA",
+        "instrument": "TG209F1, Netzsch, Germany",
+        "parameters": [
+          {
+            "name": "sample_mass",
+            "value": "3-5",
+            "unit": "mg"
+          },
+          {
+            "name": "temperature_range",
+            "value": "50-700",
+            "unit": "°C"
+          },
+          {
+            "name": "heating_rate",
+            "value": "20",
+            "unit": "K min−1"
+          },
+          {
+            "name": "atmosphere",
+            "value": "N2"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-rheology-strain-sweep",
+        "name": "Dynamic strain sweep rheology",
+        "technique": "rheometry",
+        "instrument": "DHR-2 rheometer",
+        "parameters": [
+          {
+            "name": "sample_diameter",
+            "value": "20",
+            "unit": "mm"
+          },
+          {
+            "name": "sample_thickness",
+            "value": "2",
+            "unit": "mm"
+          },
+          {
+            "name": "angular_frequency",
+            "value": "6.28",
+            "unit": "rad s−1"
+          },
+          {
+            "name": "strain_range",
+            "value": "1-100",
+            "unit": "%"
+          }
+        ],
+        "sample_preparation": "hydrogel disks 20 mm diameter, 2 mm thickness between two parallel disks",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-rheology-frequency-sweep",
+        "name": "Dynamic frequency sweep rheology",
+        "technique": "rheometry",
+        "instrument": "DHR-2 rheometer",
+        "parameters": [
+          {
+            "name": "angular_frequency_range",
+            "value": "0.1-100",
+            "unit": "rad s−1"
+          },
+          {
+            "name": "strain",
+            "value": "1",
+            "unit": "%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-rheology-step-strain",
+        "name": "Continuous step strain recovery test",
+        "technique": "rheometry",
+        "instrument": "DHR-2 rheometer",
+        "parameters": [
+          {
+            "name": "applied_strains",
+            "value": "1 and 200",
+            "unit": "%"
+          },
+          {
+            "name": "angular_frequency",
+            "value": "6.28",
+            "unit": "rad s−1"
+          },
+          {
+            "name": "strain_duration",
+            "value": "100",
+            "unit": "s"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-adhesion-pull-off",
+        "name": "Normal adhesion pull-off test",
+        "technique": "pull-off adhesion test",
+        "instrument": "custom-built adhesion tester",
+        "parameters": [
+          {
+            "name": "contact_area",
+            "value": "1 × 1",
+            "unit": "cm2"
+          },
+          {
+            "name": "preload",
+            "value": "20",
+            "unit": "kPa"
+          },
+          {
+            "name": "preload_duration",
+            "value": "10",
+            "unit": "s"
+          },
+          {
+            "name": "retraction_speed_range",
+            "value": "0.01-3",
+            "unit": "mm s−1"
+          },
+          {
+            "name": "replicates",
+            "value": "at least five",
+            "unit": "times"
+          }
+        ],
+        "sample_preparation": "PPT hydrogels (contact area 1 × 1 cm2) placed on lower substrate; substrates: porcine skin, glass, gloves, plastics",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-strain-sensing",
+        "name": "Strain-sensing resistance measurement",
+        "technique": "two-probe resistance measurement under tensile strain",
+        "instrument": "DAQ970A, KEYSIGHT, USA; custom-built strain-controllable equipment",
+        "parameters": [
+          {
+            "name": "initial_length",
+            "value": "0.5",
+            "unit": "cm"
+          },
+          {
+            "name": "thickness",
+            "value": "0.2",
+            "unit": "cm"
+          },
+          {
+            "name": "width",
+            "value": "2",
+            "unit": "cm"
+          },
+          {
+            "name": "applied_strain_range",
+            "value": "0-2000",
+            "unit": "%"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-PPT-residual-mass-800C",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-TGA",
+        "property": "residual_mass_at_800C",
+        "value": 27.2,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PP-residual-mass-800C",
+        "material": "MC-PP-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-TGA",
+        "property": "residual_mass_at_800C",
+        "value": 22.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVA-residual-mass-800C",
+        "material": "MC-PVA-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-TGA",
+        "property": "residual_mass_at_800C",
+        "value": 18.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVA-pore-size-SEM",
+        "material": "MC-PVA-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-SEM",
+        "property": "pore_size",
+        "value": 35.2,
+        "uncertainty": "± 5",
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PP-pore-size-SEM",
+        "material": "MC-PP-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-SEM",
+        "property": "pore_size",
+        "value": 72.6,
+        "uncertainty": "± 5",
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-pore-size-SEM",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-SEM",
+        "property": "pore_size",
+        "value": 53.8,
+        "uncertainty": "± 5",
+        "unit": "μm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-strength-porcine-skin",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "normal_adhesion_strength",
+        "value": 55.0,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "measurement_scope": "porcine skin substrate, retraction speed 3 mm s−1",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-strength-nitrile-gloves",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "normal_adhesion_strength",
+        "value": 80.7,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "measurement_scope": "nitrile gloves substrate, retraction speed 3 mm s−1",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-strength-glass",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "normal_adhesion_strength",
+        "value": 135.5,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "measurement_scope": "glass substrate, retraction speed 3 mm s−1",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-strength-polystyrene",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "normal_adhesion_strength",
+        "value": 169.3,
+        "unit": "kPa",
+        "value_type": "numerical",
+        "measurement_scope": "polystyrene plastic substrate, retraction speed 3 mm s−1",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-strength-porcine-skin-0.01mms",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "normal_adhesion_strength",
+        "value_range": "6.6-37.2",
+        "unit": "kPa",
+        "value_type": "numerical_range",
+        "measurement_scope": "porcine skin substrate, retraction speed 0.01 to 0.5 mm s−1",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-energy-porcine-skin",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "adhesion_energy",
+        "value_range": "2.2-11.8",
+        "unit": "J m−2",
+        "value_type": "numerical_range",
+        "measurement_scope": "porcine skin substrate, retraction speed 0.01 to 0.5 mm s−1",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-adhesion-energy-3mms",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-adhesion-pull-off",
+        "property": "adhesion_energy",
+        "value": 8.0,
+        "unit": "J m−2",
+        "value_type": "numerical",
+        "measurement_scope": "porcine skin substrate, retraction speed 3 mm s−1",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-conductivity-max",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": null,
+        "property": "ionic_conductivity",
+        "value": 4.7,
+        "unit": "mS m−1",
+        "value_type": "numerical",
+        "measurement_scope": "PPT hydrogel with 1.5 g tannic acid (PP2.0T1.5)",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-gauge-factor-low-strain",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 0.4,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 0-600%",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-gauge-factor-middle-strain",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 1.2,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 600-1400%",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PPT-gauge-factor-high-strain",
+        "material": "MC-PPT-hydrogel",
+        "process": "PC-borax-crosslinking",
+        "protocol": "TP-strain-sensing",
+        "property": "gauge_factor",
+        "value": 2.5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 1400-2000%",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-hydrogen-bonds-pectin-tannic-pore-size",
+        "name": "Strong hydrogen bonds among PVA, pectin and tannic acid reduce hydrogel pore size",
+        "driver": "formation of strong hydrogen bonds among PVA, pectin, and tannic acid",
+        "response_property": "pore_size",
+        "direction": "decrease",
+        "material_family": "PVA-pectin-tannic acid ionotronic hydrogels",
+        "scope_features": "tannic acid introduced into PP hydrogels binds the components and reduces pore size",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-pectin-interferes-PVA-conjunction-pore-size",
+        "name": "Pectin interferes with conjunction between PVA chains enlarging pore size",
+        "driver": "introduction of pectin interfering with the conjunction between PVA chains",
+        "response_property": "pore_size",
+        "direction": "increase",
+        "material_family": "PVA-pectin hydrogels",
+        "scope_features": "pectin addition to PVA hydrogel increases pore size relative to PVA hydrogel",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydrogen-bonds-pectin-increase-moduli",
+        "name": "Additional hydrogen bonds from pectin improve hydrogel stiffness",
+        "driver": "additional hydrogen bonds between pectin and PVA molecule chains and between pectin and tannic acid, ensuring sufficient reactions between borax and PVA",
+        "response_property": "storage_and_loss_moduli",
+        "direction": "increase",
+        "material_family": "PVA-pectin-tannic acid-borax hydrogels",
+        "scope_features": "pectin loading up to 2.0 g; further pectin loading (2.5 g) hinders PVA network binding",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-retraction-speed-elastic-adhesion",
+        "name": "Retraction-speed-dependent viscoelastic transition governs adhesion",
+        "driver": "retraction speed shifting hydrogel from viscous-like to elastic-like behavior",
+        "response_property": "normal_adhesion_strength",
+        "direction": "non_monotonic",
+        "material_family": "PVA-pectin-tannic acid ionotronic hydrogels",
+        "scope_features": "rapid retraction enables elastic-like behavior and hinders viscous deformation, increasing adhesion strength up to moderate speeds; too strong elastic behavior prevents maintaining interfacial adhesion at long distance at high speeds",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

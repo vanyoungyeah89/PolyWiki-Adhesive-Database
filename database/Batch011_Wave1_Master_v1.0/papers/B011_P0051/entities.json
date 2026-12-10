@@ -1,0 +1,565 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_hydrogel_PDMAEMA_PAM",
+        "name": "DMAEMA-AM copolymer hydrogel with MBA crosslinker (PDMAEMA/PAM network)",
+        "material_type": "crosslinked",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_P2EHA_graft_layer",
+        "name": "Poly(2-ethylhexyl acrylate) surface graft layer",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_grafted_hydrogel_2EHA",
+        "name": "Hydrogel with photografted P(2-EHA) adhesion surface layer",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_hydrogel_PDMAEMA_PAM",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC_P2EHA_graft_layer",
+            "role": "surface_graft"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_hydrogel_photopolymerization",
+        "process_stage": "synthesis",
+        "name": "UV photopolymerization of DMAEMA/AM/MBA solution (365 nm, 80 mW/cm2, 20 min)",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC_hydrogel_PDMAEMA_PAM"
+          }
+        ],
+        "conditions": {
+          "irradiation_wavelength": "365 nm LED",
+          "intensity": "80 mW/cm2",
+          "duration": "20 min"
+        },
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_photografting_2EHA",
+        "process_stage": "synthesis",
+        "name": "Hydrogen-abstraction photografting of 2-EHA with ITX (385 nm, 60 mW/cm2)",
+        "inputs": [
+          {
+            "ref": "MC_hydrogel_PDMAEMA_PAM",
+            "role": "substrate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_grafted_hydrogel_2EHA"
+          }
+        ],
+        "conditions": {
+          "irradiation_wavelength": "385 nm LED",
+          "intensity": "60 mW/cm2",
+          "duration": "different durations"
+        },
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_wash_ethyl_acetate",
+        "process_stage": "post-treatment",
+        "name": "Washing grafted hydrogel with ethyl acetate and nitrogen purge",
+        "inputs": [
+          {
+            "ref": "MC_grafted_hydrogel_2EHA",
+            "role": "workup_subject"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_grafted_hydrogel_2EHA"
+          }
+        ],
+        "conditions": {
+          "washing_solvent": "ethyl acetate",
+          "atmosphere": "nitrogen flow"
+        },
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_RTIR_conversion",
+        "name": "Real-time FTIR double-bond conversion measurement",
+        "technique": "real-time Fourier transform infrared spectroscopy",
+        "instrument": "Nicolet 5700",
+        "parameters": {
+          "resolution": "4 cm-1",
+          "scans": "one scan",
+          "band": "acrylate double bond absorption around 6200 cm-1",
+          "temperature": "room temperature"
+        },
+        "specimen": {
+          "mold": "2 mm-thick silicone mold, 11 mm diameter aperture clamped between glass slides",
+          "replicates": "series of RTIR runs repeated three times"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_tensile",
+        "name": "Tensile test of hydrogel",
+        "technique": "uniaxial tensile test",
+        "instrument": "universal test machine (E44.104, MTS, America) with 200 N load cell",
+        "parameters": {
+          "loading_rate": "50 mm/min"
+        },
+        "specimen": {
+          "shape": "dumbbell",
+          "gauge_length": "20 mm",
+          "width": "4 mm",
+          "thickness": "2 mm"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_contact_angle",
+        "name": "Water contact angle measurement",
+        "technique": "contact angle by contour image analysis",
+        "instrument": "OCA 25, DataPhysics, Germany",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SEM",
+        "name": "SEM morphology observation",
+        "technique": "scanning electron microscopy",
+        "instrument": "SEM, Zeiss Supra55, Germany",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UV_vis_transmittance",
+        "name": "UV-vis transmittance measurement",
+        "technique": "UV-vis spectroscopy",
+        "instrument": "UV spectrometer (UV2310II, Shanghai, Tianmei, China)",
+        "parameters": {
+          "wavelength_range": "400-800 nm"
+        },
+        "specimen": {
+          "thickness": "1 mm"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap_shear",
+        "name": "Lap shear adhesion test",
+        "technique": "lap shear test",
+        "instrument": "universal test machine (E44.104, MTS, America)",
+        "parameters": {
+          "loading_rate": "50 mm/min"
+        },
+        "specimen": {
+          "bonding_area": "20.0 mm x 20.0 mm"
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity",
+        "name": "Conductivity measurement by electrochemical workstation",
+        "technique": "electrochemical impedance/conductivity measurement",
+        "instrument": "electrochemical workstation (CHI 604E, Chenhua Instrument, China)",
+        "specimen": {
+          "configuration": "sample between two stainless steel electrodes"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_electromechanical",
+        "name": "Electromechanical strain-sensor response measurement",
+        "technique": "resistance change measurement under strain",
+        "instrument": "Keithley 2400 source meter",
+        "parameters": {
+          "GF_definition": "GF = (ΔR/R0)/ε",
+          "DH_definition": "DH = (A_loading - A_unloading)/A_loading x 100%"
+        },
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_double_bond_conversion_hydrogel_prep",
+        "material": "MC_hydrogel_PDMAEMA_PAM",
+        "process": "PC_hydrogel_photopolymerization",
+        "protocol": "TP_RTIR_conversion",
+        "property": "acrylate_double_bond_conversion",
+        "value": 100,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_note": "close to 100%",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conversion_2EHA_graft_with_DMAEMA",
+        "material": "MC_grafted_hydrogel_2EHA",
+        "process": "PC_photografting_2EHA",
+        "protocol": "TP_RTIR_conversion",
+        "property": "acrylate_double_bond_conversion",
+        "value": 80,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_note": "close to 80% within 15 min",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conversion_2EHA_graft_without_DMAEMA",
+        "material": "MC_hydrogel_PDMAEMA_PAM",
+        "process": "PC_photografting_2EHA",
+        "protocol": "TP_RTIR_conversion",
+        "property": "acrylate_double_bond_conversion",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_note": "less than 15%",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_contact_angle_after_10min_grafting",
+        "material": "MC_grafted_hydrogel_2EHA",
+        "process": "PC_photografting_2EHA",
+        "protocol": "TP_contact_angle",
+        "property": "water_contact_angle",
+        "value": 100,
+        "unit": "°",
+        "value_type": "numerical",
+        "value_note": "reached 100° after 10 min of UV irradiation",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_graft_layer_thickness",
+        "material": "MC_grafted_hydrogel_2EHA",
+        "process": "PC_photografting_2EHA",
+        "protocol": "TP_SEM",
+        "property": "graft_layer_thickness",
+        "value": 20,
+        "unit": "μm",
+        "value_type": "numerical",
+        "value_note": "about 20 μm, estimated thickness of the graft layer",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_transmittance_650nm",
+        "material": "MC_hydrogel_PDMAEMA_PAM",
+        "process": null,
+        "protocol": "TP_UV_vis_transmittance",
+        "property": "light_transmittance",
+        "value": 90,
+        "unit": "%",
+        "value_type": "numerical",
+        "value_note": "at wavelength 650 nm",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_max_NaCl",
+        "material": "MC_hydrogel_PDMAEMA_PAM",
+        "process": null,
+        "protocol": "TP_conductivity",
+        "property": "ionic_conductivity",
+        "value": 0.028,
+        "unit": "S/cm",
+        "value_type": "numerical",
+        "value_note": "at 2.5 M NaCl",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_current_at_2V",
+        "material": "MC_hydrogel_PDMAEMA_PAM",
+        "process": null,
+        "protocol": "TP_electromechanical",
+        "property": "current",
+        "value": 0.62,
+        "unit": "mA",
+        "value_type": "numerical",
+        "value_note": "at 2 V",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gauge_factor_0_100",
+        "material": "MC_grafted_hydrogel_2EHA",
+        "process": null,
+        "protocol": "TP_electromechanical",
+        "property": "gauge_factor",
+        "value": 1.92,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "value_note": "strain range 0-100%",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_response_time",
+        "material": "MC_grafted_hydrogel_2EHA",
+        "process": null,
+        "protocol": "TP_electromechanical",
+        "property": "response_time",
+        "value": 180,
+        "unit": "ms",
+        "value_type": "numerical",
+        "value_note": "upon 100% strain",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_surface_radicals_bond_graft_to_surface",
+        "name": "Radicals formed on PDMAEMA yield covalently bonded surface graft layer",
+        "driver": "Free radicals generated on the polymer PDMAEMA at the hydrogel surface by hydrogen abstraction",
+        "response_property": "adhesion strength and covalent bonding of grafted polymer to hydrogel surface",
+        "direction": "up",
+        "material_family": "hydrogels containing tertiary amine, ether, or hydroxyl groups on polymer network",
+        "scope_features": "ITX and 2-EHA are incompatible with water and remain at the surface; 2-EHA is hydrophobic and does not enter the hydrogel; 2959 has no absorption at 385 nm so no reaction inside hydrogel",
+        "mechanism_category": "author interpretation of experimental mechanism",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_hydrophobic_surface_reduces_contact_angle",
+        "name": "Hydrophobic graft changes surface from hydrophilic to hydrophobic, raising contact angle",
+        "driver": "Hydrophobic nature of grafted monomer 2-EHA on hydrogel surface",
+        "response_property": "water_contact_angle",
+        "direction": "up",
+        "material_family": "hydrogel surface-grafted with hydrophobic acrylate",
+        "scope_features": "Depends on grafting time/coverage; reported for 2-EHA photografting",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR_contact_angle_after_10min_grafting"
+        ],
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_hydrophobic_graft_retards_water_loss",
+        "name": "Hydrophobic graft layer on surface prevents interior water diffusion outward, improving water retention",
+        "driver": "Hydrophobic 2-EHA graft layer at the hydrogel surface",
+        "response_property": "water retention in air",
+        "direction": "up",
+        "material_family": "hydrogel with hydrophobic surface graft",
+        "scope_features": "Compared with unmodified hydrogel losing nearly all water after 72 h in air",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_AM_content_increases_strength_via_hydrogen_bonding_and_entanglement",
+        "name": "Increasing AM content strengthens hydrogel through interchain hydrogen bonding and physical entanglement",
+        "driver": "Interchain hydrogen bond interaction and physical entanglement increasing with AM content",
+        "response_property": "tensile_strength and elongation at break",
+        "direction": "up",
+        "material_family": "P(DMAEMA-AM) copolymer hydrogels",
+        "scope_features": "Until optimum mass ratio of AM:DMAEMA 7:3 chosen for subsequent testing",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_crosslinker_content_raises_modulus_lowers_elongation",
+        "name": "Increasing MBA crosslinker content raises crosslinking density and modulus but lowers elongation at break",
+        "driver": "Crosslinking density of the hydrogel increasing with MBA content",
+        "response_property": "elongation_at_break and elastic modulus/rigidity",
+        "direction": "down",
+        "material_family": "crosslinked acrylate/acrylamide hydrogels with MBA",
+        "scope_features": "Increasing heterogeneity of polymer network and brittleness upon crosslinker introduction",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_water_content_lowers_strength_raises_flexibility",
+        "name": "Increasing water content lowers crosslinking network density and modulus while increasing flexibility",
+        "driver": "Water content of the hydrogel",
+        "response_property": "tensile_strength, elongation_at_break, and elastic modulus",
+        "direction": "down",
+        "material_family": "as-prepared PDMAEMA/PAM hydrogels",
+        "scope_features": "Reported for water content variation in this hydrogel system",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_grafting_time_increases_adhesion",
+        "name": "Adhesion strength increases with photografting time through polymerization kinetics",
+        "driver": "Photografting irradiation time influencing double bond conversion of 2-EHA",
+        "response_property": "adhesion strength",
+        "direction": "up",
+        "material_family": "hydrogel surface-grafted with 2-EHA",
+        "scope_features": "Depends on polymerization kinetics; adhesion lower than material-intrinsic adhesive hydrogels",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_ionic_conductivity_from_dissolved_salt",
+        "name": "Ionic conductivity arises from dissolved Na+ and Cl- ions, increasing with NaCl concentration",
+        "driver": "Dissolved Na+ and Cl- ions in the hydrogel",
+        "response_property": "ionic_conductivity",
+        "direction": "up",
+        "material_family": "salt-loaded (NaCl) hydrogels",
+        "scope_features": "Conductivity increases with NaCl concentration; reported reaching 0.028 S/cm",
+        "mechanism_category": "author interpretation",
+        "support_list": [
+          "PR_conductivity_max_NaCl"
+        ],
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_mechanical_mismatch_lowers_hysteresis_versus_filler_sensors",
+        "name": "Absence of rigid filler avoids mechanical mismatch, yielding low hysteresis relative to solid-filler strain sensors",
+        "driver": "Lack of mechanical mismatch between rigid filler and flexible substrate in the ionic hydrogel sensor",
+        "response_property": "degree_of_hysteresis",
+        "direction": "down",
+        "material_family": "ionic hydrogel strain sensors versus solid conductive filler-based strain sensors",
+        "scope_features": "According to previous studies; hysteresis measured at 300% strain",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

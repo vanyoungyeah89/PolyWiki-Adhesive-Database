@@ -1,0 +1,707 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-Cn-copolymers",
+        "name": "NB-Bpin/norbornene random copolymers (Cn series)",
+        "material_type": "copolymer",
+        "components": [],
+        "sequence_structure": "random",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-NBBpin-monomer",
+        "name": "norbornylboronic acid pinacol ester (NB-Bpin)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-NBBpin-synthesis",
+        "name": "Synthesis of NB-Bpin monomer via Diels-Alder reaction",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-NBBpin-monomer",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "Diels-Alder reaction"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-ROMP-copolymerization",
+        "name": "ROMP copolymerization of NB-Bpin and NBE",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "MC-NBBpin-monomer",
+            "role": "monomer"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "ring-opening metathesis copolymerization (ROMP)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-hot-press-film",
+        "name": "Hot-pressing of polymer film",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-Cn-copolymers",
+            "role": "polymer"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "hot-pressing to 0.1 mm-thick film"
+          },
+          {
+            "order": 2,
+            "operation": "punching 1 cm diameter discs (~8 mg)"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-lap-shear-bonding-steel-3min",
+        "name": "Bonding of lap-shear specimen (160 °C, 3 min)",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-Cn-copolymers",
+            "role": "adhesive"
+          }
+        ],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "place disc between two steel sheets"
+          },
+          {
+            "order": 2,
+            "operation": "hot-press at 160 °C for 3 min"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-thermal-reprocessing",
+        "name": "Thermal reprocessing of recovered polymer for reuse as adhesive",
+        "stage": "processing",
+        "inputs": [],
+        "operations": [
+          {
+            "order": 1,
+            "operation": "water-induced interfacial failure to recover polymer"
+          },
+          {
+            "order": 2,
+            "operation": "thermal reprocessing"
+          },
+          {
+            "order": 3,
+            "operation": "reuse as adhesive for steel substrates"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-tensile-mechanical",
+        "name": "Tensile mechanical testing of polymers",
+        "technique": "tensile test",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-lap-shear-steel",
+        "name": "Lap-shear test on steel substrates",
+        "technique": "lap-shear test",
+        "parameters": {
+          "bonding_temperature": "160 °C",
+          "bonding_time": "3 min (10 min for C50, C70, and Poly(NB-Bpin))"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy of polymer film surfaces",
+        "technique": "XPS",
+        "parameters": {
+          "regions": "B 1s and O 1s"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-SEM",
+        "name": "Scanning electron microscopy of polymer film surfaces",
+        "technique": "SEM",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-Tg-C5",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 57.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-molpct-C10",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_molar_fraction",
+        "value": 10.3,
+        "unit": "mol %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-wtpct-C10",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_mass_fraction",
+        "value": 21.2,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tg-C10",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 62.7,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-molpct-C15",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_molar_fraction",
+        "value": 16.2,
+        "unit": "mol %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-wtpct-C15",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_mass_fraction",
+        "value": 31.2,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tg-C15",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 67.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-molpct-C30",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_molar_fraction",
+        "value": 29.3,
+        "unit": "mol %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-wtpct-C30",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_mass_fraction",
+        "value": 49.2,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tg-C30",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 78.2,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-molpct-C50",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_molar_fraction",
+        "value": 48.9,
+        "unit": "mol %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-wtpct-C50",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_mass_fraction",
+        "value": 69.1,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tg-C50",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 91.1,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-molpct-C70",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_molar_fraction",
+        "value": 68.4,
+        "unit": "mol %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-NBBpin-wtpct-C70",
+        "material": "MC-Cn-copolymers",
+        "property": "NB-Bpin_unit_mass_fraction",
+        "value": 83.5,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Tg-C70",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "glass_transition_temperature",
+        "value": 101.6,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C5",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 100,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C5",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.94,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C10",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 102,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C10",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.98,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C15",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 105,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C15",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.96,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C30",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 113,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C30",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.94,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C50",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 123,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C50",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.95,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Mn-C70",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "number_average_molecular_weight",
+        "value": 132,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Dispersity-C70",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-ROMP-copolymerization",
+        "protocol": null,
+        "property": "dispersity",
+        "value": 1.93,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-LapShear-C30-steel-max",
+        "material": "MC-Cn-copolymers",
+        "process": "PC-lap-shear-bonding-steel-3min",
+        "protocol": "TP-lap-shear-steel",
+        "property": "lap_shear_strength",
+        "value": 10.38,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000079"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-random-copolymerization-interchain-metathesis",
+        "name": "Interchain metathesis randomizes comonomer distribution in ROMP copolymers",
+        "driver": "reversible intra- and interchain metathesis (backbiting and chain-exchange reactions) during ROMP",
+        "response_property": "comonomer sequence distribution (random)",
+        "direction": "randomization (independent of reactivity ratios)",
+        "material_family": "ROMP random copolymers of norbornene and NB-Bpin",
+        "scope_features": "Although NBE homopolymerization rate is more than ten times that of NB-Bpin, interchain metathesis randomizes distribution; evidenced by copolymers matching feed ratio and Gordon-Taylor fit of Tg.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000100"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-Kinetics-quantitative-conversion-high-ring-strain",
+        "name": "High ring strain of NBE and NB-Bpin gives quantitative conversion",
+        "driver": "high ring strain energies of NBE and NB-Bpin",
+        "response_property": "monomer conversion (match of copolymer composition to feed)",
+        "direction": "up (high ring strain -> quantitative conversion)",
+        "material_family": "ROMP of strained norbornene derivatives",
+        "scope_features": "Attributed to high ring strain energies of both monomers; the actual copolymer composition closely matches feed ratios.",
+        "mechanism_category": "author interpretation",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000101"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-failure-mode-lap-shear-min-cohesive-interfacial",
+        "name": "Lap-shear failure mode governed by the weaker of cohesive and interfacial strengths",
+        "driver": "balance between cohesive strength and interfacial strength (S_L-P = min(S_co, S_in))",
+        "response_property": "failure_mode and lap_shear_strength",
+        "direction": "interface-controlled when S_in < S_co (interfacial failure); cohesive failure when S_co < S_in",
+        "material_family": "structural adhesives",
+        "scope_features": "The failure mode is governed by the balance between cohesive strength and interfacial strength, both composition-dependent. Poly(NBE) shows mixed failure at low strength; Poly(NB-Bpin) shows interfacial failure because high cohesive strength is not matched by interfacial strength.",
+        "mechanism_category": "author model (eq 6)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000106"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-interfacial-kinetics-segmental-motion",
+        "name": "Interfacial bonding kinetics limited by polymer segmental motion rather than interfacial chemical reaction",
+        "driver": "polymer segmental motion transporting boronic ester groups to the interface (vs interfacial chemical reaction)",
+        "response_property": "interfacial interaction rate constant k (interfacial strength development kinetics)",
+        "direction": "k varies with copolymer Tg (differing by more than an order of magnitude across compositions)",
+        "material_family": "boronic ester-functionalized random copolymers",
+        "scope_features": "If the process were reaction-controlled, k would be composition-independent; observed fitted k differing by more than an order of magnitude contradicts that, so segmental motion plays a more important role. VFT (and Adam-Gibbs modified VFT) describe the data; WLF fit was unsatisfactory because surface Tg is lower than bulk Tg.",
+        "mechanism_category": "classical theory (Arrhenius, WLF, VFT, Adam-Gibbs) with author inference",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000108"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-work-of-debonding-energy-dissipation-boronic-ester",
+        "name": "Interfacial energy dissipation enhanced by increased number of dynamic boronic ester groups",
+        "driver": "increased number of dynamic boronic ester groups",
+        "response_property": "work_of_debonding",
+        "direction": "up to a maximum then slight decline (less pronounced than toughness)",
+        "material_family": "boronic ester-functionalized adhesives",
+        "scope_features": "Offered as possible explanation for why work of debonding aligns with toughness but with a less pronounced decrease.",
+        "mechanism_category": "author interpretation (proposed)",
+        "support_list": [],
+        "contradict_list": [],
+        "evidence_refs": [
+          "EV-000111"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

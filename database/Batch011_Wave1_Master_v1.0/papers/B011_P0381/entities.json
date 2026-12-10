@@ -1,0 +1,494 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "BSA",
+        "name": "Bovine serum albumin",
+        "material_type": "protein",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "soy_protein_isolate",
+        "name": "Soy protein isolate",
+        "material_type": "protein",
+        "components": [
+          {
+            "ref": "soy_protein",
+            "role": "protein",
+            "amount": 92,
+            "unit": "wt%",
+            "basis": "as-received isolate composition"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "soy_protein",
+        "name": "Soy protein",
+        "material_type": "protein",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ascorbic_acid",
+        "name": "Ascorbic acid",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "maillard_BSA_adhesive",
+        "name": "BSA–ascorbic acid Maillard cross-linked adhesive",
+        "material_type": "crosslinked_protein",
+        "components": [
+          {
+            "ref": "BSA",
+            "role": "protein backbone"
+          },
+          {
+            "ref": "ascorbic_acid",
+            "role": "cross-linker / reducing sugar"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "maillard_soy_adhesive",
+        "name": "Soy protein–ascorbic acid Maillard cross-linked adhesive",
+        "material_type": "crosslinked_protein",
+        "components": [
+          {
+            "ref": "soy_protein",
+            "role": "protein backbone"
+          },
+          {
+            "ref": "ascorbic_acid",
+            "role": "cross-linker / reducing sugar"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "aluminum_6061-T6",
+        "name": "Aluminum 6061-T6 adherend",
+        "material_type": "metal",
+        "components": [],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "pine_wood",
+        "name": "Pine wood adherend",
+        "material_type": "wood",
+        "components": [],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "crosslinking_reaction_BSA_ascorbic",
+        "name": "BSA + ascorbic acid cross-linking reaction",
+        "stage": "synthesis",
+        "description": "Protein dissolved in double-distilled deionized water in 50 mL Falcon tubes, Parafilmed and shaken on their side at ~150 rpm in an incubator at controlled temperature.",
+        "inputs": [
+          {
+            "ref": "BSA",
+            "role": "protein"
+          },
+          {
+            "ref": "ascorbic_acid",
+            "role": "reducing sugar cross-linker"
+          }
+        ],
+        "products": [
+          {
+            "ref": "maillard_BSA_adhesive"
+          }
+        ],
+        "conditions": {
+          "solvent": "double-distilled deionized water",
+          "volume_ml": 3,
+          "shaking_rpm": 150,
+          "temperature_C": 25,
+          "pH": 7,
+          "reaction_time_days": 7
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "crosslinking_reaction_soy_ascorbic",
+        "name": "Soy protein isolate + ascorbic acid cross-linking reaction",
+        "stage": "synthesis",
+        "description": "Soy protein isolate combined with ascorbic acid in water and shaken at controlled temperature and time.",
+        "inputs": [
+          {
+            "ref": "soy_protein_isolate",
+            "role": "protein"
+          },
+          {
+            "ref": "ascorbic_acid",
+            "role": "reducing sugar cross-linker"
+          }
+        ],
+        "products": [
+          {
+            "ref": "maillard_soy_adhesive"
+          }
+        ],
+        "conditions": {
+          "solvent": "double-distilled deionized water",
+          "temperature_C": 25,
+          "pH": 7,
+          "reaction_time_days": 1
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "lap_shear_joint_cure_BSA",
+        "name": "Adhesive joint fabrication and cure (BSA on aluminum/wood)",
+        "stage": "processing",
+        "description": "Protein solution spread onto two adherends, overlapped, pressed with 55 g weights, set 30 min at room temperature, cured 23 h at 37 °C, cooled 30 min.",
+        "conditions": {
+          "solution_volume_uL": 7.5,
+          "overlap_cm2": "1.2 × 1.2",
+          "pressure_weight_g": 55,
+          "set_time_min": 30,
+          "cure_temperature_C": 37,
+          "cure_time_h": 23,
+          "cooling_time_min": 30
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "lap_shear_joint_cure_wood",
+        "name": "Adhesive joint fabrication and cure on wood substrates",
+        "stage": "processing",
+        "description": "Lap shear testing on wood substrates performed the same way as aluminum with 45 μL deposited instead of 7.5 μL.",
+        "conditions": {
+          "solution_volume_uL": 45,
+          "overlap_cm2": "1.2 × 1.2",
+          "pressure_weight_g": 55,
+          "set_time_min": 30,
+          "cure_temperature_C": 37,
+          "cure_time_h": 23,
+          "cooling_time_min": 30
+        },
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "lap_shear_instron_5544",
+        "name": "Single lap shear adhesion test",
+        "description": "Bulk adhesion tested in shear using an Instron 5544 Material Testing System with a 2000 N load cell and crosshead speed of 2 mm min−1; modification of ASTM D1002; at least 10 trials per data set; 90% confidence intervals reported.",
+        "instrument": "Instron 5544 Material Testing System",
+        "parameters": {
+          "load_cell_N": 2000,
+          "crosshead_speed_mm_per_min": 2,
+          "standard_reference": "ASTM D1002 (modified)",
+          "trials_minimum": 10,
+          "confidence_interval_percent": 90
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "uv_vis_cary_100",
+        "name": "UV–vis absorption spectroscopy",
+        "description": "UV–vis analysis on a Varian Cary 100 Bio UV–vis spectrophotometer; samples removed from reaction vessel at T=0 with controls at the same concentration as their reaction counterpart.",
+        "instrument": "Varian Cary 100 Bio UV–vis spectrophotometer",
+        "parameters": {},
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "circular_dichroism_jasco",
+        "name": "Circular dichroism spectroscopy",
+        "description": "Circular dichroism samples diluted to protein concentrations of 0.025 mg/mL and analyzed by a JASCO J-1500 spectrophotometer.",
+        "instrument": "JASCO J-1500 spectrophotometer",
+        "parameters": {
+          "protein_concentration_mg_per_mL": 0.025
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ftir_nicolet_6700",
+        "name": "FTIR spectroscopy",
+        "description": "Samples removed after optimal reaction times and lyophilized to dryness, then analyzed by a Thermo Nicolet 6700 FTIR/FT-Raman spectrophotometer.",
+        "instrument": "Thermo Nicolet 6700 FTIR/FT-Raman spectrophotometer",
+        "parameters": {
+          "sample_preparation": "lyophilized to dryness"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_BSA_aluminum_lapshear_opt",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength",
+        "value": 2.8,
+        "unit": "MPa",
+        "uncertainty": "± 0.7",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_ascorbic0_control_lapshear",
+        "material": "maillard_BSA_adhesive",
+        "process": "crosslinking_reaction_BSA_ascorbic",
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength",
+        "value_range": "0-0.1 MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_aluminum_lapshear_approx1MPa",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength",
+        "value": 1.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_Fe3_wood_delta",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength_increase_with_Fe3",
+        "value": 0.5,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_soy_Fe3_aluminum_delta",
+        "material": "maillard_soy_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength_increase_with_Fe3",
+        "value": 0.5,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_soy_wood_strength_approx2MPa",
+        "material": "maillard_soy_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength",
+        "value": 2.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_PVC_teflon_weak_bonding",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength_low_surface_energy_plastics",
+        "value": 0.1,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_viscosity_aluminum",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": null,
+        "property": "viscosity",
+        "value": 150,
+        "unit": "cSt",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_viscosity_wood",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": null,
+        "property": "viscosity",
+        "value": 500,
+        "unit": "cSt",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_soy_viscosity_wood",
+        "material": "maillard_soy_adhesive",
+        "process": null,
+        "protocol": null,
+        "property": "viscosity",
+        "value": 50,
+        "unit": "cSt",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_soy_viscosity_aluminum",
+        "material": "maillard_soy_adhesive",
+        "process": null,
+        "protocol": null,
+        "property": "viscosity",
+        "value": 60,
+        "unit": "cSt",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_BSA_commercial_alu_approx28",
+        "material": "maillard_BSA_adhesive",
+        "process": null,
+        "protocol": "lap_shear_instron_5544",
+        "property": "lap_shear_adhesion_strength",
+        "value": 2.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_maillard_crosslinking_lysine",
+        "name": "Maillard chemistry cross-links proteins at lysine residues, generating adhesion",
+        "driver": "Reaction of reducing sugar (ascorbic acid) carbonyls with protein amine groups, primarily on the lysine side chain, producing intermolecular cross-links (Maillard chemistry)",
+        "response_property": "lap shear adhesion strength",
+        "direction": "increase",
+        "material_family": "protein-based adhesives (bovine serum albumin and soy protein isolate cross-linked with ascorbic acid)",
+        "scope_features": "Requires addition of the reducing sugar; without ascorbic acid adhesion was close to nonexistent. Cross-linking extent must be moderate; excessive ascorbic acid or over-cross-linking decreases performance. Protein denaturation alone did not appear to be a key factor. Support from amino acid analysis (largest decrease of lysine), spectroscopic indicators of protein-sugar adducts, increased solution viscosity, and browning color; the mechanism is described by analogy to food Maillard chemistry.",
+        "mechanism_category": "empirical/author-proposed chemistry",
+        "support_list": [
+          "PR_BSA_ascorbic0_control_lapshear",
+          "PR_BSA_aluminum_lapshear_opt"
+        ],
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

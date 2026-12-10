@@ -1,0 +1,1260 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "name": "Pentablock copolymer P(D-A)2 (PDMS-DMAEMA-AMA)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "Br-PDMS-Br-macroinitiator",
+            "role": "macroinitiator_block"
+          },
+          {
+            "ref": "DMAEMA-monomer",
+            "role": "hydrophilic_block_monomer"
+          },
+          {
+            "ref": "AMA-monomer",
+            "role": "allyl_monomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "APCN-thiol-ene-conetwork",
+        "name": "Amphiphilic PDMS-DMAEMA/PETMP conetwork (cross-linked coating)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "PETMP-crosslinker",
+            "role": "crosslinker"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "iAPCN-zwitterionic-conetwork",
+        "name": "Surface-zwitterionized APCN (iAPCN) coating",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "APCN-thiol-ene-conetwork",
+            "role": "network_precursor"
+          },
+          {
+            "ref": "3-BPA-zwitterionizing-agent",
+            "role": "surface_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "DMAEMA-monomer",
+        "name": "N,N-Dimethylaminoethyl methacrylate (DMAEMA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "AMA-monomer",
+        "name": "Allyl methacrylate (AMA)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PETMP-crosslinker",
+        "name": "Pentaerythritol tetrakis(3-mercaptopropionate) (PETMP)",
+        "material_type": "crosslinker",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "3-BPA-zwitterionizing-agent",
+        "name": "3-Bromopropionic acid (3-BPA)",
+        "material_type": "reagent",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "Br-PDMS-Br-macroinitiator",
+        "name": "Br-PDMS-Br macroinitiator",
+        "material_type": "polymer_macroinitiator",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "synthesis-pentablock-ATRP",
+        "name": "One-pot sequential ATRP synthesis of pentablock copolymers",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "DMAEMA-monomer",
+            "amount": "3.925",
+            "unit": "g"
+          },
+          {
+            "ref": "Br-PDMS-Br-macroinitiator",
+            "amount": "1",
+            "unit": "g"
+          },
+          {
+            "ref": "AMA-monomer",
+            "amount": "1.89",
+            "unit": "g"
+          }
+        ],
+        "operations": [
+          "Seal DMAEMA, Br-PDMS-Br, PMDETA and isopropyl alcohol in Schlenk flask; degas by three freeze−pump−thaw cycles",
+          "Add CuBr under N2 and heat at 60 °C for 24 h",
+          "Add AMA solution in isopropyl alcohol and heat a further 12 h",
+          "Dilute with THF, pass through basic alumina column to remove catalyst, precipitate in excess hot aqueous alkaline solution (repeated three times), freeze-dry"
+        ],
+        "products": [
+          {
+            "ref": "pentablock-PDMS-DMAEMA-AMA-copolymer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "crosslinking-thiol-ene-APCN",
+        "name": "Thiol−ene click cross-linking / drop-cast film formation of APCN",
+        "stage": "synthesis",
+        "inputs": [
+          {
+            "ref": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+            "amount": "0.2",
+            "unit": "g"
+          },
+          {
+            "ref": "PETMP-crosslinker",
+            "amount": "20",
+            "unit": "mol % excess based on allyl groups"
+          }
+        ],
+        "operations": [
+          "Dissolve copolymer and PETMP in 2 mL toluene; add AIBN (1 wt %); stir at 75 °C for 2 h under N2",
+          "Drop cast ~0.5 mL onto microscope slide covered by PE membrane and clipped",
+          "Place in N2-purged oven at 100 °C for 1 h to evaporate solvent",
+          "Submerse in THF to eliminate unreacted components"
+        ],
+        "products": [
+          {
+            "ref": "APCN-thiol-ene-conetwork"
+          }
+        ],
+        "form": "cross-linked coating film, estimated thickness 50 μm",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "surface-zwitterionization-iAPCN",
+        "name": "Surface zwitterionization (quaternization) with 3-BPA",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "APCN-thiol-ene-conetwork"
+          },
+          {
+            "ref": "3-BPA-zwitterionizing-agent",
+            "amount": "0.1",
+            "unit": "g/mL",
+            "basis": "solution concentration; 5 mL used"
+          }
+        ],
+        "operations": [
+          "Immerse APCN coating (1 × 1 cm) into 3-BPA solution (0.1 g/mL, 5 mL) and shake at 60 °C for 24 h",
+          "Wash alternately with deionized water and ethanol; dry overnight in vacuum oven"
+        ],
+        "products": [
+          {
+            "ref": "iAPCN-zwitterionic-conetwork"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "1H-NMR-Bruker-Avance-400",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H NMR",
+        "instrument": "Bruker Avance 400",
+        "conditions": "room temperature; CDCl3 solution; TMS internal standard",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ATR-FTIR-Nicolet-8700",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "ATR-FTIR",
+        "instrument": "Nicolet 8700",
+        "conditions": "ambient conditions; resolution 4 cm−1; spectral range 4000−400 cm−1",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "AFM-Agilent-5500",
+        "name": "Atomic force microscopy",
+        "technique": "AFM",
+        "instrument": "Agilent 5500 (Pio Image software)",
+        "conditions": "standard silicon tips (AN-NSC01; L 225 μm; k 0.6−3.7 N/m; resonance frequency 43−81 kHz; tip radius <10 nm); height images 5 × 5 μm",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "XPS-KAlpha-AlKa",
+        "name": "X-ray photoelectron spectroscopy",
+        "technique": "XPS",
+        "instrument": "Thermal Scientific K-Alpha spectrometer",
+        "conditions": "monochromated Al Kα X-ray source (1486.6 eV); takeoff angle θ = 90°",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "WCA-sessile-drop-OCA40",
+        "name": "Static/advancing/receding water contact angle",
+        "technique": "sessile drop goniometry",
+        "instrument": "Dataphysics OCA40",
+        "conditions": "room temperature; 3 μL deionized water drop; average of five measurements on different regions",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "sol-fraction-THF-extraction",
+        "name": "Sol fraction determination by THF extraction",
+        "technique": "solvent extraction / gravimetry",
+        "conditions": "extraction with THF for 1 week; sol fraction = mass ratio of extractable to virgin conetwork",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "fluorescence-microscopy-BSA",
+        "name": "Fluorescence microscopy of FITC-BSA adhesion",
+        "technique": "fluorescence microscopy",
+        "instrument": "Olympus BX-51 inverted microscope, 20× objective, mercury arc lamp, Olympus DP52 camera",
+        "conditions": "U-MWB2 filter cube excitation 450−480 nm, emission 510−520 nm; same optics, collection time and CCD gain; sample incubated in 4 mL FITC-BSA shaken dark at 4 °C 12 h then rinsed with PBS",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "protein-adsorption-BCA-assay",
+        "name": "Quantitative protein adsorption test (Micro BCA)",
+        "technique": "Micro BCA protein assay / ELIASA quantification",
+        "conditions": "sample 1×1 cm pretreated in PBS pH 7.4 at 4 °C 12 h; immersed in PBS with BSA or lysozyme 1 mg/mL at 37 °C 1 h; eluted in 2 wt% SDS aqueous at 37 °C 2 h; at least three averaged",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "diatom-settlement-assay",
+        "name": "P. tricornutum settlement and adhesion assay",
+        "technique": "diatom settlement assay",
+        "conditions": "diatom cultivated at 20 °C, 2000 lx; 5 mL of 10^4 cells/mL suspension added to coated slides; after 7 days rinsed three times with 3% salinity 0.22 μm FSW; cell density by hemocytometer",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "GPC-polystyrene-standards",
+        "name": "GPC measurement",
+        "technique": "GPC",
+        "conditions": "polystyrene standards",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-conv-DMAEMA-block1",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "DMAEMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 60.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "1 (P54-(D6-A13)2)",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-AMA-block1",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "AMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 43.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "1 (P54-(D6-A13)2)",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnNMR-block1",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "number-average molecular weight (1H NMR)",
+        "property_category": "molecular_weight",
+        "value": 9.2,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "1 (P54-(D6-A13)2)",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnGPC-block1",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "number-average molecular weight (GPC, PS standards)",
+        "property_category": "molecular_weight",
+        "value": 10.3,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "1 (P54-(D6-A13)2)",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PDI-block1",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "polydispersity index (GPC)",
+        "property_category": "molecular_weight_distribution",
+        "value": 1.31,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "1 (P54-(D6-A13)2)",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-DMAEMA-block2",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "DMAEMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 65.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "2 (P54-(D13-A12)2)",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-AMA-block2",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "AMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 40.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "2 (P54-(D13-A12)2)",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnNMR-block2",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "number-average molecular weight (1H NMR)",
+        "property_category": "molecular_weight",
+        "value": 11.1,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "2 (P54-(D13-A12)2)",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnGPC-block2",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "number-average molecular weight (GPC, PS standards)",
+        "property_category": "molecular_weight",
+        "value": 12.7,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "2 (P54-(D13-A12)2)",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PDI-block2",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "polydispersity index (GPC)",
+        "property_category": "molecular_weight_distribution",
+        "value": 1.23,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "2 (P54-(D13-A12)2)",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-DMAEMA-block3",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "DMAEMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 63.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "3 (P54-(D19-A10)2)",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-AMA-block3",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "AMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 33.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "3 (P54-(D19-A10)2)",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnNMR-block3",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "number-average molecular weight (1H NMR)",
+        "property_category": "molecular_weight",
+        "value": 12.5,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "3 (P54-(D19-A10)2)",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnGPC-block3",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "number-average molecular weight (GPC, PS standards)",
+        "property_category": "molecular_weight",
+        "value": 13.8,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "3 (P54-(D19-A10)2)",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PDI-block3",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "polydispersity index (GPC)",
+        "property_category": "molecular_weight_distribution",
+        "value": 1.16,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "3 (P54-(D19-A10)2)",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-DMAEMA-block4",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "DMAEMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 67.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "4 (P54-(D27-A7)2)",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-AMA-block4",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "AMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 23.3,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "4 (P54-(D27-A7)2)",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnNMR-block4",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "number-average molecular weight (1H NMR)",
+        "property_category": "molecular_weight",
+        "value": 14.2,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "4 (P54-(D27-A7)2)",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnGPC-block4",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "number-average molecular weight (GPC, PS standards)",
+        "property_category": "molecular_weight",
+        "value": 16.1,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "4 (P54-(D27-A7)2)",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PDI-block4",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "polydispersity index (GPC)",
+        "property_category": "molecular_weight_distribution",
+        "value": 1.22,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "4 (P54-(D27-A7)2)",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-DMAEMA-block5",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "DMAEMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 72.0,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "5 (P54-(D36-A5)2)",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-conv-AMA-block5",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "AMA monomer conversion",
+        "property_category": "synthesis_conversion",
+        "value": 16.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "5 (P54-(D36-A5)2)",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnNMR-block5",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "1H-NMR-Bruker-Avance-400",
+        "property": "number-average molecular weight (1H NMR)",
+        "property_category": "molecular_weight",
+        "value": 16.6,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "5 (P54-(D36-A5)2)",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MnGPC-block5",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "number-average molecular weight (GPC, PS standards)",
+        "property_category": "molecular_weight",
+        "value": 19.4,
+        "unit": "kDa",
+        "value_type": "numerical",
+        "sample_label_literal": "5 (P54-(D36-A5)2)",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PDI-block5",
+        "material": "pentablock-PDMS-DMAEMA-AMA-copolymer",
+        "process": "synthesis-pentablock-ATRP",
+        "protocol": "GPC-polystyrene-standards",
+        "property": "polydispersity index (GPC)",
+        "property_category": "molecular_weight_distribution",
+        "value": 1.34,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "5 (P54-(D36-A5)2)",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-hydrophilic-content-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "property": "hydrophilic content",
+        "property_category": "composition",
+        "value": 27,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "sample_label_literal": "1 / APCN-1 (block-2)",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-sol-fraction-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "sol-fraction-THF-extraction",
+        "property": "sol fraction",
+        "property_category": "network_structure",
+        "value": 4.5,
+        "unit": "w/w %",
+        "value_type": "numerical",
+        "sample_label_literal": "1 / APCN-1 (block-2)",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-hydrophilic-content-APCN-2",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "property": "hydrophilic content",
+        "property_category": "composition",
+        "value": 39,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "sample_label_literal": "2 / APCN-2 (block-3)",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-sol-fraction-APCN-2",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "sol-fraction-THF-extraction",
+        "property": "sol fraction",
+        "property_category": "network_structure",
+        "value": 7.9,
+        "unit": "w/w %",
+        "value_type": "numerical",
+        "sample_label_literal": "2 / APCN-2 (block-3)",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-hydrophilic-content-APCN-3",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "property": "hydrophilic content",
+        "property_category": "composition",
+        "value": 52,
+        "unit": "wt %",
+        "value_type": "numerical",
+        "sample_label_literal": "3 / APCN-3 (block-4)",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-sol-fraction-APCN-3",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "sol-fraction-THF-extraction",
+        "property": "sol fraction",
+        "property_category": "network_structure",
+        "value": 9.8,
+        "unit": "w/w %",
+        "value_type": "numerical",
+        "sample_label_literal": "3 / APCN-3 (block-4)",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-C-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface carbon atomic percentage",
+        "property_category": "surface_composition",
+        "value": 55.78,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-O-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface oxygen atomic percentage",
+        "property_category": "surface_composition",
+        "value": 22.72,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-N-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface nitrogen atomic percentage",
+        "property_category": "surface_composition",
+        "value": 1.53,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-Si-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface silicon atomic percentage",
+        "property_category": "surface_composition",
+        "value": 19.11,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-S-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface sulfur atomic percentage",
+        "property_category": "surface_composition",
+        "value": 0.86,
+        "unit": "%",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-XPS-NSi-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "XPS-KAlpha-AlKa",
+        "property": "surface N/Si mole ratio",
+        "property_category": "surface_composition",
+        "value": 0.08,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Sq-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "AFM-Agilent-5500",
+        "property": "surface roughness Sq",
+        "property_category": "surface_topography",
+        "value": 0.993,
+        "unit": "nm",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Sq-iAPCN-1",
+        "material": "iAPCN-zwitterionic-conetwork",
+        "process": "surface-zwitterionization-iAPCN",
+        "protocol": "AFM-Agilent-5500",
+        "property": "surface roughness Sq",
+        "property_category": "surface_topography",
+        "value": 0.735,
+        "unit": "nm",
+        "value_type": "numerical",
+        "sample_label_literal": "iAPCN-1",
+        "evidence_refs": [
+          "EV-000078"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-Sq-APCN-range",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "AFM-Agilent-5500",
+        "property": "surface roughness Sq",
+        "property_category": "surface_topography",
+        "value_range": "0.993-1.44 nm",
+        "value_type": "range",
+        "source_value_range_literal": "0.993 to 1.44",
+        "evidence_refs": [
+          "EV-000079"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-SCA-APCN-1",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "WCA-sessile-drop-OCA40",
+        "property": "static water contact angle (SCA)",
+        "property_category": "surface_wettability",
+        "value": 109.92,
+        "unit": "°",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-1",
+        "evidence_refs": [
+          "EV-000080"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-SCA-iAPCN-1",
+        "material": "iAPCN-zwitterionic-conetwork",
+        "process": "surface-zwitterionization-iAPCN",
+        "protocol": "WCA-sessile-drop-OCA40",
+        "property": "static water contact angle (SCA)",
+        "property_category": "surface_wettability",
+        "value": 99.9,
+        "unit": "°",
+        "value_type": "numerical",
+        "sample_label_literal": "iAPCN-1",
+        "evidence_refs": [
+          "EV-000081"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CAH-APCN-range",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "WCA-sessile-drop-OCA40",
+        "property": "contact angle hysteresis (CAH)",
+        "property_category": "surface_wettability",
+        "value_range": "13.98-24.56 °",
+        "value_type": "range",
+        "source_value_range_literal": "13.98° to 24.56°",
+        "evidence_refs": [
+          "EV-000082"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-CAH-iAPCN-range",
+        "material": "iAPCN-zwitterionic-conetwork",
+        "process": "surface-zwitterionization-iAPCN",
+        "protocol": "WCA-sessile-drop-OCA40",
+        "property": "contact angle hysteresis (CAH)",
+        "property_category": "surface_wettability",
+        "value_range": "33.71-53.27 °",
+        "value_type": "range",
+        "source_value_range_literal": "33.71° to 53.27°",
+        "evidence_refs": [
+          "EV-000083"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-diatom-APCN-3",
+        "material": "APCN-thiol-ene-conetwork",
+        "process": "crosslinking-thiol-ene-APCN",
+        "protocol": "diatom-settlement-assay",
+        "property": "P. tricornutum cell density attached",
+        "property_category": "biofouling_resistance",
+        "value": 210,
+        "unit": "×10^3 /cm^2",
+        "value_type": "numerical",
+        "sample_label_literal": "APCN-3",
+        "evidence_refs": [
+          "EV-000084"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-diatom-iAPCN-3",
+        "material": "iAPCN-zwitterionic-conetwork",
+        "process": "surface-zwitterionization-iAPCN",
+        "protocol": "diatom-settlement-assay",
+        "property": "P. tricornutum cell density attached",
+        "property_category": "biofouling_resistance",
+        "value": 120,
+        "unit": "×10^3 /cm^2",
+        "value_type": "numerical",
+        "sample_label_literal": "iAPCN-3",
+        "evidence_refs": [
+          "EV-000085"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-zwitterionization-promotes-phase-segregation-migration",
+        "name": "Zwitterionization-promoted phase segregation and hydrophilic segment migration",
+        "driver": "Transformation of PDMAEMA to carboxylbetaine zwitterion by surface zwitterionization with 3-BPA",
+        "response_property": "surface morphology, phase segregation and surface enrichment/migration of hydrophilic segments",
+        "direction": "increase",
+        "material_family": "amphiphilic PDMS-DMAEMA/PETMP conetwork coatings",
+        "scope_features": "Requires quternization of tertiary amine of PDMAEMA to carboxybetaine; effect more pronounced at high hydrophilic content",
+        "mechanism_category": "author interpretation / empirical",
+        "support_list": [
+          "PR-Sq-APCN-range"
+        ],
+        "evidence_refs": [
+          "EV-000088"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-zwitterion-content-surface-enrichment",
+        "name": "Hydrophilicity-driven PCBMA surface enrichment",
+        "driver": "Higher hydrophilicity of PCBMA zwitterionic segments",
+        "response_property": "surface N/Si ratio and surface enrichment of PCBMA segment",
+        "direction": "increase",
+        "material_family": "amphiphilic PDMS-DMAEMA/PETMP conetwork coatings",
+        "scope_features": "After surface zwitterionization; N/Si increases with increasing hydrophilic content",
+        "mechanism_category": "author interpretation / empirical",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000089"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydration-layer-protein-resistance",
+        "name": "Zwitterionic hydration layer repels proteins",
+        "driver": "Hydration layer formed around zwitterionic PCBMA segments via strong affinity for water",
+        "response_property": "nonspecific protein adsorption resistance",
+        "direction": "increase in antifouling efficiency (decrease in adsorbed protein)",
+        "material_family": "zwitterionic carboxybetaine-modified amphiphilic conetworks",
+        "scope_features": "Described for iAPCN coatings; repulsive force to BSA at a specific distance",
+        "mechanism_category": "author interpretation / empirical",
+        "evidence_refs": [
+          "EV-000090"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-electrostatic-attraction-lysozyme",
+        "name": "Electrostatic attraction of lysozyme by carboxybetaine",
+        "driver": "Electrostatic attraction between zwitterionic carboxylbetaine and positively charged lysozyme",
+        "response_property": "lysozyme adsorption",
+        "direction": "increase (lysozyme adsorption higher than BSA)",
+        "material_family": "zwitterionic carboxybetaine-modified amphiphilic conetworks",
+        "scope_features": "Compared with BSA; attributed to electrostatic attraction",
+        "mechanism_category": "author interpretation / empirical",
+        "evidence_refs": [
+          "EV-000091"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-hydration-layer-diatom-resistance",
+        "name": "Hydration layer prevents diatom adhesion",
+        "driver": "Formation of a hydration layer around PCBMA segments",
+        "response_property": "P. tricornutum diatom settlement resistance",
+        "direction": "increase in resistance (decrease in attached diatoms)",
+        "material_family": "zwitterionic amphiphilic conetwork coatings",
+        "scope_features": "Attributed to iAPCN-3 better performance than APCN-3",
+        "mechanism_category": "author interpretation / empirical",
+        "support_list": [
+          "PR-diatom-iAPCN-3",
+          "PR-diatom-APCN-3"
+        ],
+        "evidence_refs": [
+          "EV-000092"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-heterogeneous-morphology-antibiofouling",
+        "name": "Heterogeneous zwitterionic morphology and higher zwitterion content improve antifouling",
+        "driver": "Heterogeneous surface morphology together with higher zwitterion content",
+        "response_property": "antibiofouling efficiency (protein and diatom fouling resistance)",
+        "direction": "increase",
+        "material_family": "zwitterionic amphiphilic conetwork coatings",
+        "scope_features": "Structure-antibiofouling relationship; requires zwitterionic surface with heterogeneous morphology and higher zwitterion content",
+        "mechanism_category": "author interpretation / empirical",
+        "evidence_refs": [
+          "EV-000093"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-zwitterion-water-affinity-active-mode",
+        "name": "Zwitterionic strong water affinity gives active antibiofouling mode",
+        "driver": "Strong affinity of zwitterionic materials with water molecules via electrostatic interaction and hydrogen bonding",
+        "response_property": "antibiofouling characteristic (resistance to protein disruption)",
+        "direction": "increase",
+        "material_family": "zwitterionic materials",
+        "scope_features": "Energetically and kinetically unfavorable for disruption of proteins; active mode of antibiofouling",
+        "mechanism_category": "author interpretation / empirical",
+        "evidence_refs": [
+          "EV-000095"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-AMA-activity-decrease-alkyl-halide",
+        "name": "Decreased alkyl halide activity reduces AMA incorporation with longer PDMAEMA",
+        "driver": "Gradually decreased activity of alkyl halide during polymerization",
+        "response_property": "AMA repeat unit content in pentablock copolymers",
+        "direction": "decrease",
+        "material_family": "pentablock PDMS-DMAEMA-AMA copolymers made by one-pot ATRP",
+        "scope_features": "AMA repeat unit decreases with increasing PDMAEMA chain length",
+        "mechanism_category": "author interpretation / empirical",
+        "support_list": [
+          "PR-conv-AMA-block1",
+          "PR-conv-AMA-block2",
+          "PR-conv-AMA-block3",
+          "PR-conv-AMA-block4",
+          "PR-conv-AMA-block5"
+        ],
+        "evidence_refs": [
+          "EV-000097"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

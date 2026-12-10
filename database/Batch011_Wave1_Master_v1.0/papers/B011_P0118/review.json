@@ -1,0 +1,3491 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "ambiguous_attribution",
+        "description": "The Tg range 21.4–36.1 °C is reported collectively for PT100–PT400 without per-sample values in text; recorded as a single range for the set rather than assigned to individual materials.",
+        "source_loc": "Section 2.1, paragraph 2"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "missing_protocol",
+        "description": "Water contact angle (over 92°) and recovery rate/purity values are text-reported but no matching TestProtocol entity is registered; protocol left null rather than fabricated.",
+        "source_loc": "Section 2.2 paragraph 3; Section 2.3 paragraph 2; Section 2.4 paragraphs 3-4"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "single_value_vs_over",
+        "description": "Several values are reported with 'over' qualifiers (Td,5% over 266.5 °C; contact angle over 92°; recovery over 86%/90%; adhesion over 0.54 MPa; purity over 95%); retained as lower-bound qualifier, not treated as exact single values.",
+        "source_loc": "Sections 2.1-2.4"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MC_PCOE1000",
+          "name": "PCOE1000",
+          "material_type": "homopolymer",
+          "components": [
+            {
+              "ref": "COE",
+              "role": "monomer"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_ROMP_PT",
+          "name": "ROMP copolymerization of NBT with COE (G3 catalyst) yielding PT100–PT400",
+          "process_stage": "synthesis",
+          "description": "Ring-opening metathesis polymerization of NBT and COE using the third generation Grubbs catalyst; series PT100–PT400 prepared.",
+          "inputs": [
+            "NBT",
+            "COE",
+            "G3 catalyst"
+          ],
+          "products": [
+            "PT100",
+            "PT300",
+            "PT400"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "PC_ROMP_COE",
+          "name": "ROMP of COE yielding PCOE1000",
+          "process_stage": "synthesis",
+          "description": "Homopolymerization of cyclooctene by ROMP.",
+          "inputs": [
+            "COE"
+          ],
+          "products": [
+            "PCOE1000"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "TP_TGA",
+          "name": "TGA thermograms of PT100–PT400",
+          "technique": "thermogravimetric analysis",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "TP_LAP_SHEAR",
+          "name": "Lap-shear adhesion tests on steel and aluminum substrates",
+          "technique": "lap-shear test",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_LAPSHEAR_AL_PT300",
+          "material": "MC_PT300",
+          "process": "[[PC_ROMP_PT]]",
+          "protocol": "[[TP_LAP_SHEAR]]",
+          "property": "lap_shear_adhesion_strength_aluminum",
+          "value": "13.7",
+          "uncertainty": "± 1.3",
+          "unit": "MPa",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_KEX_25C_PT300",
+          "material": "MC_PT300",
+          "process": "[[PC_ROMP_PT]]",
+          "protocol": "TP_NMR_SATURATION_TRANSFER",
+          "property": "proton_exchange_rate_constant",
+          "value": "0.11",
+          "unit": "s-1",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_TG_RANGE",
+          "material": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]",
+          "process": "[[PC_ROMP_PT]]",
+          "protocol": "TP_DSC",
+          "property": "glass_transition_temperature",
+          "value_range": "21.4-36.1",
+          "unit": "°C",
+          "value_type": "range",
+          "evidence_refs": [
+            "EV-000029"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_TD5_MIN",
+          "material": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]",
+          "process": "[[PC_ROMP_PT]]",
+          "protocol": "[[TP_TGA]]",
+          "property": "decomposition_temperature_5pct",
+          "value": "266.5",
+          "unit": "°C",
+          "value_type": "numerical",
+          "qualifier": "over",
+          "evidence_refs": [
+            "EV-000030"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "original_index": 4,
+        "record": {
+          "evidence_id": "EV-000005",
+          "target_ref": "MC_PCOE1000",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "the homopolymers PCOE1000 and PNBT1000",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000005",
+          "target_ref": "MC_PCOE1000",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "the homopolymers PCOE1000 and PNBT1000",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 11,
+        "record": {
+          "evidence_id": "EV-000012",
+          "target_ref": "PC_ROMP_PT",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "A series of copolymers from PT100 to PT400 were prepared through ROMP, which were compared with the homopolymers PCOE1000 and PNBT1000",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000012",
+          "target_ref": "PC_ROMP_PT",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "A series of copolymers from PT100 to PT400 were prepared through ROMP, which were compared with the homopolymers PCOE1000 and PNBT1000",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 14,
+        "record": {
+          "evidence_id": "EV-000015",
+          "target_ref": "PC_ROMP_COE",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "the homopolymers PCOE1000 and PNBT1000 (Scheme S4 and Figures S8–S11)",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000015",
+          "target_ref": "PC_ROMP_COE",
+          "target_field_path": "ProcessCondition",
+          "source_excerpt": "the homopolymers PCOE1000 and PNBT1000 (Scheme S4 and Figures S8–S11)",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 19,
+        "record": {
+          "evidence_id": "EV-000020",
+          "target_ref": "TP_TGA",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "the attained thyminefunctionalized polyolefins have good thermal stability with the decomposition temperature (Td, 5%) over 266.5 °C",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000020",
+          "target_ref": "TP_TGA",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "the attained thyminefunctionalized polyolefins have good thermal stability with the decomposition temperature (Td, 5%) over 266.5 °C",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 21,
+        "record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "TP_LAP_SHEAR",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "robust adhesion strengths were achieved by using thymine-containing polyolefins through lap-shear tests",
+          "source_loc": "Section 2.2, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "TP_LAP_SHEAR",
+          "target_field_path": "TestProtocol",
+          "source_excerpt": "robust adhesion strengths were achieved by using thymine-containing polyolefins through lap-shear tests",
+          "source_loc": "Section 2.2, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 40,
+        "record": {
+          "evidence_id": "EV-000041",
+          "target_ref": "PR_LAPSHEAR_AL_PT300",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "13.7 ± 1.3",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "showing the highest adhesion strength of 13.7 ± 1.3 MPa for PT300",
+          "source_loc": "Section 2.2, paragraph 2",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000041",
+          "target_ref": "PR_LAPSHEAR_AL_PT300",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "13.7 ± 1.3",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "showing the highest adhesion strength of 13.7 ± 1.3 MPa for PT300",
+          "source_loc": "Section 2.2, paragraph 2",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 42,
+        "record": {
+          "evidence_id": "EV-000043",
+          "target_ref": "PR_KEX_25C_PT300",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.11",
+          "source_unit_literal": "s −1",
+          "source_excerpt": "The kex value at 25 ◦ C is only 0.11 s −1",
+          "source_loc": "Section 2.2, paragraph 3",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000043",
+          "target_ref": "PR_KEX_25C_PT300",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.11",
+          "source_unit_literal": "s −1",
+          "source_excerpt": "The kex value at 25 ◦ C is only 0.11 s −1",
+          "source_loc": "Section 2.2, paragraph 3",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000029",
+          "target_ref": "PR_TG_RANGE",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "21.4 to 36.1",
+          "source_unit_literal": "◦C",
+          "source_excerpt": "the copolymers PT100PT400 all manifest single glass transition temperatures ( _T_ gs) from\n21.4 <sup>◦</sup> C to 36.1 <sup>◦</sup> C",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000030",
+          "target_ref": "PR_TD5_MIN",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "over 266.5",
+          "source_unit_literal": "◦C",
+          "source_excerpt": "the attained thyminefunctionalized polyolefins have good thermal stability with the\ndecomposition temperature ( _T_ d, 5%) over 266.5 <sup>◦</sup> C",
+          "source_loc": "Section 2.1, paragraph 2",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0118_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "MC_PCOE1000",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000005"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_ROMP_PT",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000012"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC_ROMP_COE",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000015"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "TP_TGA",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000020"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "TP_LAP_SHEAR",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000022"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_AL_PT300",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000041"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR_KEX_25C_PT300",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000043"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MC_PT100",
+        "field": "components",
+        "before": [
+          {
+            "ref": "NBT",
+            "role": "comonomer"
+          },
+          {
+            "ref": "COE",
+            "role": "comonomer"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_PT300",
+        "field": "components",
+        "before": [
+          {
+            "ref": "NBT",
+            "role": "comonomer"
+          },
+          {
+            "ref": "COE",
+            "role": "comonomer"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_PT400",
+        "field": "components",
+        "before": [
+          {
+            "ref": "NBT",
+            "role": "comonomer"
+          },
+          {
+            "ref": "COE",
+            "role": "comonomer"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_PNBT1000",
+        "field": "components",
+        "before": [
+          {
+            "ref": "NBT",
+            "role": "monomer"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "MC_SiO2_PAAc20",
+        "field": "components",
+        "before": [
+          {
+            "ref": "SiO2",
+            "role": "substrate nanoparticle"
+          },
+          {
+            "ref": "PAAc20",
+            "role": "adsorbing polymer"
+          }
+        ],
+        "after": [],
+        "reason": "remove unavailable component links; originals retained"
+      },
+      {
+        "target_ref": "PC_ROMP_NBT",
+        "field": "inputs",
+        "before": [
+          "NBT",
+          "G3 catalyst"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_ROMP_NBT",
+        "field": "products",
+        "before": [
+          "PNBT1000"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_ROMP_NBA",
+        "field": "inputs",
+        "before": [
+          "NBA",
+          "G3 catalyst"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SOLVENT_RECOVERY",
+        "field": "inputs",
+        "before": [
+          "PT100",
+          "CHCl3"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SOLVENT_RECOVERY",
+        "field": "products",
+        "before": [
+          "recycled PT100"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SUPRAMOLECULAR_RECOVERY_PMMA",
+        "field": "inputs",
+        "before": [
+          "PT100",
+          "PMMA",
+          "SiO2-PAAc20"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SUPRAMOLECULAR_RECOVERY_PMMA",
+        "field": "products",
+        "before": [
+          "PT100",
+          "PMMA"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY",
+        "field": "inputs",
+        "before": [
+          "PT100",
+          "PMMA",
+          "PS",
+          "SiO2-PAAc20"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY",
+        "field": "products",
+        "before": [
+          "PT100"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PR_DOSY_D_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_UTS_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_UTS_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_STRAIN_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_STRAIN_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_MODULUS_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_MODULUS_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT300",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT400",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_LAPSHEAR_STEEL_PT400",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_CONTACT_ANGLE_WATER",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_EA_PROTON_EXCHANGE_PT300",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_LDPE_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_LDPE_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PP_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PP_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PTFE_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PTFE_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PC_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PC_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PMMA_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PMMA_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PS_PT100",
+        "field": "process",
+        "before": "[[PC_ROMP_PT]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_PS_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR_ADH_LDPE_RECYCLED_PT100",
+        "field": "protocol",
+        "before": "[[TP_LAP_SHEAR]]",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "ME_UNDERWATER_ADHESION_PROTON_EXCHANGE",
+        "field": "support_list",
+        "before": [
+          "PR_EA_PROTON_EXCHANGE_PT300",
+          "PR_KEX_25C_PT300",
+          "PR_CONTACT_ANGLE_WATER"
+        ],
+        "after": [
+          "PR_EA_PROTON_EXCHANGE_PT300",
+          "PR_CONTACT_ANGLE_WATER"
+        ],
+        "reason": "unavailable property links"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 23,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000024",
+        "before": "1H NMR saturation transfer methods were carried out by dissolving PT300 in a deuterated chloroform solution with saturated water",
+        "after": "1</sup> H NMR saturation\ntransfer methods were carried out by dissolving PT300 in a\ndeuterated chloroform solution with saturated water",
+        "source_file": "B011_P0118_full.md",
+        "start": 16347,
+        "end": 16482,
+        "line_start": 338,
+        "line_end": 340,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 26,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000027",
+        "before": "1H NMR spectra of PNBT1000, PT300 in DMSO-d6, PCOE1000 in CDCl3",
+        "after": "1</sup> H NMR spectra of PNBT1000, PT300 in\nDMSO- _d_ 6, PCOE1000 in CDCl3",
+        "source_file": "B011_P0118_full.md",
+        "start": 15148,
+        "end": 15222,
+        "line_start": 313,
+        "line_end": 314,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 27,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000028",
+        "before": "The copolymer PT300 displayed a single diffusion coefficient of 1.02 × 10−10 m2/s, verifying the successful copolymerization of COE and NBT",
+        "after": "The copolymer PT300\ndisplayed a single diffusion coefficient of 1.02 × 10 <sup>−10</sup> m <sup>2</sup> /s, verifying the successful copolymerization of COE and NBT",
+        "source_file": "B011_P0118_full.md",
+        "start": 11987,
+        "end": 12151,
+        "line_start": 255,
+        "line_end": 256,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 28,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000029",
+        "before": "the copolymers PT100PT400 all manifest single glass transition temperatures (Tgs) from 21.4 ◦ C to 36.1 ◦ C",
+        "after": "the copolymers PT100PT400 all manifest single glass transition temperatures ( _T_ gs) from\n21.4 <sup>◦</sup> C to 36.1 <sup>◦</sup> C",
+        "source_file": "B011_P0118_full.md",
+        "start": 12329,
+        "end": 12462,
+        "line_start": 259,
+        "line_end": 260,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 29,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000030",
+        "before": "the attained thyminefunctionalized polyolefins have good thermal stability with the decomposition temperature (Td, 5%) over 266.5 ◦ C",
+        "after": "the attained thyminefunctionalized polyolefins have good thermal stability with the\ndecomposition temperature ( _T_ d, 5%) over 266.5 <sup>◦</sup> C",
+        "source_file": "B011_P0118_full.md",
+        "start": 12547,
+        "end": 12695,
+        "line_start": 261,
+        "line_end": 262,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 30,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000031",
+        "before": "The copolymer PT300 displayed a single diffusion coefficient of 1.02 × 10 −10 m 2 /s",
+        "after": "The copolymer PT300\ndisplayed a single diffusion coefficient of 1.02 × 10 <sup>−10</sup> m <sup>2</sup> /s",
+        "source_file": "B011_P0118_full.md",
+        "start": 11987,
+        "end": 12093,
+        "line_start": 255,
+        "line_end": 256,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 41,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000042",
+        "before": "manifesting water contact angles over 92 ◦",
+        "after": "manifesting water contact\nangles over 92 <sup>◦",
+        "source_file": "B011_P0118_full.md",
+        "start": 16002,
+        "end": 16049,
+        "line_start": 333,
+        "line_end": 334,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT100].components[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT100].components[1]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT300].components[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT300].components[1]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT400].components[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PT400].components[1]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PNBT1000].components[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_PCOE1000].components[0]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_SiO2_PAAc20].components[0]",
+          "detail": "SiO2"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_COMPONENT_REFERENCE",
+          "location": "MaterialComposition[MC_SiO2_PAAc20].components[1]",
+          "detail": "PAAc20"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].inputs[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].inputs[1]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].inputs[2]",
+          "detail": "G3 catalyst"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].products[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].products[1]",
+          "detail": "PT300"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_PT].products[2]",
+          "detail": "PT400"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_NBT].inputs[0]",
+          "detail": "NBT"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_NBT].inputs[1]",
+          "detail": "G3 catalyst"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_NBT].products[0]",
+          "detail": "PNBT1000"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_NBA].inputs[0]",
+          "detail": "NBA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_NBA].inputs[1]",
+          "detail": "G3 catalyst"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_COE].inputs[0]",
+          "detail": "COE"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_ROMP_COE].products[0]",
+          "detail": "PCOE1000"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SOLVENT_RECOVERY].inputs[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SOLVENT_RECOVERY].inputs[1]",
+          "detail": "CHCl3"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SOLVENT_RECOVERY].products[0]",
+          "detail": "recycled PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SUPRAMOLECULAR_RECOVERY_PMMA].inputs[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SUPRAMOLECULAR_RECOVERY_PMMA].inputs[1]",
+          "detail": "PMMA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SUPRAMOLECULAR_RECOVERY_PMMA].inputs[2]",
+          "detail": "SiO2-PAAc20"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SUPRAMOLECULAR_RECOVERY_PMMA].products[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SUPRAMOLECULAR_RECOVERY_PMMA].products[1]",
+          "detail": "PMMA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY].inputs[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY].inputs[1]",
+          "detail": "PMMA"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY].inputs[2]",
+          "detail": "PS"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY].inputs[3]",
+          "detail": "SiO2-PAAc20"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY].products[0]",
+          "detail": "PT100"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TG_RANGE].material",
+          "detail": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TG_RANGE].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TG_RANGE].protocol",
+          "detail": "[[TP_DSC]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TD5_MIN].material",
+          "detail": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TD5_MIN].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_TD5_MIN].protocol",
+          "detail": "[[TP_TGA]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_DOSY_D_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_DOSY_D_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_DOSY_D_PT300].protocol",
+          "detail": "[[TP_DOSY_NMR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT100].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_UTS_PT300].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT100].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_STRAIN_PT300].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT100].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_MODULUS_PT300].protocol",
+          "detail": "[[TP_UNIAXIAL_TENSILE]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT300].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT400].material",
+          "detail": "[[MC_PT400]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT400].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_STEEL_PT400].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_AL_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_AL_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_LAPSHEAR_AL_PT300].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_CONTACT_ANGLE_WATER].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_CONTACT_ANGLE_WATER].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_CONTACT_ANGLE_WATER].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_KEX_25C_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_KEX_25C_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_KEX_25C_PT300].protocol",
+          "detail": "[[TP_NMR_SATURATION_TRANSFER]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_EA_PROTON_EXCHANGE_PT300].material",
+          "detail": "[[MC_PT300]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_EA_PROTON_EXCHANGE_PT300].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_EA_PROTON_EXCHANGE_PT300].protocol",
+          "detail": "[[TP_NMR_SATURATION_TRANSFER]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PP_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PP_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PP_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PTFE_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PTFE_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PTFE_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PC_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PC_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PC_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PMMA_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PMMA_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PMMA_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PS_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PS_PT100].process",
+          "detail": "[[PC_ROMP_PT]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_PS_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_RECYCLED_PT100].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_RECYCLED_PT100].process",
+          "detail": "[[PC_SOLVENT_RECOVERY]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_ADH_LDPE_RECYCLED_PT100].protocol",
+          "detail": "[[TP_LAP_SHEAR]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SOLVENT].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SOLVENT].process",
+          "detail": "[[PC_SOLVENT_RECOVERY]]"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SOLVENT].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SUPRAMOLECULAR].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SUPRAMOLECULAR].process",
+          "detail": "[[PC_SUPRAMOLECULAR_RECOVERY_PMMA]]"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_RECOVERY_RATE_SUPRAMOLECULAR].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_PURITY_MULTI_SUBSTRATE].material",
+          "detail": "[[MC_PT100]]"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_PURITY_MULTI_SUBSTRATE].process",
+          "detail": "[[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY]]"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_PURITY_MULTI_SUBSTRATE].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        }
+      ],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[4]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[11]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[14]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[19]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[21]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[23]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[26]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[27]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[28]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[29]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[30]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[40]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[41]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[42]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MC_PT100",
+            "name": "PT100",
+            "material_type": "copolymer",
+            "components": [
+              {
+                "ref": "NBT",
+                "role": "comonomer"
+              },
+              {
+                "ref": "COE",
+                "role": "comonomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000001"
+            ]
+          },
+          {
+            "id": "MC_PT300",
+            "name": "PT300",
+            "material_type": "copolymer",
+            "components": [
+              {
+                "ref": "NBT",
+                "role": "comonomer"
+              },
+              {
+                "ref": "COE",
+                "role": "comonomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000002"
+            ]
+          },
+          {
+            "id": "MC_PT400",
+            "name": "PT400",
+            "material_type": "copolymer",
+            "components": [
+              {
+                "ref": "NBT",
+                "role": "comonomer"
+              },
+              {
+                "ref": "COE",
+                "role": "comonomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000003"
+            ]
+          },
+          {
+            "id": "MC_PNBT1000",
+            "name": "PNBT1000",
+            "material_type": "homopolymer",
+            "components": [
+              {
+                "ref": "NBT",
+                "role": "monomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "MC_PCOE1000",
+            "name": "PCOE1000",
+            "material_type": "homopolymer",
+            "components": [
+              {
+                "ref": "COE",
+                "role": "monomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "MC_NBT",
+            "name": "NBT (thymine-containing norbornene monomer)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "MC_NBA",
+            "name": "NBA (adenine-containing norbornene monomer)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "MC_COE",
+            "name": "cyclooctene (COE)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          },
+          {
+            "id": "MC_SiO2_PAAc20",
+            "name": "SiO2-PAAc20",
+            "material_type": "composite",
+            "components": [
+              {
+                "ref": "SiO2",
+                "role": "substrate nanoparticle"
+              },
+              {
+                "ref": "PAAc20",
+                "role": "adsorbing polymer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "MC_SiO2",
+            "name": "SiO2 nanoparticles",
+            "material_type": "inorganic_particle",
+            "components": [],
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          },
+          {
+            "id": "MC_PAAc20",
+            "name": "PAAc20 (poly(acrylic acid))",
+            "material_type": "homopolymer",
+            "components": [],
+            "evidence_refs": [
+              "EV-000011"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "PC_ROMP_PT",
+            "name": "ROMP copolymerization of NBT with COE (G3 catalyst) yielding PT100–PT400",
+            "process_stage": "synthesis",
+            "description": "Ring-opening metathesis polymerization of NBT and COE using the third generation Grubbs catalyst; series PT100–PT400 prepared.",
+            "inputs": [
+              "NBT",
+              "COE",
+              "G3 catalyst"
+            ],
+            "products": [
+              "PT100",
+              "PT300",
+              "PT400"
+            ],
+            "evidence_refs": [
+              "EV-000012"
+            ]
+          },
+          {
+            "id": "PC_ROMP_NBT",
+            "name": "ROMP of NBT (G3 catalyst) yielding PNBT1000",
+            "process_stage": "synthesis",
+            "description": "ROMP of NBT affording PNBT with DP up to 1000.",
+            "inputs": [
+              "NBT",
+              "G3 catalyst"
+            ],
+            "products": [
+              "PNBT1000"
+            ],
+            "evidence_refs": [
+              "EV-000013"
+            ]
+          },
+          {
+            "id": "PC_ROMP_NBA",
+            "name": "ROMP of NBA (G3 catalyst)",
+            "process_stage": "synthesis",
+            "description": "ROMP of NBA unable to yield high molar mass polymers with low monomer conversion; attributed to amine coordination in adenine to G3.",
+            "inputs": [
+              "NBA",
+              "G3 catalyst"
+            ],
+            "products": [],
+            "evidence_refs": [
+              "EV-000014"
+            ]
+          },
+          {
+            "id": "PC_ROMP_COE",
+            "name": "ROMP of COE yielding PCOE1000",
+            "process_stage": "synthesis",
+            "description": "Homopolymerization of cyclooctene by ROMP.",
+            "inputs": [
+              "COE"
+            ],
+            "products": [
+              "PCOE1000"
+            ],
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          },
+          {
+            "id": "PC_SOLVENT_RECOVERY",
+            "name": "Solvent-targeted dissolution and drying recovery of PT100 with CHCl3",
+            "process_stage": "post-treatment",
+            "description": "PT100 adhesive recovered from polymer mixtures by solvent-targeted dissolution and drying using CHCl3; recycled PT100 retained NMR, SEC and adhesion properties.",
+            "inputs": [
+              "PT100",
+              "CHCl3"
+            ],
+            "products": [
+              "recycled PT100"
+            ],
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          },
+          {
+            "id": "PC_SUPRAMOLECULAR_RECOVERY_PMMA",
+            "name": "Supramolecular recovery of PT100 from PMMA mixture using SiO2-PAAc20",
+            "process_stage": "post-treatment",
+            "description": "Sequential dissolution, adsorption onto SiO2-PAAc20, centrifugation and recovery; adsorbed PT100 released by dispersing SiO2 in DMF/CHCl3 (1:1, v:v).",
+            "inputs": [
+              "PT100",
+              "PMMA",
+              "SiO2-PAAc20"
+            ],
+            "products": [
+              "PT100",
+              "PMMA"
+            ],
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY",
+            "name": "Non-destructive recovery of PT100 from PMMA and PS substrates by sequential dissolution, adsorption, centrifugation and recovery",
+            "process_stage": "post-treatment",
+            "description": "Recycling carried out from debonded PMMA and PS substrates through sequential dissolution, adsorption, centrifugation, and recovery.",
+            "inputs": [
+              "PT100",
+              "PMMA",
+              "PS",
+              "SiO2-PAAc20"
+            ],
+            "products": [
+              "PT100"
+            ],
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "TP_DSC",
+            "name": "DSC thermograms of PT100–PT400",
+            "technique": "differential scanning calorimetry",
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          },
+          {
+            "id": "TP_TGA",
+            "name": "TGA thermograms of PT100–PT400",
+            "technique": "thermogravimetric analysis",
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "TP_UNIAXIAL_TENSILE",
+            "name": "Uniaxial tensile testing of PT100–PT300",
+            "technique": "uniaxial tensile testing",
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "TP_LAP_SHEAR",
+            "name": "Lap-shear adhesion tests on steel and aluminum substrates",
+            "technique": "lap-shear test",
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "TP_UNDERWATER_LAP_SHEAR",
+            "name": "Underwater lap-shear adhesion testing of PT300 over time",
+            "technique": "underwater lap-shear adhesion test",
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "TP_NMR_SATURATION_TRANSFER",
+            "name": "1H NMR saturation transfer for proton exchange rate of thymine N-H in PT300",
+            "technique": "1H NMR saturation transfer",
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "TP_SEC",
+            "name": "Size-exclusion chromatography of original and recycled PT100/PMMA",
+            "technique": "size-exclusion chromatography (SEC)",
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "TP_UV_VIS",
+            "name": "UV–vis of PT100 and centrifuged supernatant",
+            "technique": "UV–vis spectroscopy",
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          },
+          {
+            "id": "TP_1H_NMR_SPECTRA",
+            "name": "1H NMR spectra of PNBT1000, PT300 and PCOE1000",
+            "technique": "1H NMR spectroscopy",
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          },
+          {
+            "id": "TP_DOSY_NMR",
+            "name": "DOSY NMR of PT300 and other copolymers",
+            "technique": "diffusion-ordered spectroscopy (DOSY) NMR",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR_TG_RANGE",
+            "material": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_DSC]]",
+            "property": "glass_transition_temperature",
+            "value_range": "21.4-36.1",
+            "unit": "°C",
+            "value_type": "range",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "PR_TD5_MIN",
+            "material": "[[MC_PT100]]|[[MC_PT300]]|[[MC_PT400]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_TGA]]",
+            "property": "decomposition_temperature_5pct",
+            "value": "266.5",
+            "unit": "°C",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "PR_DOSY_D_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_DOSY_NMR]]",
+            "property": "diffusion_coefficient",
+            "value": "1.02e-10",
+            "unit": "m2/s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "PR_UTS_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "ultimate_tensile_strength",
+            "value": "8.5",
+            "uncertainty": "± 1.2",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "PR_UTS_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "ultimate_tensile_strength",
+            "value": "41.5",
+            "uncertainty": "± 2.5",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          },
+          {
+            "id": "PR_STRAIN_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "breaking_strain",
+            "value": "550",
+            "uncertainty": "± 20",
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR_STRAIN_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "breaking_strain",
+            "value": "16",
+            "uncertainty": "± 4",
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR_MODULUS_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "youngs_modulus",
+            "value": "75.1",
+            "uncertainty": "± 4.2",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          },
+          {
+            "id": "PR_MODULUS_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_UNIAXIAL_TENSILE]]",
+            "property": "youngs_modulus",
+            "value": "800",
+            "uncertainty": "± 30",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000037"
+            ]
+          },
+          {
+            "id": "PR_LAPSHEAR_STEEL_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_steel",
+            "value": "9.1",
+            "uncertainty": "± 1.3",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          {
+            "id": "PR_LAPSHEAR_STEEL_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_steel",
+            "value": "20.2",
+            "uncertainty": "± 2.4",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000039"
+            ]
+          },
+          {
+            "id": "PR_LAPSHEAR_STEEL_PT400",
+            "material": "[[MC_PT400]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_steel",
+            "value": "5.6",
+            "uncertainty": "± 0.6",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000040"
+            ]
+          },
+          {
+            "id": "PR_LAPSHEAR_AL_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_aluminum",
+            "value": "13.7",
+            "uncertainty": "± 1.3",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          },
+          {
+            "id": "PR_CONTACT_ANGLE_WATER",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": null,
+            "property": "water_contact_angle",
+            "value": "92",
+            "unit": "°",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          },
+          {
+            "id": "PR_KEX_25C_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_NMR_SATURATION_TRANSFER]]",
+            "property": "proton_exchange_rate_constant",
+            "value": "0.11",
+            "unit": "s-1",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          },
+          {
+            "id": "PR_EA_PROTON_EXCHANGE_PT300",
+            "material": "[[MC_PT300]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_NMR_SATURATION_TRANSFER]]",
+            "property": "activation_energy_proton_exchange_water",
+            "value": "52.1",
+            "unit": "kJ/mol",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "id": "PR_ADH_LDPE_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_LDPE",
+            "value": "0.63",
+            "uncertainty": "± 0.03",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          },
+          {
+            "id": "PR_ADH_PP_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_PP",
+            "value": "0.58",
+            "uncertainty": "± 0.02",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          },
+          {
+            "id": "PR_ADH_PTFE_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_PTFE",
+            "value": "0.65",
+            "uncertainty": "± 0.08",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "id": "PR_ADH_PC_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_PC",
+            "value": "1.63",
+            "uncertainty": "± 0.15",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          },
+          {
+            "id": "PR_ADH_PMMA_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_PMMA",
+            "value": "1.64",
+            "uncertainty": "± 0.11",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          },
+          {
+            "id": "PR_ADH_PS_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_ROMP_PT]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_PS",
+            "value": "0.89",
+            "uncertainty": "± 0.08",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "id": "PR_ADH_LDPE_RECYCLED_PT100",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_SOLVENT_RECOVERY]]",
+            "protocol": "[[TP_LAP_SHEAR]]",
+            "property": "lap_shear_adhesion_strength_LDPE_after_three_cycles",
+            "value": "0.54",
+            "unit": "MPa",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          },
+          {
+            "id": "PR_RECOVERY_RATE_SOLVENT",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_SOLVENT_RECOVERY]]",
+            "protocol": null,
+            "property": "recovery_rate",
+            "value": "86",
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          },
+          {
+            "id": "PR_RECOVERY_RATE_SUPRAMOLECULAR",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_SUPRAMOLECULAR_RECOVERY_PMMA]]",
+            "protocol": null,
+            "property": "recovery_rate",
+            "value": "90",
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          },
+          {
+            "id": "PR_PURITY_MULTI_SUBSTRATE",
+            "material": "[[MC_PT100]]",
+            "process": "[[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY]]",
+            "protocol": null,
+            "property": "purity_of_recovered_PT100",
+            "value": "95",
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "over",
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          }
+        ],
+        "MechanismEvidence": [
+          {
+            "id": "ME_UNDERWATER_ADHESION_PROTON_EXCHANGE",
+            "driver": "high activation energy for the proton exchange of thymine N-H with water, combined with high hydrophobicity of the polyolefin backbone",
+            "response_property": "underwater adhesion strength",
+            "direction": "increase",
+            "material_family": "thymine-containing polyolefin (nucleobase-containing polyolefin) adhesives",
+            "scope_features": "attributed to merging of high hydrophobicity and strong bonding; slow proton exchange with water prevents disruption of interfacial binding; demonstrated for PT300 on steel and aluminum immersed in water",
+            "mechanism_category": "empirical_rule",
+            "support_list": [
+              "PR_EA_PROTON_EXCHANGE_PT300",
+              "PR_KEX_25C_PT300",
+              "PR_CONTACT_ANGLE_WATER"
+            ],
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          },
+          {
+            "id": "ME_THYMINE_CONTENT_COHESION_ADHESION",
+            "driver": "thymine content controlling the balance between cohesive interactions within the adhesive and interfacial adhesion with the substrate",
+            "response_property": "lap_shear_adhesion_strength_steel",
+            "direction": "non_monotonic",
+            "material_family": "thymine-containing polyolefin adhesives (PT100-PT400)",
+            "scope_features": "adhesion increases with thymine content up to PT300, then drops for PT400 due to unbalanced weak cohesive force and strong adhesive force; cohesive failure mode evidenced by adhesive residue on substrate surfaces",
+            "mechanism_category": "empirical_rule",
+            "support_list": [
+              "PR_LAPSHEAR_STEEL_PT300",
+              "PR_LAPSHEAR_STEEL_PT400"
+            ],
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          },
+          {
+            "id": "ME_THYMINE_COHESION_POLYMER_SUBSTRATE_ADHESION",
+            "driver": "stronger cohesive interactions within the adhesive as thymine content increases, exceeding the weak interfacial adhesion with polymer substrates",
+            "response_property": "lap_shear_adhesion_strength_polymer_substrates",
+            "direction": "decrease",
+            "material_family": "thymine-containing polyolefin adhesives (PT100-PT300) on polymer substrates (LDPE, PP, PTFE, PC, PMMA, PS)",
+            "scope_features": "attributed to much stronger cohesion within the adhesives than the weak interfacial adhesion with the substrate; strongest polymer-substrate adhesion observed for PT100 (lowest thymine content)",
+            "mechanism_category": "empirical_rule",
+            "support_list": [
+              "PR_ADH_LDPE_PT100",
+              "PR_ADH_PMMA_PT100"
+            ],
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          },
+          {
+            "id": "ME_THYMINE_HBOND_SUPRAMOLECULAR_RECOVERY",
+            "driver": "selective and robust multiple hydrogen bonds between thymine of PT100 and adenine of PAAc20 on SiO2 nanoparticles; disruption of these bonds by DMF/CHCl3 releases PT100",
+            "response_property": "non_destructive_recovery_of_PT100_from_polymer_mixtures",
+            "direction": "increase",
+            "material_family": "thymine-containing polyolefin adhesive / poly(acrylic acid)-functionalized SiO2 system",
+            "scope_features": "complementary adenine-thymine hydrogen bonds allow selective adsorption and separation of PT100 from partially miscible polymer mixtures; applicable to PMMA and PS mixtures and multi-substrate mixtures",
+            "mechanism_category": "empirical_rule",
+            "support_list": [],
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          }
+        ]
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MC_PT100",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "A series of copolymers from PT100 to PT400 were prepared through ROMP",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "MC_PT300",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Copolymerization of NBT and cyclooctene (COE) was carried out to modulate the properties of thymine-containing polyolefins",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "MC_PT400",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "A series of copolymers from PT100 to PT400 were prepared through ROMP",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "MC_PNBT1000",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "excellent control over the polymerization of NBT was observed, resulting in the generation of well-defined polymers PNBTs with the degree of polymerizations (DPs) up to 1000",
+        "source_loc": "Section 2.1, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "MC_PCOE1000",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "the homopolymers PCOE1000 and PNBT1000",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "MC_NBT",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "thymine-containing norbornene monomers NBA and NBT",
+        "source_loc": "Section 2.1, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "MC_NBA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "thymine-containing norbornene monomers NBA and NBT",
+        "source_loc": "Section 2.1, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "MC_COE",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Copolymerization of NBT and cyclooctene (COE)",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "MC_SiO2_PAAc20",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "PAAc20-attached SiO2 nanoparticles (SiO2-PAAc20) are added into the mixed solution",
+        "source_loc": "Section 2.4, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "MC_SiO2",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "PAAc20-attached SiO2 nanoparticles (SiO2-PAAc20)",
+        "source_loc": "Section 2.4, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "MC_PAAc20",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "PAAc20-attached SiO2 nanoparticles (SiO2-PAAc20) are added into the mixed solution",
+        "source_loc": "Section 2.4, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "PC_ROMP_PT",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "A series of copolymers from PT100 to PT400 were prepared through ROMP, which were compared with the homopolymers PCOE1000 and PNBT1000",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "PC_ROMP_NBT",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "excellent control over the polymerization of NBT was observed, resulting in the generation of well-defined polymers PNBTs with the degree of polymerizations (DPs) up to 1000",
+        "source_loc": "Section 2.1, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "PC_ROMP_NBA",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "ROMP of NBA is not capable of yielding polymers of high molar mass with low monomer conversion",
+        "source_loc": "Section 2.1, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "PC_ROMP_COE",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "the homopolymers PCOE1000 and PNBT1000 (Scheme S4 and Figures S8–S11)",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "PC_SOLVENT_RECOVERY",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "the strong thymine-containing polyolefin adhesive PT100 can be easily reclaimed from the polymer mixtures through the solventtargeted recovery. As shown in Figure 3b,c, both the polymer substrate LDPE and the adhesive PT100 with the use of CHCl3 were recovered",
+        "source_loc": "Section 2.3, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "PC_SUPRAMOLECULAR_RECOVERY_PMMA",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "After stirring, both the PT100 adsorbed SiO2PAAc20 and the PMMA solution were collected after centrifugation. After drying the solution, pure PMMA was recovered. Meanwhile, the adsorbed PT100 can be recycled by dispersing the SiO2 NP in the mixture of DMF and CHCl3 (v:v, 1:1)",
+        "source_loc": "Section 2.4, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "the recycling of PT100 was carried out from debonded PMMA and PS substrates through the sequential dissolution, adsorption, centrifugation, and recovery",
+        "source_loc": "Section 2.4, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "TP_DSC",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "DSC thermograms show that the copolymers PT100PT400 all manifest single glass transition temperatures",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "TP_TGA",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "the attained thyminefunctionalized polyolefins have good thermal stability with the decomposition temperature (Td, 5%) over 266.5 °C",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "TP_UNIAXIAL_TENSILE",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "uniaxial tensile testing was initially employed to probe the mechanical properties of PT100-PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "TP_LAP_SHEAR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "robust adhesion strengths were achieved by using thymine-containing polyolefins through lap-shear tests",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "TP_UNDERWATER_LAP_SHEAR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "stable and ultra-strong underwater adhesion over 16.5 MPa for steel and 8.6 MPa for aluminum of PT300 was observed to retain over 7 days",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "TP_NMR_SATURATION_TRANSFER",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "1H NMR saturation transfer methods were carried out by dissolving PT300 in a deuterated chloroform solution with saturated water",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "TP_SEC",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "SEC traces also illustrate that no obvious change of number-average molar mass and molar mass distribution was observed for the original and recycled PT100",
+        "source_loc": "Section 2.3, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "TP_UV_VIS",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "No UV–vis absorption at 260 nm was observed for the supernatant, suggesting the full removal of PT100 from the polymer mixture",
+        "source_loc": "Section 2.4, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "TP_1H_NMR_SPECTRA",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "1H NMR spectra of PNBT1000, PT300 in DMSO-d6, PCOE1000 in CDCl3",
+        "source_loc": "Figure 1 caption",
+        "source_kind": "figure_caption_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "TP_DOSY_NMR",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The copolymer PT300 displayed a single diffusion coefficient of 1.02 × 10−10 m2/s, verifying the successful copolymerization of COE and NBT",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "PR_TG_RANGE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "21.4 to 36.1",
+        "source_unit_literal": "◦C",
+        "source_excerpt": "the copolymers PT100PT400 all manifest single glass transition temperatures (Tgs) from 21.4 ◦ C to 36.1 ◦ C",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "PR_TD5_MIN",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 266.5",
+        "source_unit_literal": "◦C",
+        "source_excerpt": "the attained thyminefunctionalized polyolefins have good thermal stability with the decomposition temperature (Td, 5%) over 266.5 ◦ C",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "PR_DOSY_D_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.02 × 10 −10",
+        "source_unit_literal": "m 2 /s",
+        "source_excerpt": "The copolymer PT300 displayed a single diffusion coefficient of 1.02 × 10 −10 m 2 /s",
+        "source_loc": "Section 2.1, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "PR_UTS_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "8.5 ± 1.2",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the ultimate tensile strength (UTS) improves from 8.5 ± 1.2 MPa for PT100 to 41.5 ± 2.5 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "PR_UTS_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "41.5 ± 2.5",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the ultimate tensile strength (UTS) improves from 8.5 ± 1.2 MPa for PT100 to 41.5 ± 2.5 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR_STRAIN_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "550% ± 20%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the breaking strain shows a gradual decrease from 550% ± 20% for PT100 to 16% ± 4% for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR_STRAIN_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "16% ± 4%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the breaking strain shows a gradual decrease from 550% ± 20% for PT100 to 16% ± 4% for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR_MODULUS_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "75.1 ± 4.2",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "The Young’s modulus was observed to significantly improve from 75.1 ± 4.2 MPa for PT100 to 800 ± 30 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000037",
+        "target_ref": "PR_MODULUS_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "800 ± 30",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "The Young’s modulus was observed to significantly improve from 75.1 ± 4.2 MPa for PT100 to 800 ± 30 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000038",
+        "target_ref": "PR_LAPSHEAR_STEEL_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "9.1 ± 1.3",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the adhesion strengths of the adhesives for the steel substrate present a gradual increase from 9.1 ± 1.3 MPa for PT100 to 20.2 ± 2.4 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000039",
+        "target_ref": "PR_LAPSHEAR_STEEL_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "20.2 ± 2.4",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the adhesion strengths of the adhesives for the steel substrate present a gradual increase from 9.1 ± 1.3 MPa for PT100 to 20.2 ± 2.4 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000040",
+        "target_ref": "PR_LAPSHEAR_STEEL_PT400",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "5.6 ± 0.6",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "Further increase of thymine results in the drop of the adhesion strength to 5.6 ± 0.6 MPa for PT400",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000041",
+        "target_ref": "PR_LAPSHEAR_AL_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "13.7 ± 1.3",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "showing the highest adhesion strength of 13.7 ± 1.3 MPa for PT300",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000042",
+        "target_ref": "PR_CONTACT_ANGLE_WATER",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 92 ◦",
+        "source_unit_literal": "◦",
+        "source_excerpt": "manifesting water contact angles over 92 ◦",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000043",
+        "target_ref": "PR_KEX_25C_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.11",
+        "source_unit_literal": "s −1",
+        "source_excerpt": "The kex value at 25 ◦ C is only 0.11 s −1",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000044",
+        "target_ref": "PR_EA_PROTON_EXCHANGE_PT300",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "52.1",
+        "source_unit_literal": "kJ/mol",
+        "source_excerpt": "the activation energy of the proton exchange with water for PT300 was calculated to be 52.1 kJ/mol",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000045",
+        "target_ref": "PR_ADH_LDPE_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.63 ± 0.03",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000046",
+        "target_ref": "PR_ADH_PP_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.58 ± 0.02",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000047",
+        "target_ref": "PR_ADH_PTFE_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.65 ± 0.08",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000048",
+        "target_ref": "PR_ADH_PC_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.63 ± 0.15",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000049",
+        "target_ref": "PR_ADH_PMMA_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.64 ± 0.11",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000050",
+        "target_ref": "PR_ADH_PS_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.89 ± 0.08",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "displaying 0.63 ± 0.03 MPa, 0.58 ± 0.02 MPa, 0.65 ± 0.08 MPa, 1.63 ± 0.15MPa, 1.64 ± 0.11 MPa, and 0.89 ± 0.08 MPa for LDPE, PP, PTFE, PC, PMMA, and PS, respectively",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000051",
+        "target_ref": "PR_ADH_LDPE_RECYCLED_PT100",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 0.54",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the adhesion strengths of recovered PT100 for LDPE were retained over 0.54 MPa after three continuous recycling",
+        "source_loc": "Section 2.3, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000052",
+        "target_ref": "PR_RECOVERY_RATE_SOLVENT",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 86%",
+        "source_unit_literal": "%",
+        "source_excerpt": "all representing the recovery rate of over 86%",
+        "source_loc": "Section 2.3, paragraph 2",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000053",
+        "target_ref": "PR_RECOVERY_RATE_SUPRAMOLECULAR",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 90%",
+        "source_unit_literal": "%",
+        "source_excerpt": "both recovery rates of PT100 with PMMA and PS exceed 90%",
+        "source_loc": "Section 2.4, paragraph 3",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000054",
+        "target_ref": "PR_PURITY_MULTI_SUBSTRATE",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "over 95%",
+        "source_unit_literal": "%",
+        "source_excerpt": "high pure PT100 (over 95%) was collected from the mixture of PT100, PS, and PMMA",
+        "source_loc": "Section 2.4, paragraph 4",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000055",
+        "target_ref": "ME_UNDERWATER_ADHESION_PROTON_EXCHANGE",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "stable and ultra-strong underwater adhesion over 16.5 MPa for steel and 8.6 MPa for aluminum of PT300 was observed to retain over 7 days (Figure 2d), which can be attributed to its merging of high hydrophobicity and strong bonding",
+        "source_loc": "Section 2.2, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000056",
+        "target_ref": "ME_THYMINE_CONTENT_COHESION_ADHESION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "Further increase of thymine results in the drop of the adhesion strength to 5.6 ± 0.6 MPa for PT400, which should be due to the unbalanced weak cohesive force and strong adhesive force. This is evidenced by the distinct hotmelt adhesive residue layer remaining on both the substrate surfaces after testing, characteristic of a cohesive failure mode.",
+        "source_loc": "Section 2.2, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000057",
+        "target_ref": "ME_THYMINE_COHESION_POLYMER_SUBSTRATE_ADHESION",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "With more thymine incorporated in the adhesives, the adhesion strengths from PT100 to PT300 show a gradual decreasing trend. These results should be owing to the much stronger cohesion within the adhesives than the weak interfacial adhesion with the substrate, considering the stronger cohesive interactions of adhesives from PT100 to PT300.",
+        "source_loc": "Section 2.3, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      },
+      {
+        "evidence_id": "EV-000058",
+        "target_ref": "ME_THYMINE_HBOND_SUPRAMOLECULAR_RECOVERY",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "the complementary hydrogen bonds between adenine and thymine are harnessed to recycle PT100 from the polymer mixtures",
+        "source_loc": "Section 2.4, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0118_full.md"
+      }
+    ],
+    "wikilink_repairs": [
+      {
+        "field_path": [
+          "PropertyRecord",
+          0,
+          "protocol"
+        ],
+        "before": "[[TP_DSC]]",
+        "after": "TP_DSC",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          2,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          2,
+          "protocol"
+        ],
+        "before": "[[TP_DOSY_NMR]]",
+        "after": "TP_DOSY_NMR",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          3,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          3,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          4,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          4,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          5,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          5,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          6,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          6,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          7,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          7,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          8,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          8,
+          "protocol"
+        ],
+        "before": "[[TP_UNIAXIAL_TENSILE]]",
+        "after": "TP_UNIAXIAL_TENSILE",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          9,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          10,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          11,
+          "material"
+        ],
+        "before": "[[MC_PT400]]",
+        "after": "MC_PT400",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          12,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          13,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          14,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          14,
+          "protocol"
+        ],
+        "before": "[[TP_NMR_SATURATION_TRANSFER]]",
+        "after": "TP_NMR_SATURATION_TRANSFER",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          15,
+          "material"
+        ],
+        "before": "[[MC_PT300]]",
+        "after": "MC_PT300",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          15,
+          "protocol"
+        ],
+        "before": "[[TP_NMR_SATURATION_TRANSFER]]",
+        "after": "TP_NMR_SATURATION_TRANSFER",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          16,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          17,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          18,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          19,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          20,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          21,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          22,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          22,
+          "process"
+        ],
+        "before": "[[PC_SOLVENT_RECOVERY]]",
+        "after": "PC_SOLVENT_RECOVERY",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          23,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          23,
+          "process"
+        ],
+        "before": "[[PC_SOLVENT_RECOVERY]]",
+        "after": "PC_SOLVENT_RECOVERY",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          24,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          24,
+          "process"
+        ],
+        "before": "[[PC_SUPRAMOLECULAR_RECOVERY_PMMA]]",
+        "after": "PC_SUPRAMOLECULAR_RECOVERY_PMMA",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          25,
+          "material"
+        ],
+        "before": "[[MC_PT100]]",
+        "after": "MC_PT100",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      },
+      {
+        "field_path": [
+          "PropertyRecord",
+          25,
+          "process"
+        ],
+        "before": "[[PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY]]",
+        "after": "PC_SEQUENTIAL_MULTI_SUBSTRATE_RECOVERY",
+        "reason": "Same-paper unique entity ID with accepted text evidence"
+      }
+    ],
+    "spectral_migrations": []
+  },
+  "scientifically_verified": false
+}

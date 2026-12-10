@@ -1,0 +1,861 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "name": "gliadin/TA/PEDOT:PSS conductive gel",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_gliadin",
+            "role": "matrix",
+            "basis": "main network structure"
+          },
+          {
+            "ref": "MC_tannic_acid",
+            "role": "adhesion_enhancer",
+            "amount": 7,
+            "unit": "wt%",
+            "basis": "based on the mass of the gel"
+          },
+          {
+            "ref": "MC_PEDOT_PSS",
+            "role": "conductive_component",
+            "amount": 0.5,
+            "unit": "wt%",
+            "basis": "based on the mass of the gel"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_gliadin",
+        "name": "gliadin (extracted from wheat gluten)",
+        "material_type": "natural",
+        "components": [
+          {
+            "ref": "MC_wheat_gluten",
+            "role": "source_protein"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_wheat_gluten",
+        "name": "wheat gluten powder",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_tannic_acid",
+        "name": "tannic acid (TA)",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEDOT_PSS",
+        "name": "PEDOT:PSS",
+        "material_type": "copolymer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_extraction_gliadin",
+        "name": "ethanol/water extraction of gliadin from wheat gluten",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "grinding",
+            "details": "wheat gluten powder ground in grinder (IKA A11basic S25) for ~2 min and sieved through 200-mesh"
+          },
+          {
+            "step": 2,
+            "operation": "dissolution",
+            "details": "10 wt% wheat gluten solution prepared in ethanol:water (2:3 v/v), stirred at 800 rpm for 8 h"
+          },
+          {
+            "step": 3,
+            "operation": "centrifugation",
+            "details": "upper liquid-like phase collected and centrifuged at 10,000 rpm for 30 min; middle gel collected"
+          }
+        ],
+        "inputs": [
+          "MC_wheat_gluten"
+        ],
+        "products": [
+          "MC_gliadin"
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_one_pot_gel_preparation",
+        "name": "one-pot mixing of extracted gliadin with TA and PEDOT:PSS",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "step": 1,
+            "operation": "mixing",
+            "details": "middle gliadin gel collected and mixed with TA and PEDOT:PSS powders (based on the mass of the gel), manually mixed until uniform"
+          },
+          {
+            "step": 2,
+            "operation": "storage",
+            "details": "prepared gels stored at 4 °C"
+          }
+        ],
+        "inputs": [
+          "MC_gliadin",
+          "MC_tannic_acid",
+          "MC_PEDOT_PSS"
+        ],
+        "products": [
+          "MC_gliadin_TA_PEDOT_PSS_gel"
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_rheology_DHR2",
+        "name": "rheological measurements on rotary rheometer",
+        "technique": "rotational rheometry",
+        "instrument": "Waters DHR-2 rotary rheometer",
+        "specimen_dimensions": "diameter 25 mm, thickness 2 mm",
+        "parameters": "viscosity vs shear rate 0.1−50 s−1 for 30 s at 25 °C; strain sweep 0.1−300% at 1 Hz, 25 °C, flat plate; frequency sweep 0.1−100 Hz at 1% strain over 1 min",
+        "environment": "25 °C",
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_FTIR_ATR",
+        "name": "ATR-FTIR spectroscopy",
+        "technique": "FTIR",
+        "instrument": "670-IR + 610-IR spectrometer (Varian)",
+        "parameters": "ATR mode, range 40−4000 cm−1, resolution 2 cm−1",
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_XPS",
+        "name": "X-ray photoelectron spectroscopy",
+        "technique": "XPS",
+        "instrument": "ESCALAB 250Xi",
+        "purpose": "determination of chemical elements of prepared gels and raw materials",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_lap_shear_wood",
+        "name": "lap shear adhesion test on wood substrates",
+        "technique": "lap shear test",
+        "instrument": "universal testing machine",
+        "specimen_dimensions": "adhesion area 1 cm × 1 cm on wood",
+        "parameters": "adhered in air 24 h, then immersed in solutions of pH 1,3,5,7,9,11,13 for 4 h; constant tensile speed 50 mm min−1; three identical samples per group",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_antiswelling",
+        "name": "antiswelling / weight loss immersion test",
+        "technique": "immersion weight-change test",
+        "specimen_dimensions": "regular rectangular gel pieces",
+        "parameters": "immersed in DI water (pH 7.4), HCl solution (pH 1.0), and 1 M NaCl saline solution (pH 10.0); three samples per solution; weight changes recorded over immersion",
+        "environment": "DI pH 7.4; HCl pH 1.0; 1 M NaCl pH 10.0",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity_LCR",
+        "name": "electrical resistance / conductivity measurement",
+        "technique": "LCR digital bridge",
+        "instrument": "TH 2831 LCR digital bridge (Tonghui, Changzhou, China)",
+        "specimen_dimensions": "50 × 10 × 1 mm3",
+        "parameters": "each sample measured 3 times; conductivity calculated by σ = L/RS",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_gliadin_TA_PEDOT_PSS_conductivity",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": "TP_conductivity_LCR",
+        "property": "electrical_conductivity",
+        "value": 2.3,
+        "unit": "mS/m",
+        "uncertainty": "± 0.3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_max_stretchability",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "tensile_stretchability",
+        "value": 2200,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "lower bound, reported as ≥2200%",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_adhesion_duration",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "underwater_adhesion_durability",
+        "value": 100,
+        "unit": "days",
+        "value_type": "numerical",
+        "measurement_scope": "robust underwater adhesion maintained for at least 100 days",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_weight_loss_DI_pH7_4",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": "TP_antiswelling",
+        "property": "weight_loss",
+        "value": 42,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "immersion in DI water (pH 7.4) for 7 days, equilibrium",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_weight_loss_HCl_pH1_0",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": "TP_antiswelling",
+        "property": "weight_loss",
+        "value": 31,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "immersion in HCl solution (pH 1.0) for 7 days, equilibrium",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_weight_loss_NaCl_pH10",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": "TP_antiswelling",
+        "property": "weight_loss",
+        "value": 17,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "immersion in 1 M NaCl saline solution (pH 10.0) for 7 days, equilibrium",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_gel_sol_fraction_strain_sweep",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": "TP_rheology_DHR2",
+        "property": "gel_point_strain",
+        "value": 5,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "strain at which G'' becomes larger than G' (strain sweep 0.1-300% at 1 Hz)",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GF_strain_0_300",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "gauge_factor",
+        "value": 1.9,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 0-300%",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GF_strain_300_700",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "gauge_factor",
+        "value": 7.5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 300-700%",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GF_strain_700_1300",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "gauge_factor",
+        "value": 15.3,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 700-1300%",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GF_strain_1300_1900",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "gauge_factor",
+        "value": 28.5,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "measurement_scope": "strain range 1300-1900%",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_min_detectable_strain",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "minimum_detectable_strain",
+        "value": 10,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_response_time_air",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "response_time",
+        "value": 120,
+        "unit": "ms",
+        "uncertainty": "± 10",
+        "value_type": "numerical",
+        "measurement_scope": "stretching at 100% in air",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_recovery_time_air",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "recovery_time",
+        "value": 140,
+        "unit": "ms",
+        "uncertainty": "± 14",
+        "value_type": "numerical",
+        "measurement_scope": "releasing after 100% stretch in air",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resistance_change_finger_30deg_air",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "finger bent to 30 degrees in air",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resistance_change_finger_60deg_air",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 25,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "finger bent to 60 degrees in air",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_resistance_change_finger_90deg_air",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 35,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "finger bent to 90 degrees in air",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_pressure_resistance_change_1",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 15,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "first of three applied pressure intensities (intensity not specified)",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_pressure_resistance_change_2",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "second of three applied pressure intensities (intensity not specified)",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_pressure_resistance_change_3",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 55,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "third of three applied pressure intensities (intensity not specified)",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_finger_90deg_resistance_change",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 30,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "finger held at 90 degrees underwater",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_finger_60deg_resistance_change",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 20,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "finger bent to 60 degrees at maximum speed and held ~4 s underwater",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_response_time",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "response_time",
+        "value": 200,
+        "unit": "ms",
+        "uncertainty": "± 26",
+        "value_type": "numerical",
+        "measurement_scope": "resting state to bent state underwater",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_recovery_time",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "recovery_time",
+        "value": 230,
+        "unit": "ms",
+        "uncertainty": "± 30",
+        "value_type": "numerical",
+        "measurement_scope": "bent state to resting state underwater",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_underwater_piezoresistive_resistance_change",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "relative_resistance_change",
+        "value": 60,
+        "unit": "%",
+        "value_type": "numerical",
+        "measurement_scope": "300 pressing-releasing cycles underwater, stable value",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_optimum_TA_content",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "optimum_tannic_acid_content",
+        "value": 7,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "measurement_scope": "based on mass of gel; optimum determined from underwater instantaneous adhesion testing",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_optimum_PEDOT_PSS_content",
+        "material": "MC_gliadin_TA_PEDOT_PSS_gel",
+        "process": "PC_one_pot_gel_preparation",
+        "protocol": null,
+        "property": "optimum_PEDOT_PSS_content",
+        "value": 0.5,
+        "unit": "wt%",
+        "value_type": "numerical",
+        "measurement_scope": "based on mass of gel; optimum determined from underwater instantaneous adhesion testing",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_TA_multipoint_hydrogen_bonding_hydrophobic_underwater_adhesion",
+        "name": "TA-gliadin multipoint hydrogen bonding and hydrophobic interactions enhance underwater adhesion",
+        "driver": "multipoint hydrogen bonding and hydrophobic interactions between tannic acid and gliadin proteins",
+        "response_property": "underwater_adhesion",
+        "direction": "increase",
+        "material_family": "gliadin/tannic acid protein gels",
+        "scope_features": "underwater adhesion of gliadin-based gels containing tannic acid",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "TA could effectively precipitate gliadin proteins and then enhance the underwater adhesion of gliadin proteins through multipoint hydrogen bonding and hydrophobic interactions; TA could bind with gliadin and PEDOT:PSS via hydrogen bonds and induce formation of the gel.",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEDOT_PSS_electrostatic_hydrogen_bond_3D_conductive_network",
+        "name": "PEDOT:PSS electrostatic and hydrogen-bond interactions build a 3D conductive network",
+        "driver": "electrostatic interactions and hydrogen bonds of hydrophobic PEDOT and hydrophilic PSS with gliadin and TA",
+        "response_property": "electrical_conductivity/sensing",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS conductive gels",
+        "scope_features": "formation of a 3D conductive network in the gel; proposed mechanism",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "PEDOT:PSS could provide the possibility of interfacing through hydrophobic PEDOT and hydrophilic PSS with gliadin and TA via electrostatic interactions and hydrogen bonds; these interactions are beneficial to formation of a 3D conductive network, endowing the gel with good conductivity and high stretchability.",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_gliadin_hydrophobic_amino_acids_antiswelling",
+        "name": "hydrophobic amino acid regions of gliadin confer antiswelling capability",
+        "driver": "hydrophobic region of gliadin from its large number of hydrophobic amino acids",
+        "response_property": "antiswelling",
+        "direction": "increase",
+        "material_family": "gliadin-based gels",
+        "scope_features": "low solubility of gliadin in water; proposed as origin of antiswelling capability",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "Gliadin contains a hydrophobic region due to its large number of hydrophobic amino acids, resulting in low solubility of gliadin in water and the potential for antiswelling capability.",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_disulfide_and_hydrophobic_interactions_antiswelling",
+        "name": "intramolecular disulfide bonds and hydrophobic interactions underlie antiswelling",
+        "driver": "intramolecular disulfide bonds and hydrophobic interactions of gliadin proteins",
+        "response_property": "antiswelling",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "environmental stability in aqueous media; author attribution",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The good antiswelling properties of the gliadin/TA/PEDOT:PSS gel are attributed to the intramolecular disulfide bonds and the hydrophobic interactions of gliadin proteins.",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_dynamic_hydrogen_bond_synergy_self_healing",
+        "name": "synergistic dynamic hydrogen bonding and electrostatic interactions drive self-healing",
+        "driver": "synergistic effect of multiple dynamic hydrogen bonds (sulfhydryl of gliadin / hydroxyl of TA / sulfonate of PSS) together with TA-PEDOT electrostatic interaction",
+        "response_property": "self_healing",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "underwater self-healing; proposed mechanism",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "Hydrogen bonding is prevalent between the sulfhydryl groups of gliadin chains and the hydroxyl groups in TA, as well as the sulfonate groups in PSS; the electrostatic interaction between TA and PEDOT further strengthens the intermolecular interactions. The cooperative action of these dynamic noncovalent bonds provides exceptional self-healing capabilities.",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_strain_disrupts_network_gel_to_sol",
+        "name": "high stress disrupts gliadin/TA/PEDOT:PSS interactions and ruptures the gel network",
+        "driver": "high applied stress/strain",
+        "response_property": "gel_network_integrity",
+        "direction": "decrease",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "when strain increased to the point where G'' exceeded G', the gel network weakens or ruptures",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The G' and G'' declined with increased strain and G'' became larger than G' when strain increased to 5%, which the authors suggested indicates that high stress disrupted the interaction between gliadin, TA, and PEDOT:PSS, leading to weakening or rupture of the gel network structure.",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_disulfide_reduction_extraction_increases_S_H_self_healing",
+        "name": "extraction cleaves disulfide bonds to increase sulfhydryl groups, aiding self-healing and flexibility",
+        "driver": "extraction process of viscous gliadin protein breaking the WG network structure, reducing disulfide bonds and increasing sulfhydryl groups",
+        "response_property": "self_healing and flexibility",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "the extraction process (synthesis history) modifies the protein; proposed contribution of -SH and -S-S-",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The appearance of -SH groups indicated that the extraction process of viscous gliadin protein broke the WG network structure, resulting in the reduction of the disulfide bond and the increase of -SH groups. The -S-S- and -SH are helpful for enhancing the self-healing and flexibility of the gliadin/TA/PEDOT:PSS gel.",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_TA_digalloyl_hydrogen_bond_molecular_glue",
+        "name": "instantaneous digalloyl ester groups make TA a molecular glue forming hydrogen bonds with proteins",
+        "driver": "instantaneous digalloyl ester groups of TA",
+        "response_property": "gel_formation/adhesion",
+        "direction": "increase",
+        "material_family": "gliadin/tannic acid gels",
+        "scope_features": "TA as a molecular glue forming hydrogen bonds with proteins; proposed mechanism",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "TA has instantaneous digalloyl ester groups, which makes TA a superior molecular glue that forms hydrogen bonds with proteins; therefore TA could bind with gliadin and PEDOT:PSS via hydrogen bonds and induce formation of the gliadin/TA/PEDOT:PSS gel.",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_removing_interfacial_liquid_layer_wet_adhesion",
+        "name": "removing the interfacial liquid layer and establishing interfacial bonding enables wet/underwater adhesion",
+        "driver": "ability to remove the interfacial liquid layer and establish effective interfacial bonding with the target surface",
+        "response_property": "underwater_adhesion",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "wet and underwater adhesion; author statement of key requirement",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The ability for removing the interfacial liquid layer and establishing effective interfacial bonding with the target surface is key for achieving wet and underwater adhesion of gliadin/TA/PEDOT:PSS gels.",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_gliadin_solidification_saline_temperature_adhesion_decrease",
+        "name": "gliadin solidification and denaturation in high-salinity and high-temperature water reduce adhesion strength",
+        "driver": "solidification and denaturation of gliadin in high-concentration saline and high-temperature water environments",
+        "response_property": "adhesion_strength",
+        "direction": "decrease",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "increased NaCl concentration and temperature (Figure S1, SI not interpreted)",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "A small decrease in the adhesion strength of gliadin/TA/PEDOT:PSS gels with increased NaCl and temperature is mainly attributed to gliadin, which is prone to solidification and denaturation in a high-concentration saline environment and a high-temperature water environment.",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_excess_PEDOT_PSS_hardening_loss_of_underwater_adhesion",
+        "name": "excess PEDOT:PSS rapidly hardens the gel underwater, forming a solid interface and losing adhesion",
+        "driver": "excessive PEDOT:PSS content causing rapid gel hardening upon underwater application",
+        "response_property": "underwater_adhesion",
+        "direction": "decrease",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "when PEDOT:PSS content exceeds 0.5 wt%; proposed explanation of over-dose effect",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The excessive amount of PEDOT:PSS in the gel system resulted in gel hardening rapidly upon application underwater, forming a solid interface and then losing the underwater adhesion ability.",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_functional_groups_broad_adhesion",
+        "name": "rich functional groups (hydroxyl, amino, disulfide, sulfhydryl, sulfonic) provide robust interfacial adhesion",
+        "driver": "rich functional groups including hydroxyl, amino, disulfide bond, sulfhydryl, and sulfonic groups",
+        "response_property": "adhesion_capability",
+        "direction": "increase",
+        "material_family": "gliadin/TA/PEDOT:PSS gels",
+        "scope_features": "adhesion to various substrates both in air and underwater; author statement",
+        "mechanism_category": "author-proposed mechanism",
+        "description": "The rich functional groups, including hydroxyl, amino, disulfide bond, sulfhydryl, and sulfonic groups, allow the gliadin/TA/PEDOT:PSS gels to provide excellent adhesion capability for robust interface adhesion to various substrates both in air and underwater.",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

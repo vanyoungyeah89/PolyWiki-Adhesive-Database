@@ -1,0 +1,1915 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "material_role_ambiguity",
+        "note": "The paper's CS/SiW-PAM material record lists 'CS_PAM_hydrogel' as a comparison sample measured in experiments (shear adhesion, antibacterial) but no MaterialComposition entity is registered for the CS-PAM control hydrogel; material reference in those PropertyRecords is unregistered. Also 'pure PAM hydrogel' and 'SiW-PAM' controls are described qualitatively as showing no visible adhesion but no material IDs exist for them.",
+        "source_excerpt": "the samples without CS (SiW-PAM and pure PAM) did not show visible adhesion behaviors",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel",
+        "source_kind": "body_text"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "protocol_linkage_insufficient",
+        "note": "Antibacterial PropertyRecords for CS-PAM and CS/SiW-PAM require a protocol; TP_antibacterial_well_diffusion exists but describes well diffusion for CS/SiW-PAM, CS-PAM and pure PAM as 'solution' samples, not hydrogel pieces. Preserved as written.",
+        "source_excerpt": "600 μL of the solution of the CS/SiW-PAM hydrogels, CS-PAM hydrogels, and pure PAM hydrogels was added to corresponding wells",
+        "source_loc": "In Vitro Antibacterial Activity Measurement, Experimental Section",
+        "source_kind": "methods_text"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "process_linkage_missing_for_control",
+        "note": "CS-PAM and pure PAM control samples have no registered ProcessCondition; their preparation is not described in the supplied text (only CS/SiW-PAM formation is). PropertyRecords for these controls therefore lack a process link.",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel",
+        "source_kind": "body_text"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "value_qualifier",
+        "note": "Qualitative qualifiers 'over 17 times', '∼0.13 s', '∼3000 Pa', '∼420 Pa', 'around 6300 Pa' are approximate/limit values retained as author-reported; not exact single-point values.",
+        "source_excerpt": "the resistance was over 17 times the initial value when the tensile strain was 500%",
+        "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel",
+        "source_kind": "body_text"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "no_text_tables",
+        "note": "No results tables (with numeric sample rows/columns) are present in the supplied main text; Table S1/S2 data are only referenced as Supporting Information not supplied, so no values extracted from them.",
+        "source_loc": "Results and Discussion",
+        "source_kind": "body_text"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_shear_PTFE_CS_PAM",
+          "material": "CS_PAM_hydrogel",
+          "protocol": "TP_lap_shear_UTM2103",
+          "property": "shear_adhesion_strength",
+          "value": 4.35,
+          "unit": "kPa",
+          "uncertainty": "± 0.31",
+          "value_type": "numerical",
+          "specimen": "CS-PAM sample",
+          "substrate": "PTFE",
+          "evidence_refs": [
+            "EV-000018"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK",
+          "CONTROL_MATERIAL_ID_ABSENT"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_RR0_at_500pct_strain",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_conductivity_KEITHLEY2400",
+          "property": "relative_resistance_change_R/R0",
+          "value": 17,
+          "value_type": "numerical",
+          "qualifier": "over 17 times the initial value",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "strain": "500%",
+          "evidence_refs": [
+            "EV-000024"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_RR0_linearity_R2",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_conductivity_KEITHLEY2400",
+          "property": "linearity_correlation_coefficient_R2",
+          "value": 0.982,
+          "value_type": "numerical",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "strain_range": "0 to 500%",
+          "evidence_refs": [
+            "EV-000025"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_RR0_bending_30_90",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_conductivity_KEITHLEY2400",
+          "property": "relative_resistance_change_R/R0",
+          "value_range": "1.04-1.14",
+          "value_type": "numerical",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "strain": "bending angles 30°, 60°, 90°",
+          "evidence_refs": [
+            "EV-000026"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_response_time_bending_cycle",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_conductivity_KEITHLEY2400",
+          "property": "average_response_time",
+          "value": 0.13,
+          "unit": "s",
+          "value_type": "numerical",
+          "qualifier": "∼0.13 s",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "test": "60° bending cycle at 1 Hz",
+          "evidence_refs": [
+            "EV-000027"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_Gprime_drop_9000Pa",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_dynamic_stress_cyclic",
+          "property": "storage_modulus_Gprime",
+          "value": 420,
+          "unit": "Pa",
+          "value_type": "numerical",
+          "qualifier": "dropped from ∼3000 to ∼420 Pa at 9000 Pa stress",
+          "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+          "evidence_refs": [
+            "EV-000028"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_Gprime_initial_3000Pa",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_dynamic_stress_cyclic",
+          "property": "storage_modulus_Gprime",
+          "value": 3000,
+          "unit": "Pa",
+          "value_type": "numerical",
+          "qualifier": "∼3000 Pa initial at 10 Pa stress",
+          "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+          "evidence_refs": [
+            "EV-000029"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_self_healing_Gprime_recovery",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_dynamic_stress_cyclic",
+          "property": "storage_modulus_recovery",
+          "value_range": "over 85%",
+          "value": 85,
+          "unit": "%",
+          "value_type": "numerical",
+          "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+          "evidence_refs": [
+            "EV-000030"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_inhibition_zone_CS_PAM",
+          "material": "CS_PAM_hydrogel",
+          "protocol": "TP_antibacterial_well_diffusion",
+          "property": "inhibition_zone_diameter",
+          "value": 12.7,
+          "unit": "mm",
+          "uncertainty": "± 1.1",
+          "value_type": "numerical",
+          "specimen": "CS-PAM hydrogel against E. coli",
+          "evidence_refs": [
+            "EV-000031"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_inhibition_zone_CS_SiW_PAM",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_antibacterial_well_diffusion",
+          "property": "inhibition_zone_diameter",
+          "value": 11.3,
+          "unit": "mm",
+          "uncertainty": "± 1.8",
+          "value_type": "numerical",
+          "specimen": "CS/SiW-PAM hydrogel against E. coli",
+          "evidence_refs": [
+            "EV-000032"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_yield_intersection_point",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_rheology_AR-G2",
+          "property": "Gprime_Gdoubleprime_intersection_stress",
+          "value": 6300,
+          "unit": "Pa",
+          "value_type": "numerical",
+          "qualifier": "around 6300 Pa",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "evidence_refs": [
+            "EV-000033"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR_Gprime_stable_range",
+          "material": "CS_SiW_PAM_hydrogel",
+          "process": "PC_CS_SiW_PAM_hydrogel_formation",
+          "protocol": "TP_rheology_AR-G2",
+          "property": "storage_modulus_plateau_stress_range",
+          "value_range": "0.1-200",
+          "unit": "Pa",
+          "value_type": "numerical",
+          "qualifier": "G′ and G″ no significant changes",
+          "specimen": "CS/SiW-PAM hydrogel",
+          "evidence_refs": [
+            "EV-000034"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "record": {
+          "evidence_id": "EV-000018",
+          "target_ref": "PR_shear_PTFE_CS_PAM",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the shear adhesion strength of CS/SiW-PAM (5.84 ± 0.39 kPa) was large than CS-PAM (4.35 ± 0.31 kPa)",
+          "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4a description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000024",
+          "target_ref": "PR_RR0_at_500pct_strain",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the resistance was over 17 times the initial value when the tensile strain was 500%",
+          "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5a description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000025",
+          "target_ref": "PR_RR0_linearity_R2",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the\nR/R0 of the hydrogels enhanced linearly with the increase of\nstrain from 0 to 500%, and the linearity (correlation coefficient,\nR <sup>2</sup> ) reached 0.982",
+          "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5b description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000026",
+          "target_ref": "PR_RR0_bending_30_90",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "when the hydrogels were bent to different angles at 30°, 60°, and 90°, an increase of relative resistance (from 1.04 to 1.14) was monitored",
+          "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5e description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "PR_response_time_bending_cycle",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the hydrogels displayed low average response time (∼0.13 s)",
+          "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5f description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000028",
+          "target_ref": "PR_Gprime_drop_9000Pa",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "When the hydrogel was subjected to the 9000 Pa, the G′ dropped from ∼3000 to ∼420 Pa, and the sample showed a liquid state with G′ < G″",
+          "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels, Figure 6b",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000029",
+          "target_ref": "PR_Gprime_initial_3000Pa",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the G′ dropped from ∼3000 to ∼420 Pa",
+          "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels, Figure 6b",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000030",
+          "target_ref": "PR_self_healing_Gprime_recovery",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the G′ was almost fully recovered to the initial value, and the hydrogel immediately returned to the original state (G′ - G″), which achieved over 85% recovery",
+          "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000031",
+          "target_ref": "PR_inhibition_zone_CS_PAM",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "the CS-PAM hydrogels (Figure 7a II) showed an apparent inhibition zone (12.7 ± 1.1 mm) against E. coli",
+          "source_loc": "Results and Discussion, In Vitro Antibacterial Activity, Figure 7b description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000032",
+          "target_ref": "PR_inhibition_zone_CS_SiW_PAM",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "with the introduction of SiW, the inhibition zone (11.3 ± 1.8 mm) of the CS/SiW-PAM hydrogels (Figure 7a III) had no significant diminution",
+          "source_loc": "Results and Discussion, In Vitro Antibacterial Activity, Figure 7b description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000033",
+          "target_ref": "PR_yield_intersection_point",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "further increase of stress induced an intense drop of both G′ and G″ with an intersection point existing at around 6300 Pa, implying the cross-links of the hydrogel were broken",
+          "source_loc": "Results and Discussion, Preparation and Characterization of the CS/SiW-PAM Hydrogel, Figure 2a description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000034",
+          "target_ref": "PR_Gprime_stable_range",
+          "target_field_path": "PropertyRecord",
+          "source_excerpt": "both the storage modulus (G′) and the loss modulus (G″) showed no significant changes, when the stress within the range of 0.1 to 200 Pa",
+          "source_loc": "Results and Discussion, Preparation and Characterization of the CS/SiW-PAM Hydrogel, Figure 2a description",
+          "source_kind": "body_text",
+          "provenance": "extracted",
+          "source_file": "B011_P0278_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "PC_CS_SiW_complex_formation",
+        "field": "products",
+        "before": [
+          "CS_SiW_complex"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_CS_SiW_PAM_hydrogel_formation",
+        "field": "inputs",
+        "before": [
+          "CS_SiW_complex",
+          "AM",
+          "MBAA",
+          "KPS",
+          "TEMED"
+        ],
+        "after": [
+          "AM",
+          "MBAA",
+          "KPS",
+          "TEMED"
+        ],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PC_CS_SiW_PAM_hydrogel_formation",
+        "field": "products",
+        "before": [
+          "CS_SiW_PAM_hydrogel"
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 12,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000013",
+        "before": "Lap shear adhesion measurement was conducted on a UTM 2103 mechanical test machine (Shenzhen Suns Technology Stock CO., Ltd. China) at 25 °C. The as-prepared CS/SiW-PAM hydrogels were placed between two rectangle-shaped plates and compressed under a compressive pressure of 20 kPa for 2 min, ensuring entire adhesion to an overlapped area of 2.5 × 1 cm2. Both force and displacement were recorded under a crosshead speed of 200 mm/min.",
+        "after": "Lap shear adhesion\nmeasurement was conducted on a UTM 2103 mechanical test\nmachine (Shenzhen Suns Technology Stock CO., Ltd. China) at 25\n°C. The as-prepared CS/SiW-PAM hydrogels were placed between\ntwo rectangle-shaped plates and compressed under a compressive\npressure of 20 kPa for 2 min, ensuring entire adhesion to an\noverlapped area of 2.5 × 1 cm <sup>2</sup> . Both force and displacement were\nrecorded under a crosshead speed of 200 mm/min.",
+        "source_file": "B011_P0278_full.md",
+        "start": 7243,
+        "end": 7691,
+        "line_start": 145,
+        "line_end": 152,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 24,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000025",
+        "before": "the R/R0 of the hydrogels enhanced linearly with the increase of strain from 0 to 500%, and the linearity (correlation coefficient, R2) reached 0.982",
+        "after": "the\nR/R0 of the hydrogels enhanced linearly with the increase of\nstrain from 0 to 500%, and the linearity (correlation coefficient,\nR <sup>2</sup> ) reached 0.982",
+        "source_file": "B011_P0278_full.md",
+        "start": 21917,
+        "end": 22079,
+        "line_start": 425,
+        "line_end": 428,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_CS_SiW_complex_formation].products[0]",
+          "detail": "CS_SiW_complex"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_CS_SiW_PAM_hydrogel_formation].inputs[0]",
+          "detail": "CS_SiW_complex"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[PC_CS_SiW_PAM_hydrogel_formation].products[0]",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_PTFE_CS_SiW_PAM].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_PTFE_CS_PAM].material",
+          "detail": "CS_PAM_hydrogel"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_shear_PTFE_CS_PAM].process",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_PTFE_optimal].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_porcine_skin_optimal].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_glass_optimal].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_stainless_steel_optimal].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_shear_PP_optimal].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RR0_at_500pct_strain].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RR0_linearity_R2].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_RR0_bending_30_90].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_response_time_bending_cycle].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_Gprime_drop_9000Pa].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_Gprime_initial_3000Pa].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_self_healing_Gprime_recovery].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_inhibition_zone_CS_PAM].material",
+          "detail": "CS_PAM_hydrogel"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_inhibition_zone_CS_PAM].process",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_inhibition_zone_CS_SiW_PAM].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_yield_intersection_point].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR_Gprime_stable_range].material",
+          "detail": "CS_SiW_PAM_hydrogel"
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_CS_Mn_vendor].process",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_CS_Mn_vendor].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_CS_DD_vendor].process",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        },
+        {
+          "severity": "review",
+          "code": "SOURCE_LINK_NOT_PROVIDED",
+          "location": "PropertyRecord[PR_CS_DD_vendor].protocol",
+          "detail": "No source-supported link. Do not fabricate a placeholder entity."
+        }
+      ],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[12]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[24]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MC_CS_SiW_PAM_hydrogel",
+            "name": "CS/SiW-PAM double-network hydrogel",
+            "material_type": "crosslinked",
+            "components": [
+              {
+                "ref": "CS",
+                "role": "physical cross-link network component (polycation)",
+                "amount": 400,
+                "unit": "mg",
+                "basis": "per batch in optimal formulation"
+              },
+              {
+                "ref": "SiW",
+                "role": "physical cross-linker (polyoxometalate)",
+                "amount": 150,
+                "unit": "mg",
+                "basis": "per batch in optimal formulation"
+              },
+              {
+                "ref": "PAM_network",
+                "role": "covalently cross-linked second network"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000001"
+            ]
+          },
+          {
+            "id": "PAM_network",
+            "name": "poly(acrylamide) (PAM) network",
+            "material_type": "crosslinked",
+            "components": [
+              {
+                "ref": "AM"
+              },
+              {
+                "ref": "MBAA",
+                "role": "cross-linker",
+                "amount": 0.75,
+                "unit": "mg",
+                "basis": "per batch in optimal formulation"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000002"
+            ]
+          },
+          {
+            "id": "CS",
+            "name": "chitosan (CS)",
+            "material_type": "natural",
+            "components": [],
+            "evidence_refs": [
+              "EV-000003"
+            ]
+          },
+          {
+            "id": "SiW",
+            "name": "silicotungstic acid H4SiW12O40 (SiW)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "AM",
+            "name": "acrylamide (AM)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "MBAA",
+            "name": "N,N-methylenebis(acrylamide) (MBAA)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "KPS",
+            "name": "potassium persulfate (KPS)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "TEMED",
+            "name": "N,N,N′,N′-tetramethylethylenediamine (TEMED)",
+            "material_type": "small_molecule",
+            "components": [],
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "PC_CS_SiW_complex_formation",
+            "name": "Formation of CS−SiW complex precursor solution",
+            "stage": "synthesis",
+            "operations": [
+              {
+                "operation": "dissolve CS in deionized water",
+                "detail": "2 mL DI water"
+              },
+              {
+                "operation": "dissolve SiW in deionized water",
+                "detail": "2 mL DI water"
+              },
+              {
+                "operation": "add aqueous SiW to CS solution under vigorous stirring",
+                "duration": 30,
+                "unit": "min"
+              }
+            ],
+            "inputs": [
+              "CS",
+              "SiW"
+            ],
+            "products": [
+              "CS_SiW_complex"
+            ],
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "PC_CS_SiW_PAM_hydrogel_formation",
+            "name": "In situ polymerization to CS/SiW-PAM hydrogel",
+            "stage": "synthesis",
+            "operations": [
+              {
+                "operation": "add AM, MBAA, KPS and TEMED to CS−SiW precursor solution"
+              },
+              {
+                "operation": "pour into a mold and seal"
+              },
+              {
+                "operation": "in situ polymerization at 30 °C for 2 h"
+              }
+            ],
+            "inputs": [
+              "CS_SiW_complex",
+              "AM",
+              "MBAA",
+              "KPS",
+              "TEMED"
+            ],
+            "products": [
+              "CS_SiW_PAM_hydrogel"
+            ],
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "TP_FTIR_EQUINOX55",
+            "name": "FTIR spectroscopy on EQUINOX55",
+            "technique": "FTIR",
+            "instrument": "EQUINOX55 spectrometer (Bruker, Germany)",
+            "evidence_refs": [
+              "EV-000011"
+            ]
+          },
+          {
+            "id": "TP_rheology_AR-G2",
+            "name": "Rheology on AR-G2 rheometer",
+            "technique": "rheology",
+            "instrument": "AR-G2 rheometer (TA, United States) with 20 mm stainless steel flat parallel plates",
+            "parameters": {
+              "temperature": "25 °C",
+              "frequency": "1 Hz",
+              "gap": "1.1 mm"
+            },
+            "evidence_refs": [
+              "EV-000012"
+            ]
+          },
+          {
+            "id": "TP_lap_shear_UTM2103",
+            "name": "Lap shear adhesion strength test on UTM 2103",
+            "technique": "lap shear adhesion test",
+            "instrument": "UTM 2103 mechanical test machine (Shenzhen Suns Technology Stock CO., Ltd. China)",
+            "parameters": {
+              "temperature": "25 °C",
+              "compressive pressure": "20 kPa",
+              "compression time": "2 min",
+              "overlap area": "2.5 × 1 cm2",
+              "crosshead speed": "200 mm/min",
+              "replicates": "three in parallel"
+            },
+            "substrates": [
+              "glass",
+              "stainless steel",
+              "PTFE",
+              "PP"
+            ],
+            "evidence_refs": [
+              "EV-000013"
+            ]
+          },
+          {
+            "id": "TP_conductivity_KEITHLEY2400",
+            "name": "Resistance measurement with KEITHLEY 2400",
+            "technique": "electrical resistance measurement",
+            "instrument": "digital source-meter (KEITHLEY 2400, US)",
+            "parameters": {
+              "electrodes": "two copper electrodes at ends of hydrogel",
+              "relative resistance": "R/R0"
+            },
+            "evidence_refs": [
+              "EV-000014"
+            ]
+          },
+          {
+            "id": "TP_dynamic_stress_cyclic",
+            "name": "Dynamic stress cyclic self-healing test",
+            "technique": "dynamic stress cyclic rheological test",
+            "parameters": {
+              "small stress": "10 Pa",
+              "large stress": "9000 Pa",
+              "interval time": "180 s"
+            },
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          },
+          {
+            "id": "TP_antibacterial_well_diffusion",
+            "name": "In vitro antibacterial well diffusion assay",
+            "technique": "well diffusion method on Luria−Bertani (L-B) agar plate",
+            "parameters": {
+              "bacterial strain": "Escherichia coli (ATCC 25922)",
+              "well diameter": "6 mm",
+              "sample volume": "600 μL",
+              "inoculum OD600": "0.5−0.75",
+              "incubation": "12 h at 37 °C"
+            },
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR_shear_PTFE_CS_SiW_PAM",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 5.84,
+            "unit": "kPa",
+            "uncertainty": "± 0.39",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM optimal group",
+            "substrate": "PTFE",
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "PR_shear_PTFE_CS_PAM",
+            "material": "CS_PAM_hydrogel",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 4.35,
+            "unit": "kPa",
+            "uncertainty": "± 0.31",
+            "value_type": "numerical",
+            "specimen": "CS-PAM sample",
+            "substrate": "PTFE",
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          },
+          {
+            "id": "PR_shear_PTFE_optimal",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 6.23,
+            "unit": "kPa",
+            "uncertainty": "± 0.58",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal group)",
+            "substrate": "PTFE",
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          },
+          {
+            "id": "PR_shear_porcine_skin_optimal",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 6.61,
+            "unit": "kPa",
+            "uncertainty": "± 0.65",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal group)",
+            "substrate": "porcine skin",
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "PR_shear_glass_optimal",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 6.57,
+            "unit": "kPa",
+            "uncertainty": "± 0.42",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal group)",
+            "substrate": "glass",
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "PR_shear_stainless_steel_optimal",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 6.04,
+            "unit": "kPa",
+            "uncertainty": "± 0.32",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal group)",
+            "substrate": "stainless steel",
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "PR_shear_PP_optimal",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_lap_shear_UTM2103",
+            "property": "shear_adhesion_strength",
+            "value": 7.0,
+            "unit": "kPa",
+            "uncertainty": "± 0.67",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal group)",
+            "substrate": "PP",
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "PR_RR0_at_500pct_strain",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_conductivity_KEITHLEY2400",
+            "property": "relative_resistance_change_R/R0",
+            "value": 17,
+            "value_type": "numerical",
+            "qualifier": "over 17 times the initial value",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "strain": "500%",
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "PR_RR0_linearity_R2",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_conductivity_KEITHLEY2400",
+            "property": "linearity_correlation_coefficient_R2",
+            "value": 0.982,
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "strain_range": "0 to 500%",
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "PR_RR0_bending_30_90",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_conductivity_KEITHLEY2400",
+            "property": "relative_resistance_change_R/R0",
+            "value_range": "1.04-1.14",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "strain": "bending angles 30°, 60°, 90°",
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          },
+          {
+            "id": "PR_response_time_bending_cycle",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_conductivity_KEITHLEY2400",
+            "property": "average_response_time",
+            "value": 0.13,
+            "unit": "s",
+            "value_type": "numerical",
+            "qualifier": "∼0.13 s",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "test": "60° bending cycle at 1 Hz",
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          },
+          {
+            "id": "PR_Gprime_drop_9000Pa",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_dynamic_stress_cyclic",
+            "property": "storage_modulus_Gprime",
+            "value": 420,
+            "unit": "Pa",
+            "value_type": "numerical",
+            "qualifier": "dropped from ∼3000 to ∼420 Pa at 9000 Pa stress",
+            "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          },
+          {
+            "id": "PR_Gprime_initial_3000Pa",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_dynamic_stress_cyclic",
+            "property": "storage_modulus_Gprime",
+            "value": 3000,
+            "unit": "Pa",
+            "value_type": "numerical",
+            "qualifier": "∼3000 Pa initial at 10 Pa stress",
+            "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "PR_self_healing_Gprime_recovery",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_dynamic_stress_cyclic",
+            "property": "storage_modulus_recovery",
+            "value_range": "over 85%",
+            "value": 85,
+            "unit": "%",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel (optimal sample)",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "PR_inhibition_zone_CS_PAM",
+            "material": "CS_PAM_hydrogel",
+            "protocol": "TP_antibacterial_well_diffusion",
+            "property": "inhibition_zone_diameter",
+            "value": 12.7,
+            "unit": "mm",
+            "uncertainty": "± 1.1",
+            "value_type": "numerical",
+            "specimen": "CS-PAM hydrogel against E. coli",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "PR_inhibition_zone_CS_SiW_PAM",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_antibacterial_well_diffusion",
+            "property": "inhibition_zone_diameter",
+            "value": 11.3,
+            "unit": "mm",
+            "uncertainty": "± 1.8",
+            "value_type": "numerical",
+            "specimen": "CS/SiW-PAM hydrogel against E. coli",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "PR_yield_intersection_point",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_rheology_AR-G2",
+            "property": "Gprime_Gdoubleprime_intersection_stress",
+            "value": 6300,
+            "unit": "Pa",
+            "value_type": "numerical",
+            "qualifier": "around 6300 Pa",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          },
+          {
+            "id": "PR_Gprime_stable_range",
+            "material": "CS_SiW_PAM_hydrogel",
+            "process": "PC_CS_SiW_PAM_hydrogel_formation",
+            "protocol": "TP_rheology_AR-G2",
+            "property": "storage_modulus_plateau_stress_range",
+            "value_range": "0.1-200",
+            "unit": "Pa",
+            "value_type": "numerical",
+            "qualifier": "G′ and G″ no significant changes",
+            "specimen": "CS/SiW-PAM hydrogel",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR_CS_Mn_vendor",
+            "material": "CS",
+            "protocol": null,
+            "property": "number_average_molecular_weight_Mn",
+            "value": 3000,
+            "unit": "g/mol",
+            "value_type": "numerical",
+            "specimen": "chitosan as received",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR_CS_DD_vendor",
+            "material": "CS",
+            "protocol": null,
+            "property": "degree_of_deacetylation",
+            "value_range": "≥95%",
+            "unit": "%",
+            "value_type": "numerical",
+            "specimen": "chitosan as received",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          }
+        ],
+        "MechanismEvidence": []
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MC_CS_SiW_PAM_hydrogel",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "the CS/SiW−poly(acrylamide) (PAM) double-network hydrogels were fabricated by the in situ polymerization of acrylamide (AM) with the existence of initiator and cross-linker",
+        "source_loc": "Introduction, paragraph describing two-step method",
+        "source_kind": "body_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "PAM_network",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "the in situ polymerization of acrylamide (AM) with the existence of initiator and cross-linker",
+        "source_loc": "Introduction",
+        "source_kind": "body_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "CS",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Chitosan (CS, Mn = 3000 g/mol, degree of deacetylation ≥95%) was purchased from Huamaike Biotechnology Co., Ltd. (Beijing China). All chemicals mentioned above were directly used as received.",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "SiW",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "polyoxometalate H4SiW12O40 (SiW)",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "AM",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Acrylamide (AM), N,N,N′,N′-tetramethylethylenediamine (TEMED), polyoxometalate H4SiW12O40 (SiW), and N,Nmethylenebis(acrylamide) (MBAA) were supplied by Aladdin",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "MBAA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "N,Nmethylenebis(acrylamide) (MBAA) were supplied by Aladdin",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "KPS",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Potassium persulfate (KPS), NaOH, and HCl were obtained from Zhiyuan Chemical Reagent Co. (Tianjin, China).",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "TEMED",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Acrylamide (AM), N,N,N′,N′-tetramethylethylenediamine (TEMED)",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "PC_CS_SiW_complex_formation",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "CS and SiW were respectively dissolved in 2 mL of deionized (DI) water. Then, the aqueous solutions of SiW were added to the CS solutions to form the CS−SiW complex precursor solution under vigorous stirring for 30 min.",
+        "source_loc": "Preparation of Hydrogel, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "PC_CS_SiW_PAM_hydrogel_formation",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "Subsequently, 1.2 g of AM, MBAA, KPS, and TEMED were added to the solution. Then, the obtained solution was poured into a mold and sealed. Finally, the CS/SiW-PAM hydrogels were formed after 2 h at 30 °C.",
+        "source_loc": "Preparation of Hydrogel, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "TP_FTIR_EQUINOX55",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "FTIR tests were conducted on an EQUINOX55 spectrometer (Bruker, Germany).",
+        "source_loc": "Characterization, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "TP_rheology_AR-G2",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Rheology properties of the CS/SiW-PAM hydrogels were measured by an AR-G2 rheometer (TA, United States) equipped with 20 mm stainless steel flat parallel plates at 25 °C with a setting frequency of 1 Hz. A gap of 1.1 mm was applied to all measurements.",
+        "source_loc": "Characterization, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "TP_lap_shear_UTM2103",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Lap shear adhesion measurement was conducted on a UTM 2103 mechanical test machine (Shenzhen Suns Technology Stock CO., Ltd. China) at 25 °C. The as-prepared CS/SiW-PAM hydrogels were placed between two rectangle-shaped plates and compressed under a compressive pressure of 20 kPa for 2 min, ensuring entire adhesion to an overlapped area of 2.5 × 1 cm2. Both force and displacement were recorded under a crosshead speed of 200 mm/min.",
+        "source_loc": "Lap Shear Adhesion Strength Test, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "TP_conductivity_KEITHLEY2400",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "To evaluate the conductivity of the CS/SiW-PAM hydrogels, two copper electrodes were placed on the ends of a piece of hydrogel. Then, the resistances were recorded using digital source-meter (KEITHLEY 2400, US). The relative resistance was defined as R/R0, where R0 denoted the initial resistance without strain and R represented the resistance after stretching.",
+        "source_loc": "Conductive Property Measurement, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "TP_dynamic_stress_cyclic",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The self-healing capabilities of the CS/SiW-PAM hydrogels were monitored by dynamic stress cyclic tests with stress alternating from small stress (10 Pa) to subsequent large stress (9000 Pa, which exceeded its yielding stress) with 180 s for every stress interval.",
+        "source_loc": "Self-Healing Property Measurement, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "TP_antibacterial_well_diffusion",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Escherichia coli (ATCC 25922) served as a typical bacterial strain to assess the antibacterial performances of the CS/SiW-PAM hydrogels through the well diffusion method on Luria−Bertani (L-B) agar plate.",
+        "source_loc": "In Vitro Antibacterial Activity Measurement, Experimental Section",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "PR_shear_PTFE_CS_SiW_PAM",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength of CS/SiW-PAM (5.84 ± 0.39 kPa) was large than CS-PAM (4.35 ± 0.31 kPa)",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4a description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "PR_shear_PTFE_CS_PAM",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength of CS/SiW-PAM (5.84 ± 0.39 kPa) was large than CS-PAM (4.35 ± 0.31 kPa)",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4a description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "PR_shear_PTFE_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "PR_shear_porcine_skin_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "PR_shear_glass_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "PR_shear_stainless_steel_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "PR_shear_PP_optimal",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+        "source_loc": "Results and Discussion, Adhesive Performance of the CS/SiW-PAM Hydrogel, Figure 4b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "PR_RR0_at_500pct_strain",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the resistance was over 17 times the initial value when the tensile strain was 500%",
+        "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5a description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "PR_RR0_linearity_R2",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the R/R0 of the hydrogels enhanced linearly with the increase of strain from 0 to 500%, and the linearity (correlation coefficient, R2) reached 0.982",
+        "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "PR_RR0_bending_30_90",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "when the hydrogels were bent to different angles at 30°, 60°, and 90°, an increase of relative resistance (from 1.04 to 1.14) was monitored",
+        "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5e description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "PR_response_time_bending_cycle",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the hydrogels displayed low average response time (∼0.13 s)",
+        "source_loc": "Results and Discussion, Strain Sensitive Conductive Capability of the CS/SiW-PAM Hydrogel, Figure 5f description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "PR_Gprime_drop_9000Pa",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "When the hydrogel was subjected to the 9000 Pa, the G′ dropped from ∼3000 to ∼420 Pa, and the sample showed a liquid state with G′ < G″",
+        "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels, Figure 6b",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "PR_Gprime_initial_3000Pa",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the G′ dropped from ∼3000 to ∼420 Pa",
+        "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels, Figure 6b",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "PR_self_healing_Gprime_recovery",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the G′ was almost fully recovered to the initial value, and the hydrogel immediately returned to the original state (G′ - G″), which achieved over 85% recovery",
+        "source_loc": "Results and Discussion, Self-Healing Behavior of the CS/SiW-PAM Hydrogels",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "PR_inhibition_zone_CS_PAM",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "the CS-PAM hydrogels (Figure 7a II) showed an apparent inhibition zone (12.7 ± 1.1 mm) against E. coli",
+        "source_loc": "Results and Discussion, In Vitro Antibacterial Activity, Figure 7b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "PR_inhibition_zone_CS_SiW_PAM",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "with the introduction of SiW, the inhibition zone (11.3 ± 1.8 mm) of the CS/SiW-PAM hydrogels (Figure 7a III) had no significant diminution",
+        "source_loc": "Results and Discussion, In Vitro Antibacterial Activity, Figure 7b description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "PR_yield_intersection_point",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "further increase of stress induced an intense drop of both G′ and G″ with an intersection point existing at around 6300 Pa, implying the cross-links of the hydrogel were broken",
+        "source_loc": "Results and Discussion, Preparation and Characterization of the CS/SiW-PAM Hydrogel, Figure 2a description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR_Gprime_stable_range",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "both the storage modulus (G′) and the loss modulus (G″) showed no significant changes, when the stress within the range of 0.1 to 200 Pa",
+        "source_loc": "Results and Discussion, Preparation and Characterization of the CS/SiW-PAM Hydrogel, Figure 2a description",
+        "source_kind": "body_text",
+        "provenance": "extracted",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR_CS_Mn_vendor",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "Chitosan (CS, Mn = 3000 g/mol, degree of deacetylation ≥95%) was purchased from Huamaike Biotechnology Co., Ltd.",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "provenance": "vendor_sourced",
+        "source_file": "B011_P0278_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR_CS_DD_vendor",
+        "target_field_path": "PropertyRecord",
+        "source_excerpt": "Chitosan (CS, Mn = 3000 g/mol, degree of deacetylation ≥95%) was purchased from Huamaike Biotechnology Co., Ltd.",
+        "source_loc": "Materials, Experimental Section",
+        "source_kind": "methods_text",
+        "provenance": "vendor_sourced",
+        "source_file": "B011_P0278_full.md"
+      }
+    ],
+    "wikilink_repairs": [],
+    "spectral_migrations": []
+  },
+  "scientifically_verified": false,
+  "stage2_high_finding": {
+    "category": "Complete adhesion PR loss",
+    "audit_source_locator": "B011_P0278_full.md:L387-L389",
+    "action_summary": "Restored six CS/SiW-PAM results using the existing material ID. The CS-PAM control remains in review.",
+    "actions": [
+      {
+        "action": "updated_entity",
+        "id": "PC_CS_SiW_PAM_hydrogel_formation",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve the product alias to its existing material ID",
+        "before": {
+          "products": []
+        },
+        "after": {
+          "products": [
+            "MC_CS_SiW_PAM_hydrogel"
+          ]
+        }
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000017",
+        "source_locator": "B011_P0278_full.md:L380-L389",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_PTFE_CS_SiW_PAM",
+        "before": {
+          "source_excerpt": "the shear adhesion strength of CS/SiW-PAM (5.84 ± 0.39 kPa) was large than CS-PAM (4.35 ± 0.31 kPa)",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "To reveal the effect of CS and SiW on the adhesion\nproperties of the hydrogels, the shear adhesion strength of\nsample CS/SiW-PAM, CS-PAM, SiW-PAM and pure PAM on\nPETF were shown in Figure 4a. The shear adhesion strength\ncould be quantified by dividing maximum force at fracture by\nsubstrate overlap area. Overall, the samples without CS (SiWPAM and pure PAM) did not show visible adhesion behaviors.\nIn comparison, CS/SiW-PAM and CS-PAM sample displayed\nstrong adhesion capacities, and the shear adhesion strength of\nCS/SiW-PAM (5.84 ± 0.39 kPa) was large than CS-PAM\n(4.35 ± 0.31 kPa). These findings demonstrated that the",
+          "source_locator": "B011_P0278_full.md:L380-L389",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_PTFE_CS_SiW_PAM",
+        "source_locator": "B011_P0278_full.md:L380-L389",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000017",
+        "original_evidence_refs": [
+          "EV-000017"
+        ]
+      },
+      {
+        "action": "retained_in_quarantine",
+        "id": "PR_shear_PTFE_CS_PAM",
+        "source_locator": "B011_P0278_full.md:L380-L389",
+        "reason": "The CS-PAM control is explicit, but no original control material ID is registered.",
+        "reason_code": "CONTROL_MATERIAL_ID_ABSENT"
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000019",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_PTFE_optimal",
+        "before": {
+          "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "also enhance adhesive force of the hydrogel. As shown in\nFigure 4b, the shear adhesion strength for PETF, porcine skin,\nglass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ±\n0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67,\nrespectively, which indicated desired adhesive property of the\nCS/SiW-PAM hydrogel. In addition, the effect of SiW on shear",
+          "source_locator": "B011_P0278_full.md:L395-L400",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_PTFE_optimal",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000019",
+        "original_evidence_refs": [
+          "EV-000019"
+        ]
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000020",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_porcine_skin_optimal",
+        "before": {
+          "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "also enhance adhesive force of the hydrogel. As shown in\nFigure 4b, the shear adhesion strength for PETF, porcine skin,\nglass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ±\n0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67,\nrespectively, which indicated desired adhesive property of the\nCS/SiW-PAM hydrogel. In addition, the effect of SiW on shear",
+          "source_locator": "B011_P0278_full.md:L395-L400",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_porcine_skin_optimal",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000020",
+        "original_evidence_refs": [
+          "EV-000020"
+        ]
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000021",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_glass_optimal",
+        "before": {
+          "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "also enhance adhesive force of the hydrogel. As shown in\nFigure 4b, the shear adhesion strength for PETF, porcine skin,\nglass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ±\n0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67,\nrespectively, which indicated desired adhesive property of the\nCS/SiW-PAM hydrogel. In addition, the effect of SiW on shear",
+          "source_locator": "B011_P0278_full.md:L395-L400",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_glass_optimal",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000021",
+        "original_evidence_refs": [
+          "EV-000021"
+        ]
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000022",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_stainless_steel_optimal",
+        "before": {
+          "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "also enhance adhesive force of the hydrogel. As shown in\nFigure 4b, the shear adhesion strength for PETF, porcine skin,\nglass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ±\n0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67,\nrespectively, which indicated desired adhesive property of the\nCS/SiW-PAM hydrogel. In addition, the effect of SiW on shear",
+          "source_locator": "B011_P0278_full.md:L395-L400",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_stainless_steel_optimal",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000022",
+        "original_evidence_refs": [
+          "EV-000022"
+        ]
+      },
+      {
+        "action": "updated_evidence",
+        "id": "EV-000023",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Exact contiguous Markdown excerpt",
+        "target_ref": "PR_shear_PP_optimal",
+        "before": {
+          "source_excerpt": "the shear adhesion strength for PETF, porcine skin, glass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ± 0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67, respectively",
+          "source_locator": null,
+          "target_field_path": "PropertyRecord"
+        },
+        "after": {
+          "source_excerpt": "also enhance adhesive force of the hydrogel. As shown in\nFigure 4b, the shear adhesion strength for PETF, porcine skin,\nglass, stainless steel and PP substrates was 6.23 ± 0.58, 6.61 ±\n0.65, 6.57 ± 0.42, 6.04 ± 0.32 kPa and 7.00 ± 0.67,\nrespectively, which indicated desired adhesive property of the\nCS/SiW-PAM hydrogel. In addition, the effect of SiW on shear",
+          "source_locator": "B011_P0278_full.md:L395-L400",
+          "target_field_path": "PropertyRecord"
+        }
+      },
+      {
+        "action": "restored_original_entity",
+        "id": "PR_shear_PP_optimal",
+        "source_locator": "B011_P0278_full.md:L395-L400",
+        "reason": "Resolve target material alias. Figure 4 caption L233–236 corroborates PTFE for the body typo PETF.",
+        "prior_quarantine": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ],
+        "changes": {
+          "material": "MC_CS_SiW_PAM_hydrogel"
+        },
+        "evidence_id": "EV-000023",
+        "original_evidence_refs": [
+          "EV-000023"
+        ]
+      }
+    ],
+    "retained_adhesion_PRs": {
+      "PR_shear_PTFE_CS_PAM": "The CS-PAM control is explicit, but no original control material ID is registered."
+    },
+    "stage1_adhesion_ids": [],
+    "final_adhesion_ids": [
+      "PR_shear_PP_optimal",
+      "PR_shear_PTFE_CS_SiW_PAM",
+      "PR_shear_PTFE_optimal",
+      "PR_shear_glass_optimal",
+      "PR_shear_porcine_skin_optimal",
+      "PR_shear_stainless_steel_optimal"
+    ],
+    "restored_PR_ids": [
+      "PR_shear_PP_optimal",
+      "PR_shear_PTFE_CS_SiW_PAM",
+      "PR_shear_PTFE_optimal",
+      "PR_shear_glass_optimal",
+      "PR_shear_porcine_skin_optimal",
+      "PR_shear_stainless_steel_optimal"
+    ],
+    "removed_PR_ids": [],
+    "post_fix_targeted_source_recheck": true,
+    "scientifically_verified": false,
+    "knowledge_base_approved": false
+  },
+  "review_status": "UNRESOLVED_REVIEW",
+  "unresolved_review_flags": [
+    {
+      "tag": "UNRESOLVED_REVIEW",
+      "source": "Batch011_Wave1_High20_Closure_Ledger.csv",
+      "source_locator": "B011_P0278_full.md:L387-L389",
+      "retained_unresolved_items": "Restored six CS/SiW-PAM results using the existing material ID. The CS-PAM control remains in review.",
+      "closure_status": "PARTIAL_COVERAGE_RETAINED_IN_REVIEW",
+      "existing_records_preserved": true
+    }
+  ]
+}

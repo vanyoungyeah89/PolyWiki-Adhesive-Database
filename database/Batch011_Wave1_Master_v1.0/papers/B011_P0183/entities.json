@@ -1,0 +1,640 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "PVA",
+        "name": "Poly(vinyl alcohol)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm",
+        "name": "Polyacrylamide",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tannic-acid",
+        "name": "Tannic acid",
+        "material_type": "natural",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "acrylamide",
+        "name": "Acrylamide (AAm)",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MBAA",
+        "name": "N,N'-methylenebisacrylamide",
+        "material_type": "crosslinker",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "APS",
+        "name": "Ammonium persulfate",
+        "material_type": "initiator",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TMEDA",
+        "name": "N,N,N',N'-tetramethyldiamine",
+        "material_type": "catalyst",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-hydrogel-network",
+        "name": "PVA physically cross-linked hydrogel network",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PVA",
+            "role": "network_former",
+            "amount": 20,
+            "unit": "wt%",
+            "basis": "aqueous_solution"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-hydrogel-network",
+        "name": "PAAm covalently cross-linked hydrogel network",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PAAm",
+            "role": "network_former"
+          },
+          {
+            "ref": "MBAA",
+            "role": "crosslinker",
+            "amount": 0.1,
+            "unit": "mol%",
+            "basis": "to_AAm"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA-DC-hydrogel",
+        "name": "PAAm-TA dual-cross-linked (DC) hydrogel",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "PAAm-hydrogel-network",
+            "role": "first_network"
+          },
+          {
+            "ref": "tannic-acid",
+            "role": "second_crosslinker_hydrogen_bond"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PVA-hydrogel-freeze-thaw",
+        "name": "PVA hydrogel cyclic freeze-thawing formation",
+        "stage": "synthesis",
+        "operations": [
+          "PVA dissolved in distilled water at ~90 °C under vigorous stirring to form 20 wt% solution",
+          "cast into mold (1.0 mm interval) covered with two glasses",
+          "cooled at −18 °C for 8 h",
+          "thawing at room temperature for 4 h",
+          "freezing/thawing cycle repeated five times"
+        ],
+        "inputs": [
+          "PVA"
+        ],
+        "products": [
+          "PVA-hydrogel-network"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "polymer-TA-soaking",
+        "name": "Aerogel immersion in TA solution to form second cross-link",
+        "stage": "synthesis",
+        "operations": [
+          "hydrogels freeze-dried to aerogels",
+          "aerogel (0.5 g) immersed into TA aqueous solutions (30 mL) of different concentrations (5, 10, 20, 50, 80, 100, 200, 300 mg mL−1) for 20 h",
+          "soaking temperature 65 °C for PAAm, room temperature for PVA"
+        ],
+        "inputs": [
+          "PVA-hydrogel-network",
+          "PAAm-hydrogel-network",
+          "tannic-acid"
+        ],
+        "products": [
+          "PAAm-TA-DC-hydrogel"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "equilibrium-swelling-post-treatment",
+        "name": "Immersion in deionized water to reach swelling equilibrium",
+        "stage": "post_treatment",
+        "operations": [
+          "as-prepared polymer-TA hydrogels immersed in deionized water for 3 days"
+        ],
+        "inputs": [
+          "PAAm-TA-DC-hydrogel"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "SEM-characterization",
+        "name": "Scanning electron microscopy",
+        "technique": "SEM",
+        "instrument": "JEOL 7401",
+        "parameters": {
+          "accelerating_voltage": "5 kV"
+        },
+        "specimen_preparation": "freeze-dried hydrogel samples coated with a thin layer of gold",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tensile-test",
+        "name": "Tensile test",
+        "technique": "uniaxial tensile test",
+        "instrument": "INSTRON 5583",
+        "parameters": {
+          "extension_rate": "100 mm min−1",
+          "temperature": "~25 °C",
+          "humidity": "45%"
+        },
+        "specimen_preparation": "hydrogels cut into rectangular shape 40 mm × 10 mm × 1 mm; coated with thin layer of silicon oil to prevent water evaporation",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tearing-test",
+        "name": "Trouser tearing test",
+        "technique": "tearing test",
+        "instrument": "INSTRON 5583",
+        "parameters": {
+          "extension_rate": "100 mm min−1",
+          "standard": "GBT 529-2008 A"
+        },
+        "specimen_preparation": "hydrogel samples cut into trouser shape per GBT 529-2008 A standard",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "tensile-adhesion-test",
+        "name": "Tensile-adhesion (lap-shear) measurement",
+        "technique": "tensile-adhesion measurement",
+        "instrument": "INSTRON 5583",
+        "parameters": {
+          "crosshead_speed": "10 mm min−1",
+          "compression_load": "100 g for 2 min"
+        },
+        "specimen_preparation": "engineered solid substrates 25 mm × 100 mm × 1 mm washed with deionized water and ethanol and dried; pork skin tissue 25 mm × 25 mm attached to aluminum fixtures with cyanoacrylate glue; hydrogel 20 mm × 20 mm × 1 mm placed between two specimens",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PAAm-TA300-asprep-tensile-strength",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "polymer-TA-soaking",
+        "protocol": "tensile-test",
+        "property": "tensile_strength_at_break",
+        "value": 2.3,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-asprep-breaking-strain",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "polymer-TA-soaking",
+        "protocol": "tensile-test",
+        "property": "breaking_strain",
+        "value": 670,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-asprep-elastic-modulus",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "polymer-TA-soaking",
+        "protocol": "tensile-test",
+        "property": "elastic_modulus",
+        "value": 0.2,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-tensile-strength",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "tensile_strength_at_break",
+        "value": 1.8,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-breaking-strain",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "breaking_strain",
+        "value": 880,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-elastic-modulus",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "elastic_modulus",
+        "value": 0.18,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-fracture-energy",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "polymer-TA-soaking",
+        "protocol": "tearing-test",
+        "property": "fracture_energy",
+        "value": 3.4,
+        "unit": "kJ m-2",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-dissipated-energy",
+        "material": "PVA-hydrogel-network",
+        "process": "PVA-hydrogel-freeze-thaw",
+        "protocol": "tensile-test",
+        "property": "dissipated_energy_density",
+        "value": 104,
+        "unit": "kJ m-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-dissipation-coefficient",
+        "material": "PVA-hydrogel-network",
+        "process": "PVA-hydrogel-freeze-thaw",
+        "protocol": "tensile-test",
+        "property": "energy_dissipation_coefficient",
+        "value": 29.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-dissipated-energy",
+        "material": "PAAm-hydrogel-network",
+        "process": null,
+        "protocol": "tensile-test",
+        "property": "dissipated_energy_density",
+        "value": 9,
+        "unit": "kJ m-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-dissipation-coefficient",
+        "material": "PAAm-hydrogel-network",
+        "process": null,
+        "protocol": "tensile-test",
+        "property": "energy_dissipation_coefficient",
+        "value": 26.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-dissipated-energy",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "dissipated_energy_density",
+        "value": 74,
+        "unit": "kJ m-3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-dissipation-coefficient",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "energy_dissipation_coefficient",
+        "value": 78.7,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-loop-recovery-300strain",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "loop_recovery_efficiency",
+        "value_type": "categorical",
+        "value": "fully overlapped (full recovery)",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-loop-recovery-700strain",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "loop_recovery_efficiency",
+        "value": 96,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-healed-tensile-strength",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "tensile_strength_at_break",
+        "value": 0.27,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-healing-efficiency-stress",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "self_healing_efficiency",
+        "value": 16.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-healing-efficiency-strain",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-test",
+        "property": "self_healing_efficiency",
+        "value": 57.9,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PAAm-TA300-S-adhesion-strength",
+        "material": "PAAm-TA-DC-hydrogel",
+        "process": "equilibrium-swelling-post-treatment",
+        "protocol": "tensile-adhesion-test",
+        "property": "adhesive_strength",
+        "value_range": {
+          "min": 60,
+          "max": 80,
+          "unit": "kPa"
+        },
+        "value_type": "range",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "aerogel-porous-intermediate-homogeneous-TA-diffusion",
+        "driver": "porous aerogel intermediate enabling fast and thorough contact between TA and polymer chains, avoiding the condensed skin layer formed when TA directly contacts hydrogel surfaces",
+        "response_property": "homogeneity of TA-based DC hydrogels / ability to construct the second cross-link",
+        "direction": "increase",
+        "material_family": "polymer−tannic acid DC hydrogels (PVA demonstrated)",
+        "scope_features": "specific to hydrogel fabrication route using freeze-dried aerogel intermediate; direct soaking of PVA gel gave compact boundary structures and required much longer time (7 days) to reach equilibrium",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PVA-crystalline-prestretch-strain-hardening",
+        "driver": "physical cross-linking of PVA by crystalline domains with prestretched polymer chains between them and finite extensibility",
+        "response_property": "strain hardening of neat PVA hydrogel",
+        "direction": "increase",
+        "material_family": "physically cross-linked PVA hydrogels",
+        "scope_features": "observed for neat PVA gel; at large deformation crystalline slippage and/or chain breakage introduced crack propagation leading to rapid fracture",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PVA-dissipated-energy",
+          "PVA-dissipation-coefficient"
+        ],
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "strong-Hbond-prevents-PVA-crystallites",
+        "driver": "strong hydrogen bond between polymer and TA",
+        "response_property": "formation of polymer crystallites (feasibility of combining crystallization cross-linking with TA cross-linking simultaneously)",
+        "direction": "decrease",
+        "material_family": "PVA−TA systems",
+        "scope_features": "authors state that building double cross-links through polymer crystallization and TA/polymer cross-linking simultaneously has hardly succeeded",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TA-polymer-condensed-skin-layer-diffusion-barrier",
+        "driver": "interaction between TA and polymers leading to formation of a condensed layer on the hydrogel surface",
+        "response_property": "continued diffusion of TA into the hydrogel interior / homogeneity of obtained hydrogels",
+        "direction": "decrease",
+        "material_family": "TA–polymer hydrogel systems (PVA demonstrated)",
+        "scope_features": "causes nonhomogeneity and failure of step-by-step fabrication of strong DC hydrogels; avoided by using porous aerogel intermediate",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "Mooney-Rivlin-system-dependent-deformation-mechanism",
+        "driver": "difference in the first-network type (physical crystalline cross-linking in PVA vs covalent chemical cross-linking in PAAm) combined with dynamic TA hydrogen-bond cross-links",
+        "response_property": "deformation mechanism during stretching (strain softening vs strain hardening behavior characterized by Mooney−Rivlin analysis)",
+        "direction": "non_monotonic",
+        "material_family": "polymer−tannic acid DC hydrogels (PVA vs PAAm systems)",
+        "scope_features": "analyzed by phenomenological Mooney−Rivlin equation; PVA−TA gels show small-deformation hardening, large-deformation softening, then slight hardening before fracture; PAAm−TA gels show distinct softening at λ−1 > ~0.22 and hardening at λ−1 < ~0.22; swelling treatment has limited influence",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

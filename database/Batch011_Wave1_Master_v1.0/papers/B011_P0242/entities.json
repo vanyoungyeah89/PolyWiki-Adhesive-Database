@@ -1,0 +1,520 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-sodium-alginate",
+        "name": "sodium alginate",
+        "material_type": "natural",
+        "components": [],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-SDBS",
+        "name": "sodium dodecyl benzenesulfonate (SDBS)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-FAS",
+        "name": "heptadecafluorodecyltrimethoxysilane (FAS)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-silicon-template",
+        "name": "pillar-structured silicon template",
+        "material_type": "inorganic",
+        "components": [],
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-FAS-silicon-template",
+        "name": "FAS-modified silicon template",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-silicon-template",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-FAS",
+            "role": "surface_modifier"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-PVP-FAS-silicon-template",
+        "name": "PVP-modified FAS-silicon template",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC-FAS-silicon-template",
+            "role": "substrate"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-SM-NVP",
+        "name": "N-vinylpyrrolidone (NVP)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-silicon-template-fabrication",
+        "name": "Photolithography/DRIE fabrication of pillar-structured silicon templates",
+        "stage": "processing",
+        "operations": [
+          "standard photolithography",
+          "exposure and etching",
+          "DRIE (Alcatel 601E) using fluorine-based reagents, etching time 10 s to 6 min"
+        ],
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-FAS-silanization",
+        "name": "FAS silanization of pillar-structured silicon templates",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-silicon-template",
+            "role": "substrate"
+          },
+          {
+            "ref": "MC-FAS",
+            "role": "silanizing_reagent"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-FAS-silicon-template",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "resist stripping (Microposit Remover 1165)",
+          "cleaned three times with acetone and absolute ethanol",
+          "blow-dried by nitrogen",
+          "placed into vacuum dryer and silanized with FAS",
+          "left in decompression environment at room temperature for 24 h",
+          "heated at 80 °C for 3 h"
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PVP-coating",
+        "name": "Top-down PVP coating of FAS-modified silicon templates",
+        "stage": "post-treatment",
+        "inputs": [
+          {
+            "ref": "MC-FAS-silicon-template",
+            "role": "substrate"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-PVP-FAS-silicon-template",
+            "role": "product"
+          }
+        ],
+        "operations": [
+          "immersed in the polymer solution",
+          "gently lifted after 5 s"
+        ],
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-PSS-solution-preparation",
+        "name": "Preparation of PSS solution with different surface tensions",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-SDBS",
+            "role": "surfactant",
+            "amount": "50-150",
+            "unit": "μL",
+            "basis": "added volume"
+          }
+        ],
+        "operations": [
+          "SDBS solution (5.3 g L-1) injected into PSS (5 mL) solution under magnetic stirring at room temperature",
+          "kept under intense stirring for 2 min"
+        ],
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-CFA-brush-coating",
+        "name": "CFAs-guided brush coating and dewetting to form nanowire arrays",
+        "stage": "processing",
+        "inputs": [
+          {
+            "ref": "MC-PVP-FAS-silicon-template",
+            "role": "substrate"
+          }
+        ],
+        "operations": [
+          "directional movement of CFAs containing polymer solution across templates",
+          "solvent evaporation",
+          "liquid bridge contraction",
+          "solute deposition forming nanowire arrays"
+        ],
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-SEM",
+        "name": "SEM observation of silicon substrates and nanowire arrays",
+        "technique": "scanning electron microscopy",
+        "instrument": "Helios G4 CX",
+        "parameters": "operated at 10.0 kV",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-contact-angle-surface-tension",
+        "name": "Contact angle and surface tension measurement",
+        "technique": "contact angle / liquid drop angle measurement",
+        "instrument": "Shanghai Fang Rui JCY-4 contact angle/liquid drop angle meter",
+        "environment": "ambient temperature",
+        "replicates": "more than five times",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-fluorescence-nanowire-formation",
+        "name": "Fluorescence microscopy determination of nanowire formation ratio",
+        "technique": "fluorescence microscopy",
+        "sampling": "thirty random areas, each image containing 6 × 6 spindle-structured micropillars",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-fluorescence-liquid-bridge-observation",
+        "name": "Fluorescence microscopy observation of liquid film contraction",
+        "technique": "fluorescence microscopy",
+        "sample": "10 μL droplet of 60 g L-1 PSS solution on pillar-structured silicon substrate",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-FAS-silicon-CA",
+        "material": "MC-FAS-silicon-template",
+        "process": "PC-FAS-silanization",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "static_water_contact_angle",
+        "value": 145,
+        "unit": "degree",
+        "value_type": "numerical",
+        "specimen": "FAS-modified silicon template",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-silicon-SA",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "sliding_angle",
+        "value": 100.5,
+        "unit": "degree",
+        "value_type": "numerical",
+        "specimen": "silicon template modified with 50 g L-1 PVP",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-silicon-SA2",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "sliding_angle",
+        "value": 100.5,
+        "unit": "degree",
+        "value_type": "numerical",
+        "specimen": "PVP-coated silicon template",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP50-silicon-adhesive-force",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "adhesive_force",
+        "value": 88.2,
+        "unit": "uN",
+        "value_type": "numerical",
+        "specimen": "silicon template coated with 50 g L-1 PVP",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-silicon-CA-130.6",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "water_contact_angle",
+        "value": 130.6,
+        "unit": "degree",
+        "value_type": "numerical",
+        "specimen": "silicon template coated with PVP",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-silicon-CA-130.6-conclusions",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-contact-angle-surface-tension",
+        "property": "water_contact_angle",
+        "value": 130.6,
+        "unit": "degree",
+        "value_type": "numerical",
+        "specimen": "high-adhesion micropillar-structured silicon substrate",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-PVP-branch-particle-size",
+        "material": "MC-PVP-FAS-silicon-template",
+        "process": "PC-PVP-coating",
+        "protocol": "TP-SEM",
+        "property": "branch_particle_diameter",
+        "value": 25,
+        "unit": "nm",
+        "value_type": "numerical",
+        "specimen": "micropillars coated with 50 g L-1 PVP",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-optimal-concentration-sodium-alginate",
+        "material": "MC-sodium-alginate",
+        "process": "PC-CFA-brush-coating",
+        "protocol": "TP-fluorescence-nanowire-formation",
+        "property": "optimal_solution_concentration",
+        "value": 40,
+        "unit": "g L-1",
+        "value_type": "numerical",
+        "specimen": "sodium alginate solution, 16 um pillar spacing",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-CFA-quasi-unidirectional-alignment",
+        "name": "CFA-generated quasi-unidirectional surface tension aligns nanowires along dewetting direction",
+        "driver": "quasi-unidirectional surface tension (F_gamma) generated by curved three-phase contact lines between parallel conical fibers of the CFAs, plus Laplace pressure difference (F_L)",
+        "response_property": "nanowire_alignment_orientation (ordered alignment of nanowire arrays in the dewetting direction)",
+        "direction": "increase",
+        "material_family": "polymer nanowire arrays (PSS and other polymer solutes) formed on micropillar-structured silicon templates",
+        "scope_features": "requires CFAs brush coating that generates directional stress aligned with the dewetting direction; without CFAs the natural dewetting produces meniscus-shaped TCL with multidirectional F_gamma and disordered arrays",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-surface-adhesion-liquid-bridge-formation",
+        "name": "Surface adhesion force of silicon template determines liquid bridge formation and nanowire formation ratio",
+        "driver": "adhesion force of the silicon template surface (enhanced by PVP coating roughness and polar groups)",
+        "response_property": "nanowire_formation_ratio (stability of liquid bridges and successful nanowire formation)",
+        "direction": "increase",
+        "material_family": "polymer nanowire arrays formed on micropillar-structured silicon templates",
+        "scope_features": "effect most pronounced at larger micropillar spacing; low-adhesion surfaces show strong reduction with spacing while high-adhesion surfaces retain high yield",
+        "mechanism_category": "empirical_rule",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-PVP-roughness-wenzel-adhesion",
+        "name": "PVP branched micro-nano rough structure increases roughness and promotes Wenzel state, enhancing adhesion",
+        "driver": "surface roughness from PVP branched patterns / spheroidal nanoparticles forming a micro-nano composite surface",
+        "response_property": "adhesion (adhesive force / sliding angle) on silicon micropillars",
+        "direction": "non-monotonic",
+        "material_family": "PVP-coated micropillar silicon templates",
+        "scope_features": "branched patterns become denser with PVP concentration; at optimal 50 g L-1 film roughness is ideal, but excessively dense film may decrease roughness",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-PVP-silicon-SA",
+          "PR-PVP50-silicon-adhesive-force"
+        ],
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-van-der-Waals-collective-adhesion",
+        "name": "Collective van der Waals forces from nanosphere microstructure generate significant adhesion",
+        "driver": "weak van der Waals forces between molecules across the micro-nano composite nanoparticle structure",
+        "response_property": "adhesion (droplet anchoring) on template surface",
+        "direction": "increase",
+        "material_family": "PVP-coated silicon micropillar templates (gecko-toe-like adhesive structure)",
+        "scope_features": "attributed to near-point-like contact of thousands of nanospheres; analogy to gecko toe adhesive system",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-PVP-branch-particle-size"
+        ],
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-Laplace-tip-confinement",
+        "name": "Laplace pressure difference at micropillar tips confines liquid to tips for precise nanowire positioning",
+        "driver": "Laplace pressure difference (Delta p), higher curvature at micropillar tips (Delta p_c - Delta p_ab)",
+        "response_property": "nanowire positional precision (point-to-point control)",
+        "direction": "increase",
+        "material_family": "polymer nanowire arrays on spindle-shaped micropillar silicon templates",
+        "scope_features": "acts during liquid film retraction combined with CFA influence; requires curved liquid surface generating additional inward pressure",
+        "mechanism_category": "classical_theory",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-high-humidity-hinders-evaporation",
+        "name": "High humidity hinders liquid bridge evaporation, reducing nanowire formation",
+        "driver": "high humidity environment hindering evaporation of the liquid bridge",
+        "response_property": "nanowire_formation_ratio",
+        "direction": "decrease",
+        "material_family": "polymer nanowire arrays on PVP-modified silicon templates",
+        "scope_features": "speculated by authors; observed at 30 °C testing temperature",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-superhydrophobic-sidewalls-gap-nonpenetration",
+        "name": "Superhydrophobic micropillar side walls prevent liquid penetration into gaps, confining polymer film to pillar surfaces",
+        "driver": "superhydrophobicity of the FAS-modified silicon micropillar side walls",
+        "response_property": "localization of polymer film (film formation only on micropillar surfaces)",
+        "direction": "increase",
+        "material_family": "FAS-modified pillar-structured silicon templates",
+        "scope_features": "without FAS modification liquid deposits into gaps between microcolumns, preventing controlled dewetting on micropillar surfaces",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-FAS-silicon-CA"
+        ],
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

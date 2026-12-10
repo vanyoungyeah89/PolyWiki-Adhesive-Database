@@ -1,0 +1,3894 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "text_conflict_volumetric_ratio",
+        "description": "Section 2.1 body text reports BCOEA/PEGDA volume fractions as 64.5% / 0.5%, whereas the Experimental Section Fabrication paragraph reports 64.675% / 0.325%. Both literal values are retained distinctly in evidence; the Scientific Model already registered the Section 2.1 values in MFPC-film components.",
+        "source_locs": [
+          "Section 2.1 paragraph reporting φs/φb/φp",
+          "Experimental Section, Fabrication of MFPCs"
+        ],
+        "severity": "informational"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "unit_literal_mm_vs_um",
+        "description": "Thickness and solvent swelling paragraphs use 'mm' where the context (90 μm glass interval, 500 μm film thickness in self-healing) indicates μm. Numbers are preserved as literal in source excerpts; conversion not applied.",
+        "source_locs": [
+          "Section 2.1, thickness paragraph",
+          "Section 2.3, ethanol swelling paragraph",
+          "Section 2.7, self-healing paragraph"
+        ],
+        "severity": "informational"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "solvent_count_mismatch",
+        "description": "Section 2.3 states the MFPC can recognize 29 kinds of solvents; Conclusion states 32 kinds. Both are retained distinctly (PR-MFPC-solvent-count-29 uses 29).",
+        "source_locs": [
+          "Section 2.3, solvent detection paragraph",
+          "Section 3, Conclusion"
+        ],
+        "severity": "informational"
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "issue_type": "analog_PC_records",
+        "description": "ETPTA-PC, PEGDA-PC and PEGPEA-PC thermochromic sensitivities are reported for non-MFPC analog photonic crystals; extracted against MFPC-film only as placeholder, since no separate MaterialComposition entity is registered for them. These records should be re-linked to dedicated analog composition entities in a later pass.",
+        "source_locs": [
+          "Section 2.2, universal mechanism paragraph"
+        ],
+        "severity": "needs_followup"
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+          "name": "2-hydroxy-2-methylpropiophenone photoinitiator",
+          "material_type": "small_molecule",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "ProcessCondition",
+        "record": {
+          "id": "MFPC-self-healing-80C-1h",
+          "name": "MFPC self-healing treatment at 80 °C for 1 h",
+          "process_stage": "post-treatment",
+          "description": "Cut MFPC halves placed side by side and healed at 80 °C for 1 h.",
+          "inputs": [
+            {
+              "ref": "MFPC-film"
+            }
+          ],
+          "products": [
+            {
+              "ref": "MFPC-film"
+            }
+          ],
+          "operations": [
+            "cutting into two halves",
+            "placing side by side",
+            "heating at 80 °C for 1 h"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "TestProtocol",
+        "record": {
+          "id": "DSC-5Kmin-N2",
+          "name": "Differential scanning calorimetry",
+          "technique": "DSC",
+          "instrument": "DSC8000 (PerkinElmer)",
+          "parameters": "heating and cooling rates of 5 °C min-1 under nitrogen purge",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-max-strain-270",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "mechanical-peel-tensile-universal-testing",
+          "property": "tensile_strain_at_break",
+          "value": 270,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-adhesion-interfacial-interactions",
+          "driver": "diverse interactions between MFPC and substrate surfaces (hydrogen bonds, dipole-dipole, van der Waals) and affinity between BCOEA and substrates",
+          "response_property": "peel strength (adhesion)",
+          "direction": "increase",
+          "material_family": "pBCOEA-containing photonic crystal adhesive",
+          "scope_features": "attributed to BCOEA as the adhesive component",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-MFPC-peel-strength-1722",
+            "PR-BCOEA-peel-strength-2528"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-reflectance-614",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength",
+          "value": 614,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000020"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-angle-blueshift-614-525",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "angle-resolved-transmission-spectra",
+          "property": "reflection_wavelength_range_with_incidence_angle_0_to_50_deg",
+          "value_range": "614 to 525",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000026"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-phis-26-wavelength-654",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_at_silica_volume_fraction_26pct",
+          "value": 654,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000032"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-phis-range-26-35-wavelength",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_as_silica_volume_fraction_increases_26_to_35pct",
+          "value_range": "654 to 614",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000034"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-particle-size-wavelength-series",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_vs_silica_particle_size",
+          "value_range": "453 to 657",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000038"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-solvatochromic-wavelength-445-666",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_shift_on_ethanol_swelling",
+          "value_range": "445 to 666",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000050"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-mechanochromic-wavelength-613-489",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_shift_on_pressure_0_to_75kPa",
+          "value_range": "613 to 489",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000053"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-Delta-lambda-124",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "mechanochromic_tuning_range_of_reflection_wavelength",
+          "value": 124,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000055"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-MFPC-strain-78-wavelength-478",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_at_strain_78pct",
+          "value": 478,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000063"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_COORDINATE_MIGRATED_TO_REVIEW"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "original_index": 5,
+        "record": {
+          "evidence_id": "EV-000006",
+          "target_ref": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+          "target_field_path": "MaterialComposition",
+          "source_loc": "Experimental Section, Materials",
+          "source_kind": "methods_text",
+          "source_excerpt": "2-hydroxy-2-methylpropiophenone (photo-initiator, 96%)",
+          "source_file": "B011_P0107_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000006",
+          "target_ref": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+          "target_field_path": "MaterialComposition",
+          "source_loc": "Experimental Section, Materials",
+          "source_kind": "methods_text",
+          "source_excerpt": "2-hydroxy-2-methylpropiophenone (photo-initiator, 96%)",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 9,
+        "record": {
+          "evidence_id": "EV-000010",
+          "target_ref": "MFPC-self-healing-80C-1h",
+          "target_field_path": "ProcessCondition",
+          "source_loc": "Section 2.7, Self-Healing Property",
+          "source_kind": "body_text",
+          "source_excerpt": "the red MFPC (length of 2 cm, width of 0.5 cm, and thickness of 500 μm) was completely cut into two halves to mimic the damage of the product. Then, damaged parts were placed side by side to start self-healing at 80 °C for 1 h.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000010",
+          "target_ref": "MFPC-self-healing-80C-1h",
+          "target_field_path": "ProcessCondition",
+          "source_loc": "Section 2.7, Self-Healing Property",
+          "source_kind": "body_text",
+          "source_excerpt": "the red MFPC (length of 2 cm, width of 0.5 cm, and thickness of 500 μm) was completely cut into two halves to mimic the damage of the product. Then, damaged parts were placed side by side to start self-healing at 80 °C for 1 h.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 17,
+        "record": {
+          "evidence_id": "EV-000018",
+          "target_ref": "DSC-5Kmin-N2",
+          "target_field_path": "TestProtocol",
+          "source_loc": "Experimental Section, Characterization",
+          "source_kind": "methods_text",
+          "source_excerpt": "The thermodynamic properties of PCs were characterized using differential scanning calorimetry (DSC8000, PerkinElmer) at heating and cooling rates of 5 °C min 1 under a nitrogen purge.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000018",
+          "target_ref": "DSC-5Kmin-N2",
+          "target_field_path": "TestProtocol",
+          "source_loc": "Experimental Section, Characterization",
+          "source_kind": "methods_text",
+          "source_excerpt": "The thermodynamic properties of PCs were characterized using differential scanning calorimetry (DSC8000, PerkinElmer) at heating and cooling rates of 5 °C min 1 under a nitrogen purge.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 26,
+        "record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "PR-MFPC-max-strain-270",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, mechanochromism paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "the MFPC has outstanding mechanical properties with a maximal strain of 270% and a corresponding stress of 0.76 MPa.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "PR-MFPC-max-strain-270",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, mechanochromism paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "the MFPC has outstanding mechanical properties with a maximal strain of 270% and a corresponding stress of 0.76 MPa.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 84,
+        "record": {
+          "evidence_id": "EV-000085",
+          "target_ref": "ME-adhesion-interfacial-interactions",
+          "target_field_path": "MechanismEvidence",
+          "source_loc": "Section 2.6, adhesive property paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "The strong adhesion probably can be attributed to the diverse interactions between the MPFC and substrate surfaces, involving hydrogen bonds, dipole–dipole interactions, and van der Waals interactions",
+          "source_file": "B011_P0107_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000085",
+          "target_ref": "ME-adhesion-interfacial-interactions",
+          "target_field_path": "MechanismEvidence",
+          "source_loc": "Section 2.6, adhesive property paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "The strong adhesion probably can be attributed to the diverse interactions between the MPFC and substrate surfaces, involving hydrogen bonds, dipole–dipole interactions, and van der Waals interactions",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000020",
+          "target_ref": "PR-MFPC-reflectance-614",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, paragraph after Figure 2b",
+          "source_kind": "body_text",
+          "source_excerpt": "resulting in a reflection wavelength\n( _𝜆_ ) at 614 nm (Figure 2c)",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000026",
+          "target_ref": "PR-MFPC-angle-blueshift-614-525",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, angle dependence paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "the corresponding _𝜆_ blueshifts from 614\nto 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000032",
+          "target_ref": "PR-MFPC-phis-26-wavelength-654",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, φs paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "The _𝜆_ is\nlocated at 654 nm and the corresponding did is calculated to be\n274 nm according to Bragg’s law.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000034",
+          "target_ref": "PR-MFPC-phis-range-26-35-wavelength",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, φs paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "As _𝜑_ s increases from 26% to 35%, _𝜆_ decreases from 654 to\n614 nm and the corresponding reflectance increases from 2.5%\nto 40.0%.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000038",
+          "target_ref": "PR-MFPC-particle-size-wavelength-series",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.1, particle size paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "MFPCs\nwith _𝜆_ of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green,\nyellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used,\nrespectively",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000050",
+          "target_ref": "PR-MFPC-solvatochromic-wavelength-445-666",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.3, ethanol swelling paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "Correspondingly, _𝜆_ redshifts from 445 to 666 nm along with the increase\nin thickness (Figure 4c). The thickness ratio is 1.67, comparable\nto the _𝜆_ ratio (1.50)",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000053",
+          "target_ref": "PR-MFPC-mechanochromic-wavelength-613-489",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.4, mechanochromic paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow,\ngreen, and blue (Figure 6b and Movie S2, Supporting Information) and its _𝜆_ blueshifts from 613 to 489 nm (Figure 6c) accordingly.",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000055",
+          "target_ref": "PR-MFPC-Delta-lambda-124",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.4, sensitivity paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "The tuning range of re\n\n\nflection wavelength (Δ _𝜆_ ) is 124 nm",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000063",
+          "target_ref": "PR-MFPC-strain-78-wavelength-478",
+          "target_field_path": "PropertyRecord",
+          "source_loc": "Section 2.5, color recording paragraph",
+          "source_kind": "body_text",
+          "source_excerpt": "By stretching (strain = 78%), the color of MFPC\nturns to blue instantly and the corresponding _𝜆_ moves to 478 nm",
+          "source_file": "B011_P0107_full.md"
+        },
+        "reason_codes": [
+          "ROUND13_SPECTRAL_EVIDENCE_MIGRATED_TO_REVIEW"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000006"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MFPC-self-healing-80C-1h",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000010"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "DSC-5Kmin-N2",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000018"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-MFPC-max-strain-270",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000027"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME-adhesion-interfacial-interactions",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000085"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MFPC-fabrication-photopolymerization",
+        "field": "inputs",
+        "before": [
+          {
+            "ref": "silica-particles-206nm",
+            "amount": 71.4,
+            "unit": "mg"
+          },
+          {
+            "ref": "BCOEA",
+            "amount": 64.675,
+            "unit": "μL"
+          },
+          {
+            "ref": "PEGDA",
+            "amount": 0.325,
+            "unit": "μL"
+          },
+          {
+            "ref": "ethanol",
+            "amount": 500,
+            "unit": "μL"
+          }
+        ],
+        "after": [
+          {
+            "ref": "silica-particles-206nm",
+            "amount": 71.4,
+            "unit": "mg"
+          },
+          {
+            "ref": "BCOEA",
+            "amount": 64.675,
+            "unit": "μL"
+          },
+          {
+            "ref": "PEGDA",
+            "amount": 0.325,
+            "unit": "μL"
+          }
+        ],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "PR-MFPC-Tg--8",
+        "field": "protocol",
+        "before": "DSC-5Kmin-N2",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR-MFPC-break-elongation-healed-188",
+        "field": "process",
+        "before": "MFPC-self-healing-80C-1h",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR-MFPC-self-healing-efficiency-41",
+        "field": "process",
+        "before": "MFPC-self-healing-80C-1h",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR-MFPC-self-healing-efficiency-20C",
+        "field": "process",
+        "before": "MFPC-self-healing-80C-1h",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "PR-MFPC-self-healing-efficiency-100C",
+        "field": "process",
+        "before": "MFPC-self-healing-80C-1h",
+        "after": null,
+        "reason": "optional target quarantined or absent"
+      },
+      {
+        "target_ref": "ME-solvatochromic-lattice-expansion-swelling",
+        "field": "support_list",
+        "before": [
+          "PR-MFPC-solvatochromic-wavelength-445-666",
+          "PR-MFPC-swelling-thickness-ratio-1.67"
+        ],
+        "after": [
+          "PR-MFPC-swelling-thickness-ratio-1.67"
+        ],
+        "reason": "spectral migration reciprocity"
+      },
+      {
+        "target_ref": "ME-mechanochromic-lattice-distance-decrease",
+        "field": "support_list",
+        "before": [
+          "PR-MFPC-mechanochromic-wavelength-613-489",
+          "PR-MFPC-lattice-distance-220-176",
+          "PR-MFPC-Sp-1.64",
+          "PR-MFPC-Ss-4.58"
+        ],
+        "after": [
+          "PR-MFPC-lattice-distance-220-176",
+          "PR-MFPC-Sp-1.64",
+          "PR-MFPC-Ss-4.58"
+        ],
+        "reason": "spectral migration reciprocity"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 0,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000001",
+        "before": "The volume fractions of silica particles ( φ s), BCOEA ( φ b), and PEGDA ( φ p) were 35%, 64.5%, and 0.5%, respectively.",
+        "after": "The volume fractions of silica particles ( _𝜑_ s), BCOEA ( _𝜑_ b), and PEGDA ( _𝜑_ p) were 35%, 64.5%,\nand 0.5%, respectively.",
+        "source_file": "B011_P0107_full.md",
+        "start": 9439,
+        "end": 9565,
+        "line_start": 192,
+        "line_end": 193,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 8,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000009",
+        "before": "silica particles (71.4 mg, density: 2.04 g cm 3 ) were dispersed in a mixture of ethanol (500 μL), BCOEA (64.675 μL), and PEGDA (0.325 μL) containing 5% photo-initiator with the assistance of sonication. The mixed solution was heated in an oven at 100 °C for 1 h",
+        "after": "silica particles (71.4 mg, density:\n2.04 g cm <sup>3</sup> ) were dispersed in a mixture of ethanol (500 μL), BCOEA\n(64.675 μL), and PEGDA (0.325 μL) containing 5% photo-initiator with\nthe assistance of sonication. The mixed solution was heated in an oven\nat 100 °C for 1 h",
+        "source_file": "B011_P0107_full.md",
+        "start": 65006,
+        "end": 65279,
+        "line_start": 1059,
+        "line_end": 1063,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 10,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000011",
+        "before": "The color recordability was realized by stretching the MFPC to a desired color at room temperature, followed by a cooling process till the temperature is below T g.",
+        "after": "The color recordability was realized by stretching the MFPC to a desired color\nat room temperature, followed by a cooling process till the temperature is below _T_ g.",
+        "source_file": "B011_P0107_full.md",
+        "start": 41231,
+        "end": 41397,
+        "line_start": 695,
+        "line_end": 696,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 19,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000020",
+        "before": "resulting in a reflection wavelength ( 𝜆 ) at 614 nm (Figure 2c)",
+        "after": "resulting in a reflection wavelength\n( _𝜆_ ) at 614 nm (Figure 2c)",
+        "source_file": "B011_P0107_full.md",
+        "start": 10895,
+        "end": 10961,
+        "line_start": 211,
+        "line_end": 212,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 24,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000025",
+        "before": "high transmittance ( > 90%) across the entire visible range out of the photonic bandgap",
+        "after": "high transmittance ( _>_ 90%) across the entire visible range out of the photonic\nbandgap",
+        "source_file": "B011_P0107_full.md",
+        "start": 14214,
+        "end": 14303,
+        "line_start": 258,
+        "line_end": 259,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 25,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000026",
+        "before": "the corresponding 𝜆 blueshifts from 614 to 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°",
+        "after": "the corresponding _𝜆_ blueshifts from 614\nto 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°",
+        "source_file": "B011_P0107_full.md",
+        "start": 14517,
+        "end": 14651,
+        "line_start": 264,
+        "line_end": 265,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 30,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000031",
+        "before": "When 𝜑 s is low, for example, 24%, did is large and thus electrostatic repulsions among silica particles are extremely weak, resulting in disordered structures (Figure S4, Supporting Information) and negligible reflectance (Figure 2h).",
+        "after": "When _𝜑_ s is low, for example, 24%, did is large and\nthus electrostatic repulsions among silica particles are extremely\nweak, resulting in disordered structures (Figure S4, Supporting\nInformation) and negligible reflectance (Figure 2h).",
+        "source_file": "B011_P0107_full.md",
+        "start": 15216,
+        "end": 15453,
+        "line_start": 277,
+        "line_end": 280,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 31,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000032",
+        "before": "The 𝜆 is located at 654 nm and the corresponding did is calculated to be 274 nm according to Bragg's law.",
+        "after": "The _𝜆_ is\nlocated at 654 nm and the corresponding did is calculated to be\n274 nm according to Bragg’s law.",
+        "source_file": "B011_P0107_full.md",
+        "start": 16036,
+        "end": 16143,
+        "line_start": 285,
+        "line_end": 287,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 33,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000034",
+        "before": "As 𝜑 s increases from 26% to 35%, 𝜆 decreases from 654 to 614 nm and the corresponding reflectance increases from 2.5% to 40.0%.",
+        "after": "As _𝜑_ s increases from 26% to 35%, _𝜆_ decreases from 654 to\n614 nm and the corresponding reflectance increases from 2.5%\nto 40.0%.",
+        "source_file": "B011_P0107_full.md",
+        "start": 16372,
+        "end": 16504,
+        "line_start": 291,
+        "line_end": 293,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 34,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000035",
+        "before": "As 𝜑 s increases from 26% to 35%, 𝜆 decreases from 654 to 614 nm and the corresponding reflectance increases from 2.5% to 40.0%.",
+        "after": "As _𝜑_ s increases from 26% to 35%, _𝜆_ decreases from 654 to\n614 nm and the corresponding reflectance increases from 2.5%\nto 40.0%.",
+        "source_file": "B011_P0107_full.md",
+        "start": 16372,
+        "end": 16504,
+        "line_start": 291,
+        "line_end": 293,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 37,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000038",
+        "before": "MFPCs with 𝜆 of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green, yellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used, respectively",
+        "after": "MFPCs\nwith _𝜆_ of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green,\nyellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used,\nrespectively",
+        "source_file": "B011_P0107_full.md",
+        "start": 19842,
+        "end": 20109,
+        "line_start": 368,
+        "line_end": 371,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 39,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000040",
+        "before": "high reflectance (36%–40%), similar threshold 𝜑 s (25%–27%, Figure S11, Supporting Information)",
+        "after": "high reflectance (36%–40%), similar threshold _𝜑_ s (25%–27%,\nFigure S11, Supporting Information)",
+        "source_file": "B011_P0107_full.md",
+        "start": 20290,
+        "end": 20387,
+        "line_start": 374,
+        "line_end": 375,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 43,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000044",
+        "before": "The thermochromic sensitivity of MFPC is as high as 0.36% °C −1",
+        "after": "The thermochromic sensitivity of MFPC is as high as 0.36%\n°C <sup>−1",
+        "source_file": "B011_P0107_full.md",
+        "start": 25026,
+        "end": 25094,
+        "line_start": 441,
+        "line_end": 442,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 45,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000046",
+        "before": "suggesting its fast response speeds of 1.67–3.08% s −1",
+        "after": "suggesting its fast response speeds of 1.67–3.08% s <sup>−1",
+        "source_file": "B011_P0107_full.md",
+        "start": 25207,
+        "end": 25266,
+        "line_start": 442,
+        "line_end": 442,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 46,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000047",
+        "before": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C −1 respectively",
+        "after": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C <sup>−1</sup>\n\n\n\nrespectively",
+        "source_file": "B011_P0107_full.md",
+        "start": 27480,
+        "end": 27587,
+        "line_start": 477,
+        "line_end": 481,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 47,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000048",
+        "before": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C −1 respectively",
+        "after": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C <sup>−1</sup>\n\n\n\nrespectively",
+        "source_file": "B011_P0107_full.md",
+        "start": 27480,
+        "end": 27587,
+        "line_start": 477,
+        "line_end": 481,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 48,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000049",
+        "before": "the non-crosslinked PEGPEA PC exhibits a high sensitivity of 0.35% °C −1, comparable to that of the MFPC.",
+        "after": "the\nnon-crosslinked PEGPEA PC exhibits a high sensitivity of 0.35%\n°C <sup>−1</sup>, comparable to that of the MFPC.",
+        "source_file": "B011_P0107_full.md",
+        "start": 27693,
+        "end": 27809,
+        "line_start": 482,
+        "line_end": 484,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 49,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000050",
+        "before": "Correspondingly, 𝜆 redshifts from 445 to 666 nm along with the increase in thickness (Figure 4c). The thickness ratio is 1.67, comparable to the 𝜆 ratio (1.50)",
+        "after": "Correspondingly, _𝜆_ redshifts from 445 to 666 nm along with the increase\nin thickness (Figure 4c). The thickness ratio is 1.67, comparable\nto the _𝜆_ ratio (1.50)",
+        "source_file": "B011_P0107_full.md",
+        "start": 31081,
+        "end": 31244,
+        "line_start": 539,
+        "line_end": 541,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 50,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000051",
+        "before": "The thickness ratio is 1.67, comparable to the 𝜆 ratio (1.50)",
+        "after": "The thickness ratio is 1.67, comparable\nto the _𝜆_ ratio (1.50)",
+        "source_file": "B011_P0107_full.md",
+        "start": 31181,
+        "end": 31244,
+        "line_start": 540,
+        "line_end": 541,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 52,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000053",
+        "before": "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow, green, and blue (Figure 6b and Movie S2, Supporting Information) and its 𝜆 blueshifts from 613 to 489 nm (Figure 6c) accordingly.",
+        "after": "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow,\ngreen, and blue (Figure 6b and Movie S2, Supporting Information) and its _𝜆_ blueshifts from 613 to 489 nm (Figure 6c) accordingly.",
+        "source_file": "B011_P0107_full.md",
+        "start": 37156,
+        "end": 37368,
+        "line_start": 646,
+        "line_end": 647,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 54,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000055",
+        "before": "The tuning range of reflection wavelength (Δ 𝜆 ) is 124 nm",
+        "after": "The tuning range of re\n\n\nflection wavelength (Δ _𝜆_ ) is 124 nm",
+        "source_file": "B011_P0107_full.md",
+        "start": 37915,
+        "end": 37978,
+        "line_start": 651,
+        "line_end": 654,
+        "method": "markdown_emphasis_pipes_br_tags_typography_compact_whitespace",
+        "unique": true
+      },
+      {
+        "evidence_index": 55,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000056",
+        "before": "The Sp of MFPC is measured to be 1.64 nm kPa −1 (Figure 6e)",
+        "after": "The Sp\nof MFPC is measured to be 1.64 nm kPa <sup>−1</sup> (Figure 6e)",
+        "source_file": "B011_P0107_full.md",
+        "start": 38265,
+        "end": 38335,
+        "line_start": 657,
+        "line_end": 658,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 57,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000058",
+        "before": "it takes only 0.147 s for the MFPC to accomplish the switch of the maximal Δ 𝜆",
+        "after": "it takes only 0.147 s for\nthe MFPC to accomplish the switch of the maximal Δ _𝜆",
+        "source_file": "B011_P0107_full.md",
+        "start": 38572,
+        "end": 38651,
+        "line_start": 661,
+        "line_end": 662,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 58,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000059",
+        "before": "The responsive speed (S = Δ 𝜆 /t, the shift of reflection peak position relative to the time) of the MFPC is calculated to be 0.84 nm ms −1",
+        "after": "The responsive speed (S = Δ _𝜆_ /t, the shift of reflection peak position relative to the time) of the MFPC is calculated to be 0.84 nm ms <sup>−1",
+        "source_file": "B011_P0107_full.md",
+        "start": 38655,
+        "end": 38801,
+        "line_start": 662,
+        "line_end": 662,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 59,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000060",
+        "before": "can be attributed to the non-close-packing structure with a high 𝜑 s (35%) and a large fracture strain > 250%.",
+        "after": "can\nbe attributed to the non-close-packing structure with a high _𝜑_ s\n(35%) and a large fracture strain _>_ 250%.",
+        "source_file": "B011_P0107_full.md",
+        "start": 39841,
+        "end": 39955,
+        "line_start": 672,
+        "line_end": 674,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 60,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000061",
+        "before": "The DSC curve shows that the MFPC's T g is -8 °C (Figure 7b), corresponding to that of BCOEA.",
+        "after": "The DSC curve shows that the MFPC’s _T_ g is -8 °C\n(Figure 7b), corresponding to that of BCOEA.",
+        "source_file": "B011_P0107_full.md",
+        "start": 41135,
+        "end": 41230,
+        "line_start": 694,
+        "line_end": 695,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 61,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000062",
+        "before": "By applying a tensile strain ( 𝜖 s) from 0 to 78%, the color of MFPC changes from red to blue with a Δ 𝜆 136 nm",
+        "after": "By applying a tensile strain ( _𝜖_ s) from 0 to 78%, the color of\nMFPC changes from red to blue with a Δ _𝜆_ 136 nm",
+        "source_file": "B011_P0107_full.md",
+        "start": 42791,
+        "end": 42906,
+        "line_start": 721,
+        "line_end": 722,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 62,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000063",
+        "before": "By stretching (strain = 78%), the color of MFPC turns to blue instantly and the corresponding 𝜆 moves to 478 nm",
+        "after": "By stretching (strain = 78%), the color of MFPC\nturns to blue instantly and the corresponding _𝜆_ moves to 478 nm",
+        "source_file": "B011_P0107_full.md",
+        "start": 43434,
+        "end": 43547,
+        "line_start": 733,
+        "line_end": 734,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 67,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000068",
+        "before": "the MFPC shows a peel strength up to 1722 (± 436) N m −1",
+        "after": "the MFPC shows a peel\nstrength up to 1722 (± 436) N m <sup>−1",
+        "source_file": "B011_P0107_full.md",
+        "start": 46196,
+        "end": 46257,
+        "line_start": 781,
+        "line_end": 782,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 68,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000069",
+        "before": "The BCOEA shows a peel strength up to 2528 (± 371) N m −1",
+        "after": "The BCOEA shows a peel strength up to 2528 (± 371) N\nm <sup>−1",
+        "source_file": "B011_P0107_full.md",
+        "start": 46390,
+        "end": 46452,
+        "line_start": 783,
+        "line_end": 784,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 72,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000073",
+        "before": "at 20 °C, the MFPC's healing efficiency is only 21.8%",
+        "after": "at 20 °C, the MFPC’s healing efficiency is\nonly 21.8%",
+        "source_file": "B011_P0107_full.md",
+        "start": 57757,
+        "end": 57810,
+        "line_start": 957,
+        "line_end": 958,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 75,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000076",
+        "before": "When the amount of PVP was increased to 7 μg (Figure S41, Supporting Information), an extremely weak reflection peak (reflectance < 2%) was observed in the reflectance spectra.",
+        "after": "When the amount of PVP was\nincreased to 7 μg (Figure S41, Supporting Information), an extremely weak reflection peak (reflectance _<_ 2%) was observed\nin the reflectance spectra.",
+        "source_file": "B011_P0107_full.md",
+        "start": 52749,
+        "end": 52927,
+        "line_start": 873,
+        "line_end": 875,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 76,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000077",
+        "before": "precisely detecting pressure with a large Δ 𝜆 = 124 nm, high sensitivity (Sp is 1.64 nm kPa −1 and Ss is 4.58 nm per%), fast responsiveness (0.84 nm ms −1 )",
+        "after": "precisely detecting pressure with a large Δ _𝜆_ = 124 nm, high sensitivity (Sp\nis 1.64 nm kPa <sup>−1</sup> and Ss is 4.58 nm per%), fast responsiveness\n(0.84 nm ms <sup>−1</sup> )",
+        "source_file": "B011_P0107_full.md",
+        "start": 62182,
+        "end": 62362,
+        "line_start": 1014,
+        "line_end": 1016,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 81,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000082",
+        "before": "The variation of λ and structural colors can be attributed to the decrease in lattice distance.",
+        "after": "The variation of _𝜆_ and structural colors can be attributed to\nthe decrease in lattice distance.",
+        "source_file": "B011_P0107_full.md",
+        "start": 37369,
+        "end": 37466,
+        "line_start": 647,
+        "line_end": 648,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 82,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000083",
+        "before": "Due to the \"freezing\" of polymer chains, the structural color of the MFPC was temporarily recorded",
+        "after": "Due to the “freezing” of polymer chains, the structural\ncolor of the MFPC was temporarily recorded",
+        "source_file": "B011_P0107_full.md",
+        "start": 43622,
+        "end": 43720,
+        "line_start": 735,
+        "line_end": 736,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "ProcessCondition[MFPC-fabrication-photopolymerization].inputs[3]",
+          "detail": "ethanol"
+        }
+      ],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[0]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[5]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[8]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[9]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[10]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[17]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[19]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[24]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[25]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[26]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[30]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[31]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[33]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[34]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[37]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[39]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[43]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[45]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[46]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[47]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[48]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[49]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[50]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[52]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[54]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[55]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[57]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[58]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[59]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[60]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[61]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[62]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[67]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[68]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[72]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[75]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[76]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[81]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[82]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[84]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MFPC-film",
+            "name": "Multifunctional photonic crystal (MFPC) film",
+            "material_type": "composite",
+            "components": [
+              {
+                "ref": "silica-particles-206nm",
+                "role": "photonic filler",
+                "amount": 35,
+                "unit": "vol%",
+                "basis": "volume fraction of silica particles (φs)"
+              },
+              {
+                "ref": "pBCOEA",
+                "role": "matrix",
+                "amount": 64.5,
+                "unit": "vol%",
+                "basis": "volume fraction of BCOEA (φb)"
+              },
+              {
+                "ref": "PEGDA",
+                "role": "crosslinker",
+                "amount": 0.5,
+                "unit": "vol%",
+                "basis": "volume fraction of PEGDA (φp)"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000001"
+            ]
+          },
+          {
+            "id": "pBCOEA",
+            "name": "Polymerized 2-[[(Butylamino)carbonyl]oxy]ethyl acrylate",
+            "material_type": "homopolymer",
+            "components": [
+              {
+                "ref": "BCOEA",
+                "role": "monomer"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000002"
+            ]
+          },
+          {
+            "id": "BCOEA",
+            "name": "2-[[(Butylamino)carbonyl]oxy]ethyl acrylate",
+            "material_type": "monomer",
+            "evidence_refs": [
+              "EV-000003"
+            ]
+          },
+          {
+            "id": "PEGDA",
+            "name": "Poly(ethylene glycol) diacrylate (Mn 250)",
+            "material_type": "macromer",
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "silica-particles-206nm",
+            "name": "Silica particles (206 nm)",
+            "material_type": "inorganic_particle",
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+            "name": "2-hydroxy-2-methylpropiophenone photoinitiator",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "PVP",
+            "name": "Polyvinylpyrrolidone (Mn 40 000)",
+            "material_type": "homopolymer",
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "PVP-modified-MFPC",
+            "name": "PVP-modified MFPC",
+            "material_type": "composite",
+            "components": [
+              {
+                "ref": "MFPC-film",
+                "role": "matrix"
+              },
+              {
+                "ref": "PVP",
+                "role": "reflectance modulator"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "MFPC-fabrication-photopolymerization",
+            "name": "MFPC fabrication by non-close assembly and UV photopolymerization",
+            "process_stage": "synthesis",
+            "description": "Silica particles dispersed in BCOEA/PEGDA/ethanol mixture; ethanol evaporated at 100 °C for 1 h to form liquid PC; sandwiched between hydrophilic glasses at 90 μm interval and UV-irradiated (365 nm, 4.8 mW cm-2, 3 min) to photopolymerize.",
+            "inputs": [
+              {
+                "ref": "silica-particles-206nm",
+                "amount": 71.4,
+                "unit": "mg"
+              },
+              {
+                "ref": "BCOEA",
+                "amount": 64.675,
+                "unit": "μL"
+              },
+              {
+                "ref": "PEGDA",
+                "amount": 0.325,
+                "unit": "μL"
+              },
+              {
+                "ref": "ethanol",
+                "amount": 500,
+                "unit": "μL"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MFPC-film"
+              }
+            ],
+            "operations": [
+              "dispersion by sonication",
+              "ethanol evaporation at 100 °C for 1 h",
+              "sandwiching between hydrophilic glasses (90 μm gap)",
+              "UV irradiation 365 nm, 4.8 mW cm-2, 3 min"
+            ],
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "MFPC-self-healing-80C-1h",
+            "name": "MFPC self-healing treatment at 80 °C for 1 h",
+            "process_stage": "post-treatment",
+            "description": "Cut MFPC halves placed side by side and healed at 80 °C for 1 h.",
+            "inputs": [
+              {
+                "ref": "MFPC-film"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MFPC-film"
+              }
+            ],
+            "operations": [
+              "cutting into two halves",
+              "placing side by side",
+              "heating at 80 °C for 1 h"
+            ],
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          },
+          {
+            "id": "MFPC-color-recording-cooling",
+            "name": "MFPC color/shape recording by cooling below Tg",
+            "process_stage": "post-treatment",
+            "description": "MFPC stretched to desired color then cooled to -10 °C (below Tg of -8 °C) to freeze polymer chains and record color/shape.",
+            "inputs": [
+              {
+                "ref": "MFPC-film"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MFPC-film"
+              }
+            ],
+            "operations": [
+              "stretching (strain up to 78%)",
+              "cooling to -10 °C"
+            ],
+            "evidence_refs": [
+              "EV-000011"
+            ]
+          },
+          {
+            "id": "PVP-modification",
+            "name": "PVP adsorption to modulate reflectance",
+            "process_stage": "post-treatment",
+            "description": "PVP introduced/adsorbed on silica particle surfaces to controllably reduce order degree and reflectance.",
+            "inputs": [
+              {
+                "ref": "PVP"
+              }
+            ],
+            "products": [
+              {
+                "ref": "PVP-modified-MFPC"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000012"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "reflectance-spectra-NOVA-S7031",
+            "name": "Reflectance spectra measurement (NOVA spectrometer)",
+            "technique": "UV-vis reflectance spectroscopy",
+            "instrument": "NOVA spectrometer (Hamamatsu, S7031)",
+            "evidence_refs": [
+              "EV-000013"
+            ]
+          },
+          {
+            "id": "angle-resolved-transmission-spectra",
+            "name": "Angle-resolved and transmission spectra measurement",
+            "technique": "angle-resolved reflectance/transmission spectroscopy",
+            "instrument": "angle-resolved spectrum system (R1, Ideaoptics, China) with NOVA spectrometer (Ideaoptics, China)",
+            "parameters": "incident and reflection angle varying from 0 to 50°",
+            "evidence_refs": [
+              "EV-000014"
+            ]
+          },
+          {
+            "id": "optical-microscopy-darkfield",
+            "name": "Optical microscope and microscopic reflectance spectra",
+            "technique": "dark-field reflection optical microscopy with spectrometer",
+            "instrument": "Olympus BXFM reflection-type microscope coupled with spectrometer",
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          },
+          {
+            "id": "refractive-index-Abbe-refractometer",
+            "name": "Refractive index measurement",
+            "technique": "Abbe refractometry",
+            "instrument": "Abbe refractometer (Shanghai Optical Instrument, WYA-2S)",
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          },
+          {
+            "id": "mechanical-peel-tensile-universal-testing",
+            "name": "Tensile, self-healing and peel adhesion tests",
+            "technique": "electronic universal testing (tensile, peel)",
+            "instrument": "electronic universal testing machine (Hegewald & Peschke, Inspekt Table Blue 5 kN)",
+            "parameters": "strain measurement accuracy 0.1%",
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "DSC-5Kmin-N2",
+            "name": "Differential scanning calorimetry",
+            "technique": "DSC",
+            "instrument": "DSC8000 (PerkinElmer)",
+            "parameters": "heating and cooling rates of 5 °C min-1 under nitrogen purge",
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          },
+          {
+            "id": "SEM-HITACHI-SU8010",
+            "name": "Scanning electron microscopy",
+            "technique": "SEM",
+            "instrument": "HITACHI SEM SU8010",
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR-MFPC-reflectance-614",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength",
+            "value": 614,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "PR-MFPC-FWHM-14",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "full_width_at_half_maximum_of_reflection_peak",
+            "value": 14,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Delta-n-0.057",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "refractive-index-Abbe-refractometer",
+            "property": "refractive_index_contrast",
+            "value": 0.057,
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "PR-MFPC-reflectance-40",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance",
+            "value": 40,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "PR-MFPC-transmittance-54",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "angle-resolved-transmission-spectra",
+            "property": "transmittance_at_reflection_wavelength",
+            "value": 54,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "PR-MFPC-transmittance-out-of-PBG-gt90",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "angle-resolved-transmission-spectra",
+            "property": "transmittance_out_of_photonic_bandgap",
+            "value": 90,
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "greater_than",
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "PR-MFPC-angle-blueshift-614-525",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "angle-resolved-transmission-spectra",
+            "property": "reflection_wavelength_range_with_incidence_angle_0_to_50_deg",
+            "value_range": "614 to 525",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          },
+          {
+            "id": "PR-MFPC-max-strain-270",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "tensile_strain_at_break",
+            "value": 270,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          },
+          {
+            "id": "PR-MFPC-stress-0.76",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "tensile_strength_at_max_strain",
+            "value": 0.76,
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          },
+          {
+            "id": "PR-MFPC-interparticle-distance-258",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "SEM-HITACHI-SU8010",
+            "property": "interparticle_distance",
+            "value": 258,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "PR-MFPC-surface-to-surface-53",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "SEM-HITACHI-SU8010",
+            "property": "surface_to_surface_distance_between_neighboring_particles",
+            "value": 53,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "PR-MFPC-phis-24-reflectance-negligible",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_at_silica_volume_fraction_24pct",
+            "value": 0,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "PR-MFPC-phis-26-wavelength-654",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_at_silica_volume_fraction_26pct",
+            "value": 654,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "PR-MFPC-phis-26-reflectance-2.5",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_at_silica_volume_fraction_26pct",
+            "value": 2.5,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          },
+          {
+            "id": "PR-MFPC-phis-range-26-35-wavelength",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_as_silica_volume_fraction_increases_26_to_35pct",
+            "value_range": "654 to 614",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR-MFPC-phis-range-26-35-reflectance",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_as_silica_volume_fraction_increases_26_to_35pct",
+            "value_range": "2.5 to 40.0",
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thickness-10-reflectance-3.7",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_at_thickness_10um",
+            "value": 3.7,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thickness-range-10-90-reflectance",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_as_thickness_increases_10_to_90um",
+            "value_range": "3.7 to 40",
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000037"
+            ]
+          },
+          {
+            "id": "PR-MFPC-particle-size-wavelength-series",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_vs_silica_particle_size",
+            "value_range": "453 to 657",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          {
+            "id": "PR-MFPC-particle-size-FWHM-9-14",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "FWHM_vs_silica_particle_size",
+            "value_range": "9 to 14",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000039"
+            ]
+          },
+          {
+            "id": "PR-MFPC-particle-size-reflectance-36-40",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_vs_silica_particle_size",
+            "value_range": "36 to 40",
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000040"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Delta-n-20C-0.06",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "refractive-index-Abbe-refractometer",
+            "property": "refractive_index_contrast_at_20C",
+            "value": 0.06,
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Delta-n-140C",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "refractive-index-Abbe-refractometer",
+            "property": "refractive_index_contrast_at_140C",
+            "value": 0,
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thermochromic-range-120",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "temperature_sensing_range",
+            "value": 120,
+            "unit": "°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thermochromic-sensitivity-0.36",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_sensitivity",
+            "value": 0.36,
+            "unit": "%/°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thermochromic-response-time-13-24",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_response_time_20C_to_60-140C",
+            "value_range": "13 to 24",
+            "unit": "s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          },
+          {
+            "id": "PR-MFPC-thermochromic-response-speed-1.67-3.08",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_response_speed",
+            "value_range": "1.67 to 3.08",
+            "unit": "%/s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          },
+          {
+            "id": "PR-MFPC-ETPTA-PC-thermochromic-sensitivity",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_sensitivity_of_ETPTA_PC_analog",
+            "value": 0.27,
+            "unit": "%/°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "id": "PR-MFPC-PEGDA-PC-thermochromic-sensitivity",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_sensitivity_of_PEGDA_PC_analog",
+            "value": 0.2,
+            "unit": "%/°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          },
+          {
+            "id": "PR-MFPC-PEGPEA-PC-thermochromic-sensitivity",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "thermochromic_sensitivity_of_PEGPEA_PC_analog",
+            "value": 0.35,
+            "unit": "%/°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          },
+          {
+            "id": "PR-MFPC-solvatochromic-wavelength-445-666",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_shift_on_ethanol_swelling",
+            "value_range": "445 to 666",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "id": "PR-MFPC-swelling-thickness-ratio-1.67",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "optical-microscopy-darkfield",
+            "property": "thickness_ratio_on_ethanol_swelling",
+            "value": 1.67,
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          },
+          {
+            "id": "PR-MFPC-solvent-count-29",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "number_of_distinguishable_solvents",
+            "value": 29,
+            "unit": "types",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          },
+          {
+            "id": "PR-MFPC-mechanochromic-wavelength-613-489",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_shift_on_pressure_0_to_75kPa",
+            "value_range": "613 to 489",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          },
+          {
+            "id": "PR-MFPC-lattice-distance-220-176",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "SEM-HITACHI-SU8010",
+            "property": "lattice_distance_of_111_plane_vs_pressure_0_to_75kPa",
+            "value_range": "220 to 176",
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Delta-lambda-124",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "mechanochromic_tuning_range_of_reflection_wavelength",
+            "value": 124,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Sp-1.64",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "pressure_sensitivity_Sp",
+            "value": 1.64,
+            "unit": "nm/kPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Ss-4.58",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "strain_sensitivity_Ss",
+            "value": 4.58,
+            "unit": "nm/%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          },
+          {
+            "id": "PR-MFPC-mechanochromic-response-time-0.147",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "mechanochromic_response_time_for_maximal_delta_lambda",
+            "value": 0.147,
+            "unit": "s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          },
+          {
+            "id": "PR-MFPC-mechanochromic-response-speed-0.84",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "mechanochromic_response_speed",
+            "value": 0.84,
+            "unit": "nm/ms",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          },
+          {
+            "id": "PR-MFPC-fracture-strain-gt250",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "fracture_strain",
+            "value": 250,
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "greater_than",
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          },
+          {
+            "id": "PR-MFPC-Tg--8",
+            "material": "pBCOEA",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "DSC-5Kmin-N2",
+            "property": "glass_transition_temperature",
+            "value": -8,
+            "unit": "°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000061"
+            ]
+          },
+          {
+            "id": "PR-MFPC-strain-78-Delta-lambda-136",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "mechanochromic_tuning_range_on_stretching_0_to_78pct",
+            "value": 136,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000062"
+            ]
+          },
+          {
+            "id": "PR-MFPC-strain-78-wavelength-478",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflection_wavelength_at_strain_78pct",
+            "value": 478,
+            "unit": "nm",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000063"
+            ]
+          },
+          {
+            "id": "PR-MFPC-strain-sensitivity-1.74",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "strain_sensitivity",
+            "value": 1.74,
+            "unit": "nm/%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000064"
+            ]
+          },
+          {
+            "id": "PR-MFPC-color-recovery-time-20C",
+            "material": "MFPC-film",
+            "process": "MFPC-color-recording-cooling",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "color_recovery_time_at_20C",
+            "value": 35,
+            "unit": "s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000065"
+            ]
+          },
+          {
+            "id": "PR-MFPC-color-recovery-time-40C",
+            "material": "MFPC-film",
+            "process": "MFPC-color-recording-cooling",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "color_recovery_time_at_40C",
+            "value": 17,
+            "unit": "s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000066"
+            ]
+          },
+          {
+            "id": "PR-MFPC-color-recovery-time-60C",
+            "material": "MFPC-film",
+            "process": "MFPC-color-recording-cooling",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "color_recovery_time_at_60C",
+            "value": 9,
+            "unit": "s",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000067"
+            ]
+          },
+          {
+            "id": "PR-MFPC-peel-strength-1722",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "peel_strength_on_aluminum",
+            "value": 1722,
+            "uncertainty": "± 436",
+            "unit": "N/m",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000068"
+            ]
+          },
+          {
+            "id": "PR-BCOEA-peel-strength-2528",
+            "material": "pBCOEA",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "peel_strength_on_aluminum",
+            "value": 2528,
+            "uncertainty": "± 371",
+            "unit": "N/m",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000069"
+            ]
+          },
+          {
+            "id": "PR-MFPC-break-elongation-pristine-458",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "break_elongation_pristine",
+            "value": 458,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000070"
+            ]
+          },
+          {
+            "id": "PR-MFPC-break-elongation-healed-188",
+            "material": "MFPC-film",
+            "process": "MFPC-self-healing-80C-1h",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "break_elongation_after_self_healing_80C_1h",
+            "value": 188,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000071"
+            ]
+          },
+          {
+            "id": "PR-MFPC-self-healing-efficiency-41",
+            "material": "MFPC-film",
+            "process": "MFPC-self-healing-80C-1h",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "self_healing_efficiency_80C_1h",
+            "value": 41,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000072"
+            ]
+          },
+          {
+            "id": "PR-MFPC-self-healing-efficiency-20C",
+            "material": "MFPC-film",
+            "process": "MFPC-self-healing-80C-1h",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "self_healing_efficiency_at_20C_1h",
+            "value": 21.8,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000073"
+            ]
+          },
+          {
+            "id": "PR-MFPC-self-healing-efficiency-100C",
+            "material": "MFPC-film",
+            "process": "MFPC-self-healing-80C-1h",
+            "protocol": "mechanical-peel-tensile-universal-testing",
+            "property": "self_healing_efficiency_at_100C_1h",
+            "value": 43.0,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000074"
+            ]
+          },
+          {
+            "id": "PR-PVP-modified-reflectance-1ug",
+            "material": "PVP-modified-MFPC",
+            "process": "PVP-modification",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_after_1ug_PVP_addition",
+            "value": 40,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000075"
+            ]
+          },
+          {
+            "id": "PR-PVP-modified-reflectance-lt2-7ug",
+            "material": "PVP-modified-MFPC",
+            "process": "PVP-modification",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "reflectance_after_7ug_PVP_addition",
+            "value": 2,
+            "unit": "%",
+            "value_type": "numerical",
+            "qualifier": "less_than",
+            "evidence_refs": [
+              "EV-000076"
+            ]
+          },
+          {
+            "id": "PR-MFPC-figure10-conclusion-delta-lambda-124",
+            "material": "MFPC-film",
+            "process": "MFPC-fabrication-photopolymerization",
+            "protocol": "reflectance-spectra-NOVA-S7031",
+            "property": "mechanochromic_tuning_range_stated_in_conclusion",
+            "value": 124,
+            "unit": "nm",
+            "value_type": "numerical",
+            "note": "Conclusion re-states identical values as Section 2.4; no conflict.",
+            "evidence_refs": [
+              "EV-000077"
+            ]
+          }
+        ],
+        "MechanismEvidence": [
+          {
+            "id": "ME-non-close-assembly-electrostatic-repulsion",
+            "driver": "electrostatic repulsion between silica particles (selectively screened by ionic liquid EMBTF; confirmed key over solvation repulsion)",
+            "response_property": "non-close-packing long-range ordered structure and reflectance",
+            "direction": "non-monotonic",
+            "material_family": "silica/acrylate photonic crystal (non-close-packed PC)",
+            "scope_features": "driving force of non-close-assembly in acrylates; screened when electrical double layers are compressed at high ionic strength; reflectance drops to ~0 when EMBTF concentration increases from 0 to 10^-1 M",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-reflectance-40",
+              "PR-MFPC-phis-24-reflectance-negligible"
+            ],
+            "evidence_refs": [
+              "EV-000078"
+            ]
+          },
+          {
+            "id": "ME-electric-double-layer-ionic-strength-order-degree",
+            "driver": "increase in ionic strength above 35% silica volume fraction (release of H+ and NH4+ from silica surfaces) reducing Debye length",
+            "response_property": "order degree and reflectance",
+            "direction": "decrease",
+            "material_family": "silica/acrylate photonic crystal",
+            "scope_features": "applies when φs > 35%; weakened electrostatic force between particles",
+            "mechanism_category": "classical_theory",
+            "evidence_refs": [
+              "EV-000079"
+            ]
+          },
+          {
+            "id": "ME-thermochromic-temperature-dependent-refractive-index",
+            "driver": "temperature-dependent refractive index contrast Δn between pBCOEA and silica particles (decrease of polymer molecular density and refractive index on heating)",
+            "response_property": "reflectance and color saturation",
+            "direction": "decrease",
+            "material_family": "silica/acrylate photonic crystals (BCOEA, ETPTA, PEGDA, PEGPEA; inverse for PPGA)",
+            "scope_features": "order degree and thickness nearly unchanged with temperature up to 140 °C; at >140 °C |Δn| increases and reflectance rises; non-crosslinked acrylate needed for high sensitivity",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-Delta-n-20C-0.06",
+              "PR-MFPC-Delta-n-140C",
+              "PR-MFPC-ETPTA-PC-thermochromic-sensitivity",
+              "PR-MFPC-PEGDA-PC-thermochromic-sensitivity",
+              "PR-MFPC-PEGPEA-PC-thermochromic-sensitivity"
+            ],
+            "evidence_refs": [
+              "EV-000080"
+            ]
+          },
+          {
+            "id": "ME-solvatochromic-lattice-expansion-swelling",
+            "driver": "solvent polarity-driven swelling of the pBCOEA network expanding the lattice distance",
+            "response_property": "reflection wavelength (redshift) and reflectance",
+            "direction": "increase",
+            "material_family": "silica/pBCOEA photonic crystal",
+            "scope_features": "polar solvents swell network; nonpolar solvents (heptane etc.) cannot swell BCOEA and are unrecognized; reflectance follows Δn",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-solvatochromic-wavelength-445-666",
+              "PR-MFPC-swelling-thickness-ratio-1.67"
+            ],
+            "evidence_refs": [
+              "EV-000081"
+            ]
+          },
+          {
+            "id": "ME-mechanochromic-lattice-distance-decrease",
+            "driver": "decrease in lattice distance of (111) plane and film thickness under pressure or tensile strain",
+            "response_property": "reflection wavelength (blueshift) and structural color",
+            "direction": "decrease",
+            "material_family": "elastic non-close-packed silica/acrylate photonic crystal",
+            "scope_features": "high pressure decreases order degree lowering reflectance; larger particle size gives larger δλ; higher PEGDA content restricts chain movement reducing δλ",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-mechanochromic-wavelength-613-489",
+              "PR-MFPC-lattice-distance-220-176",
+              "PR-MFPC-Sp-1.64",
+              "PR-MFPC-Ss-4.58"
+            ],
+            "evidence_refs": [
+              "EV-000082"
+            ]
+          },
+          {
+            "id": "ME-color-shape-recordability-chain-freezing",
+            "driver": "cooling below Tg (-8 °C) freezing polymer chain mobility",
+            "response_property": "structural color and shape retention after releasing strain",
+            "direction": "increase",
+            "material_family": "silica/pBCOEA photonic crystal with low Tg",
+            "scope_features": "recovery on standing at 20 °C when chains unfreeze; faster recovery at higher temperature",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-color-recovery-time-20C",
+              "PR-MFPC-color-recovery-time-40C",
+              "PR-MFPC-color-recovery-time-60C"
+            ],
+            "evidence_refs": [
+              "EV-000083"
+            ]
+          },
+          {
+            "id": "ME-self-healing-sacrificial-hydrogen-bonds",
+            "driver": "fast segmental dynamics and numerous sacrificial hydrogen bonds of urethane groups in pBCOEA",
+            "response_property": "self-healing efficiency",
+            "direction": "increase",
+            "material_family": "pBCOEA-based photonic crystal",
+            "scope_features": "efficiency limited by crosslinking with PEGDA; increases with temperature up to ~100 °C",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-self-healing-efficiency-41",
+              "PR-MFPC-self-healing-efficiency-20C",
+              "PR-MFPC-self-healing-efficiency-100C"
+            ],
+            "evidence_refs": [
+              "EV-000084"
+            ]
+          },
+          {
+            "id": "ME-adhesion-interfacial-interactions",
+            "driver": "diverse interactions between MFPC and substrate surfaces (hydrogen bonds, dipole-dipole, van der Waals) and affinity between BCOEA and substrates",
+            "response_property": "peel strength (adhesion)",
+            "direction": "increase",
+            "material_family": "pBCOEA-containing photonic crystal adhesive",
+            "scope_features": "attributed to BCOEA as the adhesive component",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-peel-strength-1722",
+              "PR-BCOEA-peel-strength-2528"
+            ],
+            "evidence_refs": [
+              "EV-000085"
+            ]
+          },
+          {
+            "id": "ME-PVP-adsorption-hinders-charge-separation",
+            "driver": "adsorption of amphiphilic PVP on silica particle surfaces hindering charge separation and reducing electrostatic repulsion",
+            "response_property": "order degree, reflectance and color saturation",
+            "direction": "decrease",
+            "material_family": "silica/PVP-modified photonic crystal",
+            "scope_features": "controllable with PVP amount; excess PVP (>7 µg) gives negligible reflectance and no non-iridescent amorphous PC",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-PVP-modified-reflectance-1ug",
+              "PR-PVP-modified-reflectance-lt2-7ug"
+            ],
+            "evidence_refs": [
+              "EV-000086"
+            ]
+          },
+          {
+            "id": "ME-reflectance-order-thickness-refractive-index",
+            "driver": "order degree, number of periodic structures (thickness), and refractive index contrast Δn",
+            "response_property": "reflectance",
+            "direction": "increase",
+            "material_family": "silica/acrylate photonic crystals",
+            "scope_features": "high order degree and many periodic structures can compensate small Δn; reflectance saturates above ~90 µm thickness",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-MFPC-Delta-n-0.057",
+              "PR-MFPC-reflectance-40",
+              "PR-MFPC-thickness-range-10-90-reflectance"
+            ],
+            "evidence_refs": [
+              "EV-000087"
+            ]
+          }
+        ]
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MFPC-film",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Section 2.1, paragraph reporting φs/φb/φp",
+        "source_kind": "body_text",
+        "source_excerpt": "The volume fractions of silica particles ( φ s), BCOEA ( φ b), and PEGDA ( φ p) were 35%, 64.5%, and 0.5%, respectively.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "pBCOEA",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Section 2.1",
+        "source_kind": "body_text",
+        "source_excerpt": "the abundant sacrificial hydrogen bonds of urethane groups of polymerized BCOEA (pBCOEA) introduce the self-healing properties",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "BCOEA",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_excerpt": "2-[[(Butylamino)carbonyl]oxy]ethyl acrylate (BCOEA)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "PEGDA",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_excerpt": "poly(ethylene glycol) diacrylate (PEGDA, Mn: 250)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "silica-particles-206nm",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Section 2.1",
+        "source_kind": "body_text",
+        "source_excerpt": "206 nm silica particles were dispersed in a mixture of BCOEA, PEGDA, and ethanol.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "photoinitiator-2-hydroxy-2-methylpropiophenone",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_excerpt": "2-hydroxy-2-methylpropiophenone (photo-initiator, 96%)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "PVP",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Experimental Section, Materials",
+        "source_kind": "methods_text",
+        "source_excerpt": "polyvinylpyrrolidone (PVP, Mn: 40 000)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "PVP-modified-MFPC",
+        "target_field_path": "MaterialComposition",
+        "source_loc": "Section 2, Figure 9 discussion",
+        "source_kind": "body_text",
+        "source_excerpt": "we introduced polyvinylpyrrolidone (PVP) to control PBGs’ reflectance which is inversely proportional to the transmittance.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "MFPC-fabrication-photopolymerization",
+        "target_field_path": "ProcessCondition",
+        "source_loc": "Experimental Section, Fabrication of MFPCs",
+        "source_kind": "methods_text",
+        "source_excerpt": "silica particles (71.4 mg, density: 2.04 g cm 3 ) were dispersed in a mixture of ethanol (500 μL), BCOEA (64.675 μL), and PEGDA (0.325 μL) containing 5% photo-initiator with the assistance of sonication. The mixed solution was heated in an oven at 100 °C for 1 h",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "MFPC-self-healing-80C-1h",
+        "target_field_path": "ProcessCondition",
+        "source_loc": "Section 2.7, Self-Healing Property",
+        "source_kind": "body_text",
+        "source_excerpt": "the red MFPC (length of 2 cm, width of 0.5 cm, and thickness of 500 μm) was completely cut into two halves to mimic the damage of the product. Then, damaged parts were placed side by side to start self-healing at 80 °C for 1 h.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "MFPC-color-recording-cooling",
+        "target_field_path": "ProcessCondition",
+        "source_loc": "Section 2.5, Shape and Color Recordability",
+        "source_kind": "body_text",
+        "source_excerpt": "The color recordability was realized by stretching the MFPC to a desired color at room temperature, followed by a cooling process till the temperature is below T g.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "PVP-modification",
+        "target_field_path": "ProcessCondition",
+        "source_loc": "Section 2, Figure 9 discussion",
+        "source_kind": "body_text",
+        "source_excerpt": "When 1 mg PVP was added, the positive PVP was absorbed on the negatively charged particle surfaces, reducing the electrostatic repulsion between particles and hence the order degree.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "reflectance-spectra-NOVA-S7031",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The reflectance spectra were measured by a NOVA spectrometer (Hamamatsu, S7031).",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "angle-resolved-transmission-spectra",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "Angle-resolved spectra were collected with both the incident and reflection angle varying from 0 to 50°.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "optical-microscopy-darkfield",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The optical microscope images and microscopic reflectance spectra were obtained on an Olympus BXFM reflection-type microscope operated in darkfield mode coupled with the spectrometer.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "refractive-index-Abbe-refractometer",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The refractive index of p(BCOEA)-p(PEGDA) is measured by the Abbe refractometer (Shanghai Optical Instrument, WYA-2S).",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "mechanical-peel-tensile-universal-testing",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The elasticity, self-healing, and adhesion properties of PCs were measured using an electronic universal testing machine (Hegewald & Peschke, Inspekt Table Blue 5 kN). The accuracy of the strain measurement was 0.1%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "DSC-5Kmin-N2",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The thermodynamic properties of PCs were characterized using differential scanning calorimetry (DSC8000, PerkinElmer) at heating and cooling rates of 5 °C min 1 under a nitrogen purge.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "SEM-HITACHI-SU8010",
+        "target_field_path": "TestProtocol",
+        "source_loc": "Experimental Section, Characterization",
+        "source_kind": "methods_text",
+        "source_excerpt": "The structures and self-healing process of MFPCs were investigated by the HITACHI SEMSU8010.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "PR-MFPC-reflectance-614",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, paragraph after Figure 2b",
+        "source_kind": "body_text",
+        "source_excerpt": "resulting in a reflection wavelength ( 𝜆 ) at 614 nm (Figure 2c)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "PR-MFPC-FWHM-14",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, FWHM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The full width at half maximum (FWHM) of the reflective peak is as narrow as 14 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "PR-MFPC-Delta-n-0.057",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, FWHM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The small FWHM can be attributed to the small Δn (0.057, Equation 3) between surroundings and silica particles.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "PR-MFPC-reflectance-40",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, FWHM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC still possesses a high reflectance (40%)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "PR-MFPC-transmittance-54",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, transmittance paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC exhibits low transmittance (54%) at 614 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "PR-MFPC-transmittance-out-of-PBG-gt90",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, transmittance paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "high transmittance ( > 90%) across the entire visible range out of the photonic bandgap",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "PR-MFPC-angle-blueshift-614-525",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, angle dependence paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the corresponding 𝜆 blueshifts from 614 to 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "PR-MFPC-max-strain-270",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, mechanochromism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC has outstanding mechanical properties with a maximal strain of 270% and a corresponding stress of 0.76 MPa.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "PR-MFPC-stress-0.76",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, mechanochromism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "a maximal strain of 270% and a corresponding stress of 0.76 MPa.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "PR-MFPC-interparticle-distance-258",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, SEM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The interparticle distance (did) and surface-to-surface between neighboring particles (ds-s) are measured to be 258 and 53 nm, respectively.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "PR-MFPC-surface-to-surface-53",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, SEM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The interparticle distance (did) and surface-to-surface between neighboring particles (ds-s) are measured to be 258 and 53 nm, respectively.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "PR-MFPC-phis-24-reflectance-negligible",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, φs paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "When 𝜑 s is low, for example, 24%, did is large and thus electrostatic repulsions among silica particles are extremely weak, resulting in disordered structures (Figure S4, Supporting Information) and negligible reflectance (Figure 2h).",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "PR-MFPC-phis-26-wavelength-654",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, φs paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The 𝜆 is located at 654 nm and the corresponding did is calculated to be 274 nm according to Bragg's law.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "PR-MFPC-phis-26-reflectance-2.5",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, φs paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "Due to the low percentage of crystalline regions, the order degree is low and thus reflectance is only 2.5%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR-MFPC-phis-range-26-35-wavelength",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, φs paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "As 𝜑 s increases from 26% to 35%, 𝜆 decreases from 654 to 614 nm and the corresponding reflectance increases from 2.5% to 40.0%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR-MFPC-phis-range-26-35-reflectance",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, φs paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "As 𝜑 s increases from 26% to 35%, 𝜆 decreases from 654 to 614 nm and the corresponding reflectance increases from 2.5% to 40.0%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR-MFPC-thickness-10-reflectance-3.7",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, thickness paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC exhibits weak reflectance of 3.7% and dim red when the thickness is 10 mm because of the weak efficiency of light diffraction by a limited number (≈38 layers) of periodic structures.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000037",
+        "target_ref": "PR-MFPC-thickness-range-10-90-reflectance",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, thickness paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The reflectance increases from 3.7% to 40% and the color saturation increases accordingly as the thickness gradually increases from 10 to 90 mm.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000038",
+        "target_ref": "PR-MFPC-particle-size-wavelength-series",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, particle size paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "MFPCs with 𝜆 of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green, yellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used, respectively",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000039",
+        "target_ref": "PR-MFPC-particle-size-FWHM-9-14",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, particle size paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "These MFPCs have small FWHM of 9–14 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000040",
+        "target_ref": "PR-MFPC-particle-size-reflectance-36-40",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.1, particle size paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "high reflectance (36%–40%), similar threshold 𝜑 s (25%–27%, Figure S11, Supporting Information)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000041",
+        "target_ref": "PR-MFPC-Delta-n-20C-0.06",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, thermochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The Δn of the MFPC decreases from 0.06 to near 0 when the temperature increases from 20 to 140 °C",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000042",
+        "target_ref": "PR-MFPC-Delta-n-140C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, thermochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The Δn of the MFPC decreases from 0.06 to near 0 when the temperature increases from 20 to 140 °C",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000043",
+        "target_ref": "PR-MFPC-thermochromic-range-120",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, sensing range paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The sensing range of temperatures (ΔT) of the MFPC is 120 °C",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000044",
+        "target_ref": "PR-MFPC-thermochromic-sensitivity-0.36",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, sensing range paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The thermochromic sensitivity of MFPC is as high as 0.36% °C −1",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000045",
+        "target_ref": "PR-MFPC-thermochromic-response-time-13-24",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, response speed paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "It takes ≈13–24 s for the MFPC to finish the variation of reflectance from 20 to 60–140 °C",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000046",
+        "target_ref": "PR-MFPC-thermochromic-response-speed-1.67-3.08",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, response speed paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "suggesting its fast response speeds of 1.67–3.08% s −1",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000047",
+        "target_ref": "PR-MFPC-ETPTA-PC-thermochromic-sensitivity",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, universal mechanism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C −1 respectively",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000048",
+        "target_ref": "PR-MFPC-PEGDA-PC-thermochromic-sensitivity",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, universal mechanism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The thermochromic sensitivities of ETPTA PC and PEGDA PC are 0.27 and 0.2% °C −1 respectively",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000049",
+        "target_ref": "PR-MFPC-PEGPEA-PC-thermochromic-sensitivity",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.2, universal mechanism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the non-crosslinked PEGPEA PC exhibits a high sensitivity of 0.35% °C −1, comparable to that of the MFPC.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000050",
+        "target_ref": "PR-MFPC-solvatochromic-wavelength-445-666",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.3, ethanol swelling paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "Correspondingly, 𝜆 redshifts from 445 to 666 nm along with the increase in thickness (Figure 4c). The thickness ratio is 1.67, comparable to the 𝜆 ratio (1.50)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000051",
+        "target_ref": "PR-MFPC-swelling-thickness-ratio-1.67",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.3, ethanol swelling paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The thickness ratio is 1.67, comparable to the 𝜆 ratio (1.50)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000052",
+        "target_ref": "PR-MFPC-solvent-count-29",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.3, solvent detection paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC can recognize 29 kinds of solvents with similar n and structures",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000053",
+        "target_ref": "PR-MFPC-mechanochromic-wavelength-613-489",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, mechanochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow, green, and blue (Figure 6b and Movie S2, Supporting Information) and its 𝜆 blueshifts from 613 to 489 nm (Figure 6c) accordingly.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000054",
+        "target_ref": "PR-MFPC-lattice-distance-220-176",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, mechanochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the lattice distance of the (111) plane decreases from 220 to 176 nm as the pressure increases from 0 to 75 kPa.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000055",
+        "target_ref": "PR-MFPC-Delta-lambda-124",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, sensitivity paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The tuning range of reflection wavelength (Δ 𝜆 ) is 124 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000056",
+        "target_ref": "PR-MFPC-Sp-1.64",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, sensitivity paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The Sp of MFPC is measured to be 1.64 nm kPa −1 (Figure 6e)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000057",
+        "target_ref": "PR-MFPC-Ss-4.58",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, sensitivity paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the Ss is 4.58 nm/% (Figure 6f)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000058",
+        "target_ref": "PR-MFPC-mechanochromic-response-time-0.147",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, response speed paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "it takes only 0.147 s for the MFPC to accomplish the switch of the maximal Δ 𝜆",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000059",
+        "target_ref": "PR-MFPC-mechanochromic-response-speed-0.84",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, response speed paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The responsive speed (S = Δ 𝜆 /t, the shift of reflection peak position relative to the time) of the MFPC is calculated to be 0.84 nm ms −1",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000060",
+        "target_ref": "PR-MFPC-fracture-strain-gt250",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.4, reversibility paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "can be attributed to the non-close-packing structure with a high 𝜑 s (35%) and a large fracture strain > 250%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000061",
+        "target_ref": "PR-MFPC-Tg--8",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, DSC paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The DSC curve shows that the MFPC's T g is -8 °C (Figure 7b), corresponding to that of BCOEA.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000062",
+        "target_ref": "PR-MFPC-strain-78-Delta-lambda-136",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, stretching paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "By applying a tensile strain ( 𝜖 s) from 0 to 78%, the color of MFPC changes from red to blue with a Δ 𝜆 136 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000063",
+        "target_ref": "PR-MFPC-strain-78-wavelength-478",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, color recording paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "By stretching (strain = 78%), the color of MFPC turns to blue instantly and the corresponding 𝜆 moves to 478 nm",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000064",
+        "target_ref": "PR-MFPC-strain-sensitivity-1.74",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, stretching paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The sensitivity is 1.74 nm per% (Figure 7d)",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000065",
+        "target_ref": "PR-MFPC-color-recovery-time-20C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, color recovery paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the recovery time is 35 s at 20 °C but significantly decreased to 17 s at 40 °C and 9 s at 60 °C.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000066",
+        "target_ref": "PR-MFPC-color-recovery-time-40C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, color recovery paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the recovery time is 35 s at 20 °C but significantly decreased to 17 s at 40 °C and 9 s at 60 °C.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000067",
+        "target_ref": "PR-MFPC-color-recovery-time-60C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.5, color recovery paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the recovery time is 35 s at 20 °C but significantly decreased to 17 s at 40 °C and 9 s at 60 °C.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000068",
+        "target_ref": "PR-MFPC-peel-strength-1722",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.6, adhesive property paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the MFPC shows a peel strength up to 1722 (± 436) N m −1",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000069",
+        "target_ref": "PR-BCOEA-peel-strength-2528",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.6, adhesive property paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The BCOEA shows a peel strength up to 2528 (± 371) N m −1",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000070",
+        "target_ref": "PR-MFPC-break-elongation-pristine-458",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.7, self-healing paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the break elongation of the pristine and self-healed MFPC is 458% and 188%, respectively, exhibiting a self-healing efficiency of 41%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000071",
+        "target_ref": "PR-MFPC-break-elongation-healed-188",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.7, self-healing paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "the break elongation of the pristine and self-healed MFPC is 458% and 188%, respectively, exhibiting a self-healing efficiency of 41%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000072",
+        "target_ref": "PR-MFPC-self-healing-efficiency-41",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.7, self-healing paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "exhibiting a self-healing efficiency of 41%.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000073",
+        "target_ref": "PR-MFPC-self-healing-efficiency-20C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.7, temperature dependence paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "at 20 °C, the MFPC's healing efficiency is only 21.8%",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000074",
+        "target_ref": "PR-MFPC-self-healing-efficiency-100C",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2.7, temperature dependence paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The self-healing efficiency gradually increases from 21.8% to 43.0% when the temperature increases from 20 to 100 °C.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000075",
+        "target_ref": "PR-PVP-modified-reflectance-1ug",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2 (Figure 9 discussion), PVP paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "In the absence of PVP, the MFPC possesses a high-order degree (Figure 9g), resulting in high reflectance (40%) and color saturation (Figure 9h,i).",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000076",
+        "target_ref": "PR-PVP-modified-reflectance-lt2-7ug",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 2 (Figure 9 discussion), PVP paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "When the amount of PVP was increased to 7 μg (Figure S41, Supporting Information), an extremely weak reflection peak (reflectance < 2%) was observed in the reflectance spectra.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000077",
+        "target_ref": "PR-MFPC-figure10-conclusion-delta-lambda-124",
+        "target_field_path": "PropertyRecord",
+        "source_loc": "Section 3, Conclusion",
+        "source_kind": "body_text",
+        "source_excerpt": "precisely detecting pressure with a large Δ 𝜆 = 124 nm, high sensitivity (Sp is 1.64 nm kPa −1 and Ss is 4.58 nm per%), fast responsiveness (0.84 nm ms −1 )",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000078",
+        "target_ref": "ME-non-close-assembly-electrostatic-repulsion",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.1, electrostatic repulsion/EMBTF paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "These results confirm that electrostatic repulsion is key to the non-close-packing structure.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000079",
+        "target_ref": "ME-electric-double-layer-ionic-strength-order-degree",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.1, Debye length paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "this will lead to a small value of Debye length and weaken the electrostatic force between silica particles, thus decreasing the order degree and reflectance.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000080",
+        "target_ref": "ME-thermochromic-temperature-dependent-refractive-index",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.2, thermochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The thermochromic properties of the MFPC originate from the temperature-dependent refractive index contrast between silica particles and polymers.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000081",
+        "target_ref": "ME-solvatochromic-lattice-expansion-swelling",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.3, swelling mechanism paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "it is reasonable to infer that the polarity is the key to the swelling of MFPC.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000082",
+        "target_ref": "ME-mechanochromic-lattice-distance-decrease",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.4, mechanochromic paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The variation of λ and structural colors can be attributed to the decrease in lattice distance.",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000083",
+        "target_ref": "ME-color-shape-recordability-chain-freezing",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.5, color recording paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "Due to the \"freezing\" of polymer chains, the structural color of the MFPC was temporarily recorded",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000084",
+        "target_ref": "ME-self-healing-sacrificial-hydrogen-bonds",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.7, self-healing paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The fast segmental dynamics along with the numerous sacrificial hydrogen bonds of urethane groups from BCOEA contributed to the self-healing properties",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000085",
+        "target_ref": "ME-adhesion-interfacial-interactions",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.6, adhesive property paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The strong adhesion probably can be attributed to the diverse interactions between the MPFC and substrate surfaces, involving hydrogen bonds, dipole–dipole interactions, and van der Waals interactions",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000086",
+        "target_ref": "ME-PVP-adsorption-hinders-charge-separation",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2 (Figure 9 discussion), PVP paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "The adsorption of PVP on the particle surfaces hinders the charge separation of silica particles",
+        "source_file": "B011_P0107_full.md"
+      },
+      {
+        "evidence_id": "EV-000087",
+        "target_ref": "ME-reflectance-order-thickness-refractive-index",
+        "target_field_path": "MechanismEvidence",
+        "source_loc": "Section 2.1, FWHM paragraph",
+        "source_kind": "body_text",
+        "source_excerpt": "In principle, reflectance can be roughly determined by order degree, number of periodic structures, and Δn.",
+        "source_file": "B011_P0107_full.md"
+      }
+    ],
+    "wikilink_repairs": [],
+    "spectral_migrations": [
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-reflectance-614",
+        "property": "reflection_wavelength",
+        "value": 614,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "source_excerpt": [
+          "resulting in a reflection wavelength\n( _𝜆_ ) at 614 nm (Figure 2c)"
+        ],
+        "source_locator": [
+          "Section 2.1, paragraph after Figure 2b"
+        ],
+        "record": {
+          "id": "PR-MFPC-reflectance-614",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength",
+          "value": 614,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000020"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000020",
+            "target_ref": "PR-MFPC-reflectance-614",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.1, paragraph after Figure 2b",
+            "source_kind": "body_text",
+            "source_excerpt": "resulting in a reflection wavelength\n( _𝜆_ ) at 614 nm (Figure 2c)",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-angle-blueshift-614-525",
+        "property": "reflection_wavelength_range_with_incidence_angle_0_to_50_deg",
+        "value": null,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "source_excerpt": [
+          "the corresponding _𝜆_ blueshifts from 614\nto 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°"
+        ],
+        "source_locator": [
+          "Section 2.1, angle dependence paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-angle-blueshift-614-525",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "angle-resolved-transmission-spectra",
+          "property": "reflection_wavelength_range_with_incidence_angle_0_to_50_deg",
+          "value_range": "614 to 525",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000026"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000026",
+            "target_ref": "PR-MFPC-angle-blueshift-614-525",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.1, angle dependence paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "the corresponding _𝜆_ blueshifts from 614\nto 525 nm when the incident light and detection angles simultaneously increase from 0 to 50°",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-phis-26-wavelength-654",
+        "property": "reflection_wavelength_at_silica_volume_fraction_26pct",
+        "value": 654,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "source_excerpt": [
+          "The _𝜆_ is\nlocated at 654 nm and the corresponding did is calculated to be\n274 nm according to Bragg’s law."
+        ],
+        "source_locator": [
+          "Section 2.1, φs paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-phis-26-wavelength-654",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_at_silica_volume_fraction_26pct",
+          "value": 654,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000032"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000032",
+            "target_ref": "PR-MFPC-phis-26-wavelength-654",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.1, φs paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "The _𝜆_ is\nlocated at 654 nm and the corresponding did is calculated to be\n274 nm according to Bragg’s law.",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-phis-range-26-35-wavelength",
+        "property": "reflection_wavelength_as_silica_volume_fraction_increases_26_to_35pct",
+        "value": null,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "source_excerpt": [
+          "As _𝜑_ s increases from 26% to 35%, _𝜆_ decreases from 654 to\n614 nm and the corresponding reflectance increases from 2.5%\nto 40.0%."
+        ],
+        "source_locator": [
+          "Section 2.1, φs paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-phis-range-26-35-wavelength",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_as_silica_volume_fraction_increases_26_to_35pct",
+          "value_range": "654 to 614",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000034"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000034",
+            "target_ref": "PR-MFPC-phis-range-26-35-wavelength",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.1, φs paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "As _𝜑_ s increases from 26% to 35%, _𝜆_ decreases from 654 to\n614 nm and the corresponding reflectance increases from 2.5%\nto 40.0%.",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-particle-size-wavelength-series",
+        "property": "reflection_wavelength_vs_silica_particle_size",
+        "value": null,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "source_excerpt": [
+          "MFPCs\nwith _𝜆_ of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green,\nyellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used,\nrespectively"
+        ],
+        "source_locator": [
+          "Section 2.1, particle size paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-particle-size-wavelength-series",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_vs_silica_particle_size",
+          "value_range": "453 to 657",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000038"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000038",
+            "target_ref": "PR-MFPC-particle-size-wavelength-series",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.1, particle size paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "MFPCs\nwith _𝜆_ of 453, 494, 545, 588, and 657 nm (Figure S9, Supporting Information) and the corresponding blue, lake blue, green,\nyellow, and crimson were prepared (Figure 2l) when silica particles with sizes of 159, 170, 185, 198, and 216 nm were used,\nrespectively",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-solvatochromic-wavelength-445-666",
+        "property": "reflection_wavelength_shift_on_ethanol_swelling",
+        "value": null,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "source_excerpt": [
+          "Correspondingly, _𝜆_ redshifts from 445 to 666 nm along with the increase\nin thickness (Figure 4c). The thickness ratio is 1.67, comparable\nto the _𝜆_ ratio (1.50)"
+        ],
+        "source_locator": [
+          "Section 2.3, ethanol swelling paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-solvatochromic-wavelength-445-666",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_shift_on_ethanol_swelling",
+          "value_range": "445 to 666",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000050"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000050",
+            "target_ref": "PR-MFPC-solvatochromic-wavelength-445-666",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.3, ethanol swelling paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "Correspondingly, _𝜆_ redshifts from 445 to 666 nm along with the increase\nin thickness (Figure 4c). The thickness ratio is 1.67, comparable\nto the _𝜆_ ratio (1.50)",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-mechanochromic-wavelength-613-489",
+        "property": "reflection_wavelength_shift_on_pressure_0_to_75kPa",
+        "value": null,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "source_excerpt": [
+          "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow,\ngreen, and blue (Figure 6b and Movie S2, Supporting Information) and its _𝜆_ blueshifts from 613 to 489 nm (Figure 6c) accordingly."
+        ],
+        "source_locator": [
+          "Section 2.4, mechanochromic paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-mechanochromic-wavelength-613-489",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_shift_on_pressure_0_to_75kPa",
+          "value_range": "613 to 489",
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000053"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000053",
+            "target_ref": "PR-MFPC-mechanochromic-wavelength-613-489",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.4, mechanochromic paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "When the pressure increases from 0 to 75 kPa, the MFPC turns from red to yellow,\ngreen, and blue (Figure 6b and Movie S2, Supporting Information) and its _𝜆_ blueshifts from 613 to 489 nm (Figure 6c) accordingly.",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-Delta-lambda-124",
+        "property": "mechanochromic_tuning_range_of_reflection_wavelength",
+        "value": 124,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "source_excerpt": [
+          "The tuning range of re\n\n\nflection wavelength (Δ _𝜆_ ) is 124 nm"
+        ],
+        "source_locator": [
+          "Section 2.4, sensitivity paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-Delta-lambda-124",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "mechanochromic_tuning_range_of_reflection_wavelength",
+          "value": 124,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000055"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000055",
+            "target_ref": "PR-MFPC-Delta-lambda-124",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.4, sensitivity paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "The tuning range of re\n\n\nflection wavelength (Δ _𝜆_ ) is 124 nm",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      },
+      {
+        "paper_id": "B011_P0107",
+        "doi": "10.1002/adfm.202411670",
+        "pr_id": "PR-MFPC-strain-78-wavelength-478",
+        "property": "reflection_wavelength_at_strain_78pct",
+        "value": 478,
+        "unit": "nm",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "source_excerpt": [
+          "By stretching (strain = 78%), the color of MFPC\nturns to blue instantly and the corresponding _𝜆_ moves to 478 nm"
+        ],
+        "source_locator": [
+          "Section 2.5, color recording paragraph"
+        ],
+        "record": {
+          "id": "PR-MFPC-strain-78-wavelength-478",
+          "material": "MFPC-film",
+          "process": "MFPC-fabrication-photopolymerization",
+          "protocol": "reflectance-spectra-NOVA-S7031",
+          "property": "reflection_wavelength_at_strain_78pct",
+          "value": 478,
+          "unit": "nm",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000063"
+          ],
+          "scientifically_verified": false,
+          "knowledge_base_approved": false
+        },
+        "evidence_records": [
+          {
+            "evidence_id": "EV-000063",
+            "target_ref": "PR-MFPC-strain-78-wavelength-478",
+            "target_field_path": "PropertyRecord",
+            "source_loc": "Section 2.5, color recording paragraph",
+            "source_kind": "body_text",
+            "source_excerpt": "By stretching (strain = 78%), the color of MFPC\nturns to blue instantly and the corresponding _𝜆_ moves to 478 nm",
+            "source_file": "B011_P0107_full.md"
+          }
+        ],
+        "origin": "v02_deterministic_coordinate_screen",
+        "audit_locator": null
+      }
+    ]
+  },
+  "scientifically_verified": false
+}

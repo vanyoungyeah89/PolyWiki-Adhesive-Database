@@ -1,0 +1,253 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_pBA_MM",
+        "name": "Methacrylate-terminated poly(n-butyl acrylate) macromonomer (pBA-MM)",
+        "material_type": "macromonomer",
+        "components": [],
+        "architecture": "linear side-chain precursor: poly(n-butyl acrylate) with methacrylate terminus synthesized by ATRP followed by methacrylation of the Br-chain end",
+        "degree_of_polymerization": "nsc = 25",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ONB-pBA_nx100",
+        "name": "ONB-pBA bottlebrush elastomer (ng = 4, nsc = 25, nx = 100 targeted)",
+        "material_type": "crosslinked bottlebrush elastomer",
+        "components": [
+          {
+            "ref": "MC_pBA_MM",
+            "role": "macromonomer / side chain"
+          }
+        ],
+        "architecture": "bottlebrush network; grafting density ng = 4, side chain DP nsc = 25; targeted backbone DP between cross-links nx = 100",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_ONB-pBA_nx20",
+        "name": "ONB-pBA bottlebrush elastomer (ng = 4, nsc = 25, nx = 20 targeted)",
+        "material_type": "crosslinked bottlebrush elastomer",
+        "components": [
+          {
+            "ref": "MC_pBA_MM",
+            "role": "macromonomer / side chain"
+          }
+        ],
+        "architecture": "bottlebrush network; grafting density ng = 4, side chain DP nsc = 25; targeted backbone DP between cross-links nx = 20",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_synthesis_pBA-MM",
+        "name": "Synthesis of pBA-MM macromonomer by ATRP and methacrylation",
+        "stage": "synthesis",
+        "operations": [
+          "atom transfer radical polymerization (ATRP) of n-butyl acrylate",
+          "methacrylation of the Br-chain end"
+        ],
+        "target_degree_of_polymerization": "nsc = 25",
+        "product_ref": "MC_pBA_MM",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_synthesis_ONB-pBA_network",
+        "name": "Free radical copolymerization of pBA-MM, backbone spacers and ONB-X to form bottlebrush elastomer",
+        "stage": "synthesis",
+        "operations": [
+          "free radical copolymerization of pBA macromonomers, backbone spacers, and controlled fractions of UV-cleavable ONB cross-linkers",
+          "strict limitation of UV light and incompatible reagents (strong acids/bases, strong nucleophiles) to prevent premature ONB scission"
+        ],
+        "inputs": [
+          {
+            "ref": "MC_pBA_MM"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_ONB-pBA_nx100"
+          },
+          {
+            "ref": "MC_ONB-pBA_nx20"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_tensile_test",
+        "name": "Tensile tests on ONB-pBA bottlebrush elastomers",
+        "technique": "tensile stress-elongation measurement",
+        "sample": "ONB-pBA bottlebrush elastomer (ng = 4, nsc = 25, nx = 100)",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_oscillatory_frequency_sweep",
+        "name": "Oscillatory frequency sweep rheology",
+        "technique": "oscillatory frequency sweep",
+        "frequency_range": "f = 10^-3 to 50 Hz",
+        "strain": "1%",
+        "temperature": "room temperature unless otherwise specified; higher temperature 50 °C used to establish elastic plateau",
+        "measured_quantities": "storage modulus G′, loss modulus G″",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_nx_initial_estimated",
+        "material": "MC_ONB-pBA_nx100",
+        "process": "PC_synthesis_ONB-pBA_network",
+        "property": "cross_link_density_nx_estimated_from_G0",
+        "value": 600,
+        "unit": "backbone DP between cross-links",
+        "value_type": "numerical",
+        "note": "estimated from G0 using eq 1; significantly higher than targeted nx = 100",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Gm_pBA",
+        "material": "MC_pBA_MM",
+        "property": "monomeric_modulus_Gm",
+        "value": 20.5,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "note": "for pBA",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_phi_inv",
+        "material": "MC_ONB-pBA_nx100",
+        "property": "brush_composition_parameter_phi_inverse",
+        "value": 7,
+        "unit": "dimensionless",
+        "value_type": "numerical",
+        "note": "φ−1 = 1 + nsc/ng; with ng = 4, nsc = 25",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_crosslink_density_modulus_Rouse",
+        "name": "Decreased cross-link density lowers plateau modulus and shifts Rouse regime to lower frequencies",
+        "driver": "decrease in cross-link density upon UV-induced ONB cleavage",
+        "response_property": "plateau_modulus_G0 and Rouse_time_tauR",
+        "direction": "G0 decreases; tauR increases; onset of Rouse regime shifts to lower frequencies",
+        "mechanism_category": "experimental mechanism",
+        "scope_features": "ONB-pBA bottlebrush elastomers; concurrent decrease in modulus and increase in Rouse time indicate decreasing cross-link density",
+        "statement": "The concurrent decrease in modulus and increase in Rouse time indicate a decrease in cross-link density, i.e., an increase in nx due to the UV-induced cleavage of the ONB-moieties.",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_selfsimilar_topology",
+        "name": "Random cross-linker cleavage yields self-similar networks (tauR ~ G0^-2)",
+        "driver": "random UV-induced cleavage of ONB cross-linkers",
+        "response_property": "Rouse_time_tauR versus plateau_modulus_G0 relationship",
+        "direction": "tauR scales with G0^-2",
+        "mechanism_category": "experimental/theoretical",
+        "scope_features": "linear correlation between tauR and G0^-2 corroborates eq 3 and verifies UV degradation yields networks with similar topologies differing only in cross-link density",
+        "statement": "The linear correlation between tauR and G0^-2 not only corroborates eq 3 but also verifies that the UV degradation yields networks with similar topologies, differing only in cross-link density.",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_softening_adhesion_enhancement",
+        "name": "UV-induced network softening and hindered relaxation enhance adhesion",
+        "driver": "UV-induced network softening (decreased modulus) and hindered relaxation of network strands (increased Rouse time)",
+        "response_property": "work_of_adhesion_Wadh",
+        "direction": "increase",
+        "mechanism_category": "experimental mechanism",
+        "scope_features": "ONB brush PSA; two concurrent effects — decreased elastic modulus increases contact area, increased Rouse time shifts viscoelastic response to application-relevant frequency range; effect additive upon additional UV exposure; dependent on cross-link density and strain rate",
+        "statement": "The UV-induced softening of polymer networks and the hindered relaxation of network strands caused notable changes in material adhesion; irradiation-induced cleavage of ONB cross-links led to an increase in Wadh.",
+        "support_list": [],
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_adhesion_regime_strainrate",
+        "name": "Adhesion regime transitions (interfacial to elastic to viscoelastic debonding) with cross-link density and strain rate",
+        "driver": "cross-link density and normalized strain rate (strain rate normalized by Rouse time)",
+        "response_property": "adhesion_debonding_regime",
+        "direction": "non-monotonic: low strain rate gives elastic debonding (slope 1, no tack peak); higher strain rate gives viscoelastic debonding (slope 0.5, tack peak; higher nx samples) ; very low strain rate for high nx gives interface-dominated adhesion",
+        "mechanism_category": "experimental mechanism",
+        "scope_features": "ONB-pBA bottlebrush elastomers with nx = 100 and nx = 20; governed by bulk viscoelasticity except in interface-dominated regime",
+        "statement": "Depending on cross-link density and strain rate, irradiated samples displayed steady increase in the work of adhesion Wadh, evolving through distinct adhesion regimes from interfacial crack propagation to viscoelastic bulk deformation.",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_incomplete_crosslinker_incorporation",
+        "name": "Incomplete reaction of difunctional cross-linkers lowers effective cross-link density versus target",
+        "driver": "incomplete reaction of difunctional ONB cross-linkers, with some incorporated as side chains due to one-end tethering",
+        "response_property": "cross_link_density_nx_estimated_from_G0",
+        "direction": "estimated nx higher than targeted nx (density lower than target)",
+        "mechanism_category": "author interpretation",
+        "scope_features": "ascribed rationale for determined nx = 600 versus targeted nx = 100; gel fraction remains high (>90%)",
+        "support_list": [
+          "PR_nx_initial_estimated"
+        ],
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

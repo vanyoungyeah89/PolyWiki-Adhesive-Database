@@ -1,0 +1,3542 @@
+{
+  "status": "candidate_scientific_review_required",
+  "model_reported_issues": [
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "text_internal_inconsistency",
+        "description": "GHP-20 ionic conductivity reported as 0.0503 mS cm^-1 in the Introduction abstract-style summary, but as 'about 0.04 mS·cm^-1' in Section 3.5. Both source claims preserved as separate records.",
+        "source_loc": "Section 1. Introduction vs Section 3.5",
+        "records": [
+          "PR-GHP20-conductivity-25C"
+        ]
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "missing_material_ids",
+        "description": "PropertyRecords reference MC-GHP-40, MC-GHP-10, and MC-PAM-network which are not yet registered in the provided MaterialComposition ID list; need registration or mapping.",
+        "records": [
+          "PR-GHP40-mass-loss-RH40",
+          "PR-GHP10-freezing-peak-DSC",
+          "PR-PAM-weight-loss-7d-RH50",
+          "PR-PAM-tensile-strain-7d-storage",
+          "PR-PAM-tensile-strain-25C",
+          "PR-PAM-tensile-strain--40C",
+          "PR-PAM-freezing-peak-DSC",
+          "PR-PAM-conductivity--40C",
+          "PR-HPAM-tensile-strain-25C",
+          "PR-HPAM-tensile-strength-25C",
+          "PR-HPAM-compressive-stress-80pct"
+        ]
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "process_mapping_assumption",
+        "description": "All non-GHP-20 samples (PAM, H-PAM, GHP-10, GHP-40) are linked to PC-GHP-20-synthesis as nearest registered process; their precise formulation processes are not individually registered. Flagged for review.",
+        "records": [
+          "PR-PAM-weight-loss-7d-RH50",
+          "PR-GHP40-mass-loss-RH40",
+          "PR-GHP10-freezing-peak-DSC",
+          "PR-HPAM-tensile-strain-25C",
+          "PR-HPAM-compressive-stress-80pct"
+        ]
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "protocol_scope_note",
+        "description": "PR-PAM-weight-loss-7d-RH50 measured at 25 °C/50% RH (Section 3.4) but TP-water-retention-RH40 specifies 25 °C/40% RH; the 50% RH condition is a slight deviation from the registered protocol. PR-GHP40/PR-GHP20 mass-loss at 25 °C/40% RH matches the protocol.",
+        "records": [
+          "PR-PAM-weight-loss-7d-RH50"
+        ]
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "unit_ambiguity",
+        "description": "Energy dissipation unit reported as 'MJ m−3' in source text (superscript rendering); recorded as 'MJ m^-3'.",
+        "records": [
+          "PR-GHP20-energy-dissipation-tensile-cycle1",
+          "PR-GHP20-energy-dissipation-tensile-cycles2-50",
+          "PR-GHP20-energy-dissipation-compression-cycle1",
+          "PR-GHP20-energy-dissipation-compression-cycles2-50"
+        ]
+      }
+    },
+    {
+      "stage": "properties",
+      "issue": {
+        "type": "text_typo",
+        "description": "Source text states 'the tensile strain and strain of the GHP-20 hydrogels increase from ... to ...' — the first 'strain' is likely a typo for 'strength'; tensile strength values decrease (0.10337→0.07299 MPa) while strain increases. Values recorded under tensile_strain_at_break and tensile_strength accordingly.",
+        "records": [
+          "PR-GHP20-tensile-strain-25C",
+          "PR-GHP20-tensile-strength-25C",
+          "PR-HPAM-tensile-strain-25C",
+          "PR-HPAM-tensile-strength-25C"
+        ]
+      }
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "knowledge_base_approved": false,
+  "lossless_remediation": {
+    "quarantined_entities": [
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MC-GHP-20",
+          "name": "Glycerin/Polyacrylamide/Chitosan Quaternary Ammonium Salt Composite Hydrogel (GHP-20)",
+          "material_type": "crosslinked",
+          "components": [
+            {
+              "ref": "MC-H-PAM-network",
+              "role": "double_network_matrix"
+            },
+            {
+              "ref": "SM-GLY",
+              "role": "antifreezing_antidrying_solvent"
+            },
+            {
+              "ref": "SM-NACL",
+              "role": "ionic_conductivity_dopant"
+            },
+            {
+              "ref": "SM-WATER",
+              "role": "solvent"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MaterialComposition",
+        "record": {
+          "id": "MC-H-PAM-network",
+          "name": "HTCC/Polyacrylamide double-network hydrogel (H-PAM)",
+          "material_type": "crosslinked",
+          "components": [
+            {
+              "ref": "MC-PAM-network",
+              "role": "covalently_crosslinked_network"
+            },
+            {
+              "ref": "SM-HTCC",
+              "role": "cationic_polysaccharide_second_network"
+            },
+            {
+              "ref": "SM-NACL",
+              "role": "ionic_conductivity_dopant"
+            }
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-adhesion-paper",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-peel-180-CMT6103",
+          "property": "adhesion_strength_to_paper",
+          "value": 8.2,
+          "unit": "kPa",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-adhesion-PVC",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-peel-180-CMT6103",
+          "property": "adhesion_strength_to_PVC",
+          "value": 2.07,
+          "unit": "kPa",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-adhesion-copper",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-peel-180-CMT6103",
+          "property": "adhesion_strength_to_copper",
+          "value": 5.22,
+          "unit": "kPa",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-adhesion-aluminum",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-peel-180-CMT6103",
+          "property": "adhesion_strength_to_aluminum",
+          "value": 4.1,
+          "unit": "kPa",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-PAM-tensile-strain--40C",
+          "material": "MC-PAM-network",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strain_at_-40C",
+          "value": 425.5,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-HTCС-noncovalent-adhesion",
+          "name": "Noncovalent physical interactions (hydrogen bonding, electrostatic, cation interactions) plus glycerol cohesion/surface interaction govern adhesion",
+          "driver": "Noncovalent physical interactions between hydrogel groups and substrate surface (hydrogen bonding via amino/hydroxyl groups of HTCC with N, O, F on substrate; electrostatic interaction of protonated amino and quaternary ammonium groups), together with glycerol's higher viscosity and stronger interfacial interaction with the substrate and increased intermolecular interactions/cohesion",
+          "response_property": "adhesion_strength",
+          "direction": "↑",
+          "material_family": "HTCC-containing adhesive hydrogels",
+          "scope_features": "Mechanism proposed for adhesion of GHP hydrogels to various substrates (paper, PVC, copper, aluminum); adhesion strength stated to first increase and then decrease with Gly amount",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP20-adhesion-paper",
+            "PR-GHP20-adhesion-PVC",
+            "PR-GHP20-adhesion-copper",
+            "PR-GHP20-adhesion-aluminum"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-РAM-HTCC-double-network-toughness",
+          "name": "HTCC-PAM hydrogen bonding and double-network structure dissipate energy and enhance mechanical properties",
+          "driver": "Numerous hydrogen bonds forming between HTCC and PAM, and the double network formed by HTCC and PAM",
+          "response_property": "flexibility, stretchability, tensile_strength, compressive_stress, energy dissipation",
+          "direction": "↑",
+          "material_family": "HTCC/covalently cross-linked PAM double-network hydrogels",
+          "scope_features": "Stated for double-network hydrogels made with HTCC and PAM versus single-network PAM hydrogel",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-HPAM-tensile-strain-25C",
+            "PR-HPAM-tensile-strength-25C",
+            "PR-HPAM-compressive-stress-80pct"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-conductivity-ions",
+          "name": "Ionic conductivity arises from ionic dopants and mobile cations providing ion migration channels in the network",
+          "driver": "NaCl and cationic chitosan quaternary ammonium salt (HTCC) creating an ionic conductive network; good ion movement and ion migration channels maintained by free cation HTCC and sodium ions",
+          "response_property": "ionic_conductivity",
+          "direction": "↑",
+          "material_family": "ionic-conductive double-network hydrogels with NaCl and cationic polysaccharide",
+          "scope_features": "Stated for GHP double-network hydrogels; ionic conductivity retained at subzero temperature",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP20-conductivity-25C",
+            "PR-GHP20-conductivity--40C",
+            "PR-PAM-conductivity--40C"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-strain-resistance-conductive-channel",
+          "name": "Strain-induced shrinkage of conductive channel increases resistance",
+          "driver": "Gradual shrinking of the conductive channel with increasing strain",
+          "response_property": "relative resistance change ((R-R0)/R0); gauge factor",
+          "direction": "↑",
+          "material_family": "ionic-conductive hydrogel strain sensors",
+          "scope_features": "Stated for strain range from 0 to 300% in GHP-20 hydrogel circuit demonstration; relative resistance increases with strain",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP20-GF-0-200",
+            "PR-GHP20-GF-200-400",
+            "PR-GHP20-GF-400-600",
+            "PR-GHP20-GF-600-800",
+            "PR-GHP20-GF-800-1000"
+          ],
+          "evidence_refs": []
+        },
+        "reason_codes": [
+          "SCIENTIFIC_ENTITY_HAS_NO_TEXT_EVIDENCE"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-tensile-strain-25C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strain_at_break",
+          "value": 1735.38,
+          "unit": "%",
+          "uncertainty": "± 74.95",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000020"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-tensile-strength-25C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strength",
+          "value": 0.07299,
+          "unit": "MPa",
+          "uncertainty": "± 0.01326",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000021"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-HPAM-tensile-strain-25C",
+          "material": "MC-H-PAM-network",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strain_at_break",
+          "value": 1186.7,
+          "unit": "%",
+          "uncertainty": "± 29.63",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000022"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-HPAM-tensile-strength-25C",
+          "material": "MC-H-PAM-network",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strength",
+          "value": 0.10337,
+          "unit": "MPa",
+          "uncertainty": "± 0.01026",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000023"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-energy-dissipation-tensile-cycle1",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "energy_dissipation_first_tensile_cycle_at_1000pct_strain",
+          "value": 11.9,
+          "unit": "MJ m^-3",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000024"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-energy-dissipation-tensile-cycles2-50",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "energy_dissipation_stable_tensile_cycles_2_to_50_at_1000pct_strain",
+          "value": 7.5,
+          "unit": "MJ m^-3",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000025"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-HPAM-compressive-stress-80pct",
+          "material": "MC-H-PAM-network",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-compression-CMT6104",
+          "property": "compressive_stress_at_80pct_strain",
+          "value": 0.422,
+          "unit": "MPa",
+          "uncertainty": "± 0.026",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000026"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-compressive-stress-80pct",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-compression-CMT6104",
+          "property": "compressive_stress_at_80pct_strain",
+          "value": 0.124,
+          "unit": "MPa",
+          "uncertainty": "± 0.009",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000027"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-energy-dissipation-compression-cycle1",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-compression-CMT6104",
+          "property": "energy_dissipation_first_compression_cycle_at_80pct_strain",
+          "value": 1.61,
+          "unit": "MJ m^-3",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000028"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-energy-dissipation-compression-cycles2-50",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-compression-CMT6104",
+          "property": "energy_dissipation_stable_compression_cycles_2_to_50_at_80pct_strain",
+          "value": 0.95,
+          "unit": "MJ m^-3",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000029"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP40-mass-loss-RH40",
+          "material": "MC-GHP-40",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-water-retention-RH40",
+          "property": "mass_loss_at_25C_40pctRH",
+          "value": 25.24,
+          "unit": "%",
+          "uncertainty": "± 1.51",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000035"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-mass-loss-RH40",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-water-retention-RH40",
+          "property": "mass_loss_at_25C_40pctRH",
+          "value": 49.15,
+          "unit": "%",
+          "uncertainty": "± 0.81",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000036"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-tensile-strain-7d-storage",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "retained_tensile_strain_after_7d_storage",
+          "value": 953.44,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000037"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-HPAM-freezing-peak-DSC",
+          "material": "MC-H-PAM-network",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-DSC-TA-DSC25",
+          "property": "freezing_peak_temperature",
+          "value": -2.766,
+          "unit": "°C",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000040"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP10-freezing-peak-DSC",
+          "material": "MC-GHP-10",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-DSC-TA-DSC25",
+          "property": "freezing_peak_temperature",
+          "value": -10.542,
+          "unit": "°C",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000041"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-tensile-strain--40C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strain_at_-40C",
+          "value": 1279.1,
+          "unit": "%",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000042"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-tensile-strength--40C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-tensile-CMT6104",
+          "property": "tensile_strength_at_-40C",
+          "value": 0.1,
+          "unit": "MPa",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000043"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-conductivity--40C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "ionic_conductivity_at_-40C",
+          "value": 0.0136,
+          "unit": "mS cm^-1",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000045"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-conductivity-25C",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "ionic_conductivity_at_25C",
+          "value": 0.04,
+          "unit": "mS cm^-1",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000047"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-GF-0-200",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "gauge_factor_strain_0_to_200pct",
+          "value": 0.73,
+          "unit": "dimensionless",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000048"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-GF-200-400",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "gauge_factor_strain_200_to_400pct",
+          "value": 0.93,
+          "unit": "dimensionless",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000049"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-GF-400-600",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "gauge_factor_strain_400_to_600pct",
+          "value": 1.39,
+          "unit": "dimensionless",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000050"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-GF-600-800",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "gauge_factor_strain_600_to_800pct",
+          "value": 2.01,
+          "unit": "dimensionless",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000051"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "PropertyRecord",
+        "record": {
+          "id": "PR-GHP20-GF-800-1000",
+          "material": "MC-GHP-20",
+          "process": "PC-GHP-20-synthesis",
+          "protocol": "TP-electrical-CHI660E",
+          "property": "gauge_factor_strain_800_to_1000pct",
+          "value": 2.76,
+          "unit": "dimensionless",
+          "value_type": "numerical",
+          "evidence_refs": [
+            "EV-000052"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_REQUIRED_MATERIAL_LINK"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-gly-hydrogen-bond-toughness-strength-tradeoff",
+          "name": "Gly-water hydrogen bonding increases toughness but reduces mechanical strength",
+          "driver": "Hydrogen bonds that form between Gly and water molecules",
+          "response_property": "tensile_strain_at_break; tensile_strength; compressive_stress",
+          "direction": "non-monotonic",
+          "material_family": "glycerol-containing GHP organohydrogels",
+          "scope_features": "Proposed to explain increased elongation with Gly content and decreased strength; at 40% Gly content mechanical properties considerably decrease",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP20-tensile-strain-25C",
+            "PR-GHP20-tensile-strength-25C",
+            "PR-GHP20-compressive-stress-80pct"
+          ],
+          "evidence_refs": [
+            "EV-000057"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP-gly-low-vapor-pressure-antidrying",
+          "name": "Glycerol low saturated vapor pressure and hygroscopicity plus hydrogen bonding with water prevent evaporation",
+          "driver": "Presence of glycerol in the hydrogel network: low saturated vapor pressure, high boiling point, hygroscopicity, and strong hydrogen bonds with water molecules",
+          "response_property": "water retention / mass loss during storage",
+          "direction": "↓",
+          "material_family": "glycerol-containing organohydrogels",
+          "scope_features": "Mechanism stated for long-term moisture stability of Gly-containing GHP organohydrogels versus water-based hydrogels",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP20-mass-loss-RH40",
+            "PR-GHP40-mass-loss-RH40",
+            "PR-PAM-weight-loss-7d-RH50"
+          ],
+          "evidence_refs": [
+            "EV-000054"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE"
+        ]
+      },
+      {
+        "entity_type": "MechanismEvidence",
+        "record": {
+          "id": "ME-GHP20-gly-hydrogen-bond-antifreezing",
+          "name": "Glycerol-water hydrogen bonding suppresses ice crystal lattice formation and lowers freezing point",
+          "driver": "Formation of hydrogen bonds between glycerol (Gly) and water molecules",
+          "response_property": "freezing_peak_temperature; low-temperature flexibility/stretchability",
+          "direction": "↓",
+          "material_family": "glycerol/water binary-solvent organohydrogels",
+          "scope_features": "Organohydrogel containing a Gly-water binary solvent; mechanism stated for antifreezing behavior at subzero temperatures",
+          "mechanism_category": "empirical_mechanism",
+          "support_list": [
+            "PR-GHP10-freezing-peak-DSC",
+            "PR-GHP20-tensile-strain--40C",
+            "PR-GHP20-tensile-strength--40C",
+            "PR-GHP20-conductivity--40C"
+          ],
+          "evidence_refs": [
+            "EV-000053"
+          ]
+        },
+        "reason_codes": [
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE",
+          "BROKEN_ENTITY_REFERENCE"
+        ]
+      }
+    ],
+    "quarantined_evidence": [
+      {
+        "original_index": 0,
+        "record": {
+          "evidence_id": "EV-000001",
+          "target_ref": "MC-GHP-20",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "Gly was introduced into the H-PAM hydrogel to fabricate organohydrogels (named GHP). ... the GHP hydrogel with the 20% ratio of Gly (named GHP-20)",
+          "source_loc": "Section 1. Introduction, paragraph 5",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000001",
+          "target_ref": "MC-GHP-20",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "Gly was introduced into the H-PAM hydrogel to fabricate organohydrogels (named GHP). ... the GHP hydrogel with the 20% ratio of Gly (named GHP-20)",
+          "source_loc": "Section 1. Introduction, paragraph 5",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 1,
+        "record": {
+          "evidence_id": "EV-000002",
+          "target_ref": "MC-H-PAM-network",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "A three-dimensional (3D) double-network hydrogel (H-PAM) was created by adding HTCC to the covalently cross-linked polyacrylamide (PAM) network, and NaCl was used to increase ionic conductivity.",
+          "source_loc": "Section 1. Introduction, paragraph 5",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000002",
+          "target_ref": "MC-H-PAM-network",
+          "target_field_path": "MaterialComposition",
+          "source_excerpt": "A three-dimensional (3D) double-network hydrogel (H-PAM) was created by adding HTCC to the covalently cross-linked polyacrylamide (PAM) network, and NaCl was used to increase ionic conductivity.",
+          "source_loc": "Section 1. Introduction, paragraph 5",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 29,
+        "record": {
+          "evidence_id": "EV-000030",
+          "target_ref": "PR-GHP20-adhesion-paper",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "8.20",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000030",
+          "target_ref": "PR-GHP20-adhesion-paper",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "8.20",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 30,
+        "record": {
+          "evidence_id": "EV-000031",
+          "target_ref": "PR-GHP20-adhesion-PVC",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.07",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000031",
+          "target_ref": "PR-GHP20-adhesion-PVC",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.07",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 31,
+        "record": {
+          "evidence_id": "EV-000032",
+          "target_ref": "PR-GHP20-adhesion-copper",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "5.22",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000032",
+          "target_ref": "PR-GHP20-adhesion-copper",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "5.22",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 32,
+        "record": {
+          "evidence_id": "EV-000033",
+          "target_ref": "PR-GHP20-adhesion-aluminum",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "4.10",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000033",
+          "target_ref": "PR-GHP20-adhesion-aluminum",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "4.10",
+          "source_unit_literal": "kPa",
+          "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 43,
+        "record": {
+          "evidence_id": "EV-000044",
+          "target_ref": "PR-PAM-tensile-strain--40C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "425.50%",
+          "source_unit_literal": "%",
+          "source_excerpt": "whereas PAM hydrogels have a tensile strain of only 425.50% due to the formation of ice crystal lattices",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000044",
+          "target_ref": "PR-PAM-tensile-strain--40C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "425.50%",
+          "source_unit_literal": "%",
+          "source_excerpt": "whereas PAM hydrogels have a tensile strain of only 425.50% due to the formation of ice crystal lattices",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 54,
+        "record": {
+          "evidence_id": "EV-000055",
+          "target_ref": "ME-GHP-HTCС-noncovalent-adhesion",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This exceptional adhesion of hydrogels to various substrates can be due to two factors. On the one hand, noncovalent physical interactions with the substrate surface, such as hydrogen bonding, electrostatic interactions, and cation-interactions. The amino groups and hydroxyl groups on the HTCC molecular side chain can form hydrogen bonds with N, O, and F on the surface of the substance, while the protonated amino group and quaternary ammonium group on the HTCC molecular chain can also interact electrostatically with the surface of the substance. Second, because glycerin is more viscous than water and has a stronger interfacial interaction with the substrate than water, the addition of glycerol improves the bond strength. Glycerol increases the intermolecular interactions in the polymer network, increasing the cohesion of GHP hydrogels.",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000055",
+          "target_ref": "ME-GHP-HTCС-noncovalent-adhesion",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This exceptional adhesion of hydrogels to various substrates can be due to two factors. On the one hand, noncovalent physical interactions with the substrate surface, such as hydrogen bonding, electrostatic interactions, and cation-interactions. The amino groups and hydroxyl groups on the HTCC molecular side chain can form hydrogen bonds with N, O, and F on the surface of the substance, while the protonated amino group and quaternary ammonium group on the HTCC molecular chain can also interact electrostatically with the surface of the substance. Second, because glycerin is more viscous than water and has a stronger interfacial interaction with the substrate than water, the addition of glycerol improves the bond strength. Glycerol increases the intermolecular interactions in the polymer network, increasing the cohesion of GHP hydrogels.",
+          "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 55,
+        "record": {
+          "evidence_id": "EV-000056",
+          "target_ref": "ME-GHP-РAM-HTCC-double-network-toughness",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The hydrogel can release energy throughout stretching deformation due to the many hydrogen linkages between HTCC and PAM, resulting in excellent elasticity, low stiffness, and exceptional stretchability. ... With an increase in the HTCC content in the pure PAM matrix, the compressive stress of the hydrogel sharply increases, demonstrating that the double network formed by HTCC and PAM significantly increases the mechanical characteristics of the hydrogel.",
+          "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1; Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000056",
+          "target_ref": "ME-GHP-РAM-HTCC-double-network-toughness",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The hydrogel can release energy throughout stretching deformation due to the many hydrogen linkages between HTCC and PAM, resulting in excellent elasticity, low stiffness, and exceptional stretchability. ... With an increase in the HTCC content in the pure PAM matrix, the compressive stress of the hydrogel sharply increases, demonstrating that the double network formed by HTCC and PAM significantly increases the mechanical characteristics of the hydrogel.",
+          "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1; Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 57,
+        "record": {
+          "evidence_id": "EV-000058",
+          "target_ref": "ME-GHP-conductivity-ions",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "the ionic conductivity of the hydrogel is improved by the addition of NaCl and the cationic chitosan quaternary ammonium salt, which together create an excellent conductive network structure in the hydrogel matrix. ... Due to good ion movement and ion migration channels in the hydrogel network being maintained by the free cation HTCC, metal sodium ions in the hydrogel network; the ionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·cm −1",
+          "source_loc": "Section 4. Conclusions; Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000058",
+          "target_ref": "ME-GHP-conductivity-ions",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "the ionic conductivity of the hydrogel is improved by the addition of NaCl and the cationic chitosan quaternary ammonium salt, which together create an excellent conductive network structure in the hydrogel matrix. ... Due to good ion movement and ion migration channels in the hydrogel network being maintained by the free cation HTCC, metal sodium ions in the hydrogel network; the ionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·cm −1",
+          "source_loc": "Section 4. Conclusions; Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "original_index": 58,
+        "record": {
+          "evidence_id": "EV-000059",
+          "target_ref": "ME-GHP-strain-resistance-conductive-channel",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "as the strain increases from 0 to 300%, the circuit-connected light-emitting diode slowly loses brightness, this is caused by the gradual shrinking of the conductive channel, that results in an increase in the resistance of the hydrogel.",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "working_record": {
+          "evidence_id": "EV-000059",
+          "target_ref": "ME-GHP-strain-resistance-conductive-channel",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "as the strain increases from 0 to 300%, the circuit-connected light-emitting diode slowly loses brightness, this is caused by the gradual shrinking of the conductive channel, that results in an increase in the resistance of the hydrogel.",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "TEXT_EXCERPT_NOT_IN_INPUT"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000020",
+          "target_ref": "PR-GHP20-tensile-strain-25C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "1735.38 ± 74.95%",
+          "source_unit_literal": "%",
+          "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000021",
+          "target_ref": "PR-GHP20-tensile-strength-25C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.07299 ± 0.01326 MPa",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000022",
+          "target_ref": "PR-HPAM-tensile-strain-25C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "1186.70 ± 29.63%",
+          "source_unit_literal": "%",
+          "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000023",
+          "target_ref": "PR-HPAM-tensile-strength-25C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.10337 ± 0.01026 MPa",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000024",
+          "target_ref": "PR-GHP20-energy-dissipation-tensile-cycle1",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "11.9 MJ m−3",
+          "source_unit_literal": "MJ m−3",
+          "source_excerpt": "At\n1000% strain, in the first stretching cycle, the hydrogel\ndissipates at a much higher energy of 11.9 MJ m <sup>−3</sup> .",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 4",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000025",
+          "target_ref": "PR-GHP20-energy-dissipation-tensile-cycles2-50",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "7.50 MJ m−3",
+          "source_unit_literal": "MJ m−3",
+          "source_excerpt": "Then, from\nthe second to 50th cycles, the energy dissipated from the\nhydrogel is stable at 7.50 MJ m <sup>−3",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 4",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000026",
+          "target_ref": "PR-HPAM-compressive-stress-80pct",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.422 ± 0.026",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "the stress of the GHP-20 hydrogel decreases from 0.422 ± 0.026 to 0.124 ± 0.009 MPa, relative to H-PAM",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000027",
+          "target_ref": "PR-GHP20-compressive-stress-80pct",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.124 ± 0.009 MPa",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "the stress of the GHP-20 hydrogel decreases from 0.422 ± 0.026 to 0.124 ± 0.009 MPa, relative to H-PAM",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000028",
+          "target_ref": "PR-GHP20-energy-dissipation-compression-cycle1",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "1.61 MJ m−3",
+          "source_unit_literal": "MJ m−3",
+          "source_excerpt": "in the first\ncompression cycle, the energy dissipation from the hydrogel is\n1.61 MJ m <sup>−3</sup> .",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000029",
+          "target_ref": "PR-GHP20-energy-dissipation-compression-cycles2-50",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "∼0.95 MJ m−3",
+          "source_unit_literal": "MJ m−3",
+          "source_excerpt": "Then, from the second to 50th cycles, the energy\ndissipation from the hydrogel is stable at ∼0.95 MJ m <sup>−3",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000035",
+          "target_ref": "PR-GHP40-mass-loss-RH40",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "25.24 ± 1.51%",
+          "source_unit_literal": "%",
+          "source_excerpt": "at 25 °C and 40% RH, the loss of GHP-40 hydrogel mass was 25.24 ± 1.51%, and the loss of GHP-20 hydrogel mass was 49.15 ± 0.81%",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000036",
+          "target_ref": "PR-GHP20-mass-loss-RH40",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "49.15 ± 0.81%",
+          "source_unit_literal": "%",
+          "source_excerpt": "at 25 °C and 40% RH, the loss of GHP-40 hydrogel mass was 25.24 ± 1.51%, and the loss of GHP-20 hydrogel mass was 49.15 ± 0.81%",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000037",
+          "target_ref": "PR-GHP20-tensile-strain-7d-storage",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "953.44%",
+          "source_unit_literal": "%",
+          "source_excerpt": "the tensile strain of 953.44% is still retained after 7 days of GHP-20, while the tensile properties of the PAM are greatly reduced due to water loss, and the tensile strain becomes 42.60%.",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000040",
+          "target_ref": "PR-HPAM-freezing-peak-DSC",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "−2.766 °C",
+          "source_unit_literal": "°C",
+          "source_excerpt": "the peak of the H-PAM hydrogel shifts in a negative direction and appears at −2.766 °C",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000041",
+          "target_ref": "PR-GHP10-freezing-peak-DSC",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "−10.542 °C",
+          "source_unit_literal": "°C",
+          "source_excerpt": "In the DSC spectrum of the GHP-10 hydrogels, the peak is observed at −10.542 °C.",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000042",
+          "target_ref": "PR-GHP20-tensile-strain--40C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "1279.10%",
+          "source_unit_literal": "%",
+          "source_excerpt": "At −40 °C, GHP-20 hydrogel has a tensile strain of 1279.10% and a tensile strength of 0.1 MPa, whereas PAM hydrogels have a tensile strain of only 425.50%",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000043",
+          "target_ref": "PR-GHP20-tensile-strength--40C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.1 MPa",
+          "source_unit_literal": "MPa",
+          "source_excerpt": "At −40 °C, GHP-20 hydrogel has a tensile strain of 1279.10% and a tensile strength of 0.1 MPa, whereas PAM hydrogels have a tensile strain of only 425.50%",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000045",
+          "target_ref": "PR-GHP20-conductivity--40C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.0136 mS·cm−1",
+          "source_unit_literal": "mS·cm−1",
+          "source_excerpt": "at −40 °C, the conductivity of the GHP-20 still remains 0.0136\nmS·cm <sup>−1.",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000047",
+          "target_ref": "PR-GHP20-conductivity-25C",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.04 mS·cm−1",
+          "source_unit_literal": "mS·cm−1",
+          "source_excerpt": "the\nionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·\ncm <sup>−1",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 1",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000048",
+          "target_ref": "PR-GHP20-GF-0-200",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.73",
+          "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000049",
+          "target_ref": "PR-GHP20-GF-200-400",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "0.93",
+          "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000050",
+          "target_ref": "PR-GHP20-GF-400-600",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "1.39",
+          "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000051",
+          "target_ref": "PR-GHP20-GF-600-800",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.01",
+          "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000052",
+          "target_ref": "PR-GHP20-GF-800-1000",
+          "target_field_path": "PropertyRecord",
+          "source_value_literal": "2.76",
+          "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+          "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000053",
+          "target_ref": "ME-GHP20-gly-hydrogen-bond-antifreezing",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "This is due to the formation of hydrogen bonds between glycerol and water molecules, which interrupts the formation of ice crystal lattices while retaining the mechanical properties of the hydrogel.",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000054",
+          "target_ref": "ME-GHP-gly-low-vapor-pressure-antidrying",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "The presence of glycerol in the hydrogel network results to the long-term stability of GHP-20 hydrogels because it has a low saturated vapor pressure, a high boiling point, is hygroscopic, and forms strong hydrogen bonds with water molecules, preventing water molecules from evaporating from GHP-20 hydrogels.",
+          "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      },
+      {
+        "record": {
+          "evidence_id": "EV-000057",
+          "target_ref": "ME-GHP-gly-hydrogen-bond-toughness-strength-tradeoff",
+          "target_field_path": "MechanismEvidence",
+          "source_excerpt": "probably due to the hydrogen bonds that form between Gly and water molecules, which increases the toughness of the hydrogel but reduces its mechanical strength to some extent. When the content of Gly is 40%, the hydrogel exhibits considerably decreased mechanical properties. Interestingly, adding a small amount of Gly considerably increases the toughness of hydrogels, but this does not affect the strength of the hydrogel.",
+          "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+          "source_kind": "body_text",
+          "source_file": "B011_P0307_full.md"
+        },
+        "reason_codes": [
+          "ORPHAN_TARGET_AFTER_QUARANTINE"
+        ]
+      }
+    ],
+    "reference_changes": [
+      {
+        "target_ref": "MC-GHP-20",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000001"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "MC-H-PAM-network",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000002"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-GHP20-adhesion-paper",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000030"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-GHP20-adhesion-PVC",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000031"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-GHP20-adhesion-copper",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000032"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-GHP20-adhesion-aluminum",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000033"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PR-PAM-tensile-strain--40C",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000044"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME-GHP-HTCС-noncovalent-adhesion",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000055"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME-GHP-РAM-HTCC-double-network-toughness",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000056"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME-GHP-conductivity-ions",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000058"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "ME-GHP-strain-resistance-conductive-channel",
+        "field": "evidence_refs",
+        "before": [
+          "EV-000059"
+        ],
+        "after": [],
+        "reason": "retain only verified reciprocal target evidence"
+      },
+      {
+        "target_ref": "PC-GHP-20-synthesis",
+        "field": "products",
+        "before": [
+          {
+            "ref": "MC-GHP-20"
+          }
+        ],
+        "after": [],
+        "reason": "unavailable process material links"
+      },
+      {
+        "target_ref": "ME-GHP20-gly-hydrogen-bond-antifreezing",
+        "field": "support_list",
+        "before": [
+          "PR-GHP10-freezing-peak-DSC",
+          "PR-GHP20-tensile-strain--40C",
+          "PR-GHP20-tensile-strength--40C",
+          "PR-PAM-tensile-strain--40C",
+          "PR-GHP20-conductivity--40C"
+        ],
+        "after": [
+          "PR-GHP10-freezing-peak-DSC",
+          "PR-GHP20-tensile-strain--40C",
+          "PR-GHP20-tensile-strength--40C",
+          "PR-GHP20-conductivity--40C"
+        ],
+        "reason": "unavailable property links"
+      }
+    ],
+    "excerpt_remaps": [
+      {
+        "evidence_index": 4,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000005",
+        "before": "Chitosan quaternary ammonium salt ( N -(2hydroxyl) propyl-3-trimethylammonium chitosan chloride (HTCC))",
+        "after": "Chitosan quaternary ammonium salt ( _N_ -(2hydroxyl) propyl-3-trimethylammonium chitosan chloride\n(HTCC))",
+        "source_file": "B011_P0307_full.md",
+        "start": 5701,
+        "end": 5806,
+        "line_start": 121,
+        "line_end": 122,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 12,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000013",
+        "before": "The preparation of the rectangular hydrogel samples after preparation was 50 mm long, 10 mm wide, and 2 mm thick. At ambient temperature, the hydrogel's tensile strength was measured at a rate of 100 mm/min using clamps 20 mm apart.",
+        "after": "The preparation of the rectangular hydrogel samples after preparation\nwas 50 mm long, 10 mm wide, and 2 mm thick. At ambient\ntemperature, the hydrogel’s tensile strength was measured at a rate of\n100 mm/min using clamps 20 mm apart.",
+        "source_file": "B011_P0307_full.md",
+        "start": 9497,
+        "end": 9729,
+        "line_start": 192,
+        "line_end": 195,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 16,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000017",
+        "before": "Using universal testing equipment (CMT6103, MTS) and in 180° peeling mode, the adhesive strength of hydrogels on different material surfaces was measured. Unless otherwise stated, the prepared samples were tested using a standard 180° peel test with a constant peel speed of 10 mm min −1 .",
+        "after": "Using universal testing equipment\n(CMT6103, MTS) and in 180° peeling mode, the adhesive strength\nof hydrogels on different material surfaces was measured. Unless\notherwise stated, the prepared samples were tested using a standard\n180° peel test with a constant peel speed of 10 mm min <sup>−1</sup> .",
+        "source_file": "B011_P0307_full.md",
+        "start": 10564,
+        "end": 10864,
+        "line_start": 211,
+        "line_end": 215,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 17,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000018",
+        "before": "The water retention capacity of the hydrogel was evaluated by measuring the RH of 40% at 25 °C. The change in weight of the sample during the dehydration test was recorded at predetermined intervals and calculated using the weight loss over time ( W RT) equation as follows",
+        "after": "The water retention\ncapacity of the hydrogel was evaluated by measuring the RH of 40% at\n25 °C. The change in weight of the sample during the dehydration\ntest was recorded at predetermined intervals and calculated using the\nweight loss over time ( _W_ RT) equation as follows",
+        "source_file": "B011_P0307_full.md",
+        "start": 11072,
+        "end": 11347,
+        "line_start": 223,
+        "line_end": 227,
+        "method": "markdown_emphasis_pipes_br_tags_typography",
+        "unique": true
+      },
+      {
+        "evidence_index": 23,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000024",
+        "before": "At 1000% strain, in the first stretching cycle, the hydrogel dissipates at a much higher energy of 11.9 MJ m −3 .",
+        "after": "At\n1000% strain, in the first stretching cycle, the hydrogel\ndissipates at a much higher energy of 11.9 MJ m <sup>−3</sup> .",
+        "source_file": "B011_P0307_full.md",
+        "start": 18574,
+        "end": 18698,
+        "line_start": 366,
+        "line_end": 368,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 24,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000025",
+        "before": "Then, from the second to 50th cycles, the energy dissipated from the hydrogel is stable at 7.50 MJ m −3",
+        "after": "Then, from\nthe second to 50th cycles, the energy dissipated from the\nhydrogel is stable at 7.50 MJ m <sup>−3",
+        "source_file": "B011_P0307_full.md",
+        "start": 18699,
+        "end": 18807,
+        "line_start": 368,
+        "line_end": 370,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 27,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000028",
+        "before": "in the first compression cycle, the energy dissipation from the hydrogel is 1.61 MJ m −3 .",
+        "after": "in the first\ncompression cycle, the energy dissipation from the hydrogel is\n1.61 MJ m <sup>−3</sup> .",
+        "source_file": "B011_P0307_full.md",
+        "start": 21306,
+        "end": 21407,
+        "line_start": 417,
+        "line_end": 419,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 28,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000029",
+        "before": "Then, from the second to 50th cycles, the energy dissipation from the hydrogel is stable at ∼0.95 MJ m −3",
+        "after": "Then, from the second to 50th cycles, the energy\ndissipation from the hydrogel is stable at ∼0.95 MJ m <sup>−3",
+        "source_file": "B011_P0307_full.md",
+        "start": 21408,
+        "end": 21518,
+        "line_start": 419,
+        "line_end": 420,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 44,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000045",
+        "before": "at −40 °C, the conductivity of the GHP-20 still remains 0.0136 mS·cm −1.",
+        "after": "at −40 °C, the conductivity of the GHP-20 still remains 0.0136\nmS·cm <sup>−1.",
+        "source_file": "B011_P0307_full.md",
+        "start": 31300,
+        "end": 31377,
+        "line_start": 595,
+        "line_end": 596,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 45,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000046",
+        "before": "While PAM only maintains 0.0017 mS·cm −1, and the conductivity has dropped significantly.",
+        "after": "While PAM only maintains 0.0017 mS·cm <sup>−1</sup>, and\n\n\n\nthe conductivity has dropped significantly.",
+        "source_file": "B011_P0307_full.md",
+        "start": 31386,
+        "end": 31489,
+        "line_start": 596,
+        "line_end": 600,
+        "method": "typography_inline_tags_dehyphenation",
+        "unique": true
+      },
+      {
+        "evidence_index": 46,
+        "reason": "Unique contiguous source substring after deterministic typography or Markdown normalization",
+        "evidence_id": "EV-000047",
+        "before": "the ionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·cm −1",
+        "after": "the\nionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·\ncm <sup>−1",
+        "source_file": "B011_P0307_full.md",
+        "start": 33171,
+        "end": 33246,
+        "line_start": 626,
+        "line_end": 628,
+        "method": "typography_inline_tags_dehyphenation_compact_whitespace",
+        "unique": true
+      }
+    ],
+    "uncertainty_cleanups": [],
+    "ambiguous_uncertainty_units": [],
+    "original_validation": {
+      "structural_issues": [
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR-GHP40-mass-loss-RH40].material",
+          "detail": "MC-GHP-40"
+        },
+        {
+          "severity": "error",
+          "code": "BROKEN_ENTITY_REFERENCE",
+          "location": "PropertyRecord[PR-GHP10-freezing-peak-DSC].material",
+          "detail": "MC-GHP-10"
+        }
+      ],
+      "text_issues": [
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[0]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[1]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[4]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[12]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[16]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[17]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[23]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[24]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[27]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[28]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[29]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[30]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[31]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[32]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[43]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[44]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[45]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[46]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[54]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[55]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[57]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        },
+        {
+          "severity": "error",
+          "code": "TEXT_EXCERPT_NOT_IN_INPUT",
+          "location": "evidence[58]",
+          "detail": "Quoted excerpt does not occur in the supplied text. Verify the exact body/table/caption text; do not use imagery."
+        }
+      ]
+    },
+    "original_entities_document": {
+      "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+      "entities": {
+        "MaterialComposition": [
+          {
+            "id": "MC-GHP-20",
+            "name": "Glycerin/Polyacrylamide/Chitosan Quaternary Ammonium Salt Composite Hydrogel (GHP-20)",
+            "material_type": "crosslinked",
+            "components": [
+              {
+                "ref": "MC-H-PAM-network",
+                "role": "double_network_matrix"
+              },
+              {
+                "ref": "SM-GLY",
+                "role": "antifreezing_antidrying_solvent"
+              },
+              {
+                "ref": "SM-NACL",
+                "role": "ionic_conductivity_dopant"
+              },
+              {
+                "ref": "SM-WATER",
+                "role": "solvent"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000001"
+            ]
+          },
+          {
+            "id": "MC-H-PAM-network",
+            "name": "HTCC/Polyacrylamide double-network hydrogel (H-PAM)",
+            "material_type": "crosslinked",
+            "components": [
+              {
+                "ref": "MC-PAM-network",
+                "role": "covalently_crosslinked_network"
+              },
+              {
+                "ref": "SM-HTCC",
+                "role": "cationic_polysaccharide_second_network"
+              },
+              {
+                "ref": "SM-NACL",
+                "role": "ionic_conductivity_dopant"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000002"
+            ]
+          },
+          {
+            "id": "MC-PAM-network",
+            "name": "Covalently cross-linked polyacrylamide (PAM) network",
+            "material_type": "crosslinked",
+            "components": [
+              {
+                "ref": "SM-AM",
+                "role": "monomer"
+              },
+              {
+                "ref": "SM-MBAA",
+                "role": "crosslinker"
+              },
+              {
+                "ref": "SM-APS",
+                "role": "initiator"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000003"
+            ]
+          },
+          {
+            "id": "SM-AM",
+            "name": "Acrylamide (AM)",
+            "material_type": "monomer",
+            "evidence_refs": [
+              "EV-000004"
+            ]
+          },
+          {
+            "id": "SM-HTCC",
+            "name": "Chitosan quaternary ammonium salt (HTCC); N-(2-hydroxyl) propyl-3-trimethylammonium chitosan chloride",
+            "material_type": "polymer_salt",
+            "evidence_refs": [
+              "EV-000005"
+            ]
+          },
+          {
+            "id": "SM-GLY",
+            "name": "Glycerol (Gly)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000006"
+            ]
+          },
+          {
+            "id": "SM-NACL",
+            "name": "Sodium chloride (NaCl)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000007"
+            ]
+          },
+          {
+            "id": "SM-MBAA",
+            "name": "N,N-methylenebis(acrylamide) (MBAA)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000008"
+            ]
+          },
+          {
+            "id": "SM-APS",
+            "name": "Ammonium persulfate (APS)",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000009"
+            ]
+          },
+          {
+            "id": "SM-WATER",
+            "name": "Water",
+            "material_type": "small_molecule",
+            "evidence_refs": [
+              "EV-000010"
+            ]
+          }
+        ],
+        "ProcessCondition": [
+          {
+            "id": "PC-GHP-20-synthesis",
+            "name": "One-pot polymerization synthesis of GHP-20 hydrogel",
+            "stage": "synthesis",
+            "operations": [
+              {
+                "step": 1,
+                "operation": "dissolve",
+                "inputs": [
+                  "SM-AM",
+                  "SM-HTCC",
+                  "SM-NACL",
+                  "SM-WATER"
+                ],
+                "conditions": "12 h, vigorous stirring, ambient temperature (25 °C, 45-65% RH)",
+                "output": "HTCC solution"
+              },
+              {
+                "step": 2,
+                "operation": "add",
+                "inputs": [
+                  "HTCC solution",
+                  "SM-GLY"
+                ],
+                "conditions": "vigorous agitation",
+                "output": "precursor solution"
+              },
+              {
+                "step": 3,
+                "operation": "add",
+                "inputs": [
+                  "precursor solution",
+                  "SM-MBAA",
+                  "SM-APS"
+                ],
+                "conditions": "stirred for 1 min",
+                "output": "mixed solution"
+              },
+              {
+                "step": 4,
+                "operation": "polymerize",
+                "inputs": [
+                  "mixed solution"
+                ],
+                "conditions": "poured into custom molds, 60 °C for 2 h",
+                "output": "molded hydrogel"
+              },
+              {
+                "step": 5,
+                "operation": "stand",
+                "inputs": [
+                  "molded hydrogel"
+                ],
+                "conditions": "room temperature for 24 h",
+                "output": "GHP-20 hydrogel"
+              }
+            ],
+            "inputs": [
+              {
+                "ref": "SM-AM",
+                "amount": 2.5,
+                "unit": "g"
+              },
+              {
+                "ref": "SM-HTCC",
+                "amount": 0.3,
+                "unit": "g"
+              },
+              {
+                "ref": "SM-NACL",
+                "amount": 0.04,
+                "unit": "g"
+              },
+              {
+                "ref": "SM-GLY"
+              },
+              {
+                "ref": "SM-MBAA",
+                "amount": 0.0015,
+                "unit": "g"
+              },
+              {
+                "ref": "SM-APS",
+                "amount": 0.02,
+                "unit": "g"
+              }
+            ],
+            "products": [
+              {
+                "ref": "MC-GHP-20"
+              }
+            ],
+            "evidence_refs": [
+              "EV-000011"
+            ]
+          }
+        ],
+        "TestProtocol": [
+          {
+            "id": "TP-FTIR-Nicolet-iN10",
+            "name": "FTIR spectroscopy (Nicolet iN10)",
+            "technique": "Fourier transform infrared (FTIR) spectroscopy",
+            "instrument": "Nicolet iN10 spectrometer (Thermo Fisher, USA)",
+            "evidence_refs": [
+              "EV-000012"
+            ]
+          },
+          {
+            "id": "TP-tensile-CMT6104",
+            "name": "Tensile test (CMT6104, MTS)",
+            "technique": "tensile test",
+            "instrument": "universal testing device (CMT6104, MTS)",
+            "specimen": "rectangular hydrogel samples 50 mm long, 10 mm wide, and 2 mm thick",
+            "parameters": "gauge length 20 mm; tensile rate 100 mm/min; ambient temperature",
+            "evidence_refs": [
+              "EV-000013"
+            ]
+          },
+          {
+            "id": "TP-compression-CMT6104",
+            "name": "Compression test (CMT6104, MTS)",
+            "technique": "compressive test",
+            "instrument": "universal testing device (CMT6104, MTS)",
+            "specimen": "cylindrical hydrogels 15 mm in diameter and 7 mm in height",
+            "parameters": "compression set 80%; compression speed 10 mm/min; room temperature",
+            "evidence_refs": [
+              "EV-000014"
+            ]
+          },
+          {
+            "id": "TP-rheology-flat-plate",
+            "name": "Rheological measurement (flat plate, 40 mm)",
+            "technique": "dynamic frequency sweep rheology",
+            "instrument": "rheometer (Thermo Fisher, USA) with flat plate",
+            "parameters": "plate diameter 40 mm; gap 1 mm; strain amplitude 5%; angular velocity 0.1-40 Hz",
+            "evidence_refs": [
+              "EV-000015"
+            ]
+          },
+          {
+            "id": "TP-DSC-TA-DSC25",
+            "name": "DSC freezing-resistance measurement (TA DSC25)",
+            "technique": "differential scanning calorimetry (DSC)",
+            "instrument": "TA DSC25 (USA)",
+            "parameters": "nitrogen flow 50 mL/min; cooling rate 1 °C/min; temperature range -40 to 20 °C",
+            "evidence_refs": [
+              "EV-000016"
+            ]
+          },
+          {
+            "id": "TP-peel-180-CMT6103",
+            "name": "180° peel adhesion test (CMT6103, MTS)",
+            "technique": "180° peel test",
+            "instrument": "universal testing equipment (CMT6103, MTS)",
+            "parameters": "peel speed 10 mm/min; tests carried out immediately without waiting",
+            "substrates": "copper, aluminum, poly(vinyl chloride) (PVC), and paper",
+            "evidence_refs": [
+              "EV-000017"
+            ]
+          },
+          {
+            "id": "TP-water-retention-RH40",
+            "name": "Water retention (weight loss) test at 25 °C, 40% RH",
+            "technique": "gravimetric water-retention measurement",
+            "parameters": "25 °C, 40% RH; weight recorded at predetermined intervals; W_Rt = (W_t - W_0)/W_0 × 100%",
+            "evidence_refs": [
+              "EV-000018"
+            ]
+          },
+          {
+            "id": "TP-electrical-CHI660E",
+            "name": "Electrical characterization (CHI660E electrochemical workstation)",
+            "technique": "electrical resistance measurement",
+            "instrument": "electrochemical workstation (CHI660E, China)",
+            "specimen": "GHP hydrogel with two copper electrodes attached at the ends",
+            "parameters": "relative resistance ΔR/R0 = (R - R0)/R0",
+            "evidence_refs": [
+              "EV-000019"
+            ]
+          }
+        ],
+        "PropertyRecord": [
+          {
+            "id": "PR-GHP20-tensile-strain-25C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strain_at_break",
+            "value": 1735.38,
+            "unit": "%",
+            "uncertainty": "± 74.95",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000020"
+            ]
+          },
+          {
+            "id": "PR-GHP20-tensile-strength-25C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strength",
+            "value": 0.07299,
+            "unit": "MPa",
+            "uncertainty": "± 0.01326",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000021"
+            ]
+          },
+          {
+            "id": "PR-HPAM-tensile-strain-25C",
+            "material": "MC-H-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strain_at_break",
+            "value": 1186.7,
+            "unit": "%",
+            "uncertainty": "± 29.63",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000022"
+            ]
+          },
+          {
+            "id": "PR-HPAM-tensile-strength-25C",
+            "material": "MC-H-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strength",
+            "value": 0.10337,
+            "unit": "MPa",
+            "uncertainty": "± 0.01026",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000023"
+            ]
+          },
+          {
+            "id": "PR-GHP20-energy-dissipation-tensile-cycle1",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "energy_dissipation_first_tensile_cycle_at_1000pct_strain",
+            "value": 11.9,
+            "unit": "MJ m^-3",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000024"
+            ]
+          },
+          {
+            "id": "PR-GHP20-energy-dissipation-tensile-cycles2-50",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "energy_dissipation_stable_tensile_cycles_2_to_50_at_1000pct_strain",
+            "value": 7.5,
+            "unit": "MJ m^-3",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000025"
+            ]
+          },
+          {
+            "id": "PR-HPAM-compressive-stress-80pct",
+            "material": "MC-H-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-compression-CMT6104",
+            "property": "compressive_stress_at_80pct_strain",
+            "value": 0.422,
+            "unit": "MPa",
+            "uncertainty": "± 0.026",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000026"
+            ]
+          },
+          {
+            "id": "PR-GHP20-compressive-stress-80pct",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-compression-CMT6104",
+            "property": "compressive_stress_at_80pct_strain",
+            "value": 0.124,
+            "unit": "MPa",
+            "uncertainty": "± 0.009",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000027"
+            ]
+          },
+          {
+            "id": "PR-GHP20-energy-dissipation-compression-cycle1",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-compression-CMT6104",
+            "property": "energy_dissipation_first_compression_cycle_at_80pct_strain",
+            "value": 1.61,
+            "unit": "MJ m^-3",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000028"
+            ]
+          },
+          {
+            "id": "PR-GHP20-energy-dissipation-compression-cycles2-50",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-compression-CMT6104",
+            "property": "energy_dissipation_stable_compression_cycles_2_to_50_at_80pct_strain",
+            "value": 0.95,
+            "unit": "MJ m^-3",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000029"
+            ]
+          },
+          {
+            "id": "PR-GHP20-adhesion-paper",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-peel-180-CMT6103",
+            "property": "adhesion_strength_to_paper",
+            "value": 8.2,
+            "unit": "kPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000030"
+            ]
+          },
+          {
+            "id": "PR-GHP20-adhesion-PVC",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-peel-180-CMT6103",
+            "property": "adhesion_strength_to_PVC",
+            "value": 2.07,
+            "unit": "kPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000031"
+            ]
+          },
+          {
+            "id": "PR-GHP20-adhesion-copper",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-peel-180-CMT6103",
+            "property": "adhesion_strength_to_copper",
+            "value": 5.22,
+            "unit": "kPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000032"
+            ]
+          },
+          {
+            "id": "PR-GHP20-adhesion-aluminum",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-peel-180-CMT6103",
+            "property": "adhesion_strength_to_aluminum",
+            "value": 4.1,
+            "unit": "kPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000033"
+            ]
+          },
+          {
+            "id": "PR-PAM-weight-loss-7d-RH50",
+            "material": "MC-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-water-retention-RH40",
+            "property": "weight_loss_after_7d_at_25C_50pctRH",
+            "value": 75,
+            "unit": "%",
+            "uncertainty": "± 0.13",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000034"
+            ]
+          },
+          {
+            "id": "PR-GHP40-mass-loss-RH40",
+            "material": "MC-GHP-40",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-water-retention-RH40",
+            "property": "mass_loss_at_25C_40pctRH",
+            "value": 25.24,
+            "unit": "%",
+            "uncertainty": "± 1.51",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000035"
+            ]
+          },
+          {
+            "id": "PR-GHP20-mass-loss-RH40",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-water-retention-RH40",
+            "property": "mass_loss_at_25C_40pctRH",
+            "value": 49.15,
+            "unit": "%",
+            "uncertainty": "± 0.81",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000036"
+            ]
+          },
+          {
+            "id": "PR-GHP20-tensile-strain-7d-storage",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "retained_tensile_strain_after_7d_storage",
+            "value": 953.44,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000037"
+            ]
+          },
+          {
+            "id": "PR-PAM-tensile-strain-7d-storage",
+            "material": "MC-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "retained_tensile_strain_after_7d_storage",
+            "value": 42.6,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000038"
+            ]
+          },
+          {
+            "id": "PR-PAM-freezing-peak-DSC",
+            "material": "MC-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-DSC-TA-DSC25",
+            "property": "freezing_peak_temperature",
+            "value": -2.588,
+            "unit": "°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000039"
+            ]
+          },
+          {
+            "id": "PR-HPAM-freezing-peak-DSC",
+            "material": "MC-H-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-DSC-TA-DSC25",
+            "property": "freezing_peak_temperature",
+            "value": -2.766,
+            "unit": "°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000040"
+            ]
+          },
+          {
+            "id": "PR-GHP10-freezing-peak-DSC",
+            "material": "MC-GHP-10",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-DSC-TA-DSC25",
+            "property": "freezing_peak_temperature",
+            "value": -10.542,
+            "unit": "°C",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000041"
+            ]
+          },
+          {
+            "id": "PR-GHP20-tensile-strain--40C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strain_at_-40C",
+            "value": 1279.1,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000042"
+            ]
+          },
+          {
+            "id": "PR-GHP20-tensile-strength--40C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strength_at_-40C",
+            "value": 0.1,
+            "unit": "MPa",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000043"
+            ]
+          },
+          {
+            "id": "PR-PAM-tensile-strain--40C",
+            "material": "MC-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-tensile-CMT6104",
+            "property": "tensile_strain_at_-40C",
+            "value": 425.5,
+            "unit": "%",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000044"
+            ]
+          },
+          {
+            "id": "PR-GHP20-conductivity--40C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "ionic_conductivity_at_-40C",
+            "value": 0.0136,
+            "unit": "mS cm^-1",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000045"
+            ]
+          },
+          {
+            "id": "PR-PAM-conductivity--40C",
+            "material": "MC-PAM-network",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "ionic_conductivity_at_-40C",
+            "value": 0.0017,
+            "unit": "mS cm^-1",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000046"
+            ]
+          },
+          {
+            "id": "PR-GHP20-conductivity-25C",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "ionic_conductivity_at_25C",
+            "value": 0.04,
+            "unit": "mS cm^-1",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000047"
+            ]
+          },
+          {
+            "id": "PR-GHP20-GF-0-200",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "gauge_factor_strain_0_to_200pct",
+            "value": 0.73,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000048"
+            ]
+          },
+          {
+            "id": "PR-GHP20-GF-200-400",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "gauge_factor_strain_200_to_400pct",
+            "value": 0.93,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000049"
+            ]
+          },
+          {
+            "id": "PR-GHP20-GF-400-600",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "gauge_factor_strain_400_to_600pct",
+            "value": 1.39,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000050"
+            ]
+          },
+          {
+            "id": "PR-GHP20-GF-600-800",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "gauge_factor_strain_600_to_800pct",
+            "value": 2.01,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000051"
+            ]
+          },
+          {
+            "id": "PR-GHP20-GF-800-1000",
+            "material": "MC-GHP-20",
+            "process": "PC-GHP-20-synthesis",
+            "protocol": "TP-electrical-CHI660E",
+            "property": "gauge_factor_strain_800_to_1000pct",
+            "value": 2.76,
+            "unit": "dimensionless",
+            "value_type": "numerical",
+            "evidence_refs": [
+              "EV-000052"
+            ]
+          }
+        ],
+        "MechanismEvidence": [
+          {
+            "id": "ME-GHP20-gly-hydrogen-bond-antifreezing",
+            "name": "Glycerol-water hydrogen bonding suppresses ice crystal lattice formation and lowers freezing point",
+            "driver": "Formation of hydrogen bonds between glycerol (Gly) and water molecules",
+            "response_property": "freezing_peak_temperature; low-temperature flexibility/stretchability",
+            "direction": "↓",
+            "material_family": "glycerol/water binary-solvent organohydrogels",
+            "scope_features": "Organohydrogel containing a Gly-water binary solvent; mechanism stated for antifreezing behavior at subzero temperatures",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP10-freezing-peak-DSC",
+              "PR-GHP20-tensile-strain--40C",
+              "PR-GHP20-tensile-strength--40C",
+              "PR-PAM-tensile-strain--40C",
+              "PR-GHP20-conductivity--40C"
+            ],
+            "evidence_refs": [
+              "EV-000053"
+            ]
+          },
+          {
+            "id": "ME-GHP-gly-low-vapor-pressure-antidrying",
+            "name": "Glycerol low saturated vapor pressure and hygroscopicity plus hydrogen bonding with water prevent evaporation",
+            "driver": "Presence of glycerol in the hydrogel network: low saturated vapor pressure, high boiling point, hygroscopicity, and strong hydrogen bonds with water molecules",
+            "response_property": "water retention / mass loss during storage",
+            "direction": "↓",
+            "material_family": "glycerol-containing organohydrogels",
+            "scope_features": "Mechanism stated for long-term moisture stability of Gly-containing GHP organohydrogels versus water-based hydrogels",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP20-mass-loss-RH40",
+              "PR-GHP40-mass-loss-RH40",
+              "PR-PAM-weight-loss-7d-RH50"
+            ],
+            "evidence_refs": [
+              "EV-000054"
+            ]
+          },
+          {
+            "id": "ME-GHP-HTCС-noncovalent-adhesion",
+            "name": "Noncovalent physical interactions (hydrogen bonding, electrostatic, cation interactions) plus glycerol cohesion/surface interaction govern adhesion",
+            "driver": "Noncovalent physical interactions between hydrogel groups and substrate surface (hydrogen bonding via amino/hydroxyl groups of HTCC with N, O, F on substrate; electrostatic interaction of protonated amino and quaternary ammonium groups), together with glycerol's higher viscosity and stronger interfacial interaction with the substrate and increased intermolecular interactions/cohesion",
+            "response_property": "adhesion_strength",
+            "direction": "↑",
+            "material_family": "HTCC-containing adhesive hydrogels",
+            "scope_features": "Mechanism proposed for adhesion of GHP hydrogels to various substrates (paper, PVC, copper, aluminum); adhesion strength stated to first increase and then decrease with Gly amount",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP20-adhesion-paper",
+              "PR-GHP20-adhesion-PVC",
+              "PR-GHP20-adhesion-copper",
+              "PR-GHP20-adhesion-aluminum"
+            ],
+            "evidence_refs": [
+              "EV-000055"
+            ]
+          },
+          {
+            "id": "ME-GHP-РAM-HTCC-double-network-toughness",
+            "name": "HTCC-PAM hydrogen bonding and double-network structure dissipate energy and enhance mechanical properties",
+            "driver": "Numerous hydrogen bonds forming between HTCC and PAM, and the double network formed by HTCC and PAM",
+            "response_property": "flexibility, stretchability, tensile_strength, compressive_stress, energy dissipation",
+            "direction": "↑",
+            "material_family": "HTCC/covalently cross-linked PAM double-network hydrogels",
+            "scope_features": "Stated for double-network hydrogels made with HTCC and PAM versus single-network PAM hydrogel",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-HPAM-tensile-strain-25C",
+              "PR-HPAM-tensile-strength-25C",
+              "PR-HPAM-compressive-stress-80pct"
+            ],
+            "evidence_refs": [
+              "EV-000056"
+            ]
+          },
+          {
+            "id": "ME-GHP-gly-hydrogen-bond-toughness-strength-tradeoff",
+            "name": "Gly-water hydrogen bonding increases toughness but reduces mechanical strength",
+            "driver": "Hydrogen bonds that form between Gly and water molecules",
+            "response_property": "tensile_strain_at_break; tensile_strength; compressive_stress",
+            "direction": "non-monotonic",
+            "material_family": "glycerol-containing GHP organohydrogels",
+            "scope_features": "Proposed to explain increased elongation with Gly content and decreased strength; at 40% Gly content mechanical properties considerably decrease",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP20-tensile-strain-25C",
+              "PR-GHP20-tensile-strength-25C",
+              "PR-GHP20-compressive-stress-80pct"
+            ],
+            "evidence_refs": [
+              "EV-000057"
+            ]
+          },
+          {
+            "id": "ME-GHP-conductivity-ions",
+            "name": "Ionic conductivity arises from ionic dopants and mobile cations providing ion migration channels in the network",
+            "driver": "NaCl and cationic chitosan quaternary ammonium salt (HTCC) creating an ionic conductive network; good ion movement and ion migration channels maintained by free cation HTCC and sodium ions",
+            "response_property": "ionic_conductivity",
+            "direction": "↑",
+            "material_family": "ionic-conductive double-network hydrogels with NaCl and cationic polysaccharide",
+            "scope_features": "Stated for GHP double-network hydrogels; ionic conductivity retained at subzero temperature",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP20-conductivity-25C",
+              "PR-GHP20-conductivity--40C",
+              "PR-PAM-conductivity--40C"
+            ],
+            "evidence_refs": [
+              "EV-000058"
+            ]
+          },
+          {
+            "id": "ME-GHP-strain-resistance-conductive-channel",
+            "name": "Strain-induced shrinkage of conductive channel increases resistance",
+            "driver": "Gradual shrinking of the conductive channel with increasing strain",
+            "response_property": "relative resistance change ((R-R0)/R0); gauge factor",
+            "direction": "↑",
+            "material_family": "ionic-conductive hydrogel strain sensors",
+            "scope_features": "Stated for strain range from 0 to 300% in GHP-20 hydrogel circuit demonstration; relative resistance increases with strain",
+            "mechanism_category": "empirical_mechanism",
+            "support_list": [
+              "PR-GHP20-GF-0-200",
+              "PR-GHP20-GF-200-400",
+              "PR-GHP20-GF-400-600",
+              "PR-GHP20-GF-600-800",
+              "PR-GHP20-GF-800-1000"
+            ],
+            "evidence_refs": [
+              "EV-000059"
+            ]
+          },
+          {
+            "id": "ME-GHP-HTCC-PAM-interaction",
+            "name": "HTCC addition creates weak hydrogen bonds with PAM triggering radical chain transfer",
+            "driver": "Addition of HTCC into the PAM network causing HTCC to create weak hydrogen bonds with PAM",
+            "response_property": "FTIR characteristic peak shift of PAM",
+            "direction": "not_specified",
+            "material_family": "HTCC-containing PAM hydrogels",
+            "scope_features": "Author inference from comparison of FTIR spectra of PAM, H-PAM, and GHP-20; mechanism_category empirical",
+            "mechanism_category": "empirical_mechanism",
+            "evidence_refs": [
+              "EV-000060"
+            ]
+          },
+          {
+            "id": "ME-GHP-gly-OH-stretching-hydrogen-bond",
+            "name": "Higher O-H stretching intensity indicates hydrogen bonds between Gly and polymer functional groups",
+            "driver": "Creation of hydrogen bonds between Gly and functional groups on the polymer",
+            "response_property": "O-H stretching peak intensity in FTIR",
+            "direction": "↑",
+            "material_family": "glycerol-containing GHP organohydrogels",
+            "scope_features": "Author inference from comparison of FTIR spectra of GHP-20 and PAM hydrogels",
+            "mechanism_category": "empirical_mechanism",
+            "evidence_refs": [
+              "EV-000061"
+            ]
+          }
+        ]
+      }
+    },
+    "original_evidence_records": [
+      {
+        "evidence_id": "EV-000001",
+        "target_ref": "MC-GHP-20",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Gly was introduced into the H-PAM hydrogel to fabricate organohydrogels (named GHP). ... the GHP hydrogel with the 20% ratio of Gly (named GHP-20)",
+        "source_loc": "Section 1. Introduction, paragraph 5",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000002",
+        "target_ref": "MC-H-PAM-network",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "A three-dimensional (3D) double-network hydrogel (H-PAM) was created by adding HTCC to the covalently cross-linked polyacrylamide (PAM) network, and NaCl was used to increase ionic conductivity.",
+        "source_loc": "Section 1. Introduction, paragraph 5",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000003",
+        "target_ref": "MC-PAM-network",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "The mixture was then polymerized at 60 °C for 2 h with crosslinker MBAA and initiator APS to make the sample hydrogel.",
+        "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000004",
+        "target_ref": "SM-AM",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "2.5 g of AM, 0.3 g of HTCC, and 0.04 g of NaCl were added to water and dissolved for 12 h",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000005",
+        "target_ref": "SM-HTCC",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "Chitosan quaternary ammonium salt ( N -(2hydroxyl) propyl-3-trimethylammonium chitosan chloride (HTCC))",
+        "source_loc": "Section 1. Introduction, paragraph 5",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000006",
+        "target_ref": "SM-GLY",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "with vigorous agitation, the Gly was added to the HTCC solution to form a precursor solution",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000007",
+        "target_ref": "SM-NACL",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "0.3 g of HTCC, and 0.04 g of NaCl were added to water and dissolved for 12 h",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000008",
+        "target_ref": "SM-MBAA",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "0.0015 g of MBAA and 0.02 g of APS were added to the precursor solution and stirred for 1 min",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000009",
+        "target_ref": "SM-APS",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "0.0015 g of MBAA and 0.02 g of APS were added to the precursor solution and stirred for 1 min",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000010",
+        "target_ref": "SM-WATER",
+        "target_field_path": "MaterialComposition",
+        "source_excerpt": "0.3 g of HTCC, and 0.04 g of NaCl were added to water and dissolved for 12 h",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000011",
+        "target_ref": "PC-GHP-20-synthesis",
+        "target_field_path": "ProcessCondition",
+        "source_excerpt": "Specifically, 2.5 g of AM, 0.3 g of HTCC, and 0.04 g of NaCl were added to water and dissolved for 12 h with vigorous stirring at ambient temperature (25 °C, 45−65% RH) to form HTCC solution. Then, with vigorous agitation, the Gly was added to the HTCC solution to form a precursor solution. 0.0015 g of MBAA and 0.02 g of APS were added to the precursor solution and stirred for 1 min to form the mixed solution. Then, the mixed solution was poured into custom molds and stored at 60 °C for 2 h. After 2 h, the molds were removed and left at room temperature for 24 h to form hydrogels.",
+        "source_loc": "Section 2.2. Preparation of the Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000012",
+        "target_ref": "TP-FTIR-Nicolet-iN10",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Fourier transform infrared (FTIR) spectroscopy was performed using a Nicolet iN10 spectrometer (Thermo Fisher, USA).",
+        "source_loc": "Section 2.3. Characterization",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000013",
+        "target_ref": "TP-tensile-CMT6104",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The preparation of the rectangular hydrogel samples after preparation was 50 mm long, 10 mm wide, and 2 mm thick. At ambient temperature, the hydrogel's tensile strength was measured at a rate of 100 mm/min using clamps 20 mm apart.",
+        "source_loc": "Section 2.4. Mechanical Measurements",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000014",
+        "target_ref": "TP-compression-CMT6104",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "For compressive strength testing, cylindrical hydrogels with dimensions of 15 mm in diameter and 7 mm in height were created. The hydrogel was tested at room temperature with a compression set of 80% and a compression speed of 10 mm/min.",
+        "source_loc": "Section 2.4. Mechanical Measurements",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000015",
+        "target_ref": "TP-rheology-flat-plate",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Using a rheometer (Thermo Fisher, USA) with a flat plate having a diameter of 40 mm and a gap of 1 mm, we carried out the rheological measurements were carried out. Then, a dynamic frequency sweep was carried out with a strain amplitude of 5% and an angular velocity of 0.1−40 Hz.",
+        "source_loc": "Section 2.4. Mechanical Measurements",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000016",
+        "target_ref": "TP-DSC-TA-DSC25",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "differential sweep tests were performed under a nitrogen flow of 50 mL/min at a cooling rate of 1 °C/min during temperature sweep measurements from −40 to 20 °C (TA DSC25, USA).",
+        "source_loc": "Section 2.5. Freezing Resistance of Hydrogels",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000017",
+        "target_ref": "TP-peel-180-CMT6103",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Using universal testing equipment (CMT6103, MTS) and in 180° peeling mode, the adhesive strength of hydrogels on different material surfaces was measured. Unless otherwise stated, the prepared samples were tested using a standard 180° peel test with a constant peel speed of 10 mm min −1 .",
+        "source_loc": "Section 2.6. Tissue Adhesion Test",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000018",
+        "target_ref": "TP-water-retention-RH40",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "The water retention capacity of the hydrogel was evaluated by measuring the RH of 40% at 25 °C. The change in weight of the sample during the dehydration test was recorded at predetermined intervals and calculated using the weight loss over time ( W RT) equation as follows",
+        "source_loc": "Section 2.7. Long-Term Stability of the Hydrogel",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000019",
+        "target_ref": "TP-electrical-CHI660E",
+        "target_field_path": "TestProtocol",
+        "source_excerpt": "Two copper electrodes were attached to the ends of the GHP hydrogels in order to assess their electrical characteristics, and signals were recorded using an electrochemical workstation (CHI660E, China).",
+        "source_loc": "Section 2.8. Electrical Test",
+        "source_kind": "methods_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000020",
+        "target_ref": "PR-GHP20-tensile-strain-25C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1735.38 ± 74.95%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000021",
+        "target_ref": "PR-GHP20-tensile-strength-25C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.07299 ± 0.01326 MPa",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000022",
+        "target_ref": "PR-HPAM-tensile-strain-25C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1186.70 ± 29.63%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000023",
+        "target_ref": "PR-HPAM-tensile-strength-25C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.10337 ± 0.01026 MPa",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the tensile strain and strain of the GHP-20 hydrogels increase from 1186.70 ± 29.63 to 1735.38 ± 74.95% and 0.10337 ± 0.01026 to 0.07299 ± 0.01326 MPa, respectively",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000024",
+        "target_ref": "PR-GHP20-energy-dissipation-tensile-cycle1",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "11.9 MJ m−3",
+        "source_unit_literal": "MJ m−3",
+        "source_excerpt": "At 1000% strain, in the first stretching cycle, the hydrogel dissipates at a much higher energy of 11.9 MJ m −3 .",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000025",
+        "target_ref": "PR-GHP20-energy-dissipation-tensile-cycles2-50",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "7.50 MJ m−3",
+        "source_unit_literal": "MJ m−3",
+        "source_excerpt": "Then, from the second to 50th cycles, the energy dissipated from the hydrogel is stable at 7.50 MJ m −3",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 4",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000026",
+        "target_ref": "PR-HPAM-compressive-stress-80pct",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.422 ± 0.026",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the stress of the GHP-20 hydrogel decreases from 0.422 ± 0.026 to 0.124 ± 0.009 MPa, relative to H-PAM",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000027",
+        "target_ref": "PR-GHP20-compressive-stress-80pct",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.124 ± 0.009 MPa",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "the stress of the GHP-20 hydrogel decreases from 0.422 ± 0.026 to 0.124 ± 0.009 MPa, relative to H-PAM",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000028",
+        "target_ref": "PR-GHP20-energy-dissipation-compression-cycle1",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.61 MJ m−3",
+        "source_unit_literal": "MJ m−3",
+        "source_excerpt": "in the first compression cycle, the energy dissipation from the hydrogel is 1.61 MJ m −3 .",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000029",
+        "target_ref": "PR-GHP20-energy-dissipation-compression-cycles2-50",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "∼0.95 MJ m−3",
+        "source_unit_literal": "MJ m−3",
+        "source_excerpt": "Then, from the second to 50th cycles, the energy dissipation from the hydrogel is stable at ∼0.95 MJ m −3",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000030",
+        "target_ref": "PR-GHP20-adhesion-paper",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "8.20",
+        "source_unit_literal": "kPa",
+        "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+        "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000031",
+        "target_ref": "PR-GHP20-adhesion-PVC",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.07",
+        "source_unit_literal": "kPa",
+        "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+        "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000032",
+        "target_ref": "PR-GHP20-adhesion-copper",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "5.22",
+        "source_unit_literal": "kPa",
+        "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+        "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000033",
+        "target_ref": "PR-GHP20-adhesion-aluminum",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "4.10",
+        "source_unit_literal": "kPa",
+        "source_excerpt": "the maximum adhesion strengths of the hydrogel to paper, PVC, copper, and aluminum are 8.20, 2.07, 5.22, and 4.10 kPa, respectively",
+        "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000034",
+        "target_ref": "PR-PAM-weight-loss-7d-RH50",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "75 ± 0.13%",
+        "source_unit_literal": "%",
+        "source_excerpt": "The pure PAM hydrogel rapidly loses 75 ± 0.13% of its original weight and transforms into an inelastic shrinking xerogel after storage at 25 °C and 50% RH for 7 days.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000035",
+        "target_ref": "PR-GHP40-mass-loss-RH40",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "25.24 ± 1.51%",
+        "source_unit_literal": "%",
+        "source_excerpt": "at 25 °C and 40% RH, the loss of GHP-40 hydrogel mass was 25.24 ± 1.51%, and the loss of GHP-20 hydrogel mass was 49.15 ± 0.81%",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000036",
+        "target_ref": "PR-GHP20-mass-loss-RH40",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "49.15 ± 0.81%",
+        "source_unit_literal": "%",
+        "source_excerpt": "at 25 °C and 40% RH, the loss of GHP-40 hydrogel mass was 25.24 ± 1.51%, and the loss of GHP-20 hydrogel mass was 49.15 ± 0.81%",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000037",
+        "target_ref": "PR-GHP20-tensile-strain-7d-storage",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "953.44%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the tensile strain of 953.44% is still retained after 7 days of GHP-20, while the tensile properties of the PAM are greatly reduced due to water loss, and the tensile strain becomes 42.60%.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000038",
+        "target_ref": "PR-PAM-tensile-strain-7d-storage",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "42.60%",
+        "source_unit_literal": "%",
+        "source_excerpt": "the tensile strain of 953.44% is still retained after 7 days of GHP-20, while the tensile properties of the PAM are greatly reduced due to water loss, and the tensile strain becomes 42.60%.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000039",
+        "target_ref": "PR-PAM-freezing-peak-DSC",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "−2.588 °C",
+        "source_unit_literal": "°C",
+        "source_excerpt": "a spike of approximately −2.588 °C is observed in the DSC spectrum of the PAM hydrogel, comparable to the freezing temperature of the PAM hydrogel",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000040",
+        "target_ref": "PR-HPAM-freezing-peak-DSC",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "−2.766 °C",
+        "source_unit_literal": "°C",
+        "source_excerpt": "the peak of the H-PAM hydrogel shifts in a negative direction and appears at −2.766 °C",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000041",
+        "target_ref": "PR-GHP10-freezing-peak-DSC",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "−10.542 °C",
+        "source_unit_literal": "°C",
+        "source_excerpt": "In the DSC spectrum of the GHP-10 hydrogels, the peak is observed at −10.542 °C.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000042",
+        "target_ref": "PR-GHP20-tensile-strain--40C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1279.10%",
+        "source_unit_literal": "%",
+        "source_excerpt": "At −40 °C, GHP-20 hydrogel has a tensile strain of 1279.10% and a tensile strength of 0.1 MPa, whereas PAM hydrogels have a tensile strain of only 425.50%",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000043",
+        "target_ref": "PR-GHP20-tensile-strength--40C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.1 MPa",
+        "source_unit_literal": "MPa",
+        "source_excerpt": "At −40 °C, GHP-20 hydrogel has a tensile strain of 1279.10% and a tensile strength of 0.1 MPa, whereas PAM hydrogels have a tensile strain of only 425.50%",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000044",
+        "target_ref": "PR-PAM-tensile-strain--40C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "425.50%",
+        "source_unit_literal": "%",
+        "source_excerpt": "whereas PAM hydrogels have a tensile strain of only 425.50% due to the formation of ice crystal lattices",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000045",
+        "target_ref": "PR-GHP20-conductivity--40C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.0136 mS·cm−1",
+        "source_unit_literal": "mS·cm−1",
+        "source_excerpt": "at −40 °C, the conductivity of the GHP-20 still remains 0.0136 mS·cm −1.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000046",
+        "target_ref": "PR-PAM-conductivity--40C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.0017 mS·cm−1",
+        "source_unit_literal": "mS·cm−1",
+        "source_excerpt": "While PAM only maintains 0.0017 mS·cm −1, and the conductivity has dropped significantly.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000047",
+        "target_ref": "PR-GHP20-conductivity-25C",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.04 mS·cm−1",
+        "source_unit_literal": "mS·cm−1",
+        "source_excerpt": "the ionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·cm −1",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000048",
+        "target_ref": "PR-GHP20-GF-0-200",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.73",
+        "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000049",
+        "target_ref": "PR-GHP20-GF-200-400",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "0.93",
+        "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000050",
+        "target_ref": "PR-GHP20-GF-400-600",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "1.39",
+        "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000051",
+        "target_ref": "PR-GHP20-GF-600-800",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.01",
+        "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000052",
+        "target_ref": "PR-GHP20-GF-800-1000",
+        "target_field_path": "PropertyRecord",
+        "source_value_literal": "2.76",
+        "source_excerpt": "the GFs of 0−200, 200−400, 400−600, 600−800 and 800−1000% regions are 0.73, 0.93, 1.39, 2.01, and 2.76, respectively",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000053",
+        "target_ref": "ME-GHP20-gly-hydrogen-bond-antifreezing",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This is due to the formation of hydrogen bonds between glycerol and water molecules, which interrupts the formation of ice crystal lattices while retaining the mechanical properties of the hydrogel.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 3",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000054",
+        "target_ref": "ME-GHP-gly-low-vapor-pressure-antidrying",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The presence of glycerol in the hydrogel network results to the long-term stability of GHP-20 hydrogels because it has a low saturated vapor pressure, a high boiling point, is hygroscopic, and forms strong hydrogen bonds with water molecules, preventing water molecules from evaporating from GHP-20 hydrogels.",
+        "source_loc": "Section 3.4. Long-Term Stability and Antifreezing Properties, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000055",
+        "target_ref": "ME-GHP-HTCС-noncovalent-adhesion",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "This exceptional adhesion of hydrogels to various substrates can be due to two factors. On the one hand, noncovalent physical interactions with the substrate surface, such as hydrogen bonding, electrostatic interactions, and cation-interactions. The amino groups and hydroxyl groups on the HTCC molecular side chain can form hydrogen bonds with N, O, and F on the surface of the substance, while the protonated amino group and quaternary ammonium group on the HTCC molecular chain can also interact electrostatically with the surface of the substance. Second, because glycerin is more viscous than water and has a stronger interfacial interaction with the substrate than water, the addition of glycerol improves the bond strength. Glycerol increases the intermolecular interactions in the polymer network, increasing the cohesion of GHP hydrogels.",
+        "source_loc": "Section 3.3. Self-Adhesive Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000056",
+        "target_ref": "ME-GHP-РAM-HTCC-double-network-toughness",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The hydrogel can release energy throughout stretching deformation due to the many hydrogen linkages between HTCC and PAM, resulting in excellent elasticity, low stiffness, and exceptional stretchability. ... With an increase in the HTCC content in the pure PAM matrix, the compressive stress of the hydrogel sharply increases, demonstrating that the double network formed by HTCC and PAM significantly increases the mechanical characteristics of the hydrogel.",
+        "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1; Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 6",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000057",
+        "target_ref": "ME-GHP-gly-hydrogen-bond-toughness-strength-tradeoff",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "probably due to the hydrogen bonds that form between Gly and water molecules, which increases the toughness of the hydrogel but reduces its mechanical strength to some extent. When the content of Gly is 40%, the hydrogel exhibits considerably decreased mechanical properties. Interestingly, adding a small amount of Gly considerably increases the toughness of hydrogels, but this does not affect the strength of the hydrogel.",
+        "source_loc": "Section 3.2. Mechanical Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000058",
+        "target_ref": "ME-GHP-conductivity-ions",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "the ionic conductivity of the hydrogel is improved by the addition of NaCl and the cationic chitosan quaternary ammonium salt, which together create an excellent conductive network structure in the hydrogel matrix. ... Due to good ion movement and ion migration channels in the hydrogel network being maintained by the free cation HTCC, metal sodium ions in the hydrogel network; the ionic conductivity of GHP-20 hydrogel reaches about 0.04 mS·cm −1",
+        "source_loc": "Section 4. Conclusions; Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 2",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000059",
+        "target_ref": "ME-GHP-strain-resistance-conductive-channel",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "as the strain increases from 0 to 300%, the circuit-connected light-emitting diode slowly loses brightness, this is caused by the gradual shrinking of the conductive channel, that results in an increase in the resistance of the hydrogel.",
+        "source_loc": "Section 3.5. Electronic Behavior and Sensing Properties of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000060",
+        "target_ref": "ME-GHP-HTCC-PAM-interaction",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "this demonstrates that the addition of HTCC into the PAM network causes HTCC to create weak hydrogen bonds with PAM, which in turn triggers the radical chain transfer process of PAM.",
+        "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      },
+      {
+        "evidence_id": "EV-000061",
+        "target_ref": "ME-GHP-gly-OH-stretching-hydrogen-bond",
+        "target_field_path": "MechanismEvidence",
+        "source_excerpt": "The intensity of the O−H stretching peak in the FTIR spectrum of GHP-20 hydrogels is higher than in the FTIR spectrum of PAM hydrogel, which can be due to the creation of hydrogen bonds between Gly and functional groups on the polymer.",
+        "source_loc": "Section 3.1. Design and Synthesis of GHP Hydrogels, paragraph 1",
+        "source_kind": "body_text",
+        "source_file": "B011_P0307_full.md"
+      }
+    ],
+    "wikilink_repairs": [],
+    "spectral_migrations": []
+  },
+  "scientifically_verified": false
+}

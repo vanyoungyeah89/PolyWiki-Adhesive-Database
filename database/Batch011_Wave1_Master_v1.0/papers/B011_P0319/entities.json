@@ -1,0 +1,518 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PVA",
+        "name": "poly(vinyl alcohol)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PAA",
+        "name": "poly(acrylic acid)",
+        "material_type": "homopolymer",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "name": "PEDOT:PSS−PVA-PAA conducting polymer hydrogel (30 wt% PEDOT:PSS)",
+        "material_type": "interpenetrating_polymer_network_hydrogel",
+        "components": [
+          {
+            "ref": "MC_PVA",
+            "amount": "50",
+            "unit": "%",
+            "basis": "PVA solid content fixed"
+          },
+          {
+            "ref": "MC_PAA"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_PVA_solution",
+        "name": "PVA aqueous solution preparation",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "stirring",
+            "temperature": "90 °C",
+            "duration": "2 h",
+            "medium": "deionized water"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_PVA"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PEDOT_PSS_solution",
+        "name": "PEDOT:PSS solution preparation in DMSO/water",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "mixing",
+            "medium": "DMSO:water = 15:85 v/v"
+          }
+        ],
+        "inputs": [],
+        "products": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_ink_mixing",
+        "name": "PEDOT:PSS-PVA-PAA precursor ink mixing and degassing",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "mixing",
+            "detail": "5 wt% PEDOT:PSS solution mixed with 25 wt% PAA solution in mass ratios 2:8, 4:6, 6:4, 8:2 giving PEDOT:PSS solid contents 10%, 20%, 30%, 40%"
+          },
+          {
+            "operation": "centrifugation",
+            "speed": "8000 rpm",
+            "duration": "5 min",
+            "purpose": "eliminate air bubbles"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_PVA"
+          },
+          {
+            "ref": "MC_PAA"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_freeze_thaw",
+        "name": "Cyclic freeze-thaw physical crosslinking of hydrogel",
+        "stage": "post-treatment",
+        "operations": [
+          {
+            "operation": "freeze-thaw cycling",
+            "cycles": "3",
+            "freezing_temperature": "−20 °C",
+            "freezing_duration": "8 h",
+            "thawing_temperature": "25 °C",
+            "thawing_duration": "2 h"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_3D_printing",
+        "name": "3D printing of PEDOT:PSS-PVA-PAA composite ink",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "extrusion-based 3D printing",
+            "printer": "DB 100",
+            "pressure_range": "0−500 kPa",
+            "nozzle_diameter_range": "60 to 210 μm",
+            "optimized_pressure": "400 kPa",
+            "optimized_nozzle_diameter": "90 μm",
+            "optimized_speed": "7 mm s−1"
+          }
+        ],
+        "inputs": [
+          {
+            "ref": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30"
+          }
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_lap_shear",
+        "name": "Lap shear adhesion test",
+        "technique": "lap shear test",
+        "instrument": "ZQ-990LB, ZHIQU Precision Instrument, Guangzhou, China",
+        "rate": "250 mm min−1",
+        "substrate": "polyethylene terephthalate (PET)",
+        "adhesion_area": "15 mm × 15 mm",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_conductivity",
+        "name": "Electrical conductivity measurement",
+        "technique": "LCR digital bridge",
+        "instrument": "Tonghui TH2829C precision LCR digital bridge",
+        "specimen": "standard tensile test specimens",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_line_width",
+        "name": "Printed line width measurement",
+        "technique": "optical microscopy",
+        "instrument": "microscope equipped with DB 100 system",
+        "replicates": "three",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_youngs_modulus_group1_10wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": null,
+        "property": "youngs_modulus",
+        "value": "25.07",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_youngs_modulus_group4_40wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": null,
+        "property": "youngs_modulus",
+        "value": "9.91",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_group1_10wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_conductivity",
+        "property": "electrical_conductivity",
+        "value": "0.17",
+        "unit": "S m-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_conductivity_group4_40wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_conductivity",
+        "property": "electrical_conductivity",
+        "value": "5.23",
+        "unit": "S m-1",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_group1_10wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": "105.8",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_group4_40wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": "75.4",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_porcine_skin_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": ">28.5",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "porcine skin",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_PVC_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": ">31.2",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "polyvinyl chloride (PVC)",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_glass_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": ">43.7",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "glass",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_PI_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": "43.9",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "polyimide (PI)",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_rubber_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": ">47",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "rubber",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_PET_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": "110.8",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "PET",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_lap_shear_Al_30wt",
+        "material": "MC_PEDOT_PSS_PVA_PAA_hydrogel_30",
+        "process": "PC_freeze_thaw",
+        "protocol": "TP_lap_shear",
+        "property": "lap_shear_strength",
+        "value": "184.3",
+        "unit": "kPa",
+        "value_type": "numerical",
+        "substrate": "Al",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_hydrogen_bond_adhesion",
+        "name": "Hydrogen bonding and van der Waals adhesion to substrates",
+        "driver": "large number of hydroxyl groups forming hydrogen bonds with hydroxyl and carboxyl groups and other functional groups on various substrates, plus van der Waals forces",
+        "response_property": "adhesion (lap shear strength)",
+        "direction": "increase",
+        "material_family": "PEDOT:PSS-PVA-PAA conducting polymer hydrogel",
+        "scope_features": "adhesion to substrates bearing hydroxyl, carboxyl and other functional groups",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_electrostatic_adhesion",
+        "name": "Electrostatic interaction between charged groups and substrate",
+        "driver": "electrostatic interactions formed by mutual attraction of charged groups on PEDOT:PSS and charges on the substrate",
+        "response_property": "adhesion (lap shear strength)",
+        "direction": "increase",
+        "material_family": "PEDOT:PSS-PVA-PAA conducting polymer hydrogel",
+        "scope_features": "charged substrates; combined with hydrogen bonding and van der Waals interactions",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_freeze_thaw_crystallization",
+        "name": "Freeze-thaw induced PVA crystallization and physical crosslinking",
+        "driver": "cyclic freezing and thawing: water crystallizing into ice within amorphous regions promoting growth of polymer microcrystals and crystalline regions, increasing physical crosslinking points",
+        "response_property": "mechanical properties (crosslinking degree / mechanical strength)",
+        "direction": "increase",
+        "material_family": "PVA-containing hydrogels",
+        "scope_features": "repeated freeze-thaw cycles; PVA amorphous regions containing water",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEDOT_PSS_IPN_mechanical_reduction",
+        "name": "Progressive reduction of PVA/PAA IPN with increasing PEDOT:PSS content",
+        "driver": "higher content of incorporated PEDOT:PSS progressively reducing the initially formed PVA/PAA IPN, coupled with an increase in water content",
+        "response_property": "mechanical properties (ultimate strain, tensile strength)",
+        "direction": "decrease",
+        "material_family": "PEDOT:PSS-PVA-PAA hydrogels with increasing PEDOT:PSS content",
+        "scope_features": "PEDOT:PSS content increased from 10 to 40 wt%",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PEDOT_PSS_conductivity_pcn",
+        "name": "PEDOT:PSS conductive network formation with increasing content",
+        "driver": "increasing concentration of PEDOT:PSS",
+        "response_property": "electrical conductivity",
+        "direction": "increase",
+        "material_family": "PEDOT:PSS-based conducting polymer hydrogels",
+        "scope_features": "PEDOT:PSS content increased from 10 to 40 wt% within the PVA/PAA network",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_rheology_shear_thinning",
+        "name": "Shear-thinning behavior enabling 3D printing",
+        "driver": "apparent viscosity decreasing with increasing shear rate (shear thinning)",
+        "response_property": "printability / processability for 3D printing",
+        "direction": "increase",
+        "material_family": "PEDOT:PSS-PVA-PAA composite inks",
+        "scope_features": "extrusion-based 3D printing of inks with shear-thinning behavior",
+        "mechanism_category": "empirical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

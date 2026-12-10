@@ -1,0 +1,419 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_PB_g_PS_comb",
+        "name": "comb polybutadiene-g-polystyrene (PB-g-PS)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "PB_1_2_high_vinyl",
+            "role": "backbone"
+          },
+          {
+            "ref": "styrene",
+            "role": "graft_side_chain_monomer"
+          }
+        ],
+        "architecture": "graft_comb",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PB_1_2_high_vinyl",
+        "name": "high vinyl 1,2-polybutadiene",
+        "material_type": "homopolymer",
+        "components": [
+          {
+            "ref": "butadiene"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PB_CTA",
+        "name": "PB-CTA (CTA-functionalized polybutadiene)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "PB_1_2_high_vinyl",
+            "role": "backbone"
+          },
+          {
+            "ref": "CTA",
+            "role": "chain_transfer_agent_grafting_site"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "styrene",
+        "name": "styrene",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "butadiene",
+        "name": "butadiene",
+        "material_type": "monomer",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "CTA",
+        "name": "reactive chain transfer agent",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "AIBN",
+        "name": "AIBN",
+        "material_type": "small_molecule",
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "SBS",
+        "name": "polystyrene-butadiene-styrene triblock copolymer (SBS)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "styrene",
+            "role": "end_block"
+          },
+          {
+            "ref": "butadiene",
+            "role": "mid_block"
+          }
+        ],
+        "architecture": "triblock",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_synthesis_PB_CTA",
+        "name": "synthesis of PB-CTA via CTA introduction",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "reaction of PB with CTA and AIBN at 90 °C for 8 h",
+            "temperature": "90 °C",
+            "duration": "8 h"
+          }
+        ],
+        "inputs": [
+          "PB_1_2_high_vinyl",
+          "CTA",
+          "AIBN"
+        ],
+        "products": [
+          "PB_CTA"
+        ],
+        "inputs_ratio": [
+          {
+            "ref": "PB_1_2_high_vinyl",
+            "amount": "1"
+          },
+          {
+            "ref": "CTA",
+            "amount": "47.5"
+          },
+          {
+            "ref": "AIBN",
+            "amount": "5"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_synthesis_PB_g_PS",
+        "name": "graft polymerization of styrene onto PB-CTA (RAFT)",
+        "stage": "synthesis",
+        "operations": [
+          {
+            "operation": "reaction of PB-CTA with styrene at 90 °C for 12 h",
+            "temperature": "90 °C",
+            "duration": "12 h"
+          }
+        ],
+        "inputs": [
+          "PB_CTA",
+          "styrene"
+        ],
+        "products": [],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_adhesive_coating",
+        "name": "coating of comb PB adhesive solution onto copper foil",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "dissolve PB-g-PS and DHBP in dichloromethane to 20 wt % solid content",
+            "solid_content": "20 wt%"
+          },
+          {
+            "operation": "coat onto calendared copper foil with 35 μm wire rod"
+          },
+          {
+            "operation": "dry at 60 °C for 2 h",
+            "temperature": "60 °C",
+            "duration": "2 h"
+          }
+        ],
+        "inputs": [],
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PCB_etching",
+        "name": "PCB fabrication by etching",
+        "stage": "processing",
+        "operations": [
+          {
+            "operation": "hot-press substrate and copper foil to form CCL",
+            "temperature": "180 °C",
+            "pressure": "1 MPa",
+            "duration": "2 h"
+          },
+          {
+            "operation": "thermal transfer of toner onto CCL copper foil"
+          },
+          {
+            "operation": "immersion in etching solution at 45 °C for 1 h",
+            "temperature": "45 °C",
+            "duration": "1 h"
+          },
+          {
+            "operation": "clean toner-covered regions with acetone"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_FTIR",
+        "name": "FT-IR spectroscopy",
+        "technique": "FT-IR",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_1H_NMR",
+        "name": "1H NMR spectroscopy",
+        "technique": "1H NMR",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_UV_vis",
+        "name": "UV spectroscopy",
+        "technique": "UV-vis spectroscopy",
+        "parameters": "absorbance at 268 nm maximum absorption wavelength",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TEM",
+        "name": "transmission electron microscopy (TEM)",
+        "technique": "TEM",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_SAXS",
+        "name": "small-angle X-ray scattering (SAXS)",
+        "technique": "SAXS",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_shear_rheology",
+        "name": "small oscillatory shear rheology",
+        "technique": "oscillatory shear rheometry",
+        "parameters": "dynamic viscosity measured in 20 wt % solution with p-xylene as solvent",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_dielectric_LF",
+        "name": "dielectric measurement 1 Hz–1 MHz",
+        "technique": "dielectric spectroscopy",
+        "frequency_range": "1 Hz–1 MHz",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_dielectric_HF",
+        "name": "dielectric measurement 2–18 GHz",
+        "technique": "dielectric spectroscopy",
+        "frequency_range": "2–18 GHz",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_signal_loss",
+        "name": "PCB signal loss testing 2–20 GHz",
+        "technique": "signal loss measurement",
+        "frequency_range": "2–20 GHz",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DSC",
+        "name": "DSC measurements",
+        "technique": "DSC",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_MD_simulation",
+        "name": "molecular dynamics simulation of polymer-Cu interface",
+        "technique": "MD simulation",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DFT",
+        "name": "density functional theory electrostatic potential and charge density",
+        "technique": "DFT",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_Einteraction_1_2PB_Cu",
+        "material": "PB_1_2_high_vinyl",
+        "process": "PC_synthesis_PB_g_PS",
+        "protocol": "TP_MD_simulation",
+        "property": "interfacial_interaction_energy_with_copper",
+        "value": -503.0,
+        "unit": "kcal/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Einteraction_SBS_Cu",
+        "material": "SBS",
+        "process": "PC_synthesis_PB_g_PS",
+        "protocol": "TP_MD_simulation",
+        "property": "interfacial_interaction_energy_with_copper",
+        "value": -234.26,
+        "unit": "kcal/mol",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_side_chain_entanglement_restricts_flow",
+        "name": "Polystyrene side chain physical entanglement restricts PB chain slip and suppresses melt overflow",
+        "driver": "physical entanglement of long polystyrene side chains forming transient cross-links above the entanglement molecular weight",
+        "response_property": "flowability (melt overflow during processing)",
+        "direction": "↓",
+        "material_family": "comb polystyrene-grafted 1,2-polybutadiene",
+        "scope_features": "grafted polymer weight-average molecular weight exceeding entanglement molecular weight; exception noted for PB-g-PS150",
+        "mechanism_category": "author interpretation",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

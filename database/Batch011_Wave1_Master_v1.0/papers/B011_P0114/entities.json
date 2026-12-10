@@ -1,0 +1,1663 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC-XSBL",
+        "material_type": "copolymer",
+        "name": "carboxylated styrene-butadiene latex (XSBL)",
+        "components": [],
+        "notes": "aldehyde-free aqueous latex with regular block copolymer structure",
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-EXSBL",
+        "material_type": "copolymer",
+        "name": "epoxidized XSBL (EXSBL)",
+        "components": [
+          {
+            "ref": "MC-XSBL",
+            "role": "base latex"
+          }
+        ],
+        "notes": "product of in situ epoxidation converting non-polar main-chain double bonds to epoxy groups",
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-TAM",
+        "material_type": "copolymer",
+        "name": "TAIC-AM multi-arm amine prepolymer (TAM)",
+        "components": [],
+        "notes": "prepolymer with multi-arm amine groups synthesized by low-temperature polymerization of AM and TAIC",
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-EXTM",
+        "material_type": "crosslinked",
+        "name": "crosslinked EXSBL-TAM adhesive (EXTM)",
+        "components": [
+          {
+            "ref": "MC-EXSBL",
+            "role": "epoxy-functional latex"
+          },
+          {
+            "ref": "MC-TAM",
+            "role": "crosslinker"
+          }
+        ],
+        "notes": "physical-chemical multi-crosslinking network from ring-opening reaction of TAM amines with EXSBL epoxy groups",
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-KH550-SiO2",
+        "material_type": "composite",
+        "name": "amino-functionalized silica (KH550-SiO2)",
+        "components": [],
+        "notes": "amine-functionalized silica filler; amino groups form strong interactions with polar groups on emulsion molecules",
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC-ETGSO",
+        "material_type": "composite",
+        "name": "high-water-resistant adhesive ETGSO",
+        "components": [
+          {
+            "ref": "MC-EXTM",
+            "role": "matrix"
+          },
+          {
+            "ref": "MC-KH550-SiO2",
+            "amount": 5,
+            "unit": "wt%",
+            "role": "inorganic filler"
+          }
+        ],
+        "notes": "organic-inorganic hybrid cold-press wood adhesive; final adhesive of the study",
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC-EXSBL-epoxidation",
+        "stage": "synthesis",
+        "name": "in situ epoxidation of XSBL to EXSBL",
+        "inputs": [
+          {
+            "ref": "MC-XSBL"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-EXSBL"
+          }
+        ],
+        "operations": [
+          "generate peracetic acid from hydrogen peroxide and formic acid",
+          "oxidize main-chain double bonds of XSBL to epoxy groups",
+          "secondary ring-opening of epoxy to hydroxyl in acidic environment"
+        ],
+        "conditions": {
+          "reaction_time": "4 h used for subsequent TAM addition (within 0-5 h screened)"
+        },
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-TAM-synthesis",
+        "stage": "synthesis",
+        "name": "low-temperature polymerization of AM and TAIC to TAM",
+        "inputs": [],
+        "products": [
+          {
+            "ref": "MC-TAM"
+          }
+        ],
+        "operations": [
+          "low-temperature polymerization of AM and TAIC with AIBI initiator"
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-EXTM-crosslinking",
+        "stage": "synthesis",
+        "name": "secondary ring-opening crosslinking of EXSBL with TAM",
+        "inputs": [
+          {
+            "ref": "MC-EXSBL"
+          },
+          {
+            "ref": "MC-TAM",
+            "amount": 1,
+            "unit": "wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-EXTM"
+          }
+        ],
+        "operations": [
+          "add TAM to EXSBL",
+          "ring-opening reaction of TAM amino groups with EXSBL epoxy groups forming covalent crosslinking network"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-ETGSO-formulation",
+        "stage": "processing",
+        "name": "formulation of ETGSO with gum acacia and KH550-SiO2",
+        "inputs": [
+          {
+            "ref": "MC-EXTM"
+          },
+          {
+            "ref": "MC-KH550-SiO2",
+            "amount": 5,
+            "unit": "wt%"
+          }
+        ],
+        "products": [
+          {
+            "ref": "MC-ETGSO"
+          }
+        ],
+        "operations": [
+          "add 5 wt.% KH550-SiO2 inorganic filler",
+          "add gum acacia to regulate viscosity"
+        ],
+        "notes": "emulsion viscosity rose from 57.62 mPa·s (EXTM) to 108.95 mPa·s (ETGSO) after filler adjustment",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC-cold-press-bonding",
+        "stage": "processing",
+        "name": "cold-press (heat-free) bonding of wood lap joints with ETGSO",
+        "inputs": [
+          {
+            "ref": "MC-ETGSO"
+          }
+        ],
+        "products": [],
+        "operations": [
+          "brush adhesive uniformly onto two wooden boards",
+          "brief wetting of liquid on wood interface",
+          "overlap boards and bond under pressure of approx. 0.3 MPa for 120 s",
+          "leave to stand for 12 h to obtain lap joint specimens"
+        ],
+        "conditions": {
+          "pressure": "≈0.3 MPa",
+          "press_time": "120 s",
+          "standing_time": "12 h",
+          "bonding_area": "3 cm2",
+          "adhesive_layer_thickness": "≈0.2 mm"
+        },
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP-FTIR",
+        "name": "Fourier transform infrared spectroscopy (FTIR)",
+        "technique": "FTIR",
+        "specimen": "adhesive samples (XSBL, EXSBL, EXTM, TAM, ETGSO)",
+        "notes": "used to analyze chemical structure changes during oxidation of XSBL to EXSBL and after crosslinking",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-XPS",
+        "name": "X-ray photoelectron spectroscopy (XPS)",
+        "technique": "XPS",
+        "specimen": "XSBL, EXSBL, EXTM",
+        "notes": "survey spectra and C 1s / O 1s high-resolution spectra",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DSC",
+        "name": "differential scanning calorimetry (DSC)",
+        "technique": "DSC",
+        "specimen": "XSBL, EXSBL, EXTM, ETGSO",
+        "notes": "used to observe structural changes in molecular segments and determine Tg; cyclic test from -60 to 180 °C for ETGSO",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DMA",
+        "name": "dynamic mechanical analysis (DMA)",
+        "technique": "DMA",
+        "specimen": "XSBL, EXSBL, EXTM, ETGSO",
+        "notes": "tan delta and storage modulus vs temperature",
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-AFM",
+        "name": "atomic force microscopy (AFM)",
+        "technique": "AFM",
+        "specimen": "XSBL and EXTM adhesive layers",
+        "notes": "used to illustrate micro-phase separation (hard/soft phase modulus contrast); only textual description recorded",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-lap-shear",
+        "name": "lap shear strength test",
+        "technique": "lap shear (single lap joint, shear strength)",
+        "specimen": "wood lap joint specimens bonded under ≈0.3 MPa for 120 s and aged 12 h",
+        "notes": "dry and wet lap shear strength; also performed across temperatures (80 to -196 °C) and after solvent immersion",
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-moisture-absorption",
+        "name": "moisture absorption and boiling residue tests",
+        "technique": "moisture absorption / boiling residue",
+        "specimen": "ETGSO adhesive layer",
+        "notes": "assessed water resistance of adhesive layer",
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-adhesive-tensile",
+        "name": "adhesive layer tensile test",
+        "technique": "tensile (stress-strain of adhesive layer)",
+        "specimen": "adhesive layer",
+        "notes": "used to quantify toughness",
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-dynamic-contact-angle",
+        "name": "dynamic contact angle / wetting test",
+        "technique": "dynamic contact angle measurement",
+        "specimen": "ETGSO on wood surface; adhesive films with deionized water",
+        "notes": "wetting behavior and surface energy",
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DFT",
+        "name": "density functional theory (DFT) calculation",
+        "technique": "DFT (electrostatic potential and interaction energy calculation)",
+        "specimen": "polymer models before and after modification",
+        "notes": "computational, not experimental",
+        "evidence_refs": [
+          "EV-000023"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-rheology",
+        "name": "dynamic rheological analysis",
+        "technique": "rheology (oscillatory, G′/G″ and complex viscosity)",
+        "specimen": "ETGSO adhesive",
+        "notes": "temperature sweep from -10 to 85 °C and cyclic temperature tests (six cycles)",
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-temperature-dependent-FTIR",
+        "name": "temperature-dependent FTIR",
+        "technique": "FTIR (variable temperature)",
+        "specimen": "ETGSO",
+        "notes": "spectra from 5 to 80 °C",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-DLS",
+        "name": "dynamic light scattering (DLS) zeta potential and particle size",
+        "technique": "DLS",
+        "specimen": "emulsion samples before and after modification",
+        "notes": "zeta potential and hydrodynamic diameter",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-MCC",
+        "name": "microcalorimeter (MCC) test",
+        "technique": "MCC",
+        "specimen": "XSBL and ETGSO",
+        "notes": "total heat release and peak heat release rate",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-LOI",
+        "name": "Limiting Oxygen Index (LOI) test",
+        "technique": "LOI",
+        "specimen": "XSBL and ETGSO",
+        "notes": "flame retardancy",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP-solvent-immersion",
+        "name": "solvent immersion / swelling test",
+        "technique": "immersion swelling and residual lap shear strength",
+        "specimen": "ETGSO lap joint samples and adhesive films",
+        "notes": "soaking in dimethylacetamide, silicone oil, ethanol (40 days) and acetone, toluene, chloroform, concentrated sulfuric acid, dimethylsulfoxide, concentrated alkali (36 days)",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR-TGA-max-decomp-T",
+        "material": "MC-ETGSO",
+        "property": "maximum_thermal_decomposition_temperature",
+        "value": 433,
+        "unit": "°C",
+        "value_type": "numerical",
+        "notes": "author states value 'remained ≈433 °C' after modification, reported for the modified emulsion series",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-residual-mass-initial",
+        "material": "MC-XSBL",
+        "property": "residual_mass_TGA",
+        "value": 2.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-TGA-residual-mass-final",
+        "material": "MC-ETGSO",
+        "property": "residual_mass_TGA",
+        "value": 6.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000034"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DSC-Tg-XSBL",
+        "material": "MC-XSBL",
+        "property": "glass_transition_temperature",
+        "value": -14,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DSC-Tg-EXSBL",
+        "material": "MC-EXSBL",
+        "property": "glass_transition_temperature",
+        "value": -8,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000036"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DSC-Tg-EXTM",
+        "material": "MC-EXTM",
+        "property": "glass_transition_temperature",
+        "value": 5,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000037"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DSC-Tg-ETGSO",
+        "material": "MC-ETGSO",
+        "property": "glass_transition_temperature",
+        "value": 9,
+        "unit": "°C",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000038"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-dry-oxidation-time-start",
+        "material": "MC-EXSBL",
+        "material_note": "adhesive lap joint during epoxidation-time screening (prior to TAM/filler addition)",
+        "process": "PC-EXSBL-epoxidation",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 1.49,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000039"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-dry-oxidation-time-max",
+        "material": "MC-EXSBL",
+        "material_note": "adhesive lap joint during epoxidation-time screening (prior to TAM/filler addition)",
+        "process": "PC-EXSBL-epoxidation",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 3.13,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-wet-oxidation-time-start",
+        "material": "MC-EXSBL",
+        "material_note": "adhesive lap joint during epoxidation-time screening (prior to TAM/filler addition)",
+        "process": "PC-EXSBL-epoxidation",
+        "protocol": "TP-lap-shear",
+        "property": "wet_lap_shear_strength",
+        "value": 0.53,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-wet-oxidation-time-max",
+        "material": "MC-EXSBL",
+        "material_note": "adhesive lap joint during epoxidation-time screening (prior to TAM/filler addition)",
+        "process": "PC-EXSBL-epoxidation",
+        "protocol": "TP-lap-shear",
+        "property": "wet_lap_shear_strength",
+        "value": 1.16,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-dry-TAM-1wt",
+        "material": "MC-EXTM",
+        "process": "PC-EXTM-crosslinking",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 3.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-wet-TAM-1wt",
+        "material": "MC-EXTM",
+        "process": "PC-EXTM-crosslinking",
+        "protocol": "TP-lap-shear",
+        "property": "wet_lap_shear_strength",
+        "value": 1.58,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-dry-simple-blend",
+        "material": "MC-EXTM",
+        "material_note": "control: AM and TAIC simply blended with EXSBL (not TMA prepolymer)",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 2.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "control specimen (simple blend), material identity differs from EXTM",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-dry-ETGSO",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 4.03,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-wet-ETGSO",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "wet_lap_shear_strength",
+        "value": 1.96,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-moisture-absorption-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-moisture-absorption",
+        "property": "moisture_absorption_rate",
+        "value": 4.76,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-boiling-residue-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-moisture-absorption",
+        "property": "boiling_residue_rate",
+        "value": 95.37,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000050"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-debonding-work-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-lap-shear",
+        "property": "debonding_work",
+        "value": 0.35,
+        "unit": "J",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000051"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-debonding-work-ETGSO",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "debonding_work",
+        "value": 2.47,
+        "unit": "J",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000052"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-toughness-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-adhesive-tensile",
+        "property": "toughness",
+        "value": 8.14,
+        "unit": "MJ/m3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000053"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-toughness-ETGSO",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-adhesive-tensile",
+        "property": "toughness",
+        "value": 15.06,
+        "unit": "MJ/m3",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000054"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-ETGSO-initial",
+        "material": "MC-ETGSO",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "initial_contact_angle_on_wood",
+        "value": 61.74,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000055"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-ETGSO-1s",
+        "material": "MC-ETGSO",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "contact_angle_on_wood_at_1s",
+        "value": 54.66,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000056"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-ETGSO-50s",
+        "material": "MC-ETGSO",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "contact_angle_on_wood_at_50s",
+        "value": 53.1,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000057"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-ETGSO-100s",
+        "material": "MC-ETGSO",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "contact_angle_on_wood_at_100s",
+        "value": 52.56,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000058"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-film-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "water_contact_angle_adhesive_film",
+        "value": 73.6,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000059"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-film-EXTM",
+        "material": "MC-EXTM",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "water_contact_angle_adhesive_film",
+        "value": 36.5,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000060"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-contact-angle-film-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-dynamic-contact-angle",
+        "property": "water_contact_angle_adhesive_film",
+        "value": 66.3,
+        "unit": "°",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000061"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-viscosity-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-rheology",
+        "property": "emulsion_viscosity",
+        "value": 128.47,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000062"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-viscosity-EXTM",
+        "material": "MC-EXTM",
+        "protocol": "TP-rheology",
+        "property": "emulsion_viscosity",
+        "value": 57.62,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000063"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-viscosity-ETGSO",
+        "material": "MC-ETGSO",
+        "process": "PC-ETGSO-formulation",
+        "protocol": "TP-rheology",
+        "property": "emulsion_viscosity",
+        "value": 108.95,
+        "unit": "mPa·s",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000064"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-rheology-recovery-cycle",
+        "material": "MC-ETGSO",
+        "protocol": "TP-rheology",
+        "property": "peak_recovery_rate_of_G_prime_G_double_prime_eta",
+        "value": 87,
+        "unit": "%",
+        "value_type": "numerical_lower_bound",
+        "notes": "single lower-bound statement covering three moduli",
+        "evidence_refs": [
+          "EV-000065"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-strength-retention-80C",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_at_80C",
+        "value": 3.77,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000066"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-shear-room-temp",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_at_room_temperature",
+        "value": 4.01,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000067"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-strength-loss-temperature-range",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_loss_80_to_minus196C",
+        "value": 6,
+        "unit": "%",
+        "value_type": "numerical_upper_bound",
+        "evidence_refs": [
+          "EV-000068"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-strength-loss-abstract-range",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_loss_temperature_range",
+        "value": 7,
+        "unit": "%",
+        "value_type": "numerical_upper_bound",
+        "notes": "abstract states <7% over −196 to 85 °C; body states <6% over 80 to −196 °C",
+        "evidence_refs": [
+          "EV-000069"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-lap-shear-LN2-60d",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "lap_shear_strength_after_liquid_nitrogen_60_days",
+        "value": 3.87,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000070"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-LN2-load-bearing",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-lap-shear",
+        "property": "load_supported_in_liquid_nitrogen",
+        "value": 10,
+        "unit": "kg",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000071"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DFT-interaction-XSBL-TAM",
+        "material": "MC-XSBL",
+        "protocol": "TP-DFT",
+        "property": "interaction_energy_with_TAM",
+        "value": 43.75,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "notes": "DFT calculated value, computational not experimental",
+        "evidence_refs": [
+          "EV-000072"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DFT-interaction-EXSBL-TAM",
+        "material": "MC-EXSBL",
+        "protocol": "TP-DFT",
+        "property": "interaction_energy_with_TAM",
+        "value": 157.01,
+        "unit": "kJ/mol",
+        "value_type": "numerical",
+        "notes": "DFT calculated value, computational not experimental",
+        "evidence_refs": [
+          "EV-000073"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-zeta-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-DLS",
+        "property": "zeta_potential",
+        "value": -92.94,
+        "unit": "mV",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000074"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-zeta-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-DLS",
+        "property": "zeta_potential",
+        "value": -43.91,
+        "unit": "mV",
+        "value_type": "numerical",
+        "notes": "endpoint of modification series; author states ETGSO zeta potential remained above 30 mV in magnitude",
+        "evidence_refs": [
+          "EV-000075"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-particle-size-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-DLS",
+        "property": "particle_size_hydrodynamic_diameter",
+        "value": 150.19,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000076"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-particle-size-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-DLS",
+        "property": "particle_size_hydrodynamic_diameter",
+        "value": 173.01,
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000077"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MCC-THR-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-MCC",
+        "property": "total_heat_release",
+        "value": 40.9,
+        "unit": "kJ/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000078"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MCC-THR-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-MCC",
+        "property": "total_heat_release",
+        "value": 38.0,
+        "unit": "kJ/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000079"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MCC-PHRR-XSBL",
+        "material": "MC-XSBL",
+        "protocol": "TP-MCC",
+        "property": "peak_heat_release_rate",
+        "value": 449.2,
+        "unit": "W/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000080"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-MCC-PHRR-ETGSO",
+        "material": "MC-ETGSO",
+        "protocol": "TP-MCC",
+        "property": "peak_heat_release_rate",
+        "value": 430.7,
+        "unit": "W/g",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000081"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-DSC-cycle-heat-flow",
+        "material": "MC-ETGSO",
+        "protocol": "TP-DSC",
+        "property": "heat_flow_peak_change_amplitude_temperature_cycle",
+        "value": 2.5,
+        "unit": "%",
+        "value_type": "numerical_upper_bound",
+        "evidence_refs": [
+          "EV-000084"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-solvent-strength-DMAc",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-solvent-immersion",
+        "property": "lap_shear_strength_after_40_days_dimethylacetamide",
+        "value": 2.89,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "order of solvents in text: dimethylacetamide, silicone oil, ethanol",
+        "evidence_refs": [
+          "EV-000085"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-solvent-strength-silicone-oil",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-solvent-immersion",
+        "property": "lap_shear_strength_after_40_days_silicone_oil",
+        "value": 3.03,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000086"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-solvent-strength-ethanol",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-solvent-immersion",
+        "property": "lap_shear_strength_after_40_days_ethanol",
+        "value": 3.22,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000087"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-solvent-strength-retention",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-solvent-immersion",
+        "property": "lap_shear_strength_retention_after_solvent_immersion",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical_lower_bound",
+        "evidence_refs": [
+          "EV-000088"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-solvent-strength-retention-36d",
+        "material": "MC-ETGSO",
+        "process": "PC-cold-press-bonding",
+        "protocol": "TP-solvent-immersion",
+        "property": "lap_shear_strength_retention_after_36_days_immersion",
+        "value": 70,
+        "unit": "%",
+        "value_type": "numerical_lower_bound",
+        "notes": "abstract reports 36 days; body solvent lap shear immersion reported as 40 days and film immersion as 36 days",
+        "evidence_refs": [
+          "EV-000089"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-swelling-rate-toluene",
+        "material": "MC-ETGSO",
+        "protocol": "TP-solvent-immersion",
+        "property": "swelling_rate_change_toluene",
+        "value": 42.5,
+        "unit": "%",
+        "value_type": "numerical",
+        "notes": "author's word 'improved' recorded verbatim; direction relative to XSBL baseline not further interpreted",
+        "evidence_refs": [
+          "EV-000090"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-swelling-rate-chloroform",
+        "material": "MC-ETGSO",
+        "protocol": "TP-solvent-immersion",
+        "property": "swelling_rate_change_chloroform",
+        "value": 45.8,
+        "unit": "%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000091"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-emulsion-storage-stability",
+        "material": "MC-ETGSO",
+        "protocol": "TP-DLS",
+        "property": "emulsion_storage_stability_without_breaking",
+        "value": 28,
+        "unit": "days",
+        "value_type": "numerical",
+        "notes": "storage stability observation",
+        "evidence_refs": [
+          "EV-000092"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR-67percent",
+        "material": "MC-EXTM",
+        "material_note": "control: AM and TAIC simply blended with EXSBL (not TMA prepolymer)",
+        "protocol": "TP-lap-shear",
+        "property": "dry_lap_shear_strength",
+        "value": 2.0,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "notes": "duplicate placeholder id containing 2.00 MPa control value; retained as separate record for source fidelity",
+        "evidence_refs": [
+          "EV-000093"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME-polarization-intermolecular-interaction-Tg",
+        "driver": "polarization of the molecular segments (introduction of polar epoxy/hydroxyl groups) enhancing intermolecular interactions",
+        "response_property": "glass_transition_temperature",
+        "direction": "up",
+        "material_family": "carboxylated styrene-butadiene latex (XSBL) and its epoxidized derivative (EXSBL)",
+        "scope_features": "assigns the Tg rise from XSBL to EXSBL to segment polarization and enhanced intermolecular interactions; author additionally attributes some self-crosslinking to hydroxyl radicals generated by hydrogen peroxide",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DSC-Tg-XSBL",
+          "PR-DSC-Tg-EXSBL"
+        ],
+        "evidence_refs": [
+          "EV-000094"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-crosslinking-network-Tg",
+        "driver": "formation of a crosslinking structure after TAM addition",
+        "response_property": "glass_transition_temperature",
+        "direction": "up",
+        "material_family": "EXSBL-TAM physical-chemical multi-crosslinking network (EXTM)",
+        "scope_features": "author states the Tg increase indicates crosslinking structure formation in the adhesive",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DSC-Tg-EXSBL",
+          "PR-DSC-Tg-EXTM"
+        ],
+        "evidence_refs": [
+          "EV-000095"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-filler-adsorption-chain-entanglement-Tg",
+        "driver": "adsorption of the EXTM molecular chain with KH550-SiO2 causing entanglement of the molecular chains that hinders their relative motion",
+        "response_property": "glass_transition_temperature",
+        "direction": "up",
+        "material_family": "KH550-SiO2 filled EXTM (ETGSO)",
+        "scope_features": "explains the Tg increase from EXTM to ETGSO",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DSC-Tg-EXTM",
+          "PR-DSC-Tg-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000096"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-crosslinking-network-thermal-stability",
+        "driver": "crosslinking network structure",
+        "response_property": "residual_mass_TGA",
+        "direction": "up",
+        "material_family": "crosslinked EXSBL-based emulsion adhesive (ETGSO)",
+        "scope_features": "author states the crosslinking network improved thermal stability of ETGSO; maximum decomposition temperature remained approximately unchanged at ≈433 °C",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-TGA-residual-mass-initial",
+          "PR-TGA-residual-mass-final"
+        ],
+        "evidence_refs": [
+          "EV-000097"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-polarization-self-crosslinking-nail-structure-strength",
+        "driver": "polarization of molecular segments and partial self-crosslinking promoting formation of a strong glue nail structure",
+        "response_property": "lap_shear_strength",
+        "direction": "up",
+        "material_family": "epoxidized XSBL emulsion adhesive",
+        "scope_features": "offered to explain the monotonic increase of dry and wet lap shear strength with oxidation time; limited by emulsion stability after 5 h",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-lap-dry-oxidation-time-start",
+          "PR-lap-dry-oxidation-time-max",
+          "PR-lap-wet-oxidation-time-start",
+          "PR-lap-wet-oxidation-time-max"
+        ],
+        "evidence_refs": [
+          "EV-000098"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-prepolymer-TAM-interactions-crosslinking-strength",
+        "driver": "strong intermolecular interactions between prepolymer TAM and EXSBL plus the covalent crosslinking network formed by the ring-opening reaction",
+        "response_property": "dry_lap_shear_strength",
+        "direction": "up",
+        "material_family": "EXTM adhesive versus simple AM/TAIC blend in EXSBL",
+        "scope_features": "author compares EXTM with the simple blend control; not a general causal proof",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-lap-dry-simple-blend"
+        ],
+        "evidence_refs": [
+          "EV-000099"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-chemical-physical-multicrosslinking-moisture-resistance",
+        "driver": "chemical-physical multi-crosslinking structure",
+        "response_property": "moisture_resistance_and_wet_shear_strength",
+        "direction": "up",
+        "material_family": "ETGSO adhesive layer",
+        "scope_features": "author states the multi-crosslinking structure can resist moisture erosion, providing wet shear strength",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-moisture-absorption-ETGSO",
+          "PR-boiling-residue-ETGSO",
+          "PR-lap-wet-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000101"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-noncovalent-energy-dissipation-toughness",
+        "driver": "strong non-covalent interactions within the polymer enabling energy dissipation during the peeling process",
+        "response_property": "toughness_and_debonding_work",
+        "direction": "up",
+        "material_family": "ETGSO versus XSBL adhesive",
+        "scope_features": "offered to explain the increase in adhesive toughness and debonding work",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-toughness-XSBL",
+          "PR-toughness-ETGSO",
+          "PR-debonding-work-XSBL",
+          "PR-debonding-work-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000102"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-moisture-evaporation-nail-structure",
+        "driver": "moisture evaporation-driven formation of a biomimetic “nail” structure through phase separation, combined with chemical crosslinking network regulation",
+        "response_property": "mechanical_anchoring_and_curing",
+        "direction": "up",
+        "material_family": "aqueous XSBL-based emulsion adhesive on porous wood",
+        "scope_features": "author states the synergistic mechanism allows efficient curing by emulsion infiltration at room temperature; wetting/infiltration time dependence claims stabilization of the infiltration process within ≈50 s",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-contact-angle-ETGSO-initial",
+          "PR-contact-angle-ETGSO-1s",
+          "PR-contact-angle-ETGSO-50s"
+        ],
+        "evidence_refs": [
+          "EV-000103"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-polarity-wettability-interfacial-adhesion",
+        "driver": "increased polarity from epoxidation and ring-opening (more polar hydroxyl groups, enhanced electrostatic potential difference)",
+        "response_property": "interfacial_wettability_and_contact_angle",
+        "direction": "down",
+        "material_family": "XSBL, EXSBL and EXTM adhesive films; ETGSO on wood",
+        "scope_features": "author states polar structure improves interfacial adhesion and wetting; the filler addition partially reverses the contact angle decrease to balance wettability and residue",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-contact-angle-film-XSBL",
+          "PR-contact-angle-film-EXTM",
+          "PR-contact-angle-film-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000104"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-polarity-infiltration-nail-strength",
+        "driver": "polar structure of the adhesive promoting infiltration into wood, controlling adhesive nail depth",
+        "response_property": "interfacial_adhesion_and_bonding_strength",
+        "direction": "up",
+        "material_family": "modified XSBL-based adhesive on wood",
+        "scope_features": "author states the deeper the adhesive nails, the stronger the bonding strength; infiltration process controllable within ≈50 s",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000105"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-rigid-backbone-hydrogen-bond-synergy-low-temperature",
+        "driver": "synergistic effect between the controllable chemical crosslinking rigid backbone and the dynamic hydrogen bond network restricting thermal shrinkage of molecular segments",
+        "response_property": "low_temperature_volume_stability_and_anti-brittleness",
+        "direction": "up",
+        "material_family": "ETGSO versus MUF, epoxy resin and polyurethane resin control adhesives",
+        "scope_features": "author states macro morphology showed ETGSO remained smooth and intact after liquid nitrogen freezing while control adhesives underwent significant volume shrinkage and brittle fracture",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-LN2-load-bearing",
+          "PR-lap-shear-LN2-60d"
+        ],
+        "evidence_refs": [
+          "EV-000108"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-low-temperature-crosslinking-strengthening-then-embrittlement",
+        "driver": "strengthening of the crosslinking structure at low temperatures, followed by embrittlement and stress concentration with excessive immersion time",
+        "response_property": "lap_shear_strength",
+        "direction": "non_monotonic",
+        "material_family": "ETGSO lap joint on poplar",
+        "scope_features": "offered to explain the initial increase in strength after liquid nitrogen immersion and a relative decrease after excessive immersion",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-lap-shear-LN2-60d",
+          "PR-strength-retention-80C"
+        ],
+        "evidence_refs": [
+          "EV-000109"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-epoxidation-polar-transition-interaction-energy",
+        "driver": "epoxidation facilitating the critical transition of XSBL from non-polar to polar state, enabling strong hydrogen bond interactions between EXSBL and TAM",
+        "response_property": "interaction_energy_and_cohesive_bonding_stability",
+        "direction": "up",
+        "material_family": "XSBL/EXSBL with multi-arm amine prepolymer TAM",
+        "scope_features": "interpretation of DFT-calculated interaction energies; computational model, not a general experimental proof of causality",
+        "mechanism_category": "classical_theory",
+        "support_list": [
+          "PR-DFT-interaction-XSBL-TAM",
+          "PR-DFT-interaction-EXSBL-TAM"
+        ],
+        "evidence_refs": [
+          "EV-000110"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-crosslinking-silica-flame-retardancy",
+        "driver": "formation of the multi-crosslinking structure and synergistic effect of silica",
+        "response_property": "flame_retardancy",
+        "direction": "up",
+        "material_family": "silica-hybridized ETGSO versus XSBL",
+        "scope_features": "author states LOI increased from 15.23% to 20.17%; MCC heat release reductions also reported",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-MCC-THR-XSBL",
+          "PR-MCC-THR-ETGSO",
+          "PR-MCC-PHRR-XSBL",
+          "PR-MCC-PHRR-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000111"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-dense-hybrid-network-thermodynamic-stability",
+        "driver": "dense organic-inorganic hybrid network structure of the adhesive",
+        "response_property": "thermodynamic_and_molecular_structural_stability_under_temperature_cycling",
+        "direction": "up",
+        "material_family": "ETGSO adhesive",
+        "scope_features": "author attributes the stable heat flow difference and essentially unchanged Tg across −60–180 °C to this structure",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-DSC-cycle-heat-flow"
+        ],
+        "evidence_refs": [
+          "EV-000112"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-dense-crosslinking-network-solvent-resistance",
+        "driver": "denser crosslinking network structure and the role of the multi-crosslinking network in preventing adhesive layer swelling, combined with a strong adhesive structure",
+        "response_property": "solvent_resistance_and_swelling_resistance",
+        "direction": "up",
+        "material_family": "ETGSO adhesive layer and lap joints in solvents",
+        "scope_features": "author states only slight swelling occurred in toluene and chloroform and minimal effect from other solvents; swelling rate changes reported as improved by 42.5% and 45.8%",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-solvent-strength-DMAc",
+          "PR-solvent-strength-silicone-oil",
+          "PR-solvent-strength-ethanol",
+          "PR-solvent-strength-retention",
+          "PR-swelling-rate-toluene",
+          "PR-swelling-rate-chloroform"
+        ],
+        "evidence_refs": [
+          "EV-000113"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-oxidation-ring-opening-lowers-surface-charge-zeta",
+        "driver": "oxidation of double bonds to epoxy groups and ring opening of epoxy to hydroxyl groups reducing surface charge density, compressing the surface electrical layer of the water-in-oil emulsion",
+        "response_property": "zeta_potential",
+        "direction": "down",
+        "material_family": "modified XSBL emulsion",
+        "scope_features": "author states ETGSO zeta potential remained above 30 mV in magnitude, indicating a stable microscopic state",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-zeta-XSBL",
+          "PR-zeta-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000115"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-multicrosslinking-particle-aggregation-size",
+        "driver": "multi-crosslinking network (covalent crosslinking from ring-opening and physical crosslinking dominated by hydrogen bonds) promoting particles to reorganize into porous aggregates",
+        "response_property": "particle_size_hydrodynamic_diameter",
+        "direction": "up",
+        "material_family": "modified XSBL emulsion",
+        "scope_features": "author states particle size variation was small overall, indicating a stable microscopic state",
+        "mechanism_category": "empirical_rule",
+        "support_list": [
+          "PR-particle-size-XSBL",
+          "PR-particle-size-ETGSO"
+        ],
+        "evidence_refs": [
+          "EV-000116"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME-amino-silica-interactions-dispersibility",
+        "driver": "amino groups on amine-functionalized silica forming strong interactions with polar functional groups on the emulsion molecules",
+        "response_property": "water_solubility_and_dispersibility",
+        "direction": "up",
+        "material_family": "KH550-SiO2 in the emulsion adhesive system",
+        "scope_features": "author states this makes the modified silica more suitable for use in emulsion systems compared to unmodified SiO2",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000117"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

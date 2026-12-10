@@ -1,0 +1,681 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_GelMA",
+        "name": "GelMA (gelatin methacryloyl)",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_GelMA_microspheres",
+        "name": "GelMA microspheres (GM)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_GelMA",
+            "role": "matrix"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_GM_PDA",
+        "name": "GM@PDA (polydopamine-coated GelMA microspheres)",
+        "material_type": "crosslinked",
+        "components": [
+          {
+            "ref": "MC_GelMA_microspheres",
+            "role": "core_microsphere"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_GMPDA_LipoEbselen",
+        "name": "GM@PDA@Lipo-Ebselen",
+        "material_type": "composite",
+        "components": [
+          {
+            "ref": "MC_GM_PDA",
+            "role": "matrix_microsphere"
+          },
+          {
+            "ref": "MC_Lipo_Ebselen",
+            "role": "adsorbed_liposome"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Liposome",
+        "name": "Liposome (empty)",
+        "material_type": "blend",
+        "components": [],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_Lipo_Ebselen",
+        "name": "Ebselen liposome (Lipo-Ebselen)",
+        "material_type": "blend",
+        "components": [],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_PDA",
+        "name": "Polydopamine (PDA)",
+        "material_type": "homopolymer",
+        "components": [],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_GelMA_synthesis",
+        "process_stage": "synthesis",
+        "name": "Synthesis of GelMA",
+        "description": "Gelatin dissolved in PBS at 60 °C; methacrylic anhydride added via microsyringe pump; reaction terminated with PBS; dialyzed and lyophilized.",
+        "inputs": [],
+        "products": [
+          "MC_GelMA"
+        ],
+        "conditions": {
+          "temperature": "60 °C",
+          "addition_rate": "0.25 mL min-1",
+          "addition_duration": "2 h",
+          "dialysis_temperature": "38 °C",
+          "dialysis_duration": "3 to 4 days"
+        },
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_GelMA_microsphere_prep",
+        "process_stage": "processing",
+        "name": "Microfluidic preparation and UV crosslinking of GelMA microspheres",
+        "description": "GelMA/photoinitiator water phase and Span80/paraffin oil phase injected into microfluidic device; pre-gel droplets formed by shear force and hydrophobic interaction; UV irradiation to crosslink; washed with deionized water and acetone.",
+        "inputs": [
+          "MC_GelMA"
+        ],
+        "products": [
+          "MC_GelMA_microspheres"
+        ],
+        "conditions": {
+          "UV": "ultraviolet irradiation"
+        },
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_PDA_coating",
+        "process_stage": "synthesis",
+        "name": "PDA surface grafting on GelMA microspheres",
+        "description": "GelMA microspheres immersed in dopamine/Tris solution (pH 8.5) with stirring 12 h; excess dopamine washed.",
+        "inputs": [
+          "MC_GelMA_microspheres"
+        ],
+        "products": [
+          "MC_GM_PDA"
+        ],
+        "conditions": {
+          "dopamine_concentration": "2 mg mL-1",
+          "Tris_concentration": "10 mM",
+          "pH": "8.5",
+          "stirring_duration": "12 h"
+        },
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_Lipo_Ebselen_prep",
+        "process_stage": "synthesis",
+        "name": "Preparation of Ebselen-loaded liposomes",
+        "description": "Ebselen, cholesterol and lecithin dissolved in chloroform simultaneously; same thin-film dispersion operations as empty liposomes; shielded from light.",
+        "inputs": [],
+        "products": [
+          "MC_Lipo_Ebselen"
+        ],
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_liposome_loading",
+        "process_stage": "processing",
+        "name": "Ebselen liposome loading onto GM@PDA",
+        "description": "GM@PDA immersed in Ebselen liposome solution and shaken at 37 °C for 24 h for dynamic absorption; unabsorbed liposome washed thrice with PBS.",
+        "inputs": [
+          "MC_GM_PDA",
+          "MC_Lipo_Ebselen"
+        ],
+        "products": [
+          "MC_GMPDA_LipoEbselen"
+        ],
+        "conditions": {
+          "temperature": "37 °C",
+          "shaking_duration": "24 h"
+        },
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_SEM",
+        "name": "SEM imaging of microspheres",
+        "technique": "scanning electron microscope",
+        "instrument": "FEI Sirion 200, USA",
+        "sample_prep": "freeze-dried microsphere",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_DLS",
+        "name": "DLS liposome size measurement",
+        "technique": "dynamic light scattering",
+        "instrument": "Zetasizer Nano S, Malvern, UK",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_TEM",
+        "name": "TEM imaging of liposomes",
+        "technique": "transmission electron microscope",
+        "instrument": "Tecnai G2 Spirit Biotwin, US",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_swelling",
+        "name": "Swelling test of GM@PDA",
+        "technique": "gravimetric swelling measurement",
+        "sample_spec": "3 mg freeze-dried GM@PDA",
+        "medium": "1 mL deionized water",
+        "conditions": {
+          "temperature": "37 °C",
+          "shaking": "100 rpm min-1",
+          "centrifugation": "3000 rpm, 3 min"
+        },
+        "evidence_refs": [
+          "EV-000017"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_drug_release",
+        "name": "Ebselen in vitro release",
+        "technique": "dialysis with UV/Visible spectrophotometry",
+        "instrument": "UV/Visible Photometer-5100 (METASH, China)",
+        "sample_spec": "equal amounts of Ebselen liposomes and GM@PDA@Lipo-Ebselen in sealed dialysis bags",
+        "medium": "30 mL deionized water",
+        "conditions": {
+          "temperature": "37 °C",
+          "shaking": "100 rpm min-1",
+          "sampling": "1 mL collected and replaced by 1 mL deionized water"
+        },
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_CCK8",
+        "name": "CCK-8 cytotoxicity assay",
+        "technique": "CCK-8 colorimetric assay",
+        "instrument": "FlexStation 3 microplate reader (Molecular Devices, Japan)",
+        "sample_spec": "HEI-OC1 cells 0.5 × 10^4 mL-1 in 96-well plate",
+        "conditions": {
+          "incubation_time": "45 min",
+          "absorbance_wavelength": "450 nm"
+        },
+        "evidence_refs": [
+          "EV-000019"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_IVIS",
+        "name": "IVIS fluorescence retention imaging",
+        "technique": "in vivo imaging system (IVIS)",
+        "instrument": "Xenogen, Hopkinton, MA, USA",
+        "conditions": {
+          "excitation_wavelength": "748 nm",
+          "emission_wavelength": "780 nm",
+          "imaging_days": "1, 3, 5, 7, 10"
+        },
+        "evidence_refs": [
+          "EV-000020"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_ROS",
+        "name": "Intracellular ROS measurement",
+        "technique": "DCFH-DA fluorescence with confocal microscopy and flow cytometry",
+        "instrument": "ZEISS laser confocal microscope; BD LSR Fortessa flow cytometer",
+        "sample_spec": "HEI-OC1 cells",
+        "conditions": {
+          "DCFH-DA_concentration": "10 µm",
+          "incubation_temperature": "33 °C",
+          "incubation_time": "30 min",
+          "excitation": "488 nm",
+          "emission": "525 nm"
+        },
+        "evidence_refs": [
+          "EV-000021"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_JC1",
+        "name": "Mitochondrial membrane potential JC-1 assay",
+        "technique": "JC-1 fluorescence with confocal microscopy",
+        "instrument": "ZEISS laser confocal microscope",
+        "sample_spec": "treated HEI-OC1 cells",
+        "conditions": {
+          "JC-1_concentration": "10 µm",
+          "staining_time": "20 min"
+        },
+        "evidence_refs": [
+          "EV-000022"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_immunofluorescence",
+        "name": "Immunofluorescence staining and confocal imaging of cochlea",
+        "technique": "immunofluorescence with confocal microscopy",
+        "instrument": "Zeiss confocal laser microscope (Carl Zeiss Microscopy, Jena, Germany)",
+        "sample_spec": "cochlea basement membrane",
+        "conditions": {
+          "primary_antibodies": "rabbit polyclonal anti-myosin VIIa 1:200; mouse anti-CTBP2 1:200, overnight at 4 °C",
+          "secondary_antibodies": "goat anti-rabbit 1:200; Alexa Fluor 633 goat anti-mouse 1:200, room temperature 3 h"
+        },
+        "evidence_refs": [
+          "EV-000024"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_LipoEbselen_loading_capacity",
+        "material": "MC_GMPDA_LipoEbselen",
+        "process": "PC_liposome_loading",
+        "protocol": null,
+        "property": "ebselen_liposome_loading_capacity",
+        "value": 25,
+        "uncertainty": "± 1",
+        "unit": "µg mg-1",
+        "basis": "per mg microspheres",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000025"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GelMA_microsphere_diameter",
+        "material": "MC_GelMA_microspheres",
+        "process": "PC_GelMA_microsphere_prep",
+        "protocol": null,
+        "property": "microsphere_diameter",
+        "value": 96,
+        "uncertainty": "± 7",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000026"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GM_PDA_microsphere_diameter",
+        "material": "MC_GM_PDA",
+        "process": "PC_PDA_coating",
+        "protocol": null,
+        "property": "microsphere_diameter",
+        "value": 97,
+        "uncertainty": "± 8",
+        "unit": "µm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000027"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_empty_liposome_size",
+        "material": "MC_Liposome",
+        "process": null,
+        "protocol": "TP_DLS",
+        "property": "average_particle_size",
+        "value": 91,
+        "uncertainty": "± 1",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000028"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_empty_liposome_PDI",
+        "material": "MC_Liposome",
+        "process": null,
+        "protocol": "TP_DLS",
+        "property": "polydispersity_index",
+        "value": 0.2,
+        "unit": null,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000029"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Ebselen_liposome_size",
+        "material": "MC_Lipo_Ebselen",
+        "process": "PC_Lipo_Ebselen_prep",
+        "protocol": "TP_DLS",
+        "property": "average_particle_size",
+        "value": 141,
+        "uncertainty": "± 2",
+        "unit": "nm",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000030"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_Ebselen_liposome_PDI",
+        "material": "MC_Lipo_Ebselen",
+        "process": "PC_Lipo_Ebselen_prep",
+        "protocol": "TP_DLS",
+        "property": "polydispersity_index",
+        "value": 0.2,
+        "unit": null,
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000031"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GM_PDA_swelling_2h",
+        "material": "MC_GM_PDA",
+        "process": "PC_PDA_coating",
+        "protocol": "TP_swelling",
+        "property": "swelling_rate",
+        "value": 904,
+        "uncertainty": "± 102",
+        "unit": "wt.%",
+        "time_point": "2 h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000032"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GM_PDA_swelling_8h",
+        "material": "MC_GM_PDA",
+        "process": "PC_PDA_coating",
+        "protocol": "TP_swelling",
+        "property": "swelling_rate",
+        "value": 911,
+        "uncertainty": "± 34",
+        "unit": "wt.%",
+        "time_point": "8 h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000033"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_HEIOC1_GMPDA_LipoEbselen_viability",
+        "material": "MC_GMPDA_LipoEbselen",
+        "process": "PC_liposome_loading",
+        "protocol": "TP_CCK8",
+        "property": "cell_viability",
+        "value": 131,
+        "uncertainty": "± 4",
+        "unit": "%",
+        "condition": "6 µg mL-1 Ebselen equivalent",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000035"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_OHC_survival_GMPDA_LipoEbselen_32kHz",
+        "material": "MC_GMPDA_LipoEbselen",
+        "process": "PC_liposome_loading",
+        "protocol": "TP_immunofluorescence",
+        "property": "outer_hair_cell_survival_rate",
+        "value": 93,
+        "uncertainty": "± 2",
+        "unit": "%",
+        "condition": "32 kHz",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000040"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_LipoEbselen_release_balance_time",
+        "material": "MC_Lipo_Ebselen",
+        "process": "PC_Lipo_Ebselen_prep",
+        "protocol": "TP_drug_release",
+        "property": "release_equilibration_time",
+        "value": 12,
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000041"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_GMPDA_release_balance_time",
+        "material": "MC_GMPDA_LipoEbselen",
+        "process": "PC_liposome_loading",
+        "protocol": "TP_drug_release",
+        "property": "release_equilibration_time",
+        "value": 500,
+        "unit": "h",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000042"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": [
+      {
+        "id": "ME_PDA_catechol_adhesion",
+        "name": "PDA catechol/amine-mediated adhesion to round window membrane",
+        "driver": "Positively charged primary amine groups and catechol groups of the polydopamine coating",
+        "response_property": "adhesion of microspheres to RWM and retention in middle ear cavity",
+        "direction": "increase",
+        "material_family": "polydopamine-coated hydrogel microspheres (mussel-inspired adhesive biomaterials)",
+        "scope_features": "Requires PDA surface coating formed by oxidation/rearrangement of dopamine to 5,6-dihydroxyindole or 5,6-indolequinone and catechol/o-quinone reaction; adhesive function relies on electrostatic interaction plus high-strength coordination bonds and hydrogen bonds with RWM; stated to enable adhesion to almost all types of surfaces and to be suitable in aqueous/wet environments.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000043"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_PDA_retention_prolongs_drug_release",
+        "name": "PDA adhesion prolongs middle ear retention enabling sustained drug release",
+        "driver": "Enhanced adhesion of GM@PDA to RWM increasing residence time in the middle ear cavity",
+        "response_property": "retention time of liposomal drug in middle ear cavity and sustained drug release",
+        "direction": "increase",
+        "material_family": "PDA-coated GelMA microspheres loaded with Ebselen liposomes",
+        "scope_features": "Attributed to mussel-inspired adhesive PDA coating on the microspheres in the semi-open middle ear cavity; carrier hydrogels without sufficient adhesion are stated to be difficult to maintain continuous release in vivo.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000044"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_swelling_enables_liposome_loading",
+        "name": "Sponge-like 3D network swelling enables liposome loading",
+        "driver": "Hydrophilic polymer groups forming a sponge-like 3D network structure with high fluid uptake (swelling capacity)",
+        "response_property": "liposome loading amount",
+        "direction": "increase",
+        "material_family": "GM@PDA porous hydrogel microspheres",
+        "scope_features": "Stated as the physical basis allowing GM@PDA to load liposomes; higher swelling capacity corresponds to higher loading of liposomes.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000045"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_GMPDA_antioxidant_mitochondrial_protection",
+        "name": "GM@PDA@Lipo-Ebselen reduces ROS and restores mitochondrial membrane potential",
+        "driver": "Ebselen delivered via liposome-loaded adhesive microspheres (antioxidant action)",
+        "response_property": "intracellular ROS level and mitochondrial membrane potential (mitochondrial function)",
+        "direction": "decrease",
+        "material_family": "Ebselen liposome-loaded PDA-coated GelMA microspheres in H2O2-treated HEI-OC1 cells",
+        "scope_features": "Observed in H2O2-induced oxidative damage cell model; H2O2 is stated to trigger mitochondrial dysfunction and excessive ROS production leading to cell damage; GM@PDA@Lipo-Ebselen stated to improve mitochondrial function and reduce cell damage.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000046"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_liposome_membrane_transport_hypothesis",
+        "name": "Speculative mechanism: liposome membrane structure enhances intracellular drug transport",
+        "driver": "Cell-like membrane structure of liposomes",
+        "response_property": "intracellular drug concentration and therapeutic effect",
+        "direction": "increase",
+        "material_family": "liposome-encapsulated Ebselen delivered from GM@PDA",
+        "scope_features": "Explicitly presented by the authors as speculation; proposed to explain why sustained release lowers extracellular Ebselen concentration at the same time points yet gives a better therapeutic effect.",
+        "mechanism_category": "author_hypothesis",
+        "evidence_refs": [
+          "EV-000047"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_NIHL_OHC_loss_frequency_dependence",
+        "name": "Noise-induced OHC loss increases with frequency and underlies hearing threshold shift",
+        "driver": "Noise exposure damaging outer hair cells",
+        "response_property": "outer hair cell survival rate and ABR hearing threshold",
+        "direction": "decrease",
+        "material_family": "NIHL mouse model (C57 BL/6J) treated with Ebselen liposome-loaded microspheres",
+        "scope_features": "OHC loss stated to increase with increasing frequency after noise exposure, while IHC survival was neither affected by frequency nor by effective treatment; authors note OHC loss is possibly not the only factor impacting hearing, since OHC losses at 8k and 16k were small yet hearing differences were significant.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000048"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "ME_preserving_OHC_and_ribbons_alleviates_NIHL",
+        "name": "Preservation of OHC and ribbon synapses alleviates NIHL",
+        "driver": "Protection of outer hair cells and Ctbp2-positive ribbon synapses by GM@PDA@Lipo-Ebselen",
+        "response_property": "hearing function (ABR threshold) in noise-induced hearing loss",
+        "direction": "increase",
+        "material_family": "Ebselen liposome-loaded PDA-coated GelMA microspheres in NIHL mice",
+        "scope_features": "Authors state the change in synapse number at 16 kHz affects hearing function and the 32 kHz hearing change is affected by both OHC number and synapses; the factors directly affecting hearing at 8 kHz remain unidentified.",
+        "mechanism_category": "empirical_rule",
+        "evidence_refs": [
+          "EV-000049"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ]
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

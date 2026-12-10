@@ -1,0 +1,287 @@
+{
+  "schema": "polywiki-five-entity-v1.0-rc2-candidate",
+  "entities": {
+    "MaterialComposition": [
+      {
+        "id": "MC_hydroxytyrosol",
+        "name": "hydroxytyrosol",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000001"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_HYMA_monomer",
+        "name": "hydroxytyrosol-bearing methacrylate (4)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000002"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_EHMA",
+        "name": "2-ethylhexyl methacrylate (EHMA)",
+        "material_type": "small_molecule",
+        "components": [],
+        "evidence_refs": [
+          "EV-000003"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_poly4d",
+        "name": "poly4d",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_EHMA",
+            "role": "comonomer",
+            "amount": 93,
+            "unit": "mol%",
+            "basis": "feed"
+          },
+          {
+            "ref": "MC_HYMA_monomer",
+            "role": "comonomer",
+            "amount": 7,
+            "unit": "mol%",
+            "basis": "feed"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000005"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "MC_poly4",
+        "name": "poly4 (EHMA-co-hydroxytyrosol methacrylate)",
+        "material_type": "copolymer",
+        "components": [
+          {
+            "ref": "MC_EHMA",
+            "role": "comonomer"
+          },
+          {
+            "ref": "MC_HYMA_monomer",
+            "role": "comonomer"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000004"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "ProcessCondition": [
+      {
+        "id": "PC_HT_biosynthesis",
+        "name": "biosynthesis of hydroxytyrosol from glucose by E. coli HTY25",
+        "stage": "synthesis",
+        "operations": [
+          "cultivation of E. coli HTY25 in 3 L jar-fermenter with glucose as feedstock",
+          "cells removed by centrifugation at 5,000 × g for 15 min",
+          "supernatant stirred with activated carbon (1 g/L) at 4 °C for 12 h",
+          "filtration",
+          "extraction with equal volume ethyl acetate, repeated five times",
+          "water removal with excess sodium sulfate",
+          "filtration",
+          "concentration by rotary evaporator",
+          "flash chromatography on silica",
+          "evaporation of mobile phase solvents"
+        ],
+        "inputs": [
+          {
+            "ref": "MC_hydroxytyrosol",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000006"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_transesterification",
+        "name": "transesterification of hydroxytyrosol with alkyl methacrylate",
+        "stage": "synthesis",
+        "operations": [
+          "one-pot transesterification with methyl methacrylate (MMA) under acidic conditions with catechol hydroxyls unprotected"
+        ],
+        "outputs": [
+          {
+            "ref": "MC_HYMA_monomer",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000007"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_poly4_polymerization",
+        "name": "free radical copolymerization of EHMA and monomer 4",
+        "stage": "synthesis",
+        "operations": [
+          "free radical polymerization with AIBN as radical initiator"
+        ],
+        "inputs": [
+          {
+            "ref": "MC_EHMA",
+            "role": "comonomer"
+          },
+          {
+            "ref": "MC_HYMA_monomer",
+            "role": "comonomer"
+          }
+        ],
+        "outputs": [
+          {
+            "ref": "MC_poly4",
+            "role": "product"
+          }
+        ],
+        "evidence_refs": [
+          "EV-000008"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PC_cure_100C",
+        "name": "curing of adhesive specimens at 100 °C for 1 h",
+        "stage": "post-treatment",
+        "operations": [
+          "cured at 100 °C for 1 h before the adhesion test"
+        ],
+        "evidence_refs": [
+          "EV-000009"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "TestProtocol": [
+      {
+        "id": "TP_centrifugal_adhesion",
+        "name": "butt tensile adhesion strength by centrifugal adhesion test analyzer",
+        "technique": "centrifugal adhesion test (butt tensile)",
+        "instrument": "LUMiFrac, LUM GmbH, Germany",
+        "specimen": "adhesive applied to aluminum butt specimen",
+        "parameters": "eight samples simultaneously",
+        "evidence_refs": [
+          "EV-000010"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_GPC",
+        "name": "gel permeation chromatography",
+        "technique": "GPC",
+        "parameters": "against poly(methyl methacrylate) standards at 40 °C",
+        "evidence_refs": [
+          "EV-000011"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_1H_NMR",
+        "name": "1H NMR composition analysis",
+        "technique": "1H NMR",
+        "parameters": "in CDCl3/CF3CO2H (9 vol./1 vol.)",
+        "evidence_refs": [
+          "EV-000012"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "TP_HPLC",
+        "name": "HPLC purity determination",
+        "technique": "HPLC",
+        "evidence_refs": [
+          "EV-000013"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "PropertyRecord": [
+      {
+        "id": "PR_HT_purity_HPLC",
+        "material": "MC_hydroxytyrosol",
+        "process": "PC_HT_biosynthesis",
+        "protocol": "TP_HPLC",
+        "property": "purity",
+        "value": 92,
+        "unit": "%",
+        "value_type": "numerical",
+        "comparison": "up to",
+        "evidence_refs": [
+          "EV-000014"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_poly4d_feed_EHMA",
+        "material": "MC_poly4d",
+        "property": "feed_ratio_EHMA",
+        "value": 93,
+        "unit": "mol%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000015"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_poly4d_feed_4",
+        "material": "MC_poly4d",
+        "property": "feed_ratio_monomer_4",
+        "value": 7,
+        "unit": "mol%",
+        "value_type": "numerical",
+        "evidence_refs": [
+          "EV-000016"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      },
+      {
+        "id": "PR_poly4_max_adhesive_strength",
+        "material": "MC_poly4",
+        "process": "PC_cure_100C",
+        "protocol": "TP_centrifugal_adhesion",
+        "property": "adhesive_strength",
+        "value": 10.3,
+        "unit": "MPa",
+        "value_type": "numerical",
+        "specimen_note": "maximum at 7 mol% hydroxytyrosol moiety",
+        "evidence_refs": [
+          "EV-000018"
+        ],
+        "scientifically_verified": false,
+        "knowledge_base_approved": false
+      }
+    ],
+    "MechanismEvidence": []
+  },
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}
