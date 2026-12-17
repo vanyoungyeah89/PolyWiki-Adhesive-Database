@@ -1,0 +1,259 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "B016_P0065_MC0001",
+      "name": "Conventional liquid electrolyte",
+      "material_type": "electrolyte",
+      "evidence_refs": [
+        "B016_P0065_EV00001"
+      ]
+    },
+    {
+      "id": "B016_P0065_MC0002",
+      "name": "SPDFA-cross-linked GPE",
+      "material_type": "gel electrolyte",
+      "components": [
+        {
+          "ref": "B016_P0065_MC0001"
+        }
+      ],
+      "evidence_refs": [
+        "B016_P0065_EV00003"
+      ]
+    },
+    {
+      "id": "B016_P0065_MC0003",
+      "name": "Graphite/NCM622 pouch cell with GPE",
+      "material_type": "electrochemical cell",
+      "components": [
+        {
+          "ref": "B016_P0065_MC0002"
+        }
+      ],
+      "evidence_refs": [
+        "B016_P0065_EV00005"
+      ]
+    },
+    {
+      "id": "B016_P0065_MC0004",
+      "name": "Graphite/NCM622 pouch cell with LE",
+      "material_type": "electrochemical cell",
+      "components": [
+        {
+          "ref": "B016_P0065_MC0001"
+        }
+      ],
+      "evidence_refs": [
+        "B016_P0065_EV00007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "B016_P0065_PC0001",
+      "material": "B016_P0065_MC0001",
+      "products": [
+        "B016_P0065_MC0001"
+      ],
+      "stages": [
+        "processing"
+      ],
+      "operation": "Inject conventional liquid electrolyte into cell.",
+      "evidence_refs": [
+        "B016_P0065_EV00002"
+      ]
+    },
+    {
+      "id": "B016_P0065_PC0002",
+      "material": "B016_P0065_MC0002",
+      "products": [
+        "B016_P0065_MC0002"
+      ],
+      "stages": [
+        "synthesis"
+      ],
+      "operation": "Add SPDFA and t-BPP (1 wt % of SPDFA) to LE; thermally cure at 70 °C for 1 h.",
+      "preparation_inputs": [
+        {
+          "ref": "B016_P0065_MC0001"
+        }
+      ],
+      "source_process_ref": "B016_P0065_PC0001",
+      "evidence_refs": [
+        "B016_P0065_EV00004"
+      ]
+    },
+    {
+      "id": "B016_P0065_PC0003",
+      "material": "B016_P0065_MC0003",
+      "products": [
+        "B016_P0065_MC0003"
+      ],
+      "stages": [
+        "processing"
+      ],
+      "operation": "Stack graphite, PE separator and NCM622; inject matching electrolyte.",
+      "preparation_inputs": [
+        {
+          "ref": "B016_P0065_MC0002"
+        }
+      ],
+      "source_process_ref": "B016_P0065_PC0002",
+      "evidence_refs": [
+        "B016_P0065_EV00006"
+      ]
+    },
+    {
+      "id": "B016_P0065_PC0004",
+      "material": "B016_P0065_MC0004",
+      "products": [
+        "B016_P0065_MC0004"
+      ],
+      "stages": [
+        "processing"
+      ],
+      "operation": "Stack graphite, PE separator and NCM622; inject matching electrolyte.",
+      "preparation_inputs": [
+        {
+          "ref": "B016_P0065_MC0001"
+        }
+      ],
+      "source_process_ref": "B016_P0065_PC0001",
+      "evidence_refs": [
+        "B016_P0065_EV00008"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "B016_P0065_TP0001",
+      "technique": "Conductivity and Arrhenius fit",
+      "evidence_refs": [
+        "B016_P0065_EV00009"
+      ]
+    },
+    {
+      "id": "B016_P0065_TP0002",
+      "technique": "Galvanostatic pouch-cell cycling",
+      "evidence_refs": [
+        "B016_P0065_EV00010"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "B016_P0065_PR0001",
+      "property": "Ionic conductivity",
+      "value": 0.0046,
+      "value_type": "numeric",
+      "unit": "S cm−1",
+      "material": "B016_P0065_MC0002",
+      "process": "B016_P0065_PC0002",
+      "protocol": "B016_P0065_TP0001",
+      "condition": "Room temperature",
+      "reported_value_text": "4.6 × 10−3",
+      "evidence_refs": [
+        "B016_P0065_EV00011"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0002",
+      "property": "Activation energy",
+      "value": 15.1,
+      "value_type": "numeric",
+      "unit": "kJ mol−1",
+      "material": "B016_P0065_MC0002",
+      "process": "B016_P0065_PC0002",
+      "protocol": "B016_P0065_TP0001",
+      "evidence_refs": [
+        "B016_P0065_EV00012"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0003",
+      "property": "Activation energy",
+      "value": 14.8,
+      "value_type": "numeric",
+      "unit": "kJ mol−1",
+      "material": "B016_P0065_MC0001",
+      "process": "B016_P0065_PC0001",
+      "protocol": "B016_P0065_TP0001",
+      "evidence_refs": [
+        "B016_P0065_EV00013"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0004",
+      "property": "Initial discharge capacity",
+      "value": 146.7,
+      "value_type": "numeric",
+      "unit": "mAh g−1",
+      "material": "B016_P0065_MC0003",
+      "process": "B016_P0065_PC0003",
+      "protocol": "B016_P0065_TP0002",
+      "condition": "0.5 C; 55 °C",
+      "evidence_refs": [
+        "B016_P0065_EV00014"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0005",
+      "property": "Capacity retention",
+      "value": 71.1,
+      "value_type": "numeric",
+      "unit": "%",
+      "material": "B016_P0065_MC0003",
+      "process": "B016_P0065_PC0003",
+      "protocol": "B016_P0065_TP0002",
+      "condition": "0.5 C; 55 °C; 300 cycles",
+      "evidence_refs": [
+        "B016_P0065_EV00015"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0006",
+      "property": "Initial discharge capacity",
+      "value": 149.1,
+      "value_type": "numeric",
+      "unit": "mAh g−1",
+      "material": "B016_P0065_MC0004",
+      "process": "B016_P0065_PC0004",
+      "protocol": "B016_P0065_TP0002",
+      "condition": "0.5 C; 55 °C",
+      "evidence_refs": [
+        "B016_P0065_EV00016"
+      ]
+    },
+    {
+      "id": "B016_P0065_PR0007",
+      "property": "Capacity retention",
+      "value": 56.3,
+      "value_type": "numeric",
+      "unit": "%",
+      "material": "B016_P0065_MC0004",
+      "process": "B016_P0065_PC0004",
+      "protocol": "B016_P0065_TP0002",
+      "condition": "0.5 C; 55 °C; 300 cycles",
+      "evidence_refs": [
+        "B016_P0065_EV00017"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "B016_P0065_ME0001",
+      "driver": "Solvent solvation with additional ester-group coordination",
+      "response_property": "Lithium-ion transport",
+      "direction": "maintained despite network constraints",
+      "material_family": "Nonflammable SPDFA gel electrolyte",
+      "scope_features": "SPDFA gel",
+      "support_list": [
+        "B016_P0065_PR0001"
+      ],
+      "claim_type": "author_interpretation",
+      "evidence_refs": [
+        "B016_P0065_EV00018"
+      ]
+    }
+  ]
+}

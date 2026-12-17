@@ -2,13 +2,13 @@
 
 ## Database overview
 
-14 active Master batches contain 2,425 papers, 109,025 entities, 50,486 PropertyRecords and 382,029 evidence records.
+15 active Master batches contain 2,499 papers, 116,064 entities, 54,710 PropertyRecords and 396,974 evidence records.
 
 **PROVISIONAL_VERSIONED_ARCHIVE**. Both `scientifically_verified = false` and `knowledge_base_approved = false` apply. Structural validation does not establish scientific accuracy.
 
-The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across all batches, 1,556 are Core_Research, 583 are CrossDomain_Reference and 286 remain unclassified.
+The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across all batches, 1,612 are Core_Research, 601 are CrossDomain_Reference and 286 remain unclassified.
 
-[Paper index](database/ALL_2425_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2425_ENTITIES_UNIFIED_INDEX.csv)
+[Paper index](database/ALL_2499_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2499_ENTITIES_UNIFIED_INDEX.csv)
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -26,6 +26,7 @@ The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 
 | database/Batch013_Wave2_Master_v1.0/ | 257 | 236 Core_Research / 21 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch011_Wave2_Master_v1.0/ | 1187 | 815 Core_Research / 372 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch011_Wave3_Master_v1.0/ | 257 | 148 Core_Research / 109 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch016_HTPSA_P0_P1_Master_v1.0/ | 74 | 56 Core_Research / 18 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
 
 Batch010 source: `Batch010_Remediation_v02_1`; 61 papers held back and `B010_P001` excluded.
 
