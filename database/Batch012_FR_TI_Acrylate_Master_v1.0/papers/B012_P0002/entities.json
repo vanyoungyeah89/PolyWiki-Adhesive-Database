@@ -1,0 +1,384 @@
+{
+  "MaterialComposition": [
+    {
+      "name": "Pentaerythritol triacrylate (PET3A)",
+      "material_type": "monomer",
+      "id": "MC_PET3A",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "name": "polyP_1",
+      "material_type": "polyphosphonate",
+      "id": "MC_POLYP1",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "name": "polyP_2",
+      "material_type": "polyphosphonate",
+      "id": "MC_POLYP2",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "name": "Thermally cured phospho-acrylate network (ThPAN)",
+      "material_type": "crosslinked polymer network",
+      "id": "MC_THPAN",
+      "evidence_refs": [
+        "EV-000004"
+      ],
+      "components": [
+        {
+          "ref": "MC_PET3A",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_POLYP1",
+          "role": "phosphorus-containing donor"
+        }
+      ]
+    },
+    {
+      "name": "UV-cured phospho-acrylate network (UVPAN)",
+      "material_type": "crosslinked polymer network",
+      "id": "MC_UVPAN",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "name": "Carbon fiber-reinforced composite based on ThPAN",
+      "material_type": "fiber-reinforced polymer composite",
+      "id": "MC_CFRC",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "name": "Thermal curing of ThPAN",
+      "operation": "curing",
+      "inputs": [
+        "MC_PET3A",
+        "MC_POLYP1"
+      ],
+      "products": [
+        "MC_THPAN"
+      ],
+      "temperature": "150?160 ?C",
+      "duration": "8?10 h",
+      "id": "PC_THERMAL_CURE",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "name": "UV curing of UVPAN",
+      "operation": "curing",
+      "inputs": [
+        "MC_PET3A",
+        "MC_POLYP1"
+      ],
+      "products": [
+        "MC_UVPAN"
+      ],
+      "power": "1000 W",
+      "duration": "3?5 min",
+      "id": "PC_UV_CURE",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "name": "Thermomechanical reprocessing of ThPAN",
+      "operation": "compression molding",
+      "material": "MC_THPAN",
+      "temperature": "220 ?C",
+      "load": "20 metric tonnes",
+      "duration": "40?60 min",
+      "id": "PC_REPROCESS",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "name": "Chemical recycling of ThPAN / fiber recovery",
+      "operation": "microwave-assisted chemical recycling",
+      "inputs": [
+        "MC_THPAN",
+        "MC_CFRC"
+      ],
+      "reagent": "ethanolamine",
+      "power": "100 W",
+      "duration": "30?60 min",
+      "pressure": "25 bar of N2 overhead pressure",
+      "id": "PC_CHEMRECYCLE",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "technique": "Thermogravimetric analysis",
+      "parameters": {
+        "instrument": "Netzsch TG209",
+        "sample_mass": "10?12 mg",
+        "temperature_program": "room temperature to 800?C at 10?C?min?1",
+        "atmosphere": "nitrogen or air",
+        "flow_rate": "50 mL?min?1"
+      },
+      "id": "TP_TGA",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "technique": "Microscale combustion calorimetry",
+      "parameters": {
+        "standard": "ASTM D7309",
+        "sample_mass": "about 10?15 mg",
+        "temperature_program": "150 to 750?C at 1?C?s?1",
+        "replicates": "at least three tests"
+      },
+      "id": "TP_MCC",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "technique": "Cone calorimetry",
+      "parameters": {
+        "standard": "ISO 5660",
+        "specimen": "100 ? 100 ? 2 mm3",
+        "conditioning": "5 days at 23?C and 50% relative humidity",
+        "heat_flux": "50 kW?m?2",
+        "replicates": "at least three tests"
+      },
+      "id": "TP_CONE",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "technique": "Limiting oxygen index",
+      "parameters": {
+        "standard": "ASTM D2863?23",
+        "specimen": "125 ? 10 ? 3 mm3",
+        "conditioning": "at least 40 h at 23 ? 2?C and 50 ? 5% relative humidity",
+        "procedure": "A"
+      },
+      "id": "TP_LOI",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "technique": "Acute aquatic toxicity assay",
+      "parameters": {
+        "cell_line": "RTgill-W1",
+        "guideline": "modified OECD TG 249"
+      },
+      "id": "TP_TOX",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "technique": "Stress relaxation rheology",
+      "parameters": {
+        "instrument": "Anton Paar Physica 301 MCR",
+        "temperature_range": "180?230?C",
+        "strain": "0.08%",
+        "equilibration": "5 min"
+      },
+      "id": "TP_RHEOLOGY",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "material": "MC_THPAN",
+      "property": "thermal decomposition onset temperature",
+      "value": "> 320",
+      "unit": "?C",
+      "id": "PR_T5_AIR",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "gel fraction in water",
+      "value": "> 97",
+      "unit": "%",
+      "id": "PR_GEL_MODP",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "visible-range transmittance",
+      "value": "> 80",
+      "unit": "%",
+      "id": "PR_TRANSMIT",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "characteristic relaxation time",
+      "value": "10??10?",
+      "unit": "s",
+      "id": "PR_TAU",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "apparent activation energy for macroscopic stress relaxation",
+      "value": "approximately 105",
+      "unit": "kJ?mol?1",
+      "id": "PR_EA_RELAX",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "peak heat release rate relative to phosphorus-free reference",
+      "value": "up to ~50",
+      "unit": "%",
+      "id": "PR_REDUCED_HRR",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "limiting oxygen index",
+      "value": "approximately 40",
+      "unit": "vol %",
+      "id": "PR_LOI",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "fiber morphology after recovery",
+      "value": "preserved",
+      "id": "PR_CFREC",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "relative toxicity at 4 P%",
+      "value": "lowest",
+      "id": "PR_TOX_TREND",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "UL-94 classification",
+      "value": "V-0",
+      "id": "PR_UL94",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "stress relaxation measurement temperature range",
+      "value": "180?230",
+      "unit": "?C",
+      "id": "PR_STRESS_TEMP",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "material": "MC_THPAN",
+      "property": "reprocessing temperature",
+      "value": "> 220",
+      "unit": "?C",
+      "id": "PR_REPROCESS_TEMP",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "driver": "thermal activation of P?C linkages",
+      "response_property": "network relaxation",
+      "direction": "increased",
+      "scope": "PAN networks",
+      "mechanism": "Thermally activated dissociative retPM exchange operates alongside associative transesterification/transphosphonation and enables network rearrangement.",
+      "id": "ME_RETPM",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "driver": "increasing phosphorus content",
+      "response_property": "heat release",
+      "direction": "decreased",
+      "scope": "ThPANs",
+      "mechanism": "Phosphorus promotes cohesive intumescent char that forms an effective thermal barrier.",
+      "id": "ME_CHAR",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "driver": "covalent incorporation into crosslinked network",
+      "response_property": "release and bioavailability of reactive low-molecular-weight species",
+      "direction": "decreased",
+      "scope": "cured PANs",
+      "mechanism": "Network formation limits release and bioavailability of reactive low-molecular-weight species.",
+      "id": "ME_TOX",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "driver": "increasing phosphorus loading",
+      "response_property": "CO/CO2 ratio",
+      "direction": "increased",
+      "scope": "ThPANs under forced combustion",
+      "mechanism": "Activated phosphorus species in the vapor phase quench available oxygen, supporting incomplete combustion.",
+      "id": "ME_GAS",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "driver": "higher phosphorus loading and hydrolytic conditions",
+      "response_property": "gel fraction and network integrity",
+      "direction": "decreased",
+      "scope": "higher phosphorus ThPAN formulations",
+      "mechanism": "P?C and P?O linkages are sensitive to hydrolytic conditions at higher phosphorus content, causing partial degradation.",
+      "id": "ME_HYDRO",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

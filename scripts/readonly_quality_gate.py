@@ -135,6 +135,69 @@ def _detect_unit_conversion(target_f: float, unit: str | None, text: str) -> tup
     return None
 
 
+FIVE_ENTITY_KEYS = (
+    "MaterialComposition",
+    "ProcessCondition",
+    "TestProtocol",
+    "PropertyRecord",
+    "MechanismEvidence",
+)
+
+
+def _extract_entities_dict(ent: dict[str, Any]) -> dict[str, list[Any]]:
+    """Support both wrapped (`ent['entities']`) and top-level 5-entity array layouts."""
+    inner = ent.get("entities")
+    if isinstance(inner, dict):
+        return {k: inner[k] for k in FIVE_ENTITY_KEYS if isinstance(inner.get(k), list)}
+    return {k: ent[k] for k in FIVE_ENTITY_KEYS if isinstance(ent.get(k), list)}
+
+
+def _numeric_context(text: str) -> str:
+    """Normalize notation only in a working copy of the local evidence."""
+    text = audit_lib.normalize_math_text(text)
+    text = re.sub(r"10\s*\^\s*\{([+-]?\d+)\}", r"10^\1", text)
+    text = re.sub(r"\(([-+]?\d+(?:\.\d+)?)\s*±\s*\d+(?:\.\d+)?\)(?=\s*[×x·*]\s*10\^)", r"\1", text)
+    text = re.sub(r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*[×xX·*]\s*10\^([+-]?\d+)", r"\1e\2", text)
+    text = re.sub(r"(?<![\w.])10\^([+-]?\d+)", r"1e\1", text)
+    text = re.sub(r"(?<=\d)-(?=\d)", " to ", text)
+    text = re.sub(r"\bS[·⋅]cm", "S cm", text)
+    # A wrapped parenthesis belongs to the same Markdown cell.
+    text = re.sub(r"(?<=\d)\s*\n\s*(?=\(\d)", " ", text)
+    # Strip only isolated footnotes. Preserve unit suffixes and chemical labels.
+    text = re.sub(r"(?<=\d)\s*\^(?:[a-z]|\[\d+\])(?=\s|\||$)", "", text)
+    text = re.sub(r"(?<=\d)\[\^?\d+\](?=\s*\|)", "", text)
+    text = re.sub(r"(?<=\d)(?![ghkmnsw])[a-z](?=\s*\|)", "", text)
+    return re.sub(r"(\d+\.\d+)(?![ghkmnsw])[a-z](?=\s*$)", r"\1", text)
+
+
+def _match_local(value, unit, excerpt):
+    text = _numeric_context(excerpt)
+    target, _ = audit_lib.parse_target_value_and_comparator(value)
+    dimension = audit_lib.canonical_unit_dimension(unit)
+    shared_unit = re.compile(
+        r"(?:\s*(?:,|and\b|or\b)\s*(?:and\s+)?[-+]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)*"
+        r"\s*(days?\b|K\b|M\b|S\s+cm\^-1)"
+    )
+    for token in audit_lib.extract_numbers_with_context(text):
+        if token.is_compound_label or not math.isclose(target, token.value, rel_tol=1e-12):
+            continue
+        # Prefer an explicit local unit to unrelated quantities in a nearby clause.
+        suffix = text[token.end:]
+        direct = shared_unit.match(suffix)
+        if direct and unit:
+            if audit_lib.canonical_unit_dimension(direct[1]) != dimension:
+                continue
+        elif not audit_lib._snippet_has_compatible_unit(dimension, text, token):
+            continue
+        comp = token.comparator
+        if comp and comp.lower().startswith("over") and not re.search(
+            r"\bover\s*[~≈∼]?\s*$", text[:token.start], re.I
+        ):
+            comp = None
+        return {"matched": True, "matched_literal": token.raw_literal, "comparator_in_excerpt": comp}
+    return {"matched": False}
+
+
 def audit_single_paper_readonly(
     paper_dir: Path,
     official_repo: Path | None = None,
@@ -152,7 +215,7 @@ def audit_single_paper_readonly(
 
     ent = json.loads(ent_path.read_text(encoding="utf-8"))
     evs = _load_ev_map(ev_path)
-    entities = ent.get("entities", {})
+    entities = _extract_entities_dict(ent)
 
     # -------------------------------------------------------------------------
     # CHECK 1: Audit-key & line-number suffix leak in entities.json
@@ -206,11 +269,20 @@ def audit_single_paper_readonly(
 
         val_raw = pr.get("value")
         unit_raw = pr.get("unit")
+        if isinstance(val_raw, str):
+            if re.search(r"[×xX·*]\s*10°", val_raw):
+                findings.append({
+                    "paper_id": pid, "check": "CHECK2_AMBIGUOUS_EXPONENT", "severity": "ERROR",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Ambiguous exponent in {val_raw!r}. Check the original table.",
+                })
+                continue
+            val_raw = _numeric_context(val_raw)
         num_f, val_comp = audit_lib.parse_target_value_and_comparator(val_raw)
         if num_f is None:
             continue
 
-        match_res = audit_lib.match_value_in_local_excerpt(val_raw, unit_raw, ev_text)
+        match_res = _match_local(val_raw, unit_raw, ev_text)
         if match_res["matched"]:
             # CHECK 4C: Dropped comparator/qualifier check
             ex_comp = match_res.get("comparator_in_excerpt")
@@ -356,7 +428,12 @@ def run_batch_gate(
     """Run read-only 6-check gate over a whole batch of paper directories and emit external reports."""
     paper_dirs = sorted([p for p in papers_root.iterdir() if p.is_dir() and (p / "entities.json").exists()])
     all_findings: list[dict[str, Any]] = []
+    entity_totals: Counter = Counter()
     for pdir in paper_dirs:
+        ent_obj = json.loads((pdir / "entities.json").read_text(encoding="utf-8"))
+        ent_dict = _extract_entities_dict(ent_obj)
+        for k in FIVE_ENTITY_KEYS:
+            entity_totals[k] += len(ent_dict.get(k, []))
         md_file = None
         if md_root is not None:
             cands = list((md_root / pdir.name).glob("*.md"))
@@ -380,10 +457,13 @@ def run_batch_gate(
         w.writeheader()
         w.writerows(queue_rows)
 
+    entities_scanned = {k: int(entity_totals.get(k, 0)) for k in FIVE_ENTITY_KEYS}
+    entities_scanned["total_entities"] = sum(entities_scanned.values())
     summary_obj = {
         "generated_at": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
         "readonly_guarantee": True,
         "papers_scanned": len(paper_dirs),
+        "entities_scanned": entities_scanned,
         "total_findings": len(all_findings),
         "by_severity": dict(by_sev),
         "by_check": dict(by_check),
@@ -399,6 +479,7 @@ def run_batch_gate(
 - **Generated At**: `{summary_obj['generated_at']}`
 - **Read-Only Guarantee**: `True` (0 input files modified)
 - **Papers Scanned**: **{len(paper_dirs)}**
+- **Entities Scanned**: **{entities_scanned['total_entities']}** (`MC={entities_scanned['MaterialComposition']}`, `PC={entities_scanned['ProcessCondition']}`, `TP={entities_scanned['TestProtocol']}`, `PR={entities_scanned['PropertyRecord']}`, `ME={entities_scanned['MechanismEvidence']}`)
 - **Total Findings**: **{len(all_findings)}** (`ERROR={by_sev.get('ERROR', 0)}`, `WARN={by_sev.get('WARN', 0)}`, `REVIEW={by_sev.get('REVIEW', 0)}`)
 
 ## Breakdown by Check

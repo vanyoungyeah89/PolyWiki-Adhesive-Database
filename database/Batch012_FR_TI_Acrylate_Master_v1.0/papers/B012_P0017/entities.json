@@ -1,0 +1,243 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PMMA",
+      "name": "PMMA",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_NA",
+      "name": "NaH2PO2 particles",
+      "material_type": "inorganic additive",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_FILM",
+      "name": "PMMA/NaH2PO2-0.3",
+      "material_type": "composite cooling film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer matrix"
+        },
+        {
+          "ref": "MC_NA",
+          "role": "inorganic additive",
+          "amount": 0.3,
+          "basis": "NaH2PO2/PMMA mass ratio"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_PMC",
+      "name": "PMC-2 M",
+      "material_type": "PPy modified cotton",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_JANUS",
+      "name": "dual-mode Janus film",
+      "material_type": "integrated Janus film",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_FILM",
+      "name": "Fabrication of NaH2PO2 doped porous PMMA film",
+      "operations": [
+        {
+          "step": 1,
+          "operation": "dispersion",
+          "conditions": "6 g DMF; 35 ?C; 1 h"
+        },
+        {
+          "step": 2,
+          "operation": "mixing",
+          "conditions": "1 g PMMA; 35 ?C; 4 h"
+        }
+      ],
+      "inputs": [
+        "MC_PMMA",
+        "MC_NA"
+      ],
+      "products": [
+        "MC_FILM"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_ATR",
+      "technique": "ATR-FTIR spectroscopy",
+      "parameters": {
+        "mode": "attenuated total reflectance"
+      },
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "TP_HOTDISK",
+      "technique": "transient flat plate heat source method",
+      "parameters": {
+        "instrument": "Hot Disk TPS 2500S"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_R",
+      "material": "MC_FILM",
+      "property": "average solar reflectance",
+      "value": 92.6,
+      "unit": "%",
+      "protocol": "TP_ATR",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PR_E",
+      "material": "MC_FILM",
+      "property": "average infrared emittance",
+      "value": 97.2,
+      "unit": "%",
+      "protocol": "TP_ATR",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PR_R02",
+      "material": "MC_FILM",
+      "property": "average solar reflectance maximum",
+      "value": 93.1,
+      "unit": "%",
+      "protocol": "TP_ATR",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PR_EPM",
+      "material": "MC_PMMA",
+      "property": "average infrared emittance",
+      "value": 93,
+      "unit": "%",
+      "protocol": "TP_ATR",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PR_ABS",
+      "material": "MC_PMC",
+      "property": "solar absorptance",
+      "value": 98,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_COOL",
+      "material": "MC_JANUS",
+      "property": "subambient cooling temperature",
+      "value": 8.8,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_HEAT",
+      "material": "MC_JANUS",
+      "property": "heating temperature",
+      "value": 39.3,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_DAY",
+      "material": "MC_FILM",
+      "property": "maximum achievable cooling temperature daytime",
+      "value": "?8.6",
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_NIGHT",
+      "material": "MC_FILM",
+      "property": "maximum achievable cooling temperature nighttime",
+      "value": 17.5,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_K1",
+      "material": "MC_FILM",
+      "property": "thermal conductivity",
+      "value": 0.089,
+      "unit": "W m-1 K-1",
+      "protocol": "TP_HOTDISK",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_K2",
+      "material": "MC_PMC",
+      "property": "thermal conductivity",
+      "value": 0.112,
+      "unit": "W m-1 K-1",
+      "protocol": "TP_HOTDISK",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_SYNERGY",
+      "driver": "NaH2PO2 particles and porous structure",
+      "response_property": "radiative cooling performance",
+      "direction": "enhancement",
+      "scope": "PMMA/NaH2PO2 cooling film",
+      "mechanism": "NaH2PO2 particles synergize with the porous structure to increase solar reflectance and improve radiation output.",
+      "support_list": [
+        "PR_R",
+        "PR_E"
+      ],
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

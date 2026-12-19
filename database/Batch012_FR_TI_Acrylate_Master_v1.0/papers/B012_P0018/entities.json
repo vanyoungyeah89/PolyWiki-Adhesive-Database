@@ -1,0 +1,536 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_OCT_SILICA",
+      "name": "octadecane@silica microcapsules",
+      "material_type": "phase-change microcapsules",
+      "components": [
+        {
+          "ref": "MC_OCTADECANE",
+          "role": "phase-change core",
+          "amount": 10,
+          "unit": "g",
+          "basis": "feed mass"
+        },
+        {
+          "ref": "MC_TEOS",
+          "role": "silica-shell precursor",
+          "amount": 15,
+          "unit": "g",
+          "basis": "feed mass"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_OCTADECANE",
+      "name": "octadecane (paraffin)",
+      "material_type": "phase-change material",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_TEOS",
+      "name": "Tetraethyl Orthosilicate (TEOS)",
+      "material_type": "chemical precursor",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_CTAB",
+      "name": "Cetyltrimethyl Ammonium Bromide (CTAB)",
+      "material_type": "surfactant",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_ACRYLIC",
+      "name": "Acrylic Resin",
+      "material_type": "binder",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_MPAINT",
+      "name": "bifunctional paint (m-paint)",
+      "material_type": "composite paint",
+      "components": [
+        {
+          "ref": "MC_OCT_SILICA",
+          "role": "phase-change microcapsules",
+          "amount": 70,
+          "unit": "%",
+          "basis": "paint composition ratio"
+        },
+        {
+          "ref": "MC_ACRYLIC",
+          "role": "binder",
+          "amount": 30,
+          "unit": "%",
+          "basis": "paint composition ratio"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_SPAINT",
+      "name": "radiative paint (s-paint)",
+      "material_type": "reference composite paint",
+      "components": [
+        {
+          "ref": "MC_SIO2",
+          "role": "scattering particles"
+        },
+        {
+          "ref": "MC_ACRYLIC",
+          "role": "binder"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_SIO2",
+      "name": "SiO2 microsphere powder",
+      "material_type": "radiative cooling particles",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_MICROCAPSULE_SYNTH",
+      "operation": "interfacial hydrolysis and polycondensation",
+      "inputs": [
+        "MC_OCTADECANE",
+        "MC_TEOS",
+        "MC_CTAB"
+      ],
+      "products": [
+        "MC_OCT_SILICA"
+      ],
+      "parameters": {
+        "water": 120,
+        "water_unit": "mL",
+        "ethanol": 90,
+        "ethanol_unit": "mL",
+        "CTAB": 2,
+        "CTAB_unit": "g",
+        "homogenizer": "FSH-2A",
+        "homogenization_rate": 12000,
+        "homogenization_rate_unit": "rpm",
+        "homogenization_time": 5,
+        "homogenization_time_unit": "min",
+        "ultrasonic_power": 50,
+        "ultrasonic_power_unit": "%",
+        "ultrasonic_time": 10,
+        "ultrasonic_time_unit": "min",
+        "stirring_rate": 300,
+        "stirring_rate_unit": "rpm",
+        "ammonia_volume": 2.7,
+        "ammonia_volume_unit": "mL",
+        "reaction_time": 24,
+        "reaction_time_unit": "h",
+        "drying": "overnight in vacuum oven at 50?C"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_PAINT_PREP",
+      "operation": "mixing, painting, and drying",
+      "inputs": [
+        "MC_OCT_SILICA",
+        "MC_ACRYLIC"
+      ],
+      "products": [
+        "MC_MPAINT"
+      ],
+      "parameters": {
+        "stirring_time": 10,
+        "stirring_time_unit": "min",
+        "stirring_rate": 300,
+        "stirring_rate_unit": "rpm",
+        "dissolution_temperature": 50,
+        "dissolution_temperature_unit": "?C",
+        "drying_time": 48,
+        "drying_time_unit": "h",
+        "drying_temperature": "ambient temperature"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_COOLING_TEST",
+      "operation": "outdoor house-model cooling test",
+      "inputs": [
+        "MC_MPAINT",
+        "MC_SPAINT"
+      ],
+      "parameters": {
+        "m_paint_roof_mass_density": 0.08,
+        "m_paint_roof_mass_density_unit": "g/cm2",
+        "m_paint_sidewall_mass_density": 0.06,
+        "m_paint_sidewall_mass_density_unit": "g/cm2",
+        "test_date": "2nd, August; 22nd September",
+        "temperature_measured": "indoor air"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_SEM",
+      "technique": "scanning electron microscopy",
+      "parameters": {
+        "instrument": "Hitachi, Regulus8220",
+        "acceleration_voltage": 10,
+        "voltage_unit": "kV"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_TEM_EDS",
+      "technique": "transmission electron microscopy with EDS",
+      "parameters": {
+        "instrument": "Philips-FEI, FEI Tecnai F30",
+        "EDS": "Oxford instruments X-Max"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_XRD",
+      "technique": "X-ray diffraction",
+      "parameters": {
+        "instrument": "PANalytical, X?Pert3 Powder",
+        "radiation": "Cu K?",
+        "wavelength": 0.15418,
+        "wavelength_unit": "nm",
+        "voltage": 40,
+        "voltage_unit": "kV",
+        "current": 100,
+        "current_unit": "mA"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_OPTICS",
+      "technique": "optical characterization",
+      "parameters": {
+        "instruments": [
+          "Sentech SE 850 DUV",
+          "SENTECH infrared ellipsometer",
+          "Agilent CARY5000 UV-Vis-NIR spectrophotometer",
+          "Bruker VERTEX 80V FTIR"
+        ],
+        "reflectance_range": "0.25?2.5 ?m",
+        "emissivity_range": "2.5?25 ?m"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_DSC",
+      "technique": "differential scanning calorimetry",
+      "parameters": {
+        "instrument": "Netzsch, DSC 214 Polyma",
+        "atmosphere": "Ar",
+        "temperature_change_rate": 5,
+        "rate_unit": "?C min?1"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_TGA",
+      "technique": "thermogravimetric analysis",
+      "parameters": {
+        "instrument": "TA Instruments, SDT Q600",
+        "heating_rate": 10,
+        "rate_unit": "?C min?1",
+        "atmosphere": "N2 gas flow"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_LFA",
+      "technique": "thermal conductivity measurement",
+      "parameters": {
+        "instrument": "NETZSCH, LFA467 laser thermal conductometer"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_CAP_MCAP",
+      "material": "MC_OCT_SILICA",
+      "property": "particle diameter distribution",
+      "value": "0.5?1.5",
+      "evidence_refs": [
+        "EV-000019"
+      ],
+      "unit": "?m",
+      "process": "PC_MICROCAPSULE_SYNTH",
+      "protocol": "TP_SEM"
+    },
+    {
+      "id": "PR_CAP_LOADING",
+      "material": "MC_MPAINT",
+      "property": "microcapsule to acrylic resin ratio",
+      "value": "7:3",
+      "evidence_refs": [
+        "EV-000020"
+      ],
+      "process": "PC_PAINT_PREP"
+    },
+    {
+      "id": "PR_REFLECT_CAP20",
+      "material": "MC_OCT_SILICA",
+      "property": "reflectivity at 20?C",
+      "value": "96.66",
+      "evidence_refs": [
+        "EV-000021"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_REFLECT_CAP60",
+      "material": "MC_OCT_SILICA",
+      "property": "reflectivity at 60?C",
+      "value": "96.92",
+      "evidence_refs": [
+        "EV-000022"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_REFLECT_SIO2",
+      "material": "MC_SIO2",
+      "property": "reflectance",
+      "value": "97.41",
+      "evidence_refs": [
+        "EV-000023"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_EMIS_CAP",
+      "material": "MC_OCT_SILICA",
+      "property": "average emissivity in 8?13 ?m",
+      "value": "98.42",
+      "evidence_refs": [
+        "EV-000024"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_EMIS_SIO2",
+      "material": "MC_SIO2",
+      "property": "average emissivity in 8?13 ?m",
+      "value": "97.57",
+      "evidence_refs": [
+        "EV-000025"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_PAINT_REFLECT",
+      "material": "MC_MPAINT",
+      "property": "solar-spectrum average reflectivity",
+      "value": "95.6",
+      "evidence_refs": [
+        "EV-000026"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_PAINT_EMIS",
+      "material": "MC_MPAINT",
+      "property": "average mid-IR emissivity in 8?13 ?m",
+      "value": "95.95",
+      "evidence_refs": [
+        "EV-000027"
+      ],
+      "unit": "%",
+      "protocol": "TP_OPTICS"
+    },
+    {
+      "id": "PR_LATENT_HEAT",
+      "material": "MC_MPAINT",
+      "property": "latent heat storage capacity",
+      "value": "71.35",
+      "evidence_refs": [
+        "EV-000028"
+      ],
+      "unit": "J/g",
+      "protocol": "TP_DSC"
+    },
+    {
+      "id": "PR_PARAFFIN_MASS",
+      "material": "MC_MPAINT",
+      "property": "effective mass of crystalline paraffin",
+      "value": "34.70",
+      "evidence_refs": [
+        "EV-000029"
+      ],
+      "unit": "%",
+      "protocol": "TP_DSC"
+    },
+    {
+      "id": "PR_THERMAL_COND",
+      "material": "MC_OCT_SILICA",
+      "property": "thermal conductivity",
+      "value": "0.131",
+      "evidence_refs": [
+        "EV-000030"
+      ],
+      "unit": "W/mK",
+      "protocol": "TP_LFA"
+    },
+    {
+      "id": "PR_COOL_DROP_SPAINT",
+      "material": "MC_SPAINT",
+      "property": "average indoor temperature drop versus blank",
+      "value": "3",
+      "evidence_refs": [
+        "EV-000031"
+      ],
+      "unit": "?C",
+      "process": "PC_COOLING_TEST"
+    },
+    {
+      "id": "PR_COOL_DROP_MPAINT",
+      "material": "MC_MPAINT",
+      "property": "average indoor temperature drop versus s-paint",
+      "value": "2",
+      "evidence_refs": [
+        "EV-000032"
+      ],
+      "unit": "?C",
+      "process": "PC_COOLING_TEST"
+    },
+    {
+      "id": "PR_BUFFER",
+      "material": "MC_MPAINT",
+      "property": "temperature increase retardation",
+      "value": "around 1",
+      "evidence_refs": [
+        "EV-000033"
+      ],
+      "unit": "h",
+      "process": "PC_COOLING_TEST"
+    },
+    {
+      "id": "PR_COOL_DROP_SEPT",
+      "material": "MC_MPAINT",
+      "property": "average indoor temperature drop versus s-paint on 22nd September",
+      "value": "1",
+      "evidence_refs": [
+        "EV-000034"
+      ],
+      "unit": "?C",
+      "process": "PC_COOLING_TEST"
+    },
+    {
+      "id": "PR_POWER_BASE",
+      "material": "MC_SPAINT",
+      "property": "net cooling power at surface temperature equal to ambient temperature",
+      "value": "82.5",
+      "evidence_refs": [
+        "EV-000035"
+      ],
+      "unit": "W/m2"
+    },
+    {
+      "id": "PR_POWER_PCM",
+      "material": "MC_MPAINT",
+      "property": "net cooling power with PCMs",
+      "value": "95?115",
+      "evidence_refs": [
+        "EV-000036"
+      ],
+      "unit": "W/m2"
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_SCATTER",
+      "driver": "microcapsule particle size distribution",
+      "response_property": "solar reflectivity",
+      "direction": "increase",
+      "scope": "bifunctional paint",
+      "mechanism": "Distributed microcapsule diameters trigger strong Mie scattering and reflect sunlight.",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_LATENT_BUFFER",
+      "driver": "PCM phase transition",
+      "response_property": "cooling performance",
+      "direction": "enhance",
+      "scope": "m-paint during daytime heating",
+      "mechanism": "Near-isothermal latent heat storage absorbs imported heat and retards the indoor temperature rise.",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_SHELL_CRYST",
+      "driver": "micro-shell geometric constraint",
+      "response_property": "crystallization temperature",
+      "direction": "lower",
+      "scope": "microcapsules and paint relative to original paraffin",
+      "mechanism": "The micro-shell geometric constraint is attributed as the cause of the slightly lower crystallization temperature.",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_LOW_K",
+      "driver": "heterogeneous interfaces inside particles",
+      "response_property": "thermal conductivity",
+      "direction": "decrease",
+      "scope": "microcapsules",
+      "mechanism": "Introduced heterogeneous interfaces are attributed to lower thermal conductivity.",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

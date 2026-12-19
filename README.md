@@ -2,13 +2,13 @@
 
 ## Database overview
 
-15 active Master batches contain 2,499 papers, 116,064 entities, 54,710 PropertyRecords and 396,974 evidence records.
+21 active Master batches contain 2,917 papers, 136,960 entities, 67,408 PropertyRecords and 424,703 evidence records.
 
 **PROVISIONAL_VERSIONED_ARCHIVE**. Both `scientifically_verified = false` and `knowledge_base_approved = false` apply. Structural validation does not establish scientific accuracy.
 
-The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across all batches, 1,612 are Core_Research, 601 are CrossDomain_Reference and 286 remain unclassified.
+The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across those first 2,499 papers, 1,612 are Core_Research, 601 are CrossDomain_Reference and 286 remain unclassified.
 
-[Paper index](database/ALL_2499_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2499_ENTITIES_UNIFIED_INDEX.csv)
+[Paper index](database/ALL_2917_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2917_ENTITIES_UNIFIED_INDEX.csv)
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -27,12 +27,20 @@ The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 
 | database/Batch011_Wave2_Master_v1.0/ | 1187 | 815 Core_Research / 372 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch011_Wave3_Master_v1.0/ | 257 | 148 Core_Research / 109 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch016_HTPSA_P0_P1_Master_v1.0/ | 74 | 56 Core_Research / 18 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch012_FR_TI_Acrylate_Master_v1.0/ | 15 | 14 Core_Research / 1 CrossDomain_Reference | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch013_Wave1_Master_v1.0/ | 43 | 43 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch015_FR_Acrylate_Master_v1.0/ | 9 | 9 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch017_Wave1_Master_v1.0/ | 84 | 74 CrossDomain_Reference / 10 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch017_Wave2_Clean199_Master_v1.0/ | 199 | 167 CrossDomain_Reference / 32 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch017_Wave3_Remediated_Master_v1.0/ | 68 | 58 CrossDomain_Reference / 10 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+
+Batch017 Wave 3 adds 68 remediated papers under PROVISIONAL_VERSIONED_ARCHIVE. Four papers retain numeric evidence blockers and one awaits material attribution review. Both approval flags remain false.
 
 Batch010 source: `Batch010_Remediation_v02_1`; 61 papers held back and `B010_P001` excluded.
 
 ## Engineering and review history
 
-- **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `21/21 OK`):
+- **Four-Gate Anti-Contamination Toolkit** (`scripts/` & `tests/`, `26/26 OK`):
   - `scripts/pmc_xml_to_clean_md.py` — Gate 1 clean text-only XML-to-Markdown converter
   - `scripts/readonly_quality_gate.py` — Gates 2 & 3 strictly read-only 6-check anti-contamination gate (with in-process official `validate_text_evidence()` parity)
   - `scripts/apply_owner_decisions.py` — Gate 4 controlled non-destructive Owner decision applier

@@ -1,0 +1,924 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_TFEMA",
+      "evidence_refs": [
+        "EV-000001",
+        "EV-000002"
+      ],
+      "name": "TFEMA",
+      "material_type": "monomer"
+    },
+    {
+      "id": "MC_CPDTC",
+      "evidence_refs": [
+        "EV-000003",
+        "EV-000004"
+      ],
+      "name": "CPDTC",
+      "material_type": "RAFT agent"
+    },
+    {
+      "id": "MC_AIBN",
+      "evidence_refs": [
+        "EV-000005",
+        "EV-000006"
+      ],
+      "name": "AIBN",
+      "material_type": "initiator"
+    },
+    {
+      "id": "MC_toluene",
+      "evidence_refs": [
+        "EV-000007",
+        "EV-000008"
+      ],
+      "name": "toluene",
+      "material_type": "solvent"
+    },
+    {
+      "id": "MC_THF",
+      "evidence_refs": [
+        "EV-000009",
+        "EV-000010"
+      ],
+      "name": "THF",
+      "material_type": "solvent"
+    },
+    {
+      "id": "MC_methanol",
+      "evidence_refs": [
+        "EV-000011",
+        "EV-000012"
+      ],
+      "name": "methanol",
+      "material_type": "precipitant"
+    },
+    {
+      "id": "MC_MAibPOSS",
+      "evidence_refs": [
+        "EV-000013"
+      ],
+      "name": "MAibPOSS",
+      "material_type": "monomer"
+    },
+    {
+      "id": "MC_POSS",
+      "evidence_refs": [
+        "EV-000014"
+      ],
+      "name": "PMA_ib_POSS",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_MAibPOSS",
+          "role": "monomer"
+        }
+      ]
+    },
+    {
+      "id": "MC_PTFEMA",
+      "evidence_refs": [
+        "EV-000015",
+        "EV-000016"
+      ],
+      "name": "PTFEMA",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_TFEMA",
+          "role": "monomer"
+        }
+      ]
+    },
+    {
+      "id": "MC_BCP1",
+      "evidence_refs": [
+        "EV-000017"
+      ],
+      "name": "BCP-1",
+      "material_type": "diblock copolymer",
+      "components": [
+        {
+          "ref": "MC_POSS",
+          "role": "block",
+          "amount": 8,
+          "unit": "repeat units"
+        },
+        {
+          "ref": "MC_PTFEMA",
+          "role": "block",
+          "amount": 36,
+          "unit": "repeat units"
+        }
+      ]
+    },
+    {
+      "id": "MC_BCP2",
+      "evidence_refs": [
+        "EV-000018"
+      ],
+      "name": "BCP-2",
+      "material_type": "diblock copolymer",
+      "components": [
+        {
+          "ref": "MC_POSS",
+          "role": "block",
+          "amount": 8,
+          "unit": "repeat units"
+        },
+        {
+          "ref": "MC_PTFEMA",
+          "role": "block",
+          "amount": 68,
+          "unit": "repeat units"
+        }
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_PTFEMA",
+      "evidence_refs": [
+        "EV-000019",
+        "EV-000020"
+      ],
+      "products": [
+        "MC_PTFEMA"
+      ],
+      "inputs": [
+        {
+          "ref": "MC_TFEMA",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_CPDTC",
+          "role": "RAFT agent",
+          "amount": 34.5,
+          "unit": "mg"
+        },
+        {
+          "ref": "MC_AIBN",
+          "role": "initiator",
+          "amount": 4.1,
+          "unit": "mg"
+        },
+        "MC_toluene",
+        "MC_THF",
+        "MC_methanol"
+      ],
+      "operations": [
+        "Dissolve TFEMA and CPDTC in toluene in a Schlenk tube",
+        "Add AIBN and stir under nitrogen for 15 mins",
+        "Polymerize at 70°C for 8 h",
+        "Quench in an ice bath",
+        "Dissolve in THF and precipitate in methanol",
+        "Dry in vacuum oven at 45 °C overnight"
+      ]
+    },
+    {
+      "id": "PC_POSS",
+      "evidence_refs": [
+        "EV-000021"
+      ],
+      "products": [
+        "MC_POSS"
+      ],
+      "operation": "RAFT polymerization",
+      "parameters": {
+        "[M]:[R]:[I]": "10:1:0.25"
+      },
+      "inputs": [
+        "MC_MAibPOSS",
+        "MC_CPDTC",
+        "MC_AIBN"
+      ]
+    },
+    {
+      "id": "PC_BCP1",
+      "evidence_refs": [
+        "EV-000022"
+      ],
+      "products": [
+        "MC_BCP1"
+      ],
+      "operation": "RAFT chain extension",
+      "parameters": {
+        "[M]:[R]:[I]": "60:1:0.25"
+      },
+      "inputs": [
+        "MC_POSS",
+        "MC_TFEMA",
+        "MC_AIBN"
+      ],
+      "source_process_ref": "PC_POSS"
+    },
+    {
+      "id": "PC_BCP2",
+      "evidence_refs": [
+        "EV-000023"
+      ],
+      "products": [
+        "MC_BCP2"
+      ],
+      "operation": "RAFT chain extension",
+      "parameters": {
+        "[M]:[R]:[I]": "120:1:0.25"
+      },
+      "inputs": [
+        "MC_POSS",
+        "MC_TFEMA",
+        "MC_AIBN"
+      ],
+      "source_process_ref": "PC_POSS"
+    },
+    {
+      "id": "PC_coating_508",
+      "evidence_refs": [
+        "EV-000053"
+      ],
+      "material": "MC_POSS",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "THF"
+      }
+    },
+    {
+      "id": "PC_coating_509",
+      "evidence_refs": [
+        "EV-000055"
+      ],
+      "material": "MC_PTFEMA",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "THF"
+      }
+    },
+    {
+      "id": "PC_coating_510",
+      "evidence_refs": [
+        "EV-000057"
+      ],
+      "material": "MC_BCP1",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "CHCl3"
+      }
+    },
+    {
+      "id": "PC_coating_511",
+      "evidence_refs": [
+        "EV-000059"
+      ],
+      "material": "MC_BCP1",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Cotton fabric",
+        "solvent": "CHCl3"
+      }
+    },
+    {
+      "id": "PC_coating_512",
+      "evidence_refs": [
+        "EV-000061"
+      ],
+      "material": "MC_BCP1",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Metal",
+        "solvent": "CHCl3"
+      }
+    },
+    {
+      "id": "PC_coating_513",
+      "evidence_refs": [
+        "EV-000063"
+      ],
+      "material": "MC_BCP1",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass"
+      }
+    },
+    {
+      "id": "PC_coating_519",
+      "evidence_refs": [
+        "EV-000065"
+      ],
+      "material": "MC_BCP1",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "THF"
+      },
+      "operations": [
+        "Coat glass",
+        "Thermally anneal"
+      ]
+    },
+    {
+      "id": "PC_coating_521",
+      "evidence_refs": [
+        "EV-000067"
+      ],
+      "material": "MC_BCP2",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "CHCl3"
+      }
+    },
+    {
+      "id": "PC_coating_522",
+      "evidence_refs": [
+        "EV-000069"
+      ],
+      "material": "MC_BCP2",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Cotton Fabric",
+        "solvent": "CHCl3"
+      }
+    },
+    {
+      "id": "PC_coating_523",
+      "evidence_refs": [
+        "EV-000071"
+      ],
+      "material": "MC_BCP2",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "THF"
+      }
+    },
+    {
+      "id": "PC_coating_524",
+      "evidence_refs": [
+        "EV-000073"
+      ],
+      "material": "MC_BCP2",
+      "operation": "Coating",
+      "parameters": {
+        "substrate": "Glass",
+        "solvent": "THF"
+      },
+      "operations": [
+        "Coat glass",
+        "Thermally anneal"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_NMR",
+      "evidence_refs": [
+        "EV-000024"
+      ],
+      "technique": "NMR",
+      "parameters": {
+        "instrument": "Bruker 600 MHz",
+        "internal_standard": "tetramethylsilane"
+      }
+    },
+    {
+      "id": "TP_SEC",
+      "evidence_refs": [
+        "EV-000025",
+        "EV-000026"
+      ],
+      "technique": "SEC",
+      "parameters": {
+        "instrument": "Viscotek SEC",
+        "columns": "Two ViscoGel mix bed columns (17360 GMHHRM) in series",
+        "detector": "RI",
+        "eluent": "THF",
+        "flow_rate": "1 mL min−1",
+        "calibration": "Narrow molecular weight distribution polystyrene standards"
+      }
+    },
+    {
+      "id": "TP_DSC",
+      "evidence_refs": [
+        "EV-000027"
+      ],
+      "technique": "DSC",
+      "parameters": {
+        "instrument": "TA Instrument Discovery DSC 25",
+        "atmosphere": "nitrogen",
+        "heating_rate": "10 °C/min",
+        "temperature_range": "-30 °C to 200 °C",
+        "sample_mass": "5-6 mg",
+        "pan": "Tzero aluminum",
+        "initial_quench": "liquid nitrogen temperature",
+        "equilibration": "1 min",
+        "cooling_rate": "10 °C/min"
+      }
+    },
+    {
+      "id": "TP_Contact_angle",
+      "evidence_refs": [
+        "EV-000028"
+      ],
+      "technique": "Contact_angle",
+      "parameters": {
+        "mode": "static water contact angle",
+        "drop_volume": "about 0.5 μL",
+        "software": "DROP image Advanced CA"
+      }
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_POSS_2",
+      "evidence_refs": [
+        "EV-000029"
+      ],
+      "material": "MC_POSS",
+      "property": "Monomer conversion",
+      "value": 80,
+      "unit": "%",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_3",
+      "evidence_refs": [
+        "EV-000030"
+      ],
+      "material": "MC_POSS",
+      "property": "Theoretical number-average molecular weight",
+      "value": 7900,
+      "unit": "g/mol",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_4",
+      "evidence_refs": [
+        "EV-000031"
+      ],
+      "material": "MC_POSS",
+      "property": "Number-average molecular weight by SEC",
+      "value": 7200,
+      "unit": "g/mol",
+      "protocol": "TP_SEC",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_5",
+      "evidence_refs": [
+        "EV-000032"
+      ],
+      "material": "MC_POSS",
+      "property": "Number-average molecular weight by NMR",
+      "value": 7400,
+      "unit": "g/mol",
+      "protocol": "TP_NMR",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_6",
+      "evidence_refs": [
+        "EV-000033"
+      ],
+      "material": "MC_POSS",
+      "property": "Dispersity",
+      "value": 1.09,
+      "protocol": "TP_SEC",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_8",
+      "evidence_refs": [
+        "EV-000034"
+      ],
+      "material": "MC_POSS",
+      "property": "POSS content",
+      "value": 39.2,
+      "unit": "wt%",
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_POSS_DP_PMA_ib_POSS",
+      "evidence_refs": [
+        "EV-000035"
+      ],
+      "material": "MC_POSS",
+      "property": "Degree of polymerization of PMA_ib_POSS",
+      "value": 8,
+      "process": "PC_POSS"
+    },
+    {
+      "id": "PR_BCP1_2",
+      "evidence_refs": [
+        "EV-000036"
+      ],
+      "material": "MC_BCP1",
+      "property": "Monomer conversion",
+      "value": 60,
+      "unit": "%",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_3",
+      "evidence_refs": [
+        "EV-000037"
+      ],
+      "material": "MC_BCP1",
+      "property": "Theoretical number-average molecular weight",
+      "value": 13300,
+      "unit": "g/mol",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_4",
+      "evidence_refs": [
+        "EV-000038"
+      ],
+      "material": "MC_BCP1",
+      "property": "Number-average molecular weight by SEC",
+      "value": 13200,
+      "unit": "g/mol",
+      "protocol": "TP_SEC",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_5",
+      "evidence_refs": [
+        "EV-000039"
+      ],
+      "material": "MC_BCP1",
+      "property": "Number-average molecular weight by NMR",
+      "value": 13100,
+      "unit": "g/mol",
+      "protocol": "TP_NMR",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_6",
+      "evidence_refs": [
+        "EV-000040"
+      ],
+      "material": "MC_BCP1",
+      "property": "Dispersity",
+      "value": 1.3,
+      "protocol": "TP_SEC",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_8",
+      "evidence_refs": [
+        "EV-000041"
+      ],
+      "material": "MC_BCP1",
+      "property": "POSS content",
+      "value": 21.4,
+      "unit": "wt%",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_9",
+      "evidence_refs": [
+        "EV-000042"
+      ],
+      "material": "MC_BCP1",
+      "property": "Fluorine content",
+      "value": 15.5,
+      "unit": "wt%",
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_DP_PMA_ib_POSS",
+      "evidence_refs": [
+        "EV-000043"
+      ],
+      "material": "MC_BCP1",
+      "property": "Degree of polymerization of PMA_ib_POSS",
+      "value": 8,
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP1_DP_PTFEMA",
+      "evidence_refs": [
+        "EV-000044"
+      ],
+      "material": "MC_BCP1",
+      "property": "Degree of polymerization of PTFEMA",
+      "value": 36,
+      "process": "PC_BCP1"
+    },
+    {
+      "id": "PR_BCP2_2",
+      "evidence_refs": [
+        "EV-000045"
+      ],
+      "material": "MC_BCP2",
+      "property": "Monomer conversion",
+      "value": 56,
+      "unit": "%",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_3",
+      "evidence_refs": [
+        "EV-000046"
+      ],
+      "material": "MC_BCP2",
+      "property": "Theoretical number-average molecular weight",
+      "value": 18600,
+      "unit": "g/mol",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_4",
+      "evidence_refs": [
+        "EV-000047"
+      ],
+      "material": "MC_BCP2",
+      "property": "Number-average molecular weight by SEC",
+      "value": 18700,
+      "unit": "g/mol",
+      "protocol": "TP_SEC",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_6",
+      "evidence_refs": [
+        "EV-000048"
+      ],
+      "material": "MC_BCP2",
+      "property": "Dispersity",
+      "value": 1.25,
+      "protocol": "TP_SEC",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_8",
+      "evidence_refs": [
+        "EV-000049"
+      ],
+      "material": "MC_BCP2",
+      "property": "POSS content",
+      "value": 15.1,
+      "unit": "wt%",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_9",
+      "evidence_refs": [
+        "EV-000050"
+      ],
+      "material": "MC_BCP2",
+      "property": "Fluorine content",
+      "value": 20.7,
+      "unit": "wt%",
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_DP_PMA_ib_POSS",
+      "evidence_refs": [
+        "EV-000051"
+      ],
+      "material": "MC_BCP2",
+      "property": "Degree of polymerization of PMA_ib_POSS",
+      "value": 8,
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_BCP2_DP_PTFEMA",
+      "evidence_refs": [
+        "EV-000052"
+      ],
+      "material": "MC_BCP2",
+      "property": "Degree of polymerization of PTFEMA",
+      "value": 68,
+      "process": "PC_BCP2"
+    },
+    {
+      "id": "PR_coating_508",
+      "evidence_refs": [
+        "EV-000054"
+      ],
+      "material": "MC_POSS",
+      "property": "Static water contact angle",
+      "value": 100,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_508"
+    },
+    {
+      "id": "PR_coating_509",
+      "evidence_refs": [
+        "EV-000056"
+      ],
+      "material": "MC_PTFEMA",
+      "property": "Static water contact angle",
+      "value": 95,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_509"
+    },
+    {
+      "id": "PR_coating_510",
+      "evidence_refs": [
+        "EV-000058"
+      ],
+      "material": "MC_BCP1",
+      "property": "Static water contact angle",
+      "value": 104,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_510"
+    },
+    {
+      "id": "PR_coating_511",
+      "evidence_refs": [
+        "EV-000060"
+      ],
+      "material": "MC_BCP1",
+      "property": "Static water contact angle",
+      "value": 130,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_511"
+    },
+    {
+      "id": "PR_coating_512",
+      "evidence_refs": [
+        "EV-000062"
+      ],
+      "material": "MC_BCP1",
+      "property": "Static water contact angle",
+      "value": 112,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_512"
+    },
+    {
+      "id": "PR_coating_513",
+      "evidence_refs": [
+        "EV-000064"
+      ],
+      "material": "MC_BCP1",
+      "property": "Static water contact angle",
+      "value": 110,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_513"
+    },
+    {
+      "id": "PR_coating_519",
+      "evidence_refs": [
+        "EV-000066"
+      ],
+      "material": "MC_BCP1",
+      "property": "Static water contact angle",
+      "value": 126,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_519"
+    },
+    {
+      "id": "PR_coating_521",
+      "evidence_refs": [
+        "EV-000068"
+      ],
+      "material": "MC_BCP2",
+      "property": "Static water contact angle",
+      "value": 110,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_521"
+    },
+    {
+      "id": "PR_coating_522",
+      "evidence_refs": [
+        "EV-000070"
+      ],
+      "material": "MC_BCP2",
+      "property": "Static water contact angle",
+      "value": 135,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_522"
+    },
+    {
+      "id": "PR_coating_523",
+      "evidence_refs": [
+        "EV-000072"
+      ],
+      "material": "MC_BCP2",
+      "property": "Static water contact angle",
+      "value": 115,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_523"
+    },
+    {
+      "id": "PR_coating_524",
+      "evidence_refs": [
+        "EV-000074"
+      ],
+      "material": "MC_BCP2",
+      "property": "Static water contact angle",
+      "value": 128,
+      "unit": "°",
+      "protocol": "TP_Contact_angle",
+      "process": "PC_coating_524"
+    },
+    {
+      "id": "PR_BCP2_13nm",
+      "evidence_refs": [
+        "EV-000075"
+      ],
+      "material": "MC_BCP2",
+      "property": "Reported length associated with BCP-2 hydrophobicity",
+      "value": 13,
+      "unit": "nm"
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_solvent",
+      "evidence_refs": [
+        "EV-000076"
+      ],
+      "driver": "Casting solvent",
+      "response_property": "Film morphology",
+      "direction": "Core-shell in chloroform; lamellar in THF",
+      "scope": "Diblock copolymer films",
+      "mechanism": "Solvent-dependent self-assembly."
+    },
+    {
+      "id": "ME_wettability",
+      "evidence_refs": [
+        "EV-000077"
+      ],
+      "driver": "Solvent choice",
+      "response_property": "Hydrophobicity",
+      "direction": "Enhanced with the changed morphology",
+      "scope": "Diblock copolymer coatings",
+      "mechanism": "Authors attribute the morphology change to preferential THF solubility of PMA_ib_POSS relative to PTFEMA and relate the morphology to water contact angle.",
+      "support_list": [
+        "PR_coating_510",
+        "PR_coating_521",
+        "PR_coating_523"
+      ]
+    },
+    {
+      "id": "ME_aggregation",
+      "evidence_refs": [
+        "EV-000078"
+      ],
+      "driver": "Interactions between POSS groups",
+      "response_property": "Polymer aggregation",
+      "direction": "Aggregation observed",
+      "scope": "PMA_ib_POSS homopolymer",
+      "mechanism": "POSS-group interactions promote aggregation."
+    },
+    {
+      "id": "ME_segregation",
+      "evidence_refs": [
+        "EV-000079"
+      ],
+      "driver": "Segregation of the blocks",
+      "response_property": "Spatial distribution",
+      "direction": "PTFEMA toward shell; PMA_ib_POSS toward core",
+      "scope": "Block copolymer",
+      "mechanism": "XPS cluster profiling supports segregation of the two blocks."
+    },
+    {
+      "id": "ME_degradation",
+      "evidence_refs": [
+        "EV-000080"
+      ],
+      "driver": "PTFEMA units",
+      "response_property": "Initial degradation",
+      "direction": "Decreased relative to PMA_ib_POSS",
+      "scope": "Block copolymer versus PMA_ib_POSS homopolymer",
+      "mechanism": "Authors attribute the change in initial degradation to the PTFEMA units."
+    },
+    {
+      "id": "ME_chain_extension",
+      "evidence_refs": [
+        "EV-000081"
+      ],
+      "driver": "RAFT chain extension",
+      "response_property": "Molecular weight",
+      "direction": "Increased",
+      "scope": "Macro-RAFT agent and both BCPs",
+      "mechanism": "The complete shift of the SEC traces supports successful block copolymerization.",
+      "support_list": [
+        "PR_POSS_4",
+        "PR_BCP1_4",
+        "PR_BCP2_4"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

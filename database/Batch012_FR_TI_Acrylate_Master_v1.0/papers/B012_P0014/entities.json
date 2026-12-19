@@ -1,0 +1,385 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PAO",
+      "name": "Poly(?-olefin) oil (PAO)",
+      "material_type": "oil",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_PLMA",
+      "name": "PLMA194 precursor",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_BCP",
+      "name": "PLMA194?PHEMA2000 nanoparticle dispersion in PAO",
+      "material_type": "polymer_dispersion",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_BCP15",
+      "name": "15% w/w PLMA194?PHEMA2574 nanoparticle dispersion in PAO",
+      "material_type": "polymer_dispersion",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_ACID",
+      "name": "30% w/w acid-swollen PLMA194?PHEMA2000 nanoparticle dispersion",
+      "material_type": "polymer_dispersion",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_SIL17",
+      "name": "17.6% silica-loaded PLMA194?PHEMA2000 nanoparticles",
+      "material_type": "nanocomposite",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_SIL27",
+      "name": "26.7% silica-loaded PLMA194?PHEMA2000 nanoparticles",
+      "material_type": "nanocomposite",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_PISA",
+      "name": "Monomer-starved RAFT dispersion polymerization of HEMA",
+      "inputs": [
+        "MC_PLMA"
+      ],
+      "products": [
+        "MC_BCP"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_ACID",
+      "name": "Acid swelling of block copolymer nanoparticles",
+      "inputs": [
+        "MC_BCP"
+      ],
+      "products": [
+        "MC_ACID"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_SIL",
+      "name": "In situ silica synthesis using TEOS",
+      "inputs": [
+        "MC_ACID"
+      ],
+      "products": [
+        "MC_SIL17"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_DLS",
+      "technique": "Dynamic light scattering",
+      "parameters": {
+        "instrument": "Zetasizer Nano ZS",
+        "scattering_angle": "173?",
+        "temperature": "25 ?C",
+        "diluent": "n-dodecane",
+        "concentration": "0.10% w/w",
+        "replicates": "three consecutive runs comprising ten measurements per run"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_TC",
+      "technique": "Thermal conductivity measurement",
+      "parameters": {
+        "instrument": "Flucon LAMBDA Thermal Conductivity Meter",
+        "thermostat": "TECHNE UCAL 400+ dry block thermostat",
+        "sample_volume": "35 mL",
+        "measurements": "ten measurements (each of 30 s duration)",
+        "temperature": "25 ?C"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_TGA",
+      "technique": "Thermogravimetric analysis",
+      "parameters": {
+        "instrument": "Q500 TA TGA instrument",
+        "atmosphere": "air",
+        "temperature_range": "20 to 800 ?C",
+        "heating_rate": "10 ?C min?1"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_LMA",
+      "material": "MC_PLMA",
+      "property": "LMA conversion",
+      "value": 97,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_MN",
+      "material": "MC_PLMA",
+      "property": "apparent number-average molecular weight",
+      "value": 40100,
+      "unit": "g mol?1",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_MWD",
+      "material": "MC_PLMA",
+      "property": "molecular weight dispersity",
+      "value": 1.16,
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_HEMA",
+      "material": "MC_BCP",
+      "property": "HEMA conversion",
+      "value": ">99%",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_SIZE",
+      "material": "MC_BCP",
+      "property": "hydrodynamic z-average diameter",
+      "value": 104,
+      "unit": "nm",
+      "protocol": "TP_DLS",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_TC39",
+      "material": "MC_BCP",
+      "property": "thermal conductivity enhancement relative to PAO",
+      "value": 3.9,
+      "unit": "%",
+      "protocol": "TP_TC",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_KV25",
+      "material": "MC_BCP",
+      "property": "kinematic viscosity increase",
+      "value": 25,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_TC60",
+      "material": "MC_BCP15",
+      "property": "thermal conductivity enhancement relative to PAO",
+      "value": 6.0,
+      "unit": "%",
+      "protocol": "TP_TC",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_DIEL",
+      "material": "MC_BCP",
+      "property": "dielectric constant at 10% w/w",
+      "value": 2.23,
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_ACID",
+      "material": "MC_ACID",
+      "property": "acid content retaining colloidal stability",
+      "value": 30,
+      "unit": "% w/w",
+      "protocol": "TP_DLS",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_PDI",
+      "material": "MC_ACID",
+      "property": "DLS polydispersity",
+      "value": "below 0.03",
+      "protocol": "TP_DLS",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_SIL17",
+      "material": "MC_SIL17",
+      "property": "silica mass loading",
+      "value": 17.6,
+      "unit": "%",
+      "protocol": "TP_TGA",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_SIL27",
+      "material": "MC_SIL27",
+      "property": "silica mass loading",
+      "value": 26.7,
+      "unit": "%",
+      "protocol": "TP_TGA",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_DENS",
+      "material": "MC_BCP",
+      "property": "solution density",
+      "value": 1.18,
+      "unit": "g cm?3",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_CORE",
+      "material": "MC_SIL27",
+      "property": "nanoparticle core diameter",
+      "value": 89,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_TRANS",
+      "material": "MC_SIL17",
+      "property": "maximum transmittance at 400 nm",
+      "value": 95,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_TTRANS",
+      "material": "MC_SIL27",
+      "property": "temperature of maximum transmittance",
+      "value": 40,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_TC_SIL",
+      "material": "MC_SIL27",
+      "property": "thermal conductivity",
+      "value": 0.149,
+      "unit": "W m?1 K?1",
+      "protocol": "TP_TC",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_TC_SIL8",
+      "material": "MC_SIL27",
+      "property": "thermal conductivity enhancement relative to PAO",
+      "value": 8.5,
+      "unit": "%",
+      "protocol": "TP_TC",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_POLAR",
+      "driver": "polar PHEMA nanoparticle cores",
+      "response_property": "thermal conductivity",
+      "direction": "increase",
+      "scope": "PLMA194?PHEMA2000 dispersions in PAO",
+      "mechanism": "Enhancement attributed to the highly polar nature of PHEMA cores.",
+      "support_list": [
+        "PR_TC39"
+      ],
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_ACID",
+      "driver": "aqueous acid content",
+      "response_property": "thermal conductivity",
+      "direction": "increase",
+      "scope": "acid-swollen nanoparticles",
+      "mechanism": "Thermal conductivity increased linearly with aqueous acid content.",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_SILICA",
+      "driver": "in situ oxide formation in nanoparticle cores",
+      "response_property": "thermal conductivity",
+      "direction": "increase",
+      "scope": "silica-loaded dispersions",
+      "mechanism": "In situ oxide formation enhances thermal conductivity without loss of colloidal stability.",
+      "support_list": [
+        "PR_TC_SIL8"
+      ],
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -1,0 +1,553 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PMMA",
+      "name": "pristine polymethyl methacrylate (PMMA)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_SIO2",
+      "name": "silicon dioxide (SiO2) spheres",
+      "material_type": "inorganic particles",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_PMMAHPA",
+      "name": "hierarchically porous array PMMA film (PMMAHPA)",
+      "material_type": "porous polymer film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer matrix"
+        },
+        {
+          "ref": "MC_SIO2",
+          "role": "sacrificial template and pore-forming particles"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_PMMA_NP",
+      "name": "nanopore PMMA film (PMMANP)",
+      "material_type": "porous polymer film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_PMMA_MPA",
+      "name": "monolayer micropore array PMMA film (PMMAMPA)",
+      "material_type": "porous polymer film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_PMMA_PRISTINE",
+      "name": "pristine non-porous PMMA film",
+      "material_type": "non-porous polymer film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_PMMAHP",
+      "name": "hierarchically porous PMMA film with loose-packed random pores (PMMAHP)",
+      "material_type": "porous polymer film",
+      "components": [
+        {
+          "ref": "MC_PMMA",
+          "role": "polymer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_TEMPLATE",
+      "name": "SiO2 template assembly",
+      "operations": [
+        {
+          "operation": "rubbing assembly",
+          "conditions": {
+            "duration": "5 s",
+            "assembly": "hexagonally close-packed monolayers"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_DISPERSION",
+      "name": "PMMA and SiO2 dispersion preparation",
+      "inputs": [
+        "MC_PMMA",
+        "MC_SIO2"
+      ],
+      "intermediate_products": [],
+      "operations": [
+        {
+          "operation": "magnetic stirring",
+          "conditions": {
+            "temperature": "50 ?C",
+            "duration": "2 h",
+            "mass_ratio": "1:10:1 (SiO2-acetone-PMMA)"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_CAST_ETCHE",
+      "name": "Casting, drying, and template etching to form PMMAHPA",
+      "inputs": [
+        "MC_PMMA",
+        "MC_SIO2"
+      ],
+      "products": [
+        "MC_PMMAHPA"
+      ],
+      "operations": [
+        {
+          "operation": "drop-casting onto monolayer SiO2 template"
+        },
+        {
+          "operation": "solvent evaporation",
+          "condition": "fully evaporated"
+        },
+        {
+          "operation": "peeling coating from smooth surface"
+        },
+        {
+          "operation": "etching",
+          "conditions": {
+            "etchant": "2-5 vol% hydrofluoric acid aqueous solution"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_FLUORINATION",
+      "name": "PMMAHPA fluorosilane surface modification",
+      "material": "MC_PMMAHPA",
+      "operations": [
+        {
+          "operation": "chemical vapor deposition",
+          "conditions": {
+            "reagent": "1H,1H,2H,2H-perfluorooctyltrichlorosilane (PFOTS)",
+            "solvent": "ethanol",
+            "solution_concentration": "1%",
+            "vacuum_duration": "15 min",
+            "temperature": "room temperature",
+            "duration": "24 h"
+          }
+        },
+        {
+          "operation": "baking",
+          "conditions": {
+            "temperature": "80 ?C",
+            "duration": "1 h"
+          }
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_OPTICAL",
+      "name": "UV-Vis-NIR reflectance/transmittance measurement",
+      "technique": "UV-Vis-NIR spectrophotometry",
+      "parameters": {
+        "instrument": "Hitachi U-4100",
+        "wavelength_range": "0.3?2.5 ?m",
+        "accessory": "polytetrafluoroethylene integrating sphere",
+        "replicates": "more than five parallel measurements on different sites"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_FTIR",
+      "name": "Mid-infrared reflectance/transmittance measurement",
+      "technique": "FTIR spectroscopy",
+      "parameters": {
+        "instrument": "Nicolet 6700, Thermo Fisher Scientific",
+        "accessory": "gold integrating sphere"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_ANGLE",
+      "name": "Polarization-angle reflectance measurement",
+      "technique": "FTIR diffuse reflectance",
+      "parameters": {
+        "polarizer": true,
+        "polarization_angle_range": "10? to 80?",
+        "accessory": "smart diffuse reflectance accessory"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_THERMAL",
+      "name": "Outdoor cooling temperature and power measurement",
+      "technique": "Thermal measurement with feedback-controlled heater",
+      "parameters": {
+        "sample_size": "100 mm ? 100 mm ? 160 ?m",
+        "temperature_logger": "CENTER309",
+        "temperature_uncertainty": "? 0.1 ?C",
+        "weather_interval": "every 10 s"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_ELLIPS",
+      "name": "PMMA refractive index and extinction coefficient measurement",
+      "technique": "Ellipsometry",
+      "parameters": {
+        "wavelength_range": "0.2?14 ?m",
+        "incidence_angle": "60?",
+        "instruments": "V-VASE and IR-VASE ellipsometer (J. A. Woollam, USA)"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_HPA_RHO",
+      "material": "MC_PMMAHPA",
+      "property": "average solar reflectance",
+      "value": 0.95,
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_HPA_EPS",
+      "material": "MC_PMMAHPA",
+      "property": "longwave infrared thermal emittance",
+      "value": 0.98,
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_HPA_NIGHT",
+      "material": "MC_PMMAHPA",
+      "property": "below-ambient temperature during night",
+      "value": 8.2,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_HPA_MIDDAY_RANGE",
+      "material": "MC_PMMAHPA",
+      "property": "below-ambient temperature during midday",
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000020"
+      ],
+      "value_range": {
+        "min": 6.0,
+        "max": 8.9
+      }
+    },
+    {
+      "id": "PR_HPA_POWER",
+      "material": "MC_PMMAHPA",
+      "property": "average cooling power",
+      "value": 85,
+      "unit": "W/m2",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_HPA_HOT_HUMID",
+      "material": "MC_PMMAHPA",
+      "property": "below-ambient temperature in hot and moist climate",
+      "value": 5.5,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_NP_RHO",
+      "material": "MC_PMMA_NP",
+      "property": "average solar reflectance",
+      "value": 0.74,
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_MPA_RHO",
+      "material": "MC_PMMA_MPA",
+      "property": "average solar reflectance",
+      "value": 0.23,
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_PRISTINE_RHO",
+      "material": "MC_PMMA_PRISTINE",
+      "property": "average solar reflectance",
+      "value": 0.1,
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_NP_EPS",
+      "material": "MC_PMMA_NP",
+      "property": "LWIR thermal emittance",
+      "value": 0.96,
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_MPA_EPS",
+      "material": "MC_PMMA_MPA",
+      "property": "LWIR thermal emittance",
+      "value": 0.95,
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_PRISTINE_EPS",
+      "material": "MC_PMMA_PRISTINE",
+      "property": "LWIR thermal emittance",
+      "value": 0.92,
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_HPA_THICK",
+      "material": "MC_PMMAHPA",
+      "property": "effective thickness",
+      "value": 160,
+      "unit": "?m",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_HPA_POROSITY",
+      "material": "MC_PMMAHPA",
+      "property": "porosity",
+      "value": 60,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_HPA_WCA",
+      "material": "MC_PMMAHPA",
+      "property": "water contact angle",
+      "value": 156,
+      "unit": "?",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_HPA_WEATHER_RHO",
+      "material": "MC_PMMAHPA",
+      "property": "solar reflectance after accelerated weathering",
+      "value": 0.95,
+      "evidence_refs": [
+        "EV-000032"
+      ],
+      "uncertainty": 0.02
+    },
+    {
+      "id": "PR_HPA_WEATHER_EPS",
+      "material": "MC_PMMAHPA",
+      "property": "emissivity after accelerated weathering",
+      "value": 0.98,
+      "evidence_refs": [
+        "EV-000033"
+      ],
+      "uncertainty": 0.01
+    },
+    {
+      "id": "PR_HPA_NOON_SHANGHAI",
+      "material": "MC_PMMAHPA",
+      "property": "below-ambient temperature at midday in Shanghai",
+      "value": 6.0,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_HPA_CITIES_XUZHOU",
+      "material": "MC_PMMAHPA",
+      "property": "noontime subambient cooling in Xuzhou",
+      "value": 8.9,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_HPA_CITIES_SHANGHAI",
+      "material": "MC_PMMAHPA",
+      "property": "noontime subambient cooling in Shanghai",
+      "value": 7.8,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_HPA_CITIES_XIAMEN",
+      "material": "MC_PMMAHPA",
+      "property": "noontime subambient cooling in Xiamen",
+      "value": 8.6,
+      "unit": "?C",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_HPA_POWER_MEAS",
+      "material": "MC_PMMAHPA",
+      "property": "average midday radiative cooling power",
+      "value": 85,
+      "unit": "W/m2",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_HPA_NIGHT_CALC",
+      "material": "MC_PMMAHPA",
+      "property": "calculated maximum nighttime cooling power",
+      "value": 124.4,
+      "unit": "W/m2",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_HPA_DAY_CALC",
+      "material": "MC_PMMAHPA",
+      "property": "calculated maximum daytime net cooling power",
+      "value": 74.4,
+      "unit": "W/m2",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_PORES_SCATTER",
+      "driver": "hierarchical micropore and nanopore structure",
+      "response_property": "solar reflectance",
+      "direction": "increase",
+      "scope": "PMMAHPA film",
+      "mechanism": "Periodic ordered micropores scatter UV-Vis-NIR wavelengths; abundant random nanopores reduce mean scattering path and transmission, enhancing scattering.",
+      "support_list": [
+        "PR_HPA_RHO"
+      ],
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_PORE_EMIT",
+      "driver": "hierarchical porous structure",
+      "response_property": "thermal emittance",
+      "direction": "increase",
+      "scope": "PMMAHPA film",
+      "mechanism": "Multiple diffuse reflections increase the probability of infrared absorption/emission.",
+      "support_list": [
+        "PR_HPA_EPS"
+      ],
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_REFRACTIVE",
+      "driver": "PMMA-air void interfaces",
+      "response_property": "solar scattering and sky-window absorptance",
+      "direction": "increase",
+      "scope": "PMMAHPA film",
+      "mechanism": "The refractive-index contrast across polymer-air boundaries is described as yielding efficient solar scattering and strong sky-window absorptance.",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_COOLING",
+      "driver": "high solar reflectance and infrared emissivity",
+      "response_property": "subambient cooling",
+      "direction": "enable",
+      "scope": "PMMAHPA film",
+      "mechanism": "The combined visible white and infrared black response minimizes absorbed solar irradiance and thermal radiation emitted by the atmosphere.",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

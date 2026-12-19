@@ -1,0 +1,179 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PCET",
+      "name": "PCET-x polymers (x = 1, 2, 3, 4, 5)",
+      "material_type": "photopolymer adhesive",
+      "components": [
+        {
+          "ref": "MC_TA",
+          "role": "thioctic acid component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_TA",
+      "name": "Thioctic acid (TA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_PREPOLYMER",
+      "name": "PCET prepolymer",
+      "material_type": "prepolymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_CURE",
+      "operation": "PCET-x adhesive preparation and UV curing",
+      "inputs": [
+        "MC_TA",
+        "MC_PREPOLYMER"
+      ],
+      "products": [
+        "MC_PCET"
+      ],
+      "parameters": {
+        "TA:prepolymer molar ratios": [
+          "1:1",
+          "2:1",
+          "3:1",
+          "4:1",
+          "5:1"
+        ],
+        "BAPO": "1 wt% of total mass",
+        "sonication": "10 min",
+        "UV": "365 nm for 30 min"
+      },
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_LAP_SHEAR",
+      "technique": "Lap shear testing",
+      "parameters": {
+        "release paper": "two layers, 0.25 mm",
+        "curing": "365 nm UV for 60 min"
+      },
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "TP_TENSILE",
+      "technique": "Tensile testing",
+      "parameters": {
+        "samples": "cured PCET-x polymers with varying x ratios"
+      },
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_TENSILE_STRENGTH",
+      "material": "MC_PCET",
+      "property": "tensile strength",
+      "value": 10.34,
+      "unit": "MPa",
+      "protocol": "TP_TENSILE",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PR_ELONGATION",
+      "material": "MC_PCET",
+      "property": "elongation at break",
+      "value": 115.55,
+      "unit": "%",
+      "protocol": "TP_TENSILE",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PR_PMMA_AIR",
+      "material": "MC_PCET",
+      "property": "tensile shear strength on PMMA in air",
+      "value": 6.22,
+      "unit": "MPa",
+      "protocol": "TP_LAP_SHEAR",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PR_PMMA_WATER",
+      "material": "MC_PCET",
+      "property": "tensile shear strength on PMMA underwater",
+      "value": 1.94,
+      "unit": "MPa",
+      "protocol": "TP_LAP_SHEAR",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PR_RECOVERY",
+      "material": "MC_PCET",
+      "property": "TA monomer mass recovery rate",
+      "value": 85.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PR_RECYCLED_BOND",
+      "material": "MC_PCET",
+      "property": "retained original bond strength after recycling",
+      "value_range": {
+        "min": 71,
+        "max": 86
+      },
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PR_RECYCLED_MECH",
+      "material": "MC_PCET",
+      "property": "retained original mechanical properties after recycling",
+      "value": 85,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_WATER_ADHESION",
+      "driver": "hydrophobic moieties, polar ester/carbonyl groups, and crosslinked S–S/S–C network",
+      "response_property": "underwater adhesion",
+      "direction": "enhances",
+      "scope": "PCET-x adhesive",
+      "mechanism": "Hydrophobic and polar groups suppress interfacial water intrusion and enhance substrate interactions; cohesive strength promotes failure within the adhesive while preserving a residual adhesive layer.",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -96,7 +96,7 @@ class TestGates2And3ReadOnlyQualityGate(unittest.TestCase):
                 },
             }
             evs = [
-                {"evidence_id": "EV-1", "source_loc": "Results", "source_excerpt": "Adhesive A prepared in C:\\Users\\Administrator\\secret.md"},
+                {"evidence_id": "EV-1", "source_loc": "Results", "source_excerpt": "Adhesive A prepared in " + "/".join(["C:", "Users", "fixture", "secret.md"])},
                 {"evidence_id": "EV-MID", "source_loc": "Table 1", "source_excerpt": "contact angle was 59.7°–83.0°"},
                 {"evidence_id": "EV-UNIT", "source_loc": "Methods", "source_excerpt": "M_n,SEC = 9.7 kDa, Ð_M = 1.19."},
                 {"evidence_id": "EV-XDIM", "source_loc": "Materials", "source_excerpt": "zein (22–24 kDa, Sigma Aldrich)"},
@@ -218,6 +218,92 @@ class TestGate4ControlledApplier(unittest.TestCase):
             self.assertEqual(out_ent["entities"]["ProcessCondition"][1]["stage"], "processing")
             self.assertEqual(len(out_rev["remediation_history"]), 1)
             self.assertEqual(out_rev["remediation_history"][0]["approved_by"], "vanyoungyeah89")
+
+    def test_extended_units_pipe_cells_and_space_thousands(self):
+        import round2_fidelity_audit_lib as audit_lib
+        # 1. Slash conductivity units (mS/cm, S/cm) and spaced negative exponent (mS cm− 1)
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("1.2", "mS/cm", "The conductivity is 1.2 ± 0.1 mS/cm at 25 °C.")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("3.1 × 10− 4", "S/cm", "DC ionic conductivity reached 3.1 × 10− 4 S/cm.")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("6.44", "mS cm− 1", "Ionic conductivity was 6.44 mS cm− 1 at RT.")["matched"])
+        # Cross-quantity rejection must remain strict
+        self.assertFalse(audit_lib.match_value_in_local_excerpt("1.2", "mS/cm", "Film thickness was 1.2 mm.")["matched"])
+        # 2. Resistivity glued Omega (~273Ω cm)
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("~273", "Ω cm", "electrolyte resistivity of ~273Ω cm (Fig. 3a)")["matched"])
+        # 3. Time units (s, h) and spaced table row "22 402"
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("19.5", "s", "structures were achieved in 19.5 s.")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("1200", "h", "exhibits a duration of 1200 h at 5 mA cm^−^2.")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("22", "s", "PMMA/APP/S9 22 402 20.4 TTI (s)")["matched"])
+        # 4. Space-grouped thousands ("10 113 g mol^-1", "49 600 g mol^–1")
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("10 113", "g mol^−1", "| OEG_13-b-DMA_25 | 8100 | 10 113 | 1.10 |")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("49 600", "g mol^–1", "Mn = 49 600 g mol^–1 by SEC.")["matched"])
+        # 5. Unitless Markdown pipe-table cells must not collide with neighbor columns or captions
+        self.assertTrue(audit_lib.match_value_in_local_excerpt(">99", "%", "| G_28-F_100 | >99 | 42 ± 14 | 33 ± 3 | Table 1 (nm)")["matched"])
+        self.assertTrue(audit_lib.match_value_in_local_excerpt("86", "Pa", "| G_56-H_144 | 37 400 | 1.12 | 86 | yes |")["matched"])
+
+    def test_gate_supports_top_level_five_entity_arrays_and_reports_entity_counts(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "papers" / "P_TOP"
+            rdir = root / "report"
+            pdir.mkdir(parents=True)
+            (pdir / "entities.json").write_text(json.dumps({
+                "MaterialComposition": [{"id": "MC1", "name": "PMMA", "review_flag": "LEAK"}],
+                "ProcessCondition": [],
+                "TestProtocol": [],
+                "PropertyRecord": [
+                    {"id": "PR1", "material": "MC1", "property": "Tg", "value": 999, "unit": "°C", "evidence_refs": ["EV1"]},
+                    {"id": "PR2", "material": "MC1", "property": "Angle", "value": 155.7, "unit": "°", "evidence_refs": ["EV2"]},
+                ],
+                "MechanismEvidence": [],
+                "scientifically_verified": False,
+                "knowledge_base_approved": False,
+            }), encoding="utf-8")
+            (pdir / "evidence.jsonl").write_text(
+                json.dumps({"evidence_id": "EV1", "source_excerpt": "PMMA exhibited Tg = 105 °C."}) + "\n"
+                + json.dumps({"evidence_id": "EV2", "source_excerpt": "Measured bond angle was ≈ 155.7°."}) + "\n",
+                encoding="utf-8",
+            )
+            summary = gate23.run_batch_gate(root / "papers", rdir)
+            self.assertEqual(summary["papers_scanned"], 1)
+            self.assertEqual(summary["entities_scanned"]["MaterialComposition"], 1)
+            self.assertEqual(summary["entities_scanned"]["PropertyRecord"], 2)
+            self.assertEqual(summary["entities_scanned"]["total_entities"], 3)
+            self.assertGreaterEqual(summary["by_check"].get("CHECK1_AUDIT_KEY_LEAK", 0), 1)
+            self.assertGreaterEqual(summary["by_check"].get("CHECK2_NUMERIC_MISMATCH_OR_TRUNCATED", 0), 1)
+            self.assertGreaterEqual(summary["by_check"].get("CHECK4_DROPPED_COMPARATOR", 0), 1)
+
+
+class TestLocalNumericEvidence(unittest.TestCase):
+    def check_gate(self, value, unit, excerpt, expected=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pr = dict(id="PR", value=value, unit=unit, evidence_refs=["EV"])
+            (root / "entities.json").write_text(json.dumps({"PropertyRecord": [pr]}), encoding="utf8")
+            ev = dict(evidence_id="EV", source_excerpt=excerpt)
+            (root / "evidence.jsonl").write_text(json.dumps(ev), encoding="utf8")
+            hits = gate23.audit_single_paper_readonly(root)
+            self.assertEqual([h["severity"] for h in hits], [expected] if expected else [], excerpt)
+
+    def test_over_word_boundary(self):
+        self.check_gate(70, "%", "They cover 70%")
+        self.check_gate(70, "%", "over 70%", "REVIEW")
+
+    def test_table_footnotes_and_parallel_values(self):
+        for text in ("12.5^a", "12.5a", "| 12.5[1] |", "| 12.5\n(0.30) | 4 s |"):
+            self.check_gate(12.5, "nm", text)
+        self.check_gate(7, "days", "7.0 and 6.7 days")
+        self.check_gate(12, "nm", "| 12.5a |", "ERROR")
+        self.check_gate(12.5, "nm", "| 12.51a |", "ERROR")
+        self.check_gate(6, None, "compound 6a", "ERROR")
+
+    def test_scientific_notation(self):
+        for value, text in ((120000, "1.2 × 10^5"), (0.001, "10^{-3}"),
+                            (15000, "1.5e4"), ("4.8 × 10^–3", "(4.8 ± 0.2) × 10^–3")):
+            self.check_gate(value, "Pa", text + " Pa")
+        self.check_gate(1.2, "Pa", "1.2 × 10^5 Pa", "ERROR")
+        self.check_gate("2 × 10°", "Pa", "| 2 × 10° |", "ERROR")
+        self.check_gate(1500, "Pa", "1.5e4 Pa", "ERROR")
+        self.check_gate(15000, "Pa", ">1.5e4 Pa", "REVIEW")
 
 
 if __name__ == "__main__":

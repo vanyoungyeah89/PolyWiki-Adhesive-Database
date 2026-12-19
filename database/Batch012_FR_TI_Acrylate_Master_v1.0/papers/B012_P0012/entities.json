@@ -1,0 +1,211 @@
+{
+  "MaterialComposition": [
+    {
+      "name": "P(MMA-BA-MAA) colloidal latex",
+      "material_type": "polymer latex",
+      "components": [
+        {
+          "ref": "MC_MMA",
+          "role": "monomer",
+          "amount": 131,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_BA",
+          "role": "monomer",
+          "amount": 33,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_MAA",
+          "role": "monomer",
+          "amount": 16,
+          "unit": "g"
+        }
+      ],
+      "id": "MC_LATEX",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "name": "Methyl methacrylate (MMA)",
+      "material_type": "monomer",
+      "id": "MC_MMA",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "name": "Butyl acrylate (BA)",
+      "material_type": "monomer",
+      "id": "MC_BA",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "name": "Methacrylic acid (MAA)",
+      "material_type": "monomer",
+      "id": "MC_MAA",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "name": "Photonic metamaterial coating",
+      "material_type": "photonic metamaterial",
+      "components": [
+        {
+          "ref": "MC_LATEX",
+          "role": "assembled material"
+        }
+      ],
+      "id": "MC_CPC",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "name": "Hierarchical color-regulating PDRC coating",
+      "material_type": "multilayer coating",
+      "components": [
+        {
+          "ref": "MC_CPC",
+          "role": "upper layer"
+        }
+      ],
+      "id": "MC_PDRC",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "operation": "Emulsion polymerization",
+      "inputs": [
+        "MC_MMA",
+        "MC_BA",
+        "MC_MAA"
+      ],
+      "products": [
+        "MC_LATEX"
+      ],
+      "temperature": 85,
+      "temperature_unit": "?C",
+      "duration": 7,
+      "duration_unit": "h",
+      "id": "PC_SYNTH",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "technique": "Dynamic light scattering",
+      "instrument": "Malvern ZEN3690",
+      "parameters": [
+        "particle size",
+        "PDI",
+        "Zeta potential"
+      ],
+      "id": "TP_DLS",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "material": "MC_LATEX",
+      "property": "solid content",
+      "value": 55,
+      "unit": "wt%",
+      "protocol": "TP_DLS",
+      "process": "PC_SYNTH",
+      "id": "PR_SC",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "material": "MC_LATEX",
+      "property": "particle size",
+      "value": 324,
+      "unit": "nm",
+      "protocol": "TP_DLS",
+      "process": "PC_SYNTH",
+      "id": "PR_SIZE",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "material": "MC_LATEX",
+      "property": "PDI",
+      "value": 0.047,
+      "protocol": "TP_DLS",
+      "process": "PC_SYNTH",
+      "id": "PR_PDI",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "material": "MC_CPC",
+      "property": "crystallinity",
+      "value": 71.5,
+      "unit": "%",
+      "id": "PR_CRYST",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "material": "MC_PDRC",
+      "property": "solar reflectance",
+      "value": 0.94,
+      "id": "PR_REFLECT",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "material": "MC_PDRC",
+      "property": "theoretical cooling power",
+      "value": 95.5,
+      "unit": "W m?2",
+      "id": "PR_POWER",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "material": "MC_PDRC",
+      "property": "average sub-ambient daytime temperature drop",
+      "value": 5.3,
+      "unit": "?C",
+      "id": "PR_DT",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "driver": "55 wt% solid content",
+      "response_property": "crystallinity",
+      "direction": "increases",
+      "scope": "55 wt% SC latex assembly",
+      "mechanism": "Colloidal-skin-regulated homogeneous assembly allows crystals to grow radially, promoting uniform compact particle distribution and high-crystallinity HCP arrangement.",
+      "id": "ME_ASSEMBLY",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

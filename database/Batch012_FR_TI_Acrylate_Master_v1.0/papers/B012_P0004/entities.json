@@ -1,0 +1,304 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PC_WASTE",
+      "name": "Waste polycarbonate (PC)",
+      "material_type": "commodity polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_PET_WASTE",
+      "name": "Waste polyethylene terephthalate (PET)",
+      "material_type": "commodity polymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_R_BPA",
+      "name": "Recovered bisphenol A (r-BPA)",
+      "material_type": "recovered monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_R_DMT",
+      "name": "Recovered dimethyl terephthalate (r-DMT)",
+      "material_type": "recovered monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_R_PAR",
+      "name": "Recovered polyarylate (r-PAR)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_R_PAR_FILM",
+      "name": "r-PAR film material",
+      "material_type": "polymer film",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_U100",
+      "name": "Commercial polyarylate U-100",
+      "material_type": "commercial polymer",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_METHANOLYSIS",
+      "name": "Catalytic methanolysis of PC/PET",
+      "operation": "methanolysis",
+      "inputs": [
+        "MC_PC_WASTE",
+        "MC_PET_WASTE"
+      ],
+      "products": [
+        "MC_R_BPA",
+        "MC_R_DMT"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "TWO_STAGE_POLYMERIZATION",
+      "name": "Two-stage interfacial polymerization of r-PAR",
+      "operation": "interfacial polymerization",
+      "inputs": [
+        "MC_R_BPA"
+      ],
+      "products": [
+        "MC_R_PAR"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "DSC_PROTOCOL",
+      "technique": "Differential scanning calorimetry (DSC)",
+      "parameters": {
+        "instrument": "Mettler Toledo DSC3",
+        "heating_rate": "10 ?C min?1",
+        "atmosphere": "N2"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TENSILE_PROTOCOL",
+      "technique": "Tensile stress-strain testing",
+      "parameters": {
+        "instrument": "MTS E45 electronic universal testing machine",
+        "load_speed": "2 mm min-1",
+        "specimens": 5
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "UVVIS_PROTOCOL",
+      "technique": "UV-vis transmittance measurement",
+      "parameters": {},
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "UL94_PROTOCOL",
+      "technique": "Vertical burning test (UL-94)",
+      "parameters": {},
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TGA_PROTOCOL",
+      "technique": "Thermogravimetric analysis (TGA)",
+      "parameters": {
+        "instrument": "TGA Q500 V6.4 Build 193 thermal analysis instrument",
+        "atmosphere": "nitrogen"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_PAR_TG",
+      "material": "MC_R_PAR",
+      "property": "glass transition temperature",
+      "value": 193,
+      "evidence_refs": [
+        "EV-000015"
+      ],
+      "unit": "?C",
+      "protocol": "DSC_PROTOCOL",
+      "process": "TWO_STAGE_POLYMERIZATION"
+    },
+    {
+      "id": "PR_PAR_TENSILE",
+      "material": "MC_R_PAR",
+      "property": "tensile strength",
+      "value": 67.49,
+      "evidence_refs": [
+        "EV-000016"
+      ],
+      "unit": "MPa",
+      "protocol": "TENSILE_PROTOCOL",
+      "uncertainty": {
+        "value": 0.77,
+        "type": "reported ?"
+      }
+    },
+    {
+      "id": "PR_PAR_TD",
+      "material": "MC_R_PAR",
+      "property": "initial thermal degradation temperature",
+      "value": 470,
+      "evidence_refs": [
+        "EV-000017"
+      ],
+      "unit": "?C",
+      "protocol": "TGA_PROTOCOL"
+    },
+    {
+      "id": "PR_PAR_VISCOSITY",
+      "material": "MC_R_PAR",
+      "property": "inherent viscosity",
+      "value": 0.53,
+      "evidence_refs": [
+        "EV-000018"
+      ],
+      "unit": "dL g?1"
+    },
+    {
+      "id": "PR_PAR_MW",
+      "material": "MC_R_PAR",
+      "property": "weight-average molecular weight",
+      "value": 4.32,
+      "evidence_refs": [
+        "EV-000019"
+      ],
+      "unit": "? 104 g/mol"
+    },
+    {
+      "id": "PR_FILM_400",
+      "material": "MC_R_PAR_FILM",
+      "property": "transmittance at 400 nm",
+      "value": 85.46,
+      "evidence_refs": [
+        "EV-000020"
+      ],
+      "unit": "%"
+    },
+    {
+      "id": "PR_FILM_450",
+      "material": "MC_R_PAR_FILM",
+      "property": "transmittance at 450 nm",
+      "value": 86.73,
+      "evidence_refs": [
+        "EV-000021"
+      ],
+      "unit": "%"
+    },
+    {
+      "id": "PR_FILM_UL94",
+      "material": "MC_R_PAR_FILM",
+      "property": "UL-94 rating",
+      "value": "V-0",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_FILM_AFTERFLAME",
+      "material": "MC_R_PAR_FILM",
+      "property": "average after flame time (t1 + t2)",
+      "value": 2.8,
+      "evidence_refs": [
+        "EV-000023"
+      ],
+      "unit": "s",
+      "protocol": "UL94_PROTOCOL"
+    },
+    {
+      "id": "PR_R_DMT_YIELD",
+      "material": "MC_R_DMT",
+      "property": "recovered r-DMT mass",
+      "value": 0.45,
+      "evidence_refs": [
+        "EV-000024"
+      ],
+      "unit": "g",
+      "process": "PC_METHANOLYSIS"
+    },
+    {
+      "id": "PR_PAR_FILM_TG",
+      "material": "MC_R_PAR_FILM",
+      "property": "glass transition temperature",
+      "value": 192.3,
+      "evidence_refs": [
+        "EV-000025"
+      ],
+      "unit": "?C",
+      "protocol": "DSC_PROTOCOL"
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_TEMPERATURE",
+      "driver": "variable temperature control",
+      "response_property": "successful r-PAR synthesis",
+      "direction": "enables",
+      "scope": "two-stage interfacial polymerization",
+      "mechanism": "PTBP is poorly water-soluble at low temperature and is dissolved at the raised temperature for end-capping",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "ME_CAPPING",
+      "driver": "residual PTBP capping-agent impurity",
+      "response_property": "initial polymerization",
+      "direction": "reduces interference",
+      "scope": "r-BPA containing PTBP",
+      "mechanism": "The first low-temperature polymerization stage mitigates the effect of capping agent impurities, followed by end-capping after raising temperature",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_IONIC_LIQUID",
+      "driver": "[TBDH]Ac ionic liquid catalyst",
+      "response_property": "methanolysis",
+      "direction": "promotes",
+      "scope": "PC methanolysis",
+      "mechanism": "Acetate activates methanol as a nucleophilic reagent while TBD cation activates the carbonyl group through hydrogen bonding",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    }
+  ],
+  "scientifically_verified": false,
+  "knowledge_base_approved": false
+}

@@ -32,6 +32,11 @@ UNIT_DIMENSIONS: dict[str, str] = {
     "s": "time", "ms": "time", "min": "time", "h": "time", "hr": "time", "day": "time", "days": "time",
     "s/cm": "conductivity", "s cm-1": "conductivity", "ms/cm": "conductivity", "ms cm-1": "conductivity",
     "kcal/mol": "molar_energy", "kcal mol-1": "molar_energy", "kj/mol": "molar_energy", "kj mol-1": "molar_energy",
+    "ω cm": "resistivity", "ohm cm": "resistivity", "ωcm": "resistivity", "ohmcm": "resistivity",
+    "ma/cm2": "current_density", "ma cm-2": "current_density", "a/cm2": "current_density", "a cm-2": "current_density",
+    "mah/g": "specific_capacity", "mah g-1": "specific_capacity",
+    "kw/m2": "heat_flux", "kw m-2": "heat_flux",
+    "mj/m2": "heat_release", "mj m-2": "heat_release", "kj/m2": "heat_release", "kj m-2": "heat_release",
     "°c-1": "tcr", "k-1": "tcr",
     "dimensionless": "dimensionless", "": "dimensionless",
 }
@@ -82,8 +87,10 @@ def canonical_unit_dimension(unit: str | None) -> str | None:
     if unit is None:
         return None
     u = normalize_math_text(unit).strip().lower()
+    u = u.replace("Ω", "ω").replace("·", " ").replace("⋅", " ").replace("∙", " ")
     u = re.sub(r"\^", "", u)
-    u = re.sub(r"\s+", " ", u)
+    u = re.sub(r"([+-])\s+(\d)", r"\1\2", u)
+    u = re.sub(r"\s+", " ", u).strip()
     if u in UNIT_DIMENSIONS:
         return UNIT_DIMENSIONS[u]
     # Handle slash/space variants
@@ -191,7 +198,7 @@ def extract_numbers_with_context(text: str) -> list[ParsedNumberToken]:
         comp = _detect_preceding_comparator(t, s)
         is_lbl = _is_compound_label_before(t, s)
         # If directly followed by a letter like "6a" (chemical compound label), mark as compound label
-        if e < len(t) and t[e].isalpha() and not re.match(r"^(kda|da|mpa|kpa|gpa|pa|nm|um|µm|μm|mm|cm|mn|kn|mg|kg|ms|min|hr|wt|mol|vol|hz|khz|mhz|v|mv|kv|a|ma|na|w|mw|kw|j|kj|mj|k|c|s|h|g|n|m)\b", t[e:e + 6], re.I):
+        if e < len(t) and t[e].isalpha() and not re.match(r"^(kda|da|mpa|kpa|gpa|pa|nm|um|µm|μm|mm|cm|mn|kn|mg|kg|ms|min|hr|wt|mol|vol|hz|khz|mhz|mah|wh|ohm|ω|Ω|v|mv|kv|a|ma|na|w|mw|kw|j|kj|mj|k|c|s|h|g|n|m)\b", t[e:e + 6], re.I):
             is_lbl = True
         trail = t[e:e + 24].strip()
         # Check if '-' is actually a range dash (preceded immediately by digit/unit without operator)
@@ -212,6 +219,25 @@ def extract_numbers_with_context(text: str) -> list[ParsedNumberToken]:
                     trailing_unit_snippet=trail, comparator=None, is_compound_label=is_lbl,
                 ))
 
+    # 4. Also emit space-grouped thousands tokens (e.g. "10 113", "49 600") WITHOUT hiding individual tokens
+    #    so space-separated table rows like "22 402" remain independently matchable.
+    sp_thou_re = re.compile(r"(?<![A-Za-z0-9.])(\d{1,3}(?: \d{3})+)(?!\d)")
+    for m in sp_thou_re.finditer(t):
+        s, e = m.start(), m.end()
+        if overlaps(s, e):
+            continue
+        raw_sp = m.group(1)
+        val_sp = float(raw_sp.replace(" ", ""))
+        tokens.append(ParsedNumberToken(
+            value=val_sp,
+            raw_literal=raw_sp,
+            start=s,
+            end=e,
+            trailing_unit_snippet=t[e:e + 24].strip(),
+            comparator=_detect_preceding_comparator(t, s),
+            is_compound_label=_is_compound_label_before(t, s),
+        ))
+
     return tokens
 
 
@@ -223,10 +249,48 @@ def parse_target_value_and_comparator(val_raw: Any) -> tuple[float | None, str |
     comp_m = re.match(r"^(≥|≤|>=|<=|>|<|≈|~|∼|up\s+to|over|around|about|approximately|ca\.|more\s+than|less\s+than|at\s+least)\s*", s, re.I)
     comp = comp_m.group(1).strip() if comp_m else None
     rest = s[comp_m.end():].strip() if comp_m else s
+    # Collapse space-grouped thousands in target literal (e.g. "10 113" -> "10113")
+    rest = re.sub(r"(?<!\d)(\d{1,3})\s+(\d{3})(?!\d)", r"\1\2", rest)
+    rest = re.sub(r"(?<!\d)(\d{1,3})\s+(\d{3})(?!\d)", r"\1\2", rest)
     toks = extract_numbers_with_context(rest)
     if toks:
         return toks[0].value, comp
     return None, comp
+
+
+_LOCAL_UNIT_RE = re.compile(
+    r"(?:"
+    r"kcal\s*/\s*mol|kcal\s*mol\s*\^?\s*-?\s*1|kj\s*/\s*mol|kj\s*mol\s*\^?\s*-?\s*1|"
+    r"kg\s*/\s*mol|kg\s*mol\s*\^?\s*-?\s*1|g\s*/\s*mol|g\s*mol\s*\^?\s*-?\s*1|"
+    r"ms\s*/\s*cm|ms\s*cm\s*\^?\s*-?\s*1|(?<![a-z])s\s*/\s*cm|(?<![a-z])s\s*cm\s*\^?\s*-?\s*1|"
+    r"(?:ω|Ω|ohm)\s*[·⋅.]?\s*cm|"
+    r"ma\s*/\s*cm\s*\^?\s*2|ma\s*cm\s*\^?\s*-?\s*2|(?<![a-z])a\s*/\s*cm\s*\^?\s*2|(?<![a-z])a\s*cm\s*\^?\s*-?\s*2|"
+    r"mah\s*/\s*g|mah\s*g\s*\^?\s*-?\s*1|"
+    r"kw\s*/\s*m\s*\^?\s*2|kw\s*m\s*\^?\s*-?\s*2|mj\s*/\s*m\s*\^?\s*2|mj\s*m\s*\^?\s*-?\s*2|kj\s*/\s*m\s*\^?\s*2|kj\s*m\s*\^?\s*-?\s*2|"
+    r"j\s*/\s*m\s*\^?\s*2|j\s*m\s*\^?\s*-?\s*2|n\s*/\s*mm\s*\^?\s*2|n\s*mm\s*\^?\s*-?\s*2|"
+    r"n\s*/\s*m|n\s*m\s*\^?\s*-?\s*1|n\s*/\s*cm|n\s*cm\s*\^?\s*-?\s*1|"
+    r"kda|da|mpa|kpa|gpa|(?<![a-z])pa(?![a-z])|"
+    r"°c\s*\^?\s*-?\s*1|°c|°|wt%|mol%|vol%|%|"
+    r"nm|µm|μm|um|mm|cm|mn|kn|(?<![a-z])n(?![a-z])|"
+    r"(?<![a-z/])ms(?![a-z/])|min\b|hr\b|days?\b|(?<![a-z/])h(?![a-z/])|(?<![a-z/])s(?![a-z/])"
+    r")",
+    re.I,
+)
+
+
+def _pipe_table_cell_bounds(norm_text: str, start: int, end: int) -> tuple[int, int] | None:
+    line_start = norm_text.rfind("\n", 0, start) + 1
+    line_end = norm_text.find("\n", end)
+    if line_end == -1:
+        line_end = len(norm_text)
+    line = norm_text[line_start:line_end]
+    if line.count("|") < 2:
+        return None
+    left_pipe = norm_text.rfind("|", line_start, start)
+    right_pipe = norm_text.find("|", end, line_end)
+    if left_pipe == -1 or right_pipe == -1:
+        return None
+    return left_pipe + 1, right_pipe
 
 
 def _snippet_has_compatible_unit(target_dim: str | None, text: str, token: ParsedNumberToken) -> bool:
@@ -236,27 +300,22 @@ def _snippet_has_compatible_unit(target_dim: str | None, text: str, token: Parse
     """
     if not target_dim or target_dim == "dimensionless":
         return True
-    # Inspect local window after token (up to 40 chars, stopping at sentence break)
-    after = normalize_math_text(text[token.end:token.end + 48])
-    after = after.split(". ")[0]
-    # Find explicit unit words in the immediate local span
-    unit_hits = re.findall(
-        r"(kda|da|mpa|kpa|gpa|(?<![a-z])pa(?![a-z])|kcal\s*mol\^?-?1|kj\s*mol\^?-?1|s\s*cm\^?-?1|ms\s*cm\^?-?1|"
-        r"j\s*m\^?-?2|n\s*m\^?-?1|n\s*cm\^?-?1|°c\^?-?1|°c|°|%|wt%|mol%|nm|µm|μm|mm|cm|mn|kn|(?<![a-z])n(?![a-z]))",
-        after,
-        re.I,
-    )
+    norm_text = normalize_math_text(text)
+    # If inside a Markdown pipe-table cell, inspect only that cell so neighboring columns/captions do not collide.
+    cell = _pipe_table_cell_bounds(norm_text, token.start, token.end)
+    if cell is not None:
+        after = norm_text[token.end:cell[1]]
+        unit_hits = _LOCAL_UNIT_RE.findall(after)
+        if not unit_hits:
+            unit_hits = _LOCAL_UNIT_RE.findall(norm_text[cell[0]:cell[1]])
+    else:
+        after = norm_text[token.end:token.end + 48].split(". ")[0]
+        unit_hits = _LOCAL_UNIT_RE.findall(after)
+        if not unit_hits:
+            clause = norm_text[max(0, token.start - 40):token.end + 80]
+            unit_hits = _LOCAL_UNIT_RE.findall(clause)
     if not unit_hits:
-        # Check same sentence/clause for target dimension if it's a comma-separated list like "38 ± 7, 30.0 ± 7, and22 ± 10 MPa"
-        clause = normalize_math_text(text[max(0, token.start - 40):token.end + 80])
-        unit_hits = re.findall(
-            r"(kda|da|mpa|kpa|gpa|(?<![a-z])pa(?![a-z])|kcal\s*mol\^?-?1|kj\s*mol\^?-?1|s\s*cm\^?-?1|ms\s*cm\^?-?1|"
-            r"j\s*m\^?-?2|n\s*m\^?-?1|n\s*cm\^?-?1|°c\^?-?1|°c|°|%|wt%|mol%|nm|µm|μm|mm|cm|mn|kn)",
-            clause,
-            re.I,
-        )
-    if not unit_hits:
-        return True  # Unitless local clause (e.g. table cell where unit is in column header)
+        return True  # Unitless local clause/table cell (unit is in column header)
     hit_dims = {canonical_unit_dimension(u) for u in unit_hits if canonical_unit_dimension(u)}
     return target_dim in hit_dims
 
