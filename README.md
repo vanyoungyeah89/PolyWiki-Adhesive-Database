@@ -2,13 +2,13 @@
 
 ## Database overview
 
-21 active Master batches contain 2,917 papers, 136,960 entities, 67,408 PropertyRecords and 424,703 evidence records.
+23 active Master batches contain 2,970 papers, 139,259 entities, 68,693 PropertyRecords and 427,002 evidence records.
 
 **PROVISIONAL_VERSIONED_ARCHIVE**. Both `scientifically_verified = false` and `knowledge_base_approved = false` apply. Structural validation does not establish scientific accuracy.
 
 The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across those first 2,499 papers, 1,612 are Core_Research, 601 are CrossDomain_Reference and 286 remain unclassified.
 
-[Paper index](database/ALL_2917_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2917_ENTITIES_UNIFIED_INDEX.csv)
+[Paper index](database/ALL_2970_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_2970_ENTITIES_UNIFIED_INDEX.csv)
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -33,6 +33,10 @@ The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 
 | database/Batch017_Wave1_Master_v1.0/ | 84 | 74 CrossDomain_Reference / 10 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch017_Wave2_Clean199_Master_v1.0/ | 199 | 167 CrossDomain_Reference / 32 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch017_Wave3_Remediated_Master_v1.0/ | 68 | 58 CrossDomain_Reference / 10 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch017_Wave4_Master_v1.0/ | 23 | 20 CrossDomain_Reference / 3 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch018_Wave1_Master_v1.0/ | 30 | 29 CrossDomain_Reference / 1 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+
+Batch017_Wave4 adds 23 papers, 892 entities, 563 PropertyRecords and 892 evidence records. Batch018_Wave1 adds 30 papers, 1,407 entities, 722 PropertyRecords and 1,407 evidence records.
 
 Batch017 Wave 3 adds 68 remediated papers under PROVISIONAL_VERSIONED_ARCHIVE. Four papers retain numeric evidence blockers and one awaits material attribution review. Both approval flags remain false.
 
