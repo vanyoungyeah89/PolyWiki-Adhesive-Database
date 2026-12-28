@@ -1,0 +1,531 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Alginate (Alg)",
+      "material_type": "natural_polymer",
+      "description": "Alginate with Mw = 12,013 and Mn = 10,685 (GPC) and G/M = 1.177 (circular dichroism).",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Formaldehyde",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Cyclohexylisocyanide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "4,4'-Diaminostilbene-2,2'-disulfonic acid (DSD)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "U-Alg-Sti (amphiphilic modified alginate)",
+      "material_type": "modified_natural_polymer",
+      "description": "Reactive amphiphilic alginate prepared by Ugi reaction of Alg with formaldehyde, DSD, and cyclohexylisocyanide; contains stilbene double bonds.",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "backbone"
+        },
+        {
+          "ref": "MC_002",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_003",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_004",
+          "role": "reactant_modifier"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Polyurethane acrylate (PUA) oligomer",
+      "material_type": "oligomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Photoinitiator 1173 (radical type)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PUA emulsion stabilized by U-Alg-Sti (representative formulation)",
+      "material_type": "emulsion",
+      "description": "PUA (80 g/L) emulsified in water with U-Alg-Sti (2 g/L) as emulsifier and photoinitiator 1173.",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "dispersed_phase",
+          "amount": 80,
+          "unit": "g/L",
+          "basis": "emulsion_concentration"
+        },
+        {
+          "ref": "MC_005",
+          "role": "emulsifier",
+          "amount": 2,
+          "unit": "g/L",
+          "basis": "emulsion_concentration"
+        },
+        {
+          "ref": "MC_007",
+          "role": "photoinitiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PUA emulsion stabilized by original Alg (control)",
+      "material_type": "emulsion",
+      "description": "PUA (80 g/L) emulsified in water with original Alg (2 g/L) as stabilizer.",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "dispersed_phase",
+          "amount": 80,
+          "unit": "g/L",
+          "basis": "emulsion_concentration"
+        },
+        {
+          "ref": "MC_001",
+          "role": "emulsifier",
+          "amount": 2,
+          "unit": "g/L",
+          "basis": "emulsion_concentration"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "100% cotton fabric",
+      "material_type": "natural_polymer_textile",
+      "description": "100% cotton fabric (40s * 40s/148 * 80).",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of U-Alg-Sti by Ugi four-component reaction",
+      "stage": "synthesis",
+      "material": "MC_005",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "operations": [
+        "Dissolve Alg (1.28 g) in 50 mL water at 35 °C, stir to homogeneity, adjust pH to 3.6 with 0.5 M HCl",
+        "Add formaldehyde (0.485 g), then DSD (2.393 g) dissolved in methanol, then cyclohexylisocyanide (0.705 g)",
+        "Stir at 35 °C for 24 h",
+        "Dialyze against pure water for 7 days (MWCO 3500) and lyophilize"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of PUA emulsion with U-Alg-Sti",
+      "stage": "synthesis",
+      "material": "MC_008",
+      "inputs": [
+        "MC_006",
+        "MC_007",
+        "MC_005"
+      ],
+      "operations": [
+        "Shear PUA (2 g) and photoinitiator 1173 (0.04 g) in 25 mL water with U-Alg-Sti (0.0125–0.1 g) at 25 °C",
+        "Ultrasonicate at 350 W, 59 kHz for 10 min"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "UV-curable surface anti-wrinkle finishing of cotton fabric",
+      "stage": "processing",
+      "material": "MC_010",
+      "inputs": [
+        "MC_008",
+        "MC_010"
+      ],
+      "operations": [
+        "Dip cotton fabric (12 × 12 cm) in PUA emulsion for 15 s",
+        "Pad with two-roll padder using two-dip/two-nip procedure to 60% pick-up",
+        "Dry in 80 °C oven for 3 min",
+        "Expose to UV light (30 W, 365 nm) for 60 s"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FT-IR spectroscopy",
+      "technique": "FT-IR",
+      "instrument": "Nicolet iS50, Thermo Fisher Scientific",
+      "parameters": {
+        "scanning_range": "4000 cm^-1 to 400 cm^-1"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "1H NMR spectroscopy",
+      "technique": "1H NMR",
+      "instrument": "AVANCE III HD 400 M, Bruker",
+      "parameters": {
+        "temperature": "25 °C",
+        "tube": "4 mm NMR tube",
+        "solvent": "D2O (99%)",
+        "concentration": "10 mg/mL"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "XPS analysis",
+      "technique": "XPS",
+      "instrument": "AXIS Supra, Shimadzu",
+      "parameters": {
+        "x_ray_source": "monochromatic Al Kα (1486.6 eV)"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Particle size and zeta potential measurement",
+      "technique": "dynamic light scattering / zeta potential",
+      "instrument": "Litesizer™ 500, Anton-Paar",
+      "parameters": {
+        "temperature": "25 °C",
+        "replicates": "three times"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Turbiscan emulsion stability analysis (TSI)",
+      "technique": "multiple light scattering / Turbiscan",
+      "instrument": "Turbiscan Lab Expert, Formulation",
+      "parameters": {
+        "temperature": "25 °C",
+        "scan_frequency": "1 time/h"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Wrinkle recovery angle (WRA) measurement",
+      "technique": "WRA",
+      "standard": "AATCC Testing 130 Method 66–2003",
+      "instrument": "YGB 541E, Standard Equipment",
+      "parameters": {
+        "directions": "warp and weft",
+        "replicates": "five times, average"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Whiteness index (WI) measurement",
+      "technique": "CIE whiteness",
+      "instrument": "850, Datacolor spectrophotometer",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Laundering durability test",
+      "technique": "washing",
+      "standard": "AATCC 124-2009",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Tensile strength (TS) measurement",
+      "technique": "tensile test",
+      "standard": "ASTM D5035–06",
+      "instrument": "HD026 Series, Nantong Hongda Experiment Instruments Co., Ltd",
+      "parameters": {
+        "direction": "warp yarn",
+        "mode": "constant rate of extension"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Water contact angle (WCA) measurement",
+      "technique": "contact angle",
+      "instrument": "SCA25, Dataphysics Instruments GmbH",
+      "parameters": {
+        "droplets": "five water droplets on five different spots"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "mean_droplet_diameter",
+      "value": 307,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024",
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "mean_droplet_diameter",
+      "value": 800,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025",
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "zeta_potential",
+      "value": -31,
+      "unit": "mV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "zeta_potential",
+      "value": -1,
+      "unit": "mV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "wrinkle_recovery_angle",
+      "value_type": "categorical",
+      "value": "higher amount of U-Alg-Sti results in greater WRA",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "tensile_strength",
+      "value_type": "categorical",
+      "value": "little effect on the TS of the fabric",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "water_contact_angle",
+      "value_type": "categorical",
+      "value": "significantly increased by the UV coating, especially at high U-Alg-Sti concentration",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "CIE_whiteness",
+      "value": 4,
+      "unit": "%",
+      "value_type": "numerical",
+      "description": "Maximum decline in CIE whiteness across various U-Alg-Sti concentrations.",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "wrinkle_recovery_angle_retention_after_20_washing_cycles",
+      "value": 5,
+      "unit": "%",
+      "value_type": "numerical",
+      "description": "Slight drop of WRA after 20 washing cycles, no more than 5%.",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "hydrophobic chains and reactive stilbene double bonds introduced into amphiphilic alginate (U-Alg-Sti)",
+      "response_property": "emulsion droplet size and stability",
+      "direction": "smaller droplets and improved emulsion stability",
+      "material_family": "PUA emulsions stabilized by amphiphilic alginate",
+      "scope_features": "Ugi-modified alginate used as emulsifier for PUA emulsion",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydrophobic chains in U-Alg-Sti packing onto PUA droplet surfaces",
+      "response_property": "emulsion stability against aggregation, coalescence and sedimentation",
+      "direction": "improved stability",
+      "material_family": "PUA emulsions stabilized by amphiphilic alginate",
+      "scope_features": "emulsion droplets in aqueous PUA system",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "electrostatic repulsion from higher zeta potential",
+      "response_property": "physical stability of PUA emulsion",
+      "direction": "improved stability",
+      "material_family": "PUA emulsions stabilized by amphiphilic alginate",
+      "scope_features": "aqueous emulsion droplets; absolute zeta potential higher than 30 mV",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "UV-initiated free radical polymerization of PUA on cotton surface",
+      "response_property": "anti-wrinkle performance (wrinkle recovery angle)",
+      "direction": "increased",
+      "material_family": "cotton fabrics treated with UV-curable PUA emulsion",
+      "scope_features": "UV curing at room temperature; reactive double bonds in U-Alg-Sti participate in polymerization",
+      "evidence_refs": [
+        "EV-000036",
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "increased polymerization density of hydrophobic PUA coating with U-Alg-Sti addition",
+      "response_property": "water contact angle (hydrophobicity)",
+      "direction": "increased",
+      "material_family": "cotton fabrics treated with UV-curable PUA emulsion",
+      "scope_features": "UV-cured PUA coating on cotton; higher U-Alg-Sti concentration",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "copolymer formed by PUA and U-Alg-Sti firmly attached to cotton fabrics",
+      "response_property": "washing durability of anti-wrinkle property (WRA retention)",
+      "direction": "high retention after washing",
+      "material_family": "cotton fabrics treated with UV-curable PUA emulsion",
+      "scope_features": "laundering cycles; U-Alg-Sti participates in copolymerization",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "room-temperature UV curing instead of high-temperature baking",
+      "response_property": "yellowing/whiteness of cotton fabrics",
+      "direction": "reduced yellowing",
+      "material_family": "cotton fabrics treated with UV-curable PUA emulsion",
+      "scope_features": "UV irradiation at room temperature",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    }
+  ]
+}

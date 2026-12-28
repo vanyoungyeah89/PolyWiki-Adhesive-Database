@@ -1,0 +1,393 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "photoreactive solvent-borne acrylic PSA containing ABP",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 65,
+          "unit": "wt.%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 30,
+          "unit": "wt.%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "monomer",
+          "amount": 5,
+          "unit": "wt.%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_008",
+          "role": "copolymerizable_photoinitiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "2-ethylhexyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "methyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "acrylic acid",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "ethyl acetate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "AIBN",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "4-acryloyloxy benzophenone (ABP)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "copolymerizable benzophenone photoinitiator",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "4-acryloyloxyethoxy benzophenone (AEBP)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "4-acryloyloxybutoxy benzophenone (ABBP)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "4-acryloyloxyhexoxy benzophenone (AHBP)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "polyester film",
+      "material_type": "substrate",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "MC_013",
+      "name": "PVC film",
+      "material_type": "substrate",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "MC_014",
+      "name": "siliconized paper",
+      "material_type": "substrate",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "solvent polymerization of photoreactive acrylic PSA",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_008",
+        "MC_005",
+        "MC_006"
+      ],
+      "parameters": {
+        "temperature": "78 °C",
+        "solvent": "ethyl acetate",
+        "initiator_concentration": "0.1 wt.% AIBN",
+        "initial_reactor_charge": "50 wt.%",
+        "dosage_time_residual_monomers": "2 h",
+        "post_reaction_time": "5 h"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "removal of ethyl acetate and manufacture of acrylic hotmelt",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "parameters": {
+        "step1": "atmospheric pressure, rising temperature from room temperature to 130 °C",
+        "step2": "130 °C and vacuum 1 mmHg until all solvent evaporated"
+      },
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "coating on polyester film and UV-crosslinking",
+      "stage": "processing",
+      "material": "MC_001",
+      "inputs": [
+        "MC_012"
+      ],
+      "parameters": {
+        "coat_weight": "60 g/m2",
+        "substrate": "polyester film",
+        "UV_dose": "120 mJ/cm2",
+        "crosslinking_time": "5 s"
+      },
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "coating on siliconized paper, UV-crosslinking, and transfer to PVC film for shrinkage evaluation",
+      "stage": "processing",
+      "material": "MC_001",
+      "inputs": [
+        "MC_014"
+      ],
+      "parameters": {
+        "UV_dose": "120 mJ/cm2",
+        "transfer_substrate": "PVC film",
+        "aging_condition": "1 week at 70 °C attached to glass"
+      },
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Liquid chromatography molecular weight analysis",
+      "technique": "Liquid chromatography with RI and UV detectors",
+      "sample": "photoreactive acrylic PSA in tetrahydrofuran",
+      "parameters": {
+        "system": "LaChrom system",
+        "RI_detector": "RI L-7490",
+        "UV_detector": "LaChrom UV Detector L-7400",
+        "column": "PLgel 10^6 Å column",
+        "solvent": "tetrahydrofuran"
+      },
+      "evidence_refs": [
+        "EV-000019",
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "AFERA 4015 tack test",
+      "technique": "AFERA 4015",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "AFERA 4001 peel adhesion test",
+      "technique": "AFERA 4001",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "AFERA 4012 shear strength test",
+      "technique": "AFERA 4012",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "shrinkage evaluation on PVC film",
+      "technique": "dimensional change measurement",
+      "sample": "UV-crosslinked acrylic PSA on PVC film attached to glass",
+      "parameters": {
+        "aging_time": "1 week",
+        "temperature": "70 °C",
+        "shrinkage_criterion": "greater than 0.5% or greater than 0.5 mm neglected"
+      },
+      "evidence_refs": [
+        "EV-000023",
+        "EV-000033"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "shrinkage",
+      "value": "<0.5",
+      "unit": "%",
+      "value_type": "quantitative",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "shear strength",
+      "value": "90",
+      "unit": "N",
+      "value_type": "quantitative",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "peel adhesion",
+      "value_type": "categorical",
+      "value": "maximum at 0.1 wt.% photoinitiator",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "shear strength",
+      "value_type": "categorical",
+      "value": "highest at about 0.3 wt.% ABP and 0.5 wt.% AEBP at 20 and 70 °C",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "tack",
+      "value_type": "categorical",
+      "value": "most efficient UV crosslinking (lowering of tack) for ABP and AEBP",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "peel adhesion",
+      "value_type": "categorical",
+      "value": "decreases above 0.1 wt.% photoinitiator",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "UV absorption by photoreactive benzophenone derivatives incorporated into the polymer backbone and excitation of intermolecular benzophenone derivative H-abstractor structures",
+      "response_property": "crosslinking of photoreactive acrylic PSAs",
+      "direction": "positive",
+      "material_family": "photoreactive acrylic pressure-sensitive adhesives containing benzophenone-based H-abstractors",
+      "scope_features": "During UV exposure; intermolecular benzophenone derivative H-abstractor structures are excited and react by hydrogen abstraction with neighboring tertiary carbon atom positions of the polymer side chains.",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "higher concentration of copolymerizable photoinitiator after UV exposure",
+      "response_property": "network density and cohesion",
+      "direction": "increase",
+      "material_family": "UV-crosslinked acrylic pressure-sensitive adhesives",
+      "scope_features": "Incorporation of unsaturated type II benzophenone photoinitiators into the acrylic polymer structure after UV exposure produces higher network density, leading to higher cohesion compared with classical conventional photoinitiator systems.",
+      "support_list": [
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "controlling the amount of UV energy applied to the self-adhesive film after coating",
+      "response_property": "ratio of peel adhesion to shear strength",
+      "direction": "non-monotonic",
+      "material_family": "UV-crosslinkable hotmelt acrylic pressure-sensitive adhesives",
+      "scope_features": "As more radiant energy is applied, photoreactive films gradually become more cohesive while their adhesion and tack decrease.",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    }
+  ]
+}

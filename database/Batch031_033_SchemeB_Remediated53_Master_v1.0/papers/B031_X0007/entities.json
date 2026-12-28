@@ -1,0 +1,832 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PDMS prepolymer",
+      "material_type": "polymer_precursor",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "PDMS cross-linker",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PDMS Sylgard 184 cured elastomer",
+      "material_type": "crosslinked_elastomer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "base_prepolymer",
+          "amount": 10,
+          "unit": "ratio",
+          "basis": "parts_by_mass"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinker",
+          "amount": 1,
+          "unit": "ratio",
+          "basis": "parts_by_mass"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Trichloroperfluorooctylsilane mold-release agent",
+      "material_type": "silane",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Bioinspired patterned PDMS adhesive with mushroom-shaped pillar tips",
+      "material_type": "patterned_adhesive",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "matrix_elastomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Aluminum mold fabrication and silanization",
+      "stage": "processing",
+      "description": "Milling of 203-hole array (2 mm depth, 0.4 mm width, 0.8 mm pitch, area ~1 cm^2), ultrasonic cleaning in acetone, ethanol, isopropanol and deionized water, silanization with 10 μL trichloroperfluorooctylsilane under vacuum (<10 mbar, ≥45 min), cure at 95 °C for 2 h.",
+      "materials": [
+        "MC_004"
+      ],
+      "products": [],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PDMS pillar array soft molding",
+      "stage": "synthesis",
+      "description": "PDMS prepolymer and cross-linker mixed 10:1, poured onto silanized mold, degassed, cured at 75 °C for 4 h, peeled to yield PDMS array of cylindrical pillars with ~3 mm backing.",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Mushroom-shaped tip modification and final cure",
+      "stage": "synthesis",
+      "description": "Liquid PDMS droplet deposited on pillar tips, pressed against silanized glass plate, fully cured at 75 °C for 4 h, then removed.",
+      "inputs": [
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Sample fixation to glass backing via oxygen plasma",
+      "stage": "processing",
+      "description": "Backside of patterned PDMS sample treated with oxygen plasma and brought into contact with smooth cleaned glass plate.",
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Equilibrium surface conditioning via repeated contacts",
+      "stage": "post-treatment",
+      "description": "More than 300 contacts made between a smooth PDMS sample and glass plate prior to adhesion measurements to obtain equilibrium surface state.",
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Adhesion pull-off test setup in vacuum oven",
+      "technique": "load-cell based force measurement with linear z-positioning",
+      "specimen": "Patterned PDMS sample (area 1 cm^2) fixed to glass backing, mounted to load cell",
+      "parameters": {
+        "test_velocity": "80 μm/s",
+        "load_cell_stiffness": ">100 kN/m",
+        "substrate": "smooth glass plate (fixated or loosened depending on mode)",
+        "environments": "ambient air and <10 mbar vacuum",
+        "preload_hold_time": "at least 3 s",
+        "replicates": "at least 3 times per sample, rotated ~120° between experiments",
+        "experimental_error": "±0.1 N"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Preload-dependent pull-off force measurement (Measurement Set i)",
+      "technique": "force–time curve recording at varying compressive preloads up to 7 N",
+      "specimen": "Fixated glass plate with patterned PDMS sample",
+      "parameters": {
+        "preload_range": "up to 7 N",
+        "sequences": "Sequence 1 for P < P_b; Sequence 2 for P > P_b",
+        "environment": "air and vacuum"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Reversibility test over 50 cycles (Measurement Set iii)",
+      "technique": "alternating sequence 1 and sequence 2 for 50 cycles",
+      "specimen": "Patterned PDMS sample on fixated glass plate",
+      "parameters": {
+        "cycles": 50,
+        "alternating_preloads_air": "2.9 N and 5.8 N",
+        "alternating_preloads_vacuum": "3.3 N and 5.8 N",
+        "environments": "air and vacuum"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Pick and place process simulation (Measurement Set iv)",
+      "technique": "force–time curve recording with loosened glass plate, sequence 3",
+      "specimen": "Patterned PDMS sample on 65 g glass plate",
+      "parameters": {
+        "glass_plate_weight": "65 g",
+        "lift_duration": "at least 10 s",
+        "cycles": 50,
+        "environments": "air and vacuum"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_air",
+      "value_range": "2.5-2.7",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_vacuum",
+      "value_range": "1.8-1.9",
+      "unit": "N",
+      "uncertainty": "±0.2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_after_buckling",
+      "value": "0.9",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "critical_buckling_preload",
+      "value_range": "5.6-6.0",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_air",
+      "value_range": "2.5-2.7",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_vacuum",
+      "value_range": "1.8-1.9",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_after_buckling",
+      "value": "0.9",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion_reduction_in_vacuum",
+      "value": "30",
+      "unit": "%",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "critical_buckling_preload_sample1",
+      "value": "5.8",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_sample_air",
+      "value": "2.6",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_sample_vacuum",
+      "value": "1.9",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "pull_off_force_cycling_high_state_air",
+      "value": "2.6",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "pull_off_force_cycling_low_state_air",
+      "value": "0.9",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "pull_off_force_cycling_high_state_vacuum",
+      "value": "1.9",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "pull_off_force_cycling_low_state_vacuum",
+      "value": "0.9",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "pick_and_place_reversibility",
+      "value": "50",
+      "unit": "cycles",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "switching_efficiency_air",
+      "value": "0.65",
+      "unit": "dimensionless",
+      "uncertainty": "±0.07",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "switching_efficiency_vacuum",
+      "value": "0.50",
+      "unit": "dimensionless",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "switching_efficiency_reduction_in_vacuum",
+      "value": "0.15",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion_vacuum_loss",
+      "value": "0.7",
+      "unit": "N",
+      "uncertainty": "±0.2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "operating_range_air",
+      "value_range": "0.9-2.5",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "operating_range_vacuum",
+      "value_range": "0.9-1.8",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_air",
+      "value_range": "2.5-2.7",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_vacuum",
+      "value_range": "1.8-1.9",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "critical_buckling_preload",
+      "value_range": "5.6-6.0",
+      "unit": "N",
+      "uncertainty": "±0.1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "pick_and_place_lift_mass",
+      "value": "65",
+      "unit": "g",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "pick_and_place_lift_duration",
+      "value": "10",
+      "unit": "s",
+      "value_type": "numerical",
+      "inequality": "≥",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "substrate_contact_preconditioning",
+      "value": "300",
+      "unit": "contacts",
+      "value_type": "numerical",
+      "inequality": ">",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "test_velocity",
+      "value": "80",
+      "unit": "μm/s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "preload_hold_time",
+      "value": "at least three seconds",
+      "value_type": "categorical",
+      "inequality": "≥",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "experimental_error",
+      "value": "0.1",
+      "unit": "N",
+      "value_type": "numerical",
+      "inequality": "±",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "sample_area",
+      "value": "1",
+      "unit": "cm^2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_air_nominal",
+      "value": "2.6",
+      "unit": "N",
+      "uncertainty": "±0.2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_low_preload_vacuum_nominal",
+      "value": "1.9",
+      "unit": "N",
+      "uncertainty": "±0.2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_preload_air_nominal",
+      "value": "3.7",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "pull_off_force_preload_vacuum_nominal",
+      "value": "4.0",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "preload_air_above_buckling",
+      "value": "6.6",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "preload_vacuum_above_buckling",
+      "value": "6.3",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "cycling_preload_low_air",
+      "value": "2.9",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "cycling_preload_high_air",
+      "value": "5.8",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "cycling_preload_low_vacuum",
+      "value": "3.3",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "cycling_preload_high_vacuum",
+      "value": "5.8",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "adhesion_cycle_count_air",
+      "value": "50",
+      "unit": "cycles",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "reversible elastic buckling of adhesive pillars under high compressive preload",
+      "response_property": "pull_off_force",
+      "direction": "↓",
+      "material_family": "bioinspired PDMS dry adhesive with mushroom-shaped pillars",
+      "scope_features": "after buckling, lack of intimate tip–probe contact prevents reformation of contact; buckling-induced adhesion loss is unaffected by air pressure",
+      "support_list": [
+        "PR_003",
+        "PR_007",
+        "PR_009",
+        "PR_025"
+      ],
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "suction pressure difference in mushroom-shaped pillar contacts",
+      "response_property": "pull_off_force",
+      "direction": "↑",
+      "material_family": "bioinspired PDMS dry adhesive with mushroom-shaped pillars",
+      "scope_features": "proposed for macroscopic contact elements; contributes to attachment state and diminishes after buckling because side contact cannot sustain a pressure difference",
+      "support_list": [
+        "PR_005",
+        "PR_006",
+        "PR_007",
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "humidity",
+      "response_property": "pull_off_force",
+      "direction": "↓",
+      "material_family": "PDMS pillar arrays and smooth PDMS surfaces",
+      "scope_features": "excluded as main cause in this study because PDMS is hydrophobic and no measurable humidity effect was reported for smooth PDMS or 25 μm pillar arrays between 2% and 90% humidity",
+      "contradict_list": [
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1054 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_SMV_MATRIX",
+      "name": "DCN-PEI shape memory vitrimer matrix",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_DCN",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "mass ratio",
+          "basis": "PEI mass ratio (1:1)"
+        },
+        {
+          "ref": "MC_PEI",
+          "role": "crosslinker",
+          "amount": 1,
+          "unit": "mass ratio",
+          "basis": "DCN mass ratio (1:1)"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_DCN",
+      "name": "diglycidyl 1,2-cyclohexane-dicarboxylate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_PEI",
+      "name": "branched polyethylenimine",
+      "material_type": "branched_polymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_HGM",
+      "name": "K15 hollow glass microbubbles",
+      "material_type": "inorganic_particle",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_SYNTACTIC_FOAM_40",
+      "name": "SMV syntactic foam with 40% HGM by volume",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_SMV_MATRIX",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_HGM",
+          "role": "filler",
+          "amount": 40,
+          "unit": "vol%",
+          "basis": "whole syntactic foam"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_SYNTACTIC_FOAM_50",
+      "name": "SMV syntactic foam with 50% HGM by volume",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_SMV_MATRIX",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_HGM",
+          "role": "filler",
+          "amount": 50,
+          "unit": "vol%",
+          "basis": "whole syntactic foam"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_SYNTACTIC_FOAM_60",
+      "name": "SMV syntactic foam with 60% HGM by volume",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_SMV_MATRIX",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_HGM",
+          "role": "filler",
+          "amount": 60,
+          "unit": "vol%",
+          "basis": "whole syntactic foam"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_SYNTACTIC_FOAM_70",
+      "name": "SMV syntactic foam with 70% HGM by volume",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_SMV_MATRIX",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_HGM",
+          "role": "filler",
+          "amount": 70,
+          "unit": "vol%",
+          "basis": "whole syntactic foam"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_LAMINATE",
+      "name": "laminated composite with 40% HGM syntactic foam and carbon fabric",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_SYNTACTIC_FOAM_40",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_CARBON_FABRIC",
+          "role": "reinforcement"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_CARBON_FABRIC",
+      "name": "plain-woven carbon fabric 3K, 2 × 2 Twill weave",
+      "material_type": "reinforcement",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_SMV_CURING",
+      "name": "SMV syntactic foam preparation and three-stage curing",
+      "materials": [
+        "MC_SMV_MATRIX",
+        "MC_HGM",
+        "MC_SYNTACTIC_FOAM_40",
+        "MC_SYNTACTIC_FOAM_50",
+        "MC_SYNTACTIC_FOAM_60",
+        "MC_SYNTACTIC_FOAM_70"
+      ],
+      "inputs": [
+        "MC_DCN",
+        "MC_PEI",
+        "MC_HGM"
+      ],
+      "products": [
+        "MC_SYNTACTIC_FOAM_40",
+        "MC_SYNTACTIC_FOAM_50",
+        "MC_SYNTACTIC_FOAM_60",
+        "MC_SYNTACTIC_FOAM_70"
+      ],
+      "operations": [
+        "DCN heated to 60 °C",
+        "PEI added to DCN at 1:1 mass ratio and mixed",
+        "HGM added based on intended volume fraction and blended",
+        "mixture placed on ice during mixing",
+        "poured into molds and pressed",
+        "cured at room temperature for at least 3 h",
+        "cured at 100 °C for 2 h",
+        "cured at 150 °C for 2 h"
+      ],
+      "form": "syntactic foam specimens",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_LAMINATE",
+      "name": "laminate composite lay-up and curing",
+      "materials": [
+        "MC_LAMINATE"
+      ],
+      "inputs": [
+        "MC_SYNTACTIC_FOAM_40",
+        "MC_CARBON_FABRIC"
+      ],
+      "products": [
+        "MC_LAMINATE"
+      ],
+      "operations": [
+        "Teflon sheet placed in steel mold",
+        "alternating syntactic foam and carbon fabric layers applied (four foam layers, three fabrics)",
+        "roller used to ensure even layers",
+        "second Teflon sheet and steel plate placed",
+        "assembled with eight C-clamps",
+        "placed over ice",
+        "three-step curing as for pure polymer",
+        "cut into 2.54 cm wide strips"
+      ],
+      "form": "laminated composite strips",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_HEAL_RT",
+      "name": "room-temperature healing of impact-damaged laminate",
+      "materials": [
+        "MC_LAMINATE"
+      ],
+      "inputs": [
+        "MC_LAMINATE"
+      ],
+      "products": [
+        "MC_LAMINATE"
+      ],
+      "operations": [
+        "impact-damaged laminate pressed between steel plates",
+        "compressive stress 3 MPa",
+        "room temperature for 72 h"
+      ],
+      "duration": "72 h",
+      "temperature": "room temperature",
+      "pressure": "3 MPa",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_HEAL_60C",
+      "name": "healing at 60 °C",
+      "materials": [
+        "MC_LAMINATE"
+      ],
+      "inputs": [
+        "MC_LAMINATE"
+      ],
+      "products": [
+        "MC_LAMINATE"
+      ],
+      "operations": [
+        "impact-damaged specimen pressed at 60 °C",
+        "1 MPa load",
+        "1 h"
+      ],
+      "duration": "1 h",
+      "temperature": "60 °C",
+      "pressure": "1 MPa",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_HEAL_150C",
+      "name": "dual healing: room temperature then 150 °C healing",
+      "materials": [
+        "MC_LAMINATE"
+      ],
+      "inputs": [
+        "MC_LAMINATE"
+      ],
+      "products": [
+        "MC_LAMINATE"
+      ],
+      "operations": [
+        "initial room-temperature healing",
+        "second healing at 150 °C for 2 h under 1 MPa compression"
+      ],
+      "duration": "2 h",
+      "temperature": "150 °C",
+      "pressure": "1 MPa",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_FTIR",
+      "name": "FTIR spectroscopy",
+      "instrument": "PerkinElmer Spectrum Two FTIR spectrometer",
+      "parameters": {
+        "range": "4000–400 cm^-1",
+        "scans": 32,
+        "resolution": "4 cm^-1",
+        "sample_thickness": "about 1 mm"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_DSC",
+      "name": "DSC thermal analysis",
+      "instrument": "PerkinElmer DSC 4000 calorimeter",
+      "parameters": {
+        "sample_mass": "approximately 14 mg",
+        "temperature_range": "-50 to 150 °C",
+        "heating_rate": "10 °C/min",
+        "atmosphere": "nitrogen",
+        "gas_flow_rate": "20 mL/min"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_TGA",
+      "name": "TGA thermal stability",
+      "instrument": "TA Instruments TGA 550",
+      "parameters": {
+        "temperature_range": "room temperature to 800 °C",
+        "heating_rate": "10 °C/min",
+        "atmosphere": "nitrogen"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_DMA_TEMP",
+      "name": "DMA temperature scan",
+      "instrument": "TA Instruments Q800 DMA",
+      "parameters": {
+        "sample_dimensions": "7 mm wide, 2.5 mm thick, effective length 11 mm",
+        "temperature_range": "-30 to 150 °C",
+        "heating_rate": "3 °C/min",
+        "frequency": "1 Hz",
+        "amplitude": "20 μm",
+        "mode": "multifrequency/strain"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_DMA_FREQ",
+      "name": "DMA frequency sweep",
+      "instrument": "TA Instruments Q800 DMA",
+      "parameters": {
+        "frequency_range": "0.1–150 Hz",
+        "values_per_decade": 5,
+        "temperature_range": "-30 to 95 °C",
+        "temperature_step": "5 °C",
+        "stabilization_time": "5 min"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_TENSILE",
+      "name": "Tensile test at room temperature",
+      "instrument": "ADMET eXpert 2610 UTM with 8900 N load cell",
+      "parameters": {
+        "specimen": "dogbone per ASTM D638 IV",
+        "displacement_rate": "0.2 mm/min",
+        "strain_rate": "approximately 0.025%/min"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_COMPRESSION_RT",
+      "name": "Room-temperature compression test",
+      "instrument": "Instron MTS Landmark with 100 kN transducer",
+      "parameters": {
+        "specimen": "cylindrical, approximately 13 mm tall, diameter about 15.5 mm",
+        "preload": "1 N at 0.2 mm/min",
+        "displacement_rate": "0.2 mm/min"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_COMPRESSION_HT",
+      "name": "High-temperature compression test",
+      "instrument": "ADMET eXpert 2610 UTM with 8900 N load cell and F-280DT environmental chamber",
+      "parameters": {
+        "specimen": "cylindrical, diameter 8 or 15 mm, length about 12 mm",
+        "preload": "0.5 N at 0.1 mm/min",
+        "displacement_rate": "0.2 mm/min",
+        "equilibration_time": "1 h"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_IMPACT",
+      "name": "Drop-weight impact test",
+      "instrument": "Instron Dynatup 8250 HV drop-weight impact tester",
+      "parameters": {
+        "standard": "ASTM D3763-18",
+        "crosshead_diameter": "12.7 mm",
+        "drop_height": "10 cm",
+        "crosshead_weight": "5.19 lb (~2.35 kg)"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_SEM",
+      "name": "Scanning electron microscopy",
+      "instrument": "FEI Quanta 3D FEG dual-beam electron microscope",
+      "parameters": {
+        "accelerating_voltage": "20 kV",
+        "working_distance": "10–12 mm",
+        "coating": "platinum using EMS-550X Sputter Coater"
+      },
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_DENSITY",
+      "name": "Density measurement",
+      "instrument": "Mettler Toledo XS105 microbalance",
+      "parameters": {
+        "specimen": "cuboids approximately 90 × 25 × 7 mm",
+        "method": "weight divided by volume, averaged"
+      },
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 32.52,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_SYNTACTIC_FOAM_70",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 36.68,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 34.62,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_SYNTACTIC_FOAM_50",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 34.8,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 35.53,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_SYNTACTIC_FOAM_70",
+      "protocol": "TP_DSC",
+      "property": "glass_transition_temperature",
+      "value": 36.88,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_TGA",
+      "property": "decomposition_onset_temperature",
+      "value": 300,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_TGA",
+      "property": "decomposition_onset_temperature",
+      "value": 400,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_SMV_MATRIX",
+      "property": "activation_energy",
+      "value": 341.0,
+      "unit": "kJ/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "property": "activation_energy",
+      "value": 297.9,
+      "unit": "kJ/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "property": "activation_energy",
+      "value": 365.5,
+      "unit": "kJ/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus",
+      "value": 3245,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus",
+      "value": 578,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus",
+      "value": 330.8,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus_frequency_ratio",
+      "value": 2.63,
+      "unit": "ratio",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus_frequency_ratio",
+      "value": 1.4,
+      "unit": "ratio",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "protocol": "TP_DMA_FREQ",
+      "property": "storage_modulus_frequency_ratio",
+      "value": 1.22,
+      "unit": "ratio",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_SMV_MATRIX",
+      "property": "youngs_modulus_rubbery",
+      "value": 4.9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "property": "estimated_matrix_youngs_modulus_rubbery",
+      "value": 4.61,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "property": "estimated_matrix_youngs_modulus_rubbery",
+      "value": 1.99,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "property": "crosslink_density_relative_change",
+      "value": 6,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "property": "crosslink_density_relative",
+      "value": 40,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_TENSILE",
+      "property": "tensile_strength",
+      "value": 28.9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_SYNTACTIC_FOAM_40",
+      "protocol": "TP_TENSILE",
+      "property": "tensile_strength",
+      "value": 18.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_SYNTACTIC_FOAM_50",
+      "protocol": "TP_TENSILE",
+      "property": "tensile_strength",
+      "value": 13.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_SYNTACTIC_FOAM_60",
+      "protocol": "TP_TENSILE",
+      "property": "tensile_strength",
+      "value": 9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_SYNTACTIC_FOAM_70",
+      "protocol": "TP_TENSILE",
+      "property": "tensile_strength",
+      "value": 2.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_COMPRESSION_HT",
+      "property": "recovery_stress_efficiency",
+      "value": 80,
+      "unit": "%",
+      "uncertainty": "± 8",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_SYNTACTIC_FOAM_50",
+      "protocol": "TP_COMPRESSION_HT",
+      "property": "recovery_stress_efficiency",
+      "value": 85,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_SYNTACTIC_FOAM_50",
+      "protocol": "TP_COMPRESSION_HT",
+      "property": "recovery_stress_efficiency",
+      "value": 68,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_SMV_MATRIX",
+      "protocol": "TP_COMPRESSION_HT",
+      "property": "springback_strain",
+      "value_range": "5.5–7.5",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_LAMINATE",
+      "process": "PC_HEAL_RT",
+      "protocol": "TP_IMPACT",
+      "property": "healing_efficiency",
+      "value": 61.8,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_LAMINATE",
+      "process": "PC_HEAL_RT",
+      "protocol": "TP_IMPACT",
+      "property": "normalized_energy_loss_healed",
+      "value": 11.95,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_LAMINATE",
+      "protocol": "TP_IMPACT",
+      "property": "normalized_energy_loss_unhealed_damaged",
+      "value": 31.29,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_LAMINATE",
+      "process": "PC_HEAL_150C",
+      "protocol": "TP_IMPACT",
+      "property": "healing_efficiency",
+      "value": 71.73,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "presence of HGMs limiting the free volume of the polymer chains",
+      "response_property": "glass_transition_temperature",
+      "direction": "increase",
+      "scope": "DCN-PEI shape memory vitrimer syntactic foams with hollow glass microbubbles",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydrogen bonding energy in the nonstoichiometric DCN-PEI network",
+      "response_property": "thermal_decomposition_mass_loss",
+      "direction": "decrease",
+      "scope": "DCN-PEI thermoset network",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "covalent bond breakage",
+      "response_property": "thermal_decomposition_mass_loss",
+      "direction": "increase",
+      "scope": "DCN-PEI thermoset network",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "glass bubbles acting as barriers preventing a larger intertwining polymer network through cross-links",
+      "response_property": "glass_transition_temperature",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams with 40% HGMs",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "increased hindrance to segmental rotation by HGMs and lower thermal conductivity of hollow bubbles",
+      "response_property": "glass_transition_temperature",
+      "direction": "increase",
+      "scope": "SMV-based syntactic foams with increasing HGM volume fraction",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "interrupted polymer network and lower stiffness of hollow bubbles",
+      "response_property": "storage_modulus",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "HGMs impeding the formation of certain cross-links within the polymer network",
+      "response_property": "crosslink_density",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams with 40% and 60% HGMs by volume",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "HGM obstacles impeding continued motion of the polymer network",
+      "response_property": "relaxation_modulus",
+      "direction": "increase",
+      "scope": "SMV-based syntactic foams with 40% and 60% HGMs by volume",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "HGM particles preventing formation of cross-links and reducing network integrity",
+      "response_property": "relaxation_modulus",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams with 40% and 60% HGMs by volume",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "loss of network integrity due to broken hydrogen bonds and opposing effects of HGMs",
+      "response_property": "creep_compliance",
+      "direction": "increase",
+      "scope": "SMV-based syntactic foams above Tg",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "disruption of cross-linked network formation by HGM inclusions",
+      "response_property": "tensile_strength",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams with 40–70% HGMs by volume",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "stress concentration at the HGM/SMV interface leading to debonding",
+      "response_property": "mechanical_failure_mode",
+      "direction": "change",
+      "scope": "SMV-based syntactic foams",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "hydrogen bond cleavage in the SMV network during tensile deformation",
+      "response_property": "stress_strain_behavior",
+      "direction": "non-monotonic",
+      "scope": "pure SMV matrix in rubbery state",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "network fracture and hydrogen bond cleavage under compression at 60 °C",
+      "response_property": "stress_strain_behavior",
+      "direction": "decrease",
+      "scope": "pure SMV and SMV-based syntactic foams",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "strain energy release through crack formation and fragmentation",
+      "response_property": "stress_drop",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foams with HGMs",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "re-establishment of hydrogen bonds within the glass transition zone",
+      "response_property": "healing_efficiency",
+      "direction": "increase",
+      "scope": "impact-damaged SMV-based syntactic foam laminates",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "reactivation of transesterification reaction between PEI and DCN at high temperature",
+      "response_property": "healing_efficiency",
+      "direction": "increase",
+      "scope": "impact-damaged SMV-based syntactic foam laminates",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "increased chain mobility within the glass transition zone",
+      "response_property": "healing_time_and_pressure",
+      "direction": "decrease",
+      "scope": "SMV-based syntactic foam laminates",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    }
+  ]
+}

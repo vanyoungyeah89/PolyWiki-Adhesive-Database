@@ -1,0 +1,601 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "ethylene glycol",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "ε-caprolactone",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "δ-valerolactone",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "stannous octoate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "(±)-α-lipoic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "N,N′-dicyclohexylcarbodiimide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "4-(dimethylamino)pyridine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "EG-CV-X diol primer",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "initiator"
+        },
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "mole ratio",
+          "basis": "ε-CL:δ-VL = 1 : 1"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "mole ratio",
+          "basis": "ε-CL:δ-VL = 1 : 1"
+        },
+        {
+          "ref": "MC_004",
+          "role": "catalyst"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "EG-CV-X-LA",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "polymer backbone"
+        },
+        {
+          "ref": "MC_005",
+          "role": "lipoic acid modifier"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "LAVE elastomer",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "crosslinkable precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "LAVE10",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "crosslinkable precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "LAVE30",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "crosslinkable precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "ring-opening polymerization of ε-CL and δ-VL with EG",
+      "material_type": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "conditions": {
+        "temperature": "110 °C",
+        "mole_ratio": "ε-CL:δ-VL = 1 : 1",
+        "initiator_amount": "0.23 g, 7.5 mmol hydroxy group"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Steglich esterification of EG-CV-X with lipoic acid",
+      "material_type": "synthesis",
+      "inputs": [
+        "MC_008",
+        "MC_005",
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "conditions": {
+        "duration": "24 h",
+        "equivalents": "EG-CV-X 1.0 eq.; DMAP 1.4 eq.; α-LA 1.4 eq.; DCC 1.4 eq."
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "UV crosslinking of EG-CV-X-LA",
+      "material_type": "synthesis",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "conditions": {
+        "wavelength": "365 nm",
+        "power": "8 Watt",
+        "duration": "20 min",
+        "lamp": "UVP 3UV™ Lamp"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "UV self-healing of LAVE films",
+      "material_type": "post-treatment",
+      "inputs": [
+        "MC_010"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "conditions": {
+        "duration": "1 hour"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "gel fraction swelling extraction",
+      "material_type": "post-treatment",
+      "inputs": [
+        "MC_010"
+      ],
+      "conditions": {
+        "solvent": "acetone",
+        "duration": "24 h swelling; 24 h evaporation",
+        "temperature": "ambient"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H-NMR spectroscopy",
+      "material_type": "characterization",
+      "parameters": {
+        "temperature": "25 °C",
+        "frequency": "600 MHz"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "size exclusion chromatography",
+      "material_type": "characterization",
+      "parameters": {
+        "temperature": "35 °C",
+        "columns": "two PLgel 5 μm 30 cm",
+        "detectors": "Malvern Dual detector and Schambeck RI2012 refractive index detector"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "FTIR spectroscopy",
+      "material_type": "characterization",
+      "parameters": {
+        "instrument": "Bruker Vertex 70",
+        "probe": "diamond attenuated total reflectance"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "differential scanning calorimetry",
+      "material_type": "thermal_analysis",
+      "parameters": {
+        "instrument": "TA instruments Q1000",
+        "atmosphere": "nitrogen",
+        "heating_cooling_rate": "10 °C min^−1"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "thermogravimetric analysis",
+      "material_type": "thermal_analysis",
+      "parameters": {
+        "instrument": "TA-instrumental 5500",
+        "atmosphere": "nitrogen",
+        "heating_rate": "10 °C min^−1"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "uniaxial tensile and cyclic strain testing",
+      "material_type": "mechanical_testing",
+      "parameters": {
+        "instrument": "Instron 5565",
+        "load_cell_force": "100 N"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "oscillatory rheology frequency sweep",
+      "material_type": "rheology",
+      "parameters": {
+        "instrument": "Anton-Paar Physica MCR 302e",
+        "geometry": "plate–plate 10 mm",
+        "strain": "1%"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_010",
+      "process": "PC_005",
+      "property": "gel_fraction",
+      "value": "85",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_010",
+      "process": "PC_005",
+      "property": "gel_fraction",
+      "value": "95",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_011",
+      "process": "PC_005",
+      "property": "gel_fraction",
+      "value": "85",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "property": "gel_fraction",
+      "value": "zero",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "property": "molecular_weight",
+      "value_range": "3100-6000",
+      "unit": "Da",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "property": "dispersity",
+      "value_range": "2.22-2.83",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "protocol": "TP_004",
+      "property": "melting_temperature",
+      "value": "13",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "protocol": "TP_004",
+      "property": "melting_temperature",
+      "value": "18",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "protocol": "TP_004",
+      "property": "crystallization_temperature",
+      "value_range": "-5 to -1",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "protocol": "TP_001",
+      "property": "degree_of_substitution",
+      "value": "1.4",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "protocol": "TP_005",
+      "property": "degradation_temperature",
+      "value": "~300",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "protocol": "TP_005",
+      "property": "maximum_burn_rate_temperature",
+      "value": "~400",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "protocol": "TP_006",
+      "property": "strain_at_break",
+      "value_range": "25-180",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "protocol": "TP_006",
+      "property": "stress_at_break",
+      "value_range": "0.34-1.41",
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "property": "conversion",
+      "value": "98",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_010",
+      "property": "yield",
+      "value": "99",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_009",
+      "property": "yield",
+      "value": "86",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "increased flexibility of primers",
+      "response_property": "gel fraction",
+      "direction": "↑",
+      "scope_features": "with increasing M/I ratios",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "limited flexibility of EG-CV-10-LA and EG-CV-20-LA",
+      "response_property": "polymerization rate and gel fraction",
+      "direction": "↓",
+      "scope_features": "EG-CV-10-LA and EG-CV-20-LA compared with EG-CV-30-LA",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "dangling polylactone chains and two-phase network having disulfide as the crosslinks",
+      "response_property": "stretchability and mechanical strength",
+      "direction": "↑",
+      "scope_features": "LAVE elastomers",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "introduction of LA",
+      "response_property": "crystallization temperature",
+      "direction": "↓",
+      "scope_features": "after esterification of EG-CV-X",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "EG hampering/limiting crystallization",
+      "response_property": "melting temperature",
+      "direction": "↓",
+      "scope_features": "EG-CV-X compared with pure PCL-co-PVL (1 : 1)",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "disulfide exchange under UV irradiation",
+      "response_property": "self-healing",
+      "direction": "↑",
+      "scope_features": "LAVE films under UV exposure",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "acrylic varnish paint coating/Q215 steel system",
+      "material_type": "coating_system",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "coating"
+        },
+        {
+          "ref": "MC_003",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic varnish paint (acrylic aliphatic anticorrosive topcoat/ BEN SE)",
+      "material_type": "acrylic_varnish_paint",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Q215 low-carbon steel",
+      "material_type": "low_carbon_steel",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "acrylic varnish coating application and curing on Q215 steel",
+      "material_type": "coating_preparation",
+      "stage": "processing",
+      "material": "MC_001",
+      "preparation_inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        "mix acrylic varnish and curing agent at ambient temperature",
+        "apply mixture with osp-80/400 bar coater on ground, degreased, dried steel plates",
+        "cure in drying oven at 70 °C for 3 h"
+      ],
+      "conditions": {
+        "coating_thickness_wet": "about 80 μm",
+        "curing_temperature": "70 °C",
+        "curing_time": "3 h",
+        "cured_coating_thickness": "22 ± 2 μm"
+      },
+      "form": "cured coating on steel coupon",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "immersion corrosion test in 3.5 wt% NaCl",
+      "material_type": "immersion_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "immerse acrylic varnish coating/Q215 coupon in 3.5 wt% NaCl at room temperature",
+        "measure EIS repeatedly after 2 h immersion until blistering or rupture"
+      ],
+      "conditions": {
+        "electrolyte": "3.5 wt% NaCl solution",
+        "temperature": "room temperature",
+        "working_electrode": "acrylic varnish coating/Q215 carbon steel coupon",
+        "counter_electrode": "platinum foil",
+        "reference_electrode": "Ag/AgCl (3.5 mol/L KCl)"
+      },
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "conventional AC-cathodic DC-AC test",
+      "material_type": "electrochemical_accelerated_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "EIS at OCP",
+        "cathodic polarization at −4 V vs OCP for 30 min",
+        "relaxation at OCP for 3 h",
+        "EIS at OCP and repeat"
+      ],
+      "conditions": {
+        "catodic_polarization": "−4 V vs OCP for 30 min",
+        "relaxation": "at OCP for 3 h"
+      },
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "AC-anodic DC-AC test",
+      "material_type": "electrochemical_accelerated_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "replace DC step with anodic polarization at +4 V vs OCP"
+      ],
+      "conditions": {
+        "anodic_polarization": "+4 V vs OCP"
+      },
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "AC-alternate DC30-AC test",
+      "material_type": "electrochemical_accelerated_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "cathodic polarization at −4 V for 30 min",
+        "then anodic polarization at 4 V for 30 min"
+      ],
+      "conditions": {
+        "cathodic_polarization": "−4 V for 30 min",
+        "anodic_polarization": "4 V for 30 min"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "AC-alternate DC10-AC test",
+      "material_type": "electrochemical_accelerated_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "cathodic polarization at −4 V for 30 min",
+        "then anodic polarization at 4 V for 10 min"
+      ],
+      "conditions": {
+        "cathodic_polarization": "−4 V for 30 min",
+        "anodic_polarization": "4 V for 10 min"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "AC-alternate DC10-AC test at 60 °C",
+      "material_type": "electrochemical_accelerated_test",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "perform AC-alternate DC10-AC test at 60 °C"
+      ],
+      "conditions": {
+        "temperature": "60 °C"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "electrochemical impedance spectroscopy (EIS)",
+      "material_type": "EIS",
+      "material": "MC_001",
+      "instrument": "electrochemical workstation (Autolab, PGSTAT204)",
+      "parameters": {
+        "frequency_range": "10^5 Hz to 10^−2 Hz",
+        "ac_amplitude": "10 mV",
+        "temperature": "room temperature",
+        "parallel_samples": "at least three"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "three-dimensional digital optical microscopy and non-contacting optical surface profilometry",
+      "material_type": "surface_characterization",
+      "material": "MC_001",
+      "instrument": "three-dimension digital optical microscope (OM, Leica DVM6); scanning electrochemical probe measurement system (Biologic M470)",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "scanning electron microscopy (SEM) cross-sectional observation",
+      "material_type": "SEM",
+      "material": "MC_001",
+      "instrument": "SEM, TM3000",
+      "parameters": {
+        "electron_accelerating_potential": "15 kV"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 678000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 27900000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 6800000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 4570000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 4200000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 142000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 33000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 21600000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 25200000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 677000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 32300000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 10500000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 7360000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 5300000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 3990000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 3870000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 447000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 427000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1650000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1580000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1740000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 277000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1880000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 660000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 537000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 330000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1880000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 2000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 20000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 4520000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 18400000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 55600000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 36100000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 43900000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 437000000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 90600000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 32300000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 114000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 12700000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 11000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 9840000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 7860000000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 31900000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 31800000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 8330000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 5330000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 3970000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "R_c",
+      "value": 1280000.0,
+      "unit": "Ωcm^2",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "accumulated positive electric charge",
+      "value": 0.0019,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "accumulated negative electric charge",
+      "value": 0.091,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "accumulated negative electric charge at R_ct below 10^7 Ωcm^2",
+      "value": 0.014,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "accumulated negative electric charge at R_ct below 10^8 Ωcm^2",
+      "value": 0.0749,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "accumulated positive electric charge at R_ct below 10^8 Ωcm^2",
+      "value": 0.0184,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "accumulated negative electric charge",
+      "value": 0.1083,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000067",
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_001",
+      "property": "accumulated positive electric charge",
+      "value": 0.0099,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "accumulated negative electric charge",
+      "value": 0.1014,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_057",
+      "material": "MC_001",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "accumulated positive electric charge",
+      "value": 0.0058,
+      "unit": "C",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "cathodic oxygen reduction and hydrogen evolution causing interfacial alkalization and hydrogen-generated pressure",
+      "response_property": "coating resistance R_c and coating delamination/blistering",
+      "direction": "decrease in R_c; increased delamination/blistering",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "cathodic DC polarization step of the conventional AC-cathodic DC-AC test, where anodic dissolution is inhibited",
+      "support_list": [
+        "PR_011",
+        "PR_012"
+      ],
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "anodic dissolution of the Q215 steel substrate and accumulation of hydroxide/oxide corrosion products at the coating/substrate interface",
+      "response_property": "coating resistance R_c and corrosion-product accumulation",
+      "direction": "decrease in R_c with fluctuations; corrosion-product accumulation and passive blocking effect",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "anodic DC polarization in the AC-anodic DC-AC test; chloride-containing solution limits substrate passivation",
+      "support_list": [
+        "PR_018",
+        "PR_026"
+      ],
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "combined cathodic and anodic DC polarization accelerating both cathodic alkalization/hydrogen evolution and anodic substrate dissolution",
+      "response_property": "coating resistance R_c and coating corrosion damage",
+      "direction": "accelerated decrease in R_c; accelerated coating damage following the natural immersion mechanism",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "modified AC-alternate DC-AC test with sequential cathodic and anodic polarization steps",
+      "support_list": [
+        "PR_028",
+        "PR_032"
+      ],
+      "evidence_refs": [
+        "EV-000073",
+        "EV-000080",
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "shortening the anodic polarization duration in the alternate DC step",
+      "response_property": "coating corrosion damage rate and R_c",
+      "direction": "slightly altered damage rate without changing the damage mechanism",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "comparison of AC-alternate DC30-AC and AC-alternate DC10-AC tests",
+      "support_list": [
+        "PR_036",
+        "PR_041"
+      ],
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "elevated temperature of 60 °C accelerating species transfer, anodic and cathodic electrochemical reactions, secondary interfacial reactions, and coating aging/degradation",
+      "response_property": "coating corrosion damage rate and R_c",
+      "direction": "faster decrease in R_c and more rapid coating blistering and rupture",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "AC-alternate DC10-AC test performed at 60 °C; applicability limited to temperatures below the coating glass transition temperature or not high enough to significantly reduce oxygen solubility in water",
+      "support_list": [
+        "PR_043",
+        "PR_048"
+      ],
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "accumulated electric charge from anodic and cathodic polarization",
+      "response_property": "coating corrosion damage and R_ct",
+      "direction": "greater accumulated charge associated with coating damage and R_ct decrease",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "interpretation of polarization-current integral as an indicator of coating damage under different AC-DC-AC polarization modes",
+      "support_list": [
+        "PR_049",
+        "PR_050",
+        "PR_051",
+        "PR_052",
+        "PR_053"
+      ],
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "asymmetry of cathodic and anodic polarization current densities under symmetric applied potentials",
+      "response_property": "relative acceleration of coating corrosion damage by cathodic versus anodic polarization",
+      "direction": "cathodic polarization more effective in accelerating coating corrosion damage",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "symmetric ±4 V anodic and cathodic polarization where cathodic current densities were higher than anodic current densities in most cases",
+      "support_list": [
+        "PR_050",
+        "PR_049"
+      ],
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "alternation of anodic and cathodic polarization activating the anodic oxide/hydroxide-covered substrate",
+      "response_property": "difference between anodic and cathodic current densities",
+      "direction": "reduced difference between anodic and cathodic current densities",
+      "material_family": "acrylic varnish coating/Q215 steel system",
+      "scope_features": "alternate anodic and cathodic polarization in AC-alternate DC-AC tests",
+      "support_list": [
+        "PR_053",
+        "PR_055"
+      ],
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    }
+  ]
+}

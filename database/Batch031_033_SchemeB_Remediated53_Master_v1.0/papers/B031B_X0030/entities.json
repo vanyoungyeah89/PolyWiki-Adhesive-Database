@@ -1,0 +1,925 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "polycaprolactone polyols",
+      "material_type": "polyol",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "isophorone diisocyanate",
+      "material_type": "diisocyanate",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "curcumin",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PICPU elastomer",
+      "material_type": "linear_polyurethane_elastomer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polyol"
+        },
+        {
+          "ref": "MC_002",
+          "role": "diisocyanate"
+        },
+        {
+          "ref": "MC_003",
+          "role": "chain_extender"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "1,4-benzenediboronic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PICB_0.25PU elastomer",
+      "material_type": "covalent_adaptable_network_elastomer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "polyurethane_backbone"
+        },
+        {
+          "ref": "MC_005",
+          "role": "dynamic_crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "PICB_0.5PU elastomer",
+      "material_type": "covalent_adaptable_network_elastomer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "polyurethane_backbone"
+        },
+        {
+          "ref": "MC_005",
+          "role": "dynamic_crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PICB_1.0PU elastomer",
+      "material_type": "covalent_adaptable_network_elastomer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "polyurethane_backbone"
+        },
+        {
+          "ref": "MC_005",
+          "role": "dynamic_crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PCL-IPDI",
+      "material_type": "polyurethane_control",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polyol"
+        },
+        {
+          "ref": "MC_002",
+          "role": "diisocyanate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PCL-IPDI-BDA",
+      "material_type": "polyurethane_control",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "polymer_network"
+        },
+        {
+          "ref": "MC_005",
+          "role": "crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of PICPU elastomer",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Synthesis of PICBPU elastomers by BDA crosslinking",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006",
+        "MC_007",
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Casting and drying of PICBPU elastomer films",
+      "stage": "processing",
+      "source_process_ref": "PC_002",
+      "material": "MC_008",
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Synthesis of PCL-IPDI control network",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Synthesis of PCL-IPDI-BDA control network",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_009",
+        "MC_005"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Room-temperature self-healing of PICB_1.0PU without treatment",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "Room-temperature self-healing of PICB_1.0PU with aqueous ethanol treatment",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_008",
+      "name": "Self-healing of PICB_1.0PU at 70 °C",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PC_009",
+      "name": "DMF-assisted dissolution and reprocessing of PICB_1.0PU at 70 °C",
+      "stage": "processing",
+      "material": "MC_008",
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PC_010",
+      "name": "Lipase/PBS degradation of PICB_1.0PU",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PC_011",
+      "name": "Alkaline degradation of PICB_1.0PU in 0.1 M NaOH/organic solvent",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PC_012",
+      "name": "Hot-water degradation of PICB_1.0PU at 90 °C",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FT-IR spectroscopy",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thermogravimetric analysis",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Differential scanning calorimetry",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Dynamic mechanical analysis",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Tensile stress–strain measurement",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Two-dimensional small-angle X-ray scattering",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Temperature-variable transmission IR spectroscopy",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Two-dimensional correlation spectroscopy",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "In situ FT-IR spectroscopy",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "UV-Vis absorption spectroscopy",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Emission and excitation spectroscopy",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Quantum yield measurement",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "Gel permeation chromatography",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 33.44,
+      "unit": "MPa",
+      "uncertainty": "± 1.49",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "elongation_at_break",
+      "value": 1265.34,
+      "unit": "%",
+      "uncertainty": "± 43.75",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 16.07,
+      "unit": "MPa",
+      "uncertainty": "± 0.95",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 9.35,
+      "unit": "MPa",
+      "uncertainty": "± 0.96",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "percent_hydrogen_bonded_carbonyl_in_PCL_IPDI_control",
+      "value": 26.19,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "percent_hydrogen_bonded_carbonyl",
+      "value": 28.06,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "tensile_strength_after_room_temperature_self_healing_72_h",
+      "value": 15.33,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "self_healing_efficiency_room_temperature_72_h",
+      "value": 45.83,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_007",
+      "protocol": "TP_005",
+      "property": "tensile_strength_after_aqueous_ethanol_assisted_self_healing_72_h",
+      "value": 20.08,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_007",
+      "protocol": "TP_005",
+      "property": "self_healing_efficiency_aqueous_ethanol_assisted_room_temperature_72_h",
+      "value": 60.04,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_008",
+      "protocol": "TP_005",
+      "property": "self_healing_efficiency_70C_24_h",
+      "value": 94.67,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_010",
+      "protocol": "TP_001",
+      "property": "mass_loss_PBS_lipase_30_days",
+      "value_range": "30 wt% approximately",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_008",
+      "process": "PC_011",
+      "protocol": "TP_001",
+      "property": "degradation_rate_in_THF_0.1M_NaOH",
+      "value": 21.01,
+      "unit": "mg cm⁻¹ h⁻¹",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_008",
+      "process": "PC_011",
+      "protocol": "TP_001",
+      "property": "degradation_rate_in_ethanol_0.1M_NaOH",
+      "value": 5.76,
+      "unit": "mg cm⁻¹ h⁻¹",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_008",
+      "process": "PC_011",
+      "protocol": "TP_001",
+      "property": "degradation_rate_in_methanol_0.1M_NaOH",
+      "value": 4.07,
+      "unit": "mg cm⁻¹ h⁻¹",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_011",
+      "protocol": "TP_001",
+      "property": "degradation_rate_in_pure_NaOH_solution",
+      "value": 0.75,
+      "unit": "mg cm⁻¹ h⁻¹",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_012",
+      "protocol": "TP_001",
+      "property": "mass_loss_hot_water_90C_200_h",
+      "value_range": "60 wt%",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_008",
+      "process": "PC_012",
+      "protocol": "TP_013",
+      "property": "molecular_weight_after_hot_water_degradation",
+      "value": 8457,
+      "unit": "g mol⁻¹",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "maximum_emission_wavelength_acid_treated",
+      "value": 580,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "maximum_emission_wavelength_original",
+      "value": 575,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "maximum_emission_wavelength_alkali_treated",
+      "value": 640,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_012",
+      "property": "quantum_yield_acid_treated",
+      "value": 0.43,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_012",
+      "property": "quantum_yield_original",
+      "value": 0.13,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_012",
+      "property": "quantum_yield_alkali_treated",
+      "value": 0.02,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature_by_DSC",
+      "value": -40,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "glass_transition_temperature_by_DMA",
+      "value_range": "-40 to -30",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "initial_decomposition_temperature",
+      "value": 283,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "elemental_B_content_by_ICP_OES",
+      "value": 0.35,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value_range": "0.2 approximately",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value_range": "2 approximately",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_004",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 0.1,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_004",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "elongation_at_break",
+      "value": 2161.42,
+      "unit": "%",
+      "uncertainty": "± 3.76",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "microphase_separation_by_SAXS",
+      "value": "microphase separation observed",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "phenol_carbamate_dissociation_onset_temperature",
+      "value": 70,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "introduction of dynamic reversible B–O crosslinking points into the linear polyurethane backbone forming CCANs",
+      "response_property": "mechanical strength",
+      "direction": "increase",
+      "material_family": "curcumin-extended polyurethane elastomers",
+      "scope_features": "BDA-crosslinked PICBPU elastomers with dynamic B–O crosslinking; comparison with PCL-IPDI and PCL-IPDI-BDA controls shows stronger effect in the presence of curcumin",
+      "support_list": [
+        "PR_001",
+        "PR_003",
+        "PR_004",
+        "PR_031"
+      ],
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "dynamic B–O bond exchange and reconstruction assisted by water",
+      "response_property": "self-healing efficiency",
+      "direction": "increase",
+      "material_family": "B–O-containing covalent adaptable polyurethane elastomers",
+      "scope_features": "water-sensitive B–O bonds; requires surface wettability for interfacial exchange; demonstrated with aqueous ethanol treatment at room temperature",
+      "support_list": [
+        "PR_008",
+        "PR_010",
+        "PR_009"
+      ],
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "dissociation and recombination of phenol–carbamate bonds and enhanced polymer chain mobility at elevated temperature",
+      "response_property": "self-healing efficiency",
+      "direction": "increase",
+      "material_family": "PICB_1.0PU phenol–carbamate-containing polyurethane elastomer",
+      "scope_features": "observed at elevated temperature; in situ FT-IR detected dissociation of phenol–carbamate bonds at higher temperature; room-temperature healing limited to lower efficiency",
+      "support_list": [
+        "PR_011",
+        "PR_008"
+      ],
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "dynamic dissociation, reorganization and rearrangement of CCANs",
+      "response_property": "reprocessability and recycling of the elastomer film",
+      "direction": "non-monotonic",
+      "material_family": "covalent adaptable network elastomers",
+      "scope_features": "DMF-assisted dissolution and film formation at elevated temperature; evaluated over multiple dissolution and film-formation cycles",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "acid/alkali-induced structural isomerization and dynamic chemical balance between curcumin keto and enol structures",
+      "response_property": "fluorescence emission color and quantum yield",
+      "direction": "non-monotonic",
+      "material_family": "curcumin-containing covalent adaptable network elastomers",
+      "scope_features": "surface-localized pH-induced curcumin keto/enol balance; acid treatment increases ketone structure while alkali treatment increases enol structure; demonstrated to enable multicolor display on the same carrier",
+      "support_list": [
+        "PR_019",
+        "PR_020",
+        "PR_021",
+        "PR_022",
+        "PR_023",
+        "PR_024"
+      ],
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "hydrolyzable PCL ester bonds acted on by lipase in PBS",
+      "response_property": "enzymatic degradability and mass loss",
+      "direction": "increase",
+      "material_family": "PCL-containing PICB_1.0PU elastomer",
+      "scope_features": "lipase-containing phosphate-buffered saline; degradation attributed mainly to cleavage of molecular chain segments",
+      "support_list": [
+        "PR_012"
+      ],
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "alkaline degradation of curcumin components in the polyurethane backbone",
+      "response_property": "alkaline degradability and degradation rate",
+      "direction": "increase",
+      "material_family": "curcumin-containing PICB_1.0PU elastomer",
+      "scope_features": "alkaline conditions with organic solvent/water mixtures; degradation attributed to curcumin component decomposition leading to chain breakage and cleavage",
+      "support_list": [
+        "PR_013",
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "thermal dissociation of phenol–carbamate bonds and dynamic reversible dissociation of CCANs in hot water, together with hydrophobicity of curcumin and water sensitivity of isocyanate groups",
+      "response_property": "hot-water degradation and molecular weight reduction",
+      "direction": "increase",
+      "material_family": "PICB_1.0PU covalent adaptable network elastomer",
+      "scope_features": "hot-water environment above disulfide dissociation temperature; curcumin-containing CCAN reported to dissociate with molecular weight decrease",
+      "support_list": [
+        "PR_017",
+        "PR_018"
+      ],
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    }
+  ]
+}
