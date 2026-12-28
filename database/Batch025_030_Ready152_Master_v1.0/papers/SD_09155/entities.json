@@ -1,0 +1,638 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "P(MEA-co-AA) copolymer",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer",
+          "amount": 0.1,
+          "unit": "mol fraction",
+          "basis": "initial monomer feed (fAA,0)"
+        },
+        {
+          "ref": "MC_004",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "P(OEGA-co-AA) copolymer",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        },
+        {
+          "ref": "MC_005",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "acrylic acid (AA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "2-methoxyethyl acrylate (MEA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "oligoethylene glycol acrylate (OEGA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "P(MA-co-AA) copolymer",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        },
+        {
+          "ref": "MC_007",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "methyl acrylate (MA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "S-TTC sulfonate-functionalized trithiocarbonate RAFT agent",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "VA-044",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "water",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "P(MEA-co-AA) block-like copolymer (Rich-start)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "P(MEA-co-AA) block-like copolymer (Rich-end)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "RAFT-mediated copolymerization",
+          "temperature": "40",
+          "temperature_unit": "°C",
+          "medium": "water",
+          "monomer_concentration": "1.5",
+          "monomer_concentration_unit": "mol/L",
+          "targeted_DPn": "100"
+        }
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_004",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_002",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "RAFT-mediated copolymerization in aqueous solution"
+        }
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_005",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_006",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "RAFT-mediated heterogeneous copolymerization"
+        }
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_007",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_011",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "two-step RAFT copolymerization with in situ pH change",
+          "pH_change_at_global_conversion": "50%",
+          "reagent": "NaOH"
+        }
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_004",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "material": "MC_012",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "two-step RAFT copolymerization with in situ pH change",
+          "pH_change_at_global_conversion": "50%",
+          "reagent": "HCl"
+        }
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_004",
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_012"
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H NMR conversion monitoring",
+      "technique": "1H NMR",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "SEC molar mass and dispersity analysis",
+      "technique": "size exclusion chromatography (SEC)",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "13C NMR structural analysis",
+      "technique": "13C-NMR",
+      "solvent": "methanol-d4",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Turbidimetry thermoresponsiveness measurement",
+      "technique": "turbidimetry",
+      "temperature_range": "5 °C to 70 °C",
+      "solution_concentration": "3 wt%",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Dynamic light scattering",
+      "technique": "dynamic light scattering (DLS)",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "reactivity_ratio_rMEA",
+      "value": 1.5,
+      "uncertainty": "± 0.2",
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rMEA",
+      "value": 12.5,
+      "uncertainty": "± 1.3",
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rMEA_at_alphaAA_0_34",
+      "value": 3.7,
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rMEA_at_alphaAA_0_60",
+      "value": 5.4,
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rOEGA_at_alphaAA_0",
+      "value": 1.3,
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rOEGA_at_alphaAA_0_4",
+      "value": 1.4,
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "reactivity_ratio_rOEGA_at_alphaAA_1",
+      "value": 2.4,
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "AA_conversion_at_alphaAA_0_34_after_32h",
+      "value": 30,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "MEA_conversion_before_NaOH_addition_Rich_start",
+      "value": 50,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "AA_conversion_after_24h",
+      "value_range": "< 25 %",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "hydrodynamic_diameter_Dh",
+      "value": 20,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "AA_conversion_at_global_conversion_50pct_Rich_end",
+      "value": 9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "overall_AA_fraction_FAA",
+      "value_range": "0.06-0.08",
+      "unit": "molar fraction",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "overall_AA_fraction_FAA_A_1",
+      "value": 0.057,
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "overall_AA_fraction_FAA_Rich_start",
+      "value": 0.062,
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "overall_AA_fraction_FAA_A_0bis",
+      "value": 0.072,
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "overall_AA_fraction_FAA_Rich_end",
+      "value": 0.078,
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "lower_critical_solution_temperature",
+      "value_range": "15-25",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "thermal_hysteresis_on_cooling",
+      "value": 5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "LCST_cloud_point_at_pH_2",
+      "value": 20,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "LCST_cloud_point_at_pH_2",
+      "value": 25,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "pH-dependent degree of ionization of acrylic acid (αAA) and resulting monomer partitioning between continuous aqueous phase and discrete polymer phase",
+      "response_property": "apparent reactivity ratio of MEA (rMEA) and AA incorporation in heterogeneous RAFT copolymerization",
+      "direction": "↑ αAA → ↑ rMEA / ↓ apparent reactivity of AA",
+      "scope_features": "heterogeneous aqueous dispersion copolymerization of AA with hydrophobic comonomers in the presence of a charged water-soluble RAFT agent; monomer partitioning effect dominates over intrinsic reactivity change",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_003",
+        "PR_004",
+        "PR_008"
+      ],
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "ionization of AA (higher αAA) reducing intrinsic monomer reactivity and electrostatic repulsion between charged growing radicals and charged monomer",
+      "response_property": "intrinsic reactivity of AA",
+      "direction": "↑ αAA → ↓ intrinsic reactivity of AA",
+      "scope_features": "homogeneous aqueous copolymerization; intrinsic contribution attributed to lower intrinsic reactivity of sodium acrylate and electrostatic repulsion",
+      "support_list": [
+        "PR_005",
+        "PR_006",
+        "PR_007"
+      ],
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "in situ pH change controlling αAA during a two-step controlled polymerization",
+      "response_property": "composition profile of P(MEA-co-AA) copolymers",
+      "direction": "↑ αAA → delayed AA incorporation / gradient- or block-like profile",
+      "scope_features": "RAFT-mediated aqueous dispersion copolymerization of MEA and AA; changing αAA at intermediate conversion alters the relative incorporation of comonomers",
+      "support_list": [
+        "PR_009",
+        "PR_010",
+        "PR_012"
+      ],
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "composition profile (distribution of AA units and charge along the chain)",
+      "response_property": "thermoresponsiveness / LCST-like transition behavior in water",
+      "direction": "non-monotonic / profile-dependent change in transition temperature and solubility",
+      "scope_features": "aqueous solutions of P(MEA-co-AA) copolymers with similar overall AA content but different composition profiles, measured at controlled pH",
+      "support_list": [
+        "PR_015",
+        "PR_016",
+        "PR_017",
+        "PR_018",
+        "PR_020",
+        "PR_021"
+      ],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    }
+  ]
+}

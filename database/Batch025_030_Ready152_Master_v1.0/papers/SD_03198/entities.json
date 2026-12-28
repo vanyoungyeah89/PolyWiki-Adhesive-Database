@@ -1,0 +1,516 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "TTC-bCP (bis-(2-methylpropanenitrile)trithiocarbonate)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "MMA (methyl methacrylate)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "nBA (n-butyl acrylate)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "CH3CN (acetonitrile)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PnBA",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PMMA154k (macro-CTA)",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_001",
+          "role": "chain_transfer_agent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "PMMA77k-b-PnBA531k-b-PMMA77k triblock copolymer",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "hard_block_monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "soft_block_monomer"
+        },
+        {
+          "ref": "MC_001",
+          "role": "chain_transfer_agent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "PI-RAFT polymerisation of MMA in CH3CN under green LED (50% w/w MMA)",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_004"
+      ],
+      "stage": "synthesis",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PI-RAFT polymerisation of MMA in bulk under blue LED",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "stage": "synthesis",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PI-RAFT polymerisation of nBA in bulk under blue LED",
+      "material": "MC_005",
+      "inputs": [
+        "MC_001",
+        "MC_003"
+      ],
+      "stage": "synthesis",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Two-step synthesis of PMMA77k-b-PnBA531k-b-PMMA77k triblock copolymer",
+      "material": "MC_007",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_001"
+      ],
+      "stage": "synthesis",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Precipitation purification of PMMA macro-CTA in toluene",
+      "material": "MC_006",
+      "inputs": [
+        "MC_006"
+      ],
+      "stage": "post-treatment",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Precipitation isolation of triblock copolymer",
+      "material": "MC_007",
+      "inputs": [
+        "MC_007"
+      ],
+      "stage": "post-treatment",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DSC measurement of PMMA77k-b-PnBA531k-b-PMMA77k",
+      "material": "MC_007",
+      "process": "PC_004",
+      "technique": "differential scanning calorimetry (DSC)",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "TGA under air and inert atmosphere",
+      "material": "MC_007",
+      "process": "PC_004",
+      "technique": "thermogravimetric analysis (TGA)",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Rheology measurement of PMMA77k-b-PnBA531k-b-PMMA77k",
+      "material": "MC_007",
+      "process": "PC_004",
+      "technique": "rheology measurements",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature",
+      "value": -50,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "5% weight loss temperature in air",
+      "value": 259,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "5% weight loss temperature in inert atmosphere",
+      "value": 326,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "storage_modulus_plateau_order",
+      "value": "order of 1",
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature_rheology",
+      "value": 120,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "process": "PC_004",
+      "property": "weight_fraction_hard_block",
+      "value": 22.4,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_005",
+      "property": "molar_mass_Mn_SEC",
+      "value": 154,
+      "unit": "kg mol-1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_005",
+      "property": "dispersity",
+      "value": 1.25,
+      "unit": "",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "monomer_conversion",
+      "value": 85,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_006",
+      "process": "PC_002",
+      "property": "molar_mass_Mn_SEC",
+      "value": 30,
+      "unit": "kg mol-1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_006",
+      "process": "PC_002",
+      "property": "dispersity",
+      "value": 1.62,
+      "unit": "",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "molar_mass_Mn_SEC",
+      "value": 28,
+      "unit": "kg mol-1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "dispersity",
+      "value": 1.22,
+      "unit": "",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_003",
+      "property": "molar_mass_Mn_SEC",
+      "value": 718,
+      "unit": "kg mol-1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_003",
+      "property": "dispersity",
+      "value": 1.02,
+      "unit": "",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_003",
+      "property": "monomer_conversion",
+      "value": 94,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_005",
+      "process": "PC_003",
+      "property": "dispersity_range",
+      "value_range": "1.27-1.33",
+      "unit": "",
+      "value_type": "range",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_005",
+      "process": "PC_003",
+      "property": "dispersity_range",
+      "value_range": "1.29-1.40",
+      "unit": "",
+      "value_type": "range",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_006",
+      "process": "PC_004",
+      "property": "monomer_conversion",
+      "value": 40,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "higher energy of blue light promoting faster radical generation",
+      "response_property": "monomer_conversion",
+      "direction": "↑",
+      "material_family": "MMA photoiniferter RAFT polymerisation with TTC-bCP",
+      "scope_features": "blue light vs green light irradiation for 16 h",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "excessively high energy of blue light causing photodegradation of the TTC chain-end and lack of control, versus lower energy of green light enabling controlled fragmentation of TTC-bCP and PMMA-TTC-bCP",
+      "response_property": "polymerisation_control_and_dispersity",
+      "direction": "↑",
+      "material_family": "MMA photoiniferter RAFT polymerisation with TTC-bCP",
+      "scope_features": "green light vs blue light; MMA polymerisation",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "radical stability and C–S bond dissociation energy differences between acrylate (secondary radicals) and methacrylate (tertiary radicals) based adducts",
+      "response_property": "polymerisation_occurrence",
+      "direction": "↑",
+      "material_family": "nBA photoiniferter RAFT polymerisation with TTC-bCP",
+      "scope_features": "green light insufficient for nBA; blue light required",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "decrease of the average number of monomer units added between reversible transfer events with decreasing monomer concentration",
+      "response_property": "dispersity",
+      "direction": "↓",
+      "material_family": "nBA photoiniferter RAFT polymerisation",
+      "scope_features": "progress of RAFT polymerisation; reaches lower level after ~30% conversion",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "decrease in concentration of TTC-bCP as the only source of radicals with increasing targeted Mn",
+      "response_property": "monomer_conversion",
+      "direction": "↓",
+      "material_family": "nBA photoiniferter RAFT polymerisation with TTC-bCP",
+      "scope_features": "highest conversion achieved decreases with increase in Mn,th",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "PMMA blocks tendency to exhibit higher Tg values in (meth)acrylic block copolymers than for homopolymer",
+      "response_property": "glass_transition_temperature",
+      "direction": "↑",
+      "material_family": "PMMA77k-b-PnBA531k-b-PMMA77k triblock copolymer",
+      "scope_features": "rheology measurement",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "relatively low weight fraction of the hard block",
+      "response_property": "glass_transition_temperature_visibility_by_DSC",
+      "direction": "non_monotonic",
+      "material_family": "PMMA-b-PnBA-b-PMMA triblock copolymer",
+      "scope_features": "DSC analysis of PMMA-b-PnBA-b-PMMA triblock copolymers",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ]
+}

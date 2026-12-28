@@ -1,0 +1,582 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "cPDMS planar sheet",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "silicone_base",
+          "amount": 10,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "curing_agent",
+          "amount": 1,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "additive",
+          "amount": 0.1,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "PDMS silicone base",
+      "material_type": "polymer_precursor",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "curing agent",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "carbon black",
+      "material_type": "additive",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PMMA/acetone solution",
+      "material_type": "solution",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "solute",
+          "amount": 15,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_007",
+          "role": "solvent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PMMA",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "acetone",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "mPDMS",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "silicone_base",
+          "amount": 20,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "curing_agent",
+          "amount": 1,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_009",
+          "role": "magnetic_filler",
+          "amount": 40,
+          "unit": "wt_ratio",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "NdFeB magnetic particles",
+      "material_type": "particulate",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PMMA-cPDMS origami structure",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "elastomer_matrix"
+        },
+        {
+          "ref": "MC_006",
+          "role": "reinforcing_phase"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "ringbot",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_010",
+          "role": "body"
+        },
+        {
+          "ref": "MC_008",
+          "role": "magnetic_actuator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "cPDMS mixing and curing",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "mixing_speed_rpm": 2000,
+        "curing_temperature_C": 90,
+        "curing_time_min": 45
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "UV laser surface treatment",
+      "material": "MC_001",
+      "inputs": [],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "pulse_width_surface_us": 0.1,
+        "pulse_width_cutting_us": 0.2
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PMMA/acetone solution preparation",
+      "material": "MC_005",
+      "inputs": [
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "parameters": {
+        "temperature_C": 40,
+        "stirring_speed_rpm": 300,
+        "duration_h": 12
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "PMMA/acetone solution surface treatment and swelling folding",
+      "material": "MC_010",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "parameters": {
+        "PMMA_concentration_wt%": 15,
+        "dosage_ul": 8
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "mPDMS film curing",
+      "material": "MC_008",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_009"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "parameters": {
+        "curing_temperature_C": 60,
+        "curing_time_h": 1,
+        "mixing_speed_rpm": 2000,
+        "mixing_time_min": 3,
+        "vacuum_time_min": 5,
+        "film_thickness_mm": 1
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "mPDMS magnetization",
+      "material": "MC_008",
+      "inputs": [],
+      "products": [
+        "MC_008"
+      ],
+      "parameters": {
+        "magnetic_field_T": 2.4
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "ringbot assembly and surface treatment",
+      "material": "MC_011",
+      "inputs": [
+        "MC_001",
+        "MC_008",
+        "MC_005"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "parameters": {
+        "PMMA_acetone_dosage_ul": 40
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Compressive loading test",
+      "technique": "universal testing system",
+      "instrument": "Instron 5944",
+      "parameters": {
+        "strain_max_percent": 60,
+        "cycles": 3
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Swelling and shrinkage measurement",
+      "technique": "optical microscopy with image analysis",
+      "instrument": "SMZ-161, Motic",
+      "parameters": {
+        "immersion_time_min": 12,
+        "air_dry_time_h": 12,
+        "samples_n": 3
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Microscopy and elemental analysis",
+      "technique": "FSEM and EPMA",
+      "instrument": "Nova Nano SEM 450 and EPMA-8050G",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "overall volume swelling ratio",
+      "value": "~0.11",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "overall volume swelling ratio (pure acetone)",
+      "value": "~0.010",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "overall volume shrinkage (PMMA/acetone solution)",
+      "value": "~−4.8",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "overall volume shrinkage (pure acetone solution)",
+      "value": "−6.0",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_006",
+      "property": "shrinkage strain",
+      "value": "−10",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "property": "loading yielding force (laser processing times n variation)",
+      "value_range": "4–7.5 N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "engineering compressive stress",
+      "value_range": "0.3–0.6 MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_010",
+      "property": "maximum supported weight (star-shaped structure)",
+      "value": "304.33",
+      "unit": "g",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_010",
+      "property": "normalized loading (star-shaped structure)",
+      "value": "1127",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_010",
+      "property": "maximum supported weight (Hakka building–like structure)",
+      "value": ">1500",
+      "unit": "g",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "property": "maximum normalized loading (small strengthened rings)",
+      "value": "6468",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "property": "maximum normalized loading (big strengthened ring)",
+      "value": "3443",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "property": "supported human weight (strengthened PMMA-cPDMS rings)",
+      "value": "62.60",
+      "unit": "kg",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "property": "normalized loading (strengthened PMMA-cPDMS rings under human load)",
+      "value": "58,108",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "hierarchical polymer-chain insertion and shrinkage of the siloxane crosslinking network with PMMA solidification",
+      "response_property": "mechanical strength of PMMA-cPDMS coupled creases",
+      "direction": "increase",
+      "material_family": "PMMA-cPDMS origami structures",
+      "scope_features": "PMMA/acetone solution treatment on laser-ablated cPDMS creases; requires solute penetration during swelling and subsequent solvent evaporation",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "laser-induced micro- and nanostructured surface topography",
+      "response_property": "interfacial stability and mechanical interlocking of the PMMA-cPDMS interface",
+      "direction": "increase",
+      "material_family": "PMMA-cPDMS structures",
+      "scope_features": "Laser-ablated cPDMS surface with porous micro/nanostructures; compared with flat pristine cPDMS under swelling-induced stress",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increased dosage of PMMA/acetone solution",
+      "response_property": "loading yielding force",
+      "direction": "increase",
+      "material_family": "PMMA-cPDMS coupling creases",
+      "scope_features": "Varying dosage of PMMA/acetone solution applied to the crease; attributed to PMMA enrichment and stiffening of the crease",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "stiff PMMA layer",
+      "response_property": "loading yielding force",
+      "direction": "insensitive to crease thickness",
+      "material_family": "PMMA-cPDMS coupling creases",
+      "scope_features": "Laser processing times related to crease thickness; loading force attributed mainly to the stiff PMMA layer",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "increased crease width",
+      "response_property": "loading yielding force",
+      "direction": "decrease",
+      "material_family": "PMMA-cPDMS coupling creases",
+      "scope_features": "Increasing wc increases loading stroke and ease of deformation of the soft cPDMS layer",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "increased crease length",
+      "response_property": "loading yielding force",
+      "direction": "increase",
+      "material_family": "PMMA-cPDMS coupling creases",
+      "scope_features": "Under same wc and solution volume, longer crease provides larger stiff PMMA area and bending hinge with larger curvature",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "adjacent distance of laser scanning route",
+      "response_property": "loading yielding force",
+      "direction": "non-monotonic: increases up to laser spot diameter then decreases",
+      "material_family": "PMMA-cPDMS coupling creases",
+      "scope_features": "When Δl equals laser spot diameter φ; decreases when Δl exceeds φ",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ]
+}

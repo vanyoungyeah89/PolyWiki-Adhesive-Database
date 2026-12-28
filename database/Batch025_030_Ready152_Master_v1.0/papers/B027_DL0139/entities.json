@@ -1,0 +1,609 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PGAMA",
+      "material_type": "polymer",
+      "description": "Methacrylated polyglutamic acid.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "HPCS",
+      "material_type": "polymer",
+      "description": "Hydroxypropyl chitosan.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PGAMA/HPCS coacervate hydrogel",
+      "material_type": "polymer_complex",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "component"
+        },
+        {
+          "ref": "MC_002",
+          "role": "component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PGAMA/HPCS precursor powders",
+      "material_type": "polymer_complex",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "APBA",
+      "material_type": "small_molecule",
+      "description": "3-acrylamido phenylboronic acid.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Rt",
+      "material_type": "small_molecule",
+      "description": "Rutin.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "ARC (APBA/Rt complexes)",
+      "material_type": "small_molecule_complex",
+      "components": [
+        {
+          "ref": "MC_005",
+          "role": "component",
+          "amount": 1,
+          "unit": "molar ratio",
+          "basis": "APBA:Rt"
+        },
+        {
+          "ref": "MC_006",
+          "role": "component",
+          "amount": 2,
+          "unit": "molar ratio",
+          "basis": "APBA:Rt"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "HAMA",
+      "material_type": "polymer",
+      "description": "Methacrylated hyaluronic acid.",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "BCA",
+      "material_type": "small_molecule",
+      "description": "N,N'-bis(acryloyl)cystamine.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Hypoxanthine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "HAMA-hypoxanthine nanogels",
+      "material_type": "polymer_nanoparticle",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_009",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_010",
+          "role": "cargo"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "Cardiac patch (PGAMA/HPCS-ARC-HAMA-hypoxanthine nanogels)",
+      "material_type": "hydrogel_composite",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "functional_additive"
+        },
+        {
+          "ref": "MC_011",
+          "role": "functional_additive"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_003",
+      "stage": "synthesis",
+      "description": "Electrostatic interaction to form PGAMA/HPCS coacervate hydrogel.",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_004",
+      "stage": "processing",
+      "description": "Freeze-drying and grinding of coacervate hydrogel to precursor powders.",
+      "inputs": [
+        "MC_003"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_011",
+      "stage": "synthesis",
+      "description": "One-step free radical polymerization to form hypoxanthine-loaded BCA-crosslinked HAMA nanogels.",
+      "inputs": [
+        "MC_008",
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_012",
+      "stage": "processing",
+      "description": "Rehydration of precursor powders with ARC and HAMA-hypoxanthine nanogel solutions, repeated kneading, and thermal-initiated crosslinking.",
+      "inputs": [
+        "MC_004",
+        "MC_007",
+        "MC_011"
+      ],
+      "products": [
+        "MC_012"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Lap shear adhesive strength test",
+      "description": "Lap shear adhesion test comparing gel powder, dough-like gel, and cardiac patch.",
+      "specimen": "gel powder, dough-like gel, and cardiac patch",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Rheology tests",
+      "description": "Time sweeping, frequency sweeping (0.1–10 Hz), and alternate strain sweeping (1% to 800%) of cardiac patch.",
+      "parameters": {
+        "frequency_range": "0.1–10 Hz",
+        "strain_range": "0.01–100%",
+        "alternate_strain": "1% to 800%"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "In vitro rutin release assay",
+      "description": "Release of rutin from cardiac patch under normal physiological, acid, and oxidative stress conditions.",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "FTIR spectroscopy",
+      "description": "FTIR spectra of gels at different churning times.",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Echocardiography",
+      "description": "Echocardiography performed immediately post-operation, 14, and 28 days after MI survey.",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_012",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesive strength",
+      "value": 13.4,
+      "uncertainty": "± 0.59",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_012",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "storage modulus",
+      "value": 4,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_011",
+      "property": "diameter",
+      "value": 255.9,
+      "uncertainty": "± 0.4",
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_011",
+      "property": "zeta potential",
+      "value": -18.3,
+      "uncertainty": "± 0.7",
+      "unit": "mV",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_011",
+      "property": "diameter",
+      "value": 292.8,
+      "uncertainty": "± 0.3",
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_011",
+      "property": "zeta potential",
+      "value": -28.7,
+      "uncertainty": "± 0.7",
+      "unit": "mV",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_011",
+      "property": "encapsulation efficiency",
+      "value": 19.34,
+      "uncertainty": "± 0.49",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_011",
+      "property": "loading capacity",
+      "value": 1.1,
+      "uncertainty": "± 0.04",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_011",
+      "property": "encapsulation efficiency after 10 days in PBS",
+      "value": 18.18,
+      "uncertainty": "± 0.24",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "property": "degree of methylation",
+      "value": 21,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "property": "degree of methylation",
+      "value": 29.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_012",
+      "protocol": "TP_003",
+      "property": "nanogel release efficiency after 24 h in PBS",
+      "value": 53.11,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_012",
+      "property": "hemolysis ratio",
+      "value": 4.01,
+      "uncertainty": "± 0.34",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_012",
+      "property": "cell viability",
+      "value": ">=90",
+      "unit": "%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "property": "AGEs inhibition ratio at 24 h",
+      "value": ">90",
+      "unit": "%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "property": "AGEs inhibition ratio at 144 h",
+      "value": ">90",
+      "unit": "%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_012",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "left ventricular ejection fraction",
+      "value": 55.57,
+      "uncertainty": "± 4.35",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_012",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "left ventricular fractional shortening",
+      "value": 32.36,
+      "uncertainty": "± 2.63",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "repeated kneading and bubble introduction",
+      "response_property": "modulus and viscoelasticity of dough-like gel",
+      "direction": "increase",
+      "material_family": "PGAMA/HPCS dough-like hydrogel",
+      "scope_features": "during kneading of rehydrated PGAMA/HPCS powder; air bubbles serve as dispersion phase among polymer chains",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "formation of intermolecular hydrogen bonds between amino groups in HPCS and carboxyl groups in PGAMA",
+      "response_property": "N─H stretching vibration peak shift",
+      "direction": "non-monotonic",
+      "material_family": "PGAMA/HPCS hydrogel",
+      "scope_features": "after repeated kneading",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "thermal-initiated crosslinking between PGAMA and ARC and among PGAMA polymer chains",
+      "response_property": "modulus and drug loading",
+      "direction": "increase",
+      "material_family": "PGAMA/HPCS-ARC-HAMA-hypoxanthine nanogel cardiac patch",
+      "scope_features": "after dough-like gel formation",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "rapid interfacial water absorption and polymer chain expansion",
+      "response_property": "wet tissue adhesion",
+      "direction": "increase",
+      "material_family": "dough-like hydrogel cardiac patch",
+      "scope_features": "on wet tissue; dry tissue did not show adhesion",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "borate ester bond responsiveness to oxidative stress",
+      "response_property": "rutin release",
+      "direction": "increase",
+      "material_family": "PGAMA/HPCS-ARC cardiac patch",
+      "scope_features": "under acid and oxidative stress conditions",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "GSH-responsive disulfide bonds in BCA crosslinker",
+      "response_property": "HAMA-hypoxanthine nanogel dissociation",
+      "direction": "increase",
+      "material_family": "HAMA-hypoxanthine nanogels",
+      "scope_features": "in high GSH environment such as pro-inflammatory M1 macrophages",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "hyaluronic acid-based HAMA targeting CD44 receptor",
+      "response_property": "macrophage uptake of nanogels",
+      "direction": "increase",
+      "material_family": "HAMA-hypoxanthine nanogels",
+      "scope_features": "CD44-expressing macrophages; negative potential hindered uptake by H9C2 cells and L929 fibroblasts",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "hypoxanthine-induced SAM accumulation and Kid3 inhibition",
+      "response_property": "OXPHOS gene expression and macrophage polarization",
+      "direction": "increase",
+      "material_family": "macrophages treated with hypoxanthine-loaded HAMA nanogels",
+      "scope_features": "in pro-inflammatory macrophages",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "rutin/ARC capturing MGO and inhibiting AGEs formation and RAGE activation",
+      "response_property": "cellular oxidative stress, aging, and collagen deposition",
+      "direction": "decrease",
+      "material_family": "Rt and ARC in H9C2 cells, HUVECs, and fibroblasts",
+      "scope_features": "under MGO-derived AGEs exposure",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "MGO-derived AGEs activation of RAGE",
+      "response_property": "fibrotic-related gene expression and collagen deposition",
+      "direction": "increase",
+      "material_family": "fibroblasts",
+      "scope_features": "after MGO-derived AGEs treatment",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "M2 phenotype macrophages secreting VEGF",
+      "response_property": "angiogenesis at infarcted sites",
+      "direction": "increase",
+      "material_family": "rat infarcted myocardium treated with cardiac patch",
+      "scope_features": "post-MI in vivo",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    }
+  ]
+}

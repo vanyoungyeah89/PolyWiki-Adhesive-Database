@@ -1,0 +1,794 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "3-methylacryloyldopamine (DMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic acid (AA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "sodium acrylate (AANa)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "ethylene imine polymer (PEI)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "[2-(methacryloyloxy) ethyl] dimethyl-(3-sulfopropyl) (SBMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "ammonium persulfate (APS)",
+      "material_type": "initiator",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "glycerol (Gly)",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "material_type": "crosslinked hydrogel",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 0.3,
+          "unit": "g",
+          "basis": "batch feed"
+        },
+        {
+          "ref": "MC_001",
+          "role": "monomer",
+          "amount": 15,
+          "unit": "mg",
+          "basis": "batch feed"
+        },
+        {
+          "ref": "MC_005",
+          "role": "monomer",
+          "amount": 50,
+          "unit": "mg",
+          "basis": "batch feed"
+        },
+        {
+          "ref": "MC_004",
+          "role": "second network",
+          "amount": 100,
+          "unit": "mg",
+          "basis": "batch feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of DMA monomer",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "ordered_operations": [
+        "Dissolve Na2B4O7·10H2O and NaHCO3 in deionized water; deoxygenate with nitrogen for 25 min",
+        "Add dopamine hydrochloride and stir to dissolve",
+        "Add methacrylic anhydride/THF dropwise while maintaining pH ≥8 with 1 M NaOH",
+        "Stir under nitrogen for 24 h at room temperature",
+        "Filter white solid; wash with ethyl acetate",
+        "Adjust pH ≤2 with 1 M HCl; extract with ethyl acetate",
+        "Dry organic layer with anhydrous MgSO4 for 4 h; vacuum filter",
+        "Concentrate with rotary evaporator; precipitate in hexane at 4 °C",
+        "Dissolve gray solid in ethyl acetate; reprecipitate in hexane at 4 °C; vacuum-filter dry"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "material": "MC_008",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_001",
+        "MC_005",
+        "MC_004",
+        "MC_006"
+      ],
+      "stage": "synthesis",
+      "ordered_operations": [
+        "Mix AANa with deionized water and AA to obtain solution A",
+        "Take a portion of solution A and add DMA, SBMA, and 30 wt % PEI while stirring to obtain solution B",
+        "Add 16 wt % APS initiator to solution B to form a homogeneous solution",
+        "Allow hydrogel to form rapidly at room temperature"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of glycerol-containing P(AA-AANa-SBMA-DMA)@ohPEI-G hydrogels",
+      "material": "MC_008",
+      "inputs": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_002",
+      "stage": "synthesis",
+      "ordered_operations": [
+        "Replace deionized water with water/glycerol mixtures at mass ratios of 10:0, 7:3, 5:5, and 3:7"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Hydrogel molding for tensile and adhesive testing",
+      "material": "MC_008",
+      "stage": "processing",
+      "ordered_operations": [
+        "Mold hydrogel into dumbbell shape 20 mm × 4 mm × 1 mm"
+      ],
+      "form": "dumbbell specimen",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR spectroscopy",
+      "instrument": "Nicolet6700/FT-Raman modules",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "FE-SEM microstructure imaging",
+      "instrument": "FE-SEM S-4800 (Hitachi, Japan)",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "UV–vis transmittance measurement",
+      "instrument": "UV–vis 2550 spectrometer (Shimadzu, Japan)",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Rotational rheology",
+      "instrument": "Kinexus ultra + rotational rheometer (Malvern, U.K.)",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Tensile and adhesive strength testing",
+      "instrument": "LD24.202 microcomputer-controlled electronic universal testing machine (LSI, China), 200 N load cell",
+      "specimen": "dumbbell shape 20 mm × 4 mm × 1 mm",
+      "temperature": "room temperature",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Conductivity and electrical property measurement",
+      "instrument": "CHI760E electrochemical workstation (CH Instruments, China) and HPS2510A precision DC low-resistance tester (HELPASS, China)",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "tensile_fracture_strain",
+      "value": 4200,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_wood",
+      "value": 3370,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "self_healing_time",
+      "value": 3,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 13.75,
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "tensile_strength_range",
+      "value_range": {
+        "min": 21,
+        "max": 180,
+        "unit": "kPa"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "elongation_at_break_range",
+      "value_range": {
+        "min": 2113,
+        "max": 4200,
+        "unit": "%"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "tensile_fracture_stress",
+      "value": 172,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "youngs_modulus",
+      "value": 8.22,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "toughness",
+      "value": 2,
+      "unit": "MJ/m³",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_wood_after_24h_bonding",
+      "value": 3370,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_wood_lap_shear",
+      "value": 273,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_iron_lap_shear",
+      "value": 97.3,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_copper_lap_shear",
+      "value": 125.4,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_glass_lap_shear",
+      "value": 87.4,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_plastic_lap_shear",
+      "value": 45.3,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "adhesion_strength_pig_skin_lap_shear",
+      "value": 35.4,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "self_healing_efficiency_3s",
+      "value": 67.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "self_healing_efficiency_30min",
+      "value": 93.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity",
+      "value": 6.55,
+      "unit": "mS/cm",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "electrical_resistance_recovery_time",
+      "value": 4,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "gauge_factor_0_800_strain",
+      "value": 13.75,
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "response_time",
+      "value": 100,
+      "unit": "mS",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "recovery_time",
+      "value": 110,
+      "unit": "mS",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "tensile_strain_at_minus40C_no_glycerol",
+      "value": 6.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "tensile_strain_at_minus40C_water_glycerol_5_5",
+      "value": 645,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity_at_minus20C",
+      "value": 0.84,
+      "unit": "mS/cm",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "gauge_factor_at_minus20C_0_400_strain",
+      "value": 0.66,
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "gauge_factor_at_minus20C_400_800_strain",
+      "value": 1.88,
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "polymerization_temperature_peak",
+      "value": 90.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "multiple dynamic noncovalent interactions (hydrogen bonds and electrostatic interactions) within and between polymer chains that can be reversibly broken and reconstructed",
+      "response_property": "mechanical and self-healing properties",
+      "direction": "non-monotonic / property-dependent (authors state these dynamic interactions impart excellent mechanical and self-healing properties)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI dual-network hydrogel",
+      "scope_features": "double-network structure consisting of a chemically cross-linked polymer network and physically cross-linked PEI with −OH, −COOH, −NH2, anions, and cations",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "noncovalent interactions and dynamic reversible noncovalent bond interactions",
+      "response_property": "elastic solid behavior and viscoelastic energy dissipation",
+      "direction": "stable predominantly elastic solid; shear thickening with dynamic frequency dependence",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "scope_features": "rheological frequency range tested; dynamically reversible chemical bonds in hydrogel network",
+      "mechanism_category": "author interpretation / rheological mechanism",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increased AA content increasing cross-linking density",
+      "response_property": "fracture strain and mechanical performance",
+      "direction": "strain decreases when AA content is excessive",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "scope_features": "increasing AA content beyond 0.35 (as reported) leads to excessive cross-linking and reduced fracture strain",
+      "mechanism_category": "author interpretation / empirical observation",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "excessive AA-induced increase in cross-linking density",
+      "response_property": "mechanical performance (fracture strain)",
+      "direction": "↓ (decrease in fracture strain)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel",
+      "scope_features": "higher AA content beyond optimal level causes increased cross-linking density",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "noncovalent bond interactions between the catechol group, −COOH on AA, and −NH2 on PEI",
+      "response_property": "tensile strength and breaking elongation",
+      "direction": "↑ (enhanced breaking elongation and resistance to external strain)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "scope_features": "DMA 15 mg, AA 0.3 g, SBMA 50 mg, 30 wt % PEI 100 mg",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "increasing PEI amount increasing hydrogen bonds in the hydrogel network and cross-linking density",
+      "response_property": "tensile properties",
+      "direction": "increased PEI raises cross-linking density and decreases tensile properties; overall tensile strength increases with PEI amount",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "scope_features": "varying PEI content with DMA 15 mg, AA 0.3 g, SBMA 50 mg",
+      "mechanism_category": "author interpretation / empirical trend",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "effective energy dissipation of noncovalent bond interactions in the hydrogel",
+      "response_property": "hysteresis loop and cyclic tensile elasticity",
+      "direction": "initial cycle hysteresis due to energy dissipation; subsequent cycles nearly negligible hysteresis indicating consistent elasticity",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "scope_features": "10 tensile cycles at 200, 300, and 400% strain",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "formation of denser hydrogen bonds within the hydrogel networks and increasing cross-linking density, enhancing cohesion; rough wood surface increasing contact area and friction",
+      "response_property": "adhesion strength to wood",
+      "direction": "↑ (adhesion strength increases with time upon bonding)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel on wood substrate",
+      "scope_features": "bonding time up to 24 h; wood surface roughness contributing to improved friction/contact area",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "increasing DMA content (catechol-containing monomer)",
+      "response_property": "adhesion strength to different substrates",
+      "direction": "↑ (gradually increases with DMA content)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "scope_features": "AA 0.3 g, SBMA 50 mg, 30 wt % PEI 100 mg; wood, iron, copper, glass, plastic, pig skin substrates",
+      "mechanism_category": "author interpretation / empirical trend",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "SBMA zwitterionic polymer with numerous positive and negative charges promoting electrostatic interactions within the hydrogel network or between substrates",
+      "response_property": "adhesion force of hydrogel",
+      "direction": "↑ (significantly enhanced by SBMA)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "scope_features": "varying SBMA content with AA 0.3 g, DMA 15 mg, 30 wt % PEI 100 mg",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "catechol structure interactions with different substrates (covalent or noncovalent: hydrogen bonding, electrostatic interaction, hydrophobic interaction, cation-π interaction, metal coordination, Schiff base or Michael addition)",
+      "response_property": "adhesion of hydrogel to various substrates",
+      "direction": "↑ (confers excellent adhesion)",
+      "material_family": "catechol-containing P(AA-AANa-SBMA-DMA)@ohPEI hydrogels",
+      "scope_features": "adhesion to wood, ceramics, plastic, latex, stainless steel, glass, copper, rubber, pig skin; covalent bonds possible with amine- or sulfhydryl-containing substrates",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "polymer chain migration and reconfiguration of noncovalent interactions at the contact interface, followed by hopping/adhesion with lower density of open stickers and longer sticker diffusion distances",
+      "response_property": "self-healing kinetics and self-healing efficiency",
+      "direction": "rapid initial self-healing followed by slower self-healing kinetics",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "scope_features": "contact interface healing over time (initial stage and second stage)",
+      "mechanism_category": "author interpretation / self-healing dynamics",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "presence of Na+ and SBMA with a large number of positive and negative charges in the hydrogel",
+      "response_property": "electrical conductivity of hydrogel",
+      "direction": "↑ (endows excellent electrical conductivity)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-3 hydrogel",
+      "scope_features": "hydrogel containing Na+ and zwitterionic SBMA",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "increase in hydrogel tensile strain with finger bending causing resistance change rate to increase",
+      "response_property": "relative resistance change and sensing signal",
+      "direction": "↑ (sensing signal becomes stronger as finger bending increases)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel strain sensor",
+      "scope_features": "finger bending at 30, 60, and 90°; linear relationship between resistance change rate and tensile strain",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "introduction of glycerol into the hydrogel inhibiting crystallization of ice",
+      "response_property": "freezing resistance and anti-freezing performance",
+      "direction": "↑ (better freezing resistance and transparency)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI-G hydrogels",
+      "scope_features": "water/glycerol mass ratios 10:0, 7:3, 5:5, and 3:7; −20 °C freezing test",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "various interactions such as π–π interaction, cation−π interaction, electrostatic interaction, and hydrogen bonding interaction",
+      "response_property": "mechanical properties and ultrafast self-healing ability",
+      "direction": "↑ (endow excellent mechanical properties and ultrafast self-healing)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel",
+      "scope_features": "conductive adhesive dual-network hydrogel mimicking mussel structure",
+      "mechanism_category": "author interpretation / summary",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "synergistic interaction between the catechol group and amphoteric polymer monomer",
+      "response_property": "adhesion strength and strong adhesion ability to various materials",
+      "direction": "↑ (resulted in high adhesion strength)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel",
+      "scope_features": "catechol-containing DMA and amphoteric SBMA monomer",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "oxidation reaction of PEI by APS",
+      "response_property": "polymerization of acrylic acid",
+      "direction": "↑ (accelerates the polymerization of acrylic acid)",
+      "material_family": "P(AA-AANa-SBMA-DMA)@ohPEI hydrogel synthesis system",
+      "scope_features": "APS-initiated radical polymerization in presence of PEI",
+      "mechanism_category": "author interpretation",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    }
+  ]
+}

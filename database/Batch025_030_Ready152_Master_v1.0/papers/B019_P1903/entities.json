@@ -1,0 +1,475 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "atactic PMMA",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "anodic aluminum oxide (AAO) template, 90 nm nominal pore diameter",
+      "material_type": "inorganic_template",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "anodic aluminum oxide (AAO) template, 400 nm nominal pore diameter",
+      "material_type": "inorganic_template",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PMMA nanocylinders confined in 90 nm AAO pores",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer_matrix"
+        },
+        {
+          "ref": "MC_002",
+          "role": "confining_template"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PMMA nanocylinders confined in 400 nm AAO pores",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer_matrix"
+        },
+        {
+          "ref": "MC_003",
+          "role": "confining_template"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PMMA film ~500 μm",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "AAO template annealing and vacuum degassing",
+      "category": "post-treatment",
+      "material": "MC_002",
+      "operations": [
+        "annealed at 773 K",
+        "degassed under vacuum to remove adsorbed species"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Melt infiltration of PMMA into AAO nanopores",
+      "category": "processing",
+      "material": "MC_004",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "thin PMMA film ∼500 μm placed on the AAO surface",
+        "heated at 473 K under vacuum for 5 h",
+        "excess polymer removed mechanically"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Melt infiltration of PMMA into 400 nm AAO nanopores",
+      "category": "processing",
+      "material": "MC_005",
+      "inputs": [
+        "MC_001",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "operations": [
+        "thin PMMA film ∼500 μm placed on the AAO surface",
+        "heated at 473 K under vacuum for 5 h",
+        "excess polymer removed mechanically"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Flash DSC physical aging cycle of bulk PMMA",
+      "category": "post-treatment",
+      "material": "MC_001",
+      "operations": [
+        "equilibrated above Tg at 473 K",
+        "quenched to the aging temperature Ta (328−377 K)",
+        "aged for the prescribed time",
+        "reheated to quantify the enthalpy recovery"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Conventional DSC physical aging of confined PMMA nanocylinders",
+      "category": "post-treatment",
+      "material": "MC_004",
+      "operations": [
+        "cooling at 1 K s−1",
+        "isothermal aging at Ta",
+        "heating at 0.33 K s−1"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Flash DSC physical aging and enthalpy recovery of bulk PMMA",
+      "technique": "Fast scanning calorimetry (Flash DSC)",
+      "instrument": "Flash DSC2+, METTLER TOLEDO",
+      "specimen": "bulk PMMA",
+      "conditions": {
+        "equilibration_temperature": "473 K (above Tg)",
+        "aging_temperature": "328−377 K",
+        "cooling_rate": "100 K s−1",
+        "heating_rate": "100 K s−1"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Flash DSC bulk PMMA (1 K s−1 cooling, 100 K s−1 heating)",
+      "technique": "Flash DSC",
+      "specimen": "bulk PMMA",
+      "conditions": {
+        "cooling_rate": "1 K s−1",
+        "heating_rate": "100 K s−1"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Conventional DSC of confined PMMA nanocylinders",
+      "technique": "Differential scanning calorimetry (DSC)",
+      "instrument": "DSC Q200, TA instruments",
+      "specimen": "10−20 mg of infiltrated AAO in sealed aluminum pans",
+      "atmosphere": "nitrogen flow",
+      "conditions": {
+        "cooling_rate": "1 K s−1",
+        "heating_rate": "0.33 K s−1"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Broadband dielectric spectroscopy (BDS)",
+      "technique": "Broadband dielectric spectroscopy (BDS)",
+      "instrument": "Novacontrol Alpha",
+      "specimen": "bulk PMMA in parallel-plate capacitor geometry; confined samples in metal−AAO configuration",
+      "conditions": {
+        "temperature_stability": "better than 0.1 K",
+        "frequency_window_low_frequency_feature": "0.1−10 Hz"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Thermogravimetric analysis (TGA) for polymer mass fraction in AAO",
+      "technique": "Thermogravimetric analysis (TGA)",
+      "atmosphere": "nitrogen",
+      "conditions": {
+        "heating_rate": "20 K min−1"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Scanning electron microscopy of AAO templates and infiltrated nanocylinders",
+      "technique": "Scanning electron microscopy (SEM)",
+      "specimen": "AAO templates and infiltrated nanocylinders",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "activation_energy_induction_time",
+      "value": 126,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_005",
+      "protocol": "TP_003",
+      "property": "activation_energy_induction_time",
+      "value": 129,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 22",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_003",
+      "property": "activation_energy_induction_time",
+      "value": 161,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 54",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "property": "apparent_equilibrium_activation_energy_TNM",
+      "value": 732,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 300",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "property": "TNM_nonlinearity_parameter",
+      "value": 0.17,
+      "uncertainty": "± 0.06",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "activation_energy_alpha_relaxation",
+      "value": 653,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 7",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "activation_energy_beta_relaxation",
+      "value_range": "60−70 kJ mol−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "property": "activation_energy_gamma_relaxation",
+      "value": 38,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 2",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "dynamic_glass_transition_temperature_alpha_100s",
+      "value": 357,
+      "unit": "K",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "protocol": "TP_004",
+      "property": "dynamic_glass_transition_temperature_alpha_100s",
+      "value": 368,
+      "unit": "K",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "protocol": "TP_004",
+      "property": "activation_energy_slow_process",
+      "value": 139,
+      "unit": "kJ mol−1",
+      "uncertainty": "± 10",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "thermal activation of onset events governing early physical aging",
+      "response_property": "induction_time",
+      "direction": "↓",
+      "material_family": "PMMA (bulk and nanopore-confined)",
+      "scope_features": "onset regime of physical aging (zero-conversion limit), below Tg",
+      "support_list": [
+        "PR_001"
+      ],
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Arrhenius-like thermal activation with activation energy matching the slow Arrhenius process (SAP)",
+      "response_property": "induction_time_activation_energy",
+      "direction": "↑",
+      "material_family": "PMMA (bulk and 2D nanopore-confined)",
+      "scope_features": "earliest stage of physical aging; activation barrier unchanged by confinement within experimental uncertainty; exceeds β-relaxation barrier",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_003",
+        "PR_007",
+        "PR_008"
+      ],
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "confinement-induced shift of the equilibrium enthalpy and increase of system distance from equilibrium due to interfacial and geometric effects",
+      "response_property": "total_recovered_enthalpy",
+      "direction": "↑",
+      "material_family": "PMMA confined in AAO nanopores",
+      "scope_features": "2D confinement in 90 and 400 nm nanopores; effect on total enthalpy recovery, not on the onset activation barrier",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "strong polymer−substrate interactions",
+      "response_property": "segmental_relaxation_time_and_glass_transition_temperature",
+      "direction": "↑",
+      "material_family": "PMMA confined in AAO nanopores",
+      "scope_features": "2D confinement with decreasing pore size (90 and 400 nm); segmental (α) dynamics retarded",
+      "support_list": [
+        "PR_009",
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "TNM structural relaxation formalism with fictive temperature fixed at its post-quench value at the onset of aging",
+      "response_property": "onset_activation_energy",
+      "direction": "↑",
+      "material_family": "bulk PMMA glass",
+      "scope_features": "isothermal aging onset where fictive temperature remains essentially fixed at Tf0; relationship Eind = x·Eeq",
+      "support_list": [
+        "PR_001",
+        "PR_004",
+        "PR_005"
+      ],
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "electrode polarization in bulk or highly resistive samples",
+      "response_property": "low_frequency_dielectric_response",
+      "direction": "↑",
+      "material_family": "bulk PMMA and PMMA confined in 400 nm AAO",
+      "scope_features": "low-frequency region (0.1−10 Hz) with anomalously large tan δ; can mask or mimic slow molecular modes; assignment left open",
+      "support_list": [
+        "PR_011"
+      ],
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ]
+}

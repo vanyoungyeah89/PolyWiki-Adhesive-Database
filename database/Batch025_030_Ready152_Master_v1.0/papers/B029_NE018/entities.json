@@ -1,0 +1,1128 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "base polymer",
+          "amount": 1,
+          "unit": "wt %",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "mechanochromic cross-linker",
+          "amount": 1,
+          "unit": "wt %",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "poly(n-hexyl methacrylate)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "difluorenylsuccinonitrile-containing methacrylate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "poly(n-hexyl methacrylate) network cross-linked by HDMA",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "base polymer"
+        },
+        {
+          "ref": "MC_005",
+          "role": "conventional cross-linker",
+          "amount": 1,
+          "unit": "wt %",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "hexamethylene-containing dimethacrylate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "radical polymerization synthesis of PHMA network with 1 wt % DFMA",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        "radical polymerization"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "radical polymerization synthesis of PHMA control network with HDMA",
+      "stage": "synthesis",
+      "material": "MC_004",
+      "inputs": [
+        "MC_002",
+        "MC_005"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "radical polymerization"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "uniaxial tensile test with dumbbell-shaped JIS-7 specimen",
+      "instrument": "STROGRAPH VGS1-E vertical tension testing machine (Toyo Seiki Seisaku-Sho Ltd., Tokyo, Japan)",
+      "specimen": "dumbbell-shaped sample standardized to JIS-7",
+      "parameters": {
+        "load": "10 N",
+        "testing rate": "20 mm/min",
+        "temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "hysteresis analysis with two consecutive loading-unloading cycles",
+      "instrument": "STROGRAPH VGS1-E vertical tension testing machine",
+      "specimen": "dumbbell-shaped JIS-7 sample",
+      "parameters": {
+        "strains": "25% to break",
+        "procedure": "stretched to a certain strain and then unloaded; after stress relieved, stretched to the same strain again immediately"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "continuous loading-unloading cycles with increasing deformation",
+      "instrument": "STROGRAPH VGS1-E vertical tension testing machine",
+      "specimen": "dumbbell-shaped JIS-7 sample",
+      "parameters": {
+        "increment": "25% strain increments",
+        "procedure": "after first cycle at 25% strain, stretched to 50% immediately; repeated without relaxation until break"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "stretching-relaxation cycles at 600% strain with varying relaxation times",
+      "instrument": "STROGRAPH VGS1-E vertical tension testing machine",
+      "specimen": "dumbbell-shaped JIS-7 sample",
+      "parameters": {
+        "strain": "600%",
+        "relaxation time intervals": "0, 0.5, 1, 2, 5, 10, 30, 60, 120 min",
+        "relaxation temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "digital image analysis of mechanoresponsive color",
+      "instrument": "Canon EOS Kiss X8i camera; LCD monitor (Brilliance 288P, Philips); ImageJ software; OriginPro 2020b",
+      "specimen": "PHMA with DFMA surface during loading-unloading",
+      "parameters": {
+        "light source": "LCD monitor set to blank",
+        "white balance": "white background reached RGB value (220, 220, 220) via ImageJ",
+        "analysis": "RGB channel intensities extracted from digital images"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "breaking stress",
+      "value": 3.29,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "fracture energy",
+      "value": 1278.1,
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "maximum elongation at break",
+      "value": 810.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "energy dissipation ratio at 600% strain",
+      "value": 62.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "dissipated energy at 400% strain (first cycle)",
+      "value": 166.0,
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "energy dissipation ratio at 25% strain",
+      "value": 89.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tension energy in second cycle relative to first cycle at 25% strain",
+      "value": 67.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tension energy in second cycle relative to first cycle at 600% strain",
+      "value": 45.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "yield stress (initial cycle)",
+      "value": 0.46,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "yield stress (final cycle)",
+      "value": 0.2,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "yield stress (initial cycle)",
+      "value": 0.29,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "yield stress (final cycle)",
+      "value": 0.18,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, initial cycle",
+      "value": 2.57,
+      "uncertainty": "± 0.07",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, initial cycle",
+      "value": 646.4,
+      "uncertainty": "± 25.2",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, initial cycle",
+      "value": 390.3,
+      "uncertainty": "± 32.3",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, initial cycle",
+      "value": 60.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 0 min interval",
+      "value": 1.75,
+      "uncertainty": "± 0.05",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 0 min interval",
+      "value": 332.0,
+      "uncertainty": "± 11.3",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 0 min interval",
+      "value": 51.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 0 min interval",
+      "value": 120.1,
+      "uncertainty": "± 5.5",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 0 min interval",
+      "value": 36.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 0.5 min interval",
+      "value": 1.57,
+      "uncertainty": "± 0.05",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 0.5 min interval",
+      "value": 303.1,
+      "uncertainty": "± 9.7",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 0.5 min interval",
+      "value": 91.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 0.5 min interval",
+      "value": 109.1,
+      "uncertainty": "± 7.0",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 0.5 min interval",
+      "value": 36.0,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 1 min interval",
+      "value": 1.48,
+      "uncertainty": "± 0.04",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 1 min interval",
+      "value": 291.6,
+      "uncertainty": "± 10.4",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 1 min interval",
+      "value": 96.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 1 min interval",
+      "value": 105.5,
+      "uncertainty": "± 6.4",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 1 min interval",
+      "value": 36.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 2 min interval",
+      "value": 1.39,
+      "uncertainty": "± 0.02",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 2 min interval",
+      "value": 282.4,
+      "uncertainty": "± 8.0",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 2 min interval",
+      "value": 96.8,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 2 min interval",
+      "value": 104.1,
+      "uncertainty": "± 5.5",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 2 min interval",
+      "value": 36.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 5 min interval",
+      "value": 1.37,
+      "uncertainty": "± 0.01",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 5 min interval",
+      "value": 292.8,
+      "uncertainty": "± 11.6",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 5 min interval",
+      "value": 103.7,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 5 min interval",
+      "value": 114.9,
+      "uncertainty": "± 7.3",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 5 min interval",
+      "value": 39.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 10 min interval",
+      "value": 1.37,
+      "uncertainty": "± 0.02",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 10 min interval",
+      "value": 303.9,
+      "uncertainty": "± 10.0",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 10 min interval",
+      "value": 103.8,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 10 min interval",
+      "value": 127.4,
+      "uncertainty": "± 7.9",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 10 min interval",
+      "value": 41.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 30 min interval",
+      "value": 1.44,
+      "uncertainty": "± 0.03",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 30 min interval",
+      "value": 347.4,
+      "uncertainty": "± 17.9",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 30 min interval",
+      "value": 114.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 30 min interval",
+      "value": 162.1,
+      "uncertainty": "± 15.4",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 30 min interval",
+      "value": 46.7,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 60 min interval",
+      "value": 1.49,
+      "uncertainty": "± 0.04",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 60 min interval",
+      "value": 373.5,
+      "uncertainty": "± 9.3",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 60 min interval",
+      "value": 107.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 60 min interval",
+      "value": 188.2,
+      "uncertainty": "± 15.3",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 60 min interval",
+      "value": 50.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_057",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "stress max, 120 min interval",
+      "value": 1.57,
+      "uncertainty": "± 0.06",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_058",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "tension energy Wt, 120 min interval",
+      "value": 407.4,
+      "uncertainty": "± 16.5",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_059",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy recovery ability Renergy, 120 min interval",
+      "value": 109.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_060",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "dissipated energy Wd, 120 min interval",
+      "value": 208.9,
+      "uncertainty": "± 15.7",
+      "unit": "kJ·m−3",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_061",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "energy dissipation ratio Denergy, 120 min interval",
+      "value": 51.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_062",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "maximum tensile strength decrease (second cycle, no relaxation)",
+      "value": 68.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_063",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "maximum tensile strength at 120 min relaxation relative to initial",
+      "value": 61.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_064",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "onset stress of mechanoresponsive pink color",
+      "value_range": {
+        "min": 1.5,
+        "max": 2.0,
+        "unit": "MPa"
+      },
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_065",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "strain corresponding to pink color onset stress",
+      "value_range": {
+        "min": 454,
+        "max": 525,
+        "unit": "%"
+      },
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_066",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "red channel intensity response onset under stress",
+      "value": 1.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "PR_067",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "stress at maximum green channel intensity",
+      "value": 1.3,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "PR_068",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "stress at maximum blue channel intensity",
+      "value": 1.6,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "PR_069",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "coefficient of determination R2 of RGB channel intensity versus stress fitting",
+      "value": 0.9,
+      "unit": "",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "rupture of dynamic covalent central C–C bonds of DFMA (sacrificial bonds) and stretching of released hidden lengths under tensile stress",
+      "response_property": "energy dissipation and mechanical strength/toughness",
+      "direction": "↑",
+      "material_family": "poly(n-hexyl methacrylate) soft polymer network cross-linked by mechanochromic DFMA",
+      "scope_features": "under tension; sacrificial dynamic covalent bonds rupture preferentially before main skeleton fracture; absent in conventional HDMA-cross-linked control",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "rupture of dynamic covalent bonds reduces cross-linking density, improving segment mobility and stress-induced orientation of molecular chains",
+      "response_property": "mechanical properties (strength, toughness, elongation) under continuous loading–unloading",
+      "direction": "↑",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "continuous tension stimulation; effect attributed to reduction of steric hindrance and improved segment mobility",
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "reassociation of dynamic covalent bonds at newly accessible sites and reorganization of the network structure",
+      "response_property": "shape and energy recovery to initial state",
+      "direction": "↓",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "after large deformation; reassociated bonds act as resistance to recovery and are ruptured by elastic contractions of the main skeleton",
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "homolytic fracture of central C–C bonds of DFMA generating pink cyanofluorenyl (CF) radicals",
+      "response_property": "mechanoresponsive color change (light gray to pink)",
+      "direction": "↑",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "under tensile stress; radicals recombine upon unloading; color visibility depends on stress/deformation",
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "external force conducted along molecular chains concentrated on weak central C–C bonds of DFMA causing uniform rupture and suppressing stress concentration",
+      "response_property": "stress distribution uniformity and suppression of stress concentration",
+      "direction": "↑ (uniformity) / ↓ (stress concentration)",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "under large deformation; confirmed by broad and uniform red channel intensity distribution",
+      "evidence_refs": [
+        "EV-000086"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "composition of dynamic covalent bond rupture/energy dissipation and elastic contractions of main skeleton",
+      "response_property": "energy dissipation ratio trend with increasing stretching",
+      "direction": "↓",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "under increasing strain; at large deformation elastic contractions of the main skeleton dominate",
+      "evidence_refs": [
+        "EV-000087"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "recombined CF radicals repairing damaged network gradually after mechanical stimulation",
+      "response_property": "toughness and strength in subsequent loading–unloading cycles without relaxation",
+      "direction": "↓ (decreased tension energy and dissipated energy)",
+      "material_family": "poly(n-hexyl methacrylate) network cross-linked by DFMA",
+      "scope_features": "without relaxation between cycles; fewer sacrificial bonds available in following cycles",
+      "evidence_refs": [
+        "EV-000088"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,992 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Chitosan methane sulfonic salt",
+      "material_type": "natural",
+      "description": "A medium molecular weight of acid-soluble chitosan (88% degree of deacetylation) converted to its methane sulfonic acid salt; chitosan is a linear polysaccharide composed of randomly distributed β-(1–4)-linked d-glucosamine and N-acetyl-d-glucosamine.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Glycidyl methacrylate",
+      "material_type": "monomer",
+      "description": "Functionalizing monomer bearing an epoxy ring and methacrylate group; reacted with chitosan hydroxyl groups.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Ethylene dimethacrylate",
+      "material_type": "crosslinker",
+      "description": "Dimethacrylate crosslinker used in the monolithic polymer network.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Chitosan-functionalized glycidyl methacrylate monomer (Ch-MS-GMA)",
+      "material_type": "monomer",
+      "description": "Chitosan methane sulfonic salt functionalized with glycidyl methacrylate at a 1:6 mole ratio; the GMA is attached to the OH group at position 6 on the pyranose ring.",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "base_polymer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "functional_monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Chitosan-functionalized methacrylate monolith (Ch-GMA-co-EDMA)",
+      "material_type": "crosslinked",
+      "description": "Porous monolithic stationary phase prepared by one-pot free radical copolymerization of Ch-MS-GMA monomer and EDMA crosslinker in DMSO/1,4-butanediol binary porogen; composition varied across runs A–O.",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Unfunctionalized GMA-co-EDMA monolith",
+      "material_type": "crosslinked",
+      "description": "Control monolithic polymer prepared from GMA and EDMA without chitosan functionalization, used for comparison in ATR-FTIR and thermal analysis.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Fused silica capillary surface vinylization with γ-MAPs",
+      "material": "MC_001",
+      "stage": "processing",
+      "operations": [
+        "Activation with 0.5 M NaOH for 30 min",
+        "Rinse with water, then 0.5 M HCl for 30 min",
+        "Wash with ethanol/water (50/50 v/v, pH 5, acetic acid)",
+        "Surface modification with 20% (w/w) γ-MAPs in ethanol (95%, pH 5) at 0.5 µL/min for 1 h",
+        "Seal ends and keep in water bath at 60°C for 12 h",
+        "Flush with acetone, purge with nitrogen for 10 min, leave at room temperature for 24 h"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "One-pot synthesis of Ch-GMA-co-EDMA monolithic capillary column",
+      "material": "MC_005",
+      "stage": "synthesis",
+      "operations": [
+        "Dissolve chitosan methane sulfonic salt (Ch-MS) in DMSO",
+        "Add GMA (1:6 mole ratio chitosan:GMA)",
+        "Sonicate and degas with nitrogen flow for 5 min",
+        "Add 0.01 mg DMAP (epoxy ring-opening catalyst)",
+        "Microwave irradiation at 300 W and 100°C for 5 min in DMSO bath to induce epoxy ring-opening with chitosan hydroxyl group",
+        "Cool to room temperature; add 1,4-BOH and EDMA; stir vigorously for 30 min",
+        "Add AIBN (1% w/w concerning monomers); degas by sonication and nitrogen flow for 10 min",
+        "Fill pre-treated capillary; seal both ends",
+        "Polymerization in circulated-water bath at 60°C for 12 h",
+        "Rinse column at 40°C with methanol/water (50/50%) at 2 µL/min for 3 h to remove porogen and unreacted monomer"
+      ],
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Bulk monolith preparation for characterization",
+      "material": "MC_005",
+      "stage": "synthesis",
+      "operations": [
+        "Transfer remaining polymerization mixture to 2 mL tight screw-top glass vials, seal lids",
+        "Immerse vials in water bath at 60°C for 12 h under same polymerization conditions",
+        "Remove bulk monolith from vial; extract residual reactant with methanol for 12 h",
+        "Dry in oven at 30°C for 3 days"
+      ],
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "ATR-FTIR spectroscopy",
+      "instrument": "Spectrum 400 FT-IR/FTF-IR, PerkinElmer, Inc.",
+      "sample": "Bulk monolithic polymer (GMA-co-EDMA and Ch-GMA-co-EDMA)",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thermogravimetric analysis (TGA/DTG/DTA)",
+      "instrument": "Shimadzu DTG-60H thermal analyzer",
+      "sample": "Bulk monolithic polymer (GMA-co-EDMA and Ch-GMA-co-EDMA)",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Scanning electron microscopy (SEM)",
+      "instrument": "SU4500, Hitachi Ltd.",
+      "sample": "Fractured 2-mm monolithic column segments mounted on aluminum stub with carbon tape",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Permeability measurement by Darcy's equation",
+      "instrument": "FLOM Intelligent Micro-Pump with vacuum degasser; capillary column 150 mm x 320 µm ID",
+      "conditions": {
+        "mobile_phase": "methanol",
+        "temperature": "25°C",
+        "dynamic_viscosity": "0.54 x 10-3 Pa·s"
+      },
+      "sample": "Ch-GMA-co-EDMA monolithic capillary columns (runs A–O)",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Total porosity measurement by capillary LC flow method",
+      "instrument": "Capillary LC system with UV-4570 detector; toluene as unretained marker; 100% ACN mobile phase at 3 µL/min",
+      "sample": "Ch-GMA-co-EDMA monolithic capillary columns (runs A–O)",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Capillary liquid chromatography separation of phenols",
+      "instrument": "Capillary LC system with UV-4570 detector; MP-22-110S micro-pump; 0.2 µL injection",
+      "conditions": {
+        "column": "Column L, 150 mm x 320 µm ID",
+        "mobile_phase": "ACN 90% isocratic",
+        "flow_rate": "3 µL/min",
+        "detection": "UV at 254 nm"
+      },
+      "sample": "Ch-GMA-co-EDMA monolithic column L",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Capillary LC separation of nucleic bases and nucleosides",
+      "instrument": "Capillary LC system with UV-4570 detector",
+      "conditions": {
+        "column": "Column J, 150 mm x 320 µm ID",
+        "mobile_phase": "ACN/20 mM phosphate buffer (90:10, v/v) pH 3.8 isocratic",
+        "flow_rate": "3 µL/min",
+        "detection": "UV at 254 nm"
+      },
+      "sample": "Ch-GMA-co-EDMA monolithic column J",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Capillary LC separation of anionic polar pesticides",
+      "instrument": "Capillary LC system with UV-4570 detector",
+      "conditions": {
+        "column": "Column J, 150 mm x 320 µm ID",
+        "mobile_phase": "water 0.01% formic acid / ACN (85:15, v/v)",
+        "flow_rate": "3 µL/min",
+        "detection": "UV at 200 nm"
+      },
+      "sample": "Ch-GMA-co-EDMA monolithic column J",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Capillary LC separation of inorganic anions and seawater analysis",
+      "instrument": "Capillary LC system with UV-4570 detector",
+      "conditions": {
+        "column": "Column G, 150 mm x 320 µm ID",
+        "mobile_phase": "100 mM ammonium chloride in water isocratic",
+        "flow_rate": "4 µL/min",
+        "detection": "UV at 210 nm",
+        "sample_preparation": "Seawater filtered through 0.45 μm nitrocellulose membrane filters (Millipore); obtained from Pacific Ocean, Shinmaiko city, Aichi prefecture, Japan"
+      },
+      "sample": "Ch-GMA-co-EDMA monolithic column G",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.93,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 62.72,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.15,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 64.18,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.63,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 54.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.86,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 59.96,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.29,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 69.69,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.03,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 65.82,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.33,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 69.87,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 3.1,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 75.12,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.39,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 70.75,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.27,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 70.2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.99,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 61.35,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.69,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 60.02,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 2.16,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 64.89,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.69,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 61.28,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "permeability",
+      "value": 1.78,
+      "unit": "× 10^-14 m^2",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "total_porosity",
+      "value": 60.25,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "weight_loss_stage_1",
+      "value": 3.4,
+      "unit": "%",
+      "temperature_range": "30–170°C",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "weight_loss_stage_2",
+      "value": 14.4,
+      "unit": "%",
+      "temperature_range": "190°C to 290°C",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "weight_loss_stage_3",
+      "value": 76.4,
+      "unit": "%",
+      "temperature_range": "300–420°C",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "thermal_decomposition_temperature",
+      "value": 328,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "thermal_decomposition_temperature",
+      "value": 317,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "dta_peak_temperature_chitosan_degradation",
+      "value": 249,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "dta_peak_temperature_polymer_degradation",
+      "value": 317,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "dta_peak_temperature",
+      "value": 328,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "alkaloid_peak_asymmetry_factor_caffeine",
+      "value": 1.1,
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "alkaloid_peak_asymmetry_factor_theobromine",
+      "value": 1.06,
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "alkaloid_peak_asymmetry_factor_theophylline",
+      "value": 1.17,
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "seawater_bromate_concentration",
+      "value": 23.8,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "seawater_nitrite_or_nitrate_concentration",
+      "value": 15.64,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "seawater_iodide_concentration",
+      "value": 102.44,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "seawater_thiocyanate_observation",
+      "value": "ND",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "bromate_repeatability_rsd",
+      "value": 2.76,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "nitrite_or_nitrate_repeatability_rsd",
+      "value": 2.43,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "iodide_repeatability_rsd",
+      "value": 2.83,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "thiocyanate_repeatability_rsd",
+      "value": 1.65,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "bromate_limit_of_detection",
+      "value": 9.83,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "nitrite_or_nitrate_limit_of_detection",
+      "value": 4.01,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "iodide_limit_of_detection",
+      "value": 7.52,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "thiocyanate_limit_of_detection",
+      "value": 3.89,
+      "unit": "mg/L",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "hydroxyl/amine (-OH and -NH2) moieties of chitosan and hydrophilic/electrostatic interactions, including hydrogen bonding",
+      "response_property": "retention of polar, neutral, and charged analytes in hydrophilic/electrostatic mixed-mode chromatography",
+      "direction": "↑",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "HILIC mode; polar compounds including nucleosides, aromatic acids, pesticides, and inorganic anions",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increasing organic solvent content of the mobile phase promotes partitioning of polar analytes into the water-rich layer associated with the polar stationary phase",
+      "response_property": "retention in hydrophilic interaction liquid chromatography (HILIC) mode",
+      "direction": "↑",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "HILIC retention mechanism; polar compounds separated on polar stationary phase",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "protonated amine groups of chitosan at acidic pH consolidate electrostatic interaction and hydrophilic interaction",
+      "response_property": "retention and separation efficiency of ionizable analytes",
+      "direction": "↑",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "acidic mobile-phase pH; ionizable analytes with lower pKa; analytes with high pKa unaffected",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "electrostatic interaction between negatively charged phosphonate group of anionic pesticides and positively charged stationary phase, supported by hydrophilic interactions",
+      "response_property": "retention and separation of anionic polar pesticides",
+      "direction": "↑",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "weakly acidic aqueous formic acid/ACN mobile phase; anionic polar pesticides",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "increasing ammonium chloride concentration in the eluent reduces anion retention through ion-exchange/electrostatic weakening",
+      "response_property": "retention of inorganic anions",
+      "direction": "↓",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "ammonium chloride eluent; inorganic anions BrO3-, NO3-, I-, SCN-",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "increasing NaCl concentration increases solvated cosmotropic ions in the adsorbed water layer, causing dehydration and weakening electrostatic interaction with eluted anions",
+      "response_property": "retention of inorganic anions",
+      "direction": "↑",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "NaCl eluent; increases anion retention time, indicating partitioning mechanism dominant",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "hydrophilic interaction rather than electrostatic interaction on the chitosan-functionalized monolithic column",
+      "response_property": "retention mechanism of inorganic anions",
+      "direction": "非单调",
+      "material_family": "chitosan-functionalized methacrylate monoliths",
+      "scope_features": "slopes of log k vs log[eluent] far from -1 indicate hydrophilic interaction dominates over weak electrostatic interaction",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    }
+  ]
+}

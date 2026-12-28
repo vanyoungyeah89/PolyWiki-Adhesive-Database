@@ -1,0 +1,666 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PAPN hydrogel",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_005",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_006",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_007",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_008",
+          "role": "initiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "PAP hydrogel",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_005",
+          "role": "monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PA hydrogel",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "ATAC",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PEA",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "NIPAAm",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "BIS",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "alpha-ketoglutaric acid",
+      "material_type": "initiator",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "PAPN UV copolymerization and solvent exchange",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_004",
+        "MC_005",
+        "MC_006",
+        "MC_007",
+        "MC_008"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        "Prepare reaction solution with PEA, ATAC, NIPAAm, BIS, and alpha-ketoglutaric acid",
+        "Pour into mold and inject argon for 3 min",
+        "UV photo-induced crosslinking polymerization at 365 nm, 280 W, 10 min",
+        "Immerse in deionized water for 3 days, changing water every 12 h"
+      ],
+      "solvent": "DMSO",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PAP UV copolymerization and solvent exchange",
+      "stage": "synthesis",
+      "material": "MC_002",
+      "inputs": [
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "operations": [
+        "Prepare reaction solution with ATAC, PEA, BIS, and alpha-ketoglutaric acid",
+        "Inject argon for 3 min",
+        "UV photo-induced crosslinking polymerization at 365 nm, 280 W, 10 min",
+        "Immerse in deionized water for 3 days, changing water every 12 h"
+      ],
+      "solvent": "DMSO",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PA UV polymerization and solvent exchange",
+      "stage": "synthesis",
+      "material": "MC_003",
+      "inputs": [
+        "MC_004"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "Prepare reaction solution with ATAC, BIS, and alpha-ketoglutaric acid",
+        "Inject argon for 3 min",
+        "UV photo-induced crosslinking polymerization at 365 nm, 280 W, 10 min",
+        "Immerse in deionized water for 3 days, changing water every 12 h"
+      ],
+      "solvent": "DMSO",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Adhesion test to glass substrate in water",
+      "technique": "adhesion strength and adhesion energy measurement",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "temperature": "25 °C",
+        "medium": "water",
+        "substrate": "glass",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Repeated adhesion-debonding cycles",
+      "technique": "repeated adhesion test",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "temperature": "25 °C",
+        "medium": "water",
+        "substrate": "glass",
+        "cycles": 60,
+        "interval": "one-minute interval between consecutive tests to restore the gel"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Adhesion tests to multiple substrates in water and NaCl solution",
+      "technique": "adhesion strength measurement",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "substrates": "stainless steel, polypropylene, silica",
+        "media": "water and 0.7 mol L-1 NaCl solution",
+        "temperatures": "25 °C and 45 °C"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Adhesion to porcine oral mucosa in artificial saliva",
+      "technique": "adhesion strength measurement",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "substrates": "porcine skin and porcine oral mucosa",
+        "medium": "artificial saliva",
+        "temperatures": "25 °C, 37 °C, and 40 °C",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "LCST determination by DSC",
+      "technique": "differential scanning calorimetry (DSC)",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "media": "water and 0.7 mol L-1 NaCl solution"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Water contact angle measurement",
+      "technique": "contact angle measurement",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "media": "water and 0.7 mol L-1 NaCl solution",
+        "temperature_range": "25 to 45 °C",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "FTIR and generalized 2D correlation spectroscopy",
+      "technique": "FTIR spectroscopy combined with generalized 2D correlation spectroscopy (2DCS)",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "temperature_range": "25–45 °C",
+        "spectral_regions": "3000–2830 cm-1 and 1700–1551 cm-1"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Swelling ratio measurement in artificial saliva",
+      "technique": "swelling ratio measurement",
+      "sample": "PA, PAP, PAPN hydrogels",
+      "conditions": {
+        "medium": "artificial saliva",
+        "duration": "120 h",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Tensile stress-strain test",
+      "technique": "tensile stress-strain test",
+      "sample": "PA, PAP, PAPN hydrogels",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Cyclic tensile loading-unloading test",
+      "technique": "cyclic tensile loading-unloading test",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "strain": "gradual strain increase",
+        "recovery_time": "30 s",
+        "protocol": "continuous loading-unloading"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Antibacterial coculture assay",
+      "technique": "bacterial survival ratio by coculture and agar plate counting; SEM morphology; OD600 measurement",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "bacteria": "Staphylococcus aureus, Escherichia coli, Streptococcus mutans",
+        "coculture_duration": "6 h",
+        "od600_duration": "12 h"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Cytocompatibility assay with RGF and BMSC",
+      "technique": "LIVE/DEAD staining and CCK-8 assay",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "cells": "rat gingival fibroblasts (RGF) and rat bone marrow stem cells (BMSC)",
+        "time_points": "first, third, and fifth day",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "Rat maxillary tooth extraction wound healing model",
+      "technique": "in vivo tooth extraction socket model, H&E staining, Masson staining, immunohistochemistry, micro-CT",
+      "sample": "PAPN hydrogel",
+      "conditions": {
+        "model": "maxillary first molar (M1) extraction in male SD rats",
+        "groups": "PAPN, control (cotton), commercial SMP hydrogel",
+        "time_points": "1, 3, 7, 14, and 21 days after tooth extraction"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "adhesion_strength",
+      "value": "18.67",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "wound_sealing_time",
+      "value": "10",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "lower_critical_solution_temperature",
+      "value": "40.3",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "lower_critical_solution_temperature",
+      "value": "29.6",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "swelling_ratio",
+      "value": "80",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "swelling_ratio",
+      "value": "611",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "swelling_ratio",
+      "value": "nearly one-eighth of that of PA hydrogel",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "contact_angle_change",
+      "value": "more than 10",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_009",
+      "property": "tensile_strength",
+      "value": "126",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_009",
+      "property": "elongation_at_break",
+      "value": "400",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "tensile_strength",
+      "value": "11",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "elongation_at_break",
+      "value": "138",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_010",
+      "property": "strain_recovery_ratio",
+      "value": "almost 100",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_011",
+      "property": "antibacterial_efficiency",
+      "value": "more than 90",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_012",
+      "property": "cell_survival_ratio",
+      "value": "over 85",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_013",
+      "property": "bone_volume_fraction_BV_TV",
+      "value": "higher than control",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_013",
+      "property": "trabecular_separation_Tb_Sp",
+      "value": "lower than control",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "underwater_adhesion_retention",
+      "value": "original strong underwater adhesion maintained after 60 cycles",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Hydrophobic interaction between PEA and substrate",
+      "response_property": "adhesion strength",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "underwet conditions; attributed alongside electrostatic and hydrogen-bonding interactions",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Electrostatic interaction between quaternary ammonium salt and substrate surface",
+      "response_property": "adhesion strength",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "underwet conditions; attributed alongside hydrophobic and hydrogen-bonding interactions",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Hydrogen bonding between PNIPAAm and substrate",
+      "response_property": "adhesion strength",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "underwet conditions; attributed alongside hydrophobic and electrostatic interactions",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Temperature above LCST causing transition from stretched hydrophilic state to collapsed hydrophobic state and water release from the hydrogel",
+      "response_property": "adhesion strength",
+      "direction": "decrease",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "temperature above the LCST; reversible on cooling below the LCST",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Temperature below LCST allowing hydrogen-bond regeneration",
+      "response_property": "adhesion strength",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "temperature below the LCST; reversible thermal control",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Cationic quaternary ammonium salt electrostatic interaction with negatively charged bacterial cell membrane",
+      "response_property": "antibacterial efficacy",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "against representative oral pathogens",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Hydrophobic groups (PEA) limiting swelling of the hydrogel",
+      "response_property": "anti-swelling ratio",
+      "direction": "decrease",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "in physiological/oral environment",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Solvent exchange from good solvent (DMSO) to poor solvent (water) promoting chain aggregation and increasing network density",
+      "response_property": "anti-swelling and mechanical properties",
+      "direction": "increase",
+      "material_family": "PAPN hydrogel",
+      "scope_features": "after solvent exchange with water",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,645 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PCL",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "TAzo-3",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "20 wt% TAzo-3@P",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix",
+          "amount": 80,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "dopant",
+          "amount": 20,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Azo@P",
+      "material_type": "blend",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "TAzo-1",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "TAzo-2",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "TAzo-3@P",
+      "material_type": "blend",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "TAzo-2@P",
+      "material_type": "blend",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "TAzo-1@P",
+      "material_type": "blend",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "TAzo-3cis@P",
+      "material_type": "blend",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PMMA",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "TPB core",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "MC_013",
+      "name": "Phenol",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "MC_014",
+      "name": "1-chlorohexane",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of TAzo-1 via diazotization coupling",
+      "stage": "synthesis",
+      "operations": [
+        "diazotization coupling reaction of 1,3,5-tris(4-aminophenyl)benzene and phenol",
+        "produce TAzo-1"
+      ],
+      "inputs": [
+        "MC_012",
+        "MC_013"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Synthesis of TAzo-3 via hydroxyalkylation with 1-chlorohexane",
+      "stage": "synthesis",
+      "operations": [
+        "hydroxyalkylation reaction between TAzo-1 and 1-chlorohexane",
+        "produce TAzo-3"
+      ],
+      "inputs": [
+        "MC_005",
+        "MC_014"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of 20 wt% TAzo-3@P precursor solution",
+      "stage": "processing",
+      "operations": [
+        "incorporation of a given amount of TAzo-3 into commercial hydroxyl-terminated PCL by straightforward blending in desirable solvents",
+        "generate TAzo-3@P precursor solution ready for adhesive uses"
+      ],
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Fabrication of TAzo-3@P adhesive interlayer",
+      "stage": "processing",
+      "operations": [
+        "cast precursor solution onto one substrate",
+        "heat-treatment at 70 °C to form homogeneous films",
+        "hot-pressing with another substrate",
+        "cooling to RT to form an adhesive interlayer with a thickness of ≈40 µm"
+      ],
+      "source_process_ref": "PC_003",
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "UV-triggered detachment of TAzo-3@P adhesive",
+      "stage": "post-treatment",
+      "operations": [
+        "UV exposure (365 nm, 300 mW cm−2) for 30 s"
+      ],
+      "source_process_ref": "PC_004",
+      "products": [
+        "MC_010"
+      ],
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "RT lap shear test on PMMA",
+      "instrument": "Lap shear test",
+      "sample_preparation": "adhesive interlayer of ≈40 µm thickness formed by cast film, heat-treatment at 70 °C, hot-pressing with another substrate, and cooling to RT",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "UV-triggered lap shear detachment test",
+      "instrument": "Lap shear test after UV irradiation",
+      "environment": "UV light exposure 365 nm, 300 mW cm−2, 30 s",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "room-temperature lap shear adhesion strength on PMMA",
+      "value": 6.7,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "minimum switch-OFF lap shear adhesion strength after UV irradiation",
+      "value": 4.4e-05,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "photo-triggered adhesion switching ratio",
+      "value": 209000.0,
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "room-temperature lap shear adhesion strength on PMMA",
+      "value": 2.3,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "room-temperature lap shear adhesion strength on PMMA",
+      "value": 2.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength after 12 bonding-separation cycles on PMMA",
+      "value": 5.1,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_003",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength after 10 cycles of photo-switchable recycling on PMMA",
+      "value": 5.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength on PMMA at −196 °C",
+      "value": 6.2,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength on PMMA after soaking in deionized water for 7 days at RT",
+      "value": 5.9,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength on PMMA after immersion in seawater for 7 days",
+      "value": 5.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength on PMMA after immersion in 1 m NaCl aqueous solution for 7 days",
+      "value": 5.2,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "lap shear adhesion strength on PMMA after immersion in 1 m HCl aqueous solution for 7 days",
+      "value": 4.4,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "lap shear bonding strength after trans-to-cis isomerization on PMMA",
+      "value": 2.3,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "glass transition temperature (Tg)",
+      "value": -53.1,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "crystallinity",
+      "value": 60.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "crystallinity",
+      "value": 52.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "temperature after 30 s UV exposure",
+      "value": 55.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "temperature after 30 s UV exposure",
+      "value": 37.3,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "temperature after 30 s UV exposure",
+      "value": 43.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "total load supported by 20 × 25 mm glued PMMA sheets",
+      "value": 55,
+      "unit": "kg",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "total load supported underwater by 10 × 5 mm lap shear or 10 × 10 mm stretch glued PMMA sheets",
+      "value": 10,
+      "unit": "kg",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_003",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "solution storage time for repaired bottle",
+      "value": 6,
+      "unit": "months",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "TAzo-3 doping introduces abundant hydroxyl sites that afford dense hydrogen-bonding interaction with the PCL chain",
+      "response_property": "cohesive energy density (CED) of the adhesive",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL supramolecular adhesives",
+      "scope_features": "applicable to TAzo-3@P adhesive phase; weakens upon trans-to-cis isomerization",
+      "support_list": [
+        "PR_014",
+        "PR_015"
+      ],
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "TAzo-3 doping promotes formation of interfacial hydrogen bonding with polar groups of the substrate",
+      "response_property": "interfacial adhesion energy (IAE) and adhesive strength on PMMA",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL supramolecular adhesives on PMMA",
+      "scope_features": "requires hydroxy-terminated alkyl chains on the trident dopant; trans-cis isomerization weakens external interaction",
+      "support_list": [
+        "PR_001"
+      ],
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "trident azobenzene structure with higher chromophore density and larger molar absorptivity",
+      "response_property": "photothermal effect and rapid adhesive melting",
+      "direction": "↑",
+      "material_family": "trident azobenzene-doped polymer adhesives",
+      "scope_features": "requires rigid-soft coupled tri-branch structure with soft alkyl chains; absent in rigid TAzo-1",
+      "support_list": [
+        "PR_017",
+        "PR_018"
+      ],
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "trans-to-cis photoisomerization of trident azo moieties weakens internal and external hydrogen-bonding interactions",
+      "response_property": "adhesion strength",
+      "direction": "↓",
+      "material_family": "TAzo-3-doped PCL supramolecular adhesives",
+      "scope_features": "observed for cis-isomerized TAzo-3@P; contributes to reduced bonding compared with trans state",
+      "support_list": [
+        "PR_013"
+      ],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "photothermal heating causes rapid melting of the adhesive upon UV irradiation",
+      "response_property": "photo-switchable detachment and adhesion switching ratio",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL photo-switchable adhesives",
+      "scope_features": "main role in switch-OFF detachment; requires temperature rise approaching PCL melting point",
+      "support_list": [
+        "PR_002",
+        "PR_003",
+        "PR_017"
+      ],
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "rigid-soft coupled trident structure and hydroxy-terminated alkyl chains balance bulk cohesion and interface adhesion",
+      "response_property": "bonding strength on PMMA",
+      "direction": "↑",
+      "material_family": "trident photoswitch-molecule-doped PCL adhesives",
+      "scope_features": "requires simultaneous presence of soft alkyl chains and terminal ─OH groups in the trident structure",
+      "support_list": [
+        "PR_001",
+        "PR_004",
+        "PR_005"
+      ],
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "strong hydrogen-bonding interaction between TAzo-3 and PCL enhances cross-linking between polymer chains",
+      "response_property": "crystallinity of the adhesive",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL adhesives",
+      "scope_features": "observed for TAzo-3@P compared with pure PCL",
+      "support_list": [
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "hydroxyl-rich TAzo-3 forms dense hydrogen-bonding network in the adhesive phase",
+      "response_property": "glass transition temperature (Tg) as an indicator of CED",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL adhesives",
+      "scope_features": "TAzo-3@P versus pure PCL and Azo@P; too high Tg may constrain chain flexibility and weaken interface adhesion",
+      "support_list": [
+        "PR_014"
+      ],
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "TAzo-3 doping improves interfacial compatibility between adhesive and PMMA substrate",
+      "response_property": "close contact for adhesion and bonding performance",
+      "direction": "↑",
+      "material_family": "TAzo-3-doped PCL adhesives on PMMA",
+      "scope_features": "TAzo-3 reduces Tg difference between PCL and PMMA and enables warpage-free films",
+      "support_list": [
+        "PR_001"
+      ],
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ]
+}

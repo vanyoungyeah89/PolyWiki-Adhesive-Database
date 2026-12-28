@@ -1,0 +1,352 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "pHEMA hydrogel",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 5,
+          "unit": "mL",
+          "basis": "recipe volume"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker",
+          "amount": 50,
+          "unit": "μL",
+          "basis": "recipe volume"
+        },
+        {
+          "ref": "MC_004",
+          "role": "initiator",
+          "amount": 250,
+          "unit": "μL",
+          "basis": "recipe volume"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "HEMA",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "ethylene glycol dimethacrylate",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "2-hydroxy-2-methylpropiophenone",
+      "material_type": "initiator",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "micropored pHEMA hydrogel",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "smooth pHEMA hydrogel",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "pHEMA film fabrication by soft lithography",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        {
+          "operation": "UV pre-crosslinking",
+          "conditions": "UV light intensity ~2000 mW/cm2 for 1 min"
+        },
+        {
+          "operation": "mixing with additional initiator and crosslinker",
+          "conditions": "100 μL initiator and 50 μL crosslinker added"
+        },
+        {
+          "operation": "degassing",
+          "conditions": "vacuum less than 100 Torr at room temperature (~25 °C) for ~30 min"
+        },
+        {
+          "operation": "pouring into PDMS-walled reservoir on glass slide"
+        },
+        {
+          "operation": "placing micropillared PDMS stamp and degassing",
+          "conditions": "vacuum less than 100 Torr at room temperature for ~10 min"
+        },
+        {
+          "operation": "UV polymerization",
+          "conditions": "UV light intensity ~2000 mW/cm2 for 45 min"
+        },
+        {
+          "operation": "removing PDMS walls and stamp"
+        },
+        {
+          "operation": "rinsing",
+          "conditions": "70% ethanol followed by PBS (pH 7.4)"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "pHEMA swelling in PBS",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        {
+          "operation": "immersion in PBS",
+          "conditions": "4 °C for at least 24 h"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "micropored pHEMA film fabrication",
+      "stage": "synthesis",
+      "material": "MC_005",
+      "products": [
+        "MC_005"
+      ],
+      "source_process_ref": "PC_001",
+      "operations": [
+        {
+          "operation": "imprinting with micropillared PDMS stamp during UV polymerization"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "smooth pHEMA film fabrication",
+      "stage": "synthesis",
+      "material": "MC_006",
+      "products": [
+        "MC_006"
+      ],
+      "source_process_ref": "PC_001",
+      "operations": [
+        {
+          "operation": "imprinting with smooth PDMS stamp during UV polymerization"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "reciprocating sliding tribology test",
+      "material": "MC_005",
+      "instrument": "UMT-3 universal microtribometer",
+      "specimen": "pHEMA film of 1 mm thickness on functionalized glass substrate",
+      "counterface": "smooth glass curve (radius 30 mm)",
+      "environment": "PBS (pH 7.4) at 33 °C",
+      "parameters": {
+        "load": "6 and 60 mN",
+        "sliding_speed": "1 and 10 mm/s",
+        "sliding_distance": "10 mm per cycle",
+        "cycles": "10 cycles",
+        "total_distance": "200 mm",
+        "measurement_frequency": "1000 Hz"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "compression test for Young's modulus",
+      "material": "MC_006",
+      "instrument": "UMT-3 universal microtribometer",
+      "specimen": "smooth pHEMA film ~1 mm thickness",
+      "parameters": {
+        "contact_pressure_range": "9 to 177 kPa"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "Young's modulus",
+      "value": 1.2,
+      "unit": "MPa",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_005",
+      "protocol": "TP_001",
+      "property": "coefficient_of_friction",
+      "value_range": "0.1-1",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "protocol": "TP_001",
+      "property": "frictional_energy_reduction",
+      "value": 68,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_005",
+      "protocol": "TP_001",
+      "property": "interfacial_contact_area",
+      "value": "∼π × (439 ± 12 μm)2",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_005",
+      "protocol": "TP_001",
+      "property": "interfacial_contact_area",
+      "value": "∼π × (946 ± 26 μm)2",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "free water squeezed out of the micropores into the sliding interface under higher load and sliding speed",
+      "response_property": "dissipated frictional energy",
+      "direction": "↓",
+      "material_family": "hydrophilic micropored poly(2-hydroxyethyl methacrylate) hydrogel",
+      "scope_features": "At a relatively high load and relatively fast sliding speed, micropored pHEMA yields significantly lower frictional energy than untextured pHEMA; the effect is more pronounced with smaller micropores. At relatively low load and sliding speed, micropore texturing does not significantly reduce dissipated frictional energy.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "higher load producing greater indentation depth and greater amount of free water released from micropores into the interfacial lubricating layer",
+      "response_property": "frictional energy",
+      "direction": "↓",
+      "material_family": "hydrophilic micropored pHEMA hydrogel",
+      "scope_features": "At higher load, the indentation depth exceeds the micropore depth so that the micropored surface is nearly flattened and most free water inside the micropores becomes entrained at the interface, enhancing continuity of the interfacial aqueous film and shifting lubrication closer toward hydrodynamic lubrication.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "smaller pore dimension and higher pore number density retaining lubricant more robustly against external forces",
+      "response_property": "frictional energy",
+      "direction": "↓",
+      "material_family": "hydrophilic micropored pHEMA hydrogel",
+      "scope_features": "At a given solid area fraction, pored surfaces with smaller pore dimensions show a more significant reduction in frictional energy at a sliding speed of 1 mm/s; this effect decreases as pore dimensions increase.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "hydrophilicity of pHEMA enabling complete wetting and water retention in micropores, compared with air-trapping in hydrophobic PDMS micropores",
+      "response_property": "friction",
+      "direction": "↓",
+      "material_family": "hydrophilic hydrogel (pHEMA) versus hydrophobic polymer (PDMS)",
+      "scope_features": "In an aqueous environment under boundary and mixed lubrication regimes, hydrophilic micropored pHEMA reduces friction, whereas hydrophobic micropored PDMS can increase friction because air-trapping prevents water from entering the pores and creates an unstable, discontinuous liquid film.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "water availability and entrainment from bulk hydrogel and micropores to the contact interface",
+      "response_property": "tribological lubrication/friction",
+      "direction": "↓",
+      "material_family": "pHEMA hydrogel",
+      "scope_features": "pHEMA is a hydrogel with an available path for free water from the hydrogel material or surrounding aqueous area to the contact interface; this is distinct from non-hydrogel hydrophobic polymers such as PDMS.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "limited free water available from bulk pHEMA within the short interfacial residence time at the tested sliding speeds",
+      "response_property": "interfacial lubrication by free water",
+      "direction": "limited contribution",
+      "material_family": "pHEMA hydrogel with ~40% water content",
+      "scope_features": "At the tested sliding speeds, the maximum resident time of the glass curve on the pHEMA surface is less than the relaxation time of bulk pHEMA, so free water absorbed in bulk pHEMA does not have enough time to become available at the interface; interfacial lubrication by free water is mainly effective for micropored surfaces rather than smooth surfaces.",
+      "mechanism_category": "author interpretation / empirical mechanism",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ]
+}

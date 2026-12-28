@@ -1,0 +1,741 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PEA-TAcγCD(x)/BCSD",
+      "material_type": "crosslinked",
+      "description": "Movable cross-linked poly(ethyl acrylate) elastomer with polymerizable γ-cyclodextrin cross-links (TAcγCDAAmMe) and photoacid generator BCSD; x is mol % of TAcγCDAAmMe and BCSD is 1 mol % relative to total monomers.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymerizable movable cross-linker",
+          "amount": "x",
+          "unit": "mol%",
+          "basis": "monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "photoacid_generator",
+          "amount": "1",
+          "unit": "mol%",
+          "basis": "total monomer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_005",
+          "role": "photoinitiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "TAcγCDAAmMe",
+      "material_type": "small_molecule",
+      "description": "Mono-6-O-acrylamidomethyl triacetyl-γ-cyclodextrin; polymerizable cyclodextrin monomer containing an acid-degradable O-amidomethyl bond.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "BCSD",
+      "material_type": "small_molecule",
+      "description": "Bis(cyclohexyl sulfonyl) diazomethane; photoacid generator.",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Ethyl acrylate",
+      "material_type": "small_molecule",
+      "description": "EA monomer used in bulk photopolymerization.",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "HCPK",
+      "material_type": "small_molecule",
+      "description": "1-hydroxy-cyclohexyl-phenyl-ketone; photoinitiator.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PEA",
+      "material_type": "homopolymer",
+      "description": "Linear poly(ethyl acrylate) control.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "TAcγCD",
+      "material_type": "small_molecule",
+      "description": "Triacetyl-γ-cyclodextrin control component.",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PEA/TAcγCD/BCSD",
+      "material_type": "blend",
+      "description": "Control compound of linear PEA, TAcγCD and BCSD.",
+      "components": [
+        {
+          "ref": "MC_006"
+        },
+        {
+          "ref": "MC_007"
+        },
+        {
+          "ref": "MC_003"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PEA/BCSD",
+      "material_type": "blend",
+      "description": "Control compound of linear PEA and BCSD.",
+      "components": [
+        {
+          "ref": "MC_006"
+        },
+        {
+          "ref": "MC_003"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Light stimulus-degradable adhesive layer",
+      "material_type": "crosslinked",
+      "description": "PEA chains partially fixed to substrates through silane coupling agent and penetrating TAcγCD cavities to form movable cross-links; contains TAcγCDAAmMe, BCSD, HCPK and EA.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_003",
+          "role": "photoacid_generator"
+        },
+        {
+          "ref": "MC_005",
+          "role": "photoinitiator"
+        },
+        {
+          "ref": "MC_004",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_011",
+          "role": "silane coupling agent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "3-(trimethoxysilyl) propyl acrylate",
+      "material_type": "small_molecule",
+      "description": "Silane coupling agent used for substrate surface modification.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Bulk photopolymerization of PEA-TAcγCD(x)/BCSD",
+      "stage": "synthesis",
+      "description": "UV LED irradiation (365 nm, 2.6 W/cm2) for 120 min of EA solution containing TAcγCDAAmMe, BCSD and HCPK.",
+      "products": [
+        "MC_001"
+      ],
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "UV light-induced acid degradation of PEA-TAcγCD(1)/BCSD",
+      "stage": "post-treatment",
+      "description": "UV irradiation with high-pressure Hg lamp (254 and 365 nm, 8.0 W/cm2) to generate acid from BCSD and cleave O-amidomethyl bonds; 90 min irradiation used.",
+      "source_process_ref": "PC_001",
+      "material": "MC_001",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of light stimulus-degradable adhesive samples",
+      "stage": "synthesis",
+      "description": "Mixture of TAcγCDAAmMe, BCSD, HCPK and EA applied onto silane-modified substrates, photopolymerized with LED 365 nm 14.7 W/cm2 for 2 h, then vacuum dried 24 h.",
+      "products": [
+        "MC_010"
+      ],
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_011"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "UV irradiation of adhesive samples for dismantling",
+      "stage": "post-treatment",
+      "description": "UV irradiation with Hg lamp (254 and 365 nm, 4.2 W/cm2) for 90 min to generate acid and cleave movable cross-links.",
+      "source_process_ref": "PC_003",
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Tensile test",
+      "method": "Tensile test at deformation rate 1 mm/s on dumbbell-shaped samples (15 mm × 2 mm × 0.3 mm); toughness from stress–strain integral; Young's modulus from initial slope at 1–3% strain.",
+      "parameters": {
+        "deformation_rate": "1 mm/s",
+        "sample_dimensions": "15 mm × 2 mm × 0.3 mm",
+        "young_modulus_range": "1–3% strain"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Lap-shear adhesion test",
+      "method": "Lap-shear test at deformation rate 1 mm/min; adhesive area 3.0 × 10–4 m2 for Nylon-66/Nylon-66 and Nylon-66/SUS303 or 2.0 × 10–4 m2 for Nylon-66/Glass; adhesion strength defined as maximum load divided by shear area.",
+      "parameters": {
+        "deformation_rate": "1 mm/min",
+        "adhesive_area_nylon66": "3.0 × 10–4 m2",
+        "adhesive_area_nylon66_sus303": "3.0 × 10–4 m2",
+        "adhesive_area_nylon66_glass": "2.0 × 10–4 m2"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "GPC in THF",
+      "method": "GPC in THF at 40 °C with two columns (Tosoh TSK gel SuperHZM-N ×2), calibrated with polystyrene standards.",
+      "parameters": {
+        "solvent": "THF",
+        "temperature": "40 °C",
+        "columns": "Tosoh TSK gel SuperHZM-N ×2",
+        "calibration": "polystyrene standards"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "GPC in DMSO for degradation products",
+      "method": "GPC in DMSO (0.40 mL·min–1, 25 °C) using TOSOH HLC-8320GPC EcoSEC with TSK gel α-M column; PEG standard.",
+      "parameters": {
+        "solvent": "DMSO",
+        "flow_rate": "0.40 mL/min",
+        "temperature": "25 °C",
+        "instrument": "TOSOH HLC-8320GPC EcoSEC",
+        "column": "TOSOH TSK gel α-M",
+        "standard": "PEG"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "MALDI-TOF-MS",
+      "method": "Bruker Autoflex Speed mass spectrometer in reflector mode with trans-2-[3-(4-tert-butylphenyl)-2-methyl-2-propenylidene]malononitrile matrix.",
+      "parameters": {
+        "instrument": "Bruker Autoflex Speed",
+        "mode": "reflector",
+        "matrix": "trans-2-[3-(4-tert-butylphenyl)-2-methyl-2-propenylidene]malononitrile"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Dynamic mechanical analysis",
+      "method": "Storage and loss moduli measured with MCR 302e (Anton Paar) at 1% shear strain, 10 rad/s, 50–200 °C; circular samples 8 mm diameter.",
+      "parameters": {
+        "instrument": "MCR 302e (Anton Paar)",
+        "shear_strain": "1%",
+        "angular_frequency": "10 rad/s",
+        "temperature_range": "50 to 200 °C",
+        "sample_diameter": "8 mm"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "USAXS and SAXS",
+      "method": "USAXS at BL19B2 (18 keV, 41 m) and SAXS at BL40B2 (12 keV, 2 m) at SPring-8; q ranges 0.01–0.1 and 0.1–3 nm–1, respectively.",
+      "parameters": {
+        "beamlines": "BL19B2 and BL40B2, SPring-8",
+        "incident_energy_BL19B2": "18 keV",
+        "incident_energy_BL40B2": "12 keV",
+        "sample_to_detector_BL19B2": "41 m",
+        "sample_to_detector_BL40B2": "2 m",
+        "q_range_USAXS": "0.01–0.1 nm–1",
+        "q_range_SAXS": "0.1–3 nm–1"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 11.5,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(1)/BCSD, thickness 0.3 mm, before UV irradiation",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 5.4,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(1)/BCSD, thickness 0.3 mm, after UV irradiation",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "toughness",
+      "value": 7.0,
+      "unit": "MJ/m3",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(1)/BCSD, thickness 0.3 mm, before UV irradiation",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "toughness",
+      "value": 4.9,
+      "unit": "MJ/m3",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(1)/BCSD, thickness 0.3 mm, after UV irradiation",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus_decrease_ratio",
+      "value": 53,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(1)/BCSD after UV irradiation",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus_decrease_ratio",
+      "value": 34,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(2)/BCSD after UV irradiation",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus_decrease_ratio",
+      "value": 39,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "PEA-TAcγCD(3)/BCSD after UV irradiation",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 2.11,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Nylon 66 adhesion, before UV irradiation",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 4.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/SUS303 adhesion, before UV irradiation",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 2.76,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Glass adhesion, before UV irradiation",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 1.33,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Nylon 66 adhesion, after UV irradiation",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 3.07,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/SUS303 adhesion, after UV irradiation",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength",
+      "value": 1.29,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Glass adhesion, after UV irradiation",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength_decrease_ratio",
+      "value": 37,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Nylon 66 adhesion after UV irradiation",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength_decrease_ratio",
+      "value": 25,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/SUS303 adhesion after UV irradiation",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "adhesion_strength_decrease_ratio",
+      "value": 53,
+      "unit": "%",
+      "value_type": "numerical",
+      "specimen": "Nylon 66/Glass adhesion after UV irradiation",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "molecular_weight_Mn",
+      "value": 1.7,
+      "unit": "×10^3",
+      "value_type": "numerical",
+      "specimen": "First peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "molecular_weight_Mw",
+      "value": 2.1,
+      "unit": "×10^3",
+      "value_type": "numerical",
+      "specimen": "First peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "polydispersity_index",
+      "value": 1.2,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "specimen": "First peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "molecular_weight_Mn",
+      "value": 0.21,
+      "unit": "×10^3",
+      "value_type": "numerical",
+      "specimen": "Second peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "molecular_weight_Mw",
+      "value": 0.26,
+      "unit": "×10^3",
+      "value_type": "numerical",
+      "specimen": "Second peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "polydispersity_index",
+      "value": 1.2,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "specimen": "Second peak in after UV irradiation, DMSO GPC",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "UV-triggered acid generation from BCSD (photoacid generator) causing hydrolysis of the O-amidomethyl bond, which cleaves movable cross-links",
+      "response_property": "Young's modulus, toughness and polymer chain relaxation",
+      "direction": "decrease in Young's modulus and toughness; disappearance of storage modulus at high temperature",
+      "material_family": "Movable cross-linked poly(ethyl acrylate) elastomer containing photoacid generator and acid-degradable cyclodextrin cross-links",
+      "scope_features": "Irradiation with UV light (high-pressure Hg lamp, λ = 254 and 365 nm); acid degradation of the O-amidomethyl bond in TAcγCDAAmMe; requires BCSD and TAcγCDAAmMe.",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_003",
+        "PR_004",
+        "PR_005",
+        "PR_006",
+        "PR_007"
+      ],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Acid degradation of the O-amidomethyl bond in TAcγCDAAmMe by sulfonic acid generated from BCSD upon UV irradiation",
+      "response_property": "Decomposition of TAcγCDAAmMe and detachment of TAcγCD from the polymer backbone",
+      "direction": "cleavage of the O-amidomethyl bond",
+      "material_family": "TAcγCDAAmMe with BCSD photoacid generator",
+      "scope_features": "UV irradiation; generation of sulfonic acid; MALDI-TOF MS observation of degraded products.",
+      "support_list": [],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Cleavage of movable cross-links via light-induced acid degradation",
+      "response_property": "Storage modulus at high temperature and polymer chain relaxation",
+      "direction": "storage modulus maintained before UV; after UV, storage modulus diminishes at high temperature indicating polymer chain flow",
+      "material_family": "PEA-TAcγCD(1)/BCSD movable cross-linked elastomer",
+      "scope_features": "DMA measurement; before and after UV irradiation.",
+      "support_list": [],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Acid degradation of movable cross-links upon light stimulation causing detachment of TAcγCD from the polymer backbone",
+      "response_property": "GPC chromatogram and molecular weight distribution",
+      "direction": "appearance of a peak corresponding to TAcγCD",
+      "material_family": "PEA-TAcγCD(1)/BCSD movable cross-linked elastomer",
+      "scope_features": "DMSO GPC after UV irradiation; comparison with TAcγCD and BCSD references.",
+      "support_list": [],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Photopolymerization of monomer solution through substrates via light transmittance",
+      "response_property": "Adhesion of substrates",
+      "direction": "photopolymerization occurs even inside substrates, enabling adhesion",
+      "material_family": "Light stimulus-degradable adhesive system bonding Nylon 66, SUS303 and glass substrates",
+      "scope_features": "Light transmittance throughout all substrates except SUS303; silane-modified substrates.",
+      "support_list": [],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "UV light-induced acid generation cleaving O-amidomethyl bonds and breaking movable cross-links",
+      "response_property": "Adhesion strength",
+      "direction": "decrease in adhesion strength",
+      "material_family": "Light stimulus-responsive degradable adhesion samples",
+      "scope_features": "UV irradiation with Hg lamp; same or dissimilar substrates (Nylon 66/Nylon 66, Nylon 66/SUS303, Nylon 66/Glass).",
+      "support_list": [
+        "PR_008",
+        "PR_009",
+        "PR_010",
+        "PR_011",
+        "PR_012",
+        "PR_013",
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "contradict_list": [],
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    }
+  ]
+}

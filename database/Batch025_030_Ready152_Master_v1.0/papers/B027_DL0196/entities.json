@@ -1,0 +1,426 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PVA",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "TA",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "FeCl3",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "DMA",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "MEA",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "AIBN",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "P(DMA-co-MEA)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "monomer",
+          "amount": 0.425,
+          "unit": "g",
+          "basis": "synthesis_feed"
+        },
+        {
+          "ref": "MC_005",
+          "role": "monomer",
+          "amount": 1.25,
+          "unit": "g",
+          "basis": "synthesis_feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PVA-TA/Fe3+-P(DMA-co-MEA)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_002",
+          "role": "interface_layer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "coordinating_ion"
+        },
+        {
+          "ref": "MC_007",
+          "role": "adhesive_coating"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "PVA hydrogel preparation",
+      "material": "MC_001",
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "dissolution in deionized water at 100 °C",
+          "temperature": 100,
+          "temperature_unit": "°C"
+        },
+        {
+          "operation": "pour into molding"
+        },
+        {
+          "operation": "freezing",
+          "duration": 12,
+          "duration_unit": "h",
+          "temperature": -18,
+          "temperature_unit": "°C"
+        },
+        {
+          "operation": "room temperature standing",
+          "duration": 2,
+          "duration_unit": "h"
+        },
+        {
+          "operation": "freeze–thaw cycle repeated for 3 times"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PVA-TA modification",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "immersion of one side in TA solution",
+          "duration": 24,
+          "duration_unit": "h",
+          "concentration": 5,
+          "concentration_unit": "%"
+        },
+        {
+          "operation": "rinsing with deionized water"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PVA-TA/Fe3+ coordination",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "immersion in FeCl3 solution",
+          "duration": 24,
+          "duration_unit": "h",
+          "concentration": 0.01,
+          "concentration_unit": "mol L-1"
+        },
+        {
+          "operation": "immersion in deionized water to remove excess Fe3+",
+          "duration": 48,
+          "duration_unit": "h"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "P(DMA-co-MEA) synthesis",
+      "material": "MC_007",
+      "inputs": [
+        "MC_004",
+        "MC_005",
+        "MC_006"
+      ],
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "mixing DMA, MEA, AIBN and DMF"
+        },
+        {
+          "operation": "degassing and N2 protection"
+        },
+        {
+          "operation": "heating and stirring",
+          "temperature": 80,
+          "temperature_unit": "°C",
+          "duration": "overnight"
+        },
+        {
+          "operation": "precipitation with anhydrous ether and dissolution in ethyl acetate repeated 3 times"
+        },
+        {
+          "operation": "drying in vacuum desiccator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Adhesive coating application",
+      "material": "MC_008",
+      "source_process_ref": "PC_003",
+      "inputs": [
+        "MC_007"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "drying water from hydrogel surface"
+        },
+        {
+          "operation": "applying a layer of methylene chloride solution containing adhesive"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Adhesion force test",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Adhesion strength test",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "ATR-FTIR",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "1H NMR",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "XPS",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "SEM/FESEM",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Water retention test",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_007",
+      "property": "water_loss_rate",
+      "value": 70,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_loss_rate",
+      "value": 76,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_loss_rate",
+      "value": 99,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "water_loss_rate",
+      "value": 92,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "adhesive_coating_thickness",
+      "value_range": "<10",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_005",
+      "property": "repeated_adhesion_detachment_cycles",
+      "value": 15,
+      "unit": "cycles",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "TA–Fe3+ bridging anchors the P(DMA-co-MEA) adhesive coating to the PVA hydrogel surface",
+      "response_property": "adhesion durability in repeated attachment/detachment cycles",
+      "direction": "↑",
+      "material_family": "PVA hydrogel surface-anchored mussel-inspired adhesive coating",
+      "scope_features": "Requires Fe3+ bridging between TA/PVA and P(DMA-co-MEA); without Fe3+ the adhesive coating transfers to the probe and fails after one cycle",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Step-by-step surface modification closes surface pore structure and increases hydrophobicity",
+      "response_property": "water retention ability",
+      "direction": "↑",
+      "material_family": "surface-modified PVA hydrogels",
+      "scope_features": "Observed under warm conditions (50 °C, 9% humidity) for 24 h; attributed to hindering water permeation via surface densification and hydrophobicity",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Hydrophobic polymer surface layer blocks water evaporation at high temperature, whereas hydrophilic noncoated surface undergoes self-pumping wetting",
+      "response_property": "water loss behavior during drying at 50 °C",
+      "direction": "↓",
+      "material_family": "surface-modified PVA hydrogels",
+      "scope_features": "High-temperature drying condition (50 °C); applies to hydrophobic-polymer-coated PVA versus noncoated PVA",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Catechol-based polymer adhesive provides interfacial adhesion advantage",
+      "response_property": "adhesion force underwater",
+      "direction": "↑",
+      "material_family": "catechol-based polymer adhesive coating on PVA hydrogel",
+      "scope_features": "Underwater adhesion; attributed to good advantage of catechol-based polymer adhesive",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Fe3+ bridges TA and P(DMA-co-MEA) adhesive",
+      "response_property": "interfacial adhesion stability",
+      "direction": "↑",
+      "material_family": "PVA–TA/Fe3+–P(DMA-co-MEA) adhesive hydrogel",
+      "scope_features": "Fe3+ coordination with TA phenolic hydroxyls provides active sites for adhesive anchoring; TA alone insufficient due to weak hydrophobicity and hydration barrier",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    }
+  ]
+}

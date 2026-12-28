@@ -1,0 +1,547 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "RCPhC1",
+      "material_type": "natural",
+      "description": "Recombinant collagen polypeptide (RCPhC1), commercially available as Cellnest, designed from the protein sequence of human type I collagen alpha 1 chain from 716 to 779 (GenBank P02452); 571 amino acid residues; enriched with RGD sequences.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "RCPhC1-MA",
+      "material_type": "functionalized_polypeptide",
+      "description": "Methacrylated human recombinant collagen peptide; RCPhC1 functionalized with methacrylamide moieties using methacrylic anhydride; produced at varying degrees of substitution (%DS).",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "base_polypeptide"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "RCPhC1-MA low %DS hydrogel (1:1 mixture of 20% DS and 50% DS)",
+      "material_type": "crosslinked_hydrogel",
+      "description": "Cell-free or cell-laden photocrosslinked hydrogel from a 1:1 mixture of 20% DS and 50% DS RCPhC1-MA (low %DS); Young's modulus 1.14 ± 0.69 kPa (n = 3).",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer_precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "RCPhC1-MA intermediate %DS hydrogel (50% DS)",
+      "material_type": "crosslinked_hydrogel",
+      "description": "Photocrosslinked hydrogel from 50% DS RCPhC1-MA; Young's modulus 4.20 ± 0.33 kPa (n = 3).",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer_precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "RCPhC1-MA high %DS hydrogel (100% DS)",
+      "material_type": "crosslinked_hydrogel",
+      "description": "Photocrosslinked hydrogel from 100% DS RCPhC1-MA; Young's modulus 10.66 ± 3.74 kPa (n = 9).",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer_precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "LAP (lithium phenyl-2,4,6-trimethylbenzoylphosphinate)",
+      "material_type": "small_molecule",
+      "description": "Photoinitiator used for radical crosslinking of RCPhC1-MA hydrogels; working concentration 1 mg/mL in pre-polymer solution.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Methacrylation of RCPhC1",
+      "stage": "synthesis",
+      "description": "Functionalization of RCPhC1 with methacrylic anhydride to produce RCPhC1-MA. 10 w/w% RCPhC1 solution (20.0 g freeze-dried sponge in 180 g PBS) reacted with methacrylic anhydride at 50 °C for 1 h, pH maintained 7–7.4, diluted to 1 L, sterile filtered (0.2 μm PES), dialyzed 2 days at 25 °C against 14 kDa MWCO membrane, freeze-dried at −15 °C.",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "parameters": {
+        "temperature": "50 °C",
+        "duration": "1 h",
+        "pH_range": "7–7.4",
+        "solution_concentration": "10 w/w% RCPhC1 in PBS",
+        "reagent_ratio": "1.174 mmol methacrylic anhydride per mmol amines (117.6 mL MAnh per g dry RCPhC1)"
+      },
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "RCPhC1-MA hydrogel fabrication by photocrosslinking",
+      "stage": "synthesis",
+      "description": "Lyophilized RCPhC1-MA dissolved in PBS (10 w/v%), LAP added to 1 mg/mL, 50 μL pipetted onto hydrophobic PDMS substrates, crosslinked by UV-light (365 nm) at 5 mW/cm² for 30 s. For cell encapsulation, cells resuspended to 1 million cells/mL.",
+      "inputs": [
+        "MC_002",
+        "MC_006"
+      ],
+      "products": [
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "parameters": {
+        "polymer_concentration": "10 w/v% in PBS",
+        "initiator_concentration": "1 mg/mL LAP",
+        "uv_wavelength": "365 nm",
+        "uv_intensity": "5 mW/cm²",
+        "uv_exposure_time": "30 s",
+        "gel_volume": "50 μL",
+        "substrate": "hydrophobic PDMS",
+        "cell_concentration": "1 million cells/mL"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "RCPhC1-MA hydrogel culture (cell-laden)",
+      "stage": "post-treatment",
+      "description": "Cell-laden hydrogels removed from PDMS, immersed in culture medium in non-adhesive well plates and incubated at 37 °C for up to 14 days.",
+      "material": "MC_003",
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Micro-indentation stiffness measurement",
+      "description": "Hydrogel stiffness probed in PBS at 37 °C using a CellScale microtester with tungsten beams (BD 0.20 mm, BM 4.11×10⁵ MPa, BL 50 mm) and 500 μm stainless-steel sphere tip. Force-displacement curves fitted with Hertz contact model (Poisson's ratio assumed 0.5); 5 F-d curves per hydrogel at 0.025 Hz and loading rate −75 μm/s; measured at 24 h, 7 days and 14 days after fabrication.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Swelling and collagenase degradation assays",
+      "description": "Swelling: cell-free hydrogels weighed after fabrication (M0) and after equilibrium (24 h, MI) at 37 °C and 80–85% humidity; S = (MI − M0)/M0 × 100. Degradation: three cell-free hydrogels per %DS immersed in collagenase P solution (0.5 mg/mL) at RT on shaker plate; weight measured at time points until complete degradation.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "SEM morphological analysis of hydrogel microstructure",
+      "description": "Cell-free RCPhC1-MA hydrogels fixed 24 h after fabrication in 2.5% glutaraldehyde in PBS at RT, washed, dehydrated in graded ethanol and HMDS series, visualized with SEM (Quanta 600F, FEI) at 5 kV, spot 4, 100× magnification.",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "NMR spectroscopy for %DS quantification",
+      "description": "Lyophilized samples dissolved in deuterated water (15–30 mg/mL), measured at 25 °C on Bruker Avance III HD Nanobay 400 MHz spectrometer; vinylic proton integrals (5.4–6.5 ppm) normalized to Val/Ile/Leu methylic protons (288H reference) to derive %DS.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "TNBS assay for modification level",
+      "description": "10 mg dry sample dissolved in 2 mL solution of 1% TNBS and 4% sodium bicarbonate, kept at 37 °C for 3 h, acidified with 6 N HCl, diluted 40×, extinction recorded at 345 nm using double-beam CARY100 spectrophotometer with 10 mm quartz cuvettes (ε-TNP-Lys molar extinction coefficient 1.48×10⁴ M⁻¹cm⁻¹).",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Gel permeation chromatography",
+      "description": "Samples dissolved at 1 mg/mL in purified water with 1% SDS at pH 5.3; Waters 2695 Alliance instrument with TSK SuperSW3000 and TSK SuperSW2000 columns and Waters 2489 UV/VIS detector.",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Cell viability assay (calcein AM / propidium iodide or SYTOX Deep Red)",
+      "description": "Hydrogels washed with PBS and incubated with 1 μg/mL calcein AM and 750 nM propidium iodide (cFBs) or 1 μg/mL calcein AM and 1 μM SYTOX Deep Red (hPSC-CMs) for 20 min at 37 °C protected from light; imaged with inverted microscope (Leica DMi8, 10×/0.32 objective); three random spots per condition; ethanol-treated hydrogels as negative control; analyzed on days 1, 7 and 14 after seeding.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Contractility measurement by MUSCLEMOTION image analysis",
+      "description": "Automated open-source MUSCLEMOTION software applied to phase-contrast time-lapse images; brightness/contrast standardized via ImageJ; FOV 260×260 μm containing one cell cluster per FOV; 3–5 FOVs per group for three independent experiments; contractions computed at days 1, 3 and 8 after encapsulation.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Immunofluorescence staining and collagen visualization (CNA-35-OG)",
+      "description": "CNA-35-OG probe diluted 1:100 in culture medium, added to hydrogels for 20 min at 37 °C; for immunofluorescence, gels fixed in 3.7% formaldehyde for 20 min, permeabilized with 0.5% Triton X-100, blocked with 10% horse serum, incubated overnight with primary antibodies at 4 °C, secondary antibodies and phalloidin 1.5 h, DAPI 5 min; imaged with confocal fluorescence microscope (Leica SP8X, 20×/0.75 objective).",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Rubber elasticity theory and Canal-Peppas mesh size calculation",
+      "description": "Macromolecular network parameters (Mc, mesh size ξ) calculated using rubber elasticity theory (Equation 6) and Canal-Peppas equation (Equation 7) with ρRCPhC1-MA = 1.35 g/cm³, λ = 1.44 Å, Cn = 8.26 for gelatin, Mr = 89.6 g/mol.",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 1.14,
+      "unit": "kPa",
+      "uncertainty": "± 0.69",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 4.2,
+      "unit": "kPa",
+      "uncertainty": "± 0.33",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 10.66,
+      "unit": "kPa",
+      "uncertainty": "± 3.74",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "pore_size",
+      "value": 32.2,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "pore_size",
+      "value": 25.9,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "pore_size",
+      "value": 22.1,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "cell_viability",
+      "value": 90.3,
+      "unit": "%",
+      "uncertainty": "± 3.7",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "cell_viability",
+      "value": 81.1,
+      "unit": "%",
+      "uncertainty": "± 6.5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "cell_viability",
+      "value": 73.9,
+      "unit": "%",
+      "uncertainty": "± 16.45",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "hpsc_cm_cell_viability",
+      "value": 73.29,
+      "unit": "%",
+      "uncertainty": "± 3.04",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "hpsc_cm_cell_viability",
+      "value": 73.95,
+      "unit": "%",
+      "uncertainty": "± 7.08",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "hpsc_cm_cell_viability",
+      "value": 49.5,
+      "unit": "%",
+      "uncertainty": "± 2.67",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 0.64,
+      "unit": "kPa",
+      "uncertainty": "± 0.11",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 1.32,
+      "unit": "kPa",
+      "uncertainty": "± 0.15",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": 12.4,
+      "unit": "kPa",
+      "uncertainty": "± 0.47",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "increasing hydrogel stiffness",
+      "response_property": "hPSC-CM contractility",
+      "direction": "↓",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "observed for hPSC-CM monocultures after eight days of culture; effect ceases when cardiac fibroblasts are present in co-culture",
+      "support_list": [
+        "PR_013",
+        "PR_014",
+        "PR_015"
+      ],
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "presence of cardiac fibroblasts",
+      "response_property": "hPSC-CM contractility",
+      "direction": "↑",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "co-culture of hPSC-CMs with cFBs in 70:30 ratio; counters stiffness-dependent decrease in monoculture",
+      "support_list": [
+        "PR_013",
+        "PR_014",
+        "PR_015"
+      ],
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "decreasing degree of methacrylation (%DS)",
+      "response_property": "hydrogel swelling",
+      "direction": "↑",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "cell-free hydrogels; also associated with increased degradation rate and looser hydrogel network",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "decreasing degree of methacrylation (%DS)",
+      "response_property": "degradation rate",
+      "direction": "↑",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "in vitro degradation assay with collagenase; attributed to looser hydrogel network at lower %DS",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "cell encapsulation",
+      "response_property": "hydrogel stiffness",
+      "direction": "↓",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "cell-laden versus cell-free hydrogels; suggested to reflect altered initial network formation",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "cell-laden cultivation / cell-produced proteinases and hydrogel remodeling",
+      "response_property": "hydrogel stiffness over time",
+      "direction": "↓",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "hypothesized based on susceptibility of RCPhC1-MA to proteolytic degradation and softer cFB-produced collagen",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "absence of ascorbic acid in the culture medium",
+      "response_property": "extracellular collagen deposition",
+      "direction": "↓",
+      "material_family": "RCPhC1-MA hydrogel cFB culture",
+      "scope_features": "author-interpreted explanation for the lack of extracellular collagen; collagen required ascorbic acid for formation",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "hydrogel stiffness within non-fibrotic range",
+      "response_property": "collagen synthesis upregulation",
+      "direction": "non-monotonic / no significant upregulation",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "stiffnesses used do not include fibrotic myocardium range (30–70 kPa), so myofibroblast activation and collagen upregulation were not observed",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "varying cell-ECM interactions and differences in hPSC-CM maturity",
+      "response_property": "hPSC-CM contraction frequency and amplitude at day 3",
+      "direction": "non-monotonic",
+      "material_family": "RCPhC1-MA hydrogels",
+      "scope_features": "hypothesized explanation for deviating contraction frequency and amplitude after three days of encapsulation; future studies needed",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ]
+}
