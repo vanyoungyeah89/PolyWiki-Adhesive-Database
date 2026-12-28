@@ -1,0 +1,684 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PVC-gel",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer",
+          "amount": 1,
+          "unit": "weight_ratio",
+          "basis": "DBA/PVC weight ratio"
+        },
+        {
+          "ref": "MC_003",
+          "role": "plasticizer",
+          "amount": 1,
+          "unit": "weight_ratio",
+          "basis": "DBA/PVC weight ratio"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Poly(vinyl chloride) (PVC) powder",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Dibutyl adipate (DBA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Tetrahydrofuran (THF)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Soft polyurethane acrylate (s-PUA)",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Polydimethylsiloxane (PDMS)",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Diving beetle-inspired adhesive architecture (DBAA)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PVC-gel actuator",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix",
+          "amount": 1,
+          "unit": "weight_ratio",
+          "basis": "DBA/PVC weight ratio"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Perforated Cu-mesh electrode",
+      "material_type": "metal",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Flexible printed circuit board (polyimide and Cu)",
+      "material_type": "composite",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "Printed circuit board (PCB)",
+      "material_type": "composite",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "DESA (device)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "adhesive_layer"
+        },
+        {
+          "ref": "MC_008",
+          "role": "actuator_layer"
+        },
+        {
+          "ref": "MC_009",
+          "role": "electrode"
+        },
+        {
+          "ref": "MC_010",
+          "role": "flexible_connector"
+        },
+        {
+          "ref": "MC_011",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "operation": "Dissolve PVC and DBA in THF at DBA/PVC weight ratios of 1, 2, 3, 4, 6, 8, and 10; stir at 50°C for 4 h",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_005",
+      "operation": "UV cure PUA prepolymer on PDMS mold (2 min), demold, additional UV cure (12 h)",
+      "inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_007",
+      "operation": "Pour PVC-gel (DBA/PVC = 1:1 to 10:1) onto s-PUA mold, cure by THF evaporation, demold",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_008",
+      "operation": "Cast PVC-gel actuator (DBA/PVC = 8:1) onto PCB and cure by THF evaporation",
+      "inputs": [
+        "MC_001",
+        "MC_011"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "material": "MC_012",
+      "operation": "Place perforated Cu electrode on actuator; solder flexible PCB; second PVC-gel casting to encapsulate mesh; laminate DBAA onto exposed gel",
+      "inputs": [
+        "MC_008",
+        "MC_009",
+        "MC_010",
+        "MC_007"
+      ],
+      "products": [
+        "MC_012"
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Elastic-modulus measurement of PVC-gel films",
+      "instrument": "Custom-built tensile tester (Neo-Plus, Republic of Korea)",
+      "specimen": "1 mm-thick, 1 × 1 cm PVC-gel film",
+      "conditions": "Ambient temperature; constant-speed stretching until failure; elastic modulus from initial linear region of stress–strain curve; n ≥ 5 per composition",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Adhesion measurement of DBAA",
+      "instrument": "Custom-built adhesion tester (Neo-Plus, Republic of Korea)",
+      "specimen": "3 × 3 cm adhesive on s-PUA substrate",
+      "conditions": "Ambient temperature; dry tests at ≈50% relative humidity; wet tests with substrate completely wetted in distilled water; prescribed preload for ≈5 s before pull-off; n ≥ 5 per condition",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Vertical displacement measurement of soft actuator",
+      "instrument": "Compact laser displacement sensor (CD22-15VM12, Fastus, Japan)",
+      "conditions": "Ambient dry conditions; 1 Hz actuation",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Vibration-frequency and acceleration measurement",
+      "instrument": "Laser Doppler vibrometer (OFV-50x, Polytec, Germany)",
+      "conditions": "Ambient dry conditions",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Placement-accuracy evaluation on robotic platform",
+      "instrument": "Commercial four-axis desktop robotic arm (MANIPULATOR-X RM-X52-TNM, ROBOTIS); top-view optical imaging",
+      "specimen": "DESA, non-integrated control, and rigid finger-type gripper end-effectors",
+      "conditions": "Dry conditions; 10 mm vertical release gap; identical pick, transport, and release coordinates; n = 100 independent trials per configuration; lateral error |Δr| = (Δx^2 + Δy^2)^1/2; dimension-normalized accuracy [1−|Δr|/target dimension] × 100%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Direct optical imaging of the contact interface",
+      "instrument": "Digital camera under diffuse illumination; glass plate substrate",
+      "conditions": "Voltage increased stepwise from 0 to 2.99 kV at 1 Hz; frames segmented by intensity thresholding; detached area obtained from segmented area averaged over frames within each voltage bin",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Finite-element simulation of deformation-induced stress fields",
+      "instrument": "COMSOL Multiphysics 5.2a, Structural Mechanics module",
+      "conditions": "Quasi-static calculations; linear elastic constitutive model; Poisson's ratio 0.49; tetrahedral elements; electrode modulus 110 GPa; DBAA modulus 200 kPa; actuator modulus 64 kPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "dry adhesion",
+      "value": "≈8 to 25",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "wet adhesion",
+      "value": "≈38 to 49",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "dry adhesion",
+      "value": "> 20",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "wet adhesion",
+      "value": "> 42",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "adhesion durability",
+      "value": "1000",
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elastic modulus threshold for intact concave rims",
+      "value": "approximately 200",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "displacement ratio at 1 Hz",
+      "value": "5.3",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "resonance frequency",
+      "value": "269",
+      "unit": "Hz",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "displacement mismatch at 1 Hz",
+      "value": "approximately 5",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "displacement mismatch at 269 Hz resonance",
+      "value": "approximately 15",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_006",
+      "property": "normalized contact area A/A_0 saturation above 2.2 kV at 1 Hz",
+      "value": "≈0.54",
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_006",
+      "property": "detachment initiation voltage",
+      "value": "≈0.7",
+      "unit": "kV",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "peak resonant acceleration",
+      "value": "≈24.5",
+      "unit": "m s^-2",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "peak resonant acceleration relative to gravity",
+      "value": "2.5",
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "driving stress enhancement over gravity alone",
+      "value": "3.5",
+      "unit": "times",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "minimum detachment stress for 0.01 g component",
+      "value": "0.38",
+      "unit": "Pa",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "lateral placement error",
+      "value": 318,
+      "uncertainty": "± 155",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "placement accuracy",
+      "value": 99.5,
+      "uncertainty": "± 0.3",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "lateral placement error of non-integrated control",
+      "value": 2696,
+      "uncertainty": "± 1448",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "lateral placement error of rigid finger-type gripper",
+      "value": 3098,
+      "uncertainty": "± 1691",
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "normalized placement accuracy over 100 consecutive pick-and-release cycles at 2.2 kV and 269 Hz",
+      "value": "> 97.5",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "peak resonant acceleration over 100 consecutive cycles",
+      "value": 2.5,
+      "uncertainty": "± 0.1",
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "surface temperature variation over 100 consecutive cycles",
+      "value": "< 1",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Suction pressure differential generated by elastic cavity recovery during pull-off",
+      "response_property": "normal adhesion stress",
+      "direction": "↑",
+      "material_family": "PVC-gel concave microstructures (DBAA)",
+      "scope_features": "Concave cavity array with sealed annular rim; dry and wet conditions; relies on fluid expulsion under preload and elastic cavity recovery",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Elastic modulus of the concave rim",
+      "response_property": "rim stability",
+      "direction": "↑",
+      "material_family": "PVC-gel DBAA",
+      "scope_features": "During solvent-evaporation fabrication; rim flexural rigidity resists inward traction; softer rims are more susceptible to inward deformation",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Decreasing elastic modulus of the PVC-gel rim",
+      "response_property": "inward rim deformation and stress localization",
+      "direction": "↑",
+      "material_family": "PVC-gel DBAA",
+      "scope_features": "Under imposed inward traction during solvent evaporation; FEM simulation shows progressively larger inward deformation as modulus decreases",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Electrode-contact regions contracting more strongly than gel-continuous hole regions under an applied electric field",
+      "response_property": "displacement mismatch",
+      "direction": "↑",
+      "material_family": "DESA with PVC-gel actuator",
+      "scope_features": "Perforated electrode creating alternating electrode-contact and gel-continuous hole regions; voltage-dependent",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Displacement mismatch between electrode-contact and gel-continuous hole regions",
+      "response_property": "interior-initiated partial peel-off",
+      "direction": "↑",
+      "material_family": "DESA",
+      "scope_features": "Repeated contact–hole boundaries; voltage-dependent; FEM shows stress concentration at contact–hole boundaries and contact area reduction beginning at these interior boundaries",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Resonant excitation at 269 Hz",
+      "response_property": "displacement mismatch",
+      "direction": "↑",
+      "material_family": "DESA",
+      "scope_features": "At structural resonance of the device; dynamic amplification of the mismatch",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Amplified displacement mismatch under resonance",
+      "response_property": "propagation of distributed interior peel fronts",
+      "direction": "↑",
+      "material_family": "DESA",
+      "scope_features": "At 269 Hz resonance; reduces remaining load-bearing contact area",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Combined gravitational and vibration-induced inertial stresses exceeding residual adhesion stress",
+      "response_property": "noncontact separation",
+      "direction": "↑",
+      "material_family": "DESA",
+      "scope_features": "After interior peel-off reduces effective contact area; detachment occurs when residual nominal adhesive stress falls below the combined gravitational and separation-directed inertial stress",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Absence of gel-continuous pathways (non-perforated electrode)",
+      "response_property": "localized displacement mismatch",
+      "direction": "↓",
+      "material_family": "DESA non-integrated control",
+      "scope_features": "Control device with non-perforated metal interlayer; absence of gel-continuous pathways prevents formation of localized displacement mismatch",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ]
+}

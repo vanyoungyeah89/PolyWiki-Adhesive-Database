@@ -1,0 +1,708 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "epoxy vitrimer (diglycidyl ether of bisphenol A/adipic acid network with TBD)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "mmol",
+          "basis": "stoichiometric feed"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "mmol",
+          "basis": "stoichiometric feed"
+        },
+        {
+          "ref": "MC_004",
+          "role": "catalyst",
+          "amount": 5,
+          "unit": "mol%",
+          "basis": "to COOH groups"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "diglycidyl ether of bisphenol A",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "adipic acid",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "triazobicyclodecene (TBD)",
+      "material_type": "catalyst",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "tetrahydrofuran (THF)",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "dichloromethane (DCM)",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "epoxy vitrimer/carbon-nanotube composite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of epoxy vitrimer by mixing, curing at 180 °C",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        {
+          "operation": "Mix diglycidyl ether of bisphenol A and adipic acid; heat to 180 °C until melted"
+        },
+        {
+          "operation": "Add triazobicyclodecene (5 mol% to COOH groups) and stir manually until homogeneous"
+        },
+        {
+          "operation": "Cool viscous mixture to room temperature to obtain solid product"
+        },
+        {
+          "operation": "Cure solid sandwiched between two plates in hot press for 4 h at 180 °C under 3 MPa applied pressure"
+        }
+      ],
+      "conditions": {
+        "temperature": "180 °C",
+        "cure_time": "4 h",
+        "pressure": "3 MPa",
+        "catalyst_loading": "5 mol% to COOH groups"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Thermal remolding of epoxy vitrimer fragments",
+      "stage": "processing",
+      "material": "MC_001",
+      "operations": [
+        {
+          "operation": "Hot-press epoxy vitrimer fragments at 180 °C under 2.1 MPa for 30 min"
+        }
+      ],
+      "conditions": {
+        "temperature": "180 °C",
+        "stress": "300 lbf/in^2 (2.1 MPa)",
+        "time": "30 min"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Pre-straining and cooling of epoxy vitrimer film",
+      "stage": "processing",
+      "material": "MC_001",
+      "operations": [
+        {
+          "operation": "Heat flat sheet to 45 °C (above Tg) and stretch by external force to about 100% extension"
+        },
+        {
+          "operation": "Cool to room temperature (below Tg) to freeze pre-strained shape"
+        }
+      ],
+      "conditions": {
+        "temperature": "45 °C",
+        "extension": "~100%"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Solvent-induced shape programming: selective solvent deposition, evaporation, reheating",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "inputs": [
+        "MC_005",
+        "MC_006"
+      ],
+      "source_process_ref": "PC_003",
+      "operations": [
+        {
+          "operation": "Selectively deposit solvent (THF or DCM) onto desired area of free-standing pre-strained film"
+        },
+        {
+          "operation": "Allow solvent to evaporate naturally"
+        },
+        {
+          "operation": "Reheat sample to above Tg (45 °C) to adopt programmed 3D shape"
+        },
+        {
+          "operation": "Cool sample to ambient temperature (below Tg)"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Solvent-induced welding of epoxy vitrimer strips",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "inputs": [
+        "MC_005"
+      ],
+      "operations": [
+        {
+          "operation": "Cut two vitrimer strips (thickness 0.13 mm)"
+        },
+        {
+          "operation": "Immerse in THF until swelling fully (thickness 0.14 mm)"
+        },
+        {
+          "operation": "Manually press two swollen films together with overlap area of 2.0 × 2.0 mm and sandwich within two glass sheets under external force (space 0.25 mm)"
+        },
+        {
+          "operation": "Evaporate solvent for 2 days, then vacuum drying oven for another day"
+        },
+        {
+          "operation": "Remove glass sheets to obtain welded sample"
+        }
+      ],
+      "conditions": {
+        "strip_thickness": "0.13 mm",
+        "swollen_thickness": "0.14 mm",
+        "overlap_area": "2.0 × 2.0 mm",
+        "glass_spacing": "0.25 mm",
+        "evaporation_time": "2 days + 1 day vacuum"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Solvent-triggered healing of damaged epoxy vitrimer film",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "inputs": [
+        "MC_005"
+      ],
+      "operations": [
+        {
+          "operation": "Swelling of film in THF, followed by drying, heals pierced hole (~0.2 mm) and razor cut (~64 μm)"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "Solvent-induced welding of epoxy vitrimer with carbon-nanotube composite",
+      "stage": "post-treatment",
+      "material": "MC_007",
+      "inputs": [
+        "MC_001",
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DSC measurement (TA Q2000, 10 °C/min)",
+      "technique": "Differential scanning calorimetry (DSC)",
+      "instrument": "TA instruments Q2000",
+      "parameters": {
+        "scanning_rate": "10 °C/min"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "TGA measurement (TA Q50, air, 20 °C/min to 800 °C)",
+      "technique": "Thermogravimetric analysis (TGA)",
+      "instrument": "TA instruments Q50",
+      "parameters": {
+        "atmosphere": "air",
+        "ramp_rate": "20 °C/min",
+        "end_temperature": "800 °C"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Stress-strain tensile test (TA Q800 DMA, tension film, 0.5 N/min ramp force)",
+      "technique": "Stress-strain tensile test on dynamic mechanical analyzer",
+      "instrument": "TA instruments Q800 dynamic mechanical analyzer (DMA)",
+      "specimen": "rectangular tension film 10.0 × 2.5 × 0.15 mm",
+      "parameters": {
+        "geometry": "tension film",
+        "mode": "controlled force mode",
+        "ramp_force": "0.5 N/min to 18.0 N"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Lap-shear test of welded samples",
+      "technique": "Lap shear test",
+      "parameters": {
+        "stretching": "ramp force of 0.5 N/min"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Stress relaxation tests (home-made equipment, ambient air, 70% humidity)",
+      "technique": "Stress relaxation",
+      "instrument": "home-made equipment allowing control of stress-strain-temperature-solvent",
+      "parameters": {
+        "environment": "ambient air",
+        "humidity": "70%",
+        "measurement": "optical-tracking of sample dimensions; normalized relaxation function"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "FTIR monitoring of curing (Perkin Elmer Spectrum 100)",
+      "technique": "Fourier transform infrared spectroscopy (FTIR)",
+      "instrument": "Perkin Elmer spectrum 100",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "property": "shape_programming_extension",
+      "value": "about 100",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "property": "decomposition_temperature",
+      "value": "~300",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "property": "fold_line_width",
+      "value": "below 2",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "property": "vitrification_temperature",
+      "value": "105",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "property": "activation_energy_transesterification",
+      "value": "19",
+      "unit": "kcal/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "property": "activation_energy_transesterification_comparison_zinc_acetate",
+      "value": "20",
+      "unit": "kcal/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "property": "mechanical_work_chain_stretching",
+      "value": "4",
+      "unit": "kcal/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "property": "swelling_ratio",
+      "value": "1.75",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "property": "effective_vitrification_temperature_in_swollen_state",
+      "value": "25.5",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "property": "swelling_volume_ratio",
+      "value": "175",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "property": "reprogrammable_stretch",
+      "value": "100",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "property": "needle_pierced_hole_diameter",
+      "value": "about 0.2",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "property": "razor_scratched_cut_cutoff",
+      "value": "64",
+      "unit": "μm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "property": "healable_hole_width_limit",
+      "value": "less than film thickness",
+      "unit": "",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "property": "epoxy_peak_position_ftir",
+      "value": "912",
+      "unit": "cm^−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "property": "curing_time_for_complete_epoxy_reaction",
+      "value": "4",
+      "unit": "h",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_002",
+      "property": "remolding_stress",
+      "value": "2.1",
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_002",
+      "property": "remolding_time",
+      "value": "30",
+      "unit": "min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_002",
+      "property": "remolding_temperature",
+      "value": "180",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_004",
+      "property": "drying_time_after_swelling",
+      "value": "9",
+      "unit": "days",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_005",
+      "property": "strip_thickness_initial",
+      "value": "0.13",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_005",
+      "property": "strip_thickness_swollen",
+      "value": "0.14",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_005",
+      "property": "overlap_area",
+      "value": "2.0 × 2.0",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_005",
+      "property": "glass_spacing",
+      "value": "0.25",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_005",
+      "property": "solvent_evaporation_time_welding",
+      "value": "2 days + another day vacuum",
+      "unit": "",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "welded_joint_mechanical_response",
+      "value": "almost the same mechanical response as the blank sample",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "protocol": "TP_005",
+      "property": "stress_relaxation_rate_after_swelling_and_drying",
+      "value": "nearly the same relaxation rate as the original vitrimer",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "tensile_test_ramp_force",
+      "value": "0.5",
+      "unit": "N/min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "tensile_test_max_force",
+      "value": "18.0",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "tensile_specimen_dimensions",
+      "value": "10.0 × 2.5 × 0.15",
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "protocol": "TP_002",
+      "property": "tga_ramp_rate",
+      "value": "20",
+      "unit": "°C/min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "protocol": "TP_002",
+      "property": "tga_end_temperature",
+      "value": "800",
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ],
+  "MechanismEvidence": []
+}

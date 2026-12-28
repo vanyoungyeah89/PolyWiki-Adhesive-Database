@@ -1,0 +1,901 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Associative bead–spring vitrimer-like network (t_Exch = 100)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "linear oligomer strands",
+          "amount": 2880,
+          "unit": "chains",
+          "basis": "simulation box"
+        },
+        {
+          "ref": "MC_003",
+          "role": "tetra-functional cross-linkers",
+          "amount": 1440,
+          "unit": "cross-linkers",
+          "basis": "simulation box"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Linear oligomer chains (five beads per chain)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Tetra-functional cross-linker beads",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Associative bead–spring vitrimer-like network (t_Exch = 200)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "linear oligomer strands",
+          "amount": 2880,
+          "unit": "chains",
+          "basis": "simulation box"
+        },
+        {
+          "ref": "MC_003",
+          "role": "tetra-functional cross-linkers",
+          "amount": 1440,
+          "unit": "cross-linkers",
+          "basis": "simulation box"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Associative bead–spring vitrimer-like network (t_Exch = 500)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "linear oligomer strands",
+          "amount": 2880,
+          "unit": "chains",
+          "basis": "simulation box"
+        },
+        {
+          "ref": "MC_003",
+          "role": "tetra-functional cross-linkers",
+          "amount": 1440,
+          "unit": "cross-linkers",
+          "basis": "simulation box"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Associative bead–spring vitrimer-like network (t_Exch = 1000)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "linear oligomer strands",
+          "amount": 2880,
+          "unit": "chains",
+          "basis": "simulation box"
+        },
+        {
+          "ref": "MC_003",
+          "role": "tetra-functional cross-linkers",
+          "amount": 1440,
+          "unit": "cross-linkers",
+          "basis": "simulation box"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Permanently cross-linked bead–spring network (t_Exch = ∞)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "linear oligomer strands",
+          "amount": 2880,
+          "unit": "chains",
+          "basis": "simulation box"
+        },
+        {
+          "ref": "MC_003",
+          "role": "tetra-functional cross-linkers",
+          "amount": 1440,
+          "unit": "cross-linkers",
+          "basis": "simulation box"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Network construction, 5% bond removal, and FENE-to-harmonic relaxation",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "operations": [
+        "Random mixing of polymer chains and cross-linkers in a cubic box with periodic boundary conditions; equilibrate the melt at P = 0 and T = 1",
+        "Generate cross-linked state: each cross-linker forms four bonds to nearest available chain ends; continue until all cross-linkers have four bonds and both ends of every chain are linked",
+        "Remove 5% of newly created bonds under the constraint that no polymer chain loses cross-linkers at both ends and at least one chain end remains connected",
+        "Temporarily replace FENE bonds by harmonic springs, relax at constant temperature until average bond length converges to r = 0.96, then switch back to FENE",
+        "Equilibrate in NPT ensemble at T = 1 and then relax in NVT ensemble at T = 1"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Hybrid MD–MC bond exchange simulation (t_Exch = 100)",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "operations": [
+        "At prescribed time intervals t_Exch, generate a trial associative swap: a free cross-linking site j replaces a bonded cross-linking site i at chain end k",
+        "Apply Metropolis–Hastings acceptance rule using the proposal ratio N_f/N_r to preserve detailed balance",
+        "Time evolution generated using time step Δt = 0.005 with periodic boundary conditions; five independent replicas per t_Exch"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Hybrid MD–MC bond exchange simulation (t_Exch = 200)",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "operations": [
+        "At prescribed time intervals t_Exch, generate a trial associative swap: a free cross-linking site j replaces a bonded cross-linking site i at chain end k",
+        "Apply Metropolis–Hastings acceptance rule using the proposal ratio N_f/N_r to preserve detailed balance",
+        "Time evolution generated using time step Δt = 0.005 with periodic boundary conditions; five independent replicas per t_Exch"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Hybrid MD–MC bond exchange simulation (t_Exch = 500)",
+      "material": "MC_005",
+      "stage": "synthesis",
+      "operations": [
+        "At prescribed time intervals t_Exch, generate a trial associative swap: a free cross-linking site j replaces a bonded cross-linking site i at chain end k",
+        "Apply Metropolis–Hastings acceptance rule using the proposal ratio N_f/N_r to preserve detailed balance",
+        "Time evolution generated using time step Δt = 0.005 with periodic boundary conditions; five independent replicas per t_Exch"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Hybrid MD–MC bond exchange simulation (t_Exch = 1000)",
+      "material": "MC_006",
+      "stage": "synthesis",
+      "operations": [
+        "At prescribed time intervals t_Exch, generate a trial associative swap: a free cross-linking site j replaces a bonded cross-linking site i at chain end k",
+        "Apply Metropolis–Hastings acceptance rule using the proposal ratio N_f/N_r to preserve detailed balance",
+        "Time evolution generated using time step Δt = 0.005 with periodic boundary conditions; five independent replicas per t_Exch"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Permanent-network limit simulation (t_Exch = ∞)",
+      "material": "MC_007",
+      "stage": "synthesis",
+      "operations": [
+        "No exchange attempts (t_Exch = ∞); topology remains fixed",
+        "Time evolution generated using time step Δt = 0.005 with periodic boundary conditions"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "Quenching simulation protocol",
+      "material": "MC_007",
+      "stage": "post-treatment",
+      "operations": [
+        "Start from T = 1.0",
+        "Use 16 successive cooling stages; decrease temperature by 0.05 per stage",
+        "Evolve networks for 10^7 steps per stage, corresponding to quenching rate q̇ = 10^–6 in reduced units"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_008",
+      "name": "Shear creep simulation protocol",
+      "material": "MC_001",
+      "stage": "post-treatment",
+      "operations": [
+        "Impose constant dimensionless shear stress of σ_0 = 0.1",
+        "Record resulting shear strain γ(t) and compute creep compliance J(t)"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Mean-squared displacement (MSD) measurement",
+      "technique": "Molecular dynamics trajectory analysis",
+      "parameters": {
+        "observable": "⟨Δr^2(Δt)⟩ from central beads of cross-linkers",
+        "ensemble": "canonical (NVT)",
+        "temperatures": [
+          "T = 0.40",
+          "T = 0.60",
+          "T = 0.80",
+          "T = 1.00"
+        ],
+        "length_scale": "bead diameter σ"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Van Hove self-correlation function measurement",
+      "technique": "Molecular dynamics trajectory analysis",
+      "parameters": {
+        "observable": "Self-part of van Hove function G_s(r, Δt)",
+        "temperature": "T = 0.80",
+        "lag_times": [
+          "Δt = 10^4",
+          "Δt = 10^5"
+        ]
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Bond correlation function and bond-memory relaxation time measurement",
+      "technique": "Binary occupancy time-correlation analysis from saved frames",
+      "parameters": {
+        "observable": "C(t) = probability that a bond present at reference time remains present at lag time t",
+        "relaxation_time_definition": "C(τ_bond) = 1/e",
+        "fit_model": "Arrhenius: ln τ_bond = ln τ_0 + E_app/T",
+        "E_app_range": "0.908–1.225 reduced units",
+        "R_squared_range": "0.979–0.996",
+        "τ_0_relation": "τ_0 = 0.086 t_Exch"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Shear creep compliance measurement",
+      "technique": "Constant-stress shear creep simulation",
+      "parameters": {
+        "applied_shear_stress": "σ_0 = 0.1 (dimensionless)",
+        "observable": "Creep compliance J(t)",
+        "temperatures": [
+          "T = 0.40",
+          "T = 0.60",
+          "T = 0.80",
+          "T = 1.00"
+        ]
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Time–temperature superposition (TTS) analysis of MSD",
+      "technique": "Horizontal shift factor analysis with reference temperature T_ref = 0.6",
+      "parameters": {
+        "reference_temperature": "T_ref = 0.6",
+        "shift_axis": "time axis t/a_T",
+        "shift_determination": "manual horizontal adjustment of each curve relative to T_ref",
+        "WLF_fit_parameters_permanent_network": "C_1 = 2.001, C_2 = 0.282"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "TTS and vertical-shift analysis of creep compliance",
+      "technique": "Horizontal and density–temperature vertical shift factors applied to J(t)",
+      "parameters": {
+        "reference_temperature": "T_ref = 0.6",
+        "reduced_compliance": "J_p(t; T) = b_T J(t)",
+        "external_conditions_1": "t_Exch = ∞ (permanent)",
+        "external_conditions_2": "t_Exch = 1000 (slow exchange)",
+        "external_conditions_3": "t_Exch = 200 (faster exchange)",
+        "WLF_fit_parameters_permanent_network": "C_1 = 1.560, C_2 = 0.262"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Radial distribution function computation",
+      "technique": "Pair distribution function g(r) of central cross-linker beads",
+      "parameters": {
+        "observable": "g(r) between central cross-linker beads",
+        "temperatures": [
+          "T = 0.8 (rubbery)",
+          "T = 0.3 (glassy)"
+        ]
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Scaled volume, thermal expansion coefficient, and relative volume measurement",
+      "technique": "NPT simulation during quenching scan; slope/tangent analysis for α and T_g",
+      "parameters": {
+        "observable": "Scaled volume V(T), thermal expansion coefficient α(T), relative volume change V_R = (V – V_p)/V_p",
+        "temperature_range": "T = 1.0 down through 16 cooling stages of 0.05 decrement",
+        "T_g_identification": "change in slope of V vs T, cross-checked by α(T)"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Count of accepted MC exchange moves",
+      "technique": "Tally of accepted MC bond-exchange moves during each MC application",
+      "parameters": {
+        "observables": [
+          "Total number of accepted exchanges N_total",
+          "Average number of accepted exchanges per MC exchange step N_average"
+        ],
+        "exchange-attempt intervals": [
+          "t_Exch = 100",
+          "t_Exch = 200",
+          "t_Exch = 500",
+          "t_Exch = 1000"
+        ]
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "apparent_activation_energy_of_bond_memory_relaxation",
+      "value": 1.225,
+      "uncertainty": "± 0.090",
+      "unit": "reduced units",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "apparent_activation_energy_of_bond_memory_relaxation",
+      "value": 1.134,
+      "uncertainty": "± 0.075",
+      "unit": "reduced units",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "apparent_activation_energy_of_bond_memory_relaxation",
+      "value": 0.908,
+      "uncertainty": "± 0.031",
+      "unit": "reduced units",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_005",
+      "protocol": "TP_003",
+      "property": "apparent_activation_energy_of_bond_memory_relaxation",
+      "value": 0.995,
+      "uncertainty": "± 0.052",
+      "unit": "reduced units",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "glass_transition_temperature_of_volumetric_glass_transition",
+      "value": 0.43,
+      "unit": "reduced temperature",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "glass_transition_temperature_of_volumetric_glass_transition",
+      "value": 0.43,
+      "unit": "reduced temperature",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "glass_transition_temperature_of_volumetric_glass_transition",
+      "value": 0.43,
+      "unit": "reduced temperature",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "glass_transition_temperature_of_volumetric_glass_transition",
+      "value": 0.43,
+      "unit": "reduced temperature",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "glass_transition_temperature_of_volumetric_glass_transition",
+      "value": 0.43,
+      "unit": "reduced temperature",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "wlf_shift_parameter_C1_for_msd_tts",
+      "value": 2.001,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "wlf_shift_parameter_C2_for_msd_tts",
+      "value": 0.282,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_006",
+      "property": "wlf_shift_parameter_C1_for_creep_tts",
+      "value": 1.56,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_006",
+      "property": "wlf_shift_parameter_C2_for_creep_tts",
+      "value": 0.262,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_009",
+      "property": "temperature_span_of_total_accepted_bond_exchanges",
+      "value": "more than 2 orders of magnitude",
+      "unit": "orders of magnitude",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "glassy_packing_and_equilibrium_pair_structure_sensitivity_to_bond_exchange",
+      "value": "Below T_g, the V–T curves are nearly identical for all t_Exch",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "radial_distribution_function_sensitivity_to_bond_exchange",
+      "value": "radial distribution functions corresponding to different t_Exch values nearly overlap across the entire range of r",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "short_time_local_dynamics_sensitivity_to_bond_exchange",
+      "value": "bond exchange has little effect on short-time local motion but strongly enhances long-time transport",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "short_time_local_dynamics_sensitivity_to_bond_exchange",
+      "value": "bond exchange has little effect on short-time local motion but strongly enhances long-time transport",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "short_time_local_dynamics_sensitivity_to_bond_exchange",
+      "value": "bond exchange has little effect on short-time local motion but strongly enhances long-time transport",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_006",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "short_time_local_dynamics_sensitivity_to_bond_exchange",
+      "value": "bond exchange has little effect on short-time local motion but strongly enhances long-time transport",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "time_temperature_superposition_of_creep_compliance",
+      "value": "a single set of shift factors does not produce a satisfactory collapse across temperatures",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "time_temperature_superposition_of_creep_compliance",
+      "value": "a single set of shift factors does not produce a satisfactory collapse across temperatures",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "time_temperature_superposition_of_creep_compliance",
+      "value": "a single set of shift factors does not produce a satisfactory collapse across temperatures",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_006",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "time_temperature_superposition_of_creep_compliance",
+      "value": "a single set of shift factors does not produce a satisfactory collapse across temperatures",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_004",
+      "property": "rubbery_plateau_and_flow_behavior_in_shear_creep",
+      "value": "equilibrium plateau corresponding to rubbery compliance with increasing temperatures and consistently displays the smallest compliance across all temperatures",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "creep_compliance_long_time_flow_behavior",
+      "value": "long-time behavior of J(t) in associative networks at intermediate temperatures T = 0.6 and 0.8 shows a combination of a rubbery plateau followed by weak flow",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "creep_compliance_long_time_flow_behavior",
+      "value": "long-time behavior of J(t) in associative networks at intermediate temperatures T = 0.6 and 0.8 shows a combination of a rubbery plateau followed by weak flow",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "creep_compliance_long_time_flow_behavior",
+      "value": "long-time behavior of J(t) in associative networks at intermediate temperatures T = 0.6 and 0.8 shows a combination of a rubbery plateau followed by weak flow",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_006",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "creep_compliance_long_time_flow_behavior",
+      "value": "long-time behavior of J(t) in associative networks at intermediate temperatures T = 0.6 and 0.8 shows a combination of a rubbery plateau followed by weak flow",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Slowing the bond exchange rate (increasing exchange-attempt interval t_Exch)",
+      "response_property": "onset of long-time mobility and terminal creep",
+      "direction": "delays onset",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "intermediate regime where polymer relaxation and exchange-mediated topology rearrangement occur on comparable time scales",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Temperature-dependent mismatch between polymer-controlled WLF-like relaxation and exchange-controlled Arrhenius-like bond-memory relaxation",
+      "response_property": "failure of time–temperature superposition for microscopic and rheological responses",
+      "direction": "causes failure of single-shift-factor collapse",
+      "material_family": "associative vitrimer-like networks",
+      "scope_features": "accessible observation window where exchange and polymer relaxation both contribute",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Associative bond exchange creating topology fluctuations",
+      "response_property": "long-time transport and crossover from caging to quasi-diffusive motion",
+      "direction": "accelerates long-time transport",
+      "material_family": "associative bead–spring networks",
+      "scope_features": "above T_g; exchange rate fast enough relative to strand-relaxation time",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Bond exchange providing an additional relaxation pathway",
+      "response_property": "long-time transport and displacement distribution broadening, while short-time local motion is little affected",
+      "direction": "enhances long-time transport and broadens displacement distribution without significantly accelerating short-time local motion",
+      "material_family": "associative bead–spring networks",
+      "scope_features": "as compared with permanently cross-linked network",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Enabling associative exchange (presence of bond exchanges)",
+      "response_property": "excess specific volume relative to permanent network in the rubbery regime",
+      "direction": "increases specific volume",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "above T_g; effect weakly dependent on exchange-attempt interval over range investigated",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Associative bond exchange",
+      "response_property": "equilibrium packing and local pair structure",
+      "direction": "weakly affects equilibrium packing and pair structure",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "fixed interactions and density; local structure governed mainly by T and connectivity",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Slowing the bond exchange rate (increasing t_Exch)",
+      "response_property": "bond-memory relaxation time τ_bond",
+      "direction": "increases",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "at fixed temperature; attempt interval controls overall bond-memory time scale",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Mismatch in temperature dependence between WLF-like polymer-friction clock and Arrhenius-like bond-memory clock",
+      "response_property": "time–temperature superposition of MSD and creep compliance",
+      "direction": "prevents single horizontal shift factor from collapsing full response",
+      "material_family": "associative vitrimer-like networks",
+      "scope_features": "intermediate exchange regime where exchange and polymer relaxation overlap within accessible time window",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Temperature-dependent relative position of polymer-friction and exchange-controlled clocks",
+      "response_property": "macroscopic creep compliance and terminal-flow crossover",
+      "direction": "shifts exchange-enabled response relative to shorter-time compliance",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "when bond exchange contributes within the accessible spectrum",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "Bond exchange-mediated topology rearrangement",
+      "response_property": "terminal creep / flow",
+      "direction": "increases long-time compliance growth",
+      "material_family": "vitrimer-like associative networks",
+      "scope_features": "longer times at intermediate to elevated temperatures; faster exchange advances onset",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    }
+  ]
+}

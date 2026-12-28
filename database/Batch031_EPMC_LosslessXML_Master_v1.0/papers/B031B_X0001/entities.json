@@ -1,0 +1,712 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "NOA 63",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        }
+      ],
+      "description": "UV-curable shape memory polymer; NOA 63 contains acrylate monomer units with mercapto-ester groups in the polymer backbone.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylate monomer units with mercapto-ester groups",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PDMS negative mold",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "elastomer_base"
+        },
+        {
+          "ref": "MC_005",
+          "role": "curing_agent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PDMS elastomer base",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PDMS curing agent",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "IP-S photoresist master mold",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Fabrication of SMP dry adhesive by UV curing at different ambient temperatures",
+      "process_type": "synthesis",
+      "material": "MC_001",
+      "preparation_inputs": [
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "UV_wavelength_nm": 365,
+        "UV_exposure_time_min": 10,
+        "curing_temperature_C": [
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ]
+      },
+      "description": "NOA 63 resin was poured onto the PDMS negative mold and UV-cured at 365 nm for 10 min while heated on a hot plate at ambient temperatures of 20, 40, 60, 80, 100, and 120 °C.",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of PDMS negative mold",
+      "process_type": "processing",
+      "material": "MC_003",
+      "inputs": [
+        "MC_004",
+        "MC_005",
+        "MC_006"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "parameters": {
+        "base_to_curing_agent_weight_ratio": "10:1",
+        "curing_temperature_C": 80,
+        "curing_time_h": 3
+      },
+      "description": "PDMS elastomer base and curing agent were mixed at a 10:1 weight ratio, degassed, poured onto a 3D-printed master mold, and cured at 80 °C for 3 h.",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DSC measurement of glass transition temperature",
+      "technique": "Differential scanning calorimetry (DSC)",
+      "instrument": "Q2000, TA Instruments, USA",
+      "sample_mass_mg": "6-7",
+      "pan_type": "T_zero aluminum pan",
+      "temperature_range_C": "–50 to 200",
+      "heating_rate_C_min": 10,
+      "atmosphere": null,
+      "procedure": "A 6–7 mg sample was encapsulated in a T_zero aluminum pan, heated from –50 to 200 °C at 10 °C min⁻¹, cooled back to –50 °C, and heated again to 200 °C.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "DMA measurement of glass transition temperature",
+      "technique": "Dynamic mechanical analysis (DMA)",
+      "instrument": "Discovery DMA 850, TA Instruments, USA",
+      "sample_dimensions": "20 mm × 10 mm × 0.65 mm³",
+      "loading_mode": "force tension mode",
+      "temperature_range_C": "–50 to 150",
+      "heating_rate_C_min": 3,
+      "frequency_Hz": 1,
+      "procedure": "A rectangular film measuring 20 mm × 10 mm × 0.65 mm³ was loaded in force tension mode and subjected to a temperature ramp from –50 to 150 °C at 3 °C min⁻¹ with a frequency of 1 Hz.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Pull-off adhesion strength measurement",
+      "technique": "Universal testing machine (UTM) pull-off test",
+      "instrument": "Universal Testing Machine (Oriental Testing M/C)",
+      "sample_area": "1 × 1 cm²",
+      "preload": "240 N cm⁻² (for Figure 3d); precise preload applied in general",
+      "temperature": "hot plate fixed on bottom jig",
+      "procedure": "SMP dry adhesive fixed to a 1 × 1 cm² area on a hot plate, preloaded, and pull-off strength recorded by load cell; averaged after five measurements.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Surface structure observation by optical microscopy and SEM",
+      "technique": "Optical microscopy and scanning electron microscopy (SEM)",
+      "instrument": "LV150L (Nikon, Japan); S-4800 (Hitachi, Japan)",
+      "sample_preparation": "Samples coated with a thin Pt layer of 5 nm or less by sputtering prior to SEM.",
+      "procedure": "Surface structure analyzed using optical microscopy and SEM; prior to SEM observation, samples were coated with a thin Pt layer of 5 nm or less.",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Surface roughness measurement by AFM and LSM",
+      "technique": "Atomic force microscopy (AFM) and confocal laser scanning microscopy (LSM)",
+      "instrument": "NX20, Park Systems; LSM700, Carl Zeiss, Germany",
+      "procedure": "Surface roughness of the substrate was measured using AFM and LSM.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 30.18,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 20 °C",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 30.74,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 40 °C",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 36.45,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 60 °C",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 41.89,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 80 °C",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 44.99,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 100 °C",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_onset",
+      "value": 45.02,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 120 °C",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 35.84,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 20 °C",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 36.83,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 40 °C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 41.48,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 60 °C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 47.39,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 80 °C",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 49.56,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 100 °C",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature_midpoint",
+      "value": 50.5,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 120 °C",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 29.0,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 20 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 34.3,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 40 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 36.9,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 60 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 41.18,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 80 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 44.33,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 100 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 45.38,
+      "unit": "°C",
+      "conditions": "UV curing ambient temperature 120 °C; tan δ peak",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value_range": "34 N cm^-2 or more",
+      "unit": "N cm^-2",
+      "conditions": "Non-pattern NOA 63 pad, adhesion-on mode, preload",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value_range": "23 N cm^-2 or more",
+      "unit": "N cm^-2",
+      "conditions": "Micro-lens pattern SMP dry adhesive, adhesion-on mode, preload",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value": 13,
+      "unit": "N cm^-2",
+      "conditions": "Non-pattern NOA 63 pad, adhesion-off mode, residual adhesion",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value_range": "19-24 N cm^-2",
+      "unit": "N cm^-2",
+      "conditions": "Micro-lens pattern SMP dry adhesive; repeated adhesion on-off 40 times; adhesion-on mode",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value_range": "20-25 N cm^-2 or more",
+      "unit": "N cm^-2",
+      "conditions": "Preload 240 N cm^-2; samples preloaded at temperatures >55 °C then cooled to 20 °C; adhesion-on mode",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "pull_off_strength",
+      "value_range": "1.5 N cm^-2 or less",
+      "unit": "N cm^-2",
+      "conditions": "Micro-lens pattern SMP dry adhesive; adhesion-off mode",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.09,
+      "unit": "µm",
+      "conditions": "Glass substrate",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.645,
+      "unit": "µm",
+      "conditions": "Metal substrate",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.347,
+      "unit": "µm",
+      "conditions": "Plastic substrate",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.752,
+      "unit": "µm",
+      "conditions": "Wood substrate",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 3.012,
+      "unit": "µm",
+      "conditions": "Paper substrate",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 1.355,
+      "unit": "µm",
+      "conditions": "Prism substrate",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.251,
+      "unit": "µm",
+      "conditions": "Back surface of silicon wafer",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "surface_roughness",
+      "value": 0.437,
+      "unit": "µm",
+      "conditions": "Nano-line substrate",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "micro_lens_pattern_diameter",
+      "value": 200,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "micro_lens_pattern_height",
+      "value": 90,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "micro_lens_pattern_spacing",
+      "value": 400,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "micro_lens_pattern_diameter",
+      "value": 200,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "micro_lens_pattern_height",
+      "value": 90,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "ambient temperature during UV photopolymerization affecting reaction speed and the formation of the cured polymer network",
+      "response_property": "glass transition temperature",
+      "direction": "↑",
+      "material_family": "UV-curable mercapto-ester acrylate shape memory polymer (NOA 63)",
+      "scope_features": "When ambient temperature during UV curing increases, photopolymerization proceeds rapidly and enables higher molecular weight and more cross-linked networks, increasing Tg; lower temperatures slow photopolymerization and reduce Tg.",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "difference between ambient temperature during UV curing and earlier ambient temperature",
+      "response_property": "adhesion switching temperature",
+      "direction": "↑",
+      "material_family": "UV-curable mercapto-ester acrylate shape memory polymer (NOA 63) dry adhesive",
+      "scope_features": "Higher Tg samples transform to the rubbery state at higher temperatures, so conformal contact and shape recovery occur at higher temperature ranges; lower Tg samples do so at lower ranges.",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increase in contact area achieved by deforming micro-lens patterns into conformal contact",
+      "response_property": "adhesion force",
+      "direction": "↑",
+      "material_family": "shape memory polymer dry adhesive micro-lens pattern",
+      "scope_features": "Under the stated contact-mechanics analysis, adhesion force depends on contact area when material properties, microstructure size, height, and density are assumed the same.",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "shape memory recovery of the micro-lens pattern reducing surface contact area",
+      "response_property": "pull-off strength",
+      "direction": "↓",
+      "material_family": "shape memory polymer dry adhesive",
+      "scope_features": "Applies to adhesion-off mode where recovery of the deformed micro-lens pattern reduces contact with the substrate; non-pattern pads retain residual adhesion.",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    }
+  ]
+}

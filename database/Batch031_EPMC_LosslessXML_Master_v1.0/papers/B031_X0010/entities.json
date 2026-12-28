@@ -1,0 +1,772 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "polyacrylamide",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylamide",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "lithium phenyl-2,4,6-trimethylbenzoylphosphinate",
+      "material_type": "photoinitiator",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PAM with bound water",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "bound water",
+          "amount": 11,
+          "unit": "wt.%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "water",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "anhydrous PAM",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "DLP 3D printing and stepwise dehydration of PAM",
+      "process_stage": "synthesis_and_post-treatment",
+      "material": "MC_004",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_005"
+      ],
+      "operations": [
+        "digital light processing (DLP) 3D printing of acrylamide ink",
+        "stepwise dehydration under a controlled thermal ramp to 85°C",
+        "vacuum drying to remove free water while preserving bound water"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "VPP printing of PAM from 65 wt.% acrylamide ink and drying at 85°C",
+      "process_stage": "synthesis_and_post-treatment",
+      "material": "MC_004",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_005"
+      ],
+      "operations": [
+        "vat photopolymerization (VPP) printing from an ink containing 65 wt.% acrylamide and 0.5 wt.% LAP",
+        "drying at 85°C until constant weight"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Bulk solution photopolymerization of 65 wt.% acrylamide formulation",
+      "process_stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_005"
+      ],
+      "operations": [
+        "bulk solution photopolymerization of the same 65 wt.% acrylamide formulation"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Further drying of PAM at 180°C under vacuum",
+      "process_stage": "post-treatment",
+      "material": "MC_006",
+      "source_process_ref": "PC_001",
+      "operations": [
+        "drying at elevated temperatures (180°C, vacuum)"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Photo-DSC of acrylamide formulations",
+      "method": "photo-differential scanning calorimetry (Photo-DSC)",
+      "sample": "acrylamide formulations from 30 to 65 wt.%",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thermogravimetric analysis of PAM samples",
+      "method": "thermogravimetric analysis (TGA)",
+      "sample": "PAM samples printed from various acrylamide concentrations and dried at 85°C",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Couple TGA-mass spectrometry",
+      "method": "thermogravimetric analysis with mass spectrometry (TGA‐MS)",
+      "sample": "PAM with bound water",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "ATR Fourier-transform infrared spectroscopy",
+      "method": "ATR Fourier-transform infrared (FT–IR) spectroscopy",
+      "sample": "65% PAM samples before and after removal of free water",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Small-angle X-ray scattering",
+      "method": "small-angle X-ray scattering (SAXS)",
+      "sample": "PAM printed from inks containing 30, 50, and 65 wt.% acrylamide",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Scanning electron microscopy",
+      "method": "scanning electron microscopy (SEM)",
+      "sample": "PAM printed from 65 wt.% acrylamide ink",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Differential scanning calorimetry",
+      "method": "differential scanning calorimetry (DSC)",
+      "sample": "PAM prepared from different acrylamide concentrations",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "UL-94 vertical burning test",
+      "method": "UL-94 vertical burning test",
+      "sample": "PAM with bound water and PMMA control",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Molecular dynamics simulations",
+      "method": "molecular dynamics (MD) simulations",
+      "sample": "PAM at water contents of 0, 11, and 20 wt.%",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "tensile_modulus",
+      "value": 9.2,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "tensile_strength",
+      "value": 140,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "flexural_strength",
+      "value": 197,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "compressive_strength",
+      "value": 178,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "limiting_oxygen_index",
+      "value": 46,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "property": "water_content",
+      "value": 11,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_004",
+      "property": "tensile_strength",
+      "value": 2.73,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_004",
+      "property": "tensile_modulus",
+      "value": 0.63,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "tensile_modulus",
+      "value": 9.2,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "tensile_strength",
+      "value": 140,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "flexural_strength",
+      "value": 197,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "flexural_modulus",
+      "value": 7.0,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "compressive_strength",
+      "value": 178,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_004",
+      "process": "PC_002",
+      "property": "load_support",
+      "value": "supported a 60 kg load without breaking",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_004",
+      "process": "PC_002",
+      "property": "weight_gain",
+      "value": 0.84,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_002",
+      "property": "reaction_enthalpy",
+      "value_range": "211 to 528",
+      "unit": "J g−1",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "property": "glass_transition_temperature",
+      "value": 151,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "property": "glass_transition_temperature",
+      "value": 179,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "property": "tensile_strength",
+      "value": 0.28,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "property": "tensile_strength",
+      "value": 29.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "property": "tensile_strength",
+      "value": 98.8,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "property": "tensile_strength",
+      "value": 140.0,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_004",
+      "property": "optimum_water_content",
+      "value": 11.0,
+      "unit": "wt.%",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_004",
+      "property": "mechanical_behavior",
+      "value": "brittle and weakened",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "property": "weight_loss_event",
+      "value": "approximately 200",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "property": "degradation_temperature",
+      "value": "approximately 250",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "property": "backbone_scission_temperature",
+      "value": "around 400",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "property": "viscosity_average_molecular_weight",
+      "value": 960000.0,
+      "unit": "g/mol",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_004",
+      "property": "limiting_oxygen_index",
+      "value": 46,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_004",
+      "protocol": "TP_008",
+      "property": "self_extinguishing_time",
+      "value": "within one second of flame removal",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_004",
+      "property": "interior_temperature_during_flame_exposure",
+      "value": "remained below 200",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_004",
+      "property": "co2_evolution_window",
+      "value_range": "350 to 420",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "fraction_of_water_in_linear_nanoclusters",
+      "value": 98,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "fraction_of_water_monomers",
+      "value": 40,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "average_h_bonds_per_water_molecule",
+      "value": 3.1,
+      "unit": "H bonds",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "median_h_bond_distance",
+      "value": 0.19,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "median_h_bond_angle",
+      "value": 155,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "increase_in_pam_water_h_bonds",
+      "value": 73,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_006",
+      "protocol": "TP_009",
+      "property": "intrachain_h_bond_fraction",
+      "value": 55,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_004",
+      "protocol": "TP_009",
+      "property": "fraction_of_water_in_interchain_nanoclusters",
+      "value": 95.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "bound water forms strong PAM–water–PAM hydrogen-bond networks that surpass direct PAM–PAM interactions",
+      "response_property": "mechanical reinforcement (tensile modulus and tensile strength)",
+      "direction": "increase",
+      "material_family": "polyacrylamide containing bound water",
+      "scope_features": "confined bound water in the PAM matrix; free water instead plasticizes PAM into a soft gel",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_009",
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "bound water organizes into linear nanoclusters that are predominantly interchain H-bond bridges and maintain a dynamic H-bond network under deformation",
+      "response_property": "interchain cohesion, stress transfer, and mechanical reinforcement",
+      "direction": "increase",
+      "material_family": "polyacrylamide with bound water",
+      "scope_features": "bound-water state at the equilibrium bound-water fraction; free water forms nonlinear clusters and plasticizes the matrix",
+      "support_list": [
+        "PR_033",
+        "PR_034",
+        "PR_035",
+        "PR_036",
+        "PR_037",
+        "PR_038",
+        "PR_040"
+      ],
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "bound water substitutes weaker PAM–PAM H bonds with stronger PAM–water H bonds and shifts from coiled chains with intrachain H bonds to interchain bridging nanoclusters",
+      "response_property": "hydrogen-bond network density and resistance to chain sliding",
+      "direction": "increase",
+      "material_family": "PAM with bound water versus fully dried PAM",
+      "scope_features": "comparison of bound-water PAM with fully dried PAM; PAM–water O_PAM–H_water forms the strongest bonds",
+      "support_list": [
+        "PR_036",
+        "PR_037",
+        "PR_038",
+        "PR_039",
+        "PR_040"
+      ],
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "free water forms larger nonlinear water clusters and increases mobility of water molecules and PAM chains",
+      "response_property": "plasticization and weakening of PAM strength",
+      "direction": "decrease",
+      "material_family": "polyacrylamide containing excess free water",
+      "scope_features": "water content above the bound-water regime; larger nonlinear clusters expand the PAM matrix and reduce effective H-bond density",
+      "support_list": [
+        "PR_019",
+        "PR_020",
+        "PR_021",
+        "PR_022"
+      ],
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "high acrylamide concentration during vat photopolymerization lowers the water-to-acrylamide ratio and eliminates crosslinker, promoting chain entanglement; layer-by-layer curing dissipates heat",
+      "response_property": "densely entangled polymer network and high mechanical strength",
+      "direction": "increase",
+      "material_family": "3D-printed PAM from acrylamide inks",
+      "scope_features": "vat photopolymerization from high acrylamide concentration inks without chemical crosslinker; not bulk solution polymerization under runaway exothermic conditions",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "dense packing of PAM chains at high acrylamide concentration reduces chain mobility",
+      "response_property": "glass transition temperature and mechanical performance",
+      "direction": "increase",
+      "material_family": "PAM prepared from different acrylamide concentrations",
+      "scope_features": "increasing acrylamide concentration from 30 to 65 wt.%",
+      "support_list": [
+        "PR_017",
+        "PR_018"
+      ],
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "high acrylamide loading suppresses void formation during drying",
+      "response_property": "mechanical strength and modulus",
+      "direction": "increase",
+      "material_family": "3D-printed PAM from acrylamide inks",
+      "scope_features": "high acrylamide concentration yields a nearly void-free dense structure; lower concentrations develop voids during drying",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "synergistic flame-retardant mechanism: rapid release of bound water cools and creates a porous thermal barrier; amide degradation releases NH3; progressive imide formation stabilizes the protective residue",
+      "response_property": "self-extinguishing capability and flame resistance (limiting oxygen index)",
+      "direction": "increase",
+      "material_family": "PAM with bound water",
+      "scope_features": "intrinsic self-extinguishing without additive flame retardants; anhydrous PAM also self-extinguishes but with less pronounced foaming and pore formation",
+      "support_list": [
+        "PR_005",
+        "PR_029",
+        "PR_030",
+        "PR_031",
+        "PR_032"
+      ],
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    }
+  ]
+}

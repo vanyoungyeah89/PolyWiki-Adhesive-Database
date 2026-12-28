@@ -1,0 +1,636 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "carbon nanotube fibers",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "pristine CNT fibers",
+      "material_type": "nanomaterial",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "CNTF-n (TiO2-coated CNT fibers)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_006",
+          "role": "coating"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "CNTM-n (TiO2-coated CNT membranes)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_005",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_006",
+          "role": "coating"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "pristine CNT membranes",
+      "material_type": "nanomaterial",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "amorphous TiO2",
+      "material_type": "inorganic",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "plasma-pretreated CNT fibers (CNTF-P)",
+      "material_type": "surface_modified_nanomaterial",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "CNT/PVA composite fibers",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "carbon_nanotube"
+        },
+        {
+          "ref": "MC_009",
+          "role": "polymer_matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "polyvinyl alcohol",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_007",
+      "stage": "post-treatment",
+      "operation": "O2 plasma pretreatment of CNTFs/CNTMs",
+      "parameters": [
+        {
+          "name": "treatment_time",
+          "value": 10,
+          "unit": "min"
+        }
+      ],
+      "inputs": [
+        "MC_002"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_003",
+      "stage": "synthesis",
+      "operation": "atomic layer deposition of amorphous TiO2 from TIP and H2O",
+      "parameters": [
+        {
+          "name": "reaction_temperature",
+          "value": 150,
+          "unit": "°C"
+        },
+        {
+          "name": "reactor_pressure",
+          "value": 0.5,
+          "unit": "torr"
+        },
+        {
+          "name": "duration_range",
+          "value": "5 min to 20 hours"
+        },
+        {
+          "name": "N2_purge_flow_rate",
+          "value": 50,
+          "unit": "sccm"
+        },
+        {
+          "name": "TIP_pulse_exposure_purge",
+          "value": "0.2, 8, 25"
+        },
+        {
+          "name": "H2O_pulse_exposure_purge",
+          "value": "0.1, 8, 25"
+        },
+        {
+          "name": "tip_heating_temperature",
+          "value": 80,
+          "unit": "°C"
+        },
+        {
+          "name": "h2o_temperature",
+          "value": 30,
+          "unit": "°C"
+        }
+      ],
+      "inputs": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_001",
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "operation": "atomic layer deposition of amorphous TiO2 on CNT membranes",
+      "parameters": [
+        {
+          "name": "reaction_temperature",
+          "value": 150,
+          "unit": "°C"
+        },
+        {
+          "name": "reactor_pressure",
+          "value": 0.5,
+          "unit": "torr"
+        },
+        {
+          "name": "duration_range",
+          "value": "5 min to 20 hours"
+        }
+      ],
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_001",
+      "stage": "post-treatment",
+      "operation": "ultrasonic cleaning in ethanol, acetone and deionized water",
+      "parameters": [
+        {
+          "name": "duration",
+          "value": 60,
+          "unit": "min"
+        },
+        {
+          "name": "drying_temperature",
+          "value": 105,
+          "unit": "°C"
+        },
+        {
+          "name": "drying_time",
+          "value": 20,
+          "unit": "min"
+        }
+      ],
+      "inputs": [
+        "MC_002"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "XPS chemical state analysis",
+      "technique": "X-ray photoelectron spectroscopy",
+      "instrument": "SPM-9700, SHIMADZU",
+      "parameters": [
+        {
+          "name": "x_ray_source",
+          "value": "Al-Kα, 1486.6 eV"
+        },
+        {
+          "name": "vacuum",
+          "value": "1 × 10^−9 mbar"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "XRD phase composition analysis",
+      "technique": "X-ray diffraction",
+      "instrument": "Bruker D8 Advance Diffractometer",
+      "parameters": [
+        {
+          "name": "x_ray_source",
+          "value": "Cu-Kα"
+        },
+        {
+          "name": "scan_rate",
+          "value": 5,
+          "unit": "°/min"
+        },
+        {
+          "name": "2theta_range",
+          "value": "5° to 90°"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Raman defect analysis",
+      "technique": "Raman spectroscopy",
+      "instrument": "LabRam HR800, Horiba Jobin-Yvon",
+      "parameters": [],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "accelerated laundering durability test",
+      "technique": "laundering durability testing per AATCC 61-2009",
+      "parameters": [
+        {
+          "name": "standard",
+          "value": "AATCC 61-2009"
+        },
+        {
+          "name": "cycles",
+          "value": 2000
+        }
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "UV irradiation resistance test",
+      "technique": "accelerated UV irradiation aging",
+      "parameters": [
+        {
+          "name": "irradiance",
+          "value": 407.5,
+          "unit": "W/m^2"
+        },
+        {
+          "name": "temperature",
+          "value": 50,
+          "unit": "°C"
+        },
+        {
+          "name": "duration",
+          "value": "more than 10 months"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "angle-resolved reflection spectroscopy",
+      "technique": "angle-resolved microspectroscopy",
+      "instrument": "ARM160, Ideaoptics, China",
+      "parameters": [
+        {
+          "name": "incident_angles",
+          "value": "0°, 10°, 20°, 30°, 40°, 50°, and 60°"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_004",
+      "property": "fiber_diameter",
+      "value_range": "60 to 150",
+      "unit": "μm",
+      "value_type": "range",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_004",
+      "property": "membrane_thickness",
+      "value_range": "10 to 50",
+      "unit": "μm",
+      "value_type": "range",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_002",
+      "property": "TiO2_coating_thickness",
+      "value_range": "5 to 300",
+      "unit": "nm",
+      "value_type": "range",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "Raman_D_band_position",
+      "value": 1360,
+      "unit": "cm^−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "Raman_G_band_position",
+      "value": 1580,
+      "unit": "cm^−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_002",
+      "property": "color",
+      "value": "indigo, yellow-brown, blue, purple, and green",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_002",
+      "process": "PC_004",
+      "property": "color",
+      "value": "pure black",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "angle_resolved_reflection_peak_1_position",
+      "value": 545,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "angle_resolved_reflection_peak_2_position",
+      "value": 778,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "laundering_durability_cycles",
+      "value": ">2000",
+      "unit": "cycles",
+      "value_type": "inequality",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "UV_irradiation_resistance_duration",
+      "value": ">10",
+      "unit": "months",
+      "value_type": "inequality",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "UV_irradiation_equivalent_ambient_duration",
+      "value": 227,
+      "unit": "years",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_003",
+      "process": "PC_002",
+      "property": "fire_resistance_duration",
+      "value": 8,
+      "unit": "hours",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_002",
+      "process": "PC_004",
+      "property": "fire_retardance_failure_time",
+      "value": "several seconds",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "thin-film interference between the TiO2 coatings and the surface of CNTFs",
+      "response_property": "structural coloration",
+      "direction": "non-monotonic",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "apparent color depends strongly on TiO2 coating thickness",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "synergistic thin-film interference between the TiO2 coatings and CNTF surface together with reflection, refraction, and scattering from nanoscale wrinkles and particle-like humps on the TiO2 coating surfaces",
+      "response_property": "apparent structural color",
+      "direction": "non-monotonic",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "dependence of peak positions on thickness is complicated rather than simply linear because CNTFs have hierarchical rough surfaces and the TiO2 coatings have rough wrinkle/hump surfaces",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Bragg diffraction and averaging of incident light by adjacent fibers as incident angle increases",
+      "response_property": "angle-resolved reflection peak position",
+      "direction": "down",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "observed for CNTF-2500 as incident angle increases from 0° to 60°",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "difference in surface morphology between CNTFs and CNTMs",
+      "response_property": "structural color",
+      "direction": "non-monotonic",
+      "material_family": "TiO2-coated carbon nanotube fibers and membranes",
+      "scope_features": "at the same ALD cycle number, CNTF and CNTM colors were not exactly the same; structural colors are sensitive to surface morphology and structure",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "denser packing of CNTs caused by the TiO2 coating",
+      "response_property": "electrical performance (current-voltage behavior)",
+      "direction": "up",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "attributed to decreased electrical contact resistance inside the CNTFs",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "chemical bonds formed during ALD between the TiO2 coatings and functional groups on the CNTF surface",
+      "response_property": "tensile strength",
+      "direction": "up",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "increases internal interaction between CNTs inside the fibers and increases overall mechanical strength for thin TiO2 coating thicknesses",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "brittleness of TiO2 coatings with increasing coating thickness",
+      "response_property": "tensile strength and breaking strain",
+      "direction": "down",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "a thick layer of TiO2 coating causes a decrease of tensile strength and breaking strains",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "self-limiting chemical bonding reaction of ALD at the interface between TiO2 coatings and CNTs, forming C─O─Ti bonding",
+      "response_property": "adhesion and durability of TiO2 coatings",
+      "direction": "up",
+      "material_family": "TiO2-coated carbon nanotube fibers",
+      "scope_features": "C─O─Ti bonding between TiO2 and CNTs resulted in strong adhesion and durability of TiO2 coatings",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    }
+  ]
+}

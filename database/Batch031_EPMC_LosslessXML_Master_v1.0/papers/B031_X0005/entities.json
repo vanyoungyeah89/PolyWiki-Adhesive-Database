@@ -1,0 +1,544 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "pDOPA-AD-MEA",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 1,
+          "unit": "g",
+          "basis": "feed"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 1.5,
+          "unit": "g",
+          "basis": "feed"
+        },
+        {
+          "ref": "MC_004",
+          "role": "monomer",
+          "amount": 4,
+          "unit": "g",
+          "basis": "feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "DOPA monomer",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "AD monomer",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "MEA",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "pNIPAM-CD",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "monomer",
+          "amount": 2.26,
+          "unit": "g",
+          "basis": "feed"
+        },
+        {
+          "ref": "MC_007",
+          "role": "host_moiety",
+          "amount": 0.2,
+          "unit": "g",
+          "basis": "feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "N-isopropylacrylamide",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "amino-β-cyclodextrin",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "AD-MEA control copolymer",
+      "material_type": "copolymer",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        "Dissolved 1 g of DOPA monomer, 4 g of MEA, and 1.5 g of AD monomer separately in 15 ml of degassed DMF under nitrogen.",
+        "Stirred at room temperature for 20 min, followed by addition of 60 mg of AIBN.",
+        "Degassed three times (freeze–vacuum–thaw–nitrogen purging).",
+        "Agitated for 12 h at 80 °C.",
+        "Removed DMF using a rotary evaporator.",
+        "Dissolved crude product in 5 ml of THF.",
+        "Purified by three repeats of precipitation in 50 ml of ethyl alcohol at 4 °C using a centrifuge at 8000 rpm for 30 min."
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_005",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "operations": [
+        "Dissolved 2.26 g of N-isopropylacrylamide and 30 mg of glycidyl methacrylate separately in 10 ml of degassed DMF under nitrogen and stirred at room temperature for 1 h.",
+        "Added 20 mg of AIBN under nitrogen protection.",
+        "Polymerized for 4 h at 80 °C.",
+        "Added 0.2 g of amino-β-cyclodextrin and agitated for 10 h at 80 °C.",
+        "Purified in 30 ml of hot water using a centrifuge at 10,000 r.p.m. for 20 min."
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_001",
+      "stage": "processing",
+      "involves_materials": [
+        "MC_005"
+      ],
+      "operations": [
+        "Cleaned silicon substrate in Piranha solution containing sulfuric acid (97% H2SO4) and hydrogen peroxide.",
+        "Dip coated cleaned silicon substrate in ethanol solution of pDOPA-AD-MEA (5 mg ml−1) for ~20 min at 70 °C.",
+        "Immersed silicon surface into pNIPAM-CD solution (5 mg ml−1) for 30–120 min for self-assembly."
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "technique": "Atomic force microscopy (AFM) with temperature controller",
+      "specimen": "Adhesive coating on silicon substrate",
+      "conditions": {
+        "tip": "Bruker, NP-S10 Si3N4 tip",
+        "temperature": [
+          "40 °C",
+          "25 °C"
+        ],
+        "environment": "wet environment"
+      },
+      "procedure": "AFM tip was brought into contact with the adhesive coating, then retracted; force applied to separate tip from adhesive coating surface was determined as adhesion force.",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "technique": "Universal testing machine (UTM)",
+      "specimen": "Adhesive coating (~90 μm thick) on 1.5×1.5 cm silicon substrate; target substrate",
+      "conditions": {
+        "load_cell": "200 N",
+        "crosshead_speed": "10 mm min−1 in tensile mode",
+        "applied_load": "1 N",
+        "contact_time": "0 s",
+        "local_temperature": [
+          "40 °C",
+          "25 °C"
+        ],
+        "environment": "wet"
+      },
+      "procedure": "A silicon substrate decorated with adhesive coating was tightly fixed to a chamber and another thoroughly cleaned silicon substrate was used as target surface. After compression for 0 s with a load of 1 N, the two surfaces were separated and interfacial adhesion strength was determined from the adhesion force curve.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "technique": "X-ray photoelectron spectroscopy (XPS)",
+      "specimen": "Silicon surface, pDOPA-AD-MEA coating, adhesive coating",
+      "conditions": {
+        "instrument": "ESCALAB 250Xi multifunctional spectrometer, Thermo Fisher",
+        "radiation": "Al Kα"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "technique": "Attenuated total reflection infrared spectroscopy (ATR-IR)",
+      "specimen": "Adhesive coating",
+      "conditions": {
+        "instrument": "Nicolet iS 10 instrument (Thermal Nicolet Corporation)"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "technique": "Sessile water droplet contact angle (CA)",
+      "specimen": "Adhesive coating",
+      "conditions": {
+        "instrument": "DSA-100 optical contact angle meter (Kruss Company, Ltd., Germany)",
+        "temperatures": [
+          "25 °C",
+          "40 °C"
+        ]
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "underwater adhesion force",
+      "value": 23,
+      "unit": "nN",
+      "value_type": "numerical",
+      "conditions": "local temperature above LCST, 40 °C",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "underwater adhesion force",
+      "value": 2.2,
+      "unit": "nN",
+      "value_type": "numerical",
+      "conditions": "local temperature below LCST, 25 °C",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "work of adhesion",
+      "value": 4370,
+      "unit": "mJ m−2",
+      "value_type": "numerical",
+      "conditions": "wet environment, 40 °C",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "work of adhesion",
+      "value": 182,
+      "unit": "mJ m−2",
+      "value_type": "numerical",
+      "conditions": "underwater environment, 25 °C",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength",
+      "value": 4,
+      "unit": "kPa",
+      "value_type": "numerical",
+      "conditions": "immersed in 1 M NaCl, KCl, MgCl2 or ZnCl2 solutions, 40 °C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength",
+      "value": "no measurable adhesion",
+      "value_type": "categorical",
+      "conditions": "immersed in 1 M FeCl3 solution, 40 °C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength (pH effect)",
+      "value": "~50% reduction",
+      "value_type": "categorical",
+      "conditions": "solution pH 9.51",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength (pH effect)",
+      "value": "no pronounced adhesion",
+      "value_type": "categorical",
+      "conditions": "solution pH 10.66",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength",
+      "value": 1.8,
+      "unit": "kPa",
+      "value_type": "numerical",
+      "conditions": "AD-MEA control copolymer without DOPA, assembled with pNIPAM-CD",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength after cycling",
+      "value": "above 4",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "conditions": "after 50 cycles of successive adhesion test",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion stability",
+      "value": ">36",
+      "unit": "h",
+      "value_type": "numerical",
+      "conditions": "wet environment",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "static water contact angle",
+      "value": 82,
+      "unit": "°",
+      "value_type": "numerical",
+      "conditions": "40 °C",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "static water contact angle",
+      "value": 41,
+      "unit": "°",
+      "value_type": "numerical",
+      "conditions": "room temperature",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "adhesive coating thickness",
+      "value": 115,
+      "unit": "nm",
+      "value_type": "numerical",
+      "conditions": "wet environment, 25 °C",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "adhesive coating thickness",
+      "value": 90,
+      "unit": "nm",
+      "value_type": "numerical",
+      "conditions": "wet environment, 40 °C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "LCST tuning range",
+      "value_range": "32–40",
+      "unit": "°C",
+      "value_type": "range",
+      "conditions": "different pNIPAM to CD monomer proportion in host copolymer pNIPAM-CD",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength",
+      "value": "~20-fold larger at 40 °C than at 25 °C",
+      "value_type": "categorical",
+      "conditions": "macroscopic UTM measurement, 40 °C vs 25 °C",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "underwater adhesion strength relative to 3M double-sided tape",
+      "value": "five times larger",
+      "value_type": "categorical",
+      "conditions": "wet environment",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "pNIPAM side chains form intermolecular hydrogen bonding with adjacent water molecules and infuse water, swelling; host–guest confinement spatially stabilizes DOPA underneath the swollen pNIPAM chains.",
+      "response_property": "underwater adhesion strength",
+      "direction": "↓",
+      "material_family": "pDOPA-AD-MEA/pNIPAM-CD wet adhesive coating",
+      "scope_features": "Below LCST in a wet environment.",
+      "support_list": [
+        "PR_002",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Exposure above LCST breaks intermolecular hydrogen bonding of pNIPAM with water, collapses pNIPAM side chains, and reexposes the adhesive DOPA moiety.",
+      "response_property": "underwater adhesion strength",
+      "direction": "↑",
+      "material_family": "pDOPA-AD-MEA/pNIPAM-CD wet adhesive coating",
+      "scope_features": "Above LCST in a wet environment.",
+      "support_list": [
+        "PR_001",
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Fe3+ binds the DOPA moiety and forms Fe(DOPA)3 cross-links.",
+      "response_property": "underwater adhesion strength",
+      "direction": "↓",
+      "material_family": "pDOPA-AD-MEA/pNIPAM-CD wet adhesive coating",
+      "scope_features": "In 1 M FeCl3 solution at 40 °C.",
+      "support_list": [
+        "PR_006"
+      ],
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    }
+  ]
+}

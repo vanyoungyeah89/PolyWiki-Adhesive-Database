@@ -1,0 +1,493 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "HBA-BA",
+      "material_type": "benzoxazine_monomer",
+      "components": [],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "iB-PEO-148 monomer",
+      "material_type": "imine_benzoxazine_monomer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "reactant",
+          "amount": 6.103,
+          "unit": "g",
+          "basis": null
+        },
+        {
+          "ref": "MC_003",
+          "role": "reactant",
+          "amount": 1.973,
+          "unit": "g",
+          "basis": null
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PEO-148",
+      "material_type": "diamine",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "p(iB-PEO-148) network",
+      "material_type": "imine_benzoxazine_network",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "HBA-BA synthesis",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "inputs": [],
+      "operations": [
+        {
+          "operation": "charge aqueous formalin and adjust pH to 9 with 1 M NaOH, add toluene",
+          "temperature": null,
+          "duration": null
+        },
+        {
+          "operation": "add BA dropwise and stir at 35 °C for 1 h",
+          "temperature": 35,
+          "unit": "°C",
+          "duration": 1,
+          "duration_unit": "h"
+        },
+        {
+          "operation": "add HBA and reflux for 24 h",
+          "temperature": null,
+          "duration": 24,
+          "duration_unit": "h"
+        },
+        {
+          "operation": "cool to room temperature, wash organic phase three times with deionized water, dry over anhydrous magnesium sulfate",
+          "temperature": null,
+          "duration": null
+        },
+        {
+          "operation": "concentrate in rotary evaporator to approximately 400 mL, refrigerate to crystallize",
+          "temperature": null,
+          "duration": null
+        },
+        {
+          "operation": "filter, wash with cold toluene, dry in vacuum oven at 40 °C overnight",
+          "temperature": 40,
+          "unit": "°C",
+          "duration": null
+        }
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "iB-PEO-148 monomer synthesis",
+      "material": "MC_002",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_003"
+      ],
+      "operations": [
+        {
+          "operation": "melt HBA-BA at 100 °C in scintillation vial",
+          "temperature": 100,
+          "unit": "°C",
+          "duration": null
+        },
+        {
+          "operation": "add PEO-148 dropwise and stir at 100 °C for 1 h",
+          "temperature": 100,
+          "unit": "°C",
+          "duration": 1,
+          "duration_unit": "h"
+        },
+        {
+          "operation": "increase temperature to 120 °C and stir for 1 h under vacuum",
+          "temperature": 120,
+          "unit": "°C",
+          "duration": 1,
+          "duration_unit": "h",
+          "atmosphere": "vacuum"
+        }
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "p(iB-PEO-148) network polymerization",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002"
+      ],
+      "operations": [
+        {
+          "operation": "heat monomer to 120 °C and pour into high-temperature silicone mold",
+          "temperature": 120,
+          "unit": "°C",
+          "duration": null
+        },
+        {
+          "operation": "hold at 120 °C for 1 h in vacuum oven at −28 inHg to remove trapped air",
+          "temperature": 120,
+          "unit": "°C",
+          "duration": 1,
+          "duration_unit": "h",
+          "pressure": "−28 inHg"
+        },
+        {
+          "operation": "transfer molds to convection oven preheated to 120 °C",
+          "temperature": 120,
+          "unit": "°C",
+          "duration": null
+        },
+        {
+          "operation": "increase temperature at 2 °C/min to 180 °C",
+          "temperature": 180,
+          "unit": "°C",
+          "heating_rate": 2,
+          "heating_rate_unit": "°C/min"
+        },
+        {
+          "operation": "hold at 180 °C for 2 h",
+          "temperature": 180,
+          "unit": "°C",
+          "duration": 2,
+          "duration_unit": "h"
+        }
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "NMR characterization",
+      "technique": "Nuclear magnetic resonance (NMR) spectroscopy",
+      "instrument": "Bruker Avance 600 MHz NMR spectrometer",
+      "parameters": {},
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "ATR-FTIR spectroscopy",
+      "technique": "Attenuated total reflectance Fourier-transform infrared (ATR-FTIR) spectroscopy",
+      "instrument": "PerkinElmer Frontier spectrometer",
+      "parameters": {},
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "TGA in nitrogen and air",
+      "technique": "Thermogravimetric analysis (TGA)",
+      "instrument": "TA Instruments Q-50 TGA (nitrogen); TA Instruments Discovery 5500 (air)",
+      "parameters": {
+        "sample_mass": "~10 mg/mL",
+        "pan": "platinum pans",
+        "temperature_range": "to 900 °C",
+        "heating_rate": "10 °C/min"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "DSC",
+      "technique": "Differential scanning calorimetry (DSC)",
+      "instrument": "TA Instruments Discovery Series 2500 DSC",
+      "parameters": {
+        "pan": "aluminum hermetic pans",
+        "sample_mass_monomer": "~3 mg",
+        "sample_mass_network": "~8 mg",
+        "temperature_range": "−50 to 250 °C",
+        "heating_rate": "5 °C/min"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "DMA in tension",
+      "technique": "Dynamic mechanical analysis (DMA) in tension",
+      "instrument": "TA Instruments Q800 DMA",
+      "parameters": {
+        "specimen_dimensions": "approximately 30 mm × 5 × 1 mm",
+        "temperature_range": "−100 to 220 °C",
+        "heating_rate": "3 °C/min",
+        "frequency": "1 Hz",
+        "strain_amplitude": "0.05%",
+        "Tg_definition": "temperature corresponding to maximum of tanδ"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Shear rheology strain amplitude sweep",
+      "technique": "Strain amplitude sweep",
+      "instrument": "TA Instruments ARES G2 strain-controlled rheometer",
+      "parameters": {
+        "geometry": "8 mm stainless-steel parallel plates",
+        "atmosphere": "air",
+        "frequency": "10 rad/s",
+        "strain_range": "beginning at 0.01%",
+        "strain_increment": "logarithmically increased"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Stress relaxation",
+      "technique": "Stress relaxation",
+      "instrument": "TA Instruments ARES G2 strain-controlled rheometer",
+      "parameters": {
+        "geometry": "8 mm stainless-steel parallel plates",
+        "temperature_interval": "5 °C",
+        "equilibration_time": "600 s",
+        "applied_shear_strain": "1%",
+        "duration": "1000 s"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Small-amplitude oscillatory shear (SAOS)",
+      "technique": "SAOS",
+      "instrument": "TA Instruments ARES G2 strain-controlled rheometer",
+      "parameters": {
+        "geometry": "8 mm stainless-steel parallel plates",
+        "frequency_range": "0.1 to 100 rad/s",
+        "oscillatory_strain": "0.1% (all cases except p­(iB-PPO-2000), 1.0%)",
+        "equilibration_time": "600 s"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_002",
+      "process": "PC_002",
+      "property": "glass_transition_temperature",
+      "value": 12.72,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "melting_point",
+      "value": 57,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value_range": "83.9 to 140.1",
+      "unit": "°C",
+      "notes": "Range reported for p(iB-PEO-X) networks by DMA",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value_range": "−39.4–88.6",
+      "unit": "°C",
+      "notes": "Range reported for p(iB-PPO-X) networks by DMA",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value_range": "116.1–131.8",
+      "unit": "°C",
+      "notes": "Range reported for p(iB-PE-X) networks by DMA",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "multiple relaxation processes with distinct temperature dependences",
+      "response_property": "viscoelastic relaxation behavior requiring separate short- and long-time shift factors",
+      "direction": "non-monotonic",
+      "scope": "p(iBOX) networks in stress relaxation and SAOS; most G, G′, and G″ curves required separate shift factors at short and long time scales",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increased influence of segmental motions at shorter time scales",
+      "response_property": "apparent activation energy",
+      "direction": "↑",
+      "scope": "p(iBOX) vitrimers at short SAOS time scales; heightened temperature dependence attributed to segmental motions",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "high cross-link density restricting segmental mobility at short time scales",
+      "response_property": "apparent activation energy at short SAOS time scales",
+      "direction": "↑",
+      "scope": "p(iB-PE-144), p(iB-PE-116), and p(iB-PEO-104) networks; attribution based on classical rubbery elasticity estimates of cross-link density",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "decreased prominence of chain perturbation and increased prevalence of topology-preserving exchange events at long times during stress relaxation",
+      "response_property": "apparent activation energy at long stress-relaxation time scales",
+      "direction": "↑",
+      "scope": "imine-based vitrimer networks during stress relaxation at long times (>500 s); proposed as a hypothesis",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "greater rigidity of PPO repeat unit from the pendent methyl group",
+      "response_property": "apparent activation energy at short SAOS time scales",
+      "direction": "↑",
+      "scope": "p(iB-PPO-230) compared with p(iB-PEO-220); short-time-scale SAOS behavior associated with segmental motions",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "increased steric hindrance from the pendent methyl group adjacent to the imine bond",
+      "response_property": "apparent activation energy at long stress-relaxation time scales",
+      "direction": "↑",
+      "scope": "p(iB-PPO-230) compared with p(iB-PEO-220); attributed to a higher energy barrier to form the tetrahedral intermediate in the addition–elimination exchange reaction",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "decreased backbone flexibility as PEO segment length decreases",
+      "response_property": "apparent activation energy at shorter time scales",
+      "direction": "↑",
+      "scope": "p(iB-PEO-X) networks; shorter time scales especially influenced by segmental motions",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "backbone polarity",
+      "response_property": "apparent activation energy at long stress-relaxation time scales",
+      "direction": "↑",
+      "scope": "p(iB-PEO-X) networks; increase in E_a,stress^long obtained for p(iB-PEO-220) and p(iB-PEO-148), supporting that backbone polarity may influence exchange kinetics",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "presence of the more polar and flexible PEO repeat unit increasing chain flexibility",
+      "response_property": "apparent activation energy at short time scales",
+      "direction": "↓",
+      "scope": "p(iB-PEO-148) compared with p(iB-PE-172); comparison enabled by approximately equivalent Tg and similar rubbery plateau modulus",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "reduced backbone polarity of the alkyl backbone slowing imine exchange kinetics",
+      "response_property": "apparent activation energy at long stress-relaxation time scales",
+      "direction": "↑",
+      "scope": "p(iB-PE-172) compared with p(iB-PEO-148); the authors conclude that the influence of backbone polarity dominates over the effect of differing extents of chain perturbation at long time scales",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "increased steric hindrance and backbone polarity effects on dynamic exchange",
+      "response_property": "apparent activation energy across different time scales",
+      "direction": "non-monotonic",
+      "scope": "p(iBOX) networks; structural changes have separate, potentially intertwined impacts on network behavior at different time scales",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    }
+  ]
+}
