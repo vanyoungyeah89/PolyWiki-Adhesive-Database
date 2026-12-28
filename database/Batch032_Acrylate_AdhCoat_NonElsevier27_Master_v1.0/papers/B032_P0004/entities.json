@@ -1,0 +1,236 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(L-lactide)-block-poly(γ-methyl-ε-caprolactone)-block-poly(L-lactide) (LML) aliphatic polyester triblock copolymer, LML(72, 0.24)",
+      "material_type": "copolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Sylvalite RE 80HP renewable rosin ester tackifier",
+      "material_type": "tackifier",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "LML/Sylvalite RE 80HP pressure-sensitive adhesive blend",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "base polymer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "tackifier",
+          "amount": 33,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "tackifier",
+          "amount": 50,
+          "unit": "phr",
+          "basis": "phr"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "chloroform",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "raw compost inoculum from Athens, Georgia industrial composting facilities",
+      "material_type": "compost_inoculum",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "cellulose positive control",
+      "material_type": "positive_control",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "name": "Large-scale LML(72, 0.24) triblock copolymer preparation",
+      "stage": "synthesis",
+      "operations": [
+        "Prepare a 50 gram sample of LML(72, 0.24) using the method reported in the original publication"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_003",
+      "name": "PSA blend preparation and drying",
+      "stage": "processing",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_004"
+      ],
+      "operations": [
+        "Blend LML triblock copolymer with Sylvalite RE 80HP rosin ester tackifier in chloroform at 33 wt% or 50 phr tackifier",
+        "Dry in a vacuum oven at 40 °C for 48 h"
+      ],
+      "conditions": {
+        "temperature": "40 °C",
+        "duration": "48 h"
+      },
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_003",
+      "name": "PSA specimen preparation for composting",
+      "stage": "processing",
+      "inputs": [
+        "MC_003"
+      ],
+      "operations": [
+        "Press into approximately 500 μm-thick films at room temperature by laminating between silicone release paper",
+        "Cut laminates into strips",
+        "Submerge strips in liquid nitrogen at −196 °C",
+        "Lift adhesive from siliconized papers while solid",
+        "Crush to pieces about 2 cm or smaller under liquid nitrogen",
+        "Load directly into bioreactors"
+      ],
+      "conditions": {
+        "film_thickness": "approximately 500 μm",
+        "temperature": "room temperature; −196 °C"
+      },
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Modified/scaled ASTM D5338-15 CO2 respirometry composting test",
+      "instrument": "respirometer",
+      "conditions": {
+        "standard": "modified/scaled ASTM D5338-15",
+        "inoculum_mass": "250-gram scale",
+        "temperature": "58 °C and 21 °C",
+        "positive_control": "cellulose in triplicate for each temperature"
+      },
+      "specimen_preparation": "PSA pressed into approximately 500 μm-thick films at room temperature between silicone release paper, cut into strips, submerged in liquid nitrogen at −196 °C, lifted from siliconized paper, crushed to about 2 cm or smaller under liquid nitrogen, and loaded directly into bioreactors.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "absolute_biodegradation",
+      "value": "fully compostable",
+      "value_type": "categorical",
+      "measurement_scope": "industrial composting conditions at 58 °C after about 4 months",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "absolute_biodegradation",
+      "value": 70,
+      "unit": "%",
+      "value_type": "numerical",
+      "qualifier": "almost",
+      "measurement_scope": "ambient temperature at 21 °C after about one year",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "biodegradation_time_projection",
+      "value": "about 2 years",
+      "value_type": "categorical",
+      "measurement_scope": "ambient temperature at 21 °C, with positive slope below PLA block glass transition temperature; author-projected full biodegradation if trend continued",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "disintegration",
+      "value": "complete disintegration",
+      "value_type": "categorical",
+      "measurement_scope": "end of composting testing at 58 °C and 21 °C; no solids larger than 2 mm found; no particles smaller than 2 mm visually apparent or recoverable",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "positive slope of biodegradation behavior at 21 °C, below the glass transition temperature of the PLA blocks",
+      "response_property": "absolute biodegradation / projected full biodegradation",
+      "direction": "↑",
+      "scope": "LML/rosin ester PSA blend under ambient-temperature composting conditions (21 °C), conditional on continuation of the observed trend",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "accelerated aqueous hydrolysis conditions (45 °C in 1M NaOH)",
+      "response_property": "compostability anticipation",
+      "direction": "↓",
+      "scope": "limitations of accelerated aqueous hydrolysis for anticipating compostability of formulated ester-based PSAs",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ]
+}
