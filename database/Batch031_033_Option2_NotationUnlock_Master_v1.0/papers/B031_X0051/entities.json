@@ -1,0 +1,743 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "MRC-SMP precursor solution (20 wt% AUD, 1.5 wt% TBD)",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomers",
+          "amount": 75,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "cross-linker",
+          "amount": 20,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "photoinitiator",
+          "amount": 2,
+          "unit": "wt%",
+          "basis": "total weight of monomers and cross-linker"
+        },
+        {
+          "ref": "MC_005",
+          "role": "catalyst",
+          "amount": 1.5,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "IBoA-BA monomer mixture (75 wt% IBoA, 25 wt% BA)",
+      "material_type": "mixture",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "monomer",
+          "amount": 75,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_007",
+          "role": "monomer",
+          "amount": 25,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Aliphatic urethane diacrylate (AUD, Ebecryl 8413)",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Diphenyl(2,4,6-trimethylbenzoyl) phosphine oxide (TPO)",
+      "material_type": "photoinitiator",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "1,5,7-Triazabicyclo[4.4.0]dec-5-ene (TBD)",
+      "material_type": "catalyst",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Isobornyl acrylate (IBoA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Benzyl acrylate (BA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "MRC-SMP precursor with 0.05 wt% Sudan I",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "base"
+        },
+        {
+          "ref": "MC_009",
+          "role": "UV absorber",
+          "amount": 0.05,
+          "unit": "wt%",
+          "basis": "total weight of the MRC-SMP precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Sudan I",
+      "material_type": "uv_absorber",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Cross-linked MRC-SMP network",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "MRC-SMP precursor with 40 wt% AUD",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "cross-linker",
+          "amount": 40,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "UV photopolymerization of MRC-SMP precursor",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "products": [
+        "MC_010"
+      ],
+      "operations": [
+        "UV irradiation of precursor solution"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Heat treatment of MRC-SMP at 150°C for 40 min (BER)",
+      "stage": "synthesis",
+      "material": "MC_010",
+      "operations": [
+        "Heating at 150°C for 40 min to trigger transesterification-based bond exchange reactions"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Shape memory programming cycle at T_p = T_g + 30°C (105°C)",
+      "stage": "post-treatment",
+      "material": "MC_010",
+      "operations": [
+        "Stretch to 100% strain at T_p",
+        "Cool to 25°C at 2.5°C/min",
+        "Hold at 25°C for 2 min",
+        "Release load",
+        "Reheat to T_p at 2.5°C/min",
+        "Hold at T_p for 1 h"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Interface welding of MRC-SMP parts at 150°C for 2 h",
+      "stage": "post-treatment",
+      "material": "MC_010",
+      "operations": [
+        "Place two parts in contact",
+        "Heat at 150°C for 2 h under no external force"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "DLP 3D printing of MRC-SMP",
+      "stage": "processing",
+      "material": "MC_001",
+      "products": [
+        "MC_010"
+      ],
+      "operations": [
+        "Layer-by-layer DLP UV printing with 100 μm slice thickness, 8 mW/cm² exposure intensity, 5 s exposure time per layer",
+        "Clean surfaces with high-pressure air",
+        "Postcure in UV oven at 365 nm"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DMA test (Q850, tension film mode)",
+      "instrument": "Q850 DMA, TA Instruments",
+      "parameters": {
+        "mode": "tension film",
+        "frequency": "1 Hz",
+        "amplitude": "10 μm",
+        "temperature_range": "−9°C to 150°C",
+        "heating_rate": "3°C/min",
+        "initial_equilibration": "−9°C for 5 min"
+      },
+      "specimen": "10 mm × 5 mm × 1 mm film",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Uniaxial tensile test (MTS, dog-bone)",
+      "instrument": "MTS machine",
+      "parameters": {
+        "strain_rate": "0.01 s⁻¹",
+        "load_cell": "10-kN at 25°C; 100 N at 105°C and 150°C",
+        "temperature": "25°C, 105°C, or 150°C",
+        "preheat": "2 min after clamping at testing temperature"
+      },
+      "specimen": "dog-bone, gage length 20 mm, cross section 4 mm × 2 mm",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Stress relaxation test (DMA Q850)",
+      "instrument": "Q850 DMA, TA Instruments",
+      "parameters": {
+        "temperature": "150°C",
+        "strain": "100%",
+        "duration": "1 h isothermal"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "SAXS experiment (Xeuss 3.0)",
+      "instrument": "Xeuss 3.0 (Xenocs, France)",
+      "parameters": {
+        "source": "copper target, 30 W, focal spot 30 μm",
+        "flux": "4.5 × 10^8 phs/s",
+        "detector": "Eiger2R 1M, pixel size 75 μm"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Rheological viscosity test (DHR2)",
+      "instrument": "DHR2, TA Instruments Inc., UK",
+      "parameters": {
+        "geometry": "aluminum plate, diameter 25 mm, gap 100 μm",
+        "mode": "controlled-stress, linear viscoelastic domain"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Photorheological test (DHR2)",
+      "instrument": "DHR2, TA Instruments Inc., UK",
+      "parameters": {
+        "geometry": "aluminum plate, diameter 20 mm, gap 100 μm",
+        "UV wavelength": "385 nm",
+        "light intensity": "1, 2, 4, 8, or 16 mW/cm²",
+        "timing": "20 s dark, 20 s UV exposure, 20 s after exposure",
+        "rotation": "5 rad·s⁻¹ throughout 100 s"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Gel permeation chromatography (ACQUITY APC)",
+      "instrument": "ACQUIITY Advanced Polymer Chromatography system (Waters Corporation)",
+      "parameters": {
+        "temperature": "50°C",
+        "eluent": "DMF/LiCl (10 × 10⁻³ M)",
+        "flow_rate": "0.5 mL/min",
+        "filter": "0.20 μm PTFE",
+        "calibration": "PMMA standards 3000 to 70,000 g/mol"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "property": "glass_transition_temperature",
+      "value": 115,
+      "unit": "°C",
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "property": "glass_transition_temperature",
+      "value": 75,
+      "unit": "°C",
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "property": "youngs_modulus",
+      "value": 1.42,
+      "unit": "GPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "property": "youngs_modulus",
+      "value": 0.87,
+      "unit": "GPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "property": "failure_strain",
+      "value": 4.35,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "property": "failure_strain",
+      "value": 230,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "property": "youngs_modulus",
+      "value": 0.37,
+      "unit": "MPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "property": "youngs_modulus",
+      "value": 0.91,
+      "unit": "MPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "property": "failure_strain",
+      "value": 1120,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "property": "failure_strain",
+      "value": 290,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "property": "youngs_modulus",
+      "value": 1.06,
+      "unit": "GPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "property": "failure_strain",
+      "value": 103,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "property": "youngs_modulus",
+      "value": 0.086,
+      "unit": "MPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "property": "youngs_modulus",
+      "value": 0.015,
+      "unit": "MPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "property": "failure_strain",
+      "value": 741,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "property": "failure_strain",
+      "value": 1640,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "property": "failure_strain",
+      "value": 672,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "property": "failure_strain",
+      "value": 1471,
+      "unit": "%",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "property": "youngs_modulus",
+      "value": 77,
+      "unit": "kPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "property": "youngs_modulus",
+      "value": 47,
+      "unit": "kPa",
+      "material": "MC_010",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "property": "viscosity",
+      "value": 1.01,
+      "unit": "Pa·s",
+      "material": "MC_011",
+      "protocol": "TP_005",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "property": "viscosity",
+      "value": 0.2,
+      "unit": "Pa·s",
+      "material": "MC_001",
+      "protocol": "TP_005",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "property": "uv_curing_time",
+      "value": 7.4,
+      "unit": "s",
+      "material": "MC_001",
+      "protocol": "TP_006",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "property": "uv_curing_time",
+      "value": 4.5,
+      "unit": "s",
+      "material": "MC_001",
+      "protocol": "TP_006",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "property": "stress_relaxation_completion_time",
+      "value": 117,
+      "unit": "min",
+      "material": "MC_010",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "property": "stress_relaxation_completion_time",
+      "value": 17,
+      "unit": "min",
+      "material": "MC_010",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "property": "stress_relaxation_completion_time",
+      "value": 0.4,
+      "unit": "min",
+      "material": "MC_010",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "property": "accumulated_stretch_ratio",
+      "value": 16,
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "property": "maximum_force_to_open_folded_origami",
+      "value": 33.4,
+      "unit": "N",
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "property": "maximum_force_to_open_folded_origami",
+      "value": 399,
+      "unit": "N",
+      "material": "MC_010",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "property": "molecular_weight",
+      "value": 31148,
+      "unit": "g/mol",
+      "material": "MC_003",
+      "protocol": "TP_007",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Transesterification-based bond exchange reactions (BERs) in ester-containing networks catalyzed by TBD",
+      "response_property": "shape reconfigurability of permanent shape and weldability",
+      "direction": "enables reconfiguration and welding at elevated temperature above T_BER",
+      "material_family": "CAN-SMPs (covalent adaptable network shape memory polymers)",
+      "scope_features": "activates at T_r > T_BER; requires ester functional groups and TBD catalyst",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Covalent adaptable network BER-induced molecular topology rearrangement and stress relaxation during heat treatment",
+      "response_property": "failure strain and Young's modulus at rubbery state",
+      "direction": "failure strain increases and Young's modulus decreases as BER proceeds",
+      "material_family": "MRC-SMP (CAN shape memory polymer)",
+      "scope_features": "depends on heat treatment duration and temperature; observed at 150°C for 0 to 40 min",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "BER-induced molecular rearrangement propagating across the interface between two separated MRC-SMP parts",
+      "response_property": "interfacial bonding / weldability",
+      "direction": "increases interfacial bonding so welded specimens nearly match fully printed specimens",
+      "material_family": "MRC-SMP (CAN shape memory polymer)",
+      "scope_features": "contacting cross sections heated at elevated temperature to activate BER across boundary",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Covalent adaptable network bond exchange reactions relaxing orientation induced by stretching",
+      "response_property": "polymer chain orientation and network density (SAXS structural state)",
+      "direction": "BER rearranges molecular topology from stretching-oriented state to randomly oriented, less dense network",
+      "material_family": "MRC-SMP (CAN shape memory polymer)",
+      "scope_features": "observed by SAXS after 400% stretch and subsequent heat treatment",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Entropic elasticity of polymer chains upon reheating above T_g",
+      "response_property": "shape recovery in shape memory cycle",
+      "direction": "reheating to T_p recovers programmed temporary shape to permanent shape",
+      "material_family": "MRC-SMP (CAN shape memory polymer)",
+      "scope_features": "requires heating to T_p above T_g; temporary shape fixed by cooling below T_g",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Frozen polymer chain mobility below T_g during cooling",
+      "response_property": "shape fixity of temporary shape at low temperature",
+      "direction": "cooling below T_g fixes the stretched temporary shape by greatly reducing chain mobility",
+      "material_family": "MRC-SMP (CAN shape memory polymer)",
+      "scope_features": "temporary shape fixation occurs after cooling to T_c below T_g",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    }
+  ]
+}

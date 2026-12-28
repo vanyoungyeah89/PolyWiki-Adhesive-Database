@@ -1,0 +1,656 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "scaffold polyacrylate (PSA)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 627.8,
+          "unit": "mmol",
+          "basis": "polymerization feed"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 45.4,
+          "unit": "mmol",
+          "basis": "polymerization feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "butyl acrylate (BA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "glycidyl methacrylate (GMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "4-mercaptophenylboronic acid (4-MPBA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "pinacol-protected 4-mercaptophenylboronic acid (4-pMPBA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "pinacol protected boronic acid functionalized polyacrylate (PSA-pBA)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer",
+          "amount": 2,
+          "unit": "g",
+          "basis": "reaction feed"
+        },
+        {
+          "ref": "MC_005",
+          "role": "grafting agent",
+          "amount": 0.388,
+          "unit": "g",
+          "basis": "reaction feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "boronic acid functionalized polyacrylate (PSA-BA)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "polymer",
+          "amount": 230,
+          "unit": "mg",
+          "basis": "reaction feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "catechol-functionalized alginate (Alg-Catechol)",
+      "material_type": "natural",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "polymer",
+          "amount": 1,
+          "unit": "g",
+          "basis": "reaction feed"
+        },
+        {
+          "ref": "MC_010",
+          "role": "coupling agent",
+          "amount": 5,
+          "unit": "mmol",
+          "basis": "reaction feed"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "alginate",
+      "material_type": "natural",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "dopamine hydrochloride",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "free radical polymerization of BA and GMA to PSA",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "grafting of 4-pMPBA onto PSA by epoxide ring-opening",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "pinacol deprotection of PSA-pBA to PSA-BA",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "EDC/NHS coupling synthesis of Alg-Catechol",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_009",
+        "MC_010"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "spin coating of PSA-BA onto substrates",
+      "stage": "processing",
+      "material": "MC_007",
+      "inputs": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "secondary modification of PSA-BA-coated Si wafer with Alg-Catechol",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "inputs": [
+        "MC_008"
+      ],
+      "source_process_ref": "PC_005",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "removal of Alg-Catechol layer using pH 4 PBS and re-coating",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "inputs": [
+        "MC_008"
+      ],
+      "source_process_ref": "PC_006",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H NMR spectroscopy for PSA composition",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "contact angle measurement and XPS of PSA-BA coatings",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "cytotoxicity test using L929 cells and CCK-8 assay",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "antifouling test using Escherichia coli attachment and confocal microscopy",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "in vitro glucose assay using PSA-BA coated substrates",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "molar_ratio_BA_to_GMA",
+      "value": "93:7",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_003",
+      "property": "pinacol_deprotection_conversion_ratio",
+      "value": 60,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_B1s_binding_energy",
+      "value": 190.55,
+      "unit": "eV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_S2p3/2_binding_energy",
+      "value": 163.58,
+      "unit": "eV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_S2p1/2_binding_energy",
+      "value": 164.82,
+      "unit": "eV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_Si_wafer_PSA-BA_coated",
+      "value": 74.8,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_C_atomic_percentage",
+      "value": 68.82,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_Si_atomic_percentage",
+      "value": 5.74,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_B_atomic_percentage",
+      "value": 0.33,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "XPS_S_atomic_percentage",
+      "value": 0.14,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_PLLA_PSA-BA_coated",
+      "value": 84.9,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_PDMS_PSA-BA_coated",
+      "value": 86.1,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_Au_PSA-BA_coated",
+      "value": 74.7,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_Al_PSA-BA_coated",
+      "value": 71.9,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_Cu_PSA-BA_coated",
+      "value": 75.2,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "water_contact_angle_on_glass_PSA-BA_coated",
+      "value": 82.5,
+      "unit": "°",
+      "uncertainty": "n = 5",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_006",
+      "protocol": "TP_004",
+      "property": "bacterial_attachment_reduction_vs_bare_SiO2",
+      "value": 99.4,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "bacterial_attachment_reduction_vs_bare_SiO2_after_removal",
+      "value": 89.5,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_007",
+      "protocol": "TP_004",
+      "property": "bacterial_attachment_reduction_vs_bare_SiO2_after_recoating",
+      "value": 99.8,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "glucose_assay_linear_R_squared",
+      "value": 0.9756,
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_007",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "glucose_assay_limit_of_detection",
+      "value": 75.3,
+      "unit": "μM",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "low glass transition temperature (Tg) of the butyl group, which maintains softness and tackiness",
+      "response_property": "attachment/adhesion to various substrates",
+      "direction": "↑",
+      "material_family": "polyacrylate containing butyl and boronic acid groups",
+      "scope_features": "various substrates including polymers, metals, and ceramics widely used in implants",
+      "support_list": [
+        "PR_011",
+        "PR_012",
+        "PR_013",
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "presence of the butyl group providing van der Waals forces between substrates",
+      "response_property": "interfacial adhesion to a wide range of substrates",
+      "direction": "↑",
+      "material_family": "polyacrylate (PSA/PSA-BA) coatings",
+      "scope_features": "application to diverse surfaces",
+      "support_list": [
+        "PR_011",
+        "PR_012",
+        "PR_013",
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "catechol–boronate complexation between the boronic acid-functionalized surface and catechol-functionalized alginate",
+      "response_property": "antifouling behavior after secondary coating",
+      "direction": "↑",
+      "material_family": "boronic acid–functionalized substrate with Alg-Catechol antifouling layer",
+      "scope_features": "catechol-functionalized alginate applied to a boronic acid-functionalized substrate",
+      "support_list": [
+        "PR_017"
+      ],
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "reversible, acid-labile catechol–boronate bond and acid treatment at pH 4",
+      "response_property": "removability of the Alg-Catechol antifouling layer and restoration of antifouling ability after re-coating",
+      "direction": "non-monotonic",
+      "material_family": "boronic acid–functionalized substrate with Alg-Catechol antifouling layer",
+      "scope_features": "slightly acidic pH environment; Alg-Catechol layer can be separated under acidic conditions",
+      "support_list": [
+        "PR_018",
+        "PR_019"
+      ],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "smooth texture and nutrient-deficient nature of the PSA-BA coating",
+      "response_property": "resistance to bacterial attachment",
+      "direction": "↓",
+      "material_family": "PSA-BA-coated substrates",
+      "scope_features": "attributed by the authors to smooth texture and nutrient-deficient nature; the polymer alone could not completely prevent bacterial attachment",
+      "support_list": [
+        "PR_018"
+      ],
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "reversible diol–boronic acid conjugation capturing glucose from sweat, followed by enzymatic oxidation of released glucose",
+      "response_property": "glucose detection/sensing response",
+      "direction": "↑",
+      "material_family": "PSA-BA-functionalized glucose-sensing patch",
+      "scope_features": "sweat glucose captured via reversible diol–boronic acid conjugation and quantified colorimetrically",
+      "support_list": [
+        "PR_020",
+        "PR_021"
+      ],
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    }
+  ]
+}
