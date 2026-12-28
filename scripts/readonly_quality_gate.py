@@ -31,6 +31,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -170,6 +171,254 @@ def _numeric_context(text: str) -> str:
     return re.sub(r"(\d+\.\d+)(?![ghkmnsw])[a-z](?=\s*$)", r"\1", text)
 
 
+_SUP_TRANS = str.maketrans("⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "+-0123456789")
+_DISALLOWED_UNIT_WORDS = {
+    "days", "hour", "hours", "week", "weeks", "year", "years",
+    "cycles", "volt", "volts", "watt", "watts", "joule", "newton",
+    "pascal", "gram", "grams", "meter", "metre", "kelvin", "hertz",
+    "molar", "torr", "per",
+}
+_SAFE_SHORT_PROSE_WORDS = {
+    "at", "to", "in", "on", "of", "for", "and", "or", "as", "by",
+    "is", "are", "was", "not", "but", "the", "due", "via", "up",
+    "all", "can", "may", "its", "our", "has", "had", "did", "low",
+    "new", "raw", "dry", "wet", "hot",
+}
+
+
+def _expand_pow10_superscripts(text: str) -> str:
+    """Convert Unicode superscript powers of 10 (e.g. 10⁵, 10⁻³) into explicit 10^5 / 10^-3.
+    Plain integers like 105 are NEVER altered."""
+    return re.sub(
+        r"10([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
+        lambda m: "10^" + m.group(1).translate(_SUP_TRANS),
+        text,
+    )
+
+
+def _exact_pow10_exp(scale_val: Any) -> int | None:
+    """Return integer exponent ONLY if scale_val is an exact positive power of 10.
+    Never calls Decimal.normalize(), avoiding 28-digit context rounding (F20)."""
+    if isinstance(scale_val, bool):
+        return None
+    if isinstance(scale_val, int):
+        if scale_val <= 0:
+            return None
+        s = str(scale_val)
+        if s[0] == "1" and all(ch == "0" for ch in s[1:]):
+            return len(s) - 1
+        return None
+    if not isinstance(scale_val, float) or not math.isfinite(scale_val) or scale_val <= 0:
+        return None
+    try:
+        t = Decimal(str(scale_val)).as_tuple()
+    except InvalidOperation:
+        return None
+    if t.sign != 0 or len(t.digits) < 1 or t.digits[0] != 1 or not all(d == 0 for d in t.digits[1:]):
+        return None
+    return int(t.exponent) + len(t.digits) - 1
+
+
+def _extract_exact_numeric_target(val_raw: Any, fallback_num: float) -> str | int | float:
+    """Preserve full string precision of numeric PR values before float rounding (F19)."""
+    if isinstance(val_raw, (int, float)) and not isinstance(val_raw, bool):
+        return val_raw
+    if isinstance(val_raw, str):
+        s = audit_lib.normalize_math_text(val_raw).strip()
+        s = re.sub(
+            r"^(?:<=|>=|≤|≥|<|>|~|≈|∼|ca\.?|about|around|over|up\s+to|approximately)\s*",
+            "",
+            s,
+            flags=re.I,
+        ).strip()
+        if re.match(r"^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$", s):
+            return s
+    return fallback_num
+
+
+def _decimal_equal(num_val: Any, raw_str: str) -> bool:
+    """Exact Decimal comparison between numeric PR value and literal excerpt token."""
+    try:
+        left = Decimal(str(num_val))
+        cleaned = re.sub(r"\s+", "", audit_lib.normalize_math_text(raw_str))
+        # Handle decimal comma like "11,7" ONLY when there are no dots and exactly 1-2 trailing digits? No, leave to caller/Decimal.
+        right = Decimal(cleaned)
+        return left == right
+    except (InvalidOperation, ValueError):
+        return False
+
+
+def _canon_exact_unit_str(u: str) -> str:
+    """Case-sensitive normalization for exact unit-prefix comparison (MPa != mPa, Pa != MPa, Da != kDa)."""
+    s = audit_lib.normalize_math_text(_expand_pow10_superscripts(u)).strip()
+    s = re.sub(r"\s*\^\s*\{?\s*([+-]?)\s*(\d+)\s*\}?", r"^\1\2", s)
+    s = s.replace("Ω", "ω").replace("^", "")
+    s = re.sub(r"(?<!\s)([+-])\s+(\d)", r"\1\2", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _has_disallowed_unit_continuation(rest: str) -> bool:
+    """Return True if text immediately following a matched base unit continues a compound unit or exponent."""
+    if not rest:
+        return False
+    if re.match(r"^(?:[A-Za-z0-9/·⋅∙•\u2022×*^%‰°℃Ωωμµ+\-\u2212]|\.[A-Za-zμµ])", rest):
+        return True
+    if re.match(r"^\s*(?:[·⋅∙•\u2022×/*^%‰°℃μµ]|[+\-\u2212]\d)", rest):
+        return True
+    m_w = re.match(r"^\s+([A-Za-zμµ]+)", rest)
+    if m_w:
+        w = m_w.group(1)
+        wl = w.lower()
+        if wl in _DISALLOWED_UNIT_WORDS:
+            return True
+        if len(w) <= 3 and wl not in _SAFE_SHORT_PROSE_WORDS:
+            return True
+    return False
+
+
+def _split_pipe_cells(line: str) -> list[str]:
+    """Split a Markdown table row/header on pipes, stripping outer empty edge cells."""
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return [c.strip() for c in s.split("|")]
+
+
+def _parse_unit_scale_intent(unit_raw: Any) -> tuple[bool, int | None, str]:
+    """Detect whether unit_raw carries a scientific scale factor (e.g. ×10^4, ×10⁵ Pa, ×10^{5} Pa, 10^3 MPa).
+    Returns (has_scale_intent, exp_or_none, base_unit).
+    If has_scale_intent is True and exp_or_none is None, caller MUST emit ERROR (never fall back to bare matching).
+    """
+    if not isinstance(unit_raw, str):
+        return (False, None, "")
+    u_norm = audit_lib.normalize_math_text(_expand_pow10_superscripts(unit_raw)).strip()
+    u_norm = re.sub(r"10\s*\^\s*\{\s*([+-]?\s*\d+)\s*\}", r"10^\1", u_norm)
+    has_intent = bool(re.search(r"(?:[×xX*·\u00b7\u0387]\s*10|\b10\s*\^)", u_norm))
+    if not has_intent:
+        return (False, None, unit_raw)
+    m = re.match(r"^(?:[×xX*·\u00b7\u0387]\s*)?10\s*\^\s*([+-]?\s*\d+)(?:\s*(.*))?$", u_norm)
+    if not m:
+        return (True, None, "")
+    try:
+        exp = int(re.sub(r"\s+", "", m.group(1)))
+    except ValueError:
+        return (True, None, "")
+    return (True, exp, (m.group(2) or "").strip())
+
+
+def _match_scaled_scientific(
+    num_val: Any,
+    exp: int,
+    base_unit: str | None,
+    ev_objs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Strictly match `num_val × 10^exp base_unit` per individual EV `source_excerpt` ONLY.
+    Requires explicit `^` exponent marker (Unicode superscripts expanded first), checks sign boundary,
+    disallows comma-separated prefixes (1,3), skips column-scoped table EVs (handled by table matcher),
+    checks exact Decimal mantissa, exact integer exponent, case-sensitive unit prefix, and rejects
+    compound/exponent continuations (Pa·s, Pa•s, Pa×s, Pa.s, Pa μs, Pa s, Pa kg, Pa%, Pa ^ - 1, etc.).
+    """
+    sci_re = re.compile(
+        r"(?<![A-Za-z0-9.,])([+-]?\s*\d+(?:\.\d+)?)\s*[×xX*·\u00b7\u0387]\s*10\s*\^\s*\{?([+-]?\s*\d{1,2})\}?(?!\d)"
+    )
+    target_u = _canon_exact_unit_str(base_unit) if base_unit else ""
+    for ev in ev_objs:
+        raw_ex = str(ev.get("source_excerpt") or "")
+        if not raw_ex:
+            continue
+        # Column-scoped table EVs must be verified strictly against their declared column (F15).
+        raw_hdr = str(ev.get("source_header_excerpt") or "")
+        if ev.get("source_column_literal") and "|" in raw_ex and "|" in raw_hdr:
+            continue
+        t = audit_lib.normalize_math_text(_expand_pow10_superscripts(raw_ex))
+        for m in sci_re.finditer(t):
+            try:
+                m_exp = int(re.sub(r"\s+", "", m.group(2)))
+            except ValueError:
+                continue
+            if not _decimal_equal(num_val, m.group(1)) or m_exp != exp:
+                continue
+            if target_u:
+                after = t[m.end():m.end() + 48].split(". ")[0].lstrip()
+                after_c = _canon_exact_unit_str(after)
+                if not after_c.startswith(target_u):
+                    continue
+                if _has_disallowed_unit_continuation(after_c[len(target_u):]):
+                    continue
+            comp = audit_lib._detect_preceding_comparator(t, m.start())
+            return {"matched": True, "matched_literal": m.group(0), "comparator_in_excerpt": comp}
+    return {"matched": False}
+
+
+def _match_table_scaled_scientific(
+    num_val: Any,
+    exp: int,
+    base_unit: str | None,
+    ev_objs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Strictly match a scaled/scientific-unit PR against a column-aligned text_table row whose
+    EXACT same column header carries an explicit scientific marker `×10^exp base_unit` (or `10^exp base_unit`).
+    Plain integers like `105 Pa` or `× 105 Pa` NEVER match, cross-column header/value mixing is forbidden,
+    error terms (`± 3`) are excluded, and conflicting explicit cell units (`3 MPa`) are rejected.
+    """
+    target_u = _canon_exact_unit_str(base_unit) if base_unit else ""
+    hdr_sci_re = re.compile(
+        r"(?:[×xX*·\u00b7\u0387]\s*)?(?<![0-9.])10\s*\^\s*\{?([+-]?\s*\d{1,2})\}?(?!\d)"
+    )
+    for ev in ev_objs:
+        row = str(ev.get("source_excerpt") or "")
+        header = str(ev.get("source_header_excerpt") or "")
+        if "|" not in row or "|" not in header:
+            continue
+        header_cells = _split_pipe_cells(header)
+        row_cells = _split_pipe_cells(row)
+        if len(header_cells) < 2 or len(header_cells) != len(row_cells):
+            continue
+        col_lit = ev.get("source_column_literal")
+        col_lit_c = _canon_exact_unit_str(str(col_lit)) if col_lit else None
+        for h_cell, r_cell in zip(header_cells, row_cells):
+            if col_lit_c is not None and _canon_exact_unit_str(h_cell) != col_lit_c:
+                continue
+            h_norm = audit_lib.normalize_math_text(_expand_pow10_superscripts(h_cell))
+            col_ok = False
+            for m in hdr_sci_re.finditer(h_norm):
+                try:
+                    m_exp = int(re.sub(r"\s+", "", m.group(1)))
+                except ValueError:
+                    continue
+                if m_exp != exp:
+                    continue
+                if target_u:
+                    after_c = _canon_exact_unit_str(h_norm[m.end():m.end() + 48].lstrip())
+                    if not after_c.startswith(target_u):
+                        continue
+                    if _has_disallowed_unit_continuation(after_c[len(target_u):]):
+                        continue
+                col_ok = True
+                break
+            if not col_ok:
+                continue
+            c_norm = _numeric_context(r_cell)
+            for token in audit_lib.extract_numbers_with_context(c_norm):
+                if token.is_compound_label:
+                    continue
+                # Exclude uncertainty/error terms after ± or +/- (F18).
+                if re.search(r"(?:±|\+/-)\s*$", c_norm[:token.start]):
+                    continue
+                # Reject conflicting explicit unit in the cell (F18).
+                if re.match(r"^(?:[A-Za-zμµΩω°℃%‰])", c_norm[token.end:].strip()):
+                    continue
+                if _decimal_equal(num_val, token.raw_literal):
+                    return {
+                        "matched": True,
+                        "matched_literal": token.raw_literal,
+                        "comparator_in_excerpt": token.comparator,
+                    }
+    return {"matched": False}
+
+
 def _match_local(value, unit, excerpt):
     text = _numeric_context(excerpt)
     target, _ = audit_lib.parse_target_value_and_comparator(value)
@@ -278,11 +527,45 @@ def audit_single_paper_readonly(
                 })
                 continue
             val_raw = _numeric_context(val_raw)
+        val_type = str(pr.get("value_type") or "").strip().lower()
+        if val_type == "categorical" and isinstance(val_raw, str):
+            v_str = audit_lib.normalize_math_text(val_raw).strip()
+            if len(v_str) <= 6 and re.search(r"[A-Za-z]", v_str) and re.search(r"\d", v_str):
+                ev_norm = audit_lib.normalize_math_text(ev_text)
+                if re.search(r"(?<![A-Za-z0-9])" + re.escape(v_str) + r"(?![A-Za-z0-9])", ev_norm, re.I):
+                    continue
+                findings.append({
+                    "paper_id": pid, "check": "CHECK2_NUMERIC_MISMATCH_OR_TRUNCATED", "severity": "ERROR",
+                    "target": f"PropertyRecord::{pr_id}",
+                    "detail": f"Categorical code '{v_str}' has no literal match in local excerpt: {ev_text[:140]}",
+                })
+                continue
+
         num_f, val_comp = audit_lib.parse_target_value_and_comparator(val_raw)
         if num_f is None:
             continue
 
-        match_res = _match_local(val_raw, unit_raw, ev_text)
+        num_target = _extract_exact_numeric_target(val_raw, num_f)
+        val_scale = pr.get("value_scale")
+        has_scale_intent = (val_scale is not None and val_scale != 1)
+        unit_has_scale, unit_exp, unit_base = _parse_unit_scale_intent(unit_raw)
+        if has_scale_intent:
+            exp = _exact_pow10_exp(val_scale)
+            if exp is None:
+                match_res = {"matched": False}
+            else:
+                match_res = _match_scaled_scientific(num_target, exp, unit_raw, ev_objs)
+                if not match_res["matched"]:
+                    match_res = _match_table_scaled_scientific(num_target, exp, unit_raw, ev_objs)
+        elif unit_has_scale:
+            if unit_exp is None:
+                match_res = {"matched": False}
+            else:
+                match_res = _match_scaled_scientific(num_target, unit_exp, unit_base, ev_objs)
+                if not match_res["matched"]:
+                    match_res = _match_table_scaled_scientific(num_target, unit_exp, unit_base, ev_objs)
+        else:
+            match_res = _match_local(val_raw, unit_raw, ev_text)
         if match_res["matched"]:
             # CHECK 4C: Dropped comparator/qualifier check
             ex_comp = match_res.get("comparator_in_excerpt")

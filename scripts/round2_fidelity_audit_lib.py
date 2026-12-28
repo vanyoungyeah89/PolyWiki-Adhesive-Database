@@ -26,6 +26,8 @@ UNIT_DIMENSIONS: dict[str, str] = {
     "°": "angle", "deg": "angle", "degree": "angle", "degrees": "angle",
     "nm": "length", "um": "length", "µm": "length", "μm": "length", "mm": "length", "cm": "length", "m": "length",
     "n": "force", "mn": "force", "kn": "force",
+    "n m": "torque", "n·m": "torque", "n⋅m": "torque",
+    "pa s": "viscosity", "pa·s": "viscosity", "pa⋅s": "viscosity",
     "j/m2": "energy_area", "j m-2": "energy_area", "n/m": "energy_area", "n m-1": "energy_area", "n/cm": "energy_area", "n cm-1": "energy_area",
     "%": "percent", "wt%": "percent", "mol%": "percent", "vol%": "percent",
     "°c": "temperature", "k": "temperature",
@@ -38,8 +40,19 @@ UNIT_DIMENSIONS: dict[str, str] = {
     "kw/m2": "heat_flux", "kw m-2": "heat_flux",
     "mj/m2": "heat_release", "mj m-2": "heat_release", "kj/m2": "heat_release", "kj m-2": "heat_release",
     "°c-1": "tcr", "k-1": "tcr",
+    "nmol": "amount", "umol": "amount", "μmol": "amount", "µmol": "amount", "mmol": "amount", "mol": "amount",
+    "ul": "volume", "μl": "volume", "µl": "volume", "ml": "volume", "l": "volume",
+    "hz": "frequency", "khz": "frequency", "mhz": "frequency", "ghz": "frequency",
+    "db": "decibel", "rpm": "rotational_speed", "ppm": "concentration",
     "dimensionless": "dimensionless", "": "dimensionless",
 }
+
+# Measurement unit tokens allowed immediately before a range hyphen (e.g. "0.01 Hz-8000 Pa", NOT "ABC-22")
+RANGE_PREFIX_UNITS = frozenset({
+    "hz", "khz", "mhz", "ghz", "pa", "kpa", "mpa", "gpa", "nm", "um", "mm", "cm", "m",
+    "ms", "s", "min", "hr", "h", "c", "k", "n", "mn", "kn", "g", "mg", "kg",
+    "v", "mv", "kv", "a", "ma", "w", "mw", "kw", "j", "kj", "mj", "db", "rpm",
+})
 
 # Glued English function words observed in PMC JATS XML -> Markdown conversion (e.g., "and22 ± 10 MPa")
 GLUED_WORD_PREFIXES = ("and", "or", "to", "of", "at", "by", "in", "as", "from", "with", "about", "around", "over", "under", "than")
@@ -71,12 +84,19 @@ def normalize_math_text(s: str) -> str:
     s = unicodedata.normalize("NFKC", str(s))
     s = (
         s.replace("\u2212", "-")   # Unicode minus −
+        .replace("\u2010", "-")    # Unicode hyphen ‐
+        .replace("\u2011", "-")    # non-breaking hyphen ‑
         .replace("\u2013", "-")    # en-dash –
         .replace("\u2014", "-")    # em-dash —
+        .replace("\u25e6", "°")    # white bullet ◦ (pymupdf4llm degree glyph)
+        .replace("\u2218", "°")    # ring operator ∘
         .replace("\u2009", " ")    # thin space
         .replace("\u00a0", " ")    # NBSP
         .replace("\u2005", " ")    # four-per-em space
     )
+    # Collapse caret before degree and whitespace inside "° C"
+    s = re.sub(r"\^\s*°", "°", s)
+    s = re.sub(r"°\s+C\b", "°C", s)
     # Remove thousands commas inside digits (e.g. 15,000 -> 15000)
     s = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", s)
     s = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", s)
@@ -177,6 +197,40 @@ def extract_numbers_with_context(text: str) -> list[ParsedNumberToken]:
             is_compound_label=False,
         ))
 
+    # 2b. European decimal comma (1-2 fractional digits, no space after comma, not inside [...]/(...)/{...} even with spaces)
+    dec_comma_re = re.compile(r"(?<![A-Za-z0-9.,\[(\{])(-?\d+),(\d{1,2})(?![\d,\]\)\}])")
+    for m in dec_comma_re.finditer(t):
+        s, e = m.start(), m.end()
+        if overlaps(s, e):
+            continue
+        # N04: Reject comma-separated numbers enclosed in same-line brackets (e.g. "[ 1,2 ]", "( 1,2 )")
+        ls = t.rfind("\n", 0, s) + 1
+        le = t.find("\n", e)
+        if le == -1:
+            le = len(t)
+        left_seg, right_seg = t[ls:s], t[e:le]
+        in_bracket = False
+        for op, cl in (("[", "]"), ("(", ")"), ("{", "}")):
+            oi = left_seg.rfind(op)
+            if oi != -1 and cl not in left_seg[oi:]:
+                ci = right_seg.find(cl)
+                if ci != -1 and op not in right_seg[:ci]:
+                    in_bracket = True
+                    break
+        if in_bracket:
+            continue
+        val = float(f"{m.group(1)}.{m.group(2)}")
+        occupied_spans.append((s, e))
+        tokens.append(ParsedNumberToken(
+            value=val,
+            raw_literal=m.group(0),
+            start=s,
+            end=e,
+            trailing_unit_snippet=t[e:e + 24].strip(),
+            comparator=_detect_preceding_comparator(t, s),
+            is_compound_label=_is_compound_label_before(t, s),
+        ))
+
     # 3. Standard numbers (allowing sentence-ending '.' via negative lookahead `(?!(?:\.\d|\d))`!)
     # Also supports XML-glued function words like "and22" via explicit prefix check.
     plain_re = re.compile(r"(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?!(?:\.\d|\d))")
@@ -184,16 +238,27 @@ def extract_numbers_with_context(text: str) -> list[ParsedNumberToken]:
         s, e = m.start(), m.end()
         if overlaps(s, e):
             continue
-        # Check left boundary: allow non-alnum OR known glued function word (e.g. "and22")
+        raw_num = m.group(1)
+        range_unit_m = (
+            re.search(r"(?<![A-Za-z])\d+(?:\.\d+)?\s*([A-Za-z]{2,})$", t[:s])
+            if raw_num.startswith("-") and s > 0 and t[s - 1].isalpha()
+            else None
+        )
+        is_range_after_alpha = bool(
+            range_unit_m
+            and range_unit_m.group(1).lower() in RANGE_PREFIX_UNITS
+            and _LOCAL_UNIT_RE.match(t[e:e + 16].lstrip())
+        )
+        # Check left boundary: allow non-alnum, known glued function word (e.g. "and22"),
+        # or range dash directly after a >=2-letter measurement unit token followed by a unit (e.g. "0.01 Hz-8000 Pa", NOT "1V-22")
         if s > 0 and (t[s - 1].isalnum() or t[s - 1] == "."):
             if t[s - 1].isalpha():
                 left_word_m = re.search(r"([A-Za-z]+)$", t[:s])
-                if not (left_word_m and left_word_m.group(1).lower() in GLUED_WORD_PREFIXES):
+                if not is_range_after_alpha and not (left_word_m and left_word_m.group(1).lower() in GLUED_WORD_PREFIXES):
                     continue
             else:
                 continue
-        raw_num = m.group(1)
-        # Do not treat a hyphen in a range like "60%-70%" as negative only — emit unsigned too
+        # Do not treat a hyphen in a range like "60%-70%" or "Hz-8000" as negative only — emit unsigned too
         val = float(raw_num)
         comp = _detect_preceding_comparator(t, s)
         is_lbl = _is_compound_label_before(t, s)
@@ -201,8 +266,8 @@ def extract_numbers_with_context(text: str) -> list[ParsedNumberToken]:
         if e < len(t) and t[e].isalpha() and not re.match(r"^(kda|da|mpa|kpa|gpa|pa|nm|um|µm|μm|mm|cm|mn|kn|mg|kg|ms|min|hr|wt|mol|vol|hz|khz|mhz|mah|wh|ohm|ω|Ω|v|mv|kv|a|ma|na|w|mw|kw|j|kj|mj|k|c|s|h|g|n|m)\b", t[e:e + 6], re.I):
             is_lbl = True
         trail = t[e:e + 24].strip()
-        # Check if '-' is actually a range dash (preceded immediately by digit/unit without operator)
-        if raw_num.startswith("-") and s > 0 and (t[s - 1].isdigit() or t[s - 1] in "%°"):
+        # Check if '-' is actually a range dash (preceded immediately by digit/unit/alpha without operator)
+        if raw_num.startswith("-") and s > 0 and (t[s - 1].isdigit() or t[s - 1] in "%°" or is_range_after_alpha):
             tokens.append(ParsedNumberToken(
                 value=abs(val), raw_literal=raw_num[1:], start=s + 1, end=e,
                 trailing_unit_snippet=trail, comparator=None, is_compound_label=is_lbl,
@@ -260,19 +325,23 @@ def parse_target_value_and_comparator(val_raw: Any) -> tuple[float | None, str |
 
 _LOCAL_UNIT_RE = re.compile(
     r"(?:"
-    r"kcal\s*/\s*mol|kcal\s*mol\s*\^?\s*-?\s*1|kj\s*/\s*mol|kj\s*mol\s*\^?\s*-?\s*1|"
-    r"kg\s*/\s*mol|kg\s*mol\s*\^?\s*-?\s*1|g\s*/\s*mol|g\s*mol\s*\^?\s*-?\s*1|"
-    r"ms\s*/\s*cm|ms\s*cm\s*\^?\s*-?\s*1|(?<![a-z])s\s*/\s*cm|(?<![a-z])s\s*cm\s*\^?\s*-?\s*1|"
-    r"(?:ω|Ω|ohm)\s*[·⋅.]?\s*cm|"
-    r"ma\s*/\s*cm\s*\^?\s*2|ma\s*cm\s*\^?\s*-?\s*2|(?<![a-z])a\s*/\s*cm\s*\^?\s*2|(?<![a-z])a\s*cm\s*\^?\s*-?\s*2|"
-    r"mah\s*/\s*g|mah\s*g\s*\^?\s*-?\s*1|"
-    r"kw\s*/\s*m\s*\^?\s*2|kw\s*m\s*\^?\s*-?\s*2|mj\s*/\s*m\s*\^?\s*2|mj\s*m\s*\^?\s*-?\s*2|kj\s*/\s*m\s*\^?\s*2|kj\s*m\s*\^?\s*-?\s*2|"
-    r"j\s*/\s*m\s*\^?\s*2|j\s*m\s*\^?\s*-?\s*2|n\s*/\s*mm\s*\^?\s*2|n\s*mm\s*\^?\s*-?\s*2|"
-    r"n\s*/\s*m|n\s*m\s*\^?\s*-?\s*1|n\s*/\s*cm|n\s*cm\s*\^?\s*-?\s*1|"
-    r"kda|da|mpa|kpa|gpa|(?<![a-z])pa(?![a-z])|"
-    r"°c\s*\^?\s*-?\s*1|°c|°|wt%|mol%|vol%|%|"
-    r"nm|µm|μm|um|mm|cm|mn|kn|(?<![a-z])n(?![a-z])|"
-    r"(?<![a-z/])ms(?![a-z/])|min\b|hr\b|days?\b|(?<![a-z/])h(?![a-z/])|(?<![a-z/])s(?![a-z/])"
+    r"kcal\s*/\s*mol|kcal[·⋅∙\s]*mol\s*\^?\s*-\s*\^?\s*1|kj\s*/\s*mol|kj[·⋅∙\s]*mol\s*\^?\s*-\s*\^?\s*1|"
+    r"kg\s*/\s*mol|kg[·⋅∙\s]*mol\s*\^?\s*-\s*\^?\s*1|(?<![a-z])g\s*/\s*mol|(?<![a-z])g[·⋅∙\s]*mol\s*\^?\s*-\s*\^?\s*1|"
+    r"ms\s*/\s*cm|ms[·⋅∙\s]*cm\s*\^?\s*-\s*\^?\s*1|(?<![a-z])s\s*/\s*cm|(?<![a-z])s[·⋅∙\s]*cm\s*\^?\s*-\s*\^?\s*1|"
+    r"(?:ω|Ω|ohm)\s*[·⋅∙.]?\s*cm|"
+    r"(?<![a-z])pa[\s·⋅∙]+s(?![a-z])|"
+    r"ma\s*/\s*cm\s*\^?\s*2|ma[·⋅∙\s]*cm\s*\^?\s*-\s*\^?\s*2|(?<![a-z])a\s*/\s*cm\s*\^?\s*2|(?<![a-z])a[·⋅∙\s]*cm\s*\^?\s*-\s*\^?\s*2|"
+    r"mah\s*/\s*g|mah[·⋅∙\s]*g\s*\^?\s*-\s*\^?\s*1|"
+    r"kw\s*/\s*m\s*\^?\s*2|kw[·⋅∙\s]*m\s*\^?\s*-\s*\^?\s*2|mj\s*/\s*m\s*\^?\s*2|mj[·⋅∙\s]*m\s*\^?\s*-\s*\^?\s*2|kj\s*/\s*m\s*\^?\s*2|kj[·⋅∙\s]*m\s*\^?\s*-\s*\^?\s*2|"
+    r"j\s*/\s*m\s*\^?\s*2|j[·⋅∙\s]*m\s*\^?\s*-\s*\^?\s*2|(?<![a-z])n\s*/\s*mm\s*\^?\s*2|(?<![a-z])n[·⋅∙\s]*mm\s*\^?\s*-\s*\^?\s*2|"
+    r"(?<![a-z])n\s*/\s*m(?![a-z])|(?<![a-z])n[·⋅∙\s]*m\s*\^?\s*-\s*\^?\s*1|(?<![a-z])n\s*/\s*cm(?![a-z])|(?<![a-z])n[·⋅∙\s]*cm\s*\^?\s*-\s*\^?\s*1|"
+    r"(?<![a-z])n[\s·⋅∙]+m(?![a-z])|"
+    r"(?<![a-z])kda(?![a-z])|(?<![a-z])da(?![a-z])|(?<![a-z])mpa(?![a-z])|(?<![a-z])kpa(?![a-z])|(?<![a-z])gpa(?![a-z])|(?<![a-z])pa(?![a-z])|"
+    r"°c\s*\^?\s*-\s*\^?\s*1|°c|°|wt%|mol%|vol%|%|"
+    r"(?<![a-z])nm(?![a-z])|(?<![a-z])µm(?![a-z])|(?<![a-z])μm(?![a-z])|(?<![a-z])um(?![a-z])|(?<![a-z])mm(?![a-z])|(?<![a-z])cm(?![a-z])|(?<![a-z])mn(?![a-z])|(?<![a-z])kn(?![a-z])|(?<![a-z_])n(?![a-z_])|"
+    r"(?<![a-z])(?:nmol|μmol|µmol|umol|mmol|μl|µl|ul|khz|mhz|ghz)|"
+    r"(?<![a-z])(?:mol|ml|hz|db|rpm|ppm)(?![a-z])|"
+    r"(?<![a-z/])ms(?![a-z/])|\bmin\b|\bhr\b|\bdays?\b|(?<![a-z_/])h(?![a-z0-9_/])|(?<![a-z_/])s(?![a-z0-9_/])"
     r")",
     re.I,
 )

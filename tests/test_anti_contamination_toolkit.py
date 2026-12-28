@@ -305,6 +305,239 @@ class TestLocalNumericEvidence(unittest.TestCase):
         self.check_gate(1500, "Pa", "1.5e4 Pa", "ERROR")
         self.check_gate(15000, "Pa", ">1.5e4 Pa", "REVIEW")
 
+    def test_option2_non_weakening_notation_rules_positive_and_negative(self):
+        import round2_fidelity_audit_lib as audit_lib
+
+        def check_pr(pr_extra, excerpt, expected=None):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                pr = {"id": "PR", "evidence_refs": ["EV"], **pr_extra}
+                (root / "entities.json").write_text(json.dumps({"PropertyRecord": [pr]}), encoding="utf8")
+                (root / "evidence.jsonl").write_text(json.dumps({"evidence_id": "EV", "source_excerpt": excerpt}), encoding="utf8")
+                hits = gate23.audit_single_paper_readonly(root)
+                self.assertEqual([h["severity"] for h in hits], [expected] if expected else [], (pr_extra, excerpt, hits))
+
+        # Positive: Unicode degree/hyphen/spacing, compound units, torque vs length, word boundaries, decimal comma, scale, categorical
+        check_pr({"value": -40.13, "unit": "°C"}, "Tg was −40.13^\u25e6 C after UV curing.")
+        check_pr({"value": 298, "unit": "°C"}, "Td,5% at 298\u2218C.")
+        check_pr({"value": -30, "unit": "°C"}, "Tg is around −30 ° C.", "REVIEW")
+        check_pr({"value": -30, "unit": "°C"}, "Tg is −30 ° C.")
+        check_pr({"value": -3.4061, "unit": "kg CO2 equiv"}, "emissions are \u20103.4061 kg CO_2 equiv.")
+        check_pr({"value": 148, "unit": "kJ·mol–1"}, "Ea was 148 kJ·mol^–1 between 80 and 120 °C.")
+        check_pr({"value": 21.8, "unit": "mJ·m−2"}, "γ_s,d = 21.8 ± 0.6 mJ·m^−2.")
+        check_pr({"value": 2.5, "unit": "kJ m^−2"}, "impact strength of 2.5 kJ m^− ^2.")
+        check_pr({"value": 7.2, "unit": "N m"}, "torque dropped from 15.1 N m to 7.2\nN m.")
+        self.assertEqual(audit_lib.canonical_unit_dimension("N m"), "torque")
+        self.assertEqual(audit_lib.canonical_unit_dimension("nm"), "length")
+        check_pr({"value": 29.5, "unit": "%"}, "LOI increasing to 29.5\nfor the phosphoramidate-based system.")
+        check_pr({"value": 31148, "unit": "g/mol"}, "high molecular weight (M_n = 31,148; fig. S8) imparts deformability.")
+        check_pr({"value": 8000, "unit": "Pa"}, "increased from 2000 Pa at 0.01 Hz–8000 Pa at 1 Hz.")
+        check_pr({"value": 11.7, "unit": "Pa·s"}, "|Viscosity|11,7 Pa·s|")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "G' values were 3 × 10^5 Pa.")
+        check_pr({"value": 0.7, "unit": "S m−1", "value_scale": 100000.0}, "conductivity of 0.7 × 10^5 S m^−1.")
+        check_pr({"value": "0T", "value_type": "categorical", "unit": None}, "| T-bend | 0T | 0T |")
+        check_pr({"value": "5B", "value_type": "categorical", "unit": None}, "| Adhesion | 5B | 5B |")
+        check_pr({"value": "V-2", "value_type": "categorical", "unit": None}, "passing V\u20102 level.")
+
+        # Negative (strict non-weakening guarantees including Codex F01-F07 regressions)
+        check_pr({"value": "0T", "value_type": "categorical", "unit": None}, "| T-bend | 2T | 3T |", "ERROR")
+        check_pr({"value": 27, "unit": "°C"}, "Tg was 28 °C.", "ERROR")
+        check_pr({"value": 9700, "unit": "Da"}, "M_n = 9.7 kDa.", "ERROR")
+        check_pr({"value": 22, "unit": "MPa"}, "zein (22–24 kDa).", "ERROR")
+        check_pr({"value": 15.1, "unit": "N m"}, "length was 15.1 nm.", "ERROR")
+        check_pr({"value": 15.1, "unit": "nm"}, "torque was 15.1 N m.", "ERROR")
+        # F01: value_scale must NOT bypass CHECK4_UNIT_CONVERSION
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pr = {"id": "PR", "value": 9700, "unit": "Da", "value_scale": 0.001, "evidence_refs": ["EV"]}
+            (root / "entities.json").write_text(json.dumps({"PropertyRecord": [pr]}), encoding="utf8")
+            (root / "evidence.jsonl").write_text(json.dumps({"evidence_id": "EV", "source_excerpt": "M_n = 9.7 kDa."}), encoding="utf8")
+            hits = gate23.audit_single_paper_readonly(root)
+            self.assertEqual([h["check"] for h in hits], ["CHECK4_UNIT_CONVERSION"])
+        # F02 & F03 & F03b: ×10^k unit prefix must match explicit sci notation + exact base unit
+        check_pr({"value": 9.7, "unit": "×10^3 Da"}, "M_n = 9700 kDa.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "G' = 300000 MPa.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "G' = 3 × 10^5 MPa.", "ERROR")
+        # F04: long categorical phrase with numbers must NOT bypass Check 2
+        check_pr({"value": "999 MPa achieved", "value_type": "categorical", "unit": None}, "strength was 3 MPa.", "ERROR")
+        # F05: sample code ABC-22 must NOT match 22 MPa
+        check_pr({"value": 22, "unit": "MPa"}, "sample ABC-22 tested.", "ERROR")
+        # F06: 22 nmol must NOT match 22 MPa
+        check_pr({"value": 22, "unit": "MPa"}, "added 22 nmol initiator.", "ERROR")
+        # F07: citation [1,2] must NOT match 1.2 MPa
+        check_pr({"value": 1.2, "unit": "MPa"}, "as reported previously [1,2].", "ERROR")
+        # N01 & N01b: 3 ×10^5 Pa must NOT match compound viscosity Pa·s or Pa s
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "viscosity was 3 × 10^5 Pa·s.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "viscosity was 3 × 10^5 Pa s.", "ERROR")
+        # N02: 3 ×10^5 MPa must NOT match 3 × 10^5 mPa (SI prefix case-sensitivity)
+        check_pr({"value": 3, "unit": "×10^5 MPa"}, "modulus was 3 × 10^5 mPa.", "ERROR")
+        # N03: sample 1V-22 tested must NOT match 22 MPa
+        check_pr({"value": 22, "unit": "MPa"}, "sample 1V-22 tested.", "ERROR")
+        # N04: citation with spaces [ 1,2 ] must NOT match 1.2 MPa
+        check_pr({"value": 1.2, "unit": "MPa"}, "as reported previously [ 1,2 ].", "ERROR")
+        # N05: glued compound unit 22 nmolmg−1 must NOT match 22 MPa
+        check_pr({"value": 22, "unit": "MPa"}, "loading was 22 nmolmg−1.", "ERROR")
+        # R01-R05: spaced compound operators, negative superscript exponent, and bare-unit bypasses
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "viscosity was 3 × 10^5 Pa · s.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "rate was 3 × 10^5 Pa / s.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "compliance was 3 × 10^5 Pa⁻¹.", "ERROR")
+        check_pr({"value": 3, "unit": "Pa", "value_scale": 100000.0}, "modulus was 3 Pa.", "ERROR")
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "modulus was 3 Pa.", "ERROR")
+        # Positive range guard: hyphenated range after unit must remain valid
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "modulus was 3 × 10^5 Pa - 5 × 10^5 Pa.")
+
+        def check_pr_ev(pr_extra, ev_extra, expected=None):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                pr = {"id": "PR", "evidence_refs": ["EV"], **pr_extra}
+                ev = {"evidence_id": "EV", **ev_extra}
+                (root / "entities.json").write_text(json.dumps({"PropertyRecord": [pr]}), encoding="utf8")
+                (root / "evidence.jsonl").write_text(json.dumps(ev), encoding="utf8")
+                hits = gate23.audit_single_paper_readonly(root)
+                self.assertEqual([h["severity"] for h in hits], [expected] if expected else [], (pr_extra, ev_extra, hits))
+
+        # Option B positive: line-broken exponent & pipe-table header scaled unit
+        check_pr(
+            {"value": 0.7, "unit": "S m−1", "value_scale": 100000.0},
+            "conductivity of 0.7 × 10^5\nS m\n^−1 (Figure 3f).",
+        )
+        check_pr_ev(
+            {"value": 3.87, "unit": "×10^2 mPa•s"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|_M_n(×10^4)|_M_w(×10^4)|PDI|Viscosity* (×10^2mPa•s)|",
+            },
+        )
+        # Option B negative: wrong header exponent / prefix / compound continuation / missing header
+        check_pr_ev(
+            {"value": 3.87, "unit": "×10^2 mPa•s"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|Viscosity* (×10^3mPa•s)|",
+            },
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3.87, "unit": "×10^2 mPa•s"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|Viscosity* (×10^2 Pa•s)|",
+            },
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3.87, "unit": "×10^2 Pa"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|Viscosity* (×10^2 Pa·s)|",
+            },
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3.87, "unit": "×10^2 mPa•s"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+            },
+            "ERROR",
+        )
+        # F08: cross-column header/value mixing MUST fail
+        check_pr_ev(
+            {"value": 5.37, "unit": "×10^2 mPa•s"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|_M_n(×10^4)|_M_w(×10^4)|PDI|Viscosity* (×10^2mPa•s)|",
+            },
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {
+                "source_excerpt": "|9|3|",
+                "source_header_excerpt": "|G ×10^5 Pa|E ×10^2 Pa|",
+            },
+            "ERROR",
+        )
+        # F09: plain integer 105 in header MUST NOT match ×10^5
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {
+                "source_excerpt": "|A|3|",
+                "source_header_excerpt": "|Sample|G 105 Pa|",
+            },
+            "ERROR",
+        )
+        # F10: spaced minus sign & cross-EV concatenation MUST fail
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "stress was − 3 × 10^5 Pa.", "ERROR")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pr = {"id": "PR", "value": 3, "unit": "×10^5 Pa", "evidence_refs": ["EV1", "EV2"]}
+            evs = [
+                {"evidence_id": "EV1", "source_excerpt": "3"},
+                {"evidence_id": "EV2", "source_excerpt": "×10^5 Pa"},
+            ]
+            (root / "entities.json").write_text(json.dumps({"PropertyRecord": [pr]}), encoding="utf8")
+            (root / "evidence.jsonl").write_text("\n".join(json.dumps(e) for e in evs), encoding="utf8")
+            hits = gate23.audit_single_paper_readonly(root)
+            self.assertEqual([h["severity"] for h in hits], ["ERROR"], hits)
+        # F11: compound units (•, kg, %) and spaced exponents MUST fail
+        for bad_ex in (
+            "3 ×10^5 Pa•s",
+            "3 ×10^5 Pa kg",
+            "3 ×10^5 Pa%",
+            "3 ×10^5 Pa ^ - 1",
+            "3 ×10^5 Pa ^ + 1",
+            "3 ×10^5 Pa\n^ - 1",
+        ):
+            check_pr({"value": 3, "unit": "×10^5 Pa"}, bad_ex, "ERROR")
+        # F12: bare value fallback on unitless scale / Unicode superscript / braces / zero scale MUST fail
+        check_pr({"value": 3, "unit": "×10^4"}, "value was 3", "ERROR")
+        check_pr({"value": 3, "unit": "×10⁵ Pa"}, "value was 3 Pa", "ERROR")
+        check_pr({"value": 3, "unit": "×10^{5} Pa"}, "value was 3 Pa", "ERROR")
+        check_pr({"value": 3, "unit": "Pa", "value_scale": 0}, "value was 3 Pa", "ERROR")
+        # F13: mantissa & tiny scale tolerances MUST be exact
+        check_pr({"value": 3.000002, "unit": "×10^5 Pa"}, "3 × 10^5 Pa", "ERROR")
+        check_pr({"value": 3, "unit": "Pa", "value_scale": 2e-14}, "3 × 10^-14 Pa", "ERROR")
+        # Positive Unicode superscript table header & unitless ×10^4 column-aligned cell
+        check_pr_ev(
+            {"value": 5.37, "unit": "×10^4"},
+            {
+                "source_excerpt": "|P-0|5.37|16.7|3.17|3.87|",
+                "source_header_excerpt": "|Entry|_M_n(×10^4)|_M_w(×10^4)|PDI|Viscosity* (×10^2mPa•s)|",
+                "source_column_literal": "_M_n(×10^4)",
+            },
+        )
+        # F14-F20 adversarial micro-bypass regressions
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "modulus was 3 × 105 Pa.", "ERROR")
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {"source_excerpt": "|A|3|", "source_header_excerpt": "|Sample|G × 105 Pa|"},
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {
+                "source_excerpt": "|3 ×10^5 Pa|9|",
+                "source_header_excerpt": "|G|E|",
+                "source_column_literal": "E",
+            },
+            "ERROR",
+        )
+        check_pr({"value": 3, "unit": "×10^5 Pa"}, "value was 1,3 × 10⁵ Pa.", "ERROR")
+        for bad_f17 in ("3 × 10⁵ Pa × s", "3 × 10⁵ Pa μs", "3 ×10^5 Pa.s"):
+            check_pr({"value": 3, "unit": "×10^5 Pa"}, bad_f17, "ERROR")
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {"source_excerpt": "|A|8 ± 3|", "source_header_excerpt": "|Sample|G ×10^5 Pa|"},
+            "ERROR",
+        )
+        check_pr_ev(
+            {"value": 3, "unit": "×10^5 Pa"},
+            {"source_excerpt": "|A|3 MPa|", "source_header_excerpt": "|Sample|G ×10^5 Pa|"},
+            "ERROR",
+        )
+        check_pr({"value": "3.0000000000000001", "unit": "×10^5 Pa"}, "3 × 10^5 Pa", "ERROR")
+        check_pr({"value": 3, "unit": "Pa", "value_scale": 10**30 + 1}, "3 × 10^30 Pa", "ERROR")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
