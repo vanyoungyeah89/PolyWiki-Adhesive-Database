@@ -2,13 +2,13 @@
 
 ## Database overview
 
-25 active Master batches contain 3,034 papers, 144,538 entities, 71,576 PropertyRecords and 432,434 evidence records.
+26 active Master batches contain 3,075 papers, 148,360 entities, 73,846 PropertyRecords and 436,256 evidence records.
 
 **PROVISIONAL_VERSIONED_ARCHIVE**. Both `scientifically_verified = false` and `knowledge_base_approved = false` apply. Structural validation does not establish scientific accuracy.
 
 The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 286 without a legacy domain label. Phase 2 adds 1,090 Core_Research and 393 CrossDomain_Reference papers from the Full1767 v02 pass list. Wave 3 recovers 257 of the 284 held-back papers after structural remediation. 27 remain excluded, including SI-only B011_P1777. Across those first 2,499 papers, 1,612 are Core_Research, 601 are CrossDomain_Reference and 286 remain unclassified.
 
-[Paper index](database/ALL_3034_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_3034_ENTITIES_UNIFIED_INDEX.csv)
+[Paper index](database/ALL_3075_PAPERS_MASTER_INDEX.csv) · [Entity index](database/ALL_3075_ENTITIES_UNIFIED_INDEX.csv)
 
 | Directory | Papers | Tier Composition | Status & Review Tier |
 | :--- | :---: | :--- | :--- |
@@ -37,8 +37,9 @@ The original 685 papers include 318 Core_Research, 81 CrossDomain_Reference and 
 | database/Batch018_Wave1_Master_v1.1/ | 31 | 29 CrossDomain_Reference / 2 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch031_EPMC_LosslessXML_Master_v1.0/ | 49 | 25 CrossDomain_Reference / 24 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
 | database/Batch032_Acrylate_AdhCoat_NonElsevier27_Master_v1.0/ | 14 | 0 CrossDomain_Reference / 14 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
+| database/Batch033_Acrylate_AdhCoat_Elsevier303_Master_v1.0/ | 41 | 0 CrossDomain_Reference / 41 Core_Research | PROVISIONAL_VERSIONED_ARCHIVE |
 
-Batch017_Wave4 v1.1 contains 23 papers, 983 entities, 636 PropertyRecords and 983 evidence records. Batch018_Wave1 v1.1 contains 31 papers, 1,938 entities, 1,127 PropertyRecords and 2,091 evidence records. Batch031_EPMC_LosslessXML v1.0 contains 49 papers, 3,531 entities, 1,805 PropertyRecords and 3,531 evidence records. (Source: 18 Batch031 + 31 Batch031B lossless PMC JATS XML -> clean text-only Markdown -> deepseek-flash Runner v1.1.3; both scientific approval flags remain false.) Batch032_Acrylate_AdhCoat_NonElsevier27 v1.0 contains 14 papers, 1,126 entities, 600 PropertyRecords and 1,126 evidence records. (Source: lossless publisher HTML -> clean text-only Markdown -> deepseek-flash Runner v1.1.3; both scientific approval flags remain false.)
+Batch017_Wave4 v1.1 contains 23 papers, 983 entities, 636 PropertyRecords and 983 evidence records. Batch018_Wave1 v1.1 contains 31 papers, 1,938 entities, 1,127 PropertyRecords and 2,091 evidence records. Batch031_EPMC_LosslessXML v1.0 contains 49 papers, 3,531 entities, 1,805 PropertyRecords and 3,531 evidence records. (Source: 18 Batch031 + 31 Batch031B lossless PMC JATS XML -> clean text-only Markdown -> deepseek-flash Runner v1.1.3; both scientific approval flags remain false.) Batch032_Acrylate_AdhCoat_NonElsevier27 v1.0 contains 14 papers, 1,126 entities, 600 PropertyRecords and 1,126 evidence records. (Source: lossless publisher HTML -> clean text-only Markdown -> deepseek-flash Runner v1.1.3; both scientific approval flags remain false.) Batch033_Acrylate_AdhCoat_Elsevier303 v1.0 contains 41 papers, 3,822 entities, 2,270 PropertyRecords and 3,822 evidence records. (Source: 18 Wave1_v02 + 23 Wave2_PlainMD Elsevier PDF text layer via pymupdf4llm, no OCR -> deepseek-flash Runner v1.1.3; both scientific approval flags remain false.)
 
 Batch017 Wave 3 adds 68 remediated papers under PROVISIONAL_VERSIONED_ARCHIVE. Four papers retain numeric evidence blockers and one awaits material attribution review. Both approval flags remain false.
 

@@ -1,0 +1,448 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Polyacrylic acid (PAA)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Polyacrylate latex (PL)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "monomer",
+          "amount": 40,
+          "unit": "mL",
+          "basis": "monomer_mixture"
+        },
+        {
+          "ref": "MC_004",
+          "role": "monomer",
+          "amount": 45,
+          "unit": "mL",
+          "basis": "monomer_mixture"
+        },
+        {
+          "ref": "MC_005",
+          "role": "monomer",
+          "amount": 5,
+          "unit": "mL",
+          "basis": "monomer_mixture"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Methyl methacrylate (MMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "n-Butyl acrylate (BA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Acrylic acid (AA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PAA-Zn composite solution",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix",
+          "amount": 3.5,
+          "unit": "mg/mL",
+          "basis": "solution"
+        },
+        {
+          "ref": "MC_007",
+          "role": "metal_ion_precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Zinc sulfate heptahydrate (ZnSO4·7H2O)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PL/PAA-Zn1.5 coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix",
+          "amount": 5,
+          "unit": "g",
+          "basis": "latex_mixture"
+        },
+        {
+          "ref": "MC_006",
+          "role": "additive",
+          "amount": 1.5,
+          "unit": "mL",
+          "basis": "latex_mixture"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of polyacrylate latex (PL)",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of PAA-Zn solution",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_007"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of PL/PAA-Zn coating",
+      "stage": "processing",
+      "inputs": [
+        "MC_002",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Tensile strength and elongation at break measurement",
+      "instrument": "electronic universal testing machine (CMT6202, MTS systems Co., Ltd., China)",
+      "specimen": "dumbbell-like strips (4 mm × 20 mm in narrow section)",
+      "parameters": {
+        "crosshead_speed": "10 mm/min",
+        "initial_grip_separation": "20 mm"
+      },
+      "replicates": 5,
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Tear strength measurement",
+      "instrument": "electronic universal testing machine (CMT6202, MTS systems Co., Ltd., China)",
+      "standard": "GB/T 529-2008",
+      "specimen": "crescent test pieces",
+      "parameters": {
+        "crosshead_speed": "50 mm/min"
+      },
+      "replicates": 3,
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Water contact angle measurement",
+      "instrument": "standard goniometer (DSA30, Krüss GmbH, Germany)",
+      "parameters": {
+        "drop_volume": "about 5 μL",
+        "wait_time": "30 s",
+        "temperature": "25 °C",
+        "relative_humidity": "50 ± 2%"
+      },
+      "replicates": 5,
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Water uptake measurement",
+      "parameters": {
+        "immersion_time": "24 h",
+        "temperature": "room temperature"
+      },
+      "replicates": 5,
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Abrasion test",
+      "instrument": "friction and wear testing device (GT-7034-ES2, Gotech Testing Machines)",
+      "parameters": {
+        "abrasive": "regular fused alumina sandpaper, 320 mesh, 15 mm × 15 mm",
+        "load": "1000 g",
+        "abrasion_cycles": "2000",
+        "speed": "50 mm/s"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Antibacterial activity evaluation",
+      "specimen": "rounded discs (20 mm in diameter)",
+      "parameters": {
+        "bacterial_suspension_volume": "30 μL",
+        "bacterial_concentration": "10^9 CFU/mL",
+        "incubation_temperature": "37 °C",
+        "incubation_time": "24 h",
+        "buffer": "phosphate-buffered saline (pH 7.4, 0.01 M)"
+      },
+      "replicates": 3,
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 11.45,
+      "unit": "MPa",
+      "uncertainty": "± 0.38",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 472,
+      "unit": "%",
+      "uncertainty": "± 31",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_toughness",
+      "value": 3047.74,
+      "unit": "MJ⋅m^−3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "tear_strength",
+      "value": 21.01,
+      "unit": "kN/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "mass_abrasion",
+      "value": 19.83,
+      "unit": "g/m^3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "bacterial_survival",
+      "value": 30,
+      "unit": "%",
+      "value_type": "numerical",
+      "measurement_scope": "Escherichia coli (CICC 10389), 37 °C for 24 h",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "bacterial_survival",
+      "value": 21,
+      "unit": "%",
+      "value_type": "numerical",
+      "measurement_scope": "Staphylococcus aureus (CICC 21600), 37 °C for 24 h",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_002",
+      "protocol": "TP_003",
+      "property": "water_contact_angle",
+      "value": 48.4,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "coordination of Zn^2+ ions and carboxyl groups of PAA",
+      "response_property": "water stability of PAA-Zn composite",
+      "direction": "up",
+      "scope": "wide pH range (2–11)",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "formation of carboxyl–metal coordination bond diminishing charge density on carboxylate oxygen",
+      "response_property": "C=O stretching vibration position",
+      "direction": "down",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "existence of enough free carboxyl groups",
+      "response_property": "water-solubility of PAA-Zn system",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "PAA acting as Zn^2+ dispersing carrier and retarding coordination with PL",
+      "response_property": "uniform dispersion of Zn^2+ ions in PL",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "direct addition of Zn^2+ ions causing rapid reaction with carboxyl groups of partial PL and precipitation",
+      "response_property": "surface roughness",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "uniform dispersion of Zn^2+ ions and even coordination between Zn^2+ ions and carboxyl groups of PL due to PAA carrier",
+      "response_property": "mechanical properties of PL/PAA-Zn coatings",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "introduction of hydrophilic PAA",
+      "response_property": "hydrophilicity of PL/PAA-Zn coating",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "uniform dispersion of Zn^2+ ions through water-soluble PAA-Zn composite and improved coordination with carboxyl groups of PL",
+      "response_property": "abrasion durability of PL coating",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "destruction of bacterial cell membrane",
+      "response_property": "antibacterial activity of PL/PAA-Zn coatings",
+      "direction": "up",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ]
+}

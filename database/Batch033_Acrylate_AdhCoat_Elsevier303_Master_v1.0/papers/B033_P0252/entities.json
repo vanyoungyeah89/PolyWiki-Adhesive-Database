@@ -1,0 +1,288 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Starch",
+      "material_type": "natural",
+      "description": "Hydroxypropyl high-amylose cornstarch with amylose content 80%, used as the film matrix.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Acrylated epoxidized soybean oil",
+      "material_type": "oligomer",
+      "description": "AESO coating precursor obtained from Sigma-Aldrich.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Irgacure 819",
+      "material_type": "small_molecule",
+      "description": "UV photoinitiator purchased from BASF Company.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Ethyl acetate",
+      "material_type": "small_molecule",
+      "description": "Solvent used to dissolve AESO and Irgacure 819 for coating solutions.",
+      "components": [],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Crosslinked AESO coating",
+      "material_type": "crosslinked",
+      "description": "UV-crosslinked AESO layer formed on the surface of the starch-based film.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer_precursor"
+        },
+        {
+          "ref": "MC_003",
+          "role": "initiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Starch film extrusion",
+      "process_stage": "processing",
+      "description": "Starch films were extruded using a Haake twin-screw extruder with a 150 mm wide sheet die and collected with a haul-off device; extruded film thickness about 0.30 mm.",
+      "material": "MC_001",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Starch film surface coating and UV crosslinking",
+      "process_stage": "post-treatment",
+      "description": "Starch films were conditioned at 57% RH, cut to 5 cm × 5 cm, soaked in AESO/Irgacure 819 ethyl acetate coating solutions, dried, and exposed to UV light for 7 min at 15 cm distance.",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "ATR-FTIR spectroscopy",
+      "description": "FTIR spectra collected in ATR mode using a Bruker Tensor 37 spectrophotometer with ZnSe ATR accessory, 64 scans, 4000–600 cm−1 range, 4 cm−1 resolution, OPUS 6.5 software.",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Water absorption measurement",
+      "description": "Film specimens (5 cm × 5 cm) immersed in 300 ml distilled water in a 500 ml beaker at 25 °C; samples removed at explicit intervals, surface water removed with Whatman filter paper, and weight measured with 0.01 g accuracy.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Tensile testing",
+      "description": "ASTM D88212 tensile testing using Instron 5565 at 10 mm min−1 cross-head speed at 25 °C; specimens cut along machine direction, conditioned at 57% RH to water equilibrium, average of seven specimens.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Scanning electron microscopy",
+      "description": "ZEISS SEM at 5 kV; samples fixed on metal stubs with double-sided adhesive tape and sputter coated with gold under vacuum using an Eikosputter coater.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Water vapor permeability measurement",
+      "description": "Gravimetric WVP using LanGuang TSY-TIH water permeability tester according to GB/T 1037 with modification; 33 cm² exposure area, 3 h balance time, 90% humidity chamber at 38 °C, three replicates.",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "property": "water_absorption",
+      "value": "pure starch film loses strength and swells significantly after 30 min immersion",
+      "value_type": "categorical",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "property": "water_vapor_permeability",
+      "value": 531.81,
+      "unit": "g/m^2 ∗ 24 h",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "property": "water_vapor_permeability",
+      "value": 46.79,
+      "unit": "g/m^2 ∗ 24 h",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "property": "coating_thickness",
+      "value": "about 2",
+      "unit": "μm",
+      "material": "MC_005",
+      "process": "PC_002",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "property": "tensile_modulus",
+      "value": "no significant impact; slightly decreased with increasing AESO concentration",
+      "value_type": "categorical",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "property": "water_absorption",
+      "value": "decreased with increasing AESO concentration",
+      "value_type": "categorical",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "property": "water_absorption",
+      "value": "lower water absorption rate at higher initiator concentration",
+      "value_type": "categorical",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Crosslinked AESO serving as a hydrophobic layer on the starch film surface",
+      "response_property": "moisture sensitivity and water vapor permeability",
+      "direction": "decrease",
+      "material_family": "starch-based films with crosslinked AESO coating",
+      "scope_features": "Surface-coated starch-based films; attributed to the hydrophobicity of crosslinked AESO.",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Crosslinking density of AESO controlled by initiator content",
+      "response_property": "water resistance / water permeability",
+      "direction": "increase in water resistance",
+      "material_family": "starch-based films with crosslinked AESO coating",
+      "scope_features": "The initiator content controls AESO crosslinking density, which in turn controls water permeability.",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Increasing AESO concentration increasing hydrophobicity and forming a thicker AESO layer",
+      "response_property": "water vapor permeability",
+      "direction": "decrease",
+      "material_family": "starch-based films with crosslinked AESO coating",
+      "scope_features": "As hydrophobic AESO concentration increases, film hydrophobicity increases and water vapor penetration becomes more difficult; water vapor permeability results are consistent with water absorption rate.",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "AESO coating being a very thin soft elastomeric layer",
+      "response_property": "tensile properties / tensile modulus",
+      "direction": "no significant impact; slight decrease in modulus with increasing AESO concentration",
+      "material_family": "starch-based films with AESO coating",
+      "scope_features": "The AESO coating is very thin and contributes a limited fraction to mechanical properties; higher crosslinking density slightly increases modulus.",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Thinner AESO layer at higher AESO solution concentration",
+      "response_property": "water absorption",
+      "direction": "decrease with increasing AESO concentration",
+      "material_family": "starch-based films with AESO coating",
+      "scope_features": "Attributed to a thicker layer of AESO formed at higher concentration.",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Hydrophilic-hydrophobic ratio of film constituents",
+      "response_property": "water vapor transmission",
+      "direction": "decrease in moisture permeability with increasing AESO concentration",
+      "material_family": "starch-based films with crosslinked AESO coating",
+      "scope_features": "The hydrophilic-hydrophobic ratio is described as a factor strongly related to water vapor transmission.",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    }
+  ]
+}
