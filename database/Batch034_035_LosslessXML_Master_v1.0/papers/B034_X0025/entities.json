@@ -1,0 +1,634 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(PBAx-ran-PDMS)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "soft segment"
+        },
+        {
+          "ref": "MC_003",
+          "role": "cross-linking reinforcer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "poly-2-[[(butylamino)carbonyl]oxy]ethyl ester (PBA)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "polydimethylsiloxane, vinyl-end-terminated (PDMS)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "poly(PBA-ran-PDMS)/VAFG",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "thermally conductive filler",
+          "amount": 2.17,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "vertically aligned folded graphene (VAFG)",
+      "material_type": "filler",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "GO",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "graphene film",
+      "material_type": "film",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "name": "Synthesis of poly(PBAx-ran-PDMS)",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "conditions": "Different molar ratios of PBA and PDMS (PBA: PDMS = 1: 1, 1: 2, 1: 3, 3: 1, 2: 1) were added to 20 mL of DMAC and stirred at room temperature for 2 h. 2, 2'‐Azobis(2‐methylpropionitrile) (0.1 mmol, 16.41 mg) was added to this mixture and reacted at 68 °C for 24 h (Ar). The reaction product was precipitated in deionized water, and the resulting precipitate was dissolved in ethyl acetate.",
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_007",
+      "name": "Preparation of Reduced Graphene Membranes",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_006"
+      ],
+      "conditions": "First, 20 mL of 2 mg mL^−1 aqueous graphene oxide solution was extracted into graphene oxide membranes by using the extraction method. Then, the preliminarily reduced graphene film was fumigated with HI acid at 60 °C in a confined space for 2 h. Then, the graphene film was heated at 500 °C in the mixed atmosphere of 500 sccm Ar and 50 sccm H_2 for 10 min to obtain the reduced graphene film. Then, the graphene film was obtained by hot pressing at 300 °C for 2 h.",
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_005",
+      "name": "Preparation of Vertically Aligned Folded Graphene (VAFG)",
+      "stage": "processing",
+      "inputs": [
+        "MC_007"
+      ],
+      "conditions": "First, the tape with a thickness of 2 mm was stretched in one direction to 400 times its original length. Then, the graphene film was adhered to the surface of the tape, and the tape was slowly released to the initial length. Then, the material was immersed in ethanol solvent for 2 h. The tape was separated from the graphene membrane, and vacuumed at 80 °C for 6 h to obtain VAFG.",
+      "products": [
+        "MC_005"
+      ],
+      "preparation_inputs": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_004",
+      "name": "Synthesis of Poly(PBAx-ran-PDMS)/VAFG",
+      "stage": "processing",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "conditions": "The poly(PBAx‐ran‐PDMS) ethyl acetate solution was filled into VAFG by physical impregnation, dried at 25 °C for 12 h, and then vacuum dried for 24 h. The poly(PBAx‐ran‐PDMS)/VAFG composite was obtained by repeating this process several times until fully filled.",
+      "products": [
+        "MC_004"
+      ],
+      "preparation_inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Mechanical tensile testing",
+      "material": "MC_004",
+      "technique": "universal mechanical testing machine (XQ‐1C, XinXian, China)",
+      "sample_specimen": "35.0 × 12.8 × 0.25 mm",
+      "parameters": "tensile rate of 5 mm min^−1",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Unconfined compression testing",
+      "material": "MC_004",
+      "technique": "unconfined compression",
+      "sample_specimen": "Φ12 × 10 mm",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Adhesion testing",
+      "material": "MC_004",
+      "technique": "adhesion test",
+      "sample_specimen": "adhesion area of 200 mm^2",
+      "parameters": "stretching speed was 5 mm min^−1",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Thermal conductivity by heat flow method",
+      "material": "MC_004",
+      "technique": "heat flow method (Xiangtan Xiangke, DRL‐2A, China)",
+      "sample_specimen": "Φ10 × 3 mm",
+      "parameters": "hot pole 60 °C; cold pole 25 °C",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "In-plane thermal conductivity by laser flash analysis",
+      "material": "MC_004",
+      "technique": "laser thermal conductivity meter (LFA467, NETZSCH, Germany)",
+      "parameters": "hot pole 60 °C; cold pole 25 °C",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Infrared thermal imaging",
+      "material": "MC_004",
+      "technique": "infrared thermal imager (TiX 660, Fluke, USA)",
+      "parameters": "distance 30 cm; storage time ≈10 s; natural light",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Electrical response measurement",
+      "material": "MC_004",
+      "technique": "TH2830 LCR meter and electrochemical workstation (CHI660E, Chenhua, China)",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "tensile strength",
+      "value": 0.16,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "elongation at break",
+      "value": 200,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "adhesion force",
+      "value": 1.7,
+      "unit": "N",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "thermal conductivity",
+      "value": 0.27,
+      "uncertainty": "± 0.025",
+      "unit": "W m^−1 K^−1",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "thermal conductivity",
+      "value": 13.4,
+      "uncertainty": "± 0.3",
+      "unit": "W m^−1 K^−1",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "thermal conductivity",
+      "value": 15.49,
+      "uncertainty": "± 0.5",
+      "unit": "W m^−1 K^−1",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "in-plane thermal conductivity",
+      "value": 5.3,
+      "uncertainty": "± 0.3",
+      "unit": "W m^−1 K^−1",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile strength",
+      "value": 2.23,
+      "uncertainty": "± 0.15",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "elongation at break",
+      "value": 270,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "peel strength",
+      "value": 6500,
+      "unit": "N m^−1",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "peel strength",
+      "value": 6320,
+      "unit": "N m^−1",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "interfacial thermal resistance with Cu",
+      "value": 6.35,
+      "uncertainty": "± 0.2",
+      "unit": "K mm^2 W^−1",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "interfacial thermal resistance with Cu",
+      "value": 4.3,
+      "uncertainty": "± 0.2",
+      "unit": "K mm^2 W^−1",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_004",
+      "process": "PC_004",
+      "property": "interfacial thermal resistance with Cu",
+      "value": 4.3,
+      "uncertainty": "± 0.1",
+      "unit": "K mm^2 W^−1",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_004",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "compressive resilience cycles at 50% strain",
+      "value": 1000,
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile strength",
+      "value": 2.02,
+      "uncertainty": "± 0.05",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation at break",
+      "value": 250,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "thermal conductivity",
+      "value": 700,
+      "unit": "W m^−1 K^−1",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "density",
+      "value": 1.18,
+      "unit": "g cm^−3",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "specific heat",
+      "value": 0.735,
+      "unit": "J g^−1 K^−1",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "increasing PDMS content strengthens cross-linking",
+      "response_property": "tensile strength",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS) copolymers",
+      "scope_features": "observed across PBA:PDMS ratios from 3:1 to 1:3 at room temperature",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increasing PDMS content raises cross-linking",
+      "response_property": "elongation at break",
+      "direction": "decreases",
+      "material_family": "poly(PBAx-ran-PDMS) copolymers",
+      "scope_features": "observed across PBA:PDMS ratios from 3:1 to 1:3 at room temperature",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "intermolecular hydrogen bonding",
+      "response_property": "adhesion force",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS) copolymers",
+      "scope_features": "near a 1:1 molar ratio of PBA to PDMS, where strong cross-linking and molecular free-chain interaction are balanced",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "optimized balance between strong cross-linking and molecular free-chain interaction",
+      "response_property": "elasticity and adhesion balance",
+      "direction": "optimized",
+      "material_family": "poly(PBAx-ran-PDMS) copolymers",
+      "scope_features": "moderate PBA to PDMS ratio; high PBA gives weak mechanical stability, while high PDMS reduces elongation and adhesion",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "hydrogen bonds between polymer chains and interfacial interactions with graphene",
+      "response_property": "thermal conductivity",
+      "direction": "increases then decreases with PDMS content",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "depends on uniform molecular-level dispersion of H-bond donors and acceptors; disturbed by excessive PDMS concentration",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "high interfacial adhesion between polymer and graphene",
+      "response_property": "interfacial thermal resistance",
+      "direction": "decreases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "in composites where polymer adhesion controls polymer-graphene interfacial interaction",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "hierarchical energy dissipation by hydrogen bonds and high-density cross-linking sites",
+      "response_property": "stretchability and mechanical strength",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "dry network; proposed mechanism for the resulting network",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "increasing compression ratio raises VAFG density and interfacial contact",
+      "response_property": "thermal conductivity",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "within 0–50% compression, where orientation structure is not damaged",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "increasing temperature strengthens adhesion and interfacial bonding",
+      "response_property": "interfacial thermal resistance",
+      "direction": "decreases then plateaus",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG with Cu",
+      "scope_features": "decreases in the 25–100 °C range and plateaus in the 100–150 °C range",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "VAFG reduces phononic transmission distance and time while hydrogen bonds contribute to heat transfer",
+      "response_property": "directional thermal conductivity",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "in vertically aligned folded graphene composites; hydrogen bonding and intermolecular interactions are described as contributors to polymer thermal conductivity",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "increasing PDMS content raises cross-linking",
+      "response_property": "tensile strength and elongation",
+      "direction": "tensile strength increases; elongation decreases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG composites",
+      "scope_features": "different PBA to PDMS molar ratios",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "strong adhesion and elasticity of poly(PBA-ran-PDMS)/VAFG",
+      "response_property": "interfacial contact and heat transfer efficiency",
+      "direction": "improves",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG interfacial materials",
+      "scope_features": "interfaces with rough surfaces or gaps and during thermal expansion and contraction",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "oxygen-containing surface groups on Cu and stainless steel",
+      "response_property": "adhesion strength",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS)/VAFG on metal substrates",
+      "scope_features": "attributed to —OH groups and the oxide layer on metal surfaces",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "hydrogen bonding and polar functional interactions at interfaces",
+      "response_property": "adhesion to various substrates",
+      "direction": "increases",
+      "material_family": "poly(PBAx-ran-PDMS) copolymers",
+      "scope_features": "adhesion to plastic, glass, metal, PTFE, and steel; —NH— groups can form H-bonds with O-containing metals or N-containing polymers and indirect H-bonds with humidity",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ]
+}

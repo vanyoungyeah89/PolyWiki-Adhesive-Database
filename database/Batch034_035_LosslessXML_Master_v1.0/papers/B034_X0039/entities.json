@@ -1,0 +1,950 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Skin surface cells",
+      "material_type": "natural",
+      "description": "Stratified cells collected from the skin surface using D-Squame adhesive sampling discs; derived from stratum corneum.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "D-Squame adhesive sampling disc",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "film"
+        },
+        {
+          "ref": "MC_004",
+          "role": "adhesive"
+        }
+      ],
+      "description": "Sampling disc composed of transparent polyester film and an acrylic adhesive layer.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Polyester film",
+      "material_type": "polymer",
+      "description": "Transparent polyester film used as the backing of the sampling disc.",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Acrylic adhesive",
+      "material_type": "adhesive",
+      "description": "Acrylic adhesive layer on the sampling disc.",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Sinapinic acid",
+      "material_type": "small_molecule",
+      "description": "MALDI matrix used for mass spectrometry measurements, prepared as 15 mg·mL−1 in 50/49.9/0.1% acetonitrile/water/trifluoroacetic acid.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "4-Hydroxytamoxifen (4-HT)",
+      "material_type": "small_molecule",
+      "description": "4-Hydroxytamoxifen applied topically to induce Cre recombinase activation in transgenic mice.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Tyr::CreER;BRaf^CA;Pten^lox4–5 transgenic mouse",
+      "material_type": "organism",
+      "description": "Genetically engineered mouse model carrying Tyr::CreER, BRaf^CA, and Pten^lox4–5 alleles for melanoma induction.",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "Ethanol wipe (70% ethanol)",
+      "material_type": "solvent",
+      "description": "70% ethanol wipe used for cleaning the mouse skin surface.",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Scotch double-sided tape",
+      "material_type": "adhesive",
+      "description": "3M Scotch double-sided tape used to attach sampling discs to the MALDI target.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Calibration protein solution",
+      "material_type": "solution",
+      "description": "Aqueous solution containing cytochrome c, myoglobin, and protein A (1 mg·mL−1 each) used for mass calibration.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Mouse model skin cancer induction",
+      "stage": "synthesis",
+      "description": "Topical application of 4-hydroxytamoxifen to the back skin of Tyr::CreER;BRaf^CA;Pten^lox4–5 transgenic mice to induce melanoma development.",
+      "inputs": [
+        "MC_007",
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Human skin sampling with adhesive discs",
+      "stage": "post-treatment",
+      "description": "Skin regions washed with soap, rinsed with running water, and left to dry naturally; D-Squame adhesive disc applied with mild lateral pressure for 10 s; region boundary outlined with watercolor pen; disc stripped off by holding one corner.",
+      "material": "MC_001",
+      "preparation_inputs": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Mouse skin sampling with adhesive discs",
+      "stage": "post-treatment",
+      "description": "Skin hair removed with razor blade; skin surface cleaned with 70% ethanol wipe; D-Squame adhesive disc applied with mild lateral pressure for 10 s; disc stripped off. Each skin region sampled multiple times (e.g., four times) using a new disc each time. Samples analyzed immediately or stored at 4 °C for up to 24 h.",
+      "material": "MC_001",
+      "preparation_inputs": [
+        "MC_002",
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Sample preparation for MALDI-TOF MS measurement",
+      "stage": "processing",
+      "description": "Sampling discs carrying collected epidermis cells attached to MALDI target using Scotch double-sided tape with cell-collection side facing up; MALDI matrix (sinapinic acid) pipetted to cover the outlined sample region and left to dry at room temperature to form cell–matrix cocrystals.",
+      "material": "MC_001",
+      "preparation_inputs": [
+        "MC_002",
+        "MC_005",
+        "MC_009"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "MALDI-TOF MS measurement",
+      "description": "MALDI-TOF mass spectrometry conducted on Bruker microflex LRF instrument under linear positive mode with 400 ns delayed extraction. Laser intensity 70%, laser attenuator 30% offset and 40% range, laser frequency 20.0 Hz, detector gain 20×, suppress up to 1000 Da, mass window 2000–20,000 m/z. For each skin sample, spectrum obtained with 5 × 250 laser shots throughout the sample region. Mass calibration with cytochrome c, myoglobin, and protein A (1 mg·mL−1 each).",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Data analysis and machine learning",
+      "description": "MALDI-TOF mass spectra processed using Mass-Up software for smoothing (moving average), baseline correction (Snip algorithm), peak picking (MALDIquant algorithm, signal-to-noise ratio 3.0, half-window size 60), and peak alignment (Forward algorithm, 1000 ppm mass tolerance). Machine learning including HCA, PCA, and supervised classification conducted in Weka environment implanted on Mass-Up platform. Spectral similarity scoring conducted on BacteriaMS software platform using Jaccard index, relative Euclidean distance, intensity-weighted Euclidean distance, or cosine correlation. Statistical analyses via hypothesis t test or ANOVA using OriginLab software, statistical significance P value ≤0.05.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Protein assignment for MALDI-TOF MS peaks",
+      "description": "Skin surface mass fingerprint peaks tentatively assigned to proteins by mass matching with skin tissue top-down proteomic data. Protein mass calculated as [(m/z)_peak top – 1] under linear positive detection mode. Average mass calculated using PeptideSynthetics. 1000 ppm tolerance allowed for mass matching. If one MALDI-TOF MS peak correlated with multiple proteins, assigned to protein detected with highest number of matching fragments with E value lower than 0.0001.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "cosine similarity between sequential samplings",
+      "value": 0.912,
+      "uncertainty": "±0.037",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "mutual spectral cosine similarity of normal healthy skin across different body sites",
+      "value": 0.861,
+      "uncertainty": "±0.058",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "60POP common peak rate of normal healthy skin",
+      "value": 76,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "cosine similarity of dehydrated skin to normal healthy skin",
+      "value": 0.299,
+      "uncertainty": "±0.101",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "cosine similarity of skin moles to normal healthy skin",
+      "value": 0.519,
+      "uncertainty": "±0.143",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity of dehydrated skin regions",
+      "value": 0.89,
+      "uncertainty": "±0.054",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "60POP common peak rate of dehydrated skin regions",
+      "value": 76,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among skin moles",
+      "value": 0.664,
+      "uncertainty": "±0.216",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "60POP common peak rate among skin moles",
+      "value": 66,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity among healthy mouse skins",
+      "value_range": ">0.960",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mean cosine similarity among healthy mouse skins",
+      "value": 0.981,
+      "uncertainty": "±0.007",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of early speckle lesions to healthy skin",
+      "value": 0.865,
+      "uncertainty": "±0.013",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of 10–182 mm^2 tumors to healthy skin",
+      "value": 0.153,
+      "uncertainty": "±0.059",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative Euclidean similarity between Healthy and Speckles",
+      "value": 0.326,
+      "uncertainty": "±0.049",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "Jaccard index similarity between Healthy and Speckles",
+      "value": 0.446,
+      "uncertainty": "±0.058",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative Euclidean similarity among healthy mouse skins",
+      "value": 0.679,
+      "uncertainty": "±0.072",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "Jaccard index similarity among healthy mouse skins",
+      "value": 0.81,
+      "uncertainty": "±0.070",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "number of classifiers with detection accuracy >0.98",
+      "value": 28,
+      "unit": "count",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "number of classifiers with 100% correct detection",
+      "value": 12,
+      "unit": "count",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of speckle lesions to healthy skin",
+      "value": 0.865,
+      "uncertainty": "±0.013",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of early tumors (10–24 mm^2) to healthy skin",
+      "value": 0.205,
+      "uncertainty": "±0.082",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of medium-sized tumors (50–70 mm^2) to healthy skin",
+      "value": 0.113,
+      "uncertainty": "±0.014",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of metastatic tumors (130–182 mm^2) to healthy skin",
+      "value": 0.134,
+      "uncertainty": "±0.010",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of 10 mm^2 early tumor to other early tumors",
+      "value": 0.888,
+      "uncertainty": "±0.012",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of 10 mm^2 early tumor to speckle stage",
+      "value": 0.542,
+      "uncertainty": "±0.095",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of 10 mm^2 early tumor to medium-sized tumors",
+      "value": 0.776,
+      "uncertainty": "±0.011",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of 10 mm^2 early tumor to metastatic tumors",
+      "value": 0.537,
+      "uncertainty": "±0.118",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 1 (4690 m/z) in tumor lesions",
+      "value": 0.19,
+      "uncertainty": "±0.09",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 2 (7493 m/z) in tumor lesions",
+      "value": 0.12,
+      "uncertainty": "±0.04",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 3 (7811 m/z) in tumor lesions",
+      "value": 0.15,
+      "uncertainty": "±0.09",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 5 (9366 m/z) in tumor lesions",
+      "value": 0.92,
+      "uncertainty": "±0.16",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 9 (10,871 m/z) in tumor lesions",
+      "value": 0.36,
+      "uncertainty": "±0.20",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 1 in healthy skin",
+      "value": 0,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 2 in healthy skin",
+      "value": 0,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 3 in healthy skin",
+      "value": 0,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 5 in healthy skin",
+      "value": 0.02,
+      "uncertainty": "±0.02",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "relative intensity of Peak 9 in healthy skin",
+      "value": 0,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "fraction of proteins differently expressed in tumor lesions versus healthy controls",
+      "value_range": ">30%",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "fraction of up-regulated proteins in tumor lesions",
+      "value": 28,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "fraction of down-regulated proteins in tumor lesions",
+      "value": 8,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of adjacent nontumor skin to healthy controls at tumor size <70 mm^2",
+      "value_range": ">0.900",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "cosine similarity of adjacent nontumor skin to tumor lesions",
+      "value_range": "<0.200",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among early tumors by new skin method",
+      "value": 0.601,
+      "uncertainty": "±0.147",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among medium-sized tumors by new skin method",
+      "value": 0.721,
+      "uncertainty": "±0.162",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among metastatic tumors by new skin method",
+      "value": 0.862,
+      "uncertainty": "±0.063",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among early tumors by blood test",
+      "value": 0.942,
+      "uncertainty": "±0.008",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among medium-sized tumors by blood test",
+      "value": 0.957,
+      "uncertainty": "±0.007",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "mutual cosine similarity among metastatic tumors by blood test",
+      "value": 0.964,
+      "uncertainty": "±0.009",
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "presence of a nonconducting sampling disc hindering electrical charge dissipation from the sample surface",
+      "response_property": "MALDI-TOF absolute peak intensities",
+      "direction": "decrease",
+      "material_family": "adhesive skin-sampling discs analyzed by MALDI-TOF mass spectrometry",
+      "scope_features": "observed in a comparative test with in vitro grown cells",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "presence of moles changing epidermal constituents",
+      "response_property": "skin surface mass fingerprint similarity to normal healthy skin",
+      "direction": "decrease",
+      "material_family": "human skin surface",
+      "scope_features": "benign skin moles compared with normal healthy skin",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "changes in epidermal constituents during skin dehydration",
+      "response_property": "skin surface mass fingerprint similarity to normal healthy skin",
+      "direction": "decrease",
+      "material_family": "human skin surface",
+      "scope_features": "dehydrated skin compared with normal healthy skin",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "disorder progression and accumulation of melanin pigment produced by cancer cells",
+      "response_property": "skin surface mass fingerprint similarity to healthy skin",
+      "direction": "decrease",
+      "material_family": "mouse melanoma skin model",
+      "scope_features": "progression from submillimeter speckles to metastatic tumors",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "accumulation of melanosomes increasing skin stiffness and mildly bluish color in adjacent nontumor skin",
+      "response_property": "adhesive collection of epidermal cells and adjacent nontumor skin mass fingerprints",
+      "direction": "decrease",
+      "material_family": "mouse skin neighboring melanoma lesions",
+      "scope_features": "adjacent nontumor skin regions located about 15 mm from tumor lesions; observed when tumor metastasis began",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "high proportion of blood background components produced by various body cells suppressing signals from the skin disorder",
+      "response_property": "blood-test ability to distinguish cancer progression stages",
+      "direction": "decrease",
+      "material_family": "mouse blood exosome MALDI-TOF fingerprints compared with skin surface fingerprints",
+      "scope_features": "comparison of skin surface method and blood exosome method for differentiating tumor stages",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "increased weighting of peak presence and reduced or eliminated weighting of peak intensity in similarity scoring",
+      "response_property": "differentiation between very early speckle lesions and healthy skins",
+      "direction": "increase",
+      "material_family": "mouse melanoma skin surface mass fingerprints",
+      "scope_features": "when minor intersample differences are present, such as very early abnormalities or nearby progression stages",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "gradual change of molecular composition in the tumor microenvironment along with disease progression",
+      "response_property": "partial overlap between nearby progression stages in principal component analysis",
+      "direction": "non-monotonic",
+      "material_family": "mouse melanoma skin model",
+      "scope_features": "principal component analysis of skin surface mass fingerprints; nearby stages may partially overlap",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "individual differences in tumor growth dynamics among mice",
+      "response_property": "differentiation among cancer progression stages",
+      "direction": "decrease",
+      "material_family": "mouse melanoma skin model",
+      "scope_features": "progression-stage monitoring in mouse individuals",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    }
+  ]
+}

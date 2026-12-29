@@ -1,0 +1,333 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PEG-diamine",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "paraformaldehyde",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "N-methylpyrrolidone",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PEG-HDCN organogel",
+      "material_type": "crosslinked_network",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "amine-terminated PEG oligomer precursor"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinker reagent"
+        },
+        {
+          "ref": "MC_003",
+          "role": "solvent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "dissolve reagents in NMP by briefly heating and stirring",
+        "equilibrate mineral oil bath to reaction temperature",
+        "incubate reaction mixtures in mineral oil bath for 90 min",
+        "remove from oil bath and cool to ambient temperature (22 °C)"
+      ],
+      "temperature": "50, 80, 110 or 115 °C; cooled to 22 °C",
+      "duration": "90 min incubation",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "react at 110 °C with 4.4 equiv. paraformaldehyde relative to PEG-diamine to produce H/H gel"
+      ],
+      "temperature": "110 °C",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "react at 110 °C with 2.5 equiv. paraformaldehyde relative to PEG-diamine to produce H/L gel"
+      ],
+      "temperature": "110 °C",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "react at 50 °C with 4.4 equiv. paraformaldehyde relative to PEG-diamine to produce L/H gel"
+      ],
+      "temperature": "50 °C",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "material": "MC_004",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        "react at 50 °C with 2.5 equiv. paraformaldehyde relative to PEG-diamine to produce L/L gel"
+      ],
+      "temperature": "50 °C",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "compressive mechanical testing with load–unload hysteresis cycles",
+      "technique": "compressive mechanical testing",
+      "specimen": "HDCN organogel",
+      "parameters": {
+        "strain_rate": "0.1 (mm mm^−1) per minute",
+        "strain_range": "<60% strain (<0.6 mm mm^−1)",
+        "deformation_mode": "linearly deformed; load–unload cycles"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "temperature-dependent oscillatory rheology / DMA during cooling",
+      "technique": "oscillatory rheology and dynamic mechanical analysis (DMA)",
+      "specimen": "H/H and H/L HDCN organogels",
+      "parameters": {
+        "temperature_program": "gradient cooling from 110 °C to 20 °C",
+        "measurements": "temperature-dependent oscillatory frequency measurements"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "nuclear magnetic resonance (NMR) spectroscopy on model compound and PEG-diamine network reactions",
+      "technique": "1H and 13C NMR spectroscopy",
+      "specimen": "2-methoxyethylamine model reaction mixtures and PEG-diamine network reaction mixtures",
+      "parameters": {
+        "solvents": "d6-DMSO; D2O (network reversion comparison)",
+        "reaction_temperatures": "room temperature (22 °C) and 110 °C",
+        "paraformaldehyde_equivalents": "1.1 or 2.2 equivalents relative to amine end groups"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "sol-gel transition temperature (G'∼G”∼ω^d)",
+      "value": 87.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "gelation temperature (G'>G”)",
+      "value": 100,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "self-healing strain-at-break recovery time",
+      "value": 72,
+      "unit": "h",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "self-healing modulus recovery time",
+      "value": 2,
+      "unit": "h",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "property": "compressive Young's modulus of dried lyophilized HDCN",
+      "value": 36,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "property": "solvent content of HDCN organogels",
+      "value": 90,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "energy dissipation per load–unload cycle (relative to stoichiometric PF gels)",
+      "value_range": "two to eight times as much energy",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "formation and disruption of hydrogen bonds within the network",
+      "response_property": "energy dissipation in hysteresis studies",
+      "direction": "非单调",
+      "material_family": "HDCN organogels",
+      "scope_features": "hydrogen-bonding bis-hemiaminal moieties formed under H/H synthesis conditions",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "production of a mixture of hemiaminal and bis-hemiaminal crosslink junctions leading to hydrogen bonding between chain ends of bis-hemiaminal and crosslink junctions",
+      "response_property": "self-healing behaviour",
+      "direction": "↑",
+      "material_family": "H/H HDCN organogels",
+      "scope_features": "H/H organogels synthesized at high temperature with excess paraformaldehyde",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "trace water",
+      "response_property": "formation of hemiaminal trimer crosslinks",
+      "direction": "↑",
+      "material_family": "HDCN organogels",
+      "scope_features": "L/H gels and low-temperature synthesis (<100 °C) where trace water promotes polycondensation; absence of self-healing at room temperature",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "breaking of hydrogen bonds at the first thermal transition and breaking of dynamic covalent trimer crosslink junctions at the second thermal transition",
+      "response_property": "thermal transitions in storage modulus during heating",
+      "direction": "非单调",
+      "material_family": "H/H HDCN organogels",
+      "scope_features": "heating of H/H elastomeric gel from 20 to 110 °C",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "water remaining in the sealed system promoting the formation of hemiaminal trimer linkages below the boiling point of water as gels are cooled",
+      "response_property": "thermally reversible mechanical properties",
+      "direction": "↑",
+      "material_family": "HDCN organogels",
+      "scope_features": "cooling from 110 °C; sealed system containing remaining water",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,979 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "VHB 4910 acrylic elastomer",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "107 silicone rubber",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "ethyl orthosilicate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "dibutyltin dilaurate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "carbon grease GV-80s",
+      "material_type": "mixture",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Ketjenblack ECP-600JD carbon black",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "vapor-phased silica",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PTFE film",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "CSNA compliant electrode (100 phr 107 silicone rubber, 50 phr carbon grease, 5 phr carbon black, 2 phr silica)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix",
+          "amount": 100,
+          "unit": "phr",
+          "basis": "resin"
+        },
+        {
+          "ref": "MC_005",
+          "role": "conductive_filler",
+          "amount": 50,
+          "unit": "phr",
+          "basis": "resin"
+        },
+        {
+          "ref": "MC_006",
+          "role": "conductive_filler",
+          "amount": 5,
+          "unit": "phr",
+          "basis": "resin"
+        },
+        {
+          "ref": "MC_007",
+          "role": "filler",
+          "amount": 2,
+          "unit": "phr",
+          "basis": "resin"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "multilayer dielectric elastomer actuator (VHB layers and CSNA compliant electrodes)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "dielectric_layer"
+        },
+        {
+          "ref": "MC_009",
+          "role": "compliant_electrode"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "spring roll actuator (nine-layer multilayer DEA and spring)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_010",
+          "role": "active_dielectric_device"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "CSNA fabrication of freestanding electrode thin films",
+      "process_stage": "processing",
+      "material": "MC_009",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006",
+        "MC_007",
+        "MC_008"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        "mix 107 silicone rubber, ethyl orthosilicate, dibutyltin dilaurate, carbon grease, carbon black, and silica at 1800 rpm for 2 min in a homogenizer",
+        "transfer mixture to PTFE mold consisting of upper PTFE film, rigid gasket, and lower PTFE film",
+        "apply 60 N external force at flexible roller and roll at 5 mm/s for 20 rolling cycles to form a plane-to-plane compression region",
+        "cure in air at room temperature for 12 h",
+        "peel electrode off the PTFE mold"
+      ],
+      "conditions": {
+        "mix_speed": "1800 rpm",
+        "mix_time": "2 min",
+        "force": "60 N",
+        "roller_moving_speed": "5 mm/s",
+        "rolling_cycles": 20,
+        "curing_time": "12 h",
+        "curing_temperature": "room temperature",
+        "electrode_thickness": "around 120 µm"
+      },
+      "form": "freestanding thin film",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Vacuum lamination fabrication of multilayer DEA",
+      "process_stage": "processing",
+      "material": "MC_010",
+      "inputs": [
+        "MC_001",
+        "MC_009"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "operations": [
+        "fix VHB acrylic elastomer to PMMA rigid frame with 370% × 370% equibiaxial pre-stretch",
+        "transfer CSNA electrode onto VHB surface with a round rod",
+        "place assembly in vacuum freeze dryer at 1000 Pa for 2 h at room temperature to remove bubbles and air",
+        "repeat pre-stretch, electrode attachment, and vacuum lamination to build target multilayer structure"
+      ],
+      "conditions": {
+        "pre_stretch": "370% × 370% equibiaxial",
+        "vacuum_degree": "1000 Pa",
+        "vacuum_time": "2 h",
+        "vacuum_temperature": "room temperature"
+      },
+      "source_process_ref": "PC_001",
+      "form": "multilayer laminated film",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Fabrication of nine-layer spring roll actuator",
+      "process_stage": "processing",
+      "material": "MC_011",
+      "inputs": [
+        "MC_010"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "operations": [
+        "pre-compress center spring with inner diameter 8.5 mm, outer diameter 12.5 mm, and spring constant 0.62 N/mm",
+        "transfer stretched multilayer DEA onto precompressed spring",
+        "add two end caps to maintain structure",
+        "connect high voltage and ground via conductive wires"
+      ],
+      "conditions": {
+        "spring_inner_diameter": "8.5 mm",
+        "spring_outer_diameter": "12.5 mm",
+        "spring_constant": "0.62 N/mm",
+        "electrode_length": "120 mm",
+        "electrode_width": "25 mm"
+      },
+      "source_process_ref": "PC_002",
+      "form": "spring roll actuator",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Mechanical and electrical characterization of electrodes",
+      "process_stage": "post-treatment",
+      "material": "MC_009",
+      "operations": [
+        "uniaxial tensile testing at 20 mm/min following ASTM D638",
+        "four-probe electrical conductivity measurement",
+        "uniaxial cyclic stretching at 40% strain and 20 mm/min with resistance acquisition"
+      ],
+      "conditions": {
+        "loading_speed": "20 mm/min",
+        "cyclic_strain": "40%",
+        "cyclic_tensile_rate": "20 mm/min",
+        "test_temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Uniaxial tensile test of electrode films (ASTM D638 type V)",
+      "technique": "uniaxial tensile testing",
+      "instrument": "MTS C42 mechanical tester",
+      "specimen": "ASTM D638 type V electrode film",
+      "conditions": {
+        "loading_speed": "20 mm/min",
+        "temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Four-probe electrical conductivity measurement",
+      "technique": "four-probe station",
+      "instrument": "HPS2524 four-probe station",
+      "specimen": "CSNA electrode film",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Uniaxial cyclic electrode stretching resistance test",
+      "technique": "uniaxial cyclic tensile testing with resistance acquisition",
+      "instrument": "Mark-10 ESM303 Motorized Test Stand; DAQ6510 data acquisition system",
+      "specimen": "CSNA electrode film",
+      "conditions": {
+        "strain": "40%",
+        "tensile_rate": "20 mm/min",
+        "cycles": "at least 10 000"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "180° peel adhesion test (GB/T 2792-2014)",
+      "technique": "T-peel test",
+      "instrument": "CMT4503",
+      "specimen": "electrode width 25 mm, length 125 mm; peeling length 100 mm; VHB fixed to 0.4 mm polycarbonate substrate",
+      "conditions": {
+        "peeling_angle": "180°",
+        "peeling_speed": "100 mm/min",
+        "temperature": "room temperature",
+        "replicates": 3
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Single-dielectric-layer DEA actuation strain test",
+      "technique": "electrically induced actuation with optical recording",
+      "instrument": "high voltage source; digital camera; MATLAB grayscale conversion",
+      "specimen": "VHB 4910 film in 80 mm × 80 mm PMMA frame; 40 mm × 40 mm electrodes",
+      "conducted_at": "room temperature",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Cyclic actuation test at 1 Hz",
+      "technique": "cyclic electrical actuation with laser displacement sensing",
+      "instrument": "TTi TGP110 pulse generator; Trek Model 610E high voltage amplifier; optoNCDT ILD2300 laser displacement sensor",
+      "specimen": "370% × 370% equibiaxially prestretched VHB 4910 in 60 mm × 60 mm frame; electrode 20 mm × 20 mm, thickness 120 µm",
+      "conditions": {
+        "voltage": "5 kV square waveform",
+        "frequency": "1 Hz",
+        "displacement_sampling_frequency": "2.5 kHz"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Spring roll actuator block force and displacement test",
+      "technique": "axial block-force and free-displacement measurement",
+      "instrument": "DW-P153-50AC-2 high voltage supply; YLK-2 thrust gauge; camera",
+      "specimen": "nine-layer spring roll actuator",
+      "conditions": {
+        "voltage_range": "1 kV to 7 kV",
+        "cycling_voltage": "0 V to 4 kV",
+        "cycling_period": "5 s",
+        "cycles": 50
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Lower limb assistive device actuation test",
+      "technique": "optical recording of rotation angle under applied voltage",
+      "instrument": "camera; four spring roll actuators",
+      "specimen": "3D-printed 3D musculoskeletal knee model with spring roll actuators",
+      "conditions": {
+        "bias_voltage_steps": "0–1, 0–2, 0–3, 0–4, 0–5, 0–6, and 0–7 kV"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 144.5,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 245.7,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_stress",
+      "value": 1.51,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_stress",
+      "value": 1.02,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_strain",
+      "value": 256.1,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_stress",
+      "value": 0.8,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 192.4,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 1.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 139.1,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 1.87,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "electrical_conductivity",
+      "value": 0.72,
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "electrical_conductivity",
+      "value": 0.26,
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "electrical_conductivity",
+      "value": 0.9,
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "electrical_conductivity",
+      "value": 32.8,
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "cycling_stability",
+      "value": "at least 10 000 cycles at 40% uniaxial strain",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "relative_resistance_stability",
+      "value": "retained for at least 10 000 cycles",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "average_surface_roughness_Ra",
+      "value": 12.55,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "water_droplet_contact_angle",
+      "value": 104.9,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elastic_modulus",
+      "value": "<2",
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_strain",
+      "value": ">130",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "maximum_area_strain_single_layer_actuator",
+      "value": "about 24",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "adhesive_strength",
+      "value": 76.5,
+      "unit": "N m−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "peel_strength",
+      "value": 21.67,
+      "unit": "N m−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "breakdown_voltage_brush_coated_electrode",
+      "value": 7,
+      "unit": "kV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "breakdown_voltage_vacuum_laminated_electrode",
+      "value": 9,
+      "unit": "kV",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "actuation_strain_brush_coated_electrode",
+      "value": 24.55,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "actuation_strain_vacuum_laminated_electrode",
+      "value": 23.37,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "actuation_strain_recycled_three_times",
+      "value": 23.14,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "actuation_strain_recycled_five_times",
+      "value": 23.87,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_011",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "block_force",
+      "value": 1.98,
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_011",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "free_displacement",
+      "value": 4.2,
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_011",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "block_force_variation_range",
+      "value_range": "0.8–1.2",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_011",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "rotation_angle",
+      "value": 3.1,
+      "unit": "degrees",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "cyclic_actuation_displacement",
+      "value": "first increased gradually and then progressively declined with cyclic number",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "silicone oil contained in carbon grease serving as a plasticizer to decrease the interaction of polymer chain and carbon black",
+      "response_property": "tensile_stress and elongation at break of the electrode",
+      "direction": "tensile stress decreases; elongation at break increases with increasing carbon grease content",
+      "material_family": "107 silicone rubber / carbon black / carbon grease composite electrode",
+      "scope_features": "with carbon grease content varied from 10 phr to 60 phr at fixed 107 silicone rubber and carbon black weight ratios",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_003",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "silica nanoparticles transmitting force to reduce slippage of the polymer chain, together with the compression effect of the CSNA method compacting the structure",
+      "response_property": "tensile strain and tensile stress of the electrode",
+      "direction": "tensile strain increases; tensile stress decreases",
+      "material_family": "107 silicone rubber / carbon black / carbon grease composite electrode with added silica nanoparticles",
+      "scope_features": "comparison including addition of silica nanoparticles in the CSNA-prepared electrode",
+      "support_list": [
+        "PR_005",
+        "PR_006"
+      ],
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "stiffening of the matrix and gradual formation of carbon black networks",
+      "response_property": "tensile strain and tensile strength of the electrode",
+      "direction": "tensile strain decreases; tensile strength increases with increasing carbon black content",
+      "material_family": "107 silicone rubber / carbon black / carbon grease composite electrode",
+      "scope_features": "carbon black content varied from 6 phr to 14 phr based on 100 phr 107 silicone rubber and 5 phr carbon grease",
+      "support_list": [
+        "PR_007",
+        "PR_008",
+        "PR_009",
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "non-conductive carbon grease preventing the formation of carbon black conductive networks in the electrodes",
+      "response_property": "electrical conductivity of the electrode",
+      "direction": "electrical conductivity decreases with increasing carbon grease content",
+      "material_family": "107 silicone rubber / carbon black / carbon grease composite electrode",
+      "scope_features": "carbon grease weight ratio increased from 10 phr to 60 phr",
+      "support_list": [
+        "PR_011",
+        "PR_012"
+      ],
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "formation of a more efficient conductive network with increasing carbon black nanoparticle content",
+      "response_property": "electrical conductivity of the electrode",
+      "direction": "electrical conductivity increases with increasing carbon black content",
+      "material_family": "107 silicone rubber / carbon black / carbon grease composite electrode",
+      "scope_features": "carbon black nanoparticle weight ratio ranged from 6 phr to 14 phr",
+      "support_list": [
+        "PR_013",
+        "PR_014"
+      ],
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "intrinsic adhesion of the VHB films and van der Waals forces of interlamination",
+      "response_property": "adhesive strength between VHB and laminated electrode",
+      "direction": "adhesive strength increased",
+      "material_family": "VHB acrylic elastomer and CSNA compliant electrode multilayer DEA",
+      "scope_features": "vacuum lamination process; surface adhesive force per length measured by peel test",
+      "support_list": [
+        "PR_022"
+      ],
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "vacuum process removing air bubbles between electrode and VHB layers",
+      "response_property": "peel strength and interlayer binding force",
+      "direction": "peel strength increased with vacuum process compared with lamination without vacuum",
+      "material_family": "VHB acrylic elastomer and CSNA compliant electrode multilayer DEA",
+      "scope_features": "comparison of vacuum lamination versus lamination without the vacuum process",
+      "support_list": [
+        "PR_023"
+      ],
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "distinguishable spacing between the dielectric layer and electrode caused by different fabrication processes",
+      "response_property": "breakdown voltage of VHB layer",
+      "direction": "breakdown voltage differs between brush-coated and vacuum-laminated electrodes",
+      "material_family": "VHB acrylic elastomer single-dielectric-layer DEA with CSNA or brush-coated electrodes",
+      "scope_features": "comparison of brush coating and vacuum lamination processes",
+      "support_list": [
+        "PR_024",
+        "PR_025"
+      ],
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "incorporation of conductive filler and the elastomer itself increasing the stiffness of the actuator",
+      "response_property": "actuation strain of the dielectric elastomer actuator",
+      "direction": "actuation strain limited due to increased stiffness",
+      "material_family": "VHB acrylic elastomer single-dielectric-layer DEA with compliant electrodes",
+      "scope_features": "composite electrodes with conductive filler and elastomer matrix",
+      "support_list": [
+        "PR_026",
+        "PR_027"
+      ],
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "viscoelastic effect of the VHB layer",
+      "response_property": "z-axis cyclic actuation displacement",
+      "direction": "displacement first increased gradually and then progressively declined with cyclic number",
+      "material_family": "370% equibiaxially prestretched VHB 4910 single-layer actuator",
+      "scope_features": "cyclic actuation at 1 Hz frequency",
+      "support_list": [
+        "PR_034"
+      ],
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "strong viscoelasticity of VHB film resulting in a long time to recover from initial strain",
+      "response_property": "block force variation and residual stress during cyclic actuation",
+      "direction": "block force varied within 0.8 N to 1.2 N under cycling; deformation did not return to zero and residual stress remained",
+      "material_family": "spring roll actuator based on multilayer VHB DEA",
+      "scope_features": "cyclic voltage from 0 V to 4 kV at 0.2 Hz for 50 cycles; inability to return to zero at high actuation frequency",
+      "support_list": [
+        "PR_032"
+      ],
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    }
+  ]
+}

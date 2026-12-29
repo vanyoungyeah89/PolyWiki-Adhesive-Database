@@ -1,0 +1,578 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "RM82",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "RM257",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "BDMT (benzenedimethanethiol)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Irgacure 651 photoinitiator",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "butylated hydroxytoluene",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "LCE formulation (monomer mixture)",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "mesogenic diacrylate monomer",
+          "amount": 69,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "mesogenic diacrylate monomer",
+          "amount": 20,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "dithiol chain-transfer agent",
+          "amount": 11,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "photoinitiator",
+          "amount": 1,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_005",
+          "role": "inhibitor/antioxidant",
+          "amount": 0.5,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "LCE film (photopolymerized RM82/RM257-BDMT network)",
+      "material_type": "crosslinked_polymer",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "monomer formulation precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "LCE laminate",
+      "material_type": "crosslinked_polymer",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "LCE layers"
+        },
+        {
+          "ref": "MC_006",
+          "role": "interfacial adhesive layer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Recrystallization of RM82 and RM257 from methanol",
+      "material": "MC_001",
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation and mixing of LCE formulation",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "stage": "synthesis",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Filling of photoalignment cells and UV photopolymerization to make single LCE film",
+      "inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "stage": "synthesis",
+      "parameters": {
+        "cell_thickness": "50 µm",
+        "fill_temperature": "90 °C",
+        "cooling_temperature": "25 °C",
+        "cooling_time": "5 min",
+        "UV_wavelength": "365 nm",
+        "UV_intensity": "120 mW/cm^2",
+        "UV_time": "20 min"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Film collection by soaking and deconstructing cells",
+      "material": "MC_007",
+      "source_process_ref": "PC_003",
+      "products": [
+        "MC_007"
+      ],
+      "stage": "post-treatment",
+      "parameters": {
+        "soaking_medium": "deionized water",
+        "soaking_time": "2 h"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Lamination of LCE films with adhesive interfacial monomer layer",
+      "source_process_ref": "PC_004",
+      "preparation_inputs": [
+        "MC_007",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "stage": "processing",
+      "parameters": {
+        "hot_plate_temperature": "50 °C",
+        "heat_gun_temperature": "100 °C",
+        "cooling_temperature": "25 °C",
+        "cooling_time": "5 min",
+        "UV_wavelength": "365 nm",
+        "UV_time": "20 min"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Polarized optical microscopy (POM) of phase transitions and contraction",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Differential scanning calorimetry (DSC) of monomer mixtures and cured films",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "DSC determination of nematic transition and glass transition",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Structured-illumination optical profilometry of actuated sample shape",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Lifting force and stroke measurement on resistive heater with CCD imaging",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Actuation under positive pressure in a homebuilt pressure chamber with in situ optical profilometry",
+      "parameters": {
+        "temperature": "100 °C",
+        "equilibration_time": "30 min",
+        "pressure_step": "0.2 psi"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Temperature and pressure protocol for pressure-chamber actuation measurements",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "glass_transition_temperature",
+      "value": 26,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "strain",
+      "value": 50,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "peak_height_amplitude",
+      "value": 3.4,
+      "unit": "mm",
+      "value_range": "3.4 mm",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "peak_height_amplitude",
+      "value": 3.4,
+      "unit": "mm",
+      "value_range": "3.4 mm",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "film_thickness",
+      "value": 50,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "film_thickness",
+      "value": 102,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "film_thickness",
+      "value": 210,
+      "unit": "µm",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "force_output",
+      "value": 280,
+      "unit": "mN",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "stroke",
+      "value": 1.6,
+      "unit": "mm",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "specific_work",
+      "value": 19,
+      "unit": "J/kg",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "load_to_weight_ratio",
+      "value": 1100,
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "stroke",
+      "value": 6,
+      "unit": "mm",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "load_to_weight_ratio",
+      "value": 120,
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "force_output",
+      "value": 300,
+      "unit": "mN",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "force_output",
+      "value": 560,
+      "unit": "mN",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "load_to_weight_ratio",
+      "value": 2150,
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "stroke",
+      "value": 0.5,
+      "unit": "mm",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_005",
+      "property": "stroke",
+      "value": 0.4,
+      "unit": "mm",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_006",
+      "property": "pressure_withstood",
+      "value": 1.5,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_006",
+      "property": "pressure_withstood",
+      "value": 7,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "spatial variation in the director profile prescribed by directed self-assembly",
+      "response_property": "out-of-plane shape deformation into a cone",
+      "direction": "non-monotonic",
+      "material_family": "nematic liquid crystal elastomers with azimuthal +1 topological defect director profiles",
+      "scope": "Anisotropic thermal contraction along the liquid crystalline director combined with spatially varying director orientation forces the material into a third dimension via stretch; stated to apply to LCE sheets patterned with radial +1 topological defects.",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "film thickness / lamination thickness",
+      "response_property": "output force and specific work capacity",
+      "direction": "↑",
+      "material_family": "laminated nematic liquid crystal elastomer films patterned with topological defects",
+      "scope": "Within the laminated 1–4 layer thickness range examined; the stroke is reported as relatively unaffected while output force increases with thickness. The authors cite a prediction that force output correlates with increasing film thickness.",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "sheet thickness",
+      "response_property": "shape transformation (out-of-plane deformation)",
+      "direction": "非单调",
+      "material_family": "liquid crystal elastomer sheets and laminates with azimuthal +1 topological defect director profiles",
+      "scope": "Deformation into a cone is predicted and observed to be largely independent of sheet thickness, except for slight deviation near the tip.",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "number of topological defect contact points (+1 defect array size)",
+      "response_property": "total force output",
+      "direction": "↑",
+      "material_family": "liquid crystal elastomer films patterned with 2 × 2 or 3 × 3 arrays of radial +1 topological defects",
+      "scope": "Compared at equal defect region dimensions and film area in the examined 1 cm² films; stroke lengths are identical while output force increases with the number of contact points.",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "dithiol additive (BDMT) chain transfer and chain extension",
+      "response_property": "crosslink density of the polyacrylate network",
+      "direction": "↓",
+      "material_family": "mesogenic diacrylate (RM82/RM257) liquid crystal elastomer formulations containing a dithiol chain-transfer agent",
+      "scope": "Attributed by the authors to chain transfer (primary) and chain extension (secondary) by the dithiol additive; cited from prior work.",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "film anchoring in the pressure chamber",
+      "response_property": "out-of-plane conical deformation under ambient conditions",
+      "direction": "↓",
+      "material_family": "liquid crystal elastomer films and laminates patterned with radial +1 topological defects",
+      "scope": "Observed for films mounted in the pressure chamber; deformation is reported as less than that of free-standing films, largely attributed to film anchoring.",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    }
+  ]
+}

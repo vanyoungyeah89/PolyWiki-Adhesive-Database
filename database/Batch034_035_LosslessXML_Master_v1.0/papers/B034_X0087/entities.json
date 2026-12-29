@@ -1,0 +1,587 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Neat-ABS",
+      "material_type": "copolymer",
+      "description": "Untreated acrylonitrile butadiene styrene (ABS) commodity thermoplastic, specified as (A):(B):(S) = 18:18:64 mol%.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "cysteamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "azobisisobutyronitrile (AIBN)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "glutaraldehyde",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "octylamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "THF",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "ethanol",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "amine-functionalized ABS (ALD-0)",
+      "material_type": "copolymer",
+      "description": "ABS modified via thiol-ene click reaction of cysteamine with butadiene segments; 14 mol% of the butadiene segments attach primary amines; designated ALD-0 when no dialdehyde cross-linker is added.",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "ABS-vitrimer ALD-33",
+      "material_type": "crosslinked",
+      "description": "Imine-cross-linked ABS vitrimer prepared from amine-functionalized ABS and glutaraldehyde at aldehyde/amine ratio ALD-33; selected as primary formulation for printing and other investigations.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "thiol-ene amine functionalization of ABS with cysteamine",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "description": "ABS pellets dissolved in THF; butadiene segments functionalized with cysteamine (>5× molar equivalent to ethylene fractions) using AIBN (0.5× molar equivalent to ethylene fraction) as radical initiator at 60°C for 18 h or longer with continuous stirring; quenched by cooling to room temperature; THF removed by rotary vaporization; purified by precipitation in ethanol three times; precipitates obtained by decanting and filtering and dried under vacuum at room temperature overnight.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "imine cross-linking of amine-functionalized ABS with glutaraldehyde",
+      "stage": "synthesis",
+      "material": "MC_008",
+      "inputs": [
+        "MC_008",
+        "MC_004",
+        "MC_006"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "description": "Amine-functionalized ABS mixed with glutaraldehyde in THF at varied [─CHO]/[─NH_2] ratios (ALD-XX); reaction >5 h at room temperature with continuous stirring; solvent removed by vacuum; cross-linked product cured in a vacuum oven at 150°C for >3 h.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "hot pressing of ABS-vitrimer films (150°C, 30 min) and dog-bone punching",
+      "stage": "processing",
+      "source_process_ref": "PC_002",
+      "material": "MC_009",
+      "products": [
+        "MC_009"
+      ],
+      "description": "Hot pressing (0.7 metric ton) at 150°C for 30 min to make a film, followed by punching to cut dog-bone films (total length 18 mm, gauge length 7.0 mm, gauge width 2.52 mm, average thickness 0.20 mm).",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "fabrication of 1.75-mm polymer filaments for FFF",
+      "stage": "processing",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "description": "Polymer pellets or particles fed into hopper and extruded at 230°C through a 1.75-mm die nozzle using a Filabot Ex2 extruder and spooler system; filament wound onto spool at ambient temperature; extrusion and winding rates adjusted to stably produce 1.75-mm-thick filament.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "FFF 3D printing of ABS-vitrimer at 230°C",
+      "stage": "processing",
+      "source_process_ref": "PC_004",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "description": "FFF 3D printing using Hyrel 3D System 30M; 1.75-mm filaments extruded at 230°C through 0.5-mm hothead nozzle onto hotbed at 90°–100°C; single-layered dog-bone specimens (0.2× ASTM D638 type I) printed in transverse or longitudinal infill patterns; recovered after 5 min without postmodification.",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "reprocessing/recycling of ABS-vitrimer by reheating and pressing",
+      "stage": "post-treatment",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "description": "Samples fractured from pristine film and repressed at 150°C to reproduce the film up to three cycles (re 1 to 3), demonstrating solvent-free recyclability via dynamic covalent bond exchange.",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "chemical separation and decross-linking of ABS-vitrimer with octylamine",
+      "stage": "post-treatment",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009",
+        "MC_005"
+      ],
+      "description": "ABS-vitrimer decross-linked and dissolved on demand by adding excess amount of monofunctional amine (octylamine) as an alternative solution-based separation path.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_008",
+      "name": "separation of ABS-vitrimer from unsorted plastic waste mixture by THF dissolution and decanting",
+      "stage": "post-treatment",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009",
+        "MC_001",
+        "MC_006"
+      ],
+      "products": [
+        "MC_009",
+        "MC_001"
+      ],
+      "description": "Dissolution in THF followed by decanting to separate ABS-vitrimer from its unsorted waste mixture with Neat-ABS and Styrofoam; dissolved Neat-ABS waste can be again upcycled to ABS-vitrimer.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_009",
+      "name": "chemical-solvent resistance immersion",
+      "stage": "post-treatment",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009",
+        "MC_006"
+      ],
+      "description": "Chemical resistance tested by immersing each sample in more than 30 times the volume of acetone, THF, chloroform, DCM, or DMF at room temperature; dissolution visually observed and compared within 24 h unless specified otherwise.",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H NMR spectroscopy",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "FTIR spectroscopy",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "solid-state 13C MAS NMR spectroscopy",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "tensile testing (ASTM D1708)",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "dynamic mechanical analysis (DMA)",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "differential scanning calorimetry (DSC)",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "thermogravimetric analysis (TGA)",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "rheological frequency sweep and stress-relaxation measurements",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "rheological creep test",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "scanning electron microscopy (SEM)",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "compression testing of bioinspired honeycomb structures",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "ultimate_tensile_strength",
+      "value": 25,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "toughness",
+      "value": 3.8,
+      "unit": "MJ/m^3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "protocol": "TP_004",
+      "property": "ultimate_tensile_strength",
+      "value": 38,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "protocol": "TP_004",
+      "property": "toughness",
+      "value": 7.2,
+      "unit": "MJ/m^3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "protocol": "TP_007",
+      "property": "glass_transition_temperature",
+      "value": 118,
+      "unit": "°C",
+      "uncertainty": "± 1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "protocol": "TP_008",
+      "property": "apparent_activation_energy",
+      "value": 151,
+      "unit": "kJ/mol",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "protocol": "TP_008",
+      "property": "topology_freezing_transition_temperature",
+      "value": 54,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "protocol": "TP_008",
+      "property": "relaxation_time",
+      "value": 0.002,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "interlayer_strength",
+      "value": 15,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "interlayer_strength",
+      "value": 25,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "ultimate_tensile_strength",
+      "value": 40,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "associative imine exchange between dynamic covalent cross-links at elevated temperature",
+      "response_property": "FFF (re)printability and processability",
+      "direction": "↑",
+      "scope": "ABS-vitrimer at temperatures above the topology freezing transition, including extrusion/printing temperatures",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "associative bond exchange between vitrimer layers upon printing",
+      "response_property": "interfilament bonding and solvent resistance of FFF-printed structures",
+      "direction": "↑",
+      "scope": "FFF-printed cross-linked vitrimer layers without stepwise depolymerization-repolymerization or postextrusion cross-linking",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "partial cross-linking connecting individual chains into larger effective overall polymer chain structures",
+      "response_property": "strength and toughness under tensile loading",
+      "direction": "↑",
+      "scope": "ABS-vitrimer formulations ALD-08, ALD-17, and ALD-33 with partial imine cross-linking",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "denser covalent cross-links restricting chain movement beyond the elastic regime",
+      "response_property": "plasticity and deformability",
+      "direction": "↓",
+      "scope": "ABS-vitrimer network cross-linked with excessive glutaraldehyde, as in ALD-124 and ALD-66",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "high apparent activation energy of transimination among associative exchange reactions",
+      "response_property": "FFF printability upon rapid heating",
+      "direction": "↑",
+      "scope": "Associative imine-exchange vitrimer design",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "high temperature of transimination exchange kinetics",
+      "response_property": "thermomechanical stability near T_g and processability at extrusion temperature",
+      "direction": "↑",
+      "scope": "ABS-vitrimer system, especially ALD-33",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "free NH_2 groups available for facile imine bond exchange with cross-linkers",
+      "response_property": "fast exchange kinetics and malleability for direct FFF printability",
+      "direction": "↑",
+      "scope": "ALD-33 formulation with a balance of strength and deformability",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "dynamic imine cross-links forming interfilament interfaces",
+      "response_property": "interlayer strength",
+      "direction": "↑",
+      "scope": "FFF-printed ABS-vitrimer structures without postprocessing",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "interlayer covalent bonds preserving the layered network",
+      "response_property": "solvent stability and resistance to disintegration",
+      "direction": "↑",
+      "scope": "FFF-printed ABS-vitrimer layered structures immersed in THF",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "reconfigurable dynamic covalent cross-links and their exchange during reheating",
+      "response_property": "network elasticity and processability recovery upon recycling",
+      "direction": "↑",
+      "scope": "ABS-vitrimer reprocessed by reheating and pressing up to three cycles",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "short time scale of bond rearrangements, high E_a, and deformability from rational network design",
+      "response_property": "direct FFF (re)printability and in situ interlayer integration",
+      "direction": "↑",
+      "scope": "ABS-vitrimer and proposed evaluator parameters for other vitrimers",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "addition of excess monofunctional amine",
+      "response_property": "decross-linking and dissolution of ABS-vitrimer",
+      "direction": "↑",
+      "scope": "Solution-based separation path using octylamine",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "dynamic cross-linking to form a covalent network with exchangeable links",
+      "response_property": "mechanical robustness and chemical resistance",
+      "direction": "↑",
+      "scope": "Vitrimer materials with reversible cross-links",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "partial covalent cross-linking and free NH_2 groups enabling exchange with cross-linkers",
+      "response_property": "chain movement and tensile fracture response",
+      "direction": "↑",
+      "scope": "ABS-vitrimer formulations with partial cross-linking",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "alkaline lignin (AL)",
+      "material_type": "natural",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "catechol lignin (DAL)",
+      "material_type": "natural",
+      "components": [
+        {
+          "ref": "MC_001"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "liquid metal (LM)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "acrylic acid (AA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "DAL-LM suspension",
+      "material_type": "dispersion",
+      "components": [
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_003"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PAA-DAL-LM hydrogel",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_004"
+        },
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_003"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "demethylation of alkaline lignin to catechol lignin",
+      "stage": "synthesis",
+      "material": "MC_002",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "temperature": "150 °C",
+      "duration": "15 h",
+      "atmosphere": "nitrogen",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "preparation of DAL-LM suspension",
+      "stage": "processing",
+      "material": "MC_005",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "sonication_time": "40 min",
+      "bath": "ice water bath",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "preparation of PAA-DAL-LM hydrogels",
+      "stage": "synthesis",
+      "material": "MC_006",
+      "source_process_ref": "PC_002",
+      "inputs": [
+        "MC_005",
+        "MC_004"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "temperature": "room temperature",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR spectroscopy of AL, DAL, and PAA-DAL-LM hydrogels",
+      "instrument": "VERTEX 80 V, BRUKER, Germany",
+      "parameters": {
+        "wavenumber_range": "4000 cm^-1 to 650 cm^-1"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "tensile and compressive testing of PAA-DAL-LM hydrogels",
+      "instrument": "AGS-X, Japan",
+      "temperature": "25 °C",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "electrical conductivity measurement of PAA-DAL-LM hydrogels",
+      "instrument": "CHI760E, Shanghai, China",
+      "temperature": "room temperature",
+      "parameters": {
+        "replicates": "3"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "strain sensing performance measurement",
+      "instrument": "electrochemical workstation",
+      "parameters": {
+        "writing_velocity": "about 2.5 cm/s",
+        "applied_force": "approximately 1 N"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "adhesion strength testing of PAA-DAL-LM hydrogels",
+      "instrument": "AGS-X, Japan",
+      "temperature": "room temperature",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "cell viability assessment by live/dead staining",
+      "parameters": {
+        "incubation_temperature": "37 °C",
+        "incubation_time": "24 h",
+        "cell_seeding_density": "5 × 10^4 cells/well",
+        "exposure_time": "24 h"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "tensile strength at break",
+      "value": 101.8,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "toughness",
+      "value": 992.8,
+      "unit": "kJ/m^3",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "Young's modulus",
+      "value": 10.44,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "compressive stress",
+      "value": 688.5,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "compressive stress",
+      "value": 232.7,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "compressive stress",
+      "value": 336.4,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "compressive stress after first loading-unloading cycle",
+      "value": 70.8,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "compressive stress after 100th loading-unloading cycle",
+      "value": 47.8,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "stress retention after 100 loading-unloading cycles",
+      "value": 67.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "adhesion stress",
+      "value": 16.23,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "electrical conductivity",
+      "value": 0.24,
+      "unit": "S/m",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "electrical conductivity",
+      "value": 0.21,
+      "unit": "S/m",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "response time at 20% strain",
+      "value": 0.5,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "recovery time at 20% strain",
+      "value": 0.3,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "gauge factor",
+      "value_range": "2.14 to 2.62",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "cell viability",
+      "value": ">90",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "incorporation of catechol lignin (DAL) into liquid metal (LM) dispersion",
+      "response_property": "particle size of liquid metal droplets",
+      "direction": "↓",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "DAL solution compared with water; DAL facilitates dispersion of LM",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydrogen bonding between carboxyl groups of PAA and Ga2O3 layer on LM surface, ionic bonding between COO- of PAA and Ga3+ on LM, and hydrogen bonding between PAA chains",
+      "response_property": "mechanical strength and toughness of hydrogels",
+      "direction": "↑ with increasing LM content up to an optimum",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "increasing LM content increases density of dynamic multifunctional cross-linking sites; excessive LM leads to large pore structures and defects",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "ionization of Ga-LM with COO- to generate H2, forming large pore structures in the hydrogel matrix",
+      "response_property": "mechanical properties (tensile strength)",
+      "direction": "↓",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "excessive LM content (PAA-DAL-1.8 %LM); excessive porosity leads to defects and deficiencies in mechanical properties",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Ga3+ forming cross-linking points with -COO groups in PAA",
+      "response_property": "compressive stress",
+      "direction": "↑ with increasing LM loading up to an optimum",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "excessive LM loading leads to large pore structures influencing compression properties",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "coordination, hydrogen bonding and electrostatic interactions",
+      "response_property": "adhesion properties",
+      "direction": "↑",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "PAA-DAL-1.6 %LM hydrogel adhering to different substrates",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "dynamic ionic coordination bonds between dissociated carboxylate (-COO-) on PAA chain and Ga3+, together with hydrogen bonding",
+      "response_property": "self-healing properties",
+      "direction": "↑",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "self-healing occurs after cutting in absence of external stimulus; cut marks remain and original morphology is not fully recovered",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "hydrogen bonding and coordination of the surface oxide film of LM with DAL",
+      "response_property": "mechanical strength and electrical conductivity",
+      "direction": "↑",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "interactions maintain good electrical conductivity while enhancing mechanical strength; excessive LM content leads to agglomeration",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "increasing tensile length causing contraction of conductive channels",
+      "response_property": "hydrogel resistance",
+      "direction": "↑",
+      "material_family": "PAA-DAL-LM conductive hydrogels",
+      "scope_features": "tensile strain applied to PAA-DAL-1.6 %LM hydrogel sensor",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    }
+  ]
+}

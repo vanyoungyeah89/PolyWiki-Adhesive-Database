@@ -1,0 +1,587 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "NPI",
+      "material_type": "small_molecule",
+      "description": "Indole derivative monomer, N-(1H-2-phenyl-indole-3-methyl) acrylamide, synthesized from 2-phenylindole and N-methylolacrylamide.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "NIAM",
+      "material_type": "small_molecule",
+      "description": "Indole derivative monomer, N-(1H-indole-3-methyl) acrylamide, synthesized from indole and N-methacrylamide.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "LPMA",
+      "material_type": "copolymer",
+      "description": "Linear poly(methyl acrylate) bearing 2-phenylindole (NPI) side chains; T_g = 8 °C.",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "side_chain_indole_monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "LPMMA",
+      "material_type": "copolymer",
+      "description": "Linear poly(methyl methacrylate) bearing 2-phenylindole (NPI) side chains; T_g = 91 °C.",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "side_chain_indole_monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "CPMA-5%",
+      "material_type": "crosslinked",
+      "description": "Force-reversible C-N crosslinked poly(methyl acrylate) network containing 5 mol% TAD-indole adduct in the feed; soft material (T_g = 18 °C).",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "polymer_backbone_with_indole_side_chains"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "CPMMA-5%",
+      "material_type": "crosslinked",
+      "description": "Force-reversible C-N crosslinked poly(methyl methacrylate) network containing 5 mol% TAD-indole adduct in the feed; hard thermoset (T_g = 120 °C).",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "polymer_backbone_with_indole_side_chains"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "ir-CPMA",
+      "material_type": "crosslinked",
+      "description": "Control network based on TAD-indole crosslinks without the indole 2-phenyl substituent (NIAM-derived), considered irreversible.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "indole_monomer_without_2_phenyl_substituent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "du-CPMA",
+      "material_type": "crosslinked",
+      "description": "Dual crosslinked CPMA network containing a 50:50 ratio of reversible and irreversible TAD-indole crosslinking points.",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "polymer_backbone_with_reversible_crosslinkable_side_chains"
+        },
+        {
+          "ref": "MC_002",
+          "role": "irreversible_crosslink_monomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "NPI monomer synthesis",
+      "description": "Synthesis of N-(1H-2-phenyl-indole-3-methyl) acrylamide by reaction of 2-phenylindole and N-methylolacrylamide with AlCl3 in dichloromethane at 0 °C and then room temperature, followed by aqueous workup and silica gel column chromatography; yield 73%.",
+      "products": [
+        "MC_001"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "NIAM monomer synthesis",
+      "description": "Synthesis of N-(1H-indole-3-methyl) acrylamide by reaction of indole and N-methacrylamide with AlCl3 in ethanol at 25 °C for 3 days, followed by workup and column chromatography; yield 65.5%.",
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "LPMA/LPMMA synthesis",
+      "description": "Free-radical copolymerization of methyl acrylate or methyl methacrylate (100 mmol) with NPI (5 mmol) using AIBN (0.015 wt%) in DMF at 75 °C under nitrogen, followed by ABVN (0.1 wt%) at 55 °C for 24 h, post-curing at 120 °C for 2 h, and vacuum drying at 80 °C and 0.09 MPa for 12 h to afford LPMA and LPMMA.",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_003",
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "CPMA/CPMMA film preparation",
+      "description": "Crosslinking and solvent casting of LPMA or LPMMA with MDI-TAD in 1,4-dioxane (LPMA) or DMF (LPMMA), stirred at 1000 rpm for 20 s after mixing chilled solutions, cast onto a silicone rubber sheet, and dried in a vacuum oven at 80 °C for 12 h to form ~0.2 mm films.",
+      "inputs": [
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_005",
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Uniaxial tensile testing",
+      "description": "Uniaxial tensile testing on an electromechanical universal tester (MTS, CMT4304) with a 50 N sensor at 25 °C, at 2 mm/min for PMMA-based materials or 20 mm/min for PMA-based materials, using 3.5 cm dog-bone specimens prepared by cut-off knife and machining.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Stress relaxation testing",
+      "description": "Stress relaxation on an electromechanical universal tester (MTS, CMT4304); samples loaded uniaxially at 20 mm/min or 2 mm/min to 80% or 10% strain, with load and strain measured with time at constant grip displacement.",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "DSC measurement",
+      "description": "Differential scanning calorimetry on a TA Instruments Q2000 calorimeter with sealed aluminum pans, empty reference pan, nitrogen flow of 200 ml/min, scan rate 10 °C/min, three identical full cycles.",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "In situ stress relaxation–UV/vis absorption spectroscopy",
+      "description": "In situ UV/vis absorption spectra recorded using a UV-2600 spectrophotometer with integrating sphere, with stretched sample and fixture placed directly in the incident light passage; ~20 µm spin-coated films.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "In situ stress relaxation–RF spectroscopy",
+      "description": "Fluorescence emission spectra (400–700 nm) recorded on an RF-6000 spectrophotometer with excitation at 365 nm and 5 nm excitation/emission slit widths; stretched sample and fixture placed directly in the sample pool.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Combined mechanical–optical measurement",
+      "description": "Combined uniaxial testing machine and portable fluorescence spectrometer (NOVA 2 s) with 365 nm laser diode excitation and 45° optical fiber reflector; simultaneous load–displacement and fluorescence measurement, with film thickness recorded by camera.",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature",
+      "value": 18,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature",
+      "value": 120,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature",
+      "value": 8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "glass_transition_temperature",
+      "value": 91,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 22.1,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 3.5,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "yield_stress",
+      "value": 5.6,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "yield_stress",
+      "value": 0.7,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 610,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 280,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_toughness",
+      "value": 74.1,
+      "unit": "MJ cm^-3",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_toughness",
+      "value": 4.8,
+      "unit": "MJ cm^-3",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 114.9,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 62.2,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 44,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 22,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_toughness",
+      "value": 34.7,
+      "unit": "MJ cm^-3",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_toughness",
+      "value": 12.5,
+      "unit": "MJ cm^-3",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_005",
+      "process": "PC_004",
+      "property": "residual_strain_recovery",
+      "value": 58,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_004",
+      "property": "residual_strain_recovery",
+      "value": 114,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_007",
+      "process": "PC_004",
+      "property": "residual_strain_recovery",
+      "value": 148,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "fluorescence_intensity_retention_after_stress_relaxation",
+      "value": 50,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "fluorescence_intensity_retention_after_stress_relaxation",
+      "value": 50,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_005",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "modulus_after_reassociation",
+      "value": 40,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "mechanical tensile force applied to the polymer network",
+      "response_property": "dissociation of TAD-indole C-N adducts and concomitant free-energy change",
+      "direction": "increasing force favors dissociation of TAD-indole adducts with decreasing apparent activation barrier",
+      "material_family": "TAD-indole adducts embedded in dry-state covalently crosslinked polymer networks",
+      "scope_features": "author-supported computational and experimental interpretation for force-reversible C-N bonds; proposed for TAD-indole adducts with 2-phenylindole substituent at ambient temperature",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "localized force-reversible C-N bond breaking and spontaneous TAD-indole recombination at ambient temperature",
+      "response_property": "localized fluorescence enhancement in front of a crack tip and fluorescence decrease after force removal",
+      "direction": "bond breaking increases fluorescence intensity locally; bond reformation decreases fluorescence intensity",
+      "material_family": "CPMA and CPMMA force-reversible C-N crosslinked polymer films",
+      "scope_features": "author-supported interpretation based on confined force cycle on notched samples; fluorescence change used as a qualitative indicator of reversible bond breakage and reformation",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increasing strain beyond the threshold for reversible TAD-indole C-N bond breaking",
+      "response_property": "energy dissipation and mechanical internal friction dissipation",
+      "direction": "continuous dissociation and reconstruction of TAD-indole C-N bonds increase dissipated energy and mechanical internal friction dissipation at higher strain",
+      "material_family": "reversible TAD-indole crosslinked CPMA compared with ir-CPMA and du-CPMA networks",
+      "scope_features": "author interpretation from cyclic stretching; at small applied strains the bonds are unbroken and act as fixed crosslink points, while at higher applied strains reversible bonds break and dissipate energy",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "strain-dependent reversible cleavage and recombination of TAD-indole C-N bonds during cyclic deformation",
+      "response_property": "network deformation recovery, permanent deformation, and fluorescence intensity response",
+      "direction": "unbroken reversible crosslinks preserve entropic shape memory at small strain; bond cleavage and reformation at larger strain enable topological rearrangement and non-recoverable deformation",
+      "material_family": "CPMA and CPMMA force-reversible C-N crosslinked polymer networks",
+      "scope_features": "author-proposed recovery mechanism and kinetics based on simultaneous mechanical and fluorescence measurements; interpretation is staged by applied strain and achieved through the cleavage and reconstruction of TAD-indole adducts",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "difference in chemical structure and substituent of the TAD-indole adduct (presence of a 2-phenyl substituent on the indole ring)",
+      "response_property": "bond energy and practical reversibility/irreversibility of TAD-indole crosslinks",
+      "direction": "absence of the indole 2-phenyl substituent retains aromaticity and renders the TAD addition irreversible in practice with higher bonding energy",
+      "material_family": "TAD-indole crosslinked polymer networks (CPMA versus ir-CPMA)",
+      "scope_features": "author-supported comparison of reversible TAD-indole adducts and irreversible NIAM-derived adducts; author attributes the difference to the indole C2 substituent and retention of aromaticity",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "inclusion of force-reversible TAD-indole C-N crosslinks in covalently crosslinked polymer networks",
+      "response_property": "mechanical strength, ductility, and tensile toughness",
+      "direction": "force-reversible crosslinks enhance mechanical strength and ductility simultaneously relative to conventional covalently crosslinked polymers",
+      "material_family": "covalently crosslinked poly(methyl acrylate) and poly(methyl methacrylate) networks",
+      "scope_features": "author-proposed general mechanism/benefit of ambient force-reversible C-N crosslinking; interpretation based on the reversible force response and network integrity",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "force-induced generation of a nascent TAD moiety from TAD-indole adducts in the presence of conjugated diene HDEO",
+      "response_property": "formation of an irreversible TAD-HDEO adduct",
+      "direction": "mechanical activation of TAD-indole adducts releases TAD and consumes HDEO to form TAD-HDEO",
+      "material_family": "LPMMA film with TAD-indole side-chain adducts containing HDEO",
+      "scope_features": "author interpretation of grinding-test result; proposed as evidence for force-induced C-N bond breaking in the dry-state polymer network",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    }
+  ]
+}

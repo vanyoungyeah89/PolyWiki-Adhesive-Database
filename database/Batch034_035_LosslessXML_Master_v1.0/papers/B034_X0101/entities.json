@@ -1,0 +1,536 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PP 3950",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "maleic anhydride",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "thiol 6% crosslinked xTPO",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer backbone",
+          "amount": 4.3,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        },
+        {
+          "ref": "MC_002",
+          "role": "grafting monomer",
+          "amount": 0.26,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "thiol 20% crosslinked xTPO",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer backbone",
+          "amount": 3,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        },
+        {
+          "ref": "MC_002",
+          "role": "grafting monomer",
+          "amount": 0.65,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "thiol 40% crosslinked xTPO",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer backbone",
+          "amount": 2.4,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        },
+        {
+          "ref": "MC_002",
+          "role": "grafting monomer",
+          "amount": 0.96,
+          "unit": "g",
+          "basis": "mass in compounder chamber"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "MA grafting of PP in reactive extrusion",
+      "process_stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "ordered_operations": [
+        "PP was dried under vacuum at 80 °C for 6 h",
+        "PP, MA (6, 20, or 40 wt % of PP), and DCP (0.5 wt % of PP) were introduced in the compounder through the hopper",
+        "rotor speed was set at 100 rpm at 180 °C",
+        "After 10 min, a small portion of the grafted MA-g-PP was extruded"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "thiol-anhydride crosslinking of MA-g-PP",
+      "process_stage": "synthesis",
+      "material": "MC_003",
+      "source_process_ref": "PC_001",
+      "inputs": [
+        "MC_003"
+      ],
+      "ordered_operations": [
+        "PETMP (molar ratio of PETMP to MA is 1.25:1) and TBD (5 mol % of thiol) were introduced into the compounder",
+        "rotor speed kept at 100 rpm for an additional 10 min while maintaining the temperature of 180 °C",
+        "axial force and chamber pressure were followed",
+        "fully crosslinked xTPO network continued to be recirculated in the compounder"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "3D printing of 6% crosslinked xTPO by fused filament fabrication",
+      "process_stage": "processing",
+      "material": "MC_003",
+      "inputs": [
+        "MC_003"
+      ],
+      "ordered_operations": [
+        "continuous round filament (2.8 mm in diameter) was extruded from the compounder",
+        "filament was fitted into the 3D printer and connected to a print head (KR1 250, Hyrel3D)",
+        "printed at 220 °C after optimizing pressure and speed"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Gel fraction by hot xylene extraction",
+      "instrument": "solvent extraction method",
+      "specimen": "single piece of sample weighing 200–500 mg",
+      "acquisition_conditions": "immersed in hot xylene at 120 °C for 24 h while frequently exchanging with fresh solvent; insoluble part dried and weight measured",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "DMA thermomechanical measurement",
+      "instrument": "DMA Q850 (TA Instrument)",
+      "specimen": "rectangular specimen with dimension ≈ 15 mm × 5 mm × 0.9 mm",
+      "acquisition_conditions": "temperature ramp of 3 °C min−1 in tensile mode at constant frequency of ω = 1 Hz with 0.1% strain, scanning from ambient semicrystalline state to 250–300 °C",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "DSC melting and crystallization measurement",
+      "instrument": "DSC4000 (Perkin Elmer)",
+      "specimen": "5–10 mg of sample vacuum-dried at 80 °C for 6 h",
+      "acquisition_conditions": "first cycle heated to 210 °C and held isothermally for 5 min to erase thermal history; cooled to 30 °C for crystallization temperature; second heating cycle for melting temperature; 10 °C min−1 heating/cooling rate under nitrogen flow of 50 mL min−1",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Tensile stress-to-failure test (ASTM D638)",
+      "instrument": "Tinius Olen mechanical tester with 1 kN load cell",
+      "specimen": "ASTM D638 samples",
+      "acquisition_conditions": "room temperature with displacement rate of 0.5 m/s",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Lap shear test of welded vitrimer plates (ASTM D5868)",
+      "instrument": "Tinius Olen mechanical tester with 1 kN load cell",
+      "specimen": "welded vitrimer plates",
+      "acquisition_conditions": "room temperature with displacement rate of 0.5 m/s; plates welded using surface flashing temperature of 210 °C for 15 s and holding together for 30 s",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "protocol": "TP_001",
+      "property": "gel_fraction",
+      "value": 0,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "gel_fraction",
+      "value": 43,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "gel_fraction",
+      "value": 44,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "gel_fraction",
+      "value": 55,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "melting_temperature",
+      "value": 155,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "melting_temperature",
+      "value": 149,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "melting_temperature",
+      "value": 156,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "melting_temperature",
+      "value": 156,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "crystallization_temperature",
+      "value": 130,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "crystallization_temperature",
+      "value": 126,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "crystallization_temperature",
+      "value": 124,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "crystallization_temperature",
+      "value": 126,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "enthalpy_of_fusion",
+      "value": 83.2,
+      "unit": "J/g",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "enthalpy_of_fusion",
+      "value": 77.2,
+      "unit": "J/g",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "enthalpy_of_fusion",
+      "value": 66.4,
+      "unit": "J/g",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "enthalpy_of_fusion",
+      "value": 57.5,
+      "unit": "J/g",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "protocol": "TP_003",
+      "property": "degree_of_crystallinity",
+      "value": 40,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "degree_of_crystallinity",
+      "value": 37,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "degree_of_crystallinity",
+      "value": 32,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "degree_of_crystallinity",
+      "value": 28,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "storage_modulus_at_200_C",
+      "value": 23,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "storage_modulus_at_200_C",
+      "value": 60,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "storage_modulus_at_200_C",
+      "value": 105,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "degree of PP crosslinking",
+      "response_property": "rubber plateau modulus above the melting point",
+      "direction": "↑",
+      "scope": "crosslinked PP xTPO networks above the melting point of the plastic",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "dynamic thiol-thioester bond exchange",
+      "response_property": "plastic flow and reprocessability of the crosslinked network",
+      "direction": "↑",
+      "scope": "crosslinked xTPO vitrimer above its elastic–plastic transition; bond exchange preserves the total number of crosslinks while altering network topology under stress",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "crosslinking of semicrystalline PP",
+      "response_property": "crystallization transition and degree of crystallinity",
+      "direction": "no strong change",
+      "scope": "side-chain functionalization and crosslinking of linear polyolefins; crosslinks are presumed to concentrate in amorphous regions",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "higher crosslinking density and rate of bond exchange",
+      "response_property": "dynamic rubber modulus and elastic–plastic transition temperature",
+      "direction": "↓",
+      "scope": "40%-thiol vitrimer at 1 Hz; rapid drop in dynamic rubber modulus even at 1 Hz above 230 °C due to the elastic–plastic transition",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "bond exchange at high surface temperature",
+      "response_property": "covalent bonding between vitrimer surfaces during welding",
+      "direction": "↑",
+      "scope": "crosslinked vitrimers retain their crosslinked shape after crystallinity melts and covalently bond under hand pressure when the surface temperature is high",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "crosslinking of PP",
+      "response_property": "tensile strength and plastic deformation",
+      "direction": "↑ tensile strength; ↓ large plastic deformation",
+      "scope": "solid semicrystalline xTPO networks compared with original PP 3950",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ]
+}

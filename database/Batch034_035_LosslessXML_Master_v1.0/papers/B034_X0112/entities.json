@@ -1,0 +1,510 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "2-hydroxy-3-phenoxypropyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "bisphenol A glycerolate (1 glycerol/phenol) diacrylate",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "diphenyl(2,4,6-trimethylbenzoly) phosphine oxide",
+      "material_type": "photoinitiator",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "zinc acetylacetone hydrate",
+      "material_type": "catalyst",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Sudan I",
+      "material_type": "photoabsorber",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "3DPRT thermosetting polymer solution",
+      "material_type": "thermosetting photopolymer formulation",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "monomer",
+          "amount": "45",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinker",
+          "amount": "5.0",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_003",
+          "role": "photoinitiator",
+          "amount": "1.0",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_004",
+          "role": "catalyst",
+          "amount": "3.0",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_005",
+          "role": "photoabsorber",
+          "amount": "0.02",
+          "unit": "wt.%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "3D-printed covalent network",
+      "material_type": "crosslinked thermoset",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "3D-printed reprocessable thermoset network with dynamic covalent bonds",
+      "material_type": "dynamic covalent crosslinked thermoset",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "polymer network after dynamic transesterification bond exchange"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "VeroClear",
+      "material_type": "commercial conventional thermoset 3D printing material",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "ABS",
+      "material_type": "thermoplastic 3D printing material",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PLA",
+      "material_type": "thermoplastic 3D printing material",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "Vero-black",
+      "material_type": "commercial thermoset 3D printing material",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of 3DPRT polymer solution",
+      "stage": "synthesis",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "operations": [
+        "Mix 2-hydroxy-3-phenoxypropyl acrylate and zinc acetylacetone hydrate at around 70 °C until catalyst solubility is achieved.",
+        "Add diphenyl(2,4,6-trimethylbenzoly) phosphine oxide at room temperature and mix until miscible.",
+        "Add bisphenol A glycerolate (1 glycerol/phenol) diacrylate crosslinker.",
+        "Add Sudan I as photo absorber for 3D printing.",
+        "Store the polymer solution in amber laboratory bottles at 5 °C."
+      ],
+      "temperature": "70 °C; room temperature; storage at 5 °C",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "DLP-based UV 3D printing of 3DPRT",
+      "stage": "processing",
+      "material": "MC_006",
+      "preparation_inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_001",
+      "operations": [
+        "Print 3D structures on a custom DLP-based high-resolution 3D printing system.",
+        "Use an exposure time of 2 s per layer with a layer thickness of 50 μm.",
+        "Remove unreacted monomers and crosslinkers from the printed structure surface with a rubber suction bulb.",
+        "Post-cure the structures in a UV oven for more than 5 min."
+      ],
+      "equipment": "custom DLP-based high-resolution 3D printing system; UV oven (UVP, Ultraviolet Crosslinkers, Upland, CA, USA)",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Thermal treatment of UV-cured 3DPRT",
+      "stage": "post-treatment",
+      "material": "MC_007",
+      "preparation_inputs": [
+        "MC_007"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "source_process_ref": "PC_002",
+      "operations": [
+        "Place UV-cured samples in a universal heating oven at a set temperature for a set period of time to form dynamic covalent bonds via transesterification."
+      ],
+      "equipment": "universal heating oven (Memmert Oven U, Germany)",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Repair of flawed 3DPRT strip by filling, UV irradiation, and thermal treatment",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "preparation_inputs": [
+        "MC_008",
+        "MC_006"
+      ],
+      "source_process_ref": "PC_003",
+      "operations": [
+        "Fill the hole in a 3DPRT strip with 3DPRT polymer solution.",
+        "Apply UV irradiation at 365 nm for 10 min.",
+        "Heat at 180 °C for 4 h.",
+        "Perform mechanical tests on the repaired sample."
+      ],
+      "temperature": "180 °C",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Recycling of 3DPRT by grinding and hot pressing",
+      "stage": "processing",
+      "material": "MC_008",
+      "preparation_inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "source_process_ref": "PC_003",
+      "operations": [
+        "Grind samples into fine powders.",
+        "Sandwich powder between two foil-coated metal plates.",
+        "Heat under a hydraulic press with 500 MPa pressure at 220 °C for 2 h.",
+        "Cool to room temperature and demold to yield defect-free materials.",
+        "Trim cylindrical samples into rectangular samples by Waterjet for uniaxial tensile experiments.",
+        "Repeat the same recycling method three times."
+      ],
+      "temperature": "220 °C",
+      "pressure": "500 MPa",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FT-IR characterization",
+      "method": "Fourier Transform Infrared Spectroscopy (FT-IR), Attenuated Total Reflection mode",
+      "equipment": "VERTEX 70 FT-IR spectrometer (Bruker, Germany) with Magna-IR Nicolet 550",
+      "parameters": {
+        "scans": "32",
+        "wavenumber_range_cm-1": "400 to 4000"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "DMA thermomechanical test",
+      "method": "Dynamic mechanical analysis (DMA) in tension film mode",
+      "equipment": "Q800 DMA, TA Instruments",
+      "specimen": "printed strip samples; 15 mm × 5 mm × 0.5 mm",
+      "parameters": {
+        "frequency": "1 Hz",
+        "amplitude": "5 μm",
+        "initial_temperature": "−20 °C",
+        "initial_equilibration_time": "5 min",
+        "heating_rate": "3 °C/min"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Stress relaxation test",
+      "method": "stress relaxation test in 3-point bending mode",
+      "equipment": "Q800 DMA, TA Instruments",
+      "specimen": "rectangular samples (35 mm × 9.0 mm × 1.8 mm) made by curing the 3DPRT polymer solution in a Teflon mold",
+      "parameters": {
+        "equilibration_time": "10 min",
+        "constant_deflection": "0.018 mm",
+        "monitoring_duration": "100 min",
+        "temperature_range": "140 to 220 °C"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Uniaxial tensile test",
+      "method": "uniaxial tensile testing",
+      "equipment": "Instron Machine mounted with a 1 kN load cell",
+      "specimen": "30 mm × 10 mm × 1.5 mm; distance between grips 15 mm",
+      "parameters": {
+        "strain_rate": "10 mm/min"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "rubbery_modulus",
+      "value": 2,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "rubbery_modulus",
+      "value": 20,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "youngs_modulus",
+      "value": 7.4,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "youngs_modulus",
+      "value": 900,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "stress_relaxation_extent",
+      "value": ">80%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "stress_relaxation_extent",
+      "value": ">90%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "stiffness_recovery",
+      "value": "~100%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "strength_recovery",
+      "value": "93%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "heating-triggered transesterification between hydroxyl and ester functional groups forming dynamic covalent bonds",
+      "response_property": "reprocessability (reshapeability, repairability, recyclability) of printed thermoset structures",
+      "direction": "increase",
+      "material_family": "3D printing reprocessable thermosets (3DPRTs)",
+      "scope_features": "transesterification proceeds at a fast rate upon heating to elevated temperature (e.g., 180 °C); bonding relies on dynamic covalent bond exchange at the interface",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increase in dynamic covalent bonds from bond exchange reactions during thermal treatment",
+      "response_property": "rubbery modulus",
+      "direction": "↑",
+      "material_family": "3DPRT thermoset networks",
+      "scope_features": "increase occurs with thermal treatment time until dynamic equilibrium is reached, beyond which no apparent increase is observed",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "introduction of additional crosslinks restricting segmental chain mobility",
+      "response_property": "glass transition temperature (Tg)",
+      "direction": "↑",
+      "material_family": "3DPRT thermoset networks",
+      "scope_features": "as crosslink density increases during thermally triggered bond exchange reactions",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "heat-triggered bond exchange reactions and topological rearrangement of macromolecular networks building dynamic covalent bonds across the interface",
+      "response_property": "repair/healing of damaged printed structures",
+      "direction": "↑",
+      "material_family": "3DPRT thermoset networks",
+      "scope_features": "repair requires heating (e.g., 180 °C for 4 h) to activate bond exchange reactions; during BER dynamic equilibrium keeps total crosslink number constant",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "temperature-dependent activity of functional groups participating in bond exchange reactions",
+      "response_property": "stress relaxation",
+      "direction": "↑",
+      "material_family": "transesterification-based polyester thermoset networks",
+      "scope_features": "BERs are strongly temperature dependent and more active at higher temperatures; characteristic relaxation time follows Arrhenius behaviour with reported activation energy",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "dynamic equilibrium of breaking-reforming bond exchange reactions maintaining a constant total number of crosslinks",
+      "response_property": "restoration of mechanical performance in repaired structures",
+      "direction": "↑",
+      "material_family": "3DPRT thermoset networks",
+      "scope_features": "during BERs the breaking-reforming equilibrium keeps the total crosslink number constant",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "bond exchange reactions enabling network rearrangement under thermal treatment",
+      "response_property": "recyclability of thermosetting 3D printing materials",
+      "direction": "↑",
+      "material_family": "3DPRT thermoset networks",
+      "scope_features": "ground powders can be reshaped into a thermosetting sheet after thermal treatment due to bond exchange reactions",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "chemically crosslinked covalent network",
+      "response_property": "dimensional stability at high temperature",
+      "direction": "↑",
+      "material_family": "thermosetting 3D printing materials versus thermoplastics",
+      "scope_features": "thermosets are dimensionally stable at high temperatures due to crosslinked networks, whereas thermoplastics such as ABS and PLA melt at high temperatures",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    }
+  ]
+}

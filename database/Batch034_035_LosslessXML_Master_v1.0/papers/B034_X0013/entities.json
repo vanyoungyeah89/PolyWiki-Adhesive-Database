@@ -1,0 +1,553 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "gallium",
+      "material_type": "elemental_metal",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "indium",
+      "material_type": "elemental_metal",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "EGaIn",
+      "material_type": "liquid_metal_alloy",
+      "components": [
+        {
+          "ref": "MC_001",
+          "amount": 75.5,
+          "unit": "wt%",
+          "basis": "wt%"
+        },
+        {
+          "ref": "MC_002",
+          "amount": 24.5,
+          "unit": "wt%",
+          "basis": "wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Fe microparticles",
+      "material_type": "metal_particles",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Fe-EGaIn (φ = 15%)",
+      "material_type": "liquid_metal_composite",
+      "components": [
+        {
+          "ref": "MC_004"
+        },
+        {
+          "ref": "MC_003"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PVA water-soluble film",
+      "material_type": "polymer_film",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "fructose",
+      "material_type": "small_molecule_saccharide",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "Ecoflex 00-30",
+      "material_type": "elastomer",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Fe-EGaIn electronics on PVA/fructose",
+      "material_type": "multifunctional_composite_electronics",
+      "components": [
+        {
+          "ref": "MC_005"
+        },
+        {
+          "ref": "MC_006"
+        },
+        {
+          "ref": "MC_007"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_003",
+      "process_type": "synthesis",
+      "name": "Preparation of EGaIn eutectic alloy",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "stirring gallium and indium together at 80 °C for 1 h"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_005",
+      "process_type": "synthesis",
+      "name": "Preparation of Fe-EGaIn (φ = 15%)",
+      "inputs": [
+        "MC_004",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "operations": [
+        "Fe microparticles (weight of 15 g) were scattered on the surface of EGaIn (weight of 100 g)",
+        "constantly agitated by a glass bar until completely mixed"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_007",
+      "process_type": "post_treatment",
+      "name": "Curing of printed fructose",
+      "inputs": [
+        "MC_007"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "operations": [
+        "fructose solution printed on PVA films cured at room temperature for 1 min"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_008",
+      "process_type": "post_treatment",
+      "name": "Curing of Ecoflex 00-30",
+      "inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "operations": [
+        "mixing two precursor materials at the weight ratio of 1:1",
+        "curing at room temperature for 4 h"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "material": "MC_009",
+      "process_type": "processing",
+      "name": "Fabrication of Fe-EGaIn electronics on PVA substrate",
+      "inputs": [
+        "MC_006",
+        "MC_007",
+        "MC_005"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        "PVA film with a thickness of 25 µm applied to a glass flat sheet",
+        "ball-point pen filled with fructose controlled by mechanical arm to print fructose on PVA film",
+        "upper surface of PVA film with fructose put on Fe-EGaIn container with magnet (square, 9 cm × 9 cm) placed on PVA film to attract Fe-EGaIn to fructose-printed areas",
+        "Fe-EGaIn lines (1.5 mm width) integrated with LEDs and holes (2 mm diameter) made on top layer PVA film",
+        "two PVA films glued together using fructose printed between two layers, with Fe-EGaIn filled into holes to connect lines"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "material": "MC_008",
+      "process_type": "processing",
+      "name": "Thermal transfer printing of Fe-EGaIn to Ecoflex",
+      "inputs": [
+        "MC_009",
+        "MC_008"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "operations": [
+        "heating at 80 °C to break hydrogen bonds between fructose and Fe-EGaIn oxide layer",
+        "transfer printing Fe-EGaIn lines to Ecoflex substrate"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Contact angle measurement of Fe-EGaIn droplets",
+      "material": "MC_005",
+      "instrument": "XG-CAMC contact angle meter",
+      "procedure": "contact angle of Fe-EGaIn droplets measured on PVA films and fructose",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Adhesion force measurement by push-and-pull method",
+      "material": "MC_005",
+      "instrument": "DCAT25 dynamic contact angle measuring instrument",
+      "parameters": {
+        "probe_dimensions": "6 mm × 3 mm",
+        "inserting_depth": "2 mm",
+        "inserting_speed": "0.5 mm s−1",
+        "pulling_speed": "0.05 mm s−1"
+      },
+      "procedure": "probes covered with PVA film or fructose moved toward Fe-EGaIn at 0.5 mm s−1 to 2 mm depth, then retracted at 0.05 mm s−1; maximal pulling force recorded by dynamometer",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Roll-off angle measurement on inclined plates",
+      "material": "MC_005",
+      "procedure": "Fe-EGaIn droplet placed on inclined plate (tilt angle 51°) covered with PVA film or fructose; maximum tilt angle 90° tested",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "IR spectroscopy for functional group determination",
+      "material": "MC_006",
+      "instrument": "Horiba Bruker infrared spectrometer",
+      "procedure": "infrared spectroscopy used to determine acting functional groups of PVA films and fructose",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "SEM and EDX surface characterization",
+      "material": "MC_005",
+      "instrument": "S-4300 scanning electron microscope; GENESIS energy-dispersive X-ray spectrum",
+      "procedure": "SEM imaging and EDX mapping of Fe, Ga, and In on Fe-EGaIn surface",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Optical profilometry of Fe-EGaIn line height",
+      "material": "MC_005",
+      "instrument": "Wyko NT1100 optical profiler (Veeco, USA)",
+      "procedure": "measure height and roughness of Fe-EGaIn lines printed on PVA substrate",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Resistance measurement of Fe-EGaIn lines",
+      "material": "MC_005",
+      "instrument": "Agilent 34420 digital multimeter",
+      "procedure": "resistance of Fe-EGaIn lines measured after twisting and bending",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Electrical conductivity measurement by four-point method",
+      "material": "MC_005",
+      "instrument": "standard four-point method",
+      "parameters": {
+        "groove_length": "750 mm",
+        "cross_section": "5.1 ± 0.03 × 4.1 ± 0.06 mm"
+      },
+      "procedure": "Fe-EGaIn filled inside a 750 mm long groove with rectangular cross section 5.1 ± 0.03 × 4.1 ± 0.06 mm; conductivity measured by standard four-point method",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Vector network analyzer measurement of reconfigurable antenna",
+      "material": "MC_005",
+      "instrument": "Hewlett-Packard 8753D Vector Network Analyzer",
+      "procedure": "frequency-dependent reflection coefficients of reconfigurable antenna based on Fe-EGaIn lines measured before and after magnetic healing",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "electrical_conductivity",
+      "value": 1530000.0,
+      "unit": "S m−1",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "contact_angle_on_PVA_film",
+      "value": 123,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "contact_angle_on_fructose_layer",
+      "value": 79,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "adhesion_force_on_PVA_film",
+      "value": 24.11,
+      "unit": "mN",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "adhesion_force_on_fructose",
+      "value": 48.07,
+      "unit": "mN",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_003",
+      "property": "roll_off_behavior_on_fructose_inclined_plate",
+      "value": "tightly adhered even at maximum tilt angle of 90°",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_005",
+      "process": "PC_005",
+      "protocol": "TP_007",
+      "property": "resistance_change_under_bending",
+      "value": 0.1,
+      "unit": "Ω",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "process": "PC_005",
+      "property": "magnetic_healing_time_single_cut",
+      "value": 3,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_005",
+      "property": "magnetic_healing_time_multipoint_damage",
+      "value": 10,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "process": "PC_005",
+      "property": "antenna_resonance_frequency_after_cutting",
+      "value": 797,
+      "unit": "MHz",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "process": "PC_005",
+      "property": "antenna_resonance_frequency_after_healing",
+      "value": 465.5,
+      "unit": "MHz",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_009",
+      "process": "PC_005",
+      "property": "complete_dissolution_time_in_water",
+      "value": 205,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_009",
+      "process": "PC_005",
+      "property": "dissolution_time_under_water_spray",
+      "value": 87,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "stretchable_line_resistance_stability_up_to_300_percent_strain",
+      "value": "high conductance stability; remarkable stability up to 300% strain",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "gallium oxide film formed on Fe-EGaIn surface",
+      "response_property": "dispersion of Fe microparticles into EGaIn and reduced surface tension/liquidity of EGaIn",
+      "direction": "↓ liquidity",
+      "material_family": "Fe-doped liquid metal (Fe-EGaIn) composite",
+      "scope_features": "Fe microparticles are wrapped by the gallium oxide film and carried into the interior of EGaIn; Fe microparticles remain in the form of Fe with no iron alloy detected.",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "large quantity of hydroxyl groups in fructose forming strong hydrogen bonds with the Fe-EGaIn oxide layer (Ga2O3)",
+      "response_property": "selective adhesion/wettability of Fe-EGaIn on fructose versus PVA",
+      "direction": "↑ adhesion on fructose",
+      "material_family": "Fe-EGaIn on fructose versus PVA film",
+      "scope_features": "PVA contains only a small quantity of hydroxyl groups, suggesting weak hydrogen bond interaction; fructose contains a large quantity of hydroxyl groups. Infrared spectroscopy showed only an absorption peak shift of the hydroxyl group, indicating hydrogen bonds without new bond formation.",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "magnetic attraction of iron microparticles in Fe-EGaIn toward a moving external magnet",
+      "response_property": "remote self-healing of cut Fe-EGaIn conductive lines",
+      "direction": "repair of mechanical damage and functional recovery",
+      "material_family": "Fe-EGaIn conductive lines on PVA substrate",
+      "scope_features": "Fe microparticles aggregate and carry the EGaIn to fill mechanical damage gaps; iron particles carry the mixture along the movement of the magnet; the magnet is removed after the gap is filled.",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "high temperature breaking of hydrogen bonds on fructose",
+      "response_property": "thermal transfer printing efficiency of Fe-EGaIn from PVA/fructose to Ecoflex",
+      "direction": "↓ adhesion between Fe-EGaIn and fructose at elevated temperature, enabling transfer",
+      "material_family": "Fe-EGaIn lines on PVA/fructose transferred to Ecoflex",
+      "scope_features": "The adhesive force between Fe-EGaIn and fructose coating decreases in a high temperature environment, which the authors relate to breaking of the hydrogen bond on fructose; at 80 °C almost no residual Fe-EGaIn remains on fructose after transfer, whereas much residual remains at 25 °C.",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "water-soluble PVA substrate and fructose dissolving in water",
+      "response_property": "degradation and recycling of Fe-EGaIn electronics",
+      "direction": "dissolution of substrate and disconnection of conductive lines",
+      "material_family": "Fe-EGaIn electronics on PVA/fructose substrate",
+      "scope_features": "The PVA substrate dissolves and the conductive Fe-EGaIn wires can be collected; the melting of a water-soluble substrate contributes both to dissolution and to recycling via mechanical force from substrate deformation. The oxide layer can be removed in hydrochloric acid solution to gather the liquid metal mixture into small droplets.",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ]
+}

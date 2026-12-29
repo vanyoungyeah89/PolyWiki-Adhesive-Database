@@ -1,0 +1,270 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "E-PCL",
+      "material_type": "elastomer",
+      "description": "Urethane-based polymer featuring polycaprolactone",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "p(DPP-PPD) with C_4–C_10C_12 branched alkyl side chains",
+      "material_type": "semiconducting polymer",
+      "description": "Diketopyrrolopyrrole-based polymer featuring imine bonds along the backbone; synthesized via stepwise polymerization of dialdehyde-functionalized DPP and p-phenyldiamine; C_4–C_10C_12 branched alkyl side chains",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "nanoconfined p(DPP-PPD)",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix",
+          "amount": 70,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "semiconductor",
+          "amount": 30,
+          "unit": "%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of p(DPP-PPD)",
+      "stage": "synthesis",
+      "description": "Stepwise polymerization of dialdehyde-functionalized DPP and p-phenyldiamine",
+      "inputs": [],
+      "products": [
+        "MC_002"
+      ],
+      "operations": [
+        "stepwise polymerization of dialdehyde-functionalized DPP and p-phenyldiamine"
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Solution blending and spin coating of E-PCL and p(DPP-PPD)",
+      "stage": "processing",
+      "description": "Blended solutions of E-PCL and p(DPP-PPD) in chlorobenzene yield optically homogeneous thin films upon spin coating.",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "solution blending",
+        "spin coating"
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Thin-film transistor electrical measurement",
+      "description": "Bottom-gate-top-contact configuration: octadecyltrimethoxysilane (OTS)-modified SiO2 dielectric, highly doped Si gate, and Au contacts on top of the semiconductor as source and drain.",
+      "parameters": {
+        "V_DS": "−30 V",
+        "configuration": "bottom-gate-top-contact",
+        "dielectric": "OTS-modified SiO2",
+        "gate": "highly doped Si",
+        "contacts": "Au source and drain on top of semiconductor"
+      },
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thin-film transistor electrical measurement under strain",
+      "description": "Bottom-gate-top-contact TFTs using a 15 nm interfacial layer of SEBS instead of OTS-functionalization to ensure consistent, large-area transfers; mobility measured during stretching to 100% strain both parallel and perpendicular to charge transport direction.",
+      "parameters": {
+        "interfacial_layer": "15 nm SEBS",
+        "strain_range": "up to 100%",
+        "directions": "parallel and perpendicular to charge transport direction"
+      },
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "UV–vis absorption spectroscopy",
+      "description": "UV–vis absorption spectra used to monitor degradation of p(DPP-PPD) in solution and thin films.",
+      "parameters": {
+        "technique": "UV–vis absorption spectroscopy"
+      },
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "In vitro cell culture viability assay",
+      "description": "Human embryonic kidney (HEK) 293 cells seeded on polymer-coated glass substrates; viability assessed by calcein-AM and ethidium homodimer-1 (EthD-1) staining.",
+      "parameters": {
+        "cell_line": "HEK 293",
+        "substrate": "polymer-coated glass",
+        "stains": "calcein-AM; ethidium homodimer-1 (EthD-1)",
+        "time_point": "day 2"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "property": "stretchability",
+      "value": ">1000",
+      "unit": "% strain",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "property": "saturation_mobility",
+      "value": "∼0.05",
+      "unit": "cm^2/V·s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "saturation_mobility",
+      "value": "∼0.03",
+      "unit": "cm^2/V·s",
+      "value_type": "numerical",
+      "value_range": "no change at strains up to 100%",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "saturation_mobility_change",
+      "value": "approximately two orders of magnitude decrease",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "cell_viability",
+      "value": ">99.5",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Nanoconfinement of semiconducting polymer within an elastomeric matrix (increased polymer chain dynamics and suppressed crystallization)",
+      "response_property": "onset of crack formation under strain",
+      "direction": "↓",
+      "scope_features": "Fully degradable two-component polymeric system self-assembling into nanoconfined semiconducting fibril aggregates within an elastomeric matrix",
+      "material_family": "two-component polymeric semiconductor-elastomer system",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Deformable interface generated by the elastomeric matrix",
+      "response_property": "crack propagation",
+      "direction": "↓",
+      "scope_features": "Nanoconfined semiconducting fibril aggregates within an elastomeric matrix",
+      "material_family": "two-component polymeric semiconductor-elastomer system",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Connectivity between nanofibril aggregates enabled by nanoconfinement",
+      "response_property": "charge transport (strain-independent electrical performance)",
+      "direction": "strain-independent",
+      "scope_features": "Nanoconfined p(DPP-PPD) nanofibril aggregates",
+      "material_family": "nanoconfined semiconducting polymer blend",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Presence of polar groups on E-PCL",
+      "response_property": "ON current and hysteresis in transfer characteristics",
+      "direction": "slightly suppressed ON current and minor hysteresis",
+      "scope_features": "Nanoconfined p(DPP-PPD) with 70% E-PCL thin-film transistor",
+      "material_family": "nanoconfined semiconducting polymer blend",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Hydrolysis of imine bonds along the polymer backbone",
+      "response_property": "degradation of p(DPP-PPD)",
+      "direction": "↑",
+      "scope_features": "Acidic aqueous solutions; neat and nanoconfined p(DPP-PPD)",
+      "material_family": "imine-based semiconducting polymer",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Macroscopic aggregation of p(DPP-PPD) at micron length scales",
+      "response_property": "effectiveness of nanoconfinement and stretchability",
+      "direction": "↓",
+      "scope_features": "Aggregates at micron length scale limit interfacing with soft elastomer and may localize strain at defects",
+      "material_family": "nanoconfined semiconducting polymer blend",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ]
+}

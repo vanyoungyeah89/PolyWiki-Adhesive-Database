@@ -1,0 +1,610 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "SWCNT/Ecoflex-0030 nanocomposite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "conductive filler",
+          "amount": 1.2,
+          "unit": "vol%",
+          "basis": "volume fraction in SWCNT/Ecoflex nanocomposite"
+        },
+        {
+          "ref": "MC_003",
+          "role": "elastomer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "SWCNT",
+      "material_type": "nanomaterial",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Ecoflex-0030",
+      "material_type": "elastomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "SWCNT/MED-6342 conductive softened elastomer",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "conductive filler"
+        },
+        {
+          "ref": "MC_005",
+          "role": "soft elastomer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "MED-6342 siloxane-based elastomer",
+      "material_type": "elastomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "cs-OIA (conductive softened double-layered octopus-inspired adhesive)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "conductive adhesive cup body"
+        },
+        {
+          "ref": "MC_004",
+          "role": "conductive softened double layer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "cs-OIA_k (cs-OIA with kirigami metastructure)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "adhesive layer"
+        },
+        {
+          "ref": "MC_001",
+          "role": "kirigami-patterned conductive backbone"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of SWCNT/Ecoflex conductive precursor",
+      "stage": "synthesis",
+      "materials": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "ordered_operations": [
+        "Disperse SWCNTs in P3HT/chloroform solution and purify by filtering and centrifugation",
+        "Vortex mixing of SWCNT/P3HT/chloroform suspension for 30 min followed by ultrasonication for 1 h",
+        "Add Ecoflex-0030 A and B (1:1 ratio) to the ultrasonicated suspension and vortex for 30 min",
+        "Degas in a vacuum desiccator for 2 h",
+        "Thermal treatment at 85 °C in a baking oven"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Fabrication of cs-OIA_k patch",
+      "stage": "processing",
+      "materials": [
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_001",
+      "ordered_operations": [
+        "Create 3D printed master mold from Fusion 360 CAD",
+        "Treat mold in 1% diluted ODTS SAM solution in hexane for 1 h at 25 °C, then bake overnight at 60 °C",
+        "Mold Ecoflex-0030 prepolymer and curing agent (1:1 ratio) on master mold; degas and cure at room temperature for 4 h",
+        "Extract polymer from mold and treat in oxygen plasma for 5 min",
+        "Expose patch surface to FOTCS SAM solution for 1 h at 60 °C",
+        "Introduce conductive precursor into SAM-treated mold, degas, and cure at room temperature for 4 h",
+        "Spin-coat MED-6342/SWCNT conductive softened material on glass substrate at 500 rpm for 1 min",
+        "Transfer OIA selectively to adhesive cup tip by inking glass substrate for 5 s without external pressure",
+        "Cure at 135 °C for 1 h on clean glass substrate"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Conductivity measurement of SWCNT/Ecoflex nanocomposites vs SWCNT volume fraction",
+      "technique": "electrical conductivity measurement",
+      "sample": "SWCNT/Ecoflex nanocomposites with different SWCNT volume fractions",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Normal adhesion stress measurement with varying preload",
+      "technique": "custom-built adhesion equipment",
+      "sample": "cs-OIA and ch-OIA adhesive structures on dry and wet surfaces",
+      "environment": "dry and wet conditions",
+      "parameters": {
+        "preload_range": "0.5–3.0 N cm^2",
+        "saturation_range": "2.0–3.0 N cm^2"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Shear and peel-off adhesion test with kirigami and flat backbones",
+      "technique": "custom-built adhesion equipment",
+      "sample": "cs-OIA_k and flat-patterned adhesive on dry/wet skin conditions",
+      "parameters": {
+        "peeling_angles": "30°, 60°, 90°, 120°, and 150°"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Balloon expansion test for multi-axial adhesion stability",
+      "technique": "balloon inflation with nitrogen gas",
+      "sample": "cs-OIA_k and flat patches affixed to balloons",
+      "parameters": {
+        "nitrogen_flow_rate": "11 cm^3/s",
+        "inflation_time": "3 s"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "LED activation under multi-axial strain",
+      "technique": "LED brightness observation under applied voltage",
+      "sample": "cs-OIA_k patch with interconnected LED",
+      "parameters": {
+        "applied_voltage": "≈3.0 V"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "ECG and EMG biosignal measurement",
+      "technique": "ECG/EMG module (ADS1 × 9xECGFE, Texas Instruments)",
+      "sample": "cs-OIA_k and commercial electrodes on human skin",
+      "parameters": {
+        "electrode_configuration_ECG": "three electrodes (negative, positive, ground) to left wrist, left ankle, and right wrist",
+        "electrode_configuration_EMG": "three electrodes (two working to arm and shoulder, ground on arm)"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "protocol": "TP_001",
+      "property": "electrical conductivity",
+      "value": 10,
+      "unit": "S m^-1",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "protocol": "TP_001",
+      "property": "electrical conductivity",
+      "value": 1,
+      "unit": "S m^-1",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "property": "maximum relative resistance change under tensile strain",
+      "value": 10,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "property": "maximum relative resistance change under tensile strain",
+      "value": 600,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "property": "maximum stretchability",
+      "value": 200,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "property": "relative resistance change",
+      "value": 10,
+      "unit": "",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "property": "repeatable adhesion cycles",
+      "value": 10000,
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "protocol": "TP_002",
+      "property": "normal adhesion stress under dry conditions",
+      "value_range": "7.96–35.81",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "protocol": "TP_002",
+      "property": "normal adhesion stress under wet conditions",
+      "value_range": "8.28–69.03",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_006",
+      "protocol": "TP_002",
+      "property": "normal adhesion stress of ch-OIA under dry conditions",
+      "value_range": "9.44–25.89",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_006",
+      "protocol": "TP_002",
+      "property": "normal adhesion stress of ch-OIA under wet conditions",
+      "value_range": "10.29–32.04",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_006",
+      "property": "adhesion stress on rough surface of 80 µm",
+      "value_range": "9–11",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "property": "adhesion stress on dry porcine skin",
+      "value": 45,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_006",
+      "property": "adhesion stress on extremely dry porcine skin",
+      "value": 37,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "property": "adhesion stress on cut porcine skin",
+      "value": 25,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "property": "adhesion stress on wet porcine skin",
+      "value": 54,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "property": "adhesion stress on oily porcine skin",
+      "value": 53,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_007",
+      "property": "adhesion repeatability",
+      "value": 10000,
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_007",
+      "property": "maximum balloon expansion tolerated with stable adhesion and resistance",
+      "value": 173,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_007",
+      "property": "balloon expansion at which flat non-patterned patch detached",
+      "value": 60,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "signal-to-noise ratio across dry, wet, and water flow conditions",
+      "value_range": "29–30",
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "signal-to-noise ratio of commercial Ag/AgCl electrode across dry, wet, and water flow conditions",
+      "value_range": "15–20",
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "signal-to-noise ratio during elbow extension cycles",
+      "value_range": "25–30",
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "signal-to-noise ratio of commercial electrode during elbow extension cycles",
+      "value_range": "20–35",
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_007",
+      "property": "maximum EMG signal-to-noise ratio during shoulder/arm movement",
+      "value": 25,
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_007",
+      "property": "minimum EMG signal-to-noise ratio during shoulder/arm movement",
+      "value": 0,
+      "unit": "dB",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_007",
+      "property": "skin color change intensity after 6 h attachment and removal",
+      "value_range": "0–0.5",
+      "unit": "",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_007",
+      "property": "maximum ECG monitoring duration with maintained adhesion and signal stability",
+      "value": 15,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_007",
+      "property": "maximum strain applied by multi-axially expanding curved surface with minimal stress concentration",
+      "value": 173,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "negative Poisson's ratio structural deformation of the kirigami triaxial auxetic architecture",
+      "response_property": "electrical stability under tensile strain",
+      "direction": "↑",
+      "material_family": "SWCNT/Ecoflex kirigami-structured nanocomposite electrodes",
+      "scope_features": "observed for the kirigami-based triaxial composite electrode under tensile strain irrespective of SWCNT content",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "kirigami structural rearrangement before material deformation and stress dispersion through node rotation",
+      "response_property": "minimum material strain and fatigue under tensile strain",
+      "direction": "↓",
+      "material_family": "SWCNT/Ecoflex kirigami-structured nanocomposite electrodes",
+      "scope_features": "according to FEM simulations and cyclic tensile testing of the kirigami triaxial structure",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "structural deformation of the acetabulum-like adhesive cup generating negative pressure",
+      "response_property": "normal adhesion stress",
+      "direction": "↑",
+      "material_family": "octopus-inspired adhesive suction-cup architectures (cs-OIA and ch-OIA) on dry and wet surfaces",
+      "scope_features": "adhesion stress increased with increasing preload and saturated within a similar preload range regardless of presence of the softened double layer",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "non-expansibility of water enabling more complete vacuum formation",
+      "response_property": "adhesion stress under wet versus dry conditions",
+      "direction": "↑",
+      "material_family": "conductive softened double-layered octopus-inspired adhesive (cs-OIA)",
+      "scope_features": "wet environment compared with dry conditions during normal adhesion testing",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "conformal contact enabled by the conductive softened double layer",
+      "response_property": "vacuum maintenance and adhesion on rough surfaces",
+      "direction": "↑",
+      "material_family": "conductive softened double-layered octopus-inspired adhesive (cs-OIA)",
+      "scope_features": "on rough surfaces up to 80 µm roughness",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "kirigami-patterned backbone dispersing stress through node rotation during detachment",
+      "response_property": "adhesion performance and peel-off energy",
+      "direction": "↑",
+      "material_family": "cs-OIA with kirigami-patterned backbone",
+      "scope_features": "under shear and peel-off directions on dry/wet skin conditions, compared with flat pattern",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "kirigami pattern dispersion of stress and rotation of nodes maintaining vertical alignment of the adhesive cup on curved surfaces",
+      "response_property": "adhesion stability on multi-axially expanding curved surfaces",
+      "direction": "↑",
+      "material_family": "cs-OIA_k on expanding spherical surfaces",
+      "scope_features": "as strain increases on a multi-axially expanding curved surface",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    }
+  ]
+}

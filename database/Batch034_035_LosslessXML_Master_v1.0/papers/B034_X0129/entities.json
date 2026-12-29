@@ -1,0 +1,887 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PDMS bottlebrush elastomer",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_004",
+          "role": "thermal_initiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "MCR-M11 (monomethacryloxypropyl terminated polydimethylsiloxane)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "DMS-R22 (methacryloxypropyl terminated polydimethylsiloxane)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "2,2'-Azobis(2-methylpropionitrile) (AIBN)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "single-wall carbon nanotubes (SWCNTs)",
+      "material_type": "filler",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "SWCNT/PDMS bottlebrush elastomer composite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "conductive_filler",
+          "amount": "0.2, 0.4, or 0.6",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "fumed silica",
+      "material_type": "filler",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "fumed silica/PDMS bottlebrush elastomer ink composite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "thixotropic_agent",
+          "amount": "4.5",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PAAm-AAc ionic hydrogel",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PDMS Sylgard 184",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "Ecoflex 00-10",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of pure PDMS BBE",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        "mix precursors by vortex mixer at 3000 rpm for 10 minutes",
+        "transfer precursors into Teflon mold",
+        "cure at 80 °C under N2 overnight"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of SWCNT/PDMS BBE composite",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "operations": [
+        "mix SWCNT with PDMS BBE precursor (MM:CL = 1200:1) for 30 min by ball miller",
+        "cool at 4 °C after every 4 min of mixing",
+        "Keep mixture under vacuum overnight",
+        "cure in Teflon mold at 80 °C under N2 overnight"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of ionic PAAm-AAc hydrogel",
+      "material": "MC_009",
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        "photo-polymerize under UV (365 nm, 10 mW cm^-2) for 1 h"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Preparation of PDMS Sylgard 184",
+      "material": "MC_010",
+      "products": [
+        "MC_010"
+      ],
+      "operations": [
+        "mix part A and part B (10:1 wt)",
+        "cure at 80 °C for 3 h"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Cyclic uniaxial tensile stress–strain test",
+      "instrument": "customized tensile test machine (0.2 N load cell, S100 Strain Measurement Devices)",
+      "specimen": "dumb-bell test piece (ISO 37 - Type 4): 2 mm width of narrow portion, 12 mm length of narrow portion, 6 mm width of ends",
+      "parameters": "traverse speed 50 mm min^-1 (strain rate 0.070 s^-1), also 25 mm min^-1 (0.035 s^-1) and 100 mm min^-1 (0.14 s^-1); maximum strain 50%, 100%, 200%, or 400%; 20 or 1000 cycles",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Lap-shear adhesion test",
+      "instrument": "customized tensile test machine (0.2 N load cell)",
+      "specimen": "adhesion area width 13.8 mm, length 10 mm; samples backed with stiff thin-film tape by cyanoacrylate glue",
+      "parameters": "dry conditions; tensile speed 50 mm min^-1; shear strength = maximum force / adhesion area",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Resistance and conductivity measurement",
+      "instrument": "source meter (Keithley 2614B)",
+      "specimen": "37.6 mm × 13.8 mm × 2 mm (length × width × thickness); Ag flakes/liquid metal EGaIn applied at electrode–elastomer interface",
+      "parameters": "conductivity σ = l/RA, l = 37.6 mm, cross-sectional area A = 27.6 mm^2",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Electrochemical impedance spectroscopy",
+      "instrument": "electrochemical workstation (Autolab PGSTAT302N, Metrohm)",
+      "specimen": "SWCNT/BBE 37.6 mm × 13.8 mm × 2 mm; circular electrodes 8 mm diameter, 2 mm thickness placed on skin at 1 mm spacing",
+      "parameters": "frequency 10^5 Hz to 0.1 Hz; sinusoid amplitude 10 mV; no bias",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Rheological characterization (flow ramp, strain sweep, shear recovery)",
+      "instrument": "rheometer (DHR-3, TA Instrument), 40 mm diameter parallel plate steel geometry",
+      "specimen": "pure PDMS BBEs and 3D printing BBE inks",
+      "parameters": "25 °C, 1 mm gap; frequency sweep 0.01 rad/s to 100 rad/s at 1% strain; flow ramp shear rate 0 to 50 1/s; strain sweep 0.1–100% at 1 rad/s; shear recovery oscillation time mode at 1 rad/s alternating 200 s at 1% strain and 200 s at 50% strain",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "HDF cytotoxicity (MTS viability) assay",
+      "instrument": "VersaMax 190 plate reader (Molecular Devices)",
+      "specimen": "pure BBE and 0.2, 0.4, 0.6 wt% SWCNT/BBE prepared in 96-well plates, coated with 0.1% gelatin; 15,000 HDF cells per well",
+      "parameters": "24 h culture; incubate with 1:5 volume MTS reagent for 90 min; absorbance at 490 nm normalized to blank control",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "3D printing of SWCNT/BBE-based devices",
+      "instrument": "direct-ink-writing 3D printer (Engine SR, Hyrel 3D) with reservoir-based printing heads (SDS 5) and 0.58 mm nozzle",
+      "specimen": "conductive SWCNT/BBE inks (0.4 wt% or 0.6 wt%) and non-conductive 4.5 wt% fumed silica/BBE ink in 5 cc syringes",
+      "parameters": "GCode controlled via Slic3r; device polymerized at 80 °C under vacuum overnight",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value_range": "0.63-1.85",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "0.63",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "2.98",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "5.29",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "10.65",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "electrical_conductivity",
+      "value": "2.68",
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "electrical_conductivity",
+      "value": "7.08",
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "electrical_conductivity",
+      "value": "13.78",
+      "unit": "S/m",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "5.05",
+      "unit": "kPa",
+      "uncertainty": "± 0.4",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "youngs_modulus",
+      "value": "3.89",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "adhesive_shear_strength",
+      "value": "0.63",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "adhesive_shear_strength",
+      "value": "0.34",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "adhesive_shear_strength",
+      "value": "0.73",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "adhesive_shear_strength",
+      "value": "0.87",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "adhesive_shear_strength",
+      "value": "0.63",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "cell_viability",
+      "value": "99",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "cell_viability",
+      "value": "77",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "cell_viability",
+      "value": "79",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "cell_viability",
+      "value": "64",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "pressure_sensing_threshold",
+      "value_range": "0-2",
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "gauge_factor",
+      "value": "decreased with the SWCNT concentration",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "electrical_resistance_stability",
+      "value": "no obvious resistance change during the 30-day storage",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "shear_thinning_crossover_strain",
+      "value": "~46",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "touch_pad_measurement_range",
+      "value_range": "0-0.1",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "touch_pad_limit_of_detection",
+      "value": "0.00029",
+      "unit": "N",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "skin_electrode_impedance",
+      "value": "overall decreasing trend with the SWCNT concentration",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "skin_electrode_impedance_vs_copper",
+      "value": "slightly lower than those from the copper electrodes in the low frequency range (<3 Hz)",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "skin_electrode_impedance_vs_hydrogel",
+      "value": "similar to that of using the hydrogel electrodes",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elastic_range",
+      "value": "400",
+      "unit": "% strain",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "stretchability",
+      "value": ">100",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "longer polymer side chains and higher grafting density reduce physical entanglements among polymers; larger network strand length leads to fewer crosslinks",
+      "response_property": "youngs_modulus and stretchability",
+      "direction": "↓ youngs_modulus, ↑ stretchability",
+      "material_family": "bottlebrush elastomers (PDMS BBEs)",
+      "scope_features": "highly branched bottlebrush architecture with polymeric side chains attached to a polymer backbone",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increased crosslinker weight percentage (shorter network strands)",
+      "response_property": "youngs_modulus",
+      "direction": "↑",
+      "material_family": "PDMS bottlebrush elastomers",
+      "scope_features": "shorter strands generally reduce the extension of polymer networks",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "limited polymer entanglements (unentangled polymer networks)",
+      "response_property": "youngs_modulus",
+      "direction": "↓",
+      "material_family": "PDMS bottlebrush elastomers",
+      "scope_features": "model-fitting agreement with unentangled network model",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "covalently crosslinked polymer strands and reduced polymer entanglements",
+      "response_property": "elasticity over wide strain range",
+      "direction": "↑",
+      "material_family": "PDMS bottlebrush elastomers",
+      "scope_features": "covalently crosslinked polymer strands and reduced polymer entanglements",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "high aspect ratio of SWCNTs enabling percolation network formation in elastomer matrix",
+      "response_property": "electrical_conductivity",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "relatively low filler-loading concentration",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "reinforcement effect of the SWCNT network",
+      "response_property": "youngs_modulus",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "addition of SWCNT fillers into the elastomer matrix",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "different chemical components of the bottlebrushes and looser crosslinking networks",
+      "response_property": "youngs_modulus",
+      "direction": "↓",
+      "material_family": "conductive bottlebrush elastomers",
+      "scope_features": "compared to previously reported conductive BBE",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "pure electron-based conductivity from SWCNTs",
+      "response_property": "electrochemical impedance frequency independence and zero phase angle",
+      "direction": "non_monotonic",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "electrochemical impedance spectroscopy characterization",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "higher contact resistance and lower inherent conductivity of SWCNT",
+      "response_property": "electrical_conductivity",
+      "direction": "↓",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "compared to metallic nanomaterials based conductors",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "denser entanglement of SWCNTs at higher concentration",
+      "response_property": "gauge_factor",
+      "direction": "↓",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "higher SWCNT concentration",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "ultralow Young's modulus",
+      "response_property": "pressure_sensitivity",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "small pressure range (0–2 kPa)",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "no water and organic solvents prone to evaporation, plus higher stability of SWCNTs over metallic nanofillers under oxidative and corrosive conditions",
+      "response_property": "electrical_resistance_stability",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "30-day storage in acid, oxidative, and ambient conditions",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "Van der Waals force",
+      "response_property": "adhesive_property",
+      "direction": "↑",
+      "material_family": "hydrophobic PDMS bottlebrush elastomers",
+      "scope_features": "highly branched long side chains and ultra-softness maximizing contact surface and conformity; dry conditions",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "higher Young's modulus (less material deformation at adhesion interface) and higher surface roughness (larger total contact area)",
+      "response_property": "adhesive_shear_strength",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "SWCNT/BBE compared to pure BBE",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "addition of SWCNT to the BBE",
+      "response_property": "cell_viability",
+      "direction": "↓",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "human dermal fibroblasts cultured on material surface",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "higher SWCNT concentration",
+      "response_property": "skin_electrode_impedance",
+      "direction": "↓",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "skin electrode impedance measurement",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "higher electrode conformity",
+      "response_property": "skin_electrode_impedance",
+      "direction": "↓",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer composites",
+      "scope_features": "low frequency range (<3 Hz), compared with copper electrodes",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "enhanced interactions among SWCNTs",
+      "response_property": "viscosity, modulus, and shear-thinning behavior",
+      "direction": "↑",
+      "material_family": "SWCNT/PDMS bottlebrush elastomer inks",
+      "scope_features": "mixing concentration 0.2 wt%, 0.4 wt%, and 0.6 wt% SWCNT",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "ME_019",
+      "driver": "fumed silica forming a silica-silicone-silica 3D network in the polymer",
+      "response_property": "shear-thinning behavior",
+      "direction": "↑",
+      "material_family": "fumed silica/PDMS bottlebrush elastomer inks",
+      "scope_features": "hydrophobic polymers like PDMS with fumed silica as thixotropic agent",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_020",
+      "driver": "introducing fumed silica into BBE",
+      "response_property": "youngs_modulus and hysteresis",
+      "direction": "↑",
+      "material_family": "fumed silica/PDMS bottlebrush elastomer composites",
+      "scope_features": "trade-off between printability and ultra-softness",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,727 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_PVFP5B_TYR",
+      "name": "Pvfp-5β-Tyr",
+      "material_type": "protein",
+      "description": "Unmodified mussel adhesive protein Pvfp-5β consisting of 82 residues, including 17 Tyr (Y) and 9 Lys (K); sequence VYYPNPCSPYPCRNGGTCKKRGLYSYKCYCRKGYTGKNCQYNACFPNPCLNGGTCGYVYGYPYYKCSCPYGYYGKQCQLKKY.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_PVFP5B",
+      "name": "Pvfp-5β",
+      "material_type": "protein",
+      "description": "Posttranslationally modified mussel adhesive protein Pvfp-5β in which all Tyr residues of Pvfp-5β-Tyr are modified to Dopa.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_MICA",
+      "name": "Mica",
+      "material_type": "inorganic layered silicate",
+      "description": "Mica (monoclinic, C2/c symmetry), chemical formula KAl_2(Si_3Al)O_10(OH)_2, with TOT layer structure; tetrahedral Si partially substituted by Al giving a net negative tetrahedral layer charge neutralized by adsorbed K^+ ions; substrate cleaved by the (001) plane with half of K^+ ions remaining on the surface.",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_GLASS",
+      "name": "Hydrophilic glass substrate",
+      "material_type": "inorganic substrate",
+      "description": "Hydrophilic glass slides cleaned by chromic acid immersion and ddH_2O washing; optionally amino-functionalized with 10% (w/v) (3-aminopropyl) triethoxysilane in toluene to make the surface superhydrophilic.",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_BSA",
+      "name": "Bovine serum albumin (BSA)",
+      "material_type": "protein",
+      "description": "Commonly used nonadhesive protein used as a control in lap shear tests.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_PEPTIDE_25AA",
+      "name": "25–amino acid peptide derived from Pvfp-5β-Tyr",
+      "material_type": "peptide",
+      "description": "Commercially synthesized 25–amino acid peptide (sequence KKRGLYSYKCYCRKGYTGKNCQYNA) derived from Pvfp-5β-Tyr, where Lys (K) is enriched with ^13C, used for liquid-state NMR spectroscopy.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "material": "MC_PVFP5B_TYR",
+      "stage": "synthesis",
+      "description": "Structure of unmodified Pvfp-5β built using standard homology modeling with DEL-1 EGF domain (PDB ID 4D90, 51% sequence identity) as template; ten models constructed using Modeller and the one with lowest discrete optimized protein energy score selected (denoted Pvfp-5β-Tyr).",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_DOPA_POSTTRANSLATIONAL",
+      "material": "MC_PVFP5B",
+      "stage": "post-treatment",
+      "description": "Enzymatic conversion of Pvfp-5β-Tyr to Pvfp-5β by polyphenol oxidase (molar ratio 10:1, in 10 mM PBS pH 7.4, 37°C, 24 h under argon), followed by ultrafiltration to separate Pvfp-5β from polyphenol oxidase, then dialysis and lyophilization.",
+      "source_process_ref": "PC_PEPTIDE_SOLID_PHASE",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_PROTEIN_SYNTHESIS_EXPRESSION",
+      "material": "MC_PVFP5B_TYR",
+      "stage": "synthesis",
+      "description": "Gene encoding Pvfp-5β-Tyr constructed in pET30a vector and expressed in E. coli (BL21) as His-SUMO fusion protein; purified by Co^2+ affinity chromatography, dialyzed into deionized water and lyophilized before lap shear measurements.",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_PEPTIDE_SOLID_PHASE",
+      "material": "MC_PEPTIDE_25AA",
+      "stage": "synthesis",
+      "description": "Commercial solid-phase peptide synthesis (GL Biochem, Shanghai, China) of the 25–amino acid peptide derived from Pvfp-5β-Tyr with ^13C-enriched Lys; peptide detected by HPLC and mass spectrometry.",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_GLASS_SURFACE_PREPARATION",
+      "material": "MC_GLASS",
+      "stage": "post-treatment",
+      "description": "Glass slides immersed into chromic acid solution for about 12 hours at room temperature, cleaned with ddH_2O; optionally amino-functionalized using 10% (w/v) (3-aminopropyl) triethoxysilane in toluene and extensively washed by ethanol and ddH_2O to make the surface superhydrophilic; all glass substrates stored at 4°C before use.",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "material": "MC_PVFP5B_TYR",
+      "stage": "processing",
+      "description": "Protein solutions in ddH_2O or 150 mM NaCl applied to glass substrates (about 20 μl, adhesion area about 10.0 × 8.0 mm), substrates fixed with a clamp, cured in air for 16 hours (unless otherwise specified).",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_REMD_CONFORMATIONAL",
+      "name": "Replica exchange molecular dynamics (REMD) conformational sampling",
+      "description": "Two series of REMD simulations for Pvfp-5β and Pvfp-5β-Tyr with 86 replicas at 300–420 K; exchange attempted every 1 ps with average exchange probability ~22%; replicas run in parallel for 50 ns (total 4.3 μs per series). Most populated 300-K replica conformation used for a 1-μs NPT simulation (300 K, 1 atm) to analyze solution structure and residue-pair lifetime. All simulations performed in NPT ensemble at 300 K and 1 atm using GROMACS 5.1.2, CHARMM36 protein force field, TIP3P water, periodic boundary conditions, 1.2-nm cutoff for short-range interactions, particle mesh Ewald for long-range electrostatics, LINCS with 2 fs time step, velocity-rescaled Berendsen thermostat and isotropic Berendsen pressure coupling.",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_MD_ADSORPTION_MICA",
+      "name": "Protein adsorption MD simulation on mica",
+      "description": "Protein placed at least 10 Å above mica substrate (20a × 12b × 1c crystallographic unit cell, cleaved by (001) plane), solvated in ~30,000 water molecules (box 10.36 × 10.74 × 10.62 nm); 12 Cl^− counterions added for positively charged Pvfp-5β. Ten independent simulations performed; five independent simulations in 150 mM NaCl; five independent simulations for Pvfp-5β-Tyr in water and 150 mM NaCl. NPT ensemble at 300 K and 1 atm; CLAYFF force field for mica, CHARMM36 for protein, CHARMM General Force Field for Dopa, TIP3P water, semi-isotropic Berendsen pressure coupling, GROMACS 5.1.2.",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_NMR_2D_HSQC_NOESY",
+      "name": "Liquid-state NMR spectroscopy (2D ^1H-^13C HSQC and 2D ^1H-^1H NOESY)",
+      "description": "NMR spectra of protein samples with 90% H_2O/10% D_2O measured with a Bruker 800M Hz AVANCE III spectrometer at 25°C using a ^1H-^13C-^15N triple resonance probe. 1D ^1H NMR recorded with 32k complex points zero-filled to 64k points, relaxation delay 2 s. 2D ^1H-^1H NOESY recorded with 2k and 256 complex points in direct and indirect dimensions, mixing time 120 ms. 2D ^1H-^13C HSQC recorded with 2k and 256 complex points in direct and indirect dimensions. Line-broadening factor of the QSINE function is 1 Hz.",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_LAP_SHEAR",
+      "name": "Lap shear adhesion test",
+      "description": "Lap shear tests with a mechanical testing machine (Instron-5944 with a 2 kN sensor) in either air, ddH_2O, or 150 mM NaCl solution at room temperature, tensile speed 10 mm min^−1. Shear strength determined by dividing maximum force by the adhesion area (width and length about 10.0 and 8.0 mm). Protein concentrations fixed at 116 mg ml^−1 unless otherwise specified; samples cured in air for 16 hours unless otherwise specified.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_AFM_AND_PROTEIN_STAINING",
+      "name": "Atomic force microscopy (AFM) imaging and protein staining",
+      "description": "AFM imaging and protein staining (InstantBlue) of glass slide surfaces after lap shear failure to investigate adhesion failure mechanism.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "solvent_accessible_surface_area",
+      "value": 67.67,
+      "unit": "nm^2",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "radius_of_gyration",
+      "value": 1.74,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "average_number_of_Dopa-basic_residue_pairs",
+      "value": 2.35,
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "probability_of_at_least_two_Dopa-basic_residue_pairs",
+      "value": 70,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "Dopa_residue_RMSF",
+      "value": 2.49,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "non-Dopa_residue_RMSF",
+      "value": 1.34,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "Dopa_RDF_main_peak_distance",
+      "value": 3.9,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "hydrogen_bonds_per_Dopa-basic_residue_pair",
+      "value": 0.074,
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "average_lifetime_of_residue_pairs",
+      "value": 211,
+      "unit": "ps",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "average_number_of_Dopa-residue_pairs_in_1000-ns_trajectory",
+      "value": 2.75,
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "mica_contact_atom_count_at_step_3",
+      "value": 180,
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "water_diffusion_constant_under_swinging_Dopa",
+      "value": 1.47e-05,
+      "unit": "cm^2/s",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "water_diffusion_constant_under_non-Dopa_residue",
+      "value": 6.5e-06,
+      "unit": "cm^2/s",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "maximum_cross-correlation_time_delay_between_Dopa_swinging_and_Lys_binding",
+      "value": 34,
+      "unit": "ps",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "Lys19_interaction_energy_with_mica",
+      "value": -280.56,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "Dopa29_interaction_energy_with_mica",
+      "value": -5.42,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "hydrogen_bonds_per_adsorbed_Dopa",
+      "value": 0.41,
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "average_hydrogen_bond_energy_Dopa_mica",
+      "value": -25.2,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "protein_mica_interaction_energy_in_water",
+      "value": -1390,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "protein_mica_interaction_energy_in_150_mM_NaCl",
+      "value": -1265,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "number_of_contact_atoms_in_150_mM_NaCl",
+      "value": 153,
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_PVFP5B",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "number_of_contact_atoms_in_water",
+      "value": 179,
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "average_contacting_residues_of_Tyr_with_Lys",
+      "value": 5.2,
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "average_number_of_Tyr-basic_residue_pairs",
+      "value": 2.73,
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "Tyr_residue_RMSF",
+      "value": 2.22,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_REMD_CONFORMATIONAL",
+      "property": "non-Tyr_residue_RMSF",
+      "value": 1.37,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "number_of_contact_atoms_in_water",
+      "value": 170,
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "number_of_contact_atoms_in_150_mM_NaCl",
+      "value": 171,
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "protein_mica_interaction_energy_in_water",
+      "value": -1192,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_PROTEIN_HOMOLOGY_MODEL",
+      "protocol": "TP_MD_ADSORPTION_MICA",
+      "property": "protein_mica_interaction_energy_in_150_mM_NaCl",
+      "value": -1208,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "lap_shear_adhesion_strength",
+      "value": 120,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "lap_shear_adhesion_strength",
+      "value": 265,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_BSA",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "lap_shear_adhesion_strength",
+      "value": 40,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_PVFP5B",
+      "process": "PC_DOPA_POSTTRANSLATIONAL",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "lap_shear_adhesion_strength",
+      "value": 310,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "underwater_adhesion_strength_in_ddH2O",
+      "value": 150,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_LAP_SHEAR",
+      "property": "underwater_adhesion_strength_in_150_mM_NaCl",
+      "value": 118,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_PVFP5B_TYR",
+      "process": "PC_LAP_SHEAR_SAMPLE_PREP",
+      "protocol": "TP_AFM_AND_PROTEIN_STAINING",
+      "property": "interlayer_height_after_lap_shear",
+      "value_range": "50 to 110 nm",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Cation-π interaction and hydrophobic matching between Dopa (or Tyr) aromatic side chains and positively charged basic residues (Lys/Arg)",
+      "response_property": "Dopa/Tyr–basic residue pair structure formation",
+      "direction": "↑",
+      "material_family": "Intrinsically disordered mussel adhesive proteins (Pvfp-5β and Pvfp-5β-Tyr)",
+      "scope_features": "Requires parallel side-chain orientation of aromatic and basic residues; hydrogen-bond interaction between side chains is weak; pair formation is unaffected by 150 mM NaCl; cation-π interaction reported to remain unaffected at seawater salt concentrations (>700 mM)",
+      "support_list": [
+        "PR_003",
+        "PR_004",
+        "PR_008"
+      ],
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Swinging of the aromatic residue (Dopa or Tyr) lowers hydration-layer stability by enhancing interfacial water diffusion",
+      "response_property": "Stability of the hydration layer on superhydrophilic mica",
+      "direction": "↓",
+      "material_family": "Mussel adhesive proteins (Pvfp-5β and Pvfp-5β-Tyr) on superhydrophilic mica",
+      "scope_features": "Occurs when the hydrated surface blocks approach and the aromatic side chain swings; water diffusion beneath the swinging aromatic residue is enhanced relative to non-aromatic residues",
+      "support_list": [
+        "PR_012",
+        "PR_013"
+      ],
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Highly correlated swinging of Dopa and protrusion of its paired basic residue expose a temporarily hydrated surface region and facilitate basic-residue binding",
+      "response_property": "Protein adsorption on mica",
+      "direction": "↑",
+      "material_family": "Mussel adhesive proteins (Pvfp-5β and Pvfp-5β-Tyr) on superhydrophilic mica",
+      "scope_features": "Requires intact aromatic–basic residue pairs; adsorption proceeds stepwise and can occur in water, 150 mM NaCl and 300 mM NaCl",
+      "support_list": [
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Electrostatic attraction between positively charged basic residues and negatively charged mica surface sites",
+      "response_property": "Protein–mica binding stability",
+      "direction": "↑",
+      "material_family": "Mussel adhesive proteins (Pvfp-5β and Pvfp-5β-Tyr) on superhydrophilic mica",
+      "scope_features": "The basic residue contributes the dominant interaction energy; the aromatic residue primarily facilitates its approach and binding",
+      "support_list": [
+        "PR_015",
+        "PR_016",
+        "PR_017",
+        "PR_019",
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Swinging of Dopa drags water molecules and temporarily exposes surface regions, reducing the electrostatic screening effect of solution ions (Cl^− and K^+)",
+      "response_property": "Protein adsorption and adhesion in salt solution",
+      "direction": "↑",
+      "material_family": "Mussel adhesive proteins (Pvfp-5β and Pvfp-5β-Tyr) on mica in NaCl solutions",
+      "scope_features": "Demonstrated in 150 mM and 300 mM NaCl; cations remain hydrated during eviction",
+      "support_list": [
+        "PR_021",
+        "PR_022"
+      ],
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Tyr forms cation-π and hydrophobic-matching residue pairs with basic residues and its swinging facilitates basic-residue binding, similarly to Dopa",
+      "response_property": "Surface binding of unmodified Pvfp-5β-Tyr",
+      "direction": "↑",
+      "material_family": "Unmodified mussel adhesive protein Pvfp-5β-Tyr on mica and glass",
+      "scope_features": "The additional aromatic hydroxyl group of Dopa is not required for the pair structure or the facilitated binding; similar binding is observed in water and 150 mM NaCl",
+      "support_list": [
+        "PR_024",
+        "PR_027",
+        "PR_028",
+        "PR_029",
+        "PR_030",
+        "PR_032",
+        "PR_035",
+        "PR_036"
+      ],
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Pair structure of aromatic (Tyr/Dopa) and basic residues in the intact protein, rather than posttranslational modification of Tyr to Dopa",
+      "response_property": "Salt-tolerant adhesion ability of mussel adhesive protein",
+      "direction": "↑",
+      "material_family": "Mussel adhesive proteins",
+      "scope_features": "The residue-pair structure is associated with the salt-tolerant adhesion; the authors conclude that posttranslational modification is not necessary for the strong adhesion ability",
+      "support_list": [
+        "PR_031",
+        "PR_032",
+        "PR_034",
+        "PR_035",
+        "PR_036"
+      ],
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Liquid–liquid phase separation (coacervation) of Pvfp-5β-Tyr slows protein diffusion into the aqueous environment",
+      "response_property": "Underwater adhesion strength",
+      "direction": "↑",
+      "material_family": "Unmodified mussel adhesive protein Pvfp-5β-Tyr on glass",
+      "scope_features": "Reported for underwater adhesion in ddH_2O and 150 mM NaCl; coacervated phase forms in both media",
+      "support_list": [
+        "PR_035",
+        "PR_036"
+      ],
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    }
+  ]
+}

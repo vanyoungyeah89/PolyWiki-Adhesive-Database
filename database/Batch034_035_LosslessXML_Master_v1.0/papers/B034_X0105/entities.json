@@ -1,0 +1,437 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "VeroClear",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "TangoBlack+",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Tango+",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "VeroClear–TangoBlack+ laminated composite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_002",
+          "role": "elastomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "VeroClear–Tango+ laminated composite",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_003",
+          "role": "elastomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "PolyJet 3D printing of VeroClear and elastomer laminates",
+      "stage": "processing",
+      "material": "MC_004",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "operations": [
+        {
+          "operation": "Jet ink droplets of multimaterial materials in layers, smooth and cure with ultraviolet light"
+        },
+        {
+          "operation": "Print at 30 μm slice height under digital printing mode"
+        },
+        {
+          "operation": "Remove printed component from the build tray"
+        }
+      ],
+      "parameters": {
+        "slice_height": "30 μm",
+        "printing_mode": "digital printing mode",
+        "printer": "Objet500 Connex3"
+      },
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Heating deployment of printed laminates",
+      "stage": "post-treatment",
+      "material": "MC_004",
+      "source_process_ref": "PC_001",
+      "operations": [
+        {
+          "operation": "Immerse printed laminate in a temperature-controlled water tank for approximately 20 s to deploy into the permanent configuration"
+        },
+        {
+          "operation": "Photograph the deformed configuration and determine curvature by image analysis"
+        }
+      ],
+      "parameters": {
+        "bath_temperature": "62°C",
+        "immersion_time": "~20 s",
+        "heating_medium": "water"
+      },
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Thermomechanical reprogramming of deployed lattice",
+      "stage": "post-treatment",
+      "material": "MC_004",
+      "source_process_ref": "PC_002",
+      "operations": [
+        {
+          "operation": "Heat deployed lattice above the SMP glass transition temperature"
+        },
+        {
+          "operation": "Deform the softened lattice into a new temporary shape"
+        },
+        {
+          "operation": "Cool to room temperature to fix the temporary shape"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DMA storage modulus and glass transition temperature measurement",
+      "instrument": "DMA tester model Q800, TA Instruments, tension mode",
+      "specimens": "Samples ~20 mm × 7 mm × 1 mm",
+      "parameters": {
+        "ramp_rate": "2°C/min",
+        "frequency": "1 Hz"
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "DMA thermal strain measurement",
+      "instrument": "DMA tester model Q800, TA Instruments, tension mode",
+      "specimens": "Samples ~25 mm × 8 mm × 0.6 mm",
+      "parameters": {
+        "ramp_rate": "1°C/min",
+        "load_control": "controlled force"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Photographic/image-analysis measurement of built-in compressive strain",
+      "method": "Photography before and after removal from the build tray; dimension changes determined with ImageJ",
+      "specimens": "Printed flat strips",
+      "parameters": {
+        "measurement_temperature": "room temperature (~25°C)",
+        "analysis_software": "ImageJ"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Water-bath deployment and curvature measurement",
+      "instrument": "Huber CC-118A tank, Peter Huber Kältemaschinenbau; ImageJ image analysis",
+      "specimens": "Printed laminate samples",
+      "parameters": {
+        "heating_medium": "water",
+        "bath_temperature": "62°C",
+        "immersion_time": "~20 s",
+        "image_analysis": "ImageJ"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Continuous-heating curvature measurement in a water bath",
+      "instrument": "Huber CC-118A tank, Peter Huber Kältemaschinenbau; ImageJ image analysis",
+      "specimens": "Printed laminate samples",
+      "parameters": {
+        "initial_bath_temperature": "18°C",
+        "heating_rate": "2°C/min",
+        "heating_medium": "water",
+        "image_analysis": "ImageJ"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature",
+      "value": 62,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_002",
+      "protocol": "TP_001",
+      "property": "glass_transition_temperature",
+      "value": 8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "built_in_compressive_strain",
+      "value": 3.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "built_in_compressive_strain",
+      "value": 3.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "property": "modulus",
+      "value": 1,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_002",
+      "property": "modulus",
+      "value": 1,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "protocol": "TP_005",
+      "property": "deployment_transition_temperature",
+      "value": 45,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_004",
+      "protocol": "TP_005",
+      "property": "deployment_saturation_temperature",
+      "value": 60,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "structural_extension_upon_heating",
+      "value": 900,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "lateral_contraction_upon_heating",
+      "value": 15,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "simulated_structural_extension",
+      "value": 882,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "simulated_lateral_contraction",
+      "value": 15,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "structural_compression_upon_heating",
+      "value": 62,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "cte_contribution_to_curvature",
+      "value": 38,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_004",
+      "process": "PC_001",
+      "property": "cte_contribution_to_curvature",
+      "value": 8,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Approach of the temperature to the glass transition of the SMP, which softens the SMP and relaxes its constraint on the built-in compressive strains in the elastomer, releasing them",
+      "response_property": "curvature_bending_deformation",
+      "direction": "↑",
+      "material_family": "SMP/elastomer laminated composite",
+      "scope_features": "the bending rate is most pronounced as the glass transition of the SMP is approached and saturates at elevated temperature",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "CTE mismatch between the SMP (in glassy state) and the elastomer (in rubbery state)",
+      "response_property": "bending_deformation",
+      "direction": "↑",
+      "material_family": "SMP/elastomer laminated composite",
+      "scope_features": "CTE mismatch tends to drive the laminate to bend as temperature is raised; the authors state the dominant contribution to shape change is the built-in compressive strain",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Increasing SMP stiffness below T_g locking the laminate into the bent shape",
+      "response_property": "shape_fixity",
+      "direction": "↑",
+      "material_family": "SMP/elastomer laminated composite",
+      "scope_features": "below T_g the CTE mismatch increases but SMP stiffness concurrently increases significantly, locking the bent shape",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Photochemical reaction kinetics during the layer-by-layer curing process",
+      "response_property": "built_in_compressive_strain",
+      "direction": "↑",
+      "material_family": "printed elastomer layers",
+      "scope_features": "the authors state more detailed fundamental studies would be necessary to fully understand the underlying mechanisms and characterize it with a simple empirical model",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Shape memory effect of the SMP",
+      "response_property": "shape_recovery",
+      "direction": "↑",
+      "material_family": "SMP/elastomer composite",
+      "scope_features": "after thermomechanical reprogramming, reheating returns the sample to the permanent shape",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "LCE liquid resin",
+      "material_type": "reactive resin formulation",
+      "components": [
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_003"
+        },
+        {
+          "ref": "MC_004"
+        },
+        {
+          "ref": "MC_005"
+        },
+        {
+          "ref": "MC_006",
+          "amount": 45,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_007",
+          "amount": 35,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_008",
+          "amount": 1,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_009",
+          "amount": 2,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "EDDT",
+      "material_type": "dithiol linker",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "RM257",
+      "material_type": "mesogenic diacrylate",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "RM82",
+      "material_type": "mesogenic diacrylate",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "TATATO",
+      "material_type": "trivinyl cross-linker",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "DCM",
+      "material_type": "organic solvent",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "THF",
+      "material_type": "organic solvent",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "TPO",
+      "material_type": "photoinitiator",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "BHT",
+      "material_type": "radical inhibitor",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "DLP-printed thermomechanical LCE",
+      "material_type": "cross-linked liquid crystal elastomer",
+      "components": [
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_003"
+        },
+        {
+          "ref": "MC_004"
+        },
+        {
+          "ref": "MC_005"
+        },
+        {
+          "ref": "MC_008"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PMP window",
+      "material_type": "build-window film",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "Polytetrafluoroethylene resin tray",
+      "material_type": "build-tray material",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "MC_013",
+      "name": "Silicone adhesive Sil-Poxy",
+      "material_type": "adhesive",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "description": "Oligomerization of EDDT, RM257, RM82, and TATATO in DCM/THF with TPO and BHT by stirring at 200 rpm and 65°C for 2 hours.",
+      "parameters": {
+        "stirring_speed": "200 rpm",
+        "temperature": "65°C",
+        "duration": "2 hours"
+      },
+      "outputs": [
+        {
+          "ref": "MC_001"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_010",
+      "stage": "synthesis",
+      "source_process_ref": "PC_001",
+      "description": "Layer-by-layer DLP photopolymerization using Autodesk Ember with shear-induced alignment; 20-μm layers, 405-nm UV projection, 40 mm s^−1 approaching speed, 8 mm s^−1 separation speed, approximately 10 s per layer, and postcuring under UV followed by vacuum bakeout.",
+      "parameters": {
+        "layer_thickness": "20 μm",
+        "UV_wavelength": "405 nm",
+        "approach_speed": "40 mm s^−1",
+        "separation_speed": "8 mm s^−1",
+        "time_per_layer": "10 s",
+        "z_resolution": "10 μm",
+        "postcure_UV_intensity": "25 mW cm^−2",
+        "postcure_duration": "90 s per side",
+        "vacuum_bakeout_temperature": "70°C",
+        "vacuum_bakeout_duration": "24 hours"
+      },
+      "inputs": [
+        {
+          "ref": "MC_001"
+        },
+        {
+          "ref": "MC_011"
+        },
+        {
+          "ref": "MC_012"
+        },
+        {
+          "ref": "MC_013"
+        }
+      ],
+      "products": [
+        {
+          "ref": "MC_010"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DSC transition measurement",
+      "technique": "differential scanning calorimetry",
+      "instrument": "TA Instruments Q1000",
+      "sample_mass": "=10 mg",
+      "parameters": {
+        "initial_heating_to": "100°C",
+        "cooling_to": "−50°C",
+        "cooling_rate": "5°C min^−1",
+        "second_heating_to": "100°C",
+        "second_heating_rate": "10°C min^−1",
+        "reported_cycle": "second heating cycle"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Uniaxial tensile testing",
+      "technique": "uniaxial tensile testing",
+      "instrument": "Zwick/Roell Z010 testing machine",
+      "parameters": {
+        "load_cell": "10-kN",
+        "grips": "pneumatic grips",
+        "strain_rate": "20 mm min^−1"
+      },
+      "specimen": "dog bone specimens prepared parallel to, perpendicular to, or without shearing during printing",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "LCE resin rotational rheology",
+      "technique": "rotational rheology",
+      "instrument": "Anton Paar MCR 301 rotational rheometer",
+      "parameters": {
+        "geometry": "cone-and-plate CP50",
+        "gap": "0.2-mm",
+        "temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "POM and polarized-FTIR microscopy of cryo-sectioned LCE films",
+      "technique": "polarized optical microscopy and polarized–Fourier transform infrared microscopy",
+      "instruments": [
+        "Olympus BX 51 equipped with crossed polarizers",
+        "Bruker Hyperion"
+      ],
+      "specimen": "10-μm-thin films prepared by cryo-microtome, surface area > 1.5 mm by 1.5 mm",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Optical self-sensing signal acquisition",
+      "technique": "optoelectronic optical-signal acquisition",
+      "components": [
+        "IR LED SFH 4254",
+        "PIN photodiode SFH 2700 FA",
+        "current-to-voltage converter",
+        "Arduino Uno R3 microcontroller"
+      ],
+      "parameters": {
+        "sampling_frequency": "30 Hz"
+      },
+      "specimen": "DLP-printed LCE cantilever actuator dimensions 15 mm by 5 mm by 0.8 mm fixed to a rigid plastic stand",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Bending actuation recording and curvature analysis",
+      "technique": "hot-plate thermal bending with optical image recording",
+      "instruments": [
+        "Sony α7 III camera with Sony 28-70 mm lens",
+        "FLIR E4 thermal imaging camera"
+      ],
+      "procedure": "Place DLP-printed LCE actuators on a hot plate and wait for equilibrium bending; calibrate and measure bending curvature using ImageJ.",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "nematic_to_isotropic_transition_temperature",
+      "value": 39,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "melting_temperature",
+      "value": 41,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "apparent_viscosity",
+      "value": 1,
+      "unit": "Pa s",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": null,
+      "property": "gel_fraction",
+      "value": "nearly 90%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "order_parameter",
+      "value_range": "S < 0.1",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "order_parameter",
+      "value": 0.45,
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "draw_rate",
+      "value": 120,
+      "unit": "μm min^−1",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "build_area",
+      "value": "64 mm by 40 mm",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "onset_bending_temperature",
+      "value": 40,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "plateau_bending_temperature",
+      "value": 70,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "perigon_bending_angle",
+      "value": 360,
+      "unit": "degrees",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "actuator_surface_area",
+      "value": "18 mm by 15 mm",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "actuator_thickness",
+      "value_range": "100 to 500 μm",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "relaxation_time_change",
+      "value_range": "10 s to less than 5 s",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "reversible_activation_cycles",
+      "value": "hundreds of cycles",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "youngs_modulus",
+      "value": 1.02,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "actuation_strain",
+      "value": 0.6,
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "energy_density",
+      "value": "1.84 × 10^5 J m^−3",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "gripper_mass",
+      "value": 75,
+      "unit": "mg",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "gripper_object_mass",
+      "value": 600,
+      "unit": "mg",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "grip_hold_duration",
+      "value": "25 s",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "crawling_speed",
+      "value": 20,
+      "unit": "mm min^−1",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "crawler_dimensions",
+      "value": "18 mm by 13 mm by 0.2 mm",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "crawler_fraction_of_shearing",
+      "value": 0.7,
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "actuator_thickness",
+      "value": 800,
+      "unit": "μm",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "actuator_mass",
+      "value": 56,
+      "unit": "mg",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "loaded_weight_mass",
+      "value": 40,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "specific_work",
+      "value": 63,
+      "unit": "J kg^−1",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "tensile_stroke",
+      "value": "50%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "cantilever_dimensions",
+      "value": "15 mm by 5 mm by 0.8 mm",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "optical_signal_sampling_frequency",
+      "value": 30,
+      "unit": "Hz",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Shear force imposed on the photopolymerizable LCE liquid resin during layer sliding",
+      "response_property": "orientational order of LC mesogens",
+      "direction": "↑",
+      "scope_features": "During layer-by-layer DLP printing of LCE before covalent locking of the oriented state",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Asymmetric photocuring that forms an isotropic bottom surface layer while the upper portion remains aligned",
+      "response_property": "thermal bending of DLP-fabricated LCE actuators",
+      "direction": "↑",
+      "scope_features": "Freestanding DLP-fabricated LCE actuators heated above T_NI",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Bending stiffness scaling with actuator thickness",
+      "response_property": "thermal bending curvature",
+      "direction": "↓",
+      "scope_features": "Printed LCE bending actuators with different total thicknesses",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Insertion of nonshear printed isotropic layers that provide additional restoring force",
+      "response_property": "thermal bending deformation and relaxation time",
+      "direction": "↓",
+      "scope_features": "Stacked DLP-printed LCE actuators with lower fraction of shearing",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Increase in actuator thickness or number of aligned layers",
+      "response_property": "output force and specific work capacity",
+      "direction": "↑",
+      "scope_features": "Linear dog-bone LCE weightlifting actuators",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Entropic elasticity",
+      "response_property": "temperature-dependent actuation and deformation",
+      "direction": "non-monotonic across T_NI; author reports similar negative correlations below and above T_NI",
+      "scope_features": "LCE actuator in both temperature regimes up to 90°C and under mechanical load",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Disappearance of misoriented polydomain domains upon the isotropic phase transition above T_NI",
+      "response_property": "optical transparency and received optical signal for self-sensing",
+      "direction": "↑",
+      "scope_features": "Polydomain LCE material below versus above T_NI",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Thermally induced bending and phase transition versus nonthermally induced bending",
+      "response_property": "ability of the coupled optical signal to distinguish thermally from nonthermally induced bending",
+      "direction": "increase in optical signal only for thermally induced bending; no notable change for nonthermally induced bending",
+      "scope_features": "Cantilever LCE optomechanical self-sensing actuator in the two demonstrated deformation modes",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Intrinsically low thermal conductivity of bulk LCEs",
+      "response_property": "actuation frequency and energy conversion efficiency",
+      "direction": "↓",
+      "scope_features": "Thermally driven bulk DLP-printed LCE actuators",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    }
+  ]
+}

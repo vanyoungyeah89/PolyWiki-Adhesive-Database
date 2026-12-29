@@ -1,0 +1,718 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "uncrosslinked liquid crystal oligomer ink (RM257-EDDET Michael-addition product with Irgacure 2959)",
+      "material_type": "reactive_oligomer_ink",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "liquid crystal mesogen monomer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "chain extender"
+        },
+        {
+          "ref": "MC_004",
+          "role": "photoinitiator"
+        },
+        {
+          "ref": "MC_005",
+          "role": "catalyst"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "RM257",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "EDDET",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Irgacure 2959",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "dipropylamine",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "crosslinked liquid crystal elastomer (cured LCE filament)",
+      "material_type": "crosslinked_elastomer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "oligomer precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "LCE ink with rhodamine B dye",
+      "material_type": "reactive_oligomer_ink",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "oligomer ink matrix"
+        },
+        {
+          "ref": "MC_008",
+          "role": "fluorescent dye"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "rhodamine B (RhB)",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "glass plate substrate",
+      "material_type": "inorganic_substrate",
+      "components": [],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of LCE ink by Michael addition",
+      "material_type": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_005"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "RM257": "8.2404 g, 14 mmol",
+        "CH2Cl2": "50 ml",
+        "EDDET": "2.1876 g, 12 mmol",
+        "dipropylamine": "0.100 g, 1 mmol",
+        "stirring": "room temperature overnight"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Addition of photoinitiator Irgacure 2959",
+      "material_type": "synthesis",
+      "source_process_ref": "PC_001",
+      "material": "MC_001",
+      "inputs": [
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "Irgacure 2959": "0.0500 g, 0.2 mmol"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Solvent evaporation at 85°C",
+      "material_type": "synthesis",
+      "source_process_ref": "PC_002",
+      "material": "MC_001",
+      "parameters": {
+        "temperature": "85°C",
+        "duration": "24 hours"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Preparation of LCE ink with rhodamine B dye",
+      "material_type": "synthesis",
+      "source_process_ref": "PC_002",
+      "material": "MC_007",
+      "inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "parameters": {
+        "RhB": "0.0010 g, 0.002 mmol",
+        "solvent evaporation": "85°C for 24 hours"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Degassing LCE ink in syringe",
+      "material_type": "synthesis",
+      "source_process_ref": "PC_003",
+      "material": "MC_001",
+      "parameters": {
+        "temperature": "85°C",
+        "duration": "overnight"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "DIW 3D printing and in-situ UV curing of LCE structures",
+      "material_type": "processing",
+      "source_process_ref": "PC_005",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "parameters": {
+        "printer": "Engine SR, Hyrel 3D",
+        "printing temperature": "40°, 80°, 120°C varied",
+        "nozzle inner diameter d": "0.838 mm (18 gauge)",
+        "gap size h": "0.2, 0.6, 0.8 mm varied",
+        "printing speed V": "2 mm/s",
+        "in-situ curing": "365-nm UV LEDs"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "Post-printing UV curing (15 min)",
+      "material_type": "post_treatment",
+      "source_process_ref": "PC_006",
+      "material": "MC_006",
+      "parameters": {
+        "UV lamp": "UVP B100-AP high-intensity UV lamp (365 nm)",
+        "duration": "15 min"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_008",
+      "name": "Thermal actuation in hot water (~90°C)",
+      "material_type": "post_treatment",
+      "source_process_ref": "PC_007",
+      "material": "MC_006",
+      "parameters": {
+        "medium": "hot water",
+        "temperature": "~90°C"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_009",
+      "name": "LCE filament core-shell cooling during printing",
+      "material_type": "processing",
+      "source_process_ref": "PC_006",
+      "material": "MC_006",
+      "parameters": {
+        "cooling": "gradual cooling from printing temperature to room temperature"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PC_010",
+      "name": "Printing LCE tubes on glass plates",
+      "material_type": "processing",
+      "source_process_ref": "PC_005",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_009"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "parameters": {
+        "substrate": "rigid glass plate",
+        "filament orientation": "circumferentially in each layer"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PC_011",
+      "name": "Heating LCE tubes in temperature-controlled chamber",
+      "material_type": "post_treatment",
+      "source_process_ref": "PC_010",
+      "material": "MC_006",
+      "parameters": {
+        "temperature range": "25° to 100°C",
+        "heating rate": "about 24°C/min",
+        "chamber": "Instron temperature-controlled chamber"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "DSC characterization of LCE ink and cured LCE",
+      "material_type": "differential_scanning_calorimetry",
+      "instrument": "Discovery DSC250 (TA Instruments)",
+      "atmosphere": "nitrogen",
+      "parameters": {
+        "scanner": "Discovery DSC250",
+        "atmosphere": "nitrogen",
+        "scanning rate": "5°C/min",
+        "temperature range": "−35° to 150°C",
+        "sample pan": "aluminum pans"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Rheological characterization of LCE ink",
+      "material_type": "rheometry",
+      "instrument": "Discovery HR-3 Rheometer (TA Instruments)",
+      "parameters": {
+        "geometry": "20-mm steel Peltier plate",
+        "gap": "0.5-mm gap size",
+        "oscillatory frequency": "fixed frequency of 1 Hz"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Polarized optical microscopy of LCE filaments",
+      "material_type": "polarized_optical_microscopy",
+      "instrument": "ZEISS polarized microscope",
+      "parameters": {
+        "observation": "single LCE filament between crossed polarizers",
+        "filament orientations": "parallel to polarizer/analyzer and 45°"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Actuation strain measurement of LCE sheets",
+      "material_type": "thermal_actuation_test",
+      "parameters": {
+        "heating": "hot plate",
+        "temperature range": "room temperature to 90°C",
+        "cycles": "three cycles of heating and cooling per sample",
+        "sample dimensions": "30 mm by 10 mm by h (single layer)"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "DMA actuation stress measurement",
+      "material_type": "dynamic_mechanical_analysis",
+      "instrument": "RSA-G2 (TA Instruments)",
+      "parameters": {
+        "sample dimensions": "30 mm by 10 mm by 0.2 mm and 30 mm by 10 mm by 0.8 mm",
+        "condition": "LCE sheet fixed at original length (0% strain)",
+        "temperature program": "heated from 25° to 100°C then cooled to 25°C",
+        "heating/cooling rate": "5°C/min"
+      },
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Uniaxial tensile test of LCE sheets",
+      "material_type": "uniaxial_tensile_test",
+      "instrument": "5965 Dual Column Testing System, Instron",
+      "parameters": {
+        "load cell": "5-kN",
+        "gripping": "ends glued onto acrylic plates clamped by grippers",
+        "sample dimensions": "30 mm by 10 mm by 0.2 mm and 30 mm by 10 mm by 0.8 mm",
+        "engineering strain rate": "0.1 min^−1"
+      },
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Poisson's ratio measurement of auxetic lattice structures",
+      "material_type": "mechanical_stretch_and_image_analysis",
+      "parameters": {
+        "stretching": "customized stretcher at room temperature or on a hot plate at 100°C",
+        "measurement": "photos at different stretch ratios, processed with ImageJ",
+        "equation": "υ = − ε_y/ε_x",
+        "rectangular unit dimensions": "L = 11.55 mm, H = 16.8 mm, t = 1.7 mm, initial θ = 69.44°"
+      },
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Infrared camera temperature field measurement",
+      "material_type": "infrared_thermography",
+      "instrument": "E75-42, FLIR infrared camera",
+      "parameters": {
+        "measurement": "surface temperature of syringe and nozzle during printing"
+      },
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "1H NMR spectroscopy of LCE ink",
+      "material_type": "nuclear_magnetic_resonance",
+      "instrument": "JEOL ECA 500 spectrometer",
+      "parameters": {
+        "nucleus": "1H",
+        "temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Finite-element analysis of LCE deformation",
+      "material_type": "finite_element_analysis",
+      "instrument": "Abaqus",
+      "parameters": {
+        "material model": "linear thermoelastic with anisotropic thermal expansion coefficient",
+        "Poisson's ratio": "0.499",
+        "axial thermal expansion coefficient": "obtained from Fig. 2B measurements",
+        "transverse coefficients": "−α/2",
+        "loading": "homogeneous temperature increase"
+      },
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "glass transition temperature",
+      "value": -24.3,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "nematic-isotropic phase transition temperature",
+      "value": 48.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "glass transition temperature",
+      "value": -11.3,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_007",
+      "protocol": "TP_001",
+      "property": "nematic-isotropic phase transition temperature",
+      "value": 74.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "surface temperature of ink exiting nozzle during printing at 40°C set temperature",
+      "value": 30.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "surface temperature of ink exiting nozzle during printing at 60°C set temperature",
+      "value": 39.6,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "surface temperature of ink exiting nozzle during printing at 80°C set temperature",
+      "value": 55.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "actuation stress",
+      "value": 300,
+      "unit": "kPa",
+      "sample_conditions": "LCE sheet printed with h = 0.2 mm and T = 40°C",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of first lattice structure at room temperature with small stretch",
+      "value": -2.1,
+      "unit": "dimensionless",
+      "sample_conditions": "first auxetic lattice structure (serrated beams actuation strain ~20%, vertical beams do not contract), room temperature",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of first lattice structure at room temperature as highly stretched",
+      "value": -0.5,
+      "unit": "dimensionless",
+      "sample_conditions": "first auxetic lattice structure, room temperature, highly stretched",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of first lattice structure at 100°C with small stretch",
+      "value": 0.6,
+      "unit": "dimensionless",
+      "sample_conditions": "first auxetic lattice structure, 100°C",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of first lattice structure at 100°C when applied true strain equals 0.28",
+      "value": 0.25,
+      "unit": "dimensionless",
+      "sample_conditions": "first auxetic lattice structure, 100°C, applied true strain = 0.28",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of second lattice structure at room temperature with small stretch",
+      "value": -0.25,
+      "unit": "dimensionless",
+      "sample_conditions": "second auxetic lattice structure (serrated beams negligible actuation strain, vertical beams actuation strain ~20%), room temperature",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_007",
+      "property": "Poisson's ratio of second lattice structure at room temperature when true strain reaches 0.25",
+      "value": 0.1,
+      "unit": "dimensionless",
+      "sample_conditions": "second auxetic lattice structure, room temperature, true strain = 0.25",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_005",
+      "property": "actuation strain",
+      "value": 20,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "process": "PC_006",
+      "protocol": "TP_004",
+      "property": "maximal actuation strain of LCE filaments",
+      "value": 20,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "shear and extensional flow during ink extrusion through the printing nozzle",
+      "response_property": "liquid crystal mesogen alignment along the printing path",
+      "direction": "aligned along printing path",
+      "scope_features": "direct ink writing of LCE ink",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "different cooling rates of filament outer shell and inner core, together with temperature-dependent viscosity and mesogen reorientation time",
+      "response_property": "core-shell structure with aligned outer shell and polydomain inner core",
+      "direction": "outer shell aligned; inner core polydomain",
+      "scope_features": "extruded LCE filament cooling to room temperature before crosslinking",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "larger gap size or larger nozzle inner diameter, and higher printing temperature, increasing the core fraction or reducing the shell thickness",
+      "response_property": "transparency, actuation strain, and actuation stress",
+      "direction": "decrease",
+      "scope_features": "DIW-printed LCE sheets; qualitative core-shell explanation",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "increased portion of polydomain inner core, which often exhibits soft elasticity",
+      "response_property": "mechanical stiffness",
+      "direction": "decrease",
+      "scope_features": "DIW-printed LCE filaments/sheets with core-shell structure",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "thermally induced contraction of circumferentially printed gradient LCE and resulting cell-angle change",
+      "response_property": "Poisson's ratio of graded auxetic lattice structure",
+      "direction": "tunable by temperature",
+      "scope_features": "graded LCE auxetic lattice with fixed geometry",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "functionally graded actuation strain transition near the interface",
+      "response_property": "stress concentration near the interface between active LCE tube and rigid substrate",
+      "direction": "decrease",
+      "scope_features": "LCE tube attached to rigid glass plate",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    }
+  ]
+}

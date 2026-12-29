@@ -1,0 +1,1302 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "MMA",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "HEMAP",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "MSiO_2",
+      "material_type": "nanoparticle",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PMMA",
+      "material_type": "homopolymer",
+      "components": [
+        {
+          "ref": "MC_001"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "10-P-SiO_2/PMMA",
+      "material_type": "crosslinked_composite",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "matrix",
+          "amount": 80,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "nanofiller",
+          "amount": 10,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "flame_retardant_monomer",
+          "amount": 10,
+          "unit": "%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "20-P-SiO_2/PMMA",
+      "material_type": "crosslinked_composite",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "matrix",
+          "amount": 70,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "nanofiller",
+          "amount": 10,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "flame_retardant_monomer",
+          "amount": 20,
+          "unit": "%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "30-P-SiO_2/PMMA",
+      "material_type": "crosslinked_composite",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "matrix",
+          "amount": 60,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "nanofiller",
+          "amount": 10,
+          "unit": "%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "flame_retardant_monomer",
+          "amount": 30,
+          "unit": "%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Surface modification of SiO_2 nanoparticles",
+      "stage": "synthesis",
+      "products": [
+        "MC_003"
+      ],
+      "ordered_operations": [
+        {
+          "operation": "Mix organosilicasol, MAPTMS, and deionized water in a flask",
+          "condition": "heated at 50 °C for 72 h"
+        },
+        {
+          "operation": "Slowly add TMCS to the flask",
+          "condition": "reacted at 50 °C for 72 h"
+        },
+        {
+          "operation": "Pour mixture into water and alcohol solution, filter white precipitate",
+          "condition": ""
+        },
+        {
+          "operation": "Sequential washing with alcohol and deionized water three times and vacuum drying",
+          "condition": "60 °C for 24 h"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Gamma-radiation polymerization of P-SiO_2/PMMA composites",
+      "stage": "synthesis",
+      "material_inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_005",
+        "MC_006",
+        "MC_007"
+      ],
+      "ordered_operations": [
+        {
+          "operation": "Add MSiO_2 to MMA and ultrasonically disperse",
+          "condition": "10 min"
+        },
+        {
+          "operation": "Add HEMAP and ultrasonicate",
+          "condition": "10 min"
+        },
+        {
+          "operation": "Deoxidize mixed solution by nitrogen",
+          "condition": "30 min"
+        },
+        {
+          "operation": "Irradiate by ^60Co γ-rays",
+          "condition": "17 h at room temperature, total absorbed dose 20 kGy"
+        },
+        {
+          "operation": "Demolding, polishing, and annealing",
+          "condition": ""
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Preparation of pure PMMA",
+      "stage": "synthesis",
+      "material": "MC_004",
+      "material_inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "ordered_operations": [
+        {
+          "operation": "Prepare pure PMMA samples using the same process as X-P-SiO_2/PMMA, but without deoxidation",
+          "condition": ""
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Soxhlet extraction of P-SiO_2/PMMA",
+      "stage": "post_treatment",
+      "material": "MC_005",
+      "ordered_operations": [
+        {
+          "operation": "Subject sample to extraction with toluene in a Soxhlet apparatus",
+          "condition": "48 h"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR spectroscopy",
+      "instrument": "Nicolet iS10 spectrometer (Thermo Science, USA)",
+      "parameters": {
+        "range": "400 to 4000 cm^−1",
+        "resolution": "2 cm^−1"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "XRD",
+      "instrument": "Yuanhao DX-2700 diffractometer (Yuanhao Instrument, China)",
+      "parameters": {
+        "radiation": "Cu-Kα, λ = 1.54 Å",
+        "scanning_range_2theta": "5° to 80°"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "SEM/EDS",
+      "instrument": "SEM (EOL JSM-6700F, Japan) equipped with EDS",
+      "parameters": {
+        "coating": "conductive gold coating"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "TGA",
+      "instrument": "TG 209 F3 Tarsus thermal analyzer (Netzsch, Germany)",
+      "parameters": {
+        "atmosphere": "air",
+        "heating_rate": "10 °C/min",
+        "temperature_range": "30 to 700 °C"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "DSC",
+      "instrument": "DSC 200F3 (Netzsch, Germany)",
+      "parameters": {
+        "heating_rate": "10 °C/min",
+        "temperature_range": "50 to 230 °C"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "CTE via TMA",
+      "instrument": "TMA Q400 thermomechanical analyzer (TA Instruments Inc. USA)",
+      "parameters": {
+        "atmosphere": "nitrogen",
+        "heating_rate": "5 °C/min",
+        "temperature_range_PMMA": "25 to 180 °C",
+        "temperature_range_P-SiO_2/PMMA": "25 to 200 °C"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "UV-visible spectroscopy",
+      "instrument": "U-3900 spectrophotometer (Hitachi, Japan)",
+      "parameters": {
+        "wavelength_range": "200 nm to 800 nm"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "LOI test",
+      "instrument": "LOI instrument (TTech-GBT2406–1, TESTECH, China)",
+      "standard": "D2863",
+      "specimen_size": "(130.00±0.20) mm × (6.50±0.08) mm × (3.00±0.05) mm",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "UL-94 vertical burning test",
+      "instrument": "vertical flame tester (TTech-UL94, TESTECH, China)",
+      "standard": "ASTM D 3801",
+      "specimen_size": "(125.00+0.20) mm × (13.00±0.08) mm × (3.20±0.05) mm",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "MCC",
+      "instrument": "MODEL-MCC-3 (DEATAK, USA)",
+      "parameters": {
+        "heating_rate": "1 °C/s",
+        "temperature_range": "80 °C to 700 °C",
+        "gas_flow_rates": "80.0 cc/min for nitrogen and 20.0 cc/min for oxygen"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "XPS of char residue",
+      "instrument": "PHI-5702 electron spectrometer (Physical Electronics, USA)",
+      "parameters": {
+        "X-ray_source": "Al Kα"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "TG-IR",
+      "instrument": "STA-2500 (Netzsch, Germany) and IS50 (Thermo Science, USA)",
+      "parameters": {
+        "heating_rate": "10 °C/min",
+        "temperature_range": "30 to 600 °C",
+        "atmosphere": "air"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "TG-MS",
+      "instrument": "STA 449F5 (Netzsch, Germany) and QMS 505 Aëolos (Netzsch, Germany)",
+      "parameters": {
+        "heating_rate": "10 °C/min",
+        "temperature_range": "30 to 600 °C",
+        "atmosphere": "air"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_014",
+      "name": "ESR spectroscopy",
+      "instrument": "JES-FA200 (JEOL, Japan)",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_5%_weight_loss",
+      "value": 182.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_10%_weight_loss",
+      "value": 218.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_first_step",
+      "value": 229.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_second_step",
+      "value": 373.0,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "carbon_residue_yield_at_600C",
+      "value": 0.02,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value": 91.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "coefficient_of_thermal_expansion_first_temperature_segment",
+      "value": 256.0,
+      "unit": "µm/(m· °C)",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_5%_weight_loss",
+      "value": 249.1,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_10%_weight_loss",
+      "value": 288.9,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_first_step",
+      "value": 266.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_second_step",
+      "value": 419.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "carbon_residue_yield_at_600C",
+      "value": 10.15,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value": 117.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "coefficient_of_thermal_expansion_first_temperature_segment",
+      "value": 91.61,
+      "unit": "µm/(m· °C)",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_5%_weight_loss",
+      "value": 244.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_10%_weight_loss",
+      "value": 298.7,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_first_step",
+      "value": 336.0,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_second_step",
+      "value": 414.6,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "carbon_residue_yield_at_600C",
+      "value": 20.68,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value": 117.0,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "coefficient_of_thermal_expansion_first_temperature_segment",
+      "value": 92.99,
+      "unit": "µm/(m· °C)",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_5%_weight_loss",
+      "value": 238.1,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "thermal_decomposition_temperature_10%_weight_loss",
+      "value": 277.3,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_first_step",
+      "value": 325.7,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "maximum_degradation_temperature_second_step",
+      "value": 404.6,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "carbon_residue_yield_at_600C",
+      "value": 24.77,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "glass_transition_temperature",
+      "value": 116.5,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "coefficient_of_thermal_expansion_first_temperature_segment",
+      "value": 95.46,
+      "unit": "µm/(m· °C)",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "limiting_oxygen_index",
+      "value": 17.0,
+      "uncertainty": "± 0.1",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "limiting_oxygen_index",
+      "value": 22.7,
+      "uncertainty": "± 0.2",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "limiting_oxygen_index",
+      "value": 23.2,
+      "uncertainty": "± 0.3",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "limiting_oxygen_index",
+      "value": 24.5,
+      "uncertainty": "± 0.3",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "ul94_rating",
+      "value": "V-0",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "ul94_afterflame_time_t2",
+      "value": 4.0,
+      "uncertainty": "± 2",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "peak_heat_release_rate",
+      "value": 200.3,
+      "unit": "W/g",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "peak_heat_release_rate",
+      "value": 380.2,
+      "unit": "W/g",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "peak_heat_release_rate",
+      "value": 309.4,
+      "unit": "W/g",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "peak_heat_release_rate",
+      "value": 202.4,
+      "unit": "W/g",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "maximum_heat_release_rate_temperature",
+      "value": 385.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "maximum_heat_release_rate_temperature",
+      "value": 397.7,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "maximum_heat_release_rate_temperature",
+      "value": 398.1,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "maximum_heat_release_rate_temperature",
+      "value": 424.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "total_heat_release",
+      "value": 22.7,
+      "unit": "kJ/g",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "total_heat_release",
+      "value": 20.6,
+      "unit": "kJ/g",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "total_heat_release",
+      "value": 20.0,
+      "unit": "kJ/g",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "total_heat_release",
+      "value": 16.1,
+      "unit": "kJ/g",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "heat_release_capacity",
+      "value": 377.9,
+      "unit": "J/g·K",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "heat_release_capacity",
+      "value": 307.6,
+      "unit": "J/g·K",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "heat_release_capacity",
+      "value": 199.1,
+      "unit": "J/g·K",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "heat_release_capacity",
+      "value": 201.1,
+      "unit": "J/g·K",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "optical_transmittance_at_500_nm",
+      "value": 30.87,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "residual_char_integral_intensity_ratio_ID_IG",
+      "value": 3.12,
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "residual_char_integral_intensity_ratio_ID_IG",
+      "value": 2.99,
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": null,
+      "property": "residual_char_integral_intensity_ratio_ID_IG",
+      "value": 2.78,
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_014",
+      "property": "esr_free_radical_g_value",
+      "value": 1.99397,
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_014",
+      "property": "esr_free_radical_g_value",
+      "value": 1.9943,
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "copolymerization of C=C groups on the MSiO2 surface with MMA and HEMAP forming a three-dimensional network structure",
+      "response_property": "crystalline order/molecular chain regularity",
+      "direction": "↓",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "MSiO2 surface C=C groups participating in radiation copolymerization with MMA and HEMAP",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "longer side chains of HEMAP compared to MMA reduce molecular chain regularity",
+      "response_property": "amorphous and non-crystalline characteristics",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "increased HEMAP content",
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "three-dimensional cross-linked network structure formed during copolymerization of MMA, MSiO2 and HEMAP",
+      "response_property": "solvent resistance",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "copolymerization-derived cross-linked network",
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "poor dispersion of MSiO2 within the HEMAP matrix",
+      "response_property": "transparency and haze",
+      "direction": "↓ transparency / ↑ haze",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "30-P-SiO2/PMMA composite",
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "poor compatibility between MSiO2 and HEMAP causing loose clusters",
+      "response_property": "dispersion uniformity and transparency",
+      "direction": "↓",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "HEMAP levels beyond the dispersion threshold",
+      "evidence_refs": [
+        "EV-000086"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "C=C bonds in MSiO2 act as crosslinking points during copolymerization, forming a three-dimensional network structure",
+      "response_property": "thermal stability",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "three-dimensional network structure and inorganic MSiO2 units",
+      "evidence_refs": [
+        "EV-000087"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "preferential decomposition of HEMAP into phosphorus-containing radicals, which along with SiO2 promote charring",
+      "response_property": "char yield",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "initial degradation stage in presence of HEMAP and SiO2",
+      "evidence_refs": [
+        "EV-000088"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "increased initial degradation of phosphorus-containing groups with increasing HEMAP content",
+      "response_property": "T_di",
+      "direction": "↓",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "increasing HEMAP content",
+      "evidence_refs": [
+        "EV-000089"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "formation of a high-density three-dimensional cross-linked network structure",
+      "response_property": "glass transition temperature and coefficient of thermal expansion",
+      "direction": "T_g ↑, CTE ↓",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "restriction of molecular chain mobility in cross-linked network",
+      "evidence_refs": [
+        "EV-000090"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "longer chain length of HEMAP compared to MMA resulting in longer side chains and reduced regularity of molecular chains",
+      "response_property": "T_g",
+      "direction": "↓",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "increasing HEMAP content",
+      "evidence_refs": [
+        "EV-000091"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "intact char layers in 20-P-SiO2/PMMA and 30-P-SiO2/PMMA",
+      "response_property": "condensed phase flame retardancy",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "combustion char residue",
+      "evidence_refs": [
+        "EV-000092"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "hollow, dense-outside/porous-inside char layer acting as physical barrier",
+      "response_property": "flame retardancy",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "barrier separating fuel from heat and oxygen; delays matrix degradation and reduces flammable gas production",
+      "evidence_refs": [
+        "EV-000093"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "incorporation of P and Si contributing to construction of a protective char layer",
+      "response_property": "flame retardancy",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "uniform P and Si distribution in char residue; increased phosphorus concentration in condensed phase",
+      "evidence_refs": [
+        "EV-000094"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "increase in P element promoting formation of a more stable and highly graphitized carbon layer",
+      "response_property": "carbon layer stability/graphitization",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "combustion residual char with increasing P element",
+      "evidence_refs": [
+        "EV-000095"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "presence of phosphorus and silicon elements and increase in residual char",
+      "response_property": "generation of a phosphorus-silicon-containing carbon layer",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "carbon residue promoted by silicon and phosphorus",
+      "evidence_refs": [
+        "EV-000096"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "three-dimensional network structure of 20-P-SiO2/PMMA effectively immobilizing free radicals",
+      "response_property": "flame retardancy via reduced mobility of free radicals and alleviated degradation of deeper polymer layers",
+      "direction": "↑",
+      "material_family": "20-P-SiO2/PMMA",
+      "scope_features": "network structure in burning sample",
+      "evidence_refs": [
+        "EV-000097"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "phosphorus-containing fragments in the gas phase transforming into PO· radicals",
+      "response_property": "gas-phase flame retardancy via capture of H· and HO· radicals",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "gas-phase combustion; termination of chain reactions",
+      "evidence_refs": [
+        "EV-000098"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "PO groups originating from phosphorus-containing groups in early degradation facilitating dehydration of the matrix into char",
+      "response_property": "char formation",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "early degradation stages",
+      "evidence_refs": [
+        "EV-000099"
+      ]
+    },
+    {
+      "id": "ME_019",
+      "driver": "hemap generating PO· radicals via pyrolysis, quenching H· and HO· radicals in gas and condensed phases",
+      "response_property": "flame retardancy",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "combustion; H· and HO· radical quenching forming HPO· and HPO2",
+      "evidence_refs": [
+        "EV-000100"
+      ]
+    },
+    {
+      "id": "ME_020",
+      "driver": "collaborative action of silicon and phosphorus forming a crosslinked carbon layer incorporating silicon, phosphorus, oxygen, and carbon",
+      "response_property": "flame retardancy via compact, stable, graphitized char layer and hollow carbon layer suppressing combustion",
+      "direction": "↑",
+      "material_family": "P-SiO2/PMMA nanocomposites",
+      "scope_features": "condensed-phase char layer supported by three-dimensional network structure; prevents heat and gas exchange",
+      "evidence_refs": [
+        "EV-000101"
+      ]
+    }
+  ]
+}

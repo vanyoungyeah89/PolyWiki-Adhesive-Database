@@ -1,0 +1,786 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "polytetramethylene ether glycol",
+      "material_type": "polyol",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "diphenylmethane diisocyanate",
+      "material_type": "diisocyanate",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "dimethylglyoxime",
+      "material_type": "chain_extender",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "trimethylolpropane",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "dibutyltin dilaurate",
+      "material_type": "catalyst",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "tetrahydrofuran",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "TPOU",
+      "material_type": "polymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_002",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_003",
+          "role": "chain_extender"
+        },
+        {
+          "ref": "MC_005",
+          "role": "catalyst"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "CPOU",
+      "material_type": "covalently_crosslinked_polymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_002",
+          "role": "reactant"
+        },
+        {
+          "ref": "MC_003",
+          "role": "chain_extender"
+        },
+        {
+          "ref": "MC_004",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_005",
+          "role": "catalyst"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "CPOU fiber",
+      "material_type": "covalently_crosslinked_polymer_fiber",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "TPOU fiber",
+      "material_type": "polymer_fiber",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "CPOU/copper conductive fiber",
+      "material_type": "conductive_fiber",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_007",
+      "process_type": "synthesis",
+      "name": "Synthesis of TPOU",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_005",
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "operations": [
+        "dissolution in tetrahydrofuran",
+        "reaction for 20 min at 60 °C under N2 with magnetic stirring",
+        "pouring into polytetrafluoroethylene mold at 60 °C",
+        "gradual heating to 85 °C over 12 h",
+        "vacuum drying for 48 h at room temperature"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_008",
+      "process_type": "synthesis",
+      "name": "Synthesis of CPOU",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "operations": [
+        "dissolution in tetrahydrofuran",
+        "reaction for 20 min at 60 °C under N2 with magnetic stirring",
+        "pouring into polytetrafluoroethylene mold at 60 °C",
+        "gradual heating to 85 °C over 12 h",
+        "vacuum drying for 48 h at room temperature"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_009",
+      "process_type": "processing",
+      "name": "Melt spinning of CPOU fiber",
+      "inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "source_process_ref": "PC_002",
+      "operations": [
+        "single screw extrusion at 155 °C",
+        "screw speed 50 rpm",
+        "extrusion speed 3 m min−1",
+        "draw ratio 2"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_010",
+      "process_type": "processing",
+      "name": "Melt spinning of TPOU fiber",
+      "inputs": [
+        "MC_007"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "source_process_ref": "PC_001",
+      "operations": [
+        "single screw extrusion at 150 °C",
+        "screw speed 50 rpm",
+        "extrusion speed 3 m min−1",
+        "draw ratio 2"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "material": "MC_009",
+      "process_type": "post_treatment",
+      "name": "Recycling and re-melt spinning of CPOU fiber",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        "recycled and melt-spun again"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR spectroscopy in attenuated total reflectance mode",
+      "material": "MC_008",
+      "method": "FTIR",
+      "instrument": "Nicolet 8700 spectrometer equipped with an attenuated total reflectance accessory from Thermo Fisher Scientific",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thermogravimetric analysis",
+      "material": "MC_008",
+      "method": "TGA",
+      "instrument": "TG 209 F1 thermogravimetric analyzer (NETZSCH)",
+      "parameters": {
+        "temperature_range": "30 to 600 °C",
+        "heating_rate": "20 °C min−1",
+        "atmosphere": "nitrogen"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Differential scanning calorimetry",
+      "material": "MC_008",
+      "method": "DSC",
+      "instrument": "Q20 differential scanning calorimeter from TA Instruments",
+      "parameters": {
+        "heating_program": "heated from 25 to 160 °C, cooled to −70 °C, and reheated to 160 °C",
+        "heating_rate": "10 °C min−1",
+        "atmosphere": "nitrogen",
+        "data_curve": "second heating curves"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Dynamic mechanical analysis",
+      "material": "MC_008",
+      "method": "DMA",
+      "instrument": "DMA1 (METTLER TOLEDO) dynamic mechanical analyzer",
+      "specimen": "Rectangular samples",
+      "parameters": {
+        "frequency": "1 Hz",
+        "strain": "0.1%",
+        "heating_rate": "5 °C min−1",
+        "temperature_range": "−100 to 100 °C"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Temperature sweep rheology",
+      "material": "MC_008",
+      "method": "Rheology",
+      "instrument": "ARES-G2 rotational rheometer with 8 mm diameter parallel plates from TA Instruments",
+      "parameters": {
+        "temperature_range": "25 to 160 °C",
+        "strain": "0.5%",
+        "frequency": "1 Hz"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Temperature-dependent stress-relaxation",
+      "material": "MC_008",
+      "method": "Stress-relaxation",
+      "instrument": "ARES-G2 rotational rheometer",
+      "parameters": {
+        "mode": "strain-control mode",
+        "strain": "1%"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Swelling ratio measurement",
+      "material": "MC_009",
+      "method": "Gravimetric swelling",
+      "parameters": {
+        "formula": "swelling ratio = W_1/W_0"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Tensile mechanical test",
+      "material": "MC_009",
+      "method": "Tensile test",
+      "instrument": "Exceed E42 electronic universal testing machine from MTS Systems Corporation",
+      "specimen": "At least three specimens",
+      "parameters": {
+        "deflection_rate": "50 mm min−1"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "protocol": "TP_002",
+      "property": "temperature_at_5%_weight_loss",
+      "value": 278,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "protocol": "TP_004",
+      "property": "glass_transition_temperature",
+      "value": -33.8,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "protocol": "TP_005",
+      "property": "solid_liquid_transition_temperature",
+      "value": 153,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "protocol": "TP_005",
+      "property": "complex_viscosity",
+      "value": 1000,
+      "unit": "Pa·s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "solid_liquid_transition_temperature",
+      "value": 128,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "protocol": "TP_005",
+      "property": "complex_viscosity",
+      "value": 1500.0,
+      "unit": "Pa·s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "complex_viscosity",
+      "value": 960.0,
+      "unit": "Pa·s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "protocol": "TP_006",
+      "property": "apparent_activation_energy",
+      "value": 119.7,
+      "unit": "kJ mol−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "apparent_activation_energy",
+      "value": 29.5,
+      "unit": "kJ mol−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "tensile_strength",
+      "value": 87.68,
+      "unit": "MPa",
+      "uncertainty": "± 11.34",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "tensile_strength",
+      "value": 3.13,
+      "unit": "MPa",
+      "uncertainty": "± 0.05",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_009",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "maximum_elongation",
+      "value": 2639,
+      "unit": "%",
+      "uncertainty": "± 178",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "maximum_elongation",
+      "value": 795,
+      "unit": "%",
+      "uncertainty": "± 40",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_009",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "toughness",
+      "value": 1187,
+      "unit": "MJ m−3",
+      "uncertainty": "± 227",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "toughness",
+      "value": 16,
+      "unit": "MJ m−3",
+      "uncertainty": "± 1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_009",
+      "process": "PC_003",
+      "property": "residual_strain_at_2nd_cycle",
+      "value": 29,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_009",
+      "process": "PC_003",
+      "property": "residual_strain_at_10th_cycle",
+      "value": 44,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_010",
+      "process": "PC_004",
+      "property": "residual_strain_at_2nd_cycle",
+      "value": 40,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_004",
+      "property": "residual_strain_at_10th_cycle",
+      "value": 96,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_010",
+      "process": "PC_004",
+      "property": "residual_strain_at_11th_cycle",
+      "value": 10,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_009",
+      "process": "PC_003",
+      "property": "residual_deformation_after_THF_swelling_and_drying",
+      "value": 20,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_011",
+      "property": "recovery_length_ratio_after_THF_immersion_and_stretching",
+      "value": 1.06,
+      "unit": "times original length",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_008",
+      "protocol": "TP_001",
+      "property": "ftir_peak_position",
+      "value": 3297,
+      "unit": "cm−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_008",
+      "protocol": "TP_001",
+      "property": "ftir_peak_position",
+      "value": 1728,
+      "unit": "cm−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_008",
+      "protocol": "TP_001",
+      "property": "ftir_peak_position",
+      "value": 984,
+      "unit": "cm−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_008",
+      "protocol": "TP_001",
+      "property": "ftir_isocyanate_peak_position",
+      "value": 2270,
+      "unit": "cm−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "加速的动态共价键可逆解离/缔合",
+      "response_property": "complex viscosity",
+      "direction": "↓",
+      "material_family": "dynamic oxime-urethane based covalent adaptable networks",
+      "scope_features": "在加工温度下，动态共价键可逆解离/缔合加速，网络暂时断开，从而显著降低复合黏度以支持熔融纺丝；在服役温度下动态共价键冻结，网络恢复结构稳定性。",
+      "support_list": [
+        "PR_003",
+        "PR_004",
+        "PR_006"
+      ],
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "共价交联结构",
+      "response_property": "mechanical properties",
+      "direction": "↑",
+      "material_family": "covalently cross-linked poly(oxime-urethane) fibers",
+      "scope_features": "共价交联结构显著提高纤维的力学性能；该结论基于CPOU纤维与无共价交联结构的TPOU对照纤维的比较。",
+      "support_list": [
+        "PR_010",
+        "PR_011",
+        "PR_012",
+        "PR_013",
+        "PR_014",
+        "PR_015"
+      ],
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "共价交联结构",
+      "response_property": "elastic recoverability",
+      "direction": "↑",
+      "material_family": "covalently cross-linked poly(oxime-urethane) fibers",
+      "scope_features": "由于共价交联结构，CPOU纤维比TPOU纤维具有更高的弹性可恢复性；残余应变更小。",
+      "support_list": [
+        "PR_016",
+        "PR_017",
+        "PR_018",
+        "PR_019",
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "动态共价网络",
+      "response_property": "recyclability",
+      "direction": "↑",
+      "material_family": "dynamic oxime-urethane based covalent adaptable networks",
+      "scope_features": "由于CPOU网络的动态性质，CPOU纤维可回收并再次熔融纺丝。",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "非共价交联结构",
+      "response_property": "organic solvent resistance",
+      "direction": "↓",
+      "material_family": "non-covalently cross-linked fibers",
+      "scope_features": "大多数现有纤维由于非共价交联结构而具有有限的有机溶剂耐受性。",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    }
+  ]
+}

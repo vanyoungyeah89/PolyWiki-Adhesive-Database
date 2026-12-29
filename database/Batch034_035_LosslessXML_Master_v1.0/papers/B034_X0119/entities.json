@@ -1,0 +1,306 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "NdFeB magnetic microparticles",
+      "material_type": "magnetic_particles",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Polycaprolactone",
+      "material_type": "phase_change_polymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "NdFeB@PCL composite microparticles",
+      "material_type": "composite_particles",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "magnetic_particles"
+        },
+        {
+          "ref": "MC_002",
+          "role": "encapsulating_shell"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Ecoflex 00-30 silicone elastomer",
+      "material_type": "elastomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "MRSM magnetic responsive soft composite film",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_003",
+          "role": "magnetic_particles",
+          "amount": 50,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Polyimide film",
+      "material_type": "polymer_film",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Silver paint coating",
+      "material_type": "conductive_coating",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PVA aqueous solution",
+      "material_type": "aqueous_solution",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Laser induced graphene",
+      "material_type": "carbon_material",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Pre-magnetization of NdFeB microparticles",
+      "material": "MC_001",
+      "stage": "synthesis",
+      "operations": [
+        "magnetizing NdFeB MPs in a 1.1 T uniform magnetic field formed by two N52 1-inch permanent magnets with a 3-mm apart"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Fabrication of NdFeB@PCL composite microparticles",
+      "products": [
+        "MC_003"
+      ],
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_008"
+      ],
+      "operations": [
+        "mix magnetized NdFeB MPs with liquid PCL on an 80 °C hotplate to obtain an NdFeB@PCL composite",
+        "mix 0.4 g NdFeB@PCL composite with 10 ml PVA aqueous solution (20 wt%) on a 100 °C hotplate",
+        "form NdFeB@PCL MPs by phase separation",
+        "purify by centrifugation in water at 1000 rpm three times"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Fabrication of MRSM films",
+      "material": "MC_005",
+      "stage": "processing",
+      "inputs": [
+        "MC_004",
+        "MC_003"
+      ],
+      "source_process_ref": "PC_002",
+      "operations": [
+        "mix part A and part B of Ecoflex 00-30 silicone solution at a volume ratio of 1:1 at room temperature",
+        "mix the silicone solution with NdFeB@PCL MPs",
+        "pour mixture into a mold and cure to form MRSM films",
+        "cut obtained films into various geometries by a CO2 laser"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Direct laser writing reprogramming of magnetic anisotropy",
+      "material": "MC_005",
+      "stage": "post-treatment",
+      "operations": [
+        "laser irradiation locally heats NdFeB MPs which convert photo energy to heat and melt PCL shells",
+        "reorient NdFeB MPs under a programming magnetic field",
+        "PCL rapidly solidifies after laser removal to fix programmed magnetic orientations",
+        "digitally control laser scanning while dynamically changing programming magnetic field directions"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "UV-Vis-NIR absorption spectroscopy",
+      "instrument": "Perkin Elmer Lambda 35 UV-Vis spectrometer",
+      "sample_description": "PCL film, silicone elastomer film, NdFeB@PCL film, and MRSM film",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Tensile testing",
+      "instrument": "Mark-10 ESM303 tensile tester",
+      "sample_description": "MRSM film",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Magnetic actuation shape-morphing observation",
+      "environment": "perpendicular actuation magnetic field of 150 mT",
+      "sample_description": "programmed MRSM film",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Magnetic flux density measurement",
+      "instrument": "commercial magnetic sensor",
+      "sample_description": "programmed MRSM strip magnetic domains",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Programming reversibility cycling test",
+      "sample_description": "same MRSM strip with alternatively programmed magnetic anisotropies",
+      "parameters": {
+        "cycles": 100
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Optical microscopy",
+      "instrument": "AmScope optical microscope",
+      "sample_description": "NdFeB MPs, NdFeB@PCL MPs, and MRSM",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Finite element analysis simulation",
+      "instrument": "ABAQUS finite-element analysis software with user-defined element subroutine",
+      "sample_description": "MRSM film",
+      "parameters": {
+        "youngs_modulus": "1 MPa",
+        "actuation_magnetic_field": "150 mT",
+        "magnetic_flux_density": "1.2 mT"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "property": "particle_size",
+      "value": 5,
+      "unit": "μm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_002",
+      "property": "particle_size_range",
+      "value_range": {
+        "min": 80,
+        "max": 190,
+        "unit": "μm"
+      },
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "localized laser heating of NdFeB microparticles, which absorb photo energy and convert it to heat to melt PCL shells, allowing reorientation of magnetic particles under a programming magnetic field",
+      "response_property": "programmed magnetic anisotropy and reconfigurable 3D shape morphing under actuation magnetic field",
+      "direction": "↑",
+      "material_family": "magnetic responsive soft composite films with phase-change polymer-encapsulated magnetic particles in an elastomer matrix",
+      "scope_features": "requires transient laser heating to melt PCL shell above its melting temperature (>60 °C) while minimizing damage to silicone matrix; rapid cooling fixes magnetization patterns; reversible PCL solid-liquid phase change enables reprogramming",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "nonuniform magnetization profile (magnetic anisotropy) generating magnetic forces and torques in different directions under an actuation magnetic field",
+      "response_property": "preprogrammed 3D shape transformation",
+      "direction": "↑",
+      "material_family": "magnetic soft composites with magnetic particles embedded in a polymer matrix",
+      "scope_features": "instantaneous and spatiotemporal responses to magnetic stimulus remotely actuated",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "transient heat from laser irradiation limiting thermal diffusion to non-exposed regions and rapid cooling fixing magnetization patterns",
+      "response_property": "patterning resolution and avoidance of interference during continuous laser writing",
+      "direction": "↑",
+      "material_family": "laser-reprogrammable magnetic composite films",
+      "scope_features": "direct laser writing can be digitally controlled for high-precision patterning",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,975 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "ChCl-Urea DES",
+      "material_type": "deep eutectic solvent",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "hydrogen bond acceptor"
+        },
+        {
+          "ref": "MC_005",
+          "role": "hydrogen bond donor",
+          "amount": "2",
+          "unit": "mol ratio",
+          "basis": "molar"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "P(HP-co-AA)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_006"
+        },
+        {
+          "ref": "MC_007"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "CNF-C",
+      "material_type": "nanofiber",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "ChCl",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "urea",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "HP",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "AA",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "ZrCl4",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "TPO",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "APC-Zr4+ eutectogel",
+      "material_type": "eutectogel",
+      "components": [
+        {
+          "ref": "MC_001"
+        },
+        {
+          "ref": "MC_002",
+          "role": "first network"
+        },
+        {
+          "ref": "MC_003",
+          "role": "second network"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "FLU",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "IBU",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "MC_013",
+      "name": "DS",
+      "material_type": "small molecule",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "DES preparation",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "operations": [
+        {
+          "operation": "mixing",
+          "conditions": "ChCl:urea 1:2 M ratio"
+        },
+        {
+          "operation": "stirring",
+          "temperature": "95 °C",
+          "duration": "2 h"
+        },
+        {
+          "operation": "standing",
+          "temperature": "room temperature",
+          "duration": "1 h"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "APC-Zr4+ eutectogel preparation",
+      "stage": "synthesis",
+      "material": "MC_010",
+      "preparation_inputs": [
+        "MC_001",
+        "MC_003",
+        "MC_008",
+        "MC_006",
+        "MC_007",
+        "MC_009"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "operations": [
+        {
+          "operation": "dissolution",
+          "temperature": "room temperature"
+        },
+        {
+          "operation": "mixing",
+          "temperature": "room temperature"
+        },
+        {
+          "operation": "molding",
+          "tool": "polytetrafluoroethylene mold"
+        },
+        {
+          "operation": "UV photopolymerization",
+          "wavelength": "365 nm",
+          "duration": "5 min"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Tensile test",
+      "instrument": "ZQ990B universal testing machine",
+      "specimen": "5.0 cm × 1.0 cm × 0.1 cm",
+      "parameters": {
+        "sensor": "50 N",
+        "tensile rate": "100 mm/min"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "180° peeling test",
+      "instrument": "Labthink Instruments BLD-200 N",
+      "specimen": "150 mm × 25 mm × 1 mm",
+      "parameters": {
+        "peeling angle": "180°",
+        "speed": "100 mm/min"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Lap shear adhesion test",
+      "instrument": "universal testing machine",
+      "specimen": "1.0 cm × 1.0 cm × 0.1 cm",
+      "parameters": {
+        "pressure weight": "100 g",
+        "pressing time": "10 min",
+        "tensile speed": "2 mm/min",
+        "replicates": "three"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Ball rolling stop test",
+      "instrument": "CZY-G primary adhesive tester",
+      "parameters": {
+        "inclined plate angle": "30°"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Rheological strain/frequency/stress sweep",
+      "instrument": "AR 2000 ex rheometer (TA Instruments)",
+      "parameters": {
+        "strain sweep frequency": "1 Hz",
+        "frequency sweep": "0.1 to 100 rad/s at 10% strain",
+        "stepwise strain": "50% and 500% for four cycles at 1 Hz",
+        "stress sweep": "0.1 and 1000 Pa at 1 Hz and 32 °C"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "TGA",
+      "instrument": "Rigaku TG/DTA 8122",
+      "parameters": {
+        "heating rate": "10 °C/min",
+        "range": "30 °C to 100 °C",
+        "atmosphere": "nitrogen"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "DSC",
+      "instrument": "DSC1 Mettler-Toledo",
+      "parameters": {
+        "heating rate": "2 °C/min",
+        "range": "−30 °C to 30 °C",
+        "atmosphere": "nitrogen"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Electrochemical impedance spectroscopy",
+      "instrument": "CHI660E electrochemical workstation",
+      "specimen": "1.0 cm × 1.0 cm × 0.1 cm",
+      "parameters": {
+        "frequency range": "0.1 Hz to 100 kHz"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Electromechanical sensing test",
+      "instrument": "Keysight B2912A digital source meter",
+      "parameters": {
+        "connection": "copper wires at both ends of gel"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "In vitro drug release study",
+      "instrument": "horizontal diffusion cell and multifunctional transdermal diffusion instrument",
+      "parameters": {
+        "temperature": "32 °C",
+        "release medium": "4.0 mL PBS, pH 7.4",
+        "sampling intervals": "0.5, 1, 2, 3, 4, 6, 8, 10, 12, and 24 h",
+        "HPLC wavelengths and mobile phases": "FLU 254 nm (methanol:water:acetic acid 80:20:0.1); IBU 220 nm (70:30:0.1); DS 280 nm (80:20:1.5)"
+      },
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "In vitro skin permeation study",
+      "instrument": "horizontal diffusion cell and multifunctional transdermal diffusion instrument",
+      "specimen": "rat abdominal skin",
+      "parameters": {
+        "sampling intervals": "2, 4, 6, 8, 10, 12, and 24 h",
+        "stratum corneum integrity": "electrical resistance over 1.18 kΩ cm^2",
+        "effective permeation area": "0.785 cm^2"
+      },
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "tensile strength",
+      "value": 0.75,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "elongation at break",
+      "value": 1535.76,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "tensile strength",
+      "value": 389.66,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "elongation at break",
+      "value": 1517,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "elongation at break",
+      "value": null,
+      "value_range": "exceeding 1500",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "tensile strength",
+      "value": null,
+      "value_range": "over 0.75",
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "tack",
+      "value": "Ball No 31",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "180° peel strength",
+      "value": 417.64,
+      "uncertainty": "± 17.27",
+      "unit": "N/m",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "shear adhesion force",
+      "value": 93.47,
+      "uncertainty": "± 5.42",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion force on pig skin",
+      "value": 3.63,
+      "unit": "N",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on paper",
+      "value": 17.87,
+      "uncertainty": "± 2.65",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on copper",
+      "value": 13.67,
+      "uncertainty": "± 1.41",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on pig skin",
+      "value": 36.36,
+      "uncertainty": "± 3.27",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on plastic",
+      "value": 6.03,
+      "uncertainty": "± 0.74",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on wood",
+      "value": 21.8,
+      "uncertainty": "± 3.24",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "adhesion strength on glass",
+      "value": 15.2,
+      "uncertainty": "± 2.1",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "solvent loss at 32 °C and 60 °C",
+      "value": null,
+      "value_range": "< 6",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "weight loss at 100 °C",
+      "value": 3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "adhesion strength difference between −25 °C and 80 °C",
+      "value": null,
+      "value_range": "< 15",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "gauge factor",
+      "value": 1.735,
+      "unit": null,
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "gauge factor",
+      "value": 2.106,
+      "unit": null,
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "response time",
+      "value": 209,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "recovery time",
+      "value": 209,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "response time",
+      "value": 198,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "contact angle with ODO",
+      "value": 24.894,
+      "uncertainty": "± 1.123",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "contact angle with ODO",
+      "value": 42.842,
+      "uncertainty": "± 1.776",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "contact angle with ODO",
+      "value": 46.381,
+      "uncertainty": "± 2.025",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "contact angle with ODO",
+      "value": 36.648,
+      "uncertainty": "± 2.376",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "drug release rate of FLU at 24 h",
+      "value": 88.43,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "drug release rate of IBU at 24 h",
+      "value": 90.64,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_010",
+      "property": "drug release rate of DS at 24 h",
+      "value": 78.75,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_011",
+      "property": "skin permeation of FLU at 24 h",
+      "value": 340.51,
+      "unit": "μg/cm^2",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_011",
+      "property": "skin permeation of IBU at 24 h",
+      "value": 1174.39,
+      "unit": "μg/cm^2",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_011",
+      "property": "skin permeation of DS at 24 h",
+      "value": 254.35,
+      "unit": "μg/cm^2",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_010",
+      "process": "PC_002",
+      "property": "delta erythema index",
+      "value": 2.15,
+      "unit": null,
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "higher charge density and coordination number of tetragonal Zr^4+ enabling multiple coordination bonds with carboxyl and hydroxyl groups",
+      "response_property": "mechanical properties of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ dual-network eutectogel",
+      "scope_features": "Zr^4+ compared with Li^+, Ca^2+ and Fe^3+; high charge density allows cross-linking multiple polymer chains simultaneously",
+      "support_list": [
+        "PR_003",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "competition of DES hydrogen-bond complexes with Zr^4+ for phenolic hydroxyl and carboxyl binding sites",
+      "response_property": "tensile strength of eutectogel",
+      "direction": "decrease",
+      "material_family": "APC-Zr^4+ dual-network eutectogel",
+      "scope_features": "increasing DES content reduces HP and AA concentrations and lowers coordination bond formation with Zr^4+",
+      "support_list": [
+        "PR_001",
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "CNF-C flexible chain segments combined with non-covalent interactions including Zr^4+ coordination and hydrogen bonds",
+      "response_property": "mechanical properties of dual-network eutectogel",
+      "direction": "increase",
+      "material_family": "CNF-C containing dual-network eutectogel",
+      "scope_features": "moderate CNF-C incorporation improves ductility and toughness; excessive CNF-C aggregation acts as stress concentration and can diminish tensile performance",
+      "support_list": [
+        "PR_003",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "synergistic Zr^4+ coordination and hydrogen bonding between polymer phenolic hydroxyl/carboxyl groups and CNF-C hydroxyl/carboxyl groups",
+      "response_property": "mechanical strength of dual-network eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ dual-network eutectogel",
+      "scope_features": "Zr^4+ coordinates with phenolic hydroxyl groups of HP and carboxyl groups of AA; CNF-C hydroxyl and carboxyl groups further coordinate with Zr^4+ and form hydrogen bonds with HP phenolic hydroxyl groups",
+      "support_list": [
+        "PR_003",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "reversible dissociation and reformation of dynamic non-covalent bonds under cyclic strain",
+      "response_property": "self-healing and self-recovery of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ dual-network eutectogel",
+      "scope_features": "under alternating high and low strain rheological cycles; attributed to reintegration of dynamic non-covalent bonds",
+      "support_list": [
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "polar -NH2 group of urea forming dipole-dipole interactions and stable hydrogen bonds with substrate surface functional groups",
+      "response_property": "adhesion performance of eutectogel",
+      "direction": "increase",
+      "material_family": "ChCl-Urea eutectogel",
+      "scope_features": "substrates containing surface -OH and -COOH groups; other DES types rely more on weaker hydroxyl hydrogen bonds",
+      "support_list": [
+        "PR_007",
+        "PR_008"
+      ],
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "interactions of phenolic and carboxyl groups with stratum corneum, ionic hydrogen bonds, hydrophobic interactions and conventional hydrogen bonds, and DES hydrogen-bond control of effective binding sites",
+      "response_property": "skin adhesion of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ eutectogel",
+      "scope_features": "pig skin and skin containing HBA/HBD groups; mechanism described for skin adhesion",
+      "support_list": [
+        "PR_010",
+        "PR_013"
+      ],
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "dense supramolecular network formed by polar polymer chains with urea and choline cations via multiple hydrogen bonds and ionic-dipole interactions disrupting DES ordering and restricting molecular motion",
+      "response_property": "anti-freezing property of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ dual-network eutectogel",
+      "scope_features": "no significant DSC transition within −30 to 30 °C; inhibits DES crystallization",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "multiple hydrogen bond structures and strong hydrogen bond between urea and ChCl",
+      "response_property": "environmental stability and durability of eutectogel",
+      "direction": "increase",
+      "material_family": "ChCl-Urea eutectogel",
+      "scope_features": "low vapor pressure and adjustable freezing point of DES prevent solvent evaporation or freezing; reduces energy dissipation",
+      "support_list": [
+        "PR_017",
+        "PR_018",
+        "PR_019"
+      ],
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "Zr^4+ influencing surface charge distribution via electrostatic interactions",
+      "response_property": "hydrophilicity and contact angle of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ eutectogel",
+      "scope_features": "smaller contact angle compared with eutectogel without Zr^4+; addition of CNF-C carboxyl groups also improves hydrophilicity",
+      "support_list": [
+        "PR_025",
+        "PR_026",
+        "PR_027"
+      ],
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "hydrogen bond interaction between P(HP-co-AA) and water seizing water molecules used for solvating DS",
+      "response_property": "drug loading capacity of DS in hydrogel versus eutectogel",
+      "direction": "decrease",
+      "material_family": "hydrogel compared with APC-Zr^4+ eutectogel",
+      "scope_features": "water-induced hydrogen bond interactions are unstable and restrict hydrogel application in transdermal drug delivery",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "HBA/HBD groups of drugs participating in the coordination and hydrogen bond network",
+      "response_property": "adhesion performance of drug-loaded eutectogel",
+      "direction": "decrease",
+      "material_family": "APC-Zr^4+ eutectogel loaded with FLU, IBU or DS",
+      "scope_features": "functional group consumption reduces skin adhesion and cohesion; drug-loaded eutectogel retains sufficient mechanical strength and high adhesion",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "interconnected and relatively uniform honeycomb porous structure providing more rapid ion transport channels",
+      "response_property": "conductivity of eutectogel",
+      "direction": "increase",
+      "material_family": "APC-Zr^4+ eutectogel",
+      "scope_features": "porous structure facilitates Zr^4+ migration and improves conductivity",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    }
+  ]
+}
