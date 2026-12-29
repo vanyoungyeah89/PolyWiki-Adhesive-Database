@@ -1,0 +1,570 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(3-[tris(trimethylsiloxy)silyl]propyl methacrylate) (PSiMA)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "3-[tris(trimethylsiloxy)silyl]propyl methacrylate (SiMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "OPMI ligand (N-(n-octyl)-2-pyridylmethanimine)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Cu(I)Br catalyst",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "ethyl α-bromoisobutyrate (EBiBB)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "tin(II) 2-ethylhexanoate (Sn(EH)2)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "toluene",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "bromine-functionalized silicon wafer",
+      "material_type": "substrate",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "SI-ATRP synthesis of thin PSiMA brush with untethered EBiBB",
+      "material_type": "synthesis",
+      "process_type": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006",
+        "MC_007"
+      ],
+      "preparation_inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "temperature": "70 °C",
+        "monomer_concentration": "0.60 M",
+        "OPMI_Cu_molar_ratio": "2.0"
+      },
+      "ordered_operations": [
+        "deoxygenate Cu(I)Br, OPMI, SiMA by N2 bubbling",
+        "add degassed toluene (4.25 mL) and dissolve catalyst complex",
+        "add degassed EBiBB and Sn(EH)2 in toluene (0.75 mL)",
+        "transfer to vial containing bromine-functionalized silicon wafer",
+        "heat to 70 °C for desired polymerization time",
+        "quench by adding toluene, retrieve wafer, rinse with toluene, ethanol and water"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "SI-ATRP synthesis of thick PSiMA brush without untethered initiator",
+      "material_type": "synthesis",
+      "process_type": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_007"
+      ],
+      "preparation_inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "temperature": "70 °C",
+        "monomer_concentration": "1.2 M"
+      },
+      "ordered_operations": [
+        "conduct same synthesis protocol in absence of unbound EBiBB initiator",
+        "use SiMA concentration of 1.2 M",
+        "heat to 70 °C to initiate SiMA polymerization"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "SI-ATRP synthesis in deuterated toluene for in situ NR",
+      "material_type": "synthesis",
+      "process_type": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006"
+      ],
+      "preparation_inputs": [
+        "MC_008"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "temperature": "70 °C",
+        "monomer_concentration": "0.5 M"
+      },
+      "ordered_operations": [
+        "use thin brush procedure with toluene-d8 and reduced monomer concentration of 0.5 M",
+        "inject polymerization solution onto initiator-functionalized silicon block at 70 °C",
+        "continuously acquire time-resolved NR for 2 h",
+        "quench via injection of copious toluene"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Bespoke low-volume synthesis cell for 100 mm silicon blocks",
+      "material_type": "processing",
+      "process_type": "processing",
+      "material": "MC_001",
+      "source_process_ref": "PC_003",
+      "ordered_operations": [
+        "position silicon block against PTFE backing block separated by 0.8 mm PTFE gasket",
+        "encase assembly in aluminum plates and aluminum heating block",
+        "regulate temperature via circulating water bath",
+        "supply nitrogen flow and inject polymerization solution and washing solvents through inlet/outlet tubes"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Spectroscopic ellipsometry (dry and in situ)",
+      "material_type": "characterization",
+      "technique": "spectroscopic ellipsometry",
+      "instrument": "Accurion EP4 variable angle spectroscopic ellipsometer; EP3 single wavelength (532 nm) imaging ellipsometer",
+      "specimen": "PSiMA brushes on silicon wafers",
+      "parameters": {
+        "surface_mapping_wavelength": "658 or 532 nm",
+        "surface_mapping_angles": "at least four equally spaced angles between 40 and 70°",
+        "refractive_index_measurement": "10 equally spaced wavelengths between 450 and 750 nm; seven equally spaced angles between 40 and 70°",
+        "in_situ_angle": "65°",
+        "in_situ_wavelengths": "10 equally spaced wavelengths from 450 to 750 nm"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "X-ray photoelectron spectroscopy (XPS)",
+      "material_type": "characterization",
+      "technique": "XPS",
+      "instrument": "Kratos Axis Supra spectrometer with argon cluster source",
+      "specimen": "dry polymer films on silicon wafers",
+      "parameters": {
+        "survey_step_size": "0.5 eV",
+        "high_resolution_step_size": "0.1 eV",
+        "scans": "C 1s, O 1s, Si 2p, Br 3d",
+        "locations": "three locations across brush samples",
+        "binding_energy_calibration": "C 1s C–C/C–H signal set to 285 eV"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Specular neutron reflectometry (NR)",
+      "material_type": "characterization",
+      "technique": "neutron reflectometry",
+      "instrument": "PLATYPUS time-of-flight neutron reflectometer at OPAL 20 MW reactor (ANSTO)",
+      "specimen": "PSiMA brushes on silicon blocks",
+      "parameters": {
+        "angles_in_liquid": "0.8° and 3.5°",
+        "angles_in_air": "0.65° and 3.0°",
+        "Q_range": "0.009–0.33 Å–1",
+        "dQ/Q_resolution": "5%",
+        "collection_time_per_condition": "60 min",
+        "temperature": "ambient",
+        "water_contrasts": "100% D2O and 100% H2O"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "In situ time-resolved NR during polymerization",
+      "material_type": "characterization",
+      "technique": "time-resolved neutron reflectometry",
+      "instrument": "PLATYPUS reflectometer",
+      "specimen": "bromine-functionalized silicon block in solid–liquid cell",
+      "parameters": {
+        "temperature": "70 °C",
+        "injection_volume": "3 mL",
+        "injection_rate": "1 mL min–1",
+        "angle": "0.8°",
+        "acquisition_duration": "2 h",
+        "time_slice_interval": "600 s",
+        "dQ/Q_resolution": "5%"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "AFM normal and friction force measurements",
+      "material_type": "characterization",
+      "technique": "atomic force microscopy (contact mode)",
+      "instrument": "Bruker Multimode 8 AFM with ELVR scanner",
+      "specimen": "PSiMA brushes in fluid cell",
+      "parameters": {
+        "cantilever": "V-shaped, pyramidal silicon-nitride tip, nominal radius 20 nm",
+        "spring_constant": "0.0310 N m–1",
+        "tip_velocity": "0.58 μm s–1",
+        "dwell_time": "at least 1 s",
+        "force_curves_per_condition": "at least 30",
+        "friction_scan_rate": "0.996 μm s–1",
+        "friction_scan_distance": "1 μm",
+        "friction_measurements_per_load": "at least four"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Static water contact angle (sessile drop)",
+      "material_type": "characterization",
+      "technique": "sessile drop contact angle",
+      "instrument": "OpenDrop analysis",
+      "specimen": "PSiMA brushes in air",
+      "parameters": {
+        "probe_liquid": "Milli-Q water",
+        "droplet_deposition": "blunt-tipped needle",
+        "measurement": "left and right three-phase contact",
+        "locations": "three different locations on surface"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "1H NMR spectroscopy (400 MHz)",
+      "material_type": "characterization",
+      "technique": "1H NMR",
+      "instrument": "400 MHz Bruker Avance III NMR spectrometer",
+      "specimen": "ligands and polymerization solution",
+      "parameters": {
+        "temperature": "298 K"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "dry_brush_thickness",
+      "value": 60.49,
+      "unit": "nm",
+      "uncertainty": "± 0.63",
+      "value_type": "numerical",
+      "specimen": "PSiMA in situ ellipsometry brush sample",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "dry_brush_thickness",
+      "value": 10.05,
+      "unit": "nm",
+      "uncertainty": "± 0.23",
+      "value_type": "numerical",
+      "specimen": "PSiMA AFM and XPS brush sample",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "dry_brush_thickness",
+      "value": 16.51,
+      "unit": "nm",
+      "uncertainty": "± 0.18",
+      "value_type": "numerical",
+      "specimen": "PSiMA NR brush sample",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "dry_brush_thickness",
+      "value": 15.5,
+      "unit": "nm",
+      "uncertainty": "± 0.8",
+      "value_type": "numerical",
+      "specimen": "PSiMA NR brush sample",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "root_mean_square_surface_roughness_Rq",
+      "value": 0.35,
+      "unit": "nm",
+      "value_type": "numerical",
+      "specimen": "PSiMA brush in air, AFM topography",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "static_water_contact_angle",
+      "value": 103.8,
+      "unit": "°",
+      "uncertainty": "± 1.7",
+      "value_type": "numerical",
+      "specimen": "9.1 nm PSiMA brush in air",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "swelling_ratio",
+      "value": 1.1,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "specimen": "60 nm PSiMA brush immersed in water and ethanol (polar protic solvents)",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "swelling_ratio",
+      "value": 3.5,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "specimen": "60 nm PSiMA brush immersed in toluene",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "relative_friction_coefficient",
+      "value": "up to a factor of 4",
+      "value_type": "categorical",
+      "value_range": "approximately 4-fold higher in water than in isopropanol, n-hexane, or toluene",
+      "specimen": "10 nm PSiMA brush immersed in water versus isopropanol, n-hexane, or toluene",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "adhesion",
+      "value": "strong adhesion in water; weak attractive force in isopropanol; attractive interaction on retraction not observed in n-hexane or toluene",
+      "value_type": "categorical",
+      "specimen": "10.1 nm PSiMA brush immersed in water, isopropanol, n-hexane, or toluene",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "time_to_plateau_in_brush_growth_similarity_index",
+      "value": 100,
+      "unit": "min",
+      "value_type": "numerical",
+      "specimen": "PSiMA brush growth in deuterated toluene monitored by time-resolved NR",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "surface_chemical_composition_C1s_binding_energies",
+      "value": "284.2, 285.0, 286.4, and 288.6 eV assigned to C–Si, C–C, C–O and O–C═O species",
+      "value_type": "categorical",
+      "specimen": "10.1 nm PSiMA film",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "high initiator concentration increases the concentration of the Cu(II)X2/L deactivator complex, thereby enhancing its interaction with propagating surface-tethered chains",
+      "response_property": "polymerization control and brush uniformity",
+      "direction": "↑",
+      "material_family": "PSiMA polymer brushes prepared by SI-ATRP",
+      "scope_features": "in the presence of untethered soluble initiator",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "concurrent solution polymerization and higher solution viscosity retarding reagent diffusion to the brush surface",
+      "response_property": "maximum attainable brush thickness",
+      "direction": "↓",
+      "material_family": "PSiMA polymer brushes prepared by SI-ATRP",
+      "scope_features": "in the presence of untethered soluble initiator",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "solvent quality and affinity for both methacrylic backbone and silicone-like side chains",
+      "response_property": "brush swelling ratio and conformation",
+      "direction": "↑ in good aprotic solvents; collapsed in polar protic solvents",
+      "material_family": "PSiMA polymer brushes",
+      "scope_features": "maximum swelling in toluene; collapsed in water and ethanol; subtle solvation in isopropanol",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "conformational flexibility of polysiloxane chains allowing siloxane side chains to preferentially orient solvated moieties toward the interface",
+      "response_property": "weak adhesion in isopropanol despite reduced bulk brush swelling",
+      "direction": "↓ adhesion",
+      "material_family": "PSiMA polymer brushes",
+      "scope_features": "isopropanol; local interfacial composition differs from average brush conformation",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "molecular plowing (conformational deformation of polymer chains as the tip slides through the polymer layer) and strong adhesive forces in water",
+      "response_property": "friction coefficient",
+      "direction": "↑ in water",
+      "material_family": "PSiMA polymer brushes",
+      "scope_features": "linear friction-load relationship; polymer volume fraction approximately unity in water",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "substantial increase in polymer–solvent interactions in good solvents (n-hexane or toluene)",
+      "response_property": "friction coefficient and tip-polymer adhesion",
+      "direction": "↓",
+      "material_family": "PSiMA polymer brushes",
+      "scope_features": "highly swollen brush in n-hexane or toluene",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "differences in apparent contact area between tip and sample",
+      "response_property": "friction coefficient in isopropanol, n-hexane, and toluene",
+      "direction": "non-monotonic / comparable friction coefficients",
+      "material_family": "PSiMA polymer brushes",
+      "scope_features": "isopropanol, n-hexane, and toluene; minor contribution of area-dependent term",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    }
+  ]
+}
