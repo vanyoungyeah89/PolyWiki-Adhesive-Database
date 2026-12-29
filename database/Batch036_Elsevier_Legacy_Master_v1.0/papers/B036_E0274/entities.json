@@ -1,0 +1,1032 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(vinyl acetate) (PVAc)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "poly(vinyl alcohol) (PVA)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "phosphorylated poly(vinyl alcohol) (PPVA_7.5%)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "base polymer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "phosphorylating reagent"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "ortho-phosphoric acid (H3PO4)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "vinyl acetate (VAc) monomer",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "AIBN initiator",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "carbon fiber reinforced polymer (CFRP) laminate",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "reinforcement"
+        },
+        {
+          "ref": "MC_009",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "T700 carbon fabric",
+      "material_type": "filler",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "epoxy matrix prepreg (GG630T-DT121H)",
+      "material_type": "crosslinked",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PPVA_7.5%-coated CFRP laminate",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_003",
+          "role": "coating",
+          "amount": 40,
+          "unit": "g/m^2"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PVA-coated CFRP laminate (CP-5_PVA)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_002",
+          "role": "coating",
+          "amount": 5,
+          "unit": "g/m^2"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Polymerization of vinyl acetate to PVAc",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_005",
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Saponification of PVAc to PVA",
+      "stage": "synthesis",
+      "material": "MC_002",
+      "inputs": [
+        "MC_001"
+      ],
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Post-polymerization phosphorylation of PVA to PPVA",
+      "stage": "synthesis",
+      "material": "MC_003",
+      "inputs": [
+        "MC_002",
+        "MC_004"
+      ],
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Autoclave curing of CFRP laminate",
+      "stage": "processing",
+      "material": "MC_007",
+      "preparation_inputs": [
+        "MC_008",
+        "MC_009"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Solvent casting of PPVA coating onto CFRP",
+      "stage": "processing",
+      "material": "MC_010",
+      "preparation_inputs": [
+        "MC_007",
+        "MC_003"
+      ],
+      "source_process_ref": "PC_004",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Solvent casting of PVA coating onto CFRP",
+      "stage": "processing",
+      "material": "MC_011",
+      "preparation_inputs": [
+        "MC_007",
+        "MC_002"
+      ],
+      "source_process_ref": "PC_004",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H/13C NMR spectroscopy",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "31P NMR spectroscopy",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "FT-IR spectroscopy (ATR)",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Alkalimetric titration for phosphorus quantification",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "TGA thermal stability analysis",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "TGA at multiple heating rates for kinetics",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "DSC thermal analysis",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Cone calorimeter test (ISO 5660)",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "SEM-EDX analysis",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "phosphorus_content",
+      "value": 7.5,
+      "unit": "% wt",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "phosphorus_content",
+      "value": 12.5,
+      "unit": "% mol",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "degradation_onset_temperature",
+      "value": 300,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "residue",
+      "value": 6.9,
+      "unit": "%wt",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "degradation_onset_temperature",
+      "value": 190,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "residue",
+      "value": 34.8,
+      "unit": "%wt",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "activation_energy",
+      "value": 117.7,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "activation_energy",
+      "value": 81.7,
+      "unit": "kJ/mol",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_002",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "glass_transition_temperature",
+      "value": 82,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "glass_transition_temperature",
+      "value": 54,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 30.6,
+      "uncertainty": "± 3.3",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 268,
+      "uncertainty": "± 13",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 55,
+      "uncertainty": "± 10",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 16.6,
+      "uncertainty": "± 1.8",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 40,
+      "uncertainty": "± 3",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 137,
+      "uncertainty": "± 4",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 33.7,
+      "uncertainty": "± 3.8",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 33.1,
+      "uncertainty": "± 1.9",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 274,
+      "uncertainty": "± 9",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 56,
+      "uncertainty": "± 12",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 18.1,
+      "uncertainty": "± 1.3",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 39,
+      "uncertainty": "± 7",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 176,
+      "uncertainty": "± 21",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_011",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 40.7,
+      "uncertainty": "± 2.6",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 29.9,
+      "uncertainty": "± 1.7",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 285,
+      "uncertainty": "± 10",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 53,
+      "uncertainty": "± 2",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 16.4,
+      "uncertainty": "± 1.0",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 35,
+      "uncertainty": "± 4",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 69,
+      "uncertainty": "± 5",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 32.7,
+      "uncertainty": "± 1.2",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 28.4,
+      "uncertainty": "± 2.3",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 303,
+      "uncertainty": "± 31",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 52,
+      "uncertainty": "± 5",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 16.2,
+      "uncertainty": "± 1.3",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 35,
+      "uncertainty": "± 6",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 64,
+      "uncertainty": "± 7",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 32.3,
+      "uncertainty": "± 0.8",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 25.3,
+      "uncertainty": "± 0.5",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 302,
+      "uncertainty": "± 21",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 40,
+      "uncertainty": "± 2",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 14.0,
+      "uncertainty": "± 0.3",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 31,
+      "uncertainty": "± 5",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 70,
+      "uncertainty": "± 2",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 30.1,
+      "uncertainty": "± 1.1",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "average_heat_release_rate",
+      "value": 21.5,
+      "uncertainty": "± 2.5",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "peak_heat_release_rate",
+      "value": 263,
+      "uncertainty": "± 39",
+      "unit": "kW/m^2",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_peak_heat_release_rate",
+      "value": 51,
+      "uncertainty": "± 5",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "total_heat_release",
+      "value": 11.9,
+      "uncertainty": "± 1.3",
+      "unit": "MJ/m^2",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_to_ignition",
+      "value": 36,
+      "uncertainty": "± 2",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "time_of_flame",
+      "value": 58,
+      "uncertainty": "± 4",
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_008",
+      "property": "weight_loss",
+      "value": 27.7,
+      "uncertainty": "± 1.8",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_009",
+      "property": "phosphorus_content_in_char_residue",
+      "value": 6.1,
+      "unit": "% by weight",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "phosphorus catalytic effect",
+      "response_property": "time_to_ignition",
+      "direction": "decrease",
+      "material_family": "phosphorylated poly(vinyl alcohol)-coated polymer matrix composites",
+      "scope_features": "PPVA coatings on CFRP laminates; the authors explain that the reduced TTI is due to phosphate groups anticipating thermo-degradation, with decreasing activation energy confirming the phosphorus catalytic effect.",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "phosphorus radicals-coupling behaviour during combustion",
+      "response_property": "time_of_flame",
+      "direction": "decrease",
+      "material_family": "phosphorylated poly(vinyl alcohol)",
+      "scope_features": "PPVA coatings undergoing thermal degradation/combustion; the phosphorus tendency to couple radicals formed during combustion inhibits the process and limits complete degradation of the substrate.",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "phosphoric groups on the polymer chain",
+      "response_property": "degradation_onset_temperature",
+      "direction": "decrease",
+      "material_family": "phosphorylated poly(vinyl alcohol)",
+      "scope_features": "Increasing P content causes a significant shift of the onset temperature of the first decomposition stage toward lower temperatures.",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "intramolecular elimination of phosphoric units followed by condensation between phosphoric moieties",
+      "response_property": "charring ability",
+      "direction": "increase",
+      "material_family": "phosphorylated poly(vinyl alcohol)",
+      "scope_features": "During the beginning of degradation, phosphoric units undergo elimination/condensation to form crosslinked units that prevent subsequent degradation and lead to solid residue; residue increases with P content.",
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "bulky phosphorylated moieties",
+      "response_property": "glass_transition_temperature",
+      "direction": "decrease",
+      "material_family": "phosphorylated poly(vinyl alcohol)",
+      "scope_features": "Attributed to the self-plasticization ability of bulky phosphorylated moieties relative to plain, unmodified, free hydroxyl groups.",
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "formation of a charring residue immediately after the beginning of the fire",
+      "response_property": "time_of_flame",
+      "direction": "decrease",
+      "material_family": "phosphorylated poly(vinyl alcohol)-coated CFRP laminates",
+      "scope_features": "The authors hypothesize that a charring residue promotes flame extinction faster than P-free materials, increasing intrinsic safety under a small-scale fire scenario.",
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    }
+  ]
+}

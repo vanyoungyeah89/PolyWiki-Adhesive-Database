@@ -1,0 +1,544 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "lipophilic monomer tackifying hydrogel prepolymer B10",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "comonomer",
+          "amount": 20,
+          "unit": "mol%",
+          "basis": "monomer feed composition of prepolymer"
+        },
+        {
+          "ref": "MC_003",
+          "role": "comonomer",
+          "amount": 20,
+          "unit": "mol%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "comonomer",
+          "amount": 10,
+          "unit": "mol%"
+        },
+        {
+          "ref": "MC_005",
+          "role": "lipophilic comonomer",
+          "amount": 10,
+          "unit": "mol%"
+        },
+        {
+          "ref": "MC_006",
+          "role": "waterborne comonomer",
+          "amount": 40,
+          "unit": "mol%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic acid",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "acrylamide",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "hydroxymethyl acrylamide",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "butyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "hydroxypropyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "azodiisobutamidine hydrochloride initiator",
+      "material_type": "initiator",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "TTMAP crosslinker",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "lipophilic monomer tackifying hydrogel coating",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "prepolymer"
+        },
+        {
+          "ref": "MC_008",
+          "role": "crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "soap-free emulsion polymerization of B10 prepolymer",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "parameters": {
+        "temperature": "80 °C",
+        "monomer_mixture": "5.30 mL AA, 5.49 g AM, 19.32 mL HPA, 3.90 g HAM, 5.56 mL BA, 80 mL deionized water and 10.13 mL ethanol",
+        "initiator_mixture": "0.2 g AIBA with 20 mL deionized water",
+        "initial_charge": "20 mL monomer mixture, 4 mL initiator, 10.13 mL ethanol, and 44 mL deionized water",
+        "addition_time": "dropped for no more than 1 h",
+        "post_addition": "0.02 g AIBA was added and reaction continued for 1.5 h"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "preparation of crosslinked hydrogel antifouling coating",
+      "stage": "processing",
+      "source_process_ref": "PC_001",
+      "inputs": [
+        "MC_001",
+        "MC_008"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "parameters": {
+        "TTMAP_amount": "50% of the carboxyl mole in the prepolymer",
+        "drying": "25 °C for 2 days, then 40 °C for another 2 days"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "ATR-FTIR characterization of hydrogel prepolymer and coating",
+      "method": "Attenuated Total Reflection Fourier transformed Infrared Spectroscopy",
+      "instrument": "BRUKER, EQUNINOX55",
+      "sample_preparation": "prepolymer directly brushed on ABS plate; crosslinking agent added and brushed; after drying coating removed and directly measured",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "1H NMR characterization of hydrogel prepolymer",
+      "method": "Nuclear magnetic resonance spectroscopy",
+      "instrument": "BRUKER, AVANCE 400MHZ",
+      "sample_preparation": "prepolymer directly dried and ground into powder, measured with DMSO-d6 as solvent",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "gravimetric water absorption determination",
+      "method": "gravimetric method",
+      "sample_preparation": "ABS samples coated with hydrogel immersed in seawater; soaked every 7 days; dried in oven at 40 °C for 2 days",
+      "parameters": {
+        "soaking_cycle": "every 7 days",
+        "drying_temperature": "40 °C",
+        "drying_time": "2 days"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "static seawater immersion panel experiment",
+      "method": "static seawater immersion panel experiment",
+      "parameters": {
+        "seawater_change": "every 5 days",
+        "observation": "observe surface state of coating"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "dynamic rotating seawater experiment",
+      "method": "dynamic rotating seawater experiment",
+      "parameters": {
+        "rotating_speed": "80 rpm",
+        "temperature": "25 °C",
+        "drum_diameter": "60 cm",
+        "observation": "every 1 day"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "protein adhesion inhibition test with BSA",
+      "method": "Bradford method with UV absorbance at 595 nm",
+      "parameters": {
+        "BSA_concentration": "0.05 mg/mL",
+        "PBS_pH": "7.2",
+        "premoistening": "2 h",
+        "BSA_soaking": "24 h",
+        "absorbance_wavelength": "595 nm"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "algal adhesion inhibition test with Nitzschia closterium",
+      "method": "UV absorbance at 680 nm after 5 days",
+      "parameters": {
+        "absorbance_wavelength": "680 nm",
+        "absorbance_value": "0.09",
+        "duration": "5 days",
+        "light_intensity": "4000 lx",
+        "light_dark_ratio": "14:10",
+        "temperature": "21 °C"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "real marine environment panel test",
+      "method": "shallow sea immersion test",
+      "parameters": {
+        "standard": "GB/T 5370-2007",
+        "panel_size": "900 × 300 × 3 mm^3",
+        "immersion_depth": "1.5 m below sea surface",
+        "location": "coast of Qingdao",
+        "start_month": "July"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "monomer structural unit molar ratio from 1H NMR",
+      "value": "1:1:2:2:0.01",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "monomer structural unit molar ratio after adding reacted COOH and OH",
+      "value": "1:1:2:4:2.01",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "static seawater immersion adhesion duration",
+      "value": 100,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "dynamic rotating seawater adhesion duration",
+      "value": 28,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "dynamic rotating seawater adhesion duration of nonlipophilic hydrogel",
+      "value": 2,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "static seawater immersion adhesion duration",
+      "value": 200,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "anti-protein adsorption rate",
+      "value": 89.38,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "inhibition algae adsorption rate",
+      "value": 74.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "real marine environment panel immersion duration before coating fall-off",
+      "value": "approximately 10",
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "real marine environment panel adhesion duration",
+      "value": "approximately 60",
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "increase in lipophilic monomer BA content increases the number of lipophilic structural units in hydrogel polymers, helping assembly of lipophilic structural units on the surface of organic substrates and formation of lipophilic microlayers",
+      "response_property": "hydrogel coating adhesion ability on organic substrate",
+      "direction": "increase",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "proposed for BA-containing soap-free-emulsion-polymerized hydrogels on organic substrates",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "lipophilic structural units in the hydrogel assemble into lipophilic layers on the organic substrate surface, increasing van der Waals force and inhibiting formation of a hydrated layer at the hydrogel/organic substrate interface",
+      "response_property": "adhesion of hydrogel coating to organic substrate",
+      "direction": "increase",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author interpretation for hydrogel/organic substrate interfaces; described as enabled by lipophilic structural units",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "emulsifier with amphiphilic effect can enwrap the lipophilic structural unit in the emulsion system",
+      "response_property": "adhesion improvement from lipophilic structural units",
+      "direction": "decrease",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "contrast between conventional emulsion polymerization with emulsifier and soap-free emulsion polymerization",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "lower polymerization temperature (≤70 °C) slows initiator decomposition, lowering free-radical concentration and producing overly large polymer molecular weight and latex particles",
+      "response_property": "soap-free emulsion stability",
+      "direction": "decrease",
+      "material_family": "soap-free emulsion polymerization hydrogels",
+      "scope_features": "author explanation for gel/phase separation observed at lower reaction temperature",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "higher reaction temperature (≥90 °C) destabilizes latex particles and intensifies Brownian motion, increasing probability of agglomeration",
+      "response_property": "soap-free emulsion stability",
+      "direction": "decrease",
+      "material_family": "soap-free emulsion polymerization hydrogels",
+      "scope_features": "author explanation for demulsification at higher reaction temperature",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "4-HBA has the longest OH side chain, with higher degree of freedom and activity of hydroxyl groups, beneficial for association and reaction of OH with other groups",
+      "response_property": "soap-free emulsion stability",
+      "direction": "decrease",
+      "material_family": "waterborne comonomer-containing soap-free emulsion polymerization hydrogels",
+      "scope_features": "author explanation for demulsification and phase separation with 4-HBA",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "water solubility and Octanol-Water partition coefficient (KOW) of lipophilic monomers",
+      "response_property": "soap-free emulsion state and participation of lipophilic monomers in polymerization",
+      "direction": "non-monotonic",
+      "material_family": "soap-free emulsion polymerization hydrogels with MA, EA, BA, and SA lipophilic monomers",
+      "scope_features": "author interpretation: certain water solubility favors stable soap-free emulsion; very high KOW impairs participation; very low KOW does not support lipophilic-region assembly",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "MA structural units have short side chains and certain water solubility (KOW_MA = 0.8), hindering assembly into lipophilic regions and strong van der Waals force with the organic substrate",
+      "response_property": "hydrogel adhesion on organic substrate",
+      "direction": "decrease",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author explanation for MA-containing hydrogels; comparison with BA and SA systems",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "SA has very poor water solubility (KOW_SA 7.1), impairing its participation in polymerization and reducing the SA lipophilic structural units in the formed hydrogel",
+      "response_property": "tackifying/adhesion performance of hydrogel",
+      "direction": "decrease",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author explanation for SA-containing soap-free emulsion polymerization systems",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "decrease in AA amount reacting with crosslinking agent reduces crosslinking degree and promotes increased water absorption and hydration-layer formation",
+      "response_property": "anti-protein adhesion ability",
+      "direction": "increase",
+      "material_family": "BA-containing lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author explanation for BA-containing hydrogels; hydration layer is proposed to inhibit protein adsorption",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "increase in water absorption contributes to formation of a hydrogel hydration layer",
+      "response_property": "protein adsorption inhibition",
+      "direction": "increase",
+      "material_family": "lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author explanation linking water absorption, hydration layer, and protein adsorption resistance",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "rough surface of hydrogel coating increases specific surface area",
+      "response_property": "protein adsorption resistance",
+      "direction": "decrease",
+      "material_family": "CS10 lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author interpretation for CS10 coating; surface roughness proposed to contribute to protein adsorption",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "surface microphase separation coordinated with the hydration layer",
+      "response_property": "inhibition of microalgae attachment",
+      "direction": "increase",
+      "material_family": "CB25 and CB30 lipophilic monomer tackifying hydrogel antifouling coatings",
+      "scope_features": "author interpretation for CB25 and CB30 coatings",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ]
+}

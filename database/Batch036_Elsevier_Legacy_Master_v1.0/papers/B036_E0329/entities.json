@@ -1,0 +1,576 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Lipoic acid",
+      "material_type": "monomer",
+      "components": [],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Trimethylolpropane tris(3-mercaptopropionate)",
+      "material_type": "monomer",
+      "components": [],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Isosorbide diallyl",
+      "material_type": "monomer",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Darocure 1173",
+      "material_type": "photoinitiator",
+      "components": [],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "IDA + LA thiol-ene photocurable formulation",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "thiol monomer",
+          "amount": 400,
+          "unit": "mg",
+          "basis": null
+        },
+        {
+          "ref": "MC_003",
+          "role": "ene monomer",
+          "amount": 439,
+          "unit": "mg",
+          "basis": null
+        },
+        {
+          "ref": "MC_004",
+          "role": "photoinitiator",
+          "amount": 5,
+          "unit": "phr",
+          "basis": null
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "IDA + TRIS thiol-ene photocurable formulation",
+      "material_type": "formulation",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "thiol monomer",
+          "amount": 400,
+          "unit": "mg",
+          "basis": null
+        },
+        {
+          "ref": "MC_003",
+          "role": "ene monomer",
+          "amount": 341,
+          "unit": "mg",
+          "basis": null
+        },
+        {
+          "ref": "MC_004",
+          "role": "photoinitiator",
+          "amount": 1,
+          "unit": "phr",
+          "basis": null
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "IDA + LA UV-cured crosslinked network coating",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "thiol monomer precursor"
+        },
+        {
+          "ref": "MC_003",
+          "role": "ene monomer precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "IDA + TRIS UV-cured crosslinked network coating",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "thiol monomer precursor"
+        },
+        {
+          "ref": "MC_003",
+          "role": "ene monomer precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Mixing of LA and IDA with Darocure 1173",
+      "material": "MC_005",
+      "process_stage": "processing",
+      "operations": [
+        {
+          "operation": "stir in ultrasonic bath at room temperature",
+          "duration": "10 min"
+        },
+        {
+          "operation": "add photoinitiator Darocure 1173 and stir",
+          "duration": "2−3 min"
+        }
+      ],
+      "inputs": [
+        "MC_001",
+        "MC_003",
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "UV curing of IDA + LA formulation",
+      "material": "MC_007",
+      "process_stage": "synthesis",
+      "operations": [
+        {
+          "operation": "coat formulation on glass slide",
+          "form": "film",
+          "approximate_thickness": "50 μm"
+        },
+        {
+          "operation": "UV irradiation with Dymax ECE 5000 Flood lamp",
+          "duration": "5 min",
+          "irradiance": "150 mW/cm^2"
+        }
+      ],
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "UV curing of IDA + TRIS formulation",
+      "material": "MC_008",
+      "process_stage": "synthesis",
+      "operations": [
+        {
+          "operation": "coat formulation on glass slide",
+          "form": "film",
+          "approximate_thickness": "50 μm"
+        },
+        {
+          "operation": "UV irradiation with Dymax ECE 5000 Flood lamp",
+          "duration": "2 min"
+        }
+      ],
+      "inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Real-time photorheology",
+      "technique": "oscillatory photorheology",
+      "specimen": "coating resin between quartz bottom plate and upper disk, gap 100 μm, approximately 150 μL",
+      "parameters": {
+        "instrument": "Anton Paar MC 302 rheometer (Physica MCR 302, Graz, Styria)",
+        "geometry": "plate-plate, 25 mm diameter upper disk, quartz bottom plate",
+        "light_source": "Hamamatsu LIGHTINGCURE LC8 with optic fiber",
+        "light_intensity": "75 mW/cm^2",
+        "frequency": "1 Hz",
+        "strain": "1 %",
+        "temperature": "25 °C",
+        "lamp_on_after": "60 s"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "ATR-FTIR analysis of photocuring",
+      "technique": "ATR-FTIR",
+      "specimen": "resin spectra pre- and post-curing",
+      "parameters": {
+        "instrument": "Nicolet iS 50 Spectrometer (Thermo Scientific, Waltham, USA)",
+        "scans": "32",
+        "spectral_resolution": "4.0 cm^−1",
+        "software": "Omnic from Thermo Fischer Scientific"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Gel content by chloroform extraction",
+      "technique": "gravimetric solvent extraction",
+      "specimen": "cured films",
+      "parameters": {
+        "solvent": "chloroform",
+        "extraction_time": "24 h",
+        "drying": "24 h in air",
+        "formula": "% gel = W1/W0 × 100"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "DSC thermal analysis",
+      "technique": "differential scanning calorimetry",
+      "specimen": "crosslinked network sample in 40 μL aluminum pan",
+      "parameters": {
+        "instrument": "Mettler Toledo DSC-1 equipped with Gas Controller GC100 (Columbus, Massachusetts, USA)",
+        "first_heating": "25 to 100 °C",
+        "hold_at_100C": "2 min",
+        "cooling_to": "−70 °C",
+        "hold_at_minus70C": "2 min",
+        "second_heating": "−70 °C to 100 °C",
+        "heating_and_cooling_rate": "10 °C/min",
+        "atmosphere": "nitrogen",
+        "flow_rate": "20 mL/min",
+        "pan": "40 μL aluminum pans",
+        "analysis_software": "Mettler Toledo STARe software V9.2",
+        "Tg_definition": "mid-point of the curves from the second heating"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Pencil hardness test",
+      "technique": "pencil hardness",
+      "specimen": "photocured films on glass substrate",
+      "parameters": {
+        "standard": "ASTM D3363",
+        "pencil_grades": "from 8 B to 8 H",
+        "criterion": "hardness taken as that of the pencil that produced a cut on the surface of the film"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Adhesion cross-hatch test",
+      "technique": "cross-hatch adhesion",
+      "specimen": "photocured films on glass substrate",
+      "parameters": {
+        "standard": "ASTM D3359",
+        "instrument": "Eclometer 107 cross hatch cutter",
+        "cutter_insert": "insert number 2",
+        "evaluation": "percentage of squares remained attached on the substrates"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Water contact angle measurement",
+      "technique": "contact angle goniometry",
+      "specimen": "photocured films",
+      "parameters": {
+        "instrument": "Drop Shape Analyzer, DSA100, Krüss (Germany), equipped with a video camera",
+        "probe_liquid": "water",
+        "replicates": "average of at least 5 water droplets"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "glass_transition_temperature",
+      "value": -14,
+      "unit": "°C",
+      "uncertainty": "± 1",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "glass_transition_temperature",
+      "value": -12,
+      "unit": "°C",
+      "uncertainty": "± 1",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "gel_content",
+      "value": 88,
+      "unit": "%",
+      "uncertainty": "± 1",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "gel_content",
+      "value": 95,
+      "unit": "%",
+      "uncertainty": "± 2",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "water_contact_angle",
+      "value": 88,
+      "unit": "°",
+      "uncertainty": "± 3",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_contact_angle",
+      "value": 85,
+      "unit": "°",
+      "uncertainty": "± 2",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "pencil_hardness",
+      "value": "5 H",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "pencil_hardness",
+      "value": "8 H",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "adhesion",
+      "value": 92,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "adhesion",
+      "value": 84,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "temperature_of_maximum_weight_loss_degradation",
+      "value": 320,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_003",
+      "property": "temperature_of_maximum_weight_loss_degradation",
+      "value": 370,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "T5_degradation_temperature",
+      "value": 235,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_008",
+      "process": "PC_003",
+      "property": "T5_degradation_temperature",
+      "value": 345,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "protocol": "TP_001",
+      "property": "photorheological_induction_time",
+      "value": 180,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "cleavage of the disulfide group in lipoic acid upon UV irradiation to generate the reactive thiol species",
+      "response_property": "photorheological induction time",
+      "direction": "increase",
+      "scope": "UV-induced thiol-ene photopolymerization of the fully biobased IDA + LA formulation",
+      "support_list": [
+        "PR_015"
+      ],
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "slower reaction kinetics and possible incomplete reaction of some disulfide groups",
+      "response_property": "gel content",
+      "direction": "decrease",
+      "scope": "UV-cured IDA + LA coating compared with the partially biobased IDA + TRIS coating",
+      "support_list": [
+        "PR_003",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "difference in chemical structure between bifunctional biobased lipoic acid and trifunctional commercial trimethylolpropane tris(3-mercaptopropionate)",
+      "response_property": "thermal degradation temperature",
+      "direction": "decrease",
+      "scope": "thermal decomposition of UV-cured IDA + LA coating compared with the IDA + TRIS coating",
+      "support_list": [
+        "PR_011",
+        "PR_012",
+        "PR_013",
+        "PR_014"
+      ],
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "acidic nature of lipoic acid",
+      "response_property": "adhesion",
+      "direction": "increase",
+      "scope": "adhesion of the UV-cured IDA + LA coating on a glass substrate",
+      "support_list": [
+        "PR_009",
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    }
+  ]
+}

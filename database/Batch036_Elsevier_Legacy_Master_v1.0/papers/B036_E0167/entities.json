@@ -1,0 +1,1018 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PNIPAM hydrogel (chemical cross-linked with BIS)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "polymer_matrix"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker"
+        },
+        {
+          "ref": "MC_004",
+          "role": "solvent_wet_recipe",
+          "amount": 10,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "solvent_wet_recipe",
+          "amount": 25,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "atactic PNIPAM chains (DoP 5, 10, 16)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "N,N'-methylenebisacrylamide (BIS)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "water (SPCE water model)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Initial cubic-box sample construction",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "ordered_operations": [
+        "initialize simulation cell with PNIPAM chains, BIS and water",
+        "hold total NIPAM monomer count at 640 units in ~5 x 5 x 5 nm^3 cubic box",
+        "set BIS reactive atoms to 25% above stoichiometric full cross-linking amount"
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Simulated annealing and NPT equilibration of uncross-linked mixture",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "ordered_operations": [
+        "heat to 600 K in NVT",
+        "hold at 600 K",
+        "slowly cool to 323 K in NVT",
+        "NPT equilibration at 323 K to establish uncross-linked equilibrium density"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Dynamic cross-linking algorithm (stepwise covalent bond formation)",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "ordered_operations": [
+        "search reactive PNIPAM and BIS sites within 3 Å search radius",
+        "form covalent bond between valid partners within sphere and delete two excess hydrogens",
+        "update partial charges and linearly converge bond length/force constant over eight NVT stages",
+        "equilibrate by NPT",
+        "repeat search; increase search radius by 0.5 Å until desired DoC or 8 Å maximum reached",
+        "additional NPT relaxation of residual stress"
+      ],
+      "source_process_ref": "PC_002",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Transfer to GROMACS and simulated annealing/equilibration after cross-linking",
+      "stage": "post-treatment",
+      "material": "MC_001",
+      "ordered_operations": [
+        "transfer final cross-linked structure to GROMACS 2021.3",
+        "simulated annealing cycle 300–600 K",
+        "hold at high temperature 30 ns",
+        "cool to 300 K at 5 K/ns",
+        "90 ns NPT equilibrium simulation"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Computational mechanical testing (tension/compression/shear)",
+      "stage": "processing",
+      "material": "MC_001",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "All-atom MD cross-linking simulation protocol (Materials Studio)",
+      "parameters": [
+        "COMPASS II force field",
+        "Nose-Hoover thermostat",
+        "Parrinello-Rahman barostat",
+        "Ewald summation accuracy 10^-4 kcal/mol",
+        "long-range potential energy cut-off 12 Å",
+        "neighbor list buffer width 0.5 Å",
+        "1 fs time step",
+        "periodic boundary conditions in all three directions"
+      ],
+      "material": "MC_001",
+      "process_ref": "PC_003",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "GROMACS all-atom MD mechanical-test simulation protocol",
+      "parameters": [
+        "OPLS-AA force field with adjusted PNIPAM partial charges",
+        "MKTOP topology builder",
+        "V-rescale thermostat",
+        "Parrinello-Rahman barostat",
+        "neighbor list updated every 50 steps with 12 Å searching radius",
+        "12 Å cut-off for vdW and short-range electrostatics",
+        "PME long-range electrostatics order 4",
+        "1 fs time step",
+        "PBC in all three directions"
+      ],
+      "material": "MC_001",
+      "process_ref": "PC_005",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0,
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.04,
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.15,
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.01,
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.23,
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.33,
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.05,
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean level of entanglement ⟨Z⟩",
+      "value": 0.31,
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 3.3,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 5.5,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 7.6,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 4.7,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 7.5,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 9.9,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 7.0,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "mean radius of gyration ⟨R_g⟩",
+      "value": 9.9,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 9.57,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 15.17,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 16.74,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 13.77,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 23.06,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 24.19,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 19.81,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared end-to-end distance ⟨R_ee^2⟩^(1/2)",
+      "value": 24.35,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 9.57,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 15.21,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 17.85,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 13.78,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 23.26,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 27.17,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 19.86,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "root mean squared primitive path length ⟨L_pp^2⟩^(1/2)",
+      "value": 25.86,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.0,
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.003,
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.066,
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.001,
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.008,
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.123,
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.002,
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "conformational ratio λ = ⟨L_pp^2⟩^(1/2)/⟨R_ee^2⟩^(1/2)",
+      "value": 1.062,
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "initial radius of gyration R_g of Fragment 1, 10P-70C-10wt",
+      "value": 22.9,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 1 after 50% strain along x-axis",
+      "value": 25.6,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 1 after 50% strain along y-axis",
+      "value": 28.9,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 1 after 50% strain along z-axis",
+      "value": 25.1,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "initial radius of gyration R_g of Fragment 2, 10P-70C-10wt",
+      "value": 21.2,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 2 after 50% strain along x-axis",
+      "value": 25.1,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 2 after 50% strain along y-axis",
+      "value": 25.0,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "radius of gyration R_g of Fragment 2 after 50% strain along z-axis",
+      "value": 21.1,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "Young's modulus, tension (16P-00C-10wt)",
+      "value": 3.3,
+      "unit": "GPa",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "shear modulus increase with DoC",
+      "value": 13,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "shear modulus increase with DoC",
+      "value": 25,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "tensile modulus increase when water content decreases from 25 to 10 wt% (10P-00C)",
+      "value": 55,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "compressive modulus increase when water content decreases from 25 to 10 wt% (10P-00C)",
+      "value": 88,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "shear modulus increase when water content decreases from 25 to 10 wt% (10P-00C)",
+      "value": 106,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "tensile modulus increase when water content decreases from 25 to 10 wt% (10P-70C)",
+      "value": 42,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "compressive modulus increase when water content decreases from 25 to 10 wt% (10P-70C)",
+      "value": 39,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_057",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "shear modulus increase when water content decreases from 25 to 10 wt% (10P-70C)",
+      "value": 92,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_058",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "Young's modulus and ultimate stress increase at 5 × 10^9 s^-1 vs 5 × 10^6 s^-1 (uniaxial)",
+      "value_range": ">60",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_059",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "critical primitive path length for chain bending/kinking",
+      "value": 13.7,
+      "unit": "Å",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_060",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "radius of gyration growth around aligned axis under deformation vs strain-free fragment",
+      "value": 20,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_061",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "elastic modulus increase when DoC increases from 0 to 70% (tension, DoP 10, 10 wt% water)",
+      "value": 5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_062",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "elastic modulus increase when DoC increases from 0 to 70% (compression, DoP 10, 10 wt% water)",
+      "value": 15,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_063",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "elastic modulus increase when DoC increases from 0 to 70% (shear, DoP 10, 10 wt% water)",
+      "value": 25,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_064",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "compressive Young's modulus increase of 16P-00C-10wt vs 05P-00C-10wt",
+      "value": 19,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_065",
+      "material": "MC_001",
+      "process": "PC_005",
+      "protocol": "TP_002",
+      "property": "compressive Young's modulus increase of 16P-00C-10wt vs 10P-00C-10wt",
+      "value": 5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "formation of covalent cross-links and increased chain entanglement/integrity",
+      "response_property": "Young's modulus, ultimate stress, shear modulus, and mechanical robustness",
+      "direction": "↑",
+      "material_family": "cross-linked PNIPAM hydrogels",
+      "scope_features": "Increasing degree of cross-linking (DoC) in PNIPAM hydrogels with fixed DoP and water content; cross-links also increase physical entanglement and reduce polymer mobility.",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increased degree of polymerization (chain length)",
+      "response_property": "Young's modulus, ultimate stress, and mechanical robustness",
+      "direction": "↑",
+      "material_family": "uncross-linked and cross-linked PNIPAM hydrogels",
+      "scope_features": "For uncross-linked PNIPAM hydrogels, longer chains (higher DoP) are more susceptible to physical interlocking. At high DoC, the effect of cross-linking can dominate over the effect of DoP.",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "stochastic chemical cross-linking creating anisotropic super-fragments aligned along a preferential direction",
+      "response_property": "direction-dependent stress response, bond energy change, and radius of gyration under tensile loading",
+      "direction": "↑",
+      "material_family": "cross-linked PNIPAM hydrogels",
+      "scope_features": "Observed when DoC exceeds a critical threshold and cross-links/super-fragments align along a particular axis (e.g., y-axis in 10P-70C-10wt).",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "increased water content and H-bonding/lubricating effect of water molecules",
+      "response_property": "Young's modulus, ultimate stress, and shear modulus",
+      "direction": "↓",
+      "material_family": "PNIPAM hydrogels",
+      "scope_features": "Water molecules occupy space and form H-bonds with polymer chains, preventing polymer-polymer H-bonds and increasing chain mobility during deformation; effect is more pronounced in shear because water molecules do not bear shear force.",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "increased strain rate limiting structural relaxation during deformation",
+      "response_property": "ultimate stress and Young's modulus",
+      "direction": "↑",
+      "material_family": "PNIPAM hydrogels",
+      "scope_features": "Higher strain rates in MD simulations (e.g., 5 × 10^9 s^-1 vs 5 × 10^6 s^-1) lead to larger atomic deformations between small time steps while the system cannot relax properly.",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "physical kinks and chain bending when primitive path length exceeds a critical threshold",
+      "response_property": "entanglement level ⟨Z⟩ and chain conformation under deformation",
+      "direction": "↑",
+      "material_family": "PNIPAM hydrogels",
+      "scope_features": "When the primitive path length increases beyond a critical value, chains bend and kinks form; deformation amplifies entanglement as entanglements form and break cyclically.",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    }
+  ]
+}

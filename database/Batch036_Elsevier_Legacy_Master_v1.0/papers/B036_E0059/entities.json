@@ -1,0 +1,637 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "gelatin methacryloyl (GelMA)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "curcumin (Cur)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "tannic acid (TA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Fe^3+ (from FeCl_3·6H_2O)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "curcumin@tannic acid (Cur@TA) nanoparticles",
+      "material_type": "nanoparticle_complex",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "encapsulated drug"
+        },
+        {
+          "ref": "MC_004",
+          "role": "coordination matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "coordinating ion"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Cur@TA-Gel hydrogel patch",
+      "material_type": "hydrogel_composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "hydrogel matrix"
+        },
+        {
+          "ref": "MC_006",
+          "role": "active nanoparticle filler",
+          "amount": 100,
+          "unit": "GelMA:Cur@TA nanoparticle mass ratio",
+          "basis": "source-reported mass ratio notation"
+        },
+        {
+          "ref": "MC_002",
+          "role": "photoinitiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "GelMA hydrogel",
+      "material_type": "hydrogel",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "hydrogel matrix",
+          "amount": 20,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_006",
+      "stage": "synthesis",
+      "operations": [
+        "Dissolve curcumin (40 mg/mL) in DMSO",
+        "Introduce 50 μL curcumin/DMSO solution into 2400 μL water and stir 20 min",
+        "Add 50 μL FeCl_3·6H_2O (7.3 mg/mL) and 25 μL tannic acid (46.2 mg/mL)",
+        "Stir 5 h at 800 rpm for homogeneous dispersion",
+        "Dialyze in 8–14 kDa dialysis bag, changing water every 2 h for 3 days"
+      ],
+      "inputs": [
+        "MC_003",
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_007",
+      "stage": "synthesis",
+      "operations": [
+        "Mix 2 mg/mL Cur@TA nanoparticle aqueous solution with 20 wt% GelMA and 0.3 wt% LAP",
+        "Pour into square mold with thickness approximately 2 mm",
+        "UV polymerization to obtain brown Cur@TA-Gel patches"
+      ],
+      "inputs": [
+        "MC_006",
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_008",
+      "stage": "synthesis",
+      "operations": [
+        "Prepare 20 wt% GelMA hydrogel"
+      ],
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR characterization",
+      "material": "MC_006",
+      "technique": "Fourier-transform infrared spectroscopy",
+      "instrument": "Tensor II, Bruker Optics",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "SEM morphology characterization",
+      "material": "MC_006",
+      "technique": "scanning electron microscopy",
+      "instrument": "Hitachi SU8010, Japan",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Swelling experiment",
+      "material": "MC_007",
+      "technique": "gravimetric swelling measurement in PBS at room temperature",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Degradation experiment",
+      "material": "MC_007",
+      "technique": "gravimetric degradation in PBS or collagenase type II solution at 37 °C with shaking",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "In vitro drug release",
+      "material": "MC_007",
+      "technique": "cumulative curcumin release in PBS containing 0.5 wt% Tween-80 at 37 °C with absorbance at 417 nm",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Micro-CT low-energy X-ray absorption",
+      "material": "MC_007",
+      "technique": "X-ray micro-CT CT value measurement at 30–80 kV and 75 μA",
+      "instrument": "Bruker Skyscan 1276 X-ray micro-CT scanner",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Photothermal performance under 808 nm laser",
+      "material": "MC_007",
+      "technique": "808 nm laser irradiation at 1–2 W/cm^2 with thermal imaging every 30 s for 10 min",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "ABTS radical scavenging assay",
+      "material": "MC_006",
+      "technique": "ABTS+• reaction for 10 min and absorbance at 731 nm",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "DPPH radical scavenging assay",
+      "material": "MC_006",
+      "technique": "DPPH• reaction for 30 min and absorbance at 531 nm",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "•OH scavenging assay",
+      "material": "MC_006",
+      "technique": "Fenton-generated •OH reacted with TMB for 15 min in dark and absorbance at 652 nm",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Biocompatibility CCK-8 and live/dead staining",
+      "material": "MC_007",
+      "technique": "Cur@TA-Gel leachate exposure to HaCaT and 3T3 cells, CCK-8 daily, Calcein-AM and PI staining",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Cellular internalization by Prussian blue staining",
+      "material": "MC_007",
+      "technique": "HaCaT cells exposed to 0.1 g/mL Cur@TA-Gel leachate for 2, 4, 6, and 8 h, fixed and Prussian blue stained",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "Angiogenesis tube formation assay",
+      "material": "MC_007",
+      "technique": "HUVEC tube formation on Matrigel with 0.1 g/mL Cur@TA-Gel leachate for 6 h; NIR-equivalent at 42 °C for 15 min",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_014",
+      "name": "Cell scratch migration assay",
+      "material": "MC_007",
+      "technique": "HUVEC monolayer scratch with 0.1 g/mL Cur@TA-Gel leachate; migration measured at 12 and 24 h",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_015",
+      "name": "M2 macrophage polarization immunofluorescence",
+      "material": "MC_007",
+      "technique": "LPS-induced RAW264.7 cells treated with 0.1 g/mL Cur@TA-Gel leachate for 24 h and CD206/CD68 immunofluorescence",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_016",
+      "name": "Intracellular ROS detection after X-ray",
+      "material": "MC_007",
+      "technique": "HaCaT cells exposed to 0.1 g/mL Cur@TA-Gel leachate for 24 h, X-ray irradiated at 6 Gy, DCFH-DA detection",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_017",
+      "name": "DNA damage γ-H2AX detection",
+      "material": "MC_007",
+      "technique": "HaCaT cells exposed to 0.1 g/mL Cur@TA-Gel leachate for 24 h, 6 Gy X-ray, γ-H2AX DNA damage kit after 3 h",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_018",
+      "name": "Cell cloning survival assay",
+      "material": "MC_007",
+      "technique": "HaCaT cells exposed to 0.1 g/mL Cur@TA-Gel leachate for 24 h, 4 Gy X-ray, crystal violet staining after 2 weeks",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "TP_019",
+      "name": "In vivo biosafety evaluation",
+      "material": "MC_007",
+      "technique": "BALB/c mice with dorsal skin covered daily for 5 days; H&E of skin and vital organs, liver and kidney function tests",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "TP_020",
+      "name": "In vivo radiation dermatitis treatment evaluation",
+      "material": "MC_007",
+      "technique": "KM mouse leg exposed to 45 Gy X-ray, four treatment cohorts, dressings changed every other day, NIR at 42 °C once daily; RTOG grading, histology and immunohistochemistry on Days 7 and 21",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "TP_021",
+      "name": "In vivo radioprotection evaluation",
+      "material": "MC_007",
+      "technique": "KM mouse leg depilated and 45 Gy X-ray with or without pre-irradiation Cur@TA-Gel application; skin tissue H&E and Masson staining on day 14 (Day 0)",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "drug loading capacity",
+      "value": 43.91,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "encapsulation efficiency",
+      "value": 54.89,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "weight remaining ratio",
+      "value": 30.93,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "average heating rate during initial heating phase",
+      "value": 7.7,
+      "unit": "°C/min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "average heating rate during initial heating phase",
+      "value": 1.3,
+      "unit": "°C/min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "final temperature under 808 nm laser at 2 W/cm^2",
+      "value": 53.0,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "final temperature under 808 nm laser at 2 W/cm^2",
+      "value": 46.6,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "final temperature under 808 nm laser at 2 W/cm^2",
+      "value": 45.6,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "photothermal temperature reached under 1.5 W/cm^2 within 5 min",
+      "value": 42,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_002",
+      "property": "hemolysis rate",
+      "value_range": "< 1 %",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "coordination of TA with Fe^3+ generating absorbance in the NIR spectrum",
+      "response_property": "photothermal heating of Cur@TA-Gel hydrogel under NIR irradiation",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel patch",
+      "scope_features": "Cur@TA nanoparticles loaded in the GelMA hydrogel matrix under 808 nm NIR irradiation",
+      "support_list": [
+        "PR_004",
+        "PR_006",
+        "PR_007",
+        "PR_008",
+        "PR_009"
+      ],
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increase in Cur@TA nanoparticle concentration in the hydrogel",
+      "response_property": "photothermal temperature rise",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel patch",
+      "scope_features": "hydrogel patches with GelMA-to-Cur@TA nanoparticle mass ratios of 200:1, 150:1, and 100:1 under NIR irradiation",
+      "support_list": [
+        "PR_006",
+        "PR_007",
+        "PR_008",
+        "PR_004"
+      ],
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increasing NIR power for the same sample",
+      "response_property": "photothermal effect",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel patch",
+      "scope_features": "same Cur@TA-Gel hydrogel sample under different NIR intensities",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "thermal effect generated under NIR irradiation",
+      "response_property": "free radical scavenging rate",
+      "direction": "↑",
+      "material_family": "Cur@TA nanoparticles",
+      "scope_features": "same amount of Cur@TA nanoparticles with or without NIR stimulation",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "high-water content of the GelMA hydrogel matrix",
+      "response_property": "physical absorption of low-energy X-ray radiation",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel patch",
+      "scope_features": "low-energy X-ray range (30–80 kV)",
+      "support_list": [
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "presence of Cur@TA nanoparticles increasing hydrogel density",
+      "response_property": "CT values for low-energy X-ray absorption",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel versus GelMA hydrogel",
+      "scope_features": "low-energy X-ray micro-CT evaluation",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "multiple phenolic and hydroxyl groups in tannic acid forming hydrogen bonds",
+      "response_property": "tissue adhesion of Cur@TA-Gel hydrogel",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel patch",
+      "scope_features": "adhesion to pig skin model",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "thermal stimulation at mild NIR temperature",
+      "response_property": "enhanced blood vessel formation",
+      "direction": "↑",
+      "material_family": "Cur@TA-Gel hydrogel leachate treated HUVECs",
+      "scope_features": "mild NIR irradiation maintained at 42 °C",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "curcumin in Cur@TA-Gel leachate",
+      "response_property": "cell migration and wound healing in scratch assay",
+      "direction": "↑",
+      "material_family": "HUVECs treated with Cur@TA-Gel leachate",
+      "scope_features": "in vitro scratch assay within 24 h",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "tannic acid immunomodulatory effects and Cur@TA-Gel treatment",
+      "response_property": "macrophage M2 polarization",
+      "direction": "↑",
+      "material_family": "LPS-induced RAW 264.7 macrophages and mouse wound tissue",
+      "scope_features": "Cur@TA-Gel and Cur@TA-Gel + NIR groups",
+      "support_list": [
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "Cur@TA-Gel hydrogel suppressing inflammation",
+      "response_property": "radiation dermatitis wound repair",
+      "direction": "↑",
+      "material_family": "KM mouse radiation dermatitis model",
+      "scope_features": "45 Gy X-ray-induced skin injury treatment",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    }
+  ]
+}

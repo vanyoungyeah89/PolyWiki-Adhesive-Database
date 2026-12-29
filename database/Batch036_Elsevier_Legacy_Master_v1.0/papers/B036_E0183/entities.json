@@ -1,0 +1,751 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "curcumin",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "N-vinylpyrrolidone",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "hydroxyl-capped polydimethylsiloxane",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "fumed silica nanoparticles",
+      "material_type": "inorganic_nanoparticle",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "acryloyl chloride",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "carbon disulfide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "2-bromo-2-methylpropionic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "monosubstituted acrylated curcumin",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "silica chain transfer agent SiO2-CS2-COOH",
+      "material_type": "surface_modified_inorganic_nanoparticle",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "SiO2-g-(PCurA-co-PVP)",
+      "material_type": "grafted_nanocomposite",
+      "components": [
+        {
+          "ref": "MC_009",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_008",
+          "role": "grafted_comonomer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "grafted_comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PDMS/SiO2-X coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "matrix",
+          "amount": 9.5,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_010",
+          "role": "active_filler",
+          "amount": 0.5,
+          "unit": "g"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "PDMS/SiO2 control coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_009",
+          "role": "filler"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "synthesis of acrylated curcumin CurA",
+      "material_type": "synthesis",
+      "material": "MC_008",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "ordered_operations": [
+        "dissolve curcumin in THF",
+        "add triethylamine at room temperature and stir 5 min",
+        "add acryloyl chloride dropwise in an ice-water bath",
+        "stir at room temperature for 1 h",
+        "quench with ice water and extract with ethyl acetate",
+        "wash, dry, filter and concentrate",
+        "purify by column chromatography"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "synthesis of xanthate-modified silica SiO2-CS2-COOH",
+      "material_type": "synthesis",
+      "material": "MC_009",
+      "inputs": [
+        "MC_004",
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "ordered_operations": [
+        "disperse silica in toluene by ultrasonication 20 min",
+        "add NaOH and stir 30 min at room temperature",
+        "add CS2 dropwise and stir at 50 °C for 6 h",
+        "add 2-bromoisobutyric acid and stir 18 h",
+        "centrifuge at 7500 rpm for 15 min",
+        "wash alternately with water and ethanol three times",
+        "dry under vacuum at 50 °C for 24 h"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "RAFT graft polymerization on silica surface",
+      "material_type": "synthesis",
+      "material": "MC_010",
+      "inputs": [
+        "MC_009",
+        "MC_008",
+        "MC_002"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "ordered_operations": [
+        "ultrasonic dispersion of SiO2-CS2-COOH in toluene for 10 min",
+        "add CurA and NVP",
+        "initiate with AIBN",
+        "freeze-thaw dewater and deoxygenate",
+        "react overnight at 85 °C under N2",
+        "centrifuge and purify with ethanol three times",
+        "dry in vacuum oven at 50 °C for 24 h"
+      ],
+      "initiator": "AIBN (0.26 g, 1.59 mmol)",
+      "temperature": "85 °C",
+      "atmosphere": "N_2",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "preparation of PDMS/SiO2-X coating",
+      "material_type": "processing",
+      "material": "MC_011",
+      "inputs": [
+        "MC_010",
+        "MC_003"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "ordered_operations": [
+        "disperse 0.5 g SiO2-X in THF by ultrasonication 10 min",
+        "add 9.5 g PDMS and stir 10 min",
+        "pour into PTFE mold",
+        "vacuum-dry and cure"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "preparation of PDMS/SiO2 control coating",
+      "material_type": "processing",
+      "material": "MC_012",
+      "inputs": [
+        "MC_009",
+        "MC_003"
+      ],
+      "products": [
+        "MC_012"
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "preparation of real-sea test coating on epoxy-primed plate",
+      "material_type": "processing",
+      "material": "MC_011",
+      "inputs": [
+        "MC_010",
+        "MC_003"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "ordered_operations": [
+        "disperse 0.25 g SiO2-g-(PCurA-co-PVP) in THF by ultrasonication",
+        "mix with 4.75 g PDMS and stir 10 min",
+        "brush onto epoxy-primer-coated epoxy resin plate"
+      ],
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "1H NMR of CurA (400 MHz, CDCl3)",
+      "material_type": "characterization_protocol",
+      "instrument": "Bruker 400 MHz NMR spectrometer",
+      "sample_amount": "10 mg",
+      "deuterated_reagent": "suitable deuterated reagent",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "FTIR (KBr pellet, 4000-400 cm-1)",
+      "material_type": "characterization_protocol",
+      "instrument": "Bruker TENSOR II",
+      "sample_preparation": "KBr pellet method",
+      "range": "4000–400 cm^−1",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "XPS of silica nanoparticles",
+      "material_type": "characterization_protocol",
+      "instrument": "Thermo Fisher XPS equipment",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "TGA (30-800 °C, 10 °C/min)",
+      "material_type": "characterization_protocol",
+      "instrument": "FTA449F5 thermogravimetric analyzer (Netzsch, Germany)",
+      "sample_amount": "approximately 5 mg",
+      "temperature_range": "30 to 800 °C",
+      "heating_rate": "10 °C·min^−1",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "SEM/EDS surface morphology",
+      "material_type": "characterization_protocol",
+      "instrument": "ZEISS Sigma 360 field emission scanning electron microscope",
+      "sample_preparation": "sputter-coated with gold",
+      "accelerating_voltage": "3.00 kV",
+      "working_distance": "8.1 mm",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "AFM surface roughness (5 × 5 μm2, 3 positions)",
+      "material_type": "characterization_protocol",
+      "instrument": "Bruker Multimode 8 AFM",
+      "scan_area": "5 × 5 μm^2",
+      "positions_per_sample": "3",
+      "analysis_software": "NanoScope Analysis 3.0",
+      "parameter": "Rq",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "static water contact angle (2 μL)",
+      "material_type": "characterization_protocol",
+      "instrument": "JC2000D2 contact angle goniometer",
+      "droplet_volume": "2 μL",
+      "measurements_per_sample": "three different locations",
+      "reported_value": "average",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "surface energy by OWRK (diiodomethane, 2 μL)",
+      "material_type": "characterization_protocol",
+      "method": "OWRK",
+      "probe_liquid": "diiodomethane (CH₂I₂)",
+      "instrument": "JC2000D2",
+      "droplet_volume": "2 μL",
+      "measurements_per_sample": "three different locations",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "tensile test (25 × 4 mm film, 5 mm/min)",
+      "material_type": "mechanical_test_protocol",
+      "instrument": "Instron 5967 Universal Material Tester (USA)",
+      "specimen": "25 mm × 4 mm film",
+      "tensile_rate": "5 mm·min^−1",
+      "transducer": "1 kN",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "weight loss rate in natural seawater",
+      "material_type": "degradation_test_protocol",
+      "specimen": "2 cm × 2 cm films",
+      "medium": "natural seawater",
+      "drying_temperature": "55 °C",
+      "weighing": "after reaching a constant weight",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "sustained release of antifoulants (UV-vis)",
+      "material_type": "release_test_protocol",
+      "specimen": "2 cm × 2 cm membrane",
+      "medium": "artificial seawater solution, regular solution changes",
+      "extraction": "three times with ethyl acetate",
+      "analysis": "UV–visible spectrophotometer absorbance at maximum absorption wavelength",
+      "quantification": "standard curve (Fig. S3)",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "bacterial adhesion test (plate spreading)",
+      "material_type": "biological_test_protocol",
+      "species": "Staphylococcus aureus, Escherichia coli, Vibrio fischeri",
+      "bacterial_solution_volume": "10 mL",
+      "concentration": "10^7 CFU·mL^−1",
+      "incubation": "water bath shaker at 30 °C for 18 h",
+      "rinsing": "sterile PBS",
+      "sonication": "5 min in 5 mL sterile PBS",
+      "dilution": "10-fold, 20 μL applied to solid culture medium",
+      "plate_incubation": "30 °C for 18 h (inverted)",
+      "replicates": "three parallel replicates per group",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "anti-protein adsorption (FITC-BSA)",
+      "material_type": "biological_test_protocol",
+      "specimen": "2.0 cm × 2.0 cm × 0.1 cm coated samples",
+      "solution": "10 mL FITC-BSA",
+      "concentration": "0.1 mg·mL^−1",
+      "incubation": "in the dark at 25 °C for 4 h",
+      "rinsing": "PBS",
+      "imaging": "inverted fluorescence microscope, three random fields of view per sample",
+      "analysis": "Image J fluorescence area",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "TP_014",
+      "name": "anti-algal adhesion test (7 days)",
+      "material_type": "biological_test_protocol",
+      "specimen": "2 cm × 2 cm coated samples",
+      "algal_density": "10^5 cell·mL^−1",
+      "incubation": "16 °C, 12 h:12 h light-dark photoperiod, 7 days, static",
+      "fixation": "20 mL of 2.5 wt% glutaraldehyde at 4 °C for 4 h",
+      "staining": "0.05 g·L^−1 propidium iodide in the dark for 30 min",
+      "imaging": "inverted fluorescence microscope, three random fields of view per sample",
+      "analysis": "Image J fluorescence area",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "TP_015",
+      "name": "real-sea pegboard test (Xiaoshi island, 180 days)",
+      "material_type": "field_test_protocol",
+      "site": "Xiaoshi island (Weihai)",
+      "substrate": "epoxy resin board coated with epoxy primer",
+      "immersion_depth": "2 m below the sea surface",
+      "duration": "180 days",
+      "inspection": "periodic removal to observe fouling organisms, photographs taken",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_001",
+      "property": "yield",
+      "value": 55,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "protocol": "TP_004",
+      "property": "mass_loss_30_to_800_degC",
+      "value": 0.26,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "mass_loss_30_to_800_degC",
+      "value": 18.06,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "mass_loss_30_to_800_degC",
+      "value": 47.36,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "total_organic_content",
+      "value": 47.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_012",
+      "process": "PC_005",
+      "protocol": "TP_006",
+      "property": "surface_roughness_Rq",
+      "value": 8.42,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "surface_roughness_Rq",
+      "value": 13.8,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "property": "surface_energy",
+      "value": 25.48,
+      "unit": "mJ·m^−2",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "property": "tensile_strength",
+      "value": 0.796,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "property": "elongation_at_break",
+      "value": 458,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_012",
+      "property": "bacterial_inhibition_rate",
+      "value": 95,
+      "unit": "%",
+      "value_type": "lower_bound",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_013",
+      "property": "anti_protein_adsorption_rate",
+      "value": 72.34,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_014",
+      "property": "algal_desorption_rate",
+      "value": 89.65,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Incorporation of modified silica nanoparticles into the PDMS matrix, improving dispersion of the silica filler",
+      "response_property": "mechanical properties (tensile strength)",
+      "direction": "increase",
+      "material_family": "PDMS/surface-modified silica nanocomposite coatings",
+      "scope_features": "PDMS matrix reinforced with surface-modified silica nanoparticles; comparison with pure PDMS",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "NVP content increasing the hydrophilic–hydrophobic contrast between hydrophilic NVP and hydrophobic CurA, promoting phase separation",
+      "response_property": "surface roughness",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite antifouling coatings",
+      "scope_features": "Copolymerization of hydrophilic NVP with hydrophobic CurA on silica surface; observed as NVP content increases",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Hydrolysis of ester bonds in the coating and exposure of hydrophilic PVP chain segments",
+      "response_property": "surface energy",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite coatings",
+      "scope_features": "After hydrolysis of the ester bonds within the coating; compared with PDMS/SiO2 control",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Hydrolysis of ester bonds in the heterogeneous silica-modified polymer network, leading to polymer chain cleavage and release of Cur, with exposure of hydrophilic NVP segments enhancing the surface hydration layer",
+      "response_property": "weight loss behavior/self-polishing",
+      "direction": "non-monotonic",
+      "material_family": "PDMS/SiO2-X self-polishing antifouling coatings",
+      "scope_features": "Later stage of immersion (>72 h) in seawater; early stage attributed to residual unpolymerized monomers and low-boiling solvents",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Hydrolysis of ester bonds in the polymer segments after depletion of unpolymerized monomers",
+      "response_property": "sustained release of antifouling agent",
+      "direction": "non-monotonic",
+      "material_family": "PDMS/SiO2-X antifouling coatings",
+      "scope_features": "Initial phase (0–3 days) unstable release attributed to unpolymerized monomers; after monomer depletion, slow continuous release; Cur release rate positively correlated with additive amount",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Low surface energy hydrophobic surface combined with lotus-leaf-like micro-nano rough structure",
+      "response_property": "self-cleaning ability (removal of solid and liquid contaminants)",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite coatings",
+      "scope_features": "Under water flow flushing; hydrophobic low-surface-energy surface and micro-nano rough structure",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Triple synergistic mechanisms: low-surface-energy hydrophobic surface fouling release; hydrolysis of Cur/NVP-modified silica releasing agents; β-diketone moiety of Cur targeting FtsZ to disrupt bacterial division; NVP forming a dense hydration layer by hydrogen bonding",
+      "response_property": "antibacterial performance",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite antifouling coatings",
+      "scope_features": "Tested against Gram-positive, Gram-negative, and marine-specific bacteria; PDMS/SiO2-3 contains highest Cur and NVP amounts",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Exposure of hydrophilic NVP component after hydrolysis, forming a tight hydration layer on the surface",
+      "response_property": "anti-protein adsorption",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite coatings",
+      "scope_features": "Protein adsorption decreases with increase of NVP; hydration layer must be disrupted for protein adhesion",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Hydration layer formed by PVP chain segments hindering diatom attachment through physical repulsion, and PCurA chain segments continuously releasing antifouling active ingredients",
+      "response_property": "anti-algal adhesion",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite coatings",
+      "scope_features": "Diatom adhesion on silica-modified coatings bonded with CurA and NVP; compared with PDMS/SiO2 control",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "Triple synergistic antifouling mechanism: low surface energy promoting desorption under dynamic water flow; NVP groups exposed after hydrolysis forming a dense hydration layer blocking initial adsorption of proteins; hydrolytic cleavage of ester bonds continuously releasing Cur to inhibit bacterial colonization",
+      "response_property": "real-sea antifouling performance",
+      "direction": "increase",
+      "material_family": "PDMS/SiO2-X composite coatings",
+      "scope_features": "180-day real marine immersion test at Xiaoshi island (Weihai); PDMS/SiO2-3 with high Cur and NVP content",
+      "support_list": [
+        "PR_011",
+        "PR_012",
+        "PR_013"
+      ],
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "gelatin",
+      "material_type": "natural",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic acid (AA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "acrylamide (AM)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "glycerol",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Fe(NO3)3·9H2O",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "ammonium persulfate (APS)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "P(AA-co-AM)",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "comonomer",
+          "amount": "3.0",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "Gelatin/P(AA-co-AM) hydrogel",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "G_2P_3Fe_0.1 hydrogel",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "ionic crosslinker"
+        },
+        {
+          "ref": "MC_004",
+          "role": "additive"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "one-step synthesis of Gelatin/P(AA-co-AM)-Fe3+ hydrogels",
+      "material": "MC_009",
+      "stage": "synthesis",
+      "inputs": [
+        {
+          "ref": "MC_002",
+          "role": "comonomer",
+          "amount": "3.0",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_003",
+          "role": "comonomer",
+          "basis": "AM:AA mass ratio 0 to 3"
+        },
+        {
+          "ref": "MC_005",
+          "role": "ionic crosslinker",
+          "amount": "3",
+          "unit": "mL"
+        },
+        {
+          "ref": "MC_001",
+          "role": "matrix",
+          "basis": "0 to 3 wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "additive",
+          "amount": "2",
+          "unit": "g"
+        },
+        {
+          "ref": "MC_006",
+          "role": "initiator",
+          "amount": "0.05",
+          "unit": "g"
+        }
+      ],
+      "products": [
+        {
+          "ref": "MC_009"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "mold curing of pre-gel solutions",
+      "material": "MC_009",
+      "stage": "synthesis",
+      "source_process_ref": "PC_001",
+      "products": [
+        {
+          "ref": "MC_009"
+        }
+      ],
+      "form": "hydrogel in 50 mm × 50 mm × 2 mm molds",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "tensile mechanical testing",
+      "instrument": "AGS-X universal testing machine (Shimadzu, Japan)",
+      "parameters": {
+        "temperature": "25 ± 2 ℃",
+        "tensile_speed": "150 mm min^−1",
+        "specimen_geometry": "dumbbell shapes (length: 17 mm, width: 4 mm, thickness: 1 mm)",
+        "replicates": "Three samples of each hydrogel were tested"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "loading–unloading fatigue and self-recovery tests",
+      "parameters": {
+        "speed": "150 mm min^−1",
+        "tensile_strain": "300 %",
+        "compressive_strain": "60 %",
+        "specimen_geometry": "Dumbbell-shaped and cylindrical (height: 1 cm; diameter: 1 cm)"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "self-healing test",
+      "parameters": {
+        "contact_temperature": "25 ± 2 °C",
+        "contact_time": "12 h",
+        "surface_condition": "covered with a plastic film to prevent water loss"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "moisture-retention and anti-swelling test",
+      "parameters": {
+        "storage_temperature": "25 °C",
+        "relative_humidity": "40 %",
+        "immersion_solution": "NaCl (0.9 %) solution"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "freeze-resistance tensile test",
+      "parameters": {
+        "freezing_temperature": "− 20 °C",
+        "freezing_time": "24 h"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "strain-response measurement",
+      "instrument": "universal testing machine coupled with an electrochemical workstation (CHI660B, Chenhua Inc., Shanghai, China)",
+      "parameters": {
+        "constant_potential": "0.1 V",
+        "measurement_signal": "current–time (i − t) curves",
+        "sensitivity_formula": "GF = Δ R / R 0 / ε"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "FTIR characterization",
+      "instrument": "FTIR 8400S spectrometer (Shimadzu, Japan)",
+      "parameters": {
+        "range": "4000––200 cm^−1",
+        "sample_preparation": "KBr pellets"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "XPS characterization",
+      "instrument": "Thermo-VG Scientific ESCALAB 250 photoelectron spectrometer (ThermoFisher Scientific, USA)",
+      "parameters": {
+        "source": "monochromatized Al Kα source"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "tensile_stress_at_break",
+      "value": 3.55,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "toughness",
+      "value": 8.82,
+      "unit": "MJ m^−3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 569,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "compressive_strength",
+      "value": 3.9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity",
+      "value": 0.37,
+      "unit": "S m^−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 2.75,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 1.9,
+      "unit": "dimensionless",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "response_time",
+      "value": 0.26,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "recovery_time",
+      "value": 0.41,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "self_healing_efficiency",
+      "value": 89,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "peak_stress_retention",
+      "value": 87.8,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tensile_stress_recovery",
+      "value": 97.2,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tensile_stress_recovery",
+      "value": 99.6,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "compression_stress_recovery",
+      "value": 96.9,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "compression_stress_recovery",
+      "value": 99.8,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "energy_dissipation",
+      "value": 0.34,
+      "unit": "MJ m^−3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "energy_dissipation",
+      "value": 0.31,
+      "unit": "MJ m^−3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "moisture_retention",
+      "value": 97,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "freeze_resistance_stress_recovery",
+      "value": 94.3,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "equilibrium_swelling_ratio",
+      "value": 164,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "equilibrium_swelling_ratio",
+      "value": 133,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "equilibrium_swelling_ratio",
+      "value": 149,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "swelling_ratio",
+      "value": 420,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "response_time",
+      "value": 0.54,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_009",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "response_time",
+      "value": 0.6,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Fe^3+与–COOH基团之间的配位相互作用",
+      "response_property": "tensile_stress_at_break",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "Fe^3+ concentration-dependent; observed when Fe^3+ concentration increases from 0.01 to 0.1 mol/L",
+      "support_list": [
+        "PR_001"
+      ],
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Fe^3+与–COOH基团之间的配位相互作用",
+      "response_property": "toughness",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "Fe^3+ concentration-dependent; observed when Fe^3+ concentration increases from 0.01 to 0.1 mol/L",
+      "support_list": [
+        "PR_002"
+      ],
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Fe^3+ concentration-dependent ionic conductivity",
+      "response_property": "electrical_conductivity",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "observed when Fe^3+ concentration increases from 0.01 to 0.1 mol/L",
+      "support_list": [
+        "PR_005"
+      ],
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Fe^3+ ionic crosslinking",
+      "response_property": "self_healing_efficiency",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "observed at room temperature; Fe^3+ concentration from 0.01 to 0.1 mol/L",
+      "support_list": [
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Inorganic salts reducing the freezing point of water",
+      "response_property": "freeze_resistance_stress_recovery",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ organic hydrogels",
+      "scope_features": "Fe^3+ concentration from 0.01 to 0.1 mol/L; glycerol-containing system",
+      "support_list": [
+        "PR_019"
+      ],
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "High Fe^3+ concentration reducing ice crystal formation during freezing",
+      "response_property": "freeze_resistance_stress_recovery",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "Fe^3+ concentration from 0.01 to 0.1 mol/L",
+      "support_list": [
+        "PR_019"
+      ],
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Fe^3+ concentration-dependent electrical conductivity",
+      "response_property": "gauge_factor",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "strains from 0 % to 500 %",
+      "support_list": [
+        "PR_007"
+      ],
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Reaction of Fe^3+ with NaOH leading to destruction of the hydrogel network structure",
+      "response_property": "swelling_ratio",
+      "direction": "increases",
+      "material_family": "G_2P_3Fe_0.1 hydrogel",
+      "scope_features": "in 0.1 mol/L NaOH solution",
+      "support_list": [
+        "PR_023"
+      ],
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Thermal excitation enabling bound ions to overcome polymer-chain barriers and move freely",
+      "response_property": "electrical_conductivity",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "temperature-response behavior of electronic-skin hydrogel",
+      "support_list": [
+        "PR_024",
+        "PR_025"
+      ],
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "Freezing of free water inhibiting ion movement inside the hydrogel",
+      "response_property": "electrical_resistance",
+      "direction": "increases",
+      "material_family": "Gelatin/P(AA-co-AM)-Fe^3+ hydrogels",
+      "scope_features": "under cold stimuli",
+      "support_list": [
+        "PR_025"
+      ],
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    }
+  ]
+}

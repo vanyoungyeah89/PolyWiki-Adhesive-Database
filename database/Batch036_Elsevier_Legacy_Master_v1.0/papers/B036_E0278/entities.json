@@ -1,0 +1,781 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Gallium-based liquid metal (GLM, 80% Ga / 20% In)",
+      "material_type": "inorganic",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Polydimethylsiloxane (PDMS, Sylgard 184)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Triisopropylsilyl methacrylate (TISM)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "Tannic acid (TA)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "Polyethylenimine (PEI, Mn ≈ 10,000 Da)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "GLM-PEI (poly(TA/PEI)-functionalized GLM nanodroplets)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "core"
+        },
+        {
+          "ref": "MC_004",
+          "role": "shell component"
+        },
+        {
+          "ref": "MC_005",
+          "role": "shell component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "GLM-TISM (TISM-functionalized GLM nanodroplets)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "substrate"
+        },
+        {
+          "ref": "MC_003",
+          "role": "zwitterionic precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "PDMS@GLM-TISM nanocomposite coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "functional filler",
+          "amount": "1",
+          "unit": "wt%",
+          "basis": "based on the mass of Sylgard 184 silicone elastomer base"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PDMS@GLM coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_001",
+          "role": "filler"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PDMS@GLM-PEI coating",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_006",
+          "role": "filler"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "GLM-TISM-Hydrolyzed (zwitterionic-functionalized GLM)",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "precursor"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of GLM-PEI via TA assembly and Schiff-base/Michael reaction",
+      "material_type": "not_applicable",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_004",
+        "MC_005"
+      ],
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "Sonication",
+          "duration": "30 min",
+          "details": "GLM (200 mg), TA (50 mg), and PEI (50 mg) added to 15 ml Tris buffer solution/ethanol (1/1, v/v) mixture"
+        },
+        {
+          "operation": "Stirring",
+          "duration": "24 h",
+          "details": "to complete the reaction (Schiff-base reaction and/or Michael addition)"
+        },
+        {
+          "operation": "Centrifugation and washing",
+          "details": "purify with water and ethanol"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of GLM-TISM via aza-Michael addition",
+      "material_type": "not_applicable",
+      "material": "MC_007",
+      "inputs": [
+        "MC_006",
+        "MC_003"
+      ],
+      "source_process_ref": "PC_001",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "Mixing and degassing",
+          "duration": "20 min",
+          "details": "GLM-PEI mixed with TISM (1 g), degassed under N2 atmosphere in a dry flask"
+        },
+        {
+          "operation": "Sealed stirring",
+          "duration": "7 days",
+          "details": "aza-Michael addition of TISM to amine groups"
+        },
+        {
+          "operation": "Washing, centrifugation and vacuum drying",
+          "details": "washed with water and ethanol by centrifugation; dried under vacuum at 35 °C to obtain powder"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Fabrication of PDMS@GLM-TISM coating",
+      "material_type": "not_applicable",
+      "material": "MC_008",
+      "inputs": [
+        "MC_007"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "Mixing in n-hexane",
+          "details": "GLM-TISM (1 wt%, based on mass of Sylgard 184 base) and n-hexane (50 wt%) stirred to homogeneous solution"
+        },
+        {
+          "operation": "Addition of Sylgard 184 base and stirring",
+          "duration": "1 min"
+        },
+        {
+          "operation": "Addition of curing agent (10 wt%) and stirring",
+          "duration": "5 min"
+        },
+        {
+          "operation": "Coating on glass panels",
+          "details": "25 × 38 mm^2"
+        },
+        {
+          "operation": "Curing in oven",
+          "duration": "3 h",
+          "temperature": "80 °C"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Preparation of PDMS@GLM and PDMS@GLM-PEI comparison coatings",
+      "material_type": "not_applicable",
+      "inputs": [
+        "MC_001",
+        "MC_006"
+      ],
+      "products": [
+        "MC_009",
+        "MC_010"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "Prepared in a similar manner to PDMS@GLM-TISM"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "In-situ hydrolysis of GLM-TISM in artificial seawater",
+      "material_type": "not_applicable",
+      "material": "MC_011",
+      "inputs": [
+        "MC_007"
+      ],
+      "source_process_ref": "PC_002",
+      "stage": "post-treatment",
+      "operations": [
+        {
+          "operation": "Immersion in artificial seawater (ASW)",
+          "duration": "3 days",
+          "details": "hydrolysis of triisopropylsilyl groups to zwitterionic groups"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "SEM characterization",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "TEM characterization",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Zeta potential measurement",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "XPS analysis",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Bacterial culture and colony counting assay",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Microalgae adhesion assay",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Electrochemical impedance spectroscopy (EIS)",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Friction and wear test",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Scratch self-healing observation by optical microscopy",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "ATR-FTIR analysis",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Elemental mapping by SEM-EDS",
+      "material_type": "not_applicable",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "average particle size",
+      "value": 613.8,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "average particle size",
+      "value": 327.3,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "polymer shell thickness",
+      "value": 17,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "zeta potential",
+      "value": -2.26,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "zeta potential",
+      "value": 38.1,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "protocol": "TP_004",
+      "property": "C/Ga ratio",
+      "value": 2.45,
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "protocol": "TP_004",
+      "property": "C/Ga ratio",
+      "value": 44.9,
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_011",
+      "process": "PC_005",
+      "protocol": "TP_004",
+      "property": "C/Ga ratio",
+      "value": 17.4,
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "bactericidal efficacy against S. aureus",
+      "value": ">99.7",
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "bactericidal efficacy against E. coli",
+      "value": 99.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_002",
+      "protocol": "TP_006",
+      "property": "Porphyridium adhesion density",
+      "value": 369.1,
+      "unit": "mm^-2",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "Porphyridium adhesion density",
+      "value": 34.4,
+      "unit": "mm^-2",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_002",
+      "protocol": "TP_005",
+      "property": "adherent E. coli density",
+      "value": 1350000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "adherent E. coli density",
+      "value": 653000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "adherent E. coli density",
+      "value": 335000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "adherent E. coli density",
+      "value": 115000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_002",
+      "protocol": "TP_005",
+      "property": "adherent S. aureus density",
+      "value": 1030000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "adherent S. aureus density",
+      "value": 538000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "adherent S. aureus density",
+      "value": 227000.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "adherent S. aureus density",
+      "value": 41500.0,
+      "unit": "cells/cm^2",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "Dunaliella adhesion reduction",
+      "value": 71,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "Porphyridium adhesion reduction",
+      "value": 77,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "scratch disappearance time",
+      "value": 8,
+      "unit": "h",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "|Z|_0.01 after scratch",
+      "value": 100000.0,
+      "unit": "Ohm•cm^2",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "coefficient of friction decrease in aqueous medium",
+      "value": 15.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_002",
+      "protocol": "TP_008",
+      "property": "coefficient of friction decrease in aqueous medium",
+      "value": 6.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Ga3+ ions released by GLM-TISM penetrate and diffuse intracellularly and replace iron-dependent enzymes within bacteria",
+      "response_property": "antibacterial activity against S. aureus and E. coli",
+      "direction": "↑",
+      "material_family": "GLM-TISM nanodroplets",
+      "scope_features": "S. aureus and E. coli co-culture antibacterial assay",
+      "support_list": [
+        "PR_009",
+        "PR_010"
+      ],
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydration layer confined within hydrolyzed zwitterionic polymer groups",
+      "response_property": "microalgal antifouling performance (Porphyridium adhesion)",
+      "direction": "↑",
+      "material_family": "GLM-TISM",
+      "scope_features": "Porphyridium assay after hydrolysis of GLM-TISM",
+      "support_list": [
+        "PR_011",
+        "PR_012"
+      ],
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "repulsive hydration force from zwitterionic groups generated by hydrolysis of GLM-TISM, together with residual GLM resistance",
+      "response_property": "bacterial adhesion resistance and antibacterial efficacy of PDMS@GLM-TISM coating",
+      "direction": "↑",
+      "material_family": "PDMS@GLM-TISM nanocomposite coating",
+      "scope_features": "E. coli and S. aureus adhesion on hydrolyzed PDMS@GLM-TISM coating",
+      "support_list": [
+        "PR_016",
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "repulsive hydration force of zwitterionic groups in hydrolyzed GLM-TISM",
+      "response_property": "algae adhesion resistance of PDMS@GLM-TISM coating",
+      "direction": "↑",
+      "material_family": "PDMS@GLM-TISM nanocomposite coating",
+      "scope_features": "Dunaliella and Porphyridium adhesion on PDMS coating",
+      "support_list": [
+        "PR_021",
+        "PR_022"
+      ],
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "PDMS elasticity pulling fracture ends together and exposed GLM initiating polymerization of vinyl groups (Si-CH=CH2)",
+      "response_property": "self-healing of PDMS@GLM-TISM coating",
+      "direction": "↑",
+      "material_family": "PDMS@GLM-TISM coating",
+      "scope_features": "Scratched PDMS@GLM-TISM coating at room temperature",
+      "support_list": [
+        "PR_023"
+      ],
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "hydration of zwitterions and strong dipolar water molecules forming a hydrated lubricating film around GLM-TISM",
+      "response_property": "lubricity (reduction of coefficient of friction in aqueous medium)",
+      "direction": "↑",
+      "material_family": "PDMS@GLM-TISM coating",
+      "scope_features": "Aqueous medium friction test",
+      "support_list": [
+        "PR_025",
+        "PR_026"
+      ],
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    }
+  ]
+}

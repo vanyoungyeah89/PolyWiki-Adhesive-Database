@@ -1,0 +1,627 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "cordierite honeycomb monolith",
+      "material_type": "natural",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "branched polyethylenimine (PEI), average molecular weight 800 g mol−1",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "poly(vinyl alcohol) (PVA), 80% hydrolyzed, average molecular weight 9000–10,000 g mol−1",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "deionized water",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "optimized PEI/PVA/H2O coating formulation (40 wt% PEI, 5 wt% PVA, 55 wt% water)",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "active amine phase",
+          "amount": "40",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "binder",
+          "amount": "5",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_004",
+          "role": "solvent",
+          "amount": "55",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PEI/PVA-coated cordierite honeycomb monolith",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "structured substrate",
+          "amount": "58.8",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "active amine phase in coating",
+          "amount": "36.6",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "binder in coating",
+          "amount": "4.6",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Aqueous dip-coating functionalization of cordierite monolith with PEI/PVA",
+      "material_type": "synthesis",
+      "material": "MC_006",
+      "inputs": [
+        "MC_001",
+        "MC_005"
+      ],
+      "preparation_inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "operations": [
+        "Dissolve PEI and PVA in deionized water under continuous stirring until a homogeneous suspension is obtained",
+        "Immerse monoliths in the coating solution for 2 h",
+        "Remove excess coating solution",
+        "Dry under mild vacuum (5 mmHg) at 60 °C for 3 h",
+        "Cool to room temperature"
+      ],
+      "parameters": {
+        "immersion_time": "2 h",
+        "drying_pressure": "5 mmHg",
+        "drying_temperature": "60 °C",
+        "drying_time": "3 h",
+        "coating_cycles": 1
+      },
+      "form": "coated cordierite honeycomb monolith",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "DVS preconditioning of PEI/PVA-coated monolith",
+      "material_type": "post-treatment",
+      "material": "MC_006",
+      "source_process_ref": "PC_001",
+      "operations": [
+        "Condition sample under flowing inert atmosphere to remove previously adsorbed species"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Cyclic adsorption–desorption testing of PEI/PVA-coated monolith",
+      "material_type": "post-treatment",
+      "material": "MC_006",
+      "source_process_ref": "PC_001",
+      "operations": [
+        "Adsorb CO_2 at 35 °C and 85% RH using 400 ppm CO_2 in N_2",
+        "Regenerate at 110 °C under flowing N_2 for 3 h in dry condition",
+        "Repeat adsorption–desorption sequence for 30 consecutive cycles"
+      ],
+      "parameters": {
+        "adsorption_temperature": "35 °C",
+        "adsorption_relative_humidity": "85% RH",
+        "CO_2_concentration": "400 ppm CO_2 in N_2",
+        "regeneration_temperature": "110 °C",
+        "regeneration_time": "3 h",
+        "cycles": 30
+      },
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Gravimetric CO_2 adsorption in Dynamic Vapor Sorption analyzer",
+      "material": "MC_006",
+      "source_process_ref": "PC_002",
+      "technique": "Dynamic Vapor Sorption analyzer (DVS Resolution, Surf Meas Syst UK)",
+      "specimen_preparation": "Small specimens cut from the original 100 cpsi cordierite honeycomb monolith while preserving their six-channel configuration",
+      "environment": {
+        "gas_stream": "400 ppm CO_2 in N_2",
+        "temperature_range": "25–40 °C",
+        "relative_humidity_range": "dry conditions to 85% RH"
+      },
+      "acquisition": {
+        "measurement": "gravimetric change in sample mass recorded continuously",
+        "adsorption_period": "600 min"
+      },
+      "procedure": [
+        "Sequential pretreatment",
+        "H2O adsorption followed by humid CO_2 adsorption"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Thermogravimetric analysis of PEI/PVA-coated monolith",
+      "material": "MC_006",
+      "technique": "Thermogravimetric analysis (TGA)",
+      "environment": {
+        "atmosphere": "inert atmosphere",
+        "temperature_range": "room temperature to 700 °C"
+      },
+      "acquisition": {
+        "measurement": "mass-loss profile"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "N2 adsorption–desorption physisorption analysis",
+      "material": "MC_006",
+      "technique": "N_2 adsorption–desorption measurements",
+      "acquisition": {
+        "properties": "Brunauer–Emmett–Teller (BET) surface area, pore volume, and pore structure characteristics"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "X-ray diffraction analysis of monolith crystalline structure",
+      "material": "MC_006",
+      "technique": "X-ray diffraction (XRD)",
+      "acquisition": {
+        "properties": "crystalline structure of the monolithic substrate"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Fourier-transform infrared spectroscopy of coated monolith",
+      "material": "MC_006",
+      "technique": "Fourier-transform infrared spectroscopy (FTIR)",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Field-emission scanning electron microscopy of monolith morphology",
+      "material": "MC_006",
+      "technique": "Scanning electron microscopy (SEM)",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.25,
+      "unit": "mmol g−1 adsorbent",
+      "conditions": "400 ppm CO2, 25 °C, 1 bar, dry DAC conditions",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_006",
+      "process": "PC_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.28,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 40 °C, dry DAC conditions",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "BET surface area",
+      "value": 25.6,
+      "unit": "m2 g−1",
+      "specimen": "bare cordierite monolith",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "BET surface area",
+      "value": 25.3,
+      "unit": "m2 g−1",
+      "specimen": "PEI/PVA-coated monolith",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "total pore volume",
+      "value": 0.032,
+      "unit": "cm3 g−1",
+      "specimen": "bare cordierite monolith",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "total pore volume",
+      "value": 0.027,
+      "unit": "cm3 g−1",
+      "specimen": "PEI/PVA-coated monolith",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "dominant mesopore diameter",
+      "value": 2.8,
+      "unit": "nm",
+      "specimen": "PEI/PVA-coated monolith",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "total organic content",
+      "value": 41.2,
+      "unit": "wt%",
+      "basis": "relative to sample mass remaining at 200 °C (moisture-corrected basis)",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "residual inorganic fraction",
+      "value": 58.8,
+      "unit": "wt%",
+      "basis": "relative to sample mass remaining at 200 °C (moisture-corrected basis)",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "estimated PEI loading",
+      "value": 36.6,
+      "unit": "wt%",
+      "basis": "estimated from TGA total organic content assuming nominal PEI:PVA mass ratio of 40:5",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.58,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 40 °C, 10% RH, 600 min",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 1.31,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 40 °C, 85% RH, 600 min",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.154,
+      "unit": "mol CO2 mol−1 N",
+      "conditions": "400 ppm CO2, 40 °C, 85% RH, 600 min; amine efficiency",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.28,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 35 °C, dry DAC conditions",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.95,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 35 °C, 75% RH",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 1.14,
+      "unit": "mmol g−1",
+      "conditions": "400 ppm CO2, 35 °C, 85% RH",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "process": "PC_003",
+      "property": "cyclic retention of CO2 uptake",
+      "value": 95,
+      "unit": "%",
+      "conditions": "after 30 adsorption–desorption cycles at 35 °C and 85% RH",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.28,
+      "unit": "mmol g−1",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 0.95,
+      "unit": "mmol g−1",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 1.14,
+      "unit": "mmol g−1",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "apparent gravimetric CO2 uptake",
+      "value": 1.31,
+      "unit": "mmol g−1",
+      "specimen": "PEI/PVA-coated cordierite monolith",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_006",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "amine efficiency",
+      "value": 0.154,
+      "unit": "mol CO2 mol−1 N",
+      "specimen": "PEI/PVA-coated cordierite monolith",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "increasing density of accessible amine functionalities with PEI loading",
+      "response_property": "CO2 uptake capacity",
+      "direction": "↑",
+      "scope_features": "PVA-bonded structured monoliths under dry direct air capture conditions; effect reverses at excessive PEI loading due to thicker, more viscous coating layers increasing mass-transfer resistance and reducing accessibility of internal amine sites",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "excessive PEI loading leading to thicker and more viscous coating layers, mass-transfer resistance, channel obstruction, and polymer agglomeration",
+      "response_property": "CO2 uptake capacity",
+      "direction": "↓",
+      "scope_features": "PEI loadings above 40 wt% in PVA-bonded structured monoliths under DAC conditions",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "PEI molecular weight affecting amine density, polymer chain mobility, and accessibility of active sites",
+      "response_property": "CO2 adsorption performance",
+      "direction": "non-monotonic (PEI-800 highest; PEI-1200 and PEI-1800 lower)",
+      "scope_features": "PEI-functionalized structured monoliths under dry DAC conditions; higher molecular weight associated with more entangled and compact polymer network restricting CO2 diffusion",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "increasing number of coating cycles producing thicker amine layers, increasing diffusional resistance and partially obstructing monolith channels",
+      "response_property": "CO2 adsorption performance",
+      "direction": "↓",
+      "scope_features": "PEI-functionalized structured monoliths; maximum capacity after a single coating cycle, with pronounced reduction after fourth and fifth coatings",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "moderate increase in temperature enhancing PEI chain flexibility and CO2 diffusion into the amine-rich coating",
+      "response_property": "CO2 uptake capacity under dry DAC conditions",
+      "direction": "↑ (slight)",
+      "scope_features": "PEI-functionalized structured monolith examined from 25 to 40 °C under dry DAC conditions; beneficial mass-transfer effect largely compensates for thermodynamic tendency toward lower adsorption at elevated temperatures",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "higher temperature enhancing polymer segmental mobility, reducing local diffusional resistance, and facilitating CO2 access to less accessible amine groups",
+      "response_property": "CO2 uptake",
+      "direction": "↑",
+      "scope_features": "PEI-functionalized monolith within 25–40 °C under humid and varying RH conditions; kinetic and transport benefits outweigh thermodynamic adsorption penalty; author notes these effects are considered plausible explanations rather than experimentally established mechanisms",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "water participating in the CO2–amine reaction pathway to promote ammonium bicarbonate formation, plasticizing the PEI-rich layer, and facilitating proton-transfer steps",
+      "response_property": "CO2 uptake and amine efficiency",
+      "direction": "↑",
+      "scope_features": "PEI-functionalized cordierite monolith at 10–85% RH across 25–40 °C; moisture acted primarily as a performance-enhancing component without detrimental pore/channel blocking severe enough to suppress CO2 adsorption",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "synergistic interaction between higher temperature (improving PEI mobility and CO2 transport) and moisture (enhancing chemical utilization of amine sites and promoting moisture-assisted CO2 binding pathways)",
+      "response_property": "CO2 uptake",
+      "direction": "↑",
+      "scope_features": "PEI/PVA-coated monolith within the investigated 600-min adsorption period; highest uptake at 40 °C and 85% RH",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "strong adhesion of the PEI-containing layer to the cordierite substrate provided by the PVA binder, together with the structured monolith architecture",
+      "response_property": "cyclic stability of CO2 capture performance",
+      "direction": "↑",
+      "scope_features": "PEI/PVA-coated cordierite monolith over 30 consecutive adsorption–desorption cycles at 35 °C and 85% RH; PVA binder minimized amine loss and preserved accessibility of reactive amine functionalities",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    }
+  ]
+}

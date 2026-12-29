@@ -1,0 +1,721 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "dopamine-decorated polypyrrole nanofibers (DAPPy)",
+      "material_type": "conductive_nanofiber",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "polyethylene glycol diacrylate (PEGDA, Mw = 600)",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "DAPPy/PNIPAM conductive hydrogel",
+      "material_type": "conductive_polymer_hydrogel",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "conductive filler / photothermal agent",
+          "amount": 10,
+          "unit": "mg"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinker",
+          "amount": 0.6,
+          "unit": "%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "ligninsulfonate sodium/polyacrylamide (LS/PAAM) passive hydrogel",
+      "material_type": "hydrogel",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "reference_only_omit"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "DAPPy/PNIPAM//LS/PAAM bilayer hydrogel actuator",
+      "material_type": "bilayer_hydrogel_actuator",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "active layer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "passive layer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of DAPPy/PNIPAM hydrogel",
+      "stage": "synthesis",
+      "material": "MC_003",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "ordered_operations": [
+        "Disperse DAPPy (10 mg) in 2 mL deionized water",
+        "Add NIPAM (0.5 mg), PEGDA (2.74 μL, 0.6 % respect to NIPAM), APS (25 mg), and TEMED (30 μL)",
+        "Stir homogeneously",
+        "Transfer to a homemade mold and stand steady at 0 °C for 8 h"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Synthesis of LS/PAAM passive hydrogel",
+      "stage": "synthesis",
+      "material": "MC_004",
+      "inputs": [
+        "MC_002"
+      ],
+      "ordered_operations": [
+        "Add AM (0.5 g), LS (5 mg), FeCl_3·6H_2O (1.45 mg), MBAA (0.75 mg) to deionized water (1.75 mL) and stir homogeneously",
+        "Add APS (3 mg) to trigger fast polymerization"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Fabrication of DAPPy/PNIPAM//LS/PAAM bilayer hydrogel",
+      "stage": "processing",
+      "material": "MC_005",
+      "inputs": [
+        "MC_003",
+        "MC_004"
+      ],
+      "source_process_ref": "PC_002",
+      "ordered_operations": [
+        "Pour pre-gel dispersion of DAPPy/PNIPAM onto LS/PAAM hydrogel",
+        "Allow dispersion to penetrate sufficiently into LS/PAAM hydrogel",
+        "Add APS and TEMED",
+        "Complete polymerization to form bilayer hydrogel"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "SEM characterization of hydrogel cross-section",
+      "analysis_method": "scanning electron microscopy (SEM)",
+      "instrument": "Hitachi SU8100 SEM",
+      "sample_preparation": "hydrogel sample freeze-dried, properly cut, cross-sectional side coated with gold",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Tensile test of hydrogel",
+      "analysis_method": "tensile testing",
+      "instrument": "universal tensile testing machine (ZHIQU, Shanghai, China) equipped with a 10 N load cell",
+      "sample_dimensions": "30 × 10 × 2 mm^3",
+      "stretching_speed": "100 mm/min",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "DSC measurement of phase transition temperature",
+      "analysis_method": "differential scanning calorimetry (DSC)",
+      "instrument": "Netzsch DSC204F1 differential scanning calorimeter",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Photothermal effect measurement under NIR laser",
+      "analysis_method": "near-infrared laser irradiation and infrared thermal imaging",
+      "instrument": "808 nm laser; Fluke PTi120 thermal camera",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Four-probe electrical conductivity measurement",
+      "analysis_method": "four-probe conductivity measurement",
+      "instrument": "RTS-4 four-probe instrument",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Electrical signal response measurement",
+      "analysis_method": "real current response measurement",
+      "instrument": "CHI760 electrochemistry workstation",
+      "applied_voltage": "1.0 V",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Swelling-deswelling behavior by gravimetric method",
+      "analysis_method": "gravimetric method",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity",
+      "value": 0.25,
+      "unit": "S/m",
+      "uncertainty": "± 0.003",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity",
+      "value": 0.29,
+      "unit": "S/m",
+      "uncertainty": "± 0.003",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "electrical_conductivity",
+      "value": 0.36,
+      "unit": "S/m",
+      "uncertainty": "± 0.007",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "maximum_elongation",
+      "value": 400,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tensile_stress",
+      "value": 8.7,
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "maximum_elongation",
+      "value": 280,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tensile_stress",
+      "value": 12.9,
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "maximum_elongation",
+      "value": 500,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "tensile_strength",
+      "value": 4.8,
+      "unit": "kPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "property": "lower_critical_solution_temperature",
+      "value": 34.2,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "equilibrium_swelling_ratio",
+      "value": 32.5,
+      "unit": "g/g",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "equilibrium_swelling_ratio",
+      "value": 0.57,
+      "unit": "g/g",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "photothermal_efficiency",
+      "value": 10.8,
+      "unit": "°C/min",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "bending_angle",
+      "value": 90,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "bending_angle",
+      "value": 140,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "bending_angle",
+      "value": 120,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "actuation_speed",
+      "value": 19,
+      "unit": "°/s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "bending_amplitude",
+      "value": 470,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 1.36,
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 2.2,
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "gauge_factor",
+      "value": 3.4,
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "response_time",
+      "value": 100,
+      "unit": "ms",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "relative_resistance_change",
+      "value": 40,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "relative_resistance_change",
+      "value": "∼ 35",
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "recovery_time",
+      "value": 10,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_006",
+      "property": "recovery_time",
+      "value": "∼ 83",
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "bending_angle",
+      "value": 74,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "surface_temperature",
+      "value": 61.3,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "relative_resistance_change",
+      "value": 30,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "hydrogen bonds formed between DAPPy nanofibers and the PNIPAM matrix",
+      "response_property": "flexibility",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM conductive hydrogel",
+      "scope_features": "observed at 10 mg DAPPy; at 15 mg DAPPy both elongation and stress decreased, attributed to excessive conductive filler inhibiting NIPAM polymerization and hindering cross-linking density",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "increased hydrophobicity of DAPPy units in the three-dimensional network",
+      "response_property": "lower_critical_solution_temperature",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM hydrogel",
+      "scope_features": "DAPPy content in the PNIPAM network",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "blockage of some water-releasing channels caused by accumulation of DAPPy nanofibers",
+      "response_property": "equilibrium_swelling_ratio",
+      "direction": "↓",
+      "material_family": "DAPPy/PNIPAM hydrogel",
+      "scope_features": "ESR at 20 °C; DAPPy content",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "hydrophobic aggregation of PNIPAM chains and weakening of hydrogel bonds above LCST",
+      "response_property": "hydrogel volume change / water loss",
+      "direction": "↓",
+      "material_family": "PNIPAM-based hydrogels",
+      "scope_features": "environmental temperature exceeds the lower critical solution temperature",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "thicker hydrogels requiring a larger force to be actuated",
+      "response_property": "bending_angle",
+      "direction": "↓",
+      "material_family": "DAPPy/PNIPAM//LS/PAAM bilayer hydrogel",
+      "scope_features": "bilayer strips at thickness ratio 3:2",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "disconnection of the internal conductive network within the hydrogel under tensile deformation",
+      "response_property": "resistance",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM conductive hydrogel",
+      "scope_features": "tensile deformation",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "tunneling effect and contact-resistance effect",
+      "response_property": "gauge_factor",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM conductive hydrogel",
+      "scope_features": "three linear regions of strain response",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "semiconductor nature of the conductive hydrogel",
+      "response_property": "resistance",
+      "direction": "↓",
+      "material_family": "DAPPy/PNIPAM conductive hydrogel",
+      "scope_features": "external temperature variation",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "temperature elevation and shrinkage of the conductive hydrogel polymer network associated with changes in conductive pathways",
+      "response_property": "relative_resistance_change",
+      "direction": "非单调",
+      "material_family": "DAPPy/PNIPAM//LS/PAAM hydrogel actuator",
+      "scope_features": "NIR photothermal actuation process",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "fast dynamic redox in the Fe3+-LS system inducing the generation of ammonium persulfate radicals",
+      "response_property": "rapid formation of passive LS/PAAM hydrogel layer",
+      "direction": "↑",
+      "material_family": "LS/PAAM passive hydrogel layer",
+      "scope_features": "room temperature; reaction releases heat that may exceed PNIPAM LCST",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "penetration of pre-gel dispersion into the LS/PAAM layer forming an interpenetrating network at the interface",
+      "response_property": "interfacial bonding / delamination resistance between two layers",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM//LS/PAAM bilayer hydrogel",
+      "scope_features": "formed when passive LS/PAAM hydrogel is prepared in advance before pouring pre-gel dispersion",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "irradiation area of the hydrogel heated above its LCST by NIR light",
+      "response_property": "bending angle",
+      "direction": "↑",
+      "material_family": "DAPPy/PNIPAM hydrogel actuator",
+      "scope_features": "local NIR light-driven under water",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ]
+}

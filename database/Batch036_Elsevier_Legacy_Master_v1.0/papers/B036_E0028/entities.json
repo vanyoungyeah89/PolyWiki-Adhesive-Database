@@ -1,0 +1,759 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "poly(vinyl alcohol)",
+      "material_type": "homopolymer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic acid",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "poly(ethylene glycol) diacrylate",
+      "material_type": "crosslinker",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "lithium hydroxide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "2-Hydroxy-4′-(2-hydroxyethoxy)-2-methylbenzophenone",
+      "material_type": "photoinitiator",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "deionized water",
+      "material_type": "solvent",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "PPLi^40% hydrogel",
+      "material_type": "hydrogel",
+      "components": [
+        {
+          "ref": "MC_001"
+        },
+        {
+          "ref": "MC_008"
+        },
+        {
+          "ref": "MC_003",
+          "role": "crosslinker",
+          "amount": "0.1",
+          "unit": "wt%",
+          "basis": "of AA"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "poly(lithium acrylate) network",
+      "material_type": "polyelectrolyte_network",
+      "components": [
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_004"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PPLi^40% hydrogel with polyelectrolyte covalent crosslinking",
+      "material_type": "hydrogel",
+      "components": [
+        {
+          "ref": "MC_007"
+        },
+        {
+          "ref": "MC_003",
+          "role": "covalent_crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PPLi^40% hydrogel without polyelectrolyte covalent crosslinking",
+      "material_type": "hydrogel",
+      "components": [
+        {
+          "ref": "MC_007"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of PPLi^X% hydrogel",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_005",
+        "MC_003",
+        "MC_004",
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "ordered_operations": [
+        "Dissolved 4.0 g PVA in 30 ml deionized water",
+        "Added 6 g AA, 6 mg 2959 photoinitiator and 0.1 wt% PEGDA",
+        "Added various amounts of LiOH and stirred for 2 h",
+        "Poured into quartz mold and photo-induced polymerization for 40 min",
+        "Freezing for 12 h followed by melting for 2 h, repeated twice"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Covalent crosslinking with PEGDA",
+      "stage": "synthesis",
+      "source_process_ref": "PC_001",
+      "inputs": [
+        "MC_007",
+        "MC_003"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Noncovalent crosslinking control without PEGDA",
+      "stage": "synthesis",
+      "source_process_ref": "PC_001",
+      "inputs": [
+        "MC_007"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FTIR measurement",
+      "technique": "FTIR",
+      "instrument": "Nicolet Nexus 870 spectrometer",
+      "sample_preparation": "dried to constant weight and mixed with KBr",
+      "parameters": {
+        "scan_number": 64,
+        "scan_range": "4000–400 cm^-1"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "XRD measurement",
+      "technique": "XRD",
+      "instrument": "XRD-6100 (Shimadzu, Japan)",
+      "radiation": "Cu Kα",
+      "parameters": {
+        "scan_range": "10°–80°",
+        "scanning_speed": "10°/min"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "DSC measurement",
+      "technique": "DSC",
+      "instrument": "Discovery 250 (TA, USA)",
+      "parameters": {
+        "temperature_range": "50–250 ℃",
+        "heating_rate": "10 ℃/min",
+        "atmosphere": "N2"
+      },
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "AFM measurement",
+      "technique": "AFM",
+      "instrument": "Nano IR",
+      "sample_preparation": "freeze-dried samples sliced with a cryo-ultramicrotome (EM, VC7)",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "SEM measurement",
+      "technique": "SEM",
+      "instrument": "ZEISS Gemini 300",
+      "sample_preparation": "frozen at −30 ℃ for 24 h, lyophilized at −60 ℃ for 24 h, fractured in liquid nitrogen and sprayed with gold",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "SAXS measurement",
+      "technique": "SAXS",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Tensile and compressive mechanical testing",
+      "technique": "tensile and compressive stress–strain measurement",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Ionic conductivity measurement",
+      "technique": "ionic conductivity measurement",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Strain and pressure sensing characterization",
+      "technique": "relative resistance change measurement",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Rheological measurement",
+      "technique": "rheology",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "tensile_strength",
+      "value": 1.04,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "elongation_at_break",
+      "value": 1560,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "tensile_toughness",
+      "value": 8.31,
+      "unit": "MJ/m^3",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "youngs_modulus",
+      "value": 56,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "dissipated_energy_ratio",
+      "value": 13,
+      "unit": "%",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "dissipated_energy",
+      "value_range": "0.9 MJ/m^3 under 700–900 % strain",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "energy_dissipation",
+      "value": 1.5,
+      "unit": "MJ/m^3",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "compressive_strength",
+      "value": 1.31,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "average_compressive_dissipation",
+      "value": 5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "tensile_strength",
+      "value": 0.08,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "tensile_strength_ratio_vs_PPLi0",
+      "value": 28.5,
+      "unit": "1",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "afm_modulus",
+      "value": 500,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "ionic_conductivity",
+      "value": 1.19,
+      "unit": "S/m",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "ionic_conductivity",
+      "value_type": "categorical",
+      "value": "largest ionic conductivity at 40 % ionization degree",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "mechanical_properties",
+      "value": "highest mechanical properties at 100 % ionization degree",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "energy_dissipation_rate",
+      "value": 12,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "energy_dissipation_rate_subsequent_cycles",
+      "value": 2,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "initial_energy_dissipation",
+      "value": 45,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "subsequent_hysteresis",
+      "value": 13,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "radius_of_gyration",
+      "value": 2.01,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "crystalline_spacing_distance",
+      "value": 12.08,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "radius_of_gyration",
+      "value": 2.54,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "crystalline_spacing_distance",
+      "value": 16.32,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "gauge_factor",
+      "value": 0.7,
+      "unit": "1",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "response_time",
+      "value": 120,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "recovery_time",
+      "value": 110,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "pressure_sensitivity",
+      "value": 0.015,
+      "unit": "1",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "pressure_response_time",
+      "value": 60,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "pressure_recovery_time",
+      "value": 120,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "tensile_sensing_range",
+      "value_range": "0–1000 %",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "pressure_sensing_range",
+      "value_range": "0–40 kPa",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "ionic_conductivity_ratio_vs_PPLi40_without_PEGDA",
+      "value": 1.75,
+      "unit": "1",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "toughness_ratio_vs_PPLi40_without_PEGDA",
+      "value": 2.13,
+      "unit": "1",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "PAA ionization degree",
+      "response_property": "PVA crystallization",
+      "direction": "increase",
+      "material_family": "PVA/poly(lithium acrylate) hydrogel",
+      "scope_features": "Hofmeister effect of polyelectrolyte; PAA ionization benefits PVA crystallization",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "PAA covalent crosslinking by PEGDA",
+      "response_property": "PVA crystalline size and crystalline spacing distance",
+      "direction": "increase",
+      "material_family": "PVA/poly(lithium acrylate) hydrogel",
+      "scope_features": "Compared with hydrogel without covalent crosslinking at identical crystallization degree",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Polyelectrolyte covalent crosslinking (PEGDA)",
+      "response_property": "ionic conductivity",
+      "direction": "increase",
+      "material_family": "PVA/poly(lithium acrylate) hydrogel",
+      "scope_features": "Loose crystalline distribution and stronger continuous PiAA network benefit ionic transport",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Polyelectrolyte covalent crosslinking (PEGDA)",
+      "response_property": "mechanical properties",
+      "direction": "increase",
+      "material_family": "PVA/poly(lithium acrylate) hydrogel",
+      "scope_features": "Double network and nanoreinforcement of proper PVA crystalline",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "PVA crystallization (nanocrystalline reinforcement)",
+      "response_property": "ionic transport",
+      "direction": "decrease",
+      "material_family": "PVA-based hydrogel",
+      "scope_features": "Crystalline domains impede ionic transport; modulating crystalline distribution decouples reinforcement and impedance",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Compression",
+      "response_property": "ionic transport",
+      "direction": "increase",
+      "material_family": "PPLi^40% hydrogel",
+      "scope_features": "Reduction in ion migration distance and acceleration in ionic transport rate upon compression",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Intermolecular hydrogen bonds",
+      "response_property": "hysteresis and resilience",
+      "direction": "non-monotonic",
+      "material_family": "PPLi^40% hydrogel",
+      "scope_features": "At low strain, hydrogen bonds break and recover quickly to dissipate energy; at high strain, non-instant reversible bindings increase",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    }
+  ]
+}

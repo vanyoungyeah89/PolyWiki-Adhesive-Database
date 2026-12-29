@@ -1,0 +1,688 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "trimethylsilyl methacrylate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "2-hydroxyethyl methacrylate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "epoxy resin E51",
+      "material_type": "polymer_resin",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "isophorone diisocyanate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "m-xylylenediamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "dimethylacetamide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "2,2'-azobis(2-methylpropionitrile)",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "WAP precursor solution",
+      "material_type": "polymer_solution",
+      "components": [
+        {
+          "ref": "MC_001",
+          "amount": 1.2,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_002",
+          "amount": 0.34,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_003",
+          "amount": 2.4,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_004",
+          "amount": 1.2,
+          "unit": "g"
+        },
+        {
+          "ref": "MC_006",
+          "amount": 1.2,
+          "unit": "g"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "WAP polymer solution",
+      "material_type": "polymer_solution",
+      "components": [
+        {
+          "ref": "MC_008"
+        },
+        {
+          "ref": "MC_005",
+          "amount": 0.25,
+          "unit": "g"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "WAP coating (hydrolyzed cross-linked network)",
+      "material_type": "crosslinked_polymer_coating",
+      "components": [
+        {
+          "ref": "MC_009"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Synthesis of WAP precursor solution",
+      "material": "MC_008",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "dissolution of TBSM, HEMA, E51, and IPDI in DMAc"
+        },
+        {
+          "step": 2,
+          "operation": "reaction at 80 °C for 2 h"
+        },
+        {
+          "step": 3,
+          "operation": "storage at room temperature"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Preparation of WAP polymer solution",
+      "material": "MC_009",
+      "inputs": [
+        "MC_008",
+        "MC_005"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "mixing 5 g precursor and 0.25 g MXDA"
+        },
+        {
+          "step": 2,
+          "operation": "stirring at room temperature for 1 day"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Underwater application and curing of WAP coating",
+      "material": "MC_010",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "source_process_ref": "PC_002",
+      "operations": [
+        {
+          "step": 1,
+          "operation": "applying polymer solution underwater to various substrates"
+        },
+        {
+          "step": 2,
+          "operation": "curing in water for 2 days"
+        },
+        {
+          "step": 3,
+          "operation": "in-situ hydrolysis forming hydrophilic surface layer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Gel permeation chromatography (GPC)",
+      "technique": "GPC",
+      "instrument": "1515, Waters, USA",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Fourier transform infrared spectroscopy (FTIR)",
+      "technique": "FTIR",
+      "instrument": "TENSOR II+Hyperion 2000 (Bruker, Germany)",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Contact angle goniometry",
+      "technique": "contact angle measurement",
+      "instrument": "JC2000A, Shanghai Zhongchen Force Measuring Instrument Co., Ltd., China",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Scanning electron microscopy (SEM)",
+      "technique": "SEM",
+      "instrument": "Gemini 300, Zeiss",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "X-ray photoelectron spectroscopy (XPS)",
+      "technique": "XPS",
+      "instrument": "ESCALAB 250Xi, Thermo Scientific",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Raman spectroscopy",
+      "technique": "Raman spectroscopy",
+      "instrument": "DXR3xi, Thermo Scientific",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Rheological modulus measurement",
+      "technique": "rheology",
+      "instrument": "MCR92, Anton Paar, Germany",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Underwater adhesion measurement with tensiometer",
+      "technique": "tensiometry",
+      "instrument": "K-100, Bruker, Germany",
+      "specimen": "n-hexadecane 20.0 µL and product droplets on various substrates underwater",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Electrochemical corrosion testing",
+      "technique": "electrochemical impedance and polarization measurements",
+      "instrument": "GAMRY Reference 3000, USA",
+      "specimen": "tinplate working electrode",
+      "environment": "3.5 % NaCl solution",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Lap shear and 180° peeling adhesion test",
+      "technique": "mechanical tensile/shear testing",
+      "instrument": "HZ-1007E, Lixian Instrument Technology Co., Ltd., Dongguan, China",
+      "test_speed": "100 mm/min",
+      "specimen": "two substrate slides with coating applied underwater and immersed in water for 24 h",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Underwater contact angle measurement",
+      "technique": "contact angle measurement",
+      "instrument": "JC2000A, Shanghai Zhongchen Force Measuring Instrument Co., Ltd., China",
+      "specimen": "product-coated tin plate in deionized water; 5.0 µL oil droplets",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Oil/water separation test",
+      "technique": "gravity-driven oil/water separation",
+      "specimen": "two overlapping 5 cm x 5 cm nylon gauze pieces immersed in product then hydrolyzed",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "Mechanical stability tests (sand and water impact)",
+      "technique": "sand-flow impact and water droplet impact",
+      "specimen": "coated tinplate",
+      "conditions": "1 L water with 10 g sand (average diameter approximately 300 µm), stirring at 500 rpm (equivalent to 5.24 m/s) for 24 h; 5000 water droplets (each about 20 µl) released from 50 cm height",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "molecular weight of WAP",
+      "value": 10,
+      "unit": "kDa",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_002",
+      "property": "FTIR peak assigned to carboxyl group after hydrolysis",
+      "value": 1600,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "underwater adhesion force on tinplate",
+      "value": 120,
+      "unit": "μN",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "underwater adhesion force on hydrophilic glass",
+      "value": 80,
+      "unit": "μN",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "underwater adhesion force on PTFE",
+      "value": 60,
+      "unit": "μN",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "mass loss on Tin after adhesion process",
+      "value": 70,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "mass loss on PTFE after adhesion process",
+      "value": 40,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "underwater contact angle of WAP on substrates",
+      "value_range": "<30",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "surface tension of WAP solution",
+      "value": 40,
+      "unit": "mN/m",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "shear adhesion strength on Tin after 48 h underwater painting",
+      "value": 50,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "shear adhesion strength on Al after 48 h underwater painting",
+      "value": 43,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "shear adhesion strength on PP after 48 h underwater painting",
+      "value": 20,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_010",
+      "property": "retained shear strength after 1 month underwater immersion",
+      "value": 21,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil contact angle of n-hexadecane on WAP-coated Tin",
+      "value_range": ">150",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "underwater oil adhesion force of n-hexadecane on WAP-coated Tin",
+      "value": 10,
+      "unit": "μN",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil sliding angle of n-hexane",
+      "value": 3,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil sliding angle of pump oil",
+      "value": 5,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil contact angle after immersion in 0–6 mol/L NaCl for 24 h",
+      "value_range": ">150",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil contact angle after immersion in pH 1–14 solutions for 24 h",
+      "value_range": ">150",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_011",
+      "property": "underwater oil contact angle after 40 days immersion in artificial seawater",
+      "value_range": ">150",
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "impedance modulus of uncoated tinplate after 30 days in artificial seawater",
+      "value": 2.2,
+      "unit": "kΩ",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_009",
+      "property": "impedance modulus of coated tinplate after 30 days in artificial seawater",
+      "value": 1.35,
+      "unit": "MΩ",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "amphiphilic polymer segments in the WAP solution",
+      "response_property": "substrate adhesion and wetting",
+      "direction": "↑",
+      "scope": "WAP solution applied directly underwater to untreated substrates",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "in-situ hydrolysis of TBSM segments into hydrophilic carboxyl groups",
+      "response_property": "underwater superoleophobicity",
+      "direction": "↑",
+      "scope": "WAP coating surface in contact with water",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "in-situ generated hydrophilic groups forming a hydrated surface",
+      "response_property": "underwater superoleophobicity",
+      "direction": "↑",
+      "scope": "hydrolyzed WAP coating surface",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "continuous reaction of the coating with substrates",
+      "response_property": "substrate adhesion",
+      "direction": "↑",
+      "scope": "WAP coating applied underwater on substrates",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "silyl ester group hydrolysis and reduction of silicon/methyl groups at the coating surface",
+      "response_property": "surface roughness",
+      "direction": "↑",
+      "scope": "WAP coating surface after immersion in water",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "high quantity of silicon-based ester groups",
+      "response_property": "oil-repellent performance of the coating",
+      "direction": "↑",
+      "scope": "WAP coating prepared with TBSM and HEMA",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "hydrophilic hydration layer of the WAP coating",
+      "response_property": "oil/water separation",
+      "direction": "↑",
+      "scope": "WAP-coated double-layer nylon mesh membrane",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "covalent cross-linking interlocked with hydrolytic migration of side chains",
+      "response_property": "in-situ underwater applicability and substrate adhesion",
+      "direction": "↑",
+      "scope": "WAP coating applied directly underwater without surface pretreatment",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ]
+}

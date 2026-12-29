@@ -1,0 +1,714 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "acrylic acid",
+      "material_type": "small_molecule",
+      "description": "Polymerizable monomer and hydrogen-bond donor in the ternary deep eutectic solvent; polymerized to form the PAA network.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "gelatin",
+      "material_type": "natural_polymer",
+      "description": "Natural peptide mixture; gelatin powder dissolved in the DES and physically cross-linked by cooling to low temperature to form the first network.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "ethylene glycol",
+      "material_type": "small_molecule",
+      "description": "Hydrogen-bond donor component of the ternary DES; introduced to dissolve gelatin and improve anti-freezing performance.",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "choline chloride",
+      "material_type": "small_molecule",
+      "description": "Hydrogen-bond acceptor component of the ternary DES; ionic component that provides ionic conductivity.",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "2-hydroxy-4'-(2-hydroxyethoxy)-2-methylpropiophenone",
+      "material_type": "small_molecule",
+      "description": "UV photoinitiator (2959) used to initiate free radical polymerization of acrylic acid.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "N,N'-methylenebisacrylamide",
+      "material_type": "small_molecule",
+      "description": "Chemical cross-linker (MBA) for the PAA network.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "ternary deep eutectic solvent (ChCl:AA:EG)",
+      "material_type": "small_molecule_mixture",
+      "description": "Ternary DES formed by mixing ChCl, AA and EG at a molar ratio of 1:1.5:0.5; serves as solvent in which gelatin is dissolved and AA is polymerized.",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "hydrogen bond acceptor",
+          "amount": 1,
+          "unit": "molar ratio",
+          "basis": "explicit reaction feed molar ratio ChCl:AA:EG = 1:1.5:0.5"
+        },
+        {
+          "ref": "MC_001",
+          "role": "hydrogen bond donor",
+          "amount": 1.5,
+          "unit": "molar ratio",
+          "basis": "explicit reaction feed molar ratio ChCl:AA:EG = 1:1.5:0.5"
+        },
+        {
+          "ref": "MC_003",
+          "role": "hydrogen bond donor",
+          "amount": 0.5,
+          "unit": "molar ratio",
+          "basis": "explicit reaction feed molar ratio ChCl:AA:EG = 1:1.5:0.5"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "DESG-10 gelatin-PAA eutectogel",
+      "material_type": "double_network_gel",
+      "description": "Ionic conductive eutectogel with a double network: physically cross-linked gelatin network plus chemically cross-linked poly(acrylic acid) (PAA) network, swollen with the ternary DES. Designated DESG-10 (gelatin concentration 10 wt%); the default sample for subsequent tests.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "physical network",
+          "amount": 10,
+          "unit": "wt%",
+          "basis": "local_wt% – gelatin concentration in the DESG mixture, from DESG-x nomenclature x = wt% gelatin"
+        },
+        {
+          "ref": "MC_007",
+          "role": "solvent medium"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "DES gelatin-free eutectogel",
+      "material_type": "gel",
+      "description": "Control eutectogel prepared from the ternary DES without gelatin (PAA network formed in DES).",
+      "components": [
+        {
+          "ref": "MC_007",
+          "role": "solvent medium"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "DESG-0.5 gelatin-PAA eutectogel",
+      "material_type": "double_network_gel",
+      "description": "Gelatin-PAA eutectogel prepared with 0.5 wt% gelatin; lowest gelatin content in the mechanical series.",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "physical network",
+          "amount": 0.5,
+          "unit": "wt%",
+          "basis": "local_wt% – gelatin concentration per DESG-x nomenclature"
+        },
+        {
+          "ref": "MC_007",
+          "role": "solvent medium"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Preparation of the ternary DES",
+      "stage": "synthesis",
+      "description": "ChCl, AA and EG mixed at 1:1.5:0.5 molar ratio and continuously stirred at 80 °C until a clear transparent solution forms.",
+      "inputs": [
+        "MC_004",
+        "MC_001",
+        "MC_003"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "parameters": {
+        "molar_ratio_ChCl_AA_EG": "1:1.5:0.5",
+        "temperature": "80 °C",
+        "agitation": "continuous stirring"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "One-pot synthesis of DESG-10 gelatin-PAA eutectogel",
+      "stage": "synthesis",
+      "description": "Gelatin dissolved in DES at 80 °C under continuous stirring; UV-initiator (5 wt% to AA) and MBA (5 wt‰ to AA) added and stirred at 80 °C until homogeneous (~2 h); degassed at 80 °C for 20 min without stirring; mixture cast into PTFE mold and irradiated with UV light at room temperature for 5 min to form the chemically cross-linked PAA network; cooling to low temperature forms the physically cross-linked gelatin network.",
+      "inputs": [
+        "MC_007",
+        "MC_002",
+        "MC_005",
+        "MC_006"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "parameters": {
+        "DES_dissolution_temperature": "80 °C",
+        "stirring_time_before_degassing": "about 2 h",
+        "degassing_temperature": "80 °C",
+        "degassing_time": "20 min",
+        "UV_irradiation_temperature": "room temperature",
+        "UV_irradiation_time": "5 min",
+        "UV_initiator_to_AA": "5 wt%",
+        "MBA_to_AA": "5 wt‰",
+        "gelatin_content": "10 wt% (DESG-10)"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Extended storage of DESG-10 under extreme temperatures (anti-drying/anti-freezing ageing)",
+      "stage": "post-treatment",
+      "description": "DESG-10 gel samples aged at −35 °C and 50 °C (water-retention samples at −15 °C and 50 °C) for up to 30 days to evaluate environmental stability.",
+      "source_process_ref": "PC_002",
+      "material": "MC_008",
+      "parameters": {
+        "storage_temperature": "−35 °C and 50 °C (water-retention test: −15 °C and 50 °C)",
+        "storage_time": "14 days water retention; 30 days mechanical/electrochemical stability"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Self-healing conditioning of DESG-10",
+      "stage": "post-treatment",
+      "description": "Cut gel halves (one stained with rhodamine B) pressed together and sealed in a PE bag, stored at 10 °C or −10 °C for 5 h to allow autonomic healing.",
+      "source_process_ref": "PC_002",
+      "material": "MC_008",
+      "parameters": {
+        "temperature": "10 °C or −10 °C",
+        "time": "5 h",
+        "environment": "sealed in PE bag"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Assembly of self-powered humidity/strain sensor from DESG-10 eutectogel zinc-copper primary battery",
+      "stage": "processing",
+      "description": "Zinc foil (negative electrode), copper foil (positive electrode) and DESG-10 eutectogel (electrolyte) assembled into a zinc-copper primary battery; 10 DESG-10 eutectogels connected in series yield a self-powered sensor (max output 5.8 V). DESG-10 cut into 3 cm × 1 cm × 3 mm slices for humidity voltage measurements.",
+      "source_process_ref": "PC_002",
+      "material": "MC_008",
+      "parameters": {
+        "electrodes": "zinc foil (negative), copper foil (positive)",
+        "electrolyte": "DESG-10 eutectogel",
+        "series_count": "10 DESG-10 eutectogels",
+        "humidity_test_specimen": "3 cm × 1 cm × 3 mm slices"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "UV-Vis optical transmission test",
+      "description": "Transparency tested by UV-Vis spectrometer UV-1800PC with 800–400 nm scanning range on 2 mm thick gel.",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Dynamic rheological frequency sweep",
+      "description": "Frequency sweep 0.1–100 rad/s at 1 % strain and 25 °C using an Anton Paar MCR702 rheometer; disk specimens 25 mm diameter, 2 mm thickness.",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Rheological dynamic strain sweep and alternating step-strain recovery test",
+      "description": "Dynamic strain sweep at fixed 6.28 rad/s over 0.01–1000 % strain; alternating small (1 %) and large (300 %) shear strain steps of 50 s each at room temperature to test modulus recovery. Disk specimens 25 mm diameter, 2 mm thickness.",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Uniaxial tensile test",
+      "description": "Uniaxial tensile tests on rectangular specimens (80 mm × 10 mm × 3 mm) using Instron 5967 universal testing machine at stretching rate 80 mm/min.",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Compression test",
+      "description": "Compression stress obtained at 80 % strain, compression rate 80 mm/min, specimen diameter 25 mm and thickness 15 mm (as stated).",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005b",
+      "name": "Lap-shear adhesion test",
+      "description": "Gel placed between two identical substrates and pressed with a 500 g weight for 10 min; lap shear tensile tests at 20 mm/min until adhesion failure; effective adhesion area ~15 mm × 15 mm; adhesion strength = maximum force load / lap area.",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Water retention (anti-drying) test",
+      "description": "Gel disks (25 mm diameter) stored at 50 °C and −15 °C for 14 days; weights measured at different storage times; weight retention ratio = Wt/W0 × 100 %.",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "DSC freezing-point determination",
+      "description": "DSC Q2000 with ramping rate 5.0 °C/min from 10 to −80 °C to determine the freezing point of gels.",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Electrochemical impedance ionic conductivity measurement",
+      "description": "Ionic conductivity measured on a CHI660E electrochemical workstation; σ = L/(R×S), with L, S, R the thickness, cross-area and resistance of the gel samples.",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Real-time relative resistance and gauge factor measurement under strain",
+      "description": "Real-time electrical signals recorded by the same CHI660E instrument; relative resistance ΔR/R0 = (R − R0)/R0; gauge factor GF = (R − R0)/R0 × ε where ε is gel strain.",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Fourier transform infrared spectroscopy (FTIR)",
+      "description": "FTIR spectra recorded with Vertex80+ Hyperion2000 (Brock, Germany) spectrometer.",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Humidity sensing test with saturated salt solutions",
+      "description": "Humidity environments generated from saturated salt solutions: KCl 83 %, NaCl 75 %, NaBr 59 %, K2CO3 43 %, MgCl2 31 %, CH3COOK 21 %, LiCl 11 % RH. Same sensor tested 1 h at each RH, voltage recorded twice per humidity test; stepwise RH switching from 11 to 83 %.",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "tensile_strength",
+      "value": 0.08,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "elongation_at_break",
+      "value": 320,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "toughness",
+      "value": 155,
+      "unit": "kJ/m^3",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "tensile_strength",
+      "value": 0.26,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "elongation_at_break",
+      "value": 710,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "toughness",
+      "value": 1005,
+      "unit": "kJ/m^3",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005b",
+      "property": "adhesion_strength",
+      "value": 110,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005b",
+      "property": "adhesion_strength",
+      "value": 83,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005b",
+      "property": "adhesion_strength",
+      "value": 101,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005b",
+      "property": "adhesion_strength",
+      "value": 68,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005b",
+      "property": "adhesion_retention_after_5_peel_cycles",
+      "value": 80,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_008",
+      "property": "ionic_conductivity",
+      "value": 0.087,
+      "unit": "S/m",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "strain_sensor_response_time",
+      "value": 243,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "strain_sensor_recovery_time",
+      "value": 239,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "gauge_factor",
+      "value": 1.17,
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "weight_retention_ratio",
+      "value": 90,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "sol_gel_transition_critical_strain",
+      "value": 90,
+      "unit": "% strain",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "freezing_point",
+      "value": "no significant exothermic peak at −80 °C- 20 °C",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_009",
+      "property": "primary_battery_voltage",
+      "value": 0.75,
+      "unit": "V",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_009",
+      "property": "series_sensor_maximum_output_voltage",
+      "value": 5.8,
+      "unit": "V",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_008",
+      "process": "PC_005",
+      "protocol": "TP_011",
+      "property": "humidity_detection_range",
+      "value": "11 %–83 %",
+      "unit": "% RH",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "self_healed_load_bearing_capacity",
+      "value": 1600,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Increased gelatin content enhancing hydrogen bond strength, forming a triple helix structure, and high ionic density from ChCl promoting hydrophobic interactions between gelatin chains and chain entanglement as a dynamic physical crosslink",
+      "response_property": "mechanical properties (tensile strength, elongation at break, toughness)",
+      "direction": "↑",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "With increasing gelatin content from 0.5 to 10 wt%; at excessive gelatin content cross-linking density becomes too large and stress concentration causes a slight decrease",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Abundance of -OH groups in DES linked to gelatin and PAA chains enabling multiple physical interactions (hydrogen bonds, ion-dipole interactions, metal complexes, van der Waals interactions) and reversible interactions between gel and substrates",
+      "response_property": "adhesion strength and repeatable adhesion",
+      "direction": "↑",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "Adhesion to wood, glass, paper and copper substrates; reversible interactions allow peeling without residue and repeated peeling retains adhesion",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Excessive gelatin content causing high viscosity of the solution system limiting ion mobility, and high-density cross-linking of PAA with gelatin",
+      "response_property": "ionic conductivity",
+      "direction": "↓",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "At high gelatin content in the DESG series",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Low vapor pressure, non-volatility, thermal stability and frost resistance of the DES solvent, with EG introduced to dissolve gelatin and improve anti-freezing and environmental stability",
+      "response_property": "anti-freezing and anti-drying environmental stability",
+      "direction": "↑",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "DES-based gels; storage at −35 °C and 50 °C",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Dissociation and collapse of the gel network under large shear strain, and regeneration of the network when strain is reduced",
+      "response_property": "rheological recovery of storage and loss moduli",
+      "direction": "非单调",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "Continuous step strain between 1 % and 300 %; tested at fixed frequency",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Reversible hydrogen bonding (between -OH, -COOH, -NH2 in gelatin and PAA, and hydrogen bond of EG) complexation and dissociation; gelatin recrystallization; dynamic keys rebuilt after injury",
+      "response_property": "self-healing ability",
+      "direction": "↑",
+      "material_family": "gelatin-based eutectogels",
+      "scope_features": "Cut halves pressed together at 10 °C or −10 °C; ChCl inhibits triple helix formation so gelatin recrystallization is less than the original sample",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Redox reaction between metal zinc and H+ in the gel transferring electrons from negative to positive electrode; PAA backbone providing power for the primary battery",
+      "response_property": "output voltage of the zinc-copper primary battery",
+      "direction": "↑",
+      "material_family": "gelatin-based eutectogels (DESG-10)",
+      "scope_features": "Zinc foil negative electrode, copper foil positive electrode, DESG-10 electrolyte",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Hydrophilic groups derived from PAA, gelatin and DES; hydrogen bond formation between the eutectogel and adsorbed water molecules; water adsorption/desorption changing H+ concentration inside the gel",
+      "response_property": "humidity-responsive output voltage of self-powered sensor",
+      "direction": "↓ (voltage decreases with increasing relative humidity)",
+      "material_family": "gelatin-based eutectogels (DESG-10)",
+      "scope_features": "Relative humidity range 11 %–83 %; reversible change with humidity decrease as water leaves the gel",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "Adsorption and desorption of water molecules; change in H+ concentration inside the gel upon losing water",
+      "response_property": "real-time reversible voltage change during breathing/humidity sensing",
+      "direction": "非单调",
+      "material_family": "gelatin-based eutectogels (DESG-10)",
+      "scope_features": "Inhaling increases output voltage due to low humidity; exhaling decreases output voltage; reversible real-time response",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    }
+  ]
+}

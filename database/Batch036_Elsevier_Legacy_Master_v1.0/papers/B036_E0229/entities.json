@@ -1,0 +1,457 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "natural rubber (poly(cis-1,4-isoprene))",
+      "material_type": "natural",
+      "components": [],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "1,6-hexanediol diacrylate",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "2-hydroxy-2-methylpropiophenone",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "potassium laurate",
+      "material_type": "small_molecule",
+      "components": [],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "natural rubber latex compound (HDDA–Irgacure1173 mixture, 1:1 mass ratio)",
+      "material_type": "blend",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "matrix"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinking_agent"
+        },
+        {
+          "ref": "MC_003",
+          "role": "photoinitiator"
+        },
+        {
+          "ref": "MC_004",
+          "role": "surfactant"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PSA film (UV-irradiated natural rubber–HDDA–Irgacure1173)",
+      "material_type": "crosslinked",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "polymer_matrix"
+        },
+        {
+          "ref": "MC_002",
+          "role": "crosslinking_agent",
+          "amount": 2,
+          "unit": "phr",
+          "basis": "explicit phr of HDDA per hundred parts rubber"
+        },
+        {
+          "ref": "MC_003",
+          "role": "photoinitiator",
+          "amount": 2,
+          "unit": "phr",
+          "basis": "explicit phr of Irgacure1173 per hundred parts rubber"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "material": "MC_005",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "mixing",
+          "details": "HDDA dispersion (100 g HDDA, 1 g potassium laurate, 99 g deionized water) mixed with photoinitiator to obtain a 1:1 mass ratio of HDDA to Irgacure1173 and stirred for 10 min; NR latex (100 g) added and mixing continued for 1 h in the dark at room temperature (30 °C)."
+        }
+      ],
+      "temperature": "30 °C (room temperature)",
+      "duration": "1 h",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "material": "MC_005",
+      "preparation_inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "stage": "processing",
+      "operations": [
+        {
+          "operation": "casting",
+          "details": "5 mL aliquot of latex compound applied to transparent laminate backing with film applicator set to 0.75 mm gap height, moved at 10 mm s^−1; left 1 min to partially solidify; transferred to dark room (30 °C) and dried overnight."
+        }
+      ],
+      "form": "rubber film 8 cm × 17 cm, thickness 175.1 ± 12.6 μm",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "material": "MC_006",
+      "source_process_ref": "PC_002",
+      "stage": "synthesis",
+      "operations": [
+        {
+          "operation": "UV irradiation",
+          "details": "Cast rubber film irradiated on rubber side; incident radiation intensity 1.8 mW cm^−2 at film surface; irradiation time varied from 0 to 180 min. Promotes simultaneous photooxidative degradation of surface molecules and radical-mediated crosslinking of rubber chains; HDDA and Irgacure1173 accelerate both processes."
+        }
+      ],
+      "irradiation_intensity": "1.8 mW cm^−2",
+      "duration": "0–180 min (optimal 120 min)",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "material": "MC_006",
+      "source_process_ref": "PC_003",
+      "stage": "post-treatment",
+      "operations": [
+        {
+          "operation": "release liner application and dark storage",
+          "details": "Silicone-coated paper release liner placed on irradiated surface; film stored in amber zip-lock bags in the dark at 25 °C until analysis; all measurements completed within 7 days."
+        }
+      ],
+      "temperature": "25 °C",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Loop tack test (ASTM D6195–03 method A)",
+      "instrument": "universal tensile tester (model AGS-X; Shimadzu, Kyoto, Japan)",
+      "method": "loop tack test",
+      "standard": "ASTM D6195–03 (method A)",
+      "specimen": "2.5 cm × 17.5 cm film strip peeled from release liner, formed into a loop",
+      "parameters": {
+        "lowering_rate": "300 mm min^−1",
+        "substrate": "clean stainless-steel (Type 304) plate 2.5 cm × 2.5 cm",
+        "contact_area": "625 mm^2",
+        "contact_time": "5 s"
+      },
+      "replicates": "triplicate",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "180° peel test (ASTM D3330/D3330M–02 method A)",
+      "instrument": "universal tensile tester (model AGS-X; Shimadzu, Kyoto, Japan)",
+      "method": "180° peel test",
+      "standard": "ASTM D3330/D3330M–02 (method A)",
+      "specimen": "1 cm × 10 cm film, release liner peeled off, fully stretched, placed on steel plate; 2 kg roller rolled back and forth",
+      "parameters": {
+        "peel_angle": "180°",
+        "pulling_rate": "300 mm min^−1",
+        "film_width": "10 mm"
+      },
+      "replicates": "triplicate",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Crosslink density by toluene swelling",
+      "method": "solvent swelling method",
+      "specimen": "2 cm × 2 cm film (after separation from backing liner), soaked in toluene",
+      "solvent": "toluene",
+      "parameters": {
+        "soaking_time": "7 days",
+        "temperature": "30 °C",
+        "conditions": "dark",
+        "ρ_p": "0.93 kg m^−3",
+        "ρ_s": "0.87 kg m^−3",
+        "V_s": "106.27 m^3 kmol^−1",
+        "χ": "0.3795"
+      },
+      "replicates": "triplicate",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "ATR-FTIR spectroscopy",
+      "instrument": "Bruker Tensor 27 FTIR spectrometer (Bruker Corporation, Billerica, MA, USA), attenuated total reflectance (ATR) mode",
+      "method": "FTIR spectroscopy",
+      "parameters": {
+        "wavenumber_range": "600–4000 cm^−1"
+      },
+      "specimen": "2 cm × 2 cm film, release liner removed, exposed side scanned",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Tensile mechanical testing (ASTM D638)",
+      "instrument": "Shimadzu model AGS-X tensile tester, tension mode",
+      "method": "tensile testing",
+      "standard": "ASTM D638",
+      "parameters": {
+        "temperature": "25 °C",
+        "crosshead_speed": "500 mm min^−1",
+        "load": "50 N"
+      },
+      "specimen": "rubber films without the backing layer",
+      "replicates": "five replicate samples",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "FE-SEM surface morphology",
+      "instrument": "JSM-7800F field-emission scanning electron microscope (JEOL, Tokyo, Japan)",
+      "method": "field-emission scanning electron microscopy (FE-SEM)",
+      "parameters": {
+        "accelerating_voltage": "1 kV"
+      },
+      "specimen": "film surface after release liner peeled off, surface coated with gold prior to examination",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tack",
+      "value": 21.79,
+      "unit": "mN mm^−2",
+      "uncertainty": "± 1.68",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_002",
+      "property": "peel strength",
+      "value": 0.3,
+      "unit": "N mm^−1",
+      "uncertainty": "± 0.02",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "crosslink density",
+      "value": 0.0537,
+      "unit": "mmol cm^−3",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "tensile strength",
+      "value": 17.44,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "100% modulus",
+      "value": 0.57,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "300% modulus",
+      "value": 0.96,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_006",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "500% modulus",
+      "value": 1.91,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "UV-induced covalent bonding and crosslinking of the rubber matrix (with HDDA and radical-associated subsequent rearrangement)",
+      "response_property": "tensile strength and moduli",
+      "direction": "↑",
+      "scope": "UV-irradiated natural rubber PSA films; tensile strength and moduli increased with increasing UV irradiation time up to 120 min and with increasing HDDA–Irgacure1173 concentration up to 4 phr; the effect reverses with further irradiation or additive concentration.",
+      "support_list": [
+        "PR_004",
+        "PR_005",
+        "PR_006",
+        "PR_007"
+      ],
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Crosslink density increase due to radical-mediated crosslinking of rubber chains",
+      "response_property": "crosslink density",
+      "direction": "↑",
+      "scope": "UV-irradiated natural rubber PSA films during irradiation up to about 30 min; further irradiation only modestly increased crosslink density.",
+      "support_list": [
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Photooxidative chain scission and molecular-weight reduction of surface rubber molecules, together with increased crosslink density",
+      "response_property": "tack and peel strength",
+      "direction": "↑",
+      "scope": "UV-irradiated natural rubber PSA films containing HDDA–Irgacure1173; effects occur up to an optimal balance (120 min irradiation, 4 phr additive mixture); excessive degradation beyond that weakens cohesion and reduces tack and peel.",
+      "support_list": [
+        "PR_001",
+        "PR_002"
+      ],
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Excess concentration of HDDA–Irgacure1173 beyond crosslinking saturation, acting as internal plasticizer and migrating to the film surface",
+      "response_property": "tensile strength, moduli, tack and peel strength",
+      "direction": "↓",
+      "scope": "Natural rubber PSA films containing more than 4 phr HDDA–Irgacure1173; unreacted additive reduces mechanical properties and deteriorates surface adhesion performance.",
+      "support_list": [
+        "PR_001",
+        "PR_002",
+        "PR_004",
+        "PR_005",
+        "PR_006",
+        "PR_007"
+      ],
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Carbonyl groups in HDDA and Irgacure1173 absorbing UV light, exciting, transferring energy to molecular oxygen to generate singlet oxygen, which attacks C=C bonds and initiates peroxide formation, decomposition and chain scission",
+      "response_property": "photooxidative degradation of rubber surface and surface wettability/adhesion",
+      "direction": "↑",
+      "scope": "Natural rubber chains in PSA films containing HDDA and Irgacure1173 under UV irradiation in air; attributed to singlet oxygen generation and subsequent oxidative chain scission.",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "UV-induced dissociation of Irgacure1173 into free radicals that react with HDDA to form HDDA radicals, which interact with C=C double bonds in rubber molecules",
+      "response_property": "crosslinking of rubber chains",
+      "direction": "↑",
+      "scope": "Natural rubber PSA films containing HDDA and Irgacure1173 under UV irradiation.",
+      "support_list": [
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Prolonged UV irradiation causing excessive photooxidative degradation of the rubber matrix",
+      "response_property": "molecular weight, cohesive strength, adhesion and mechanical performance",
+      "direction": "↓",
+      "scope": "Natural rubber PSA films subjected to UV irradiation longer than 120 min.",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    }
+  ]
+}

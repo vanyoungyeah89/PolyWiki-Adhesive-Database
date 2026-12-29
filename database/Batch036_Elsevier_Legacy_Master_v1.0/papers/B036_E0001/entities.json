@@ -1,0 +1,1031 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "polymethyl methacrylate (PMMA)",
+      "material_type": "polymer_substrate",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "polydopamine (PDA)",
+      "material_type": "biopolymer_coating",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "laccase from Trametes versicolor expressed in Komagataella phaffii",
+      "material_type": "enzyme",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "polyethylene glycol, molecular weight 8000 g/mol (PEG 8000)",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "dextran, molecular weight 40,000 g/mol (dextran 40)",
+      "material_type": "polysaccharide_polymer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "K_2HPO_4/KH_2PO_4 phosphate buffer (pH 6.0)",
+      "material_type": "salt_buffer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "buffered complex methanol medium (BMMY)",
+      "material_type": "fermentation_medium",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "dopamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "extractive fermentation in PEG 8000/dextran 40 polymer-polymer ABS",
+      "material_type": "process_condition",
+      "components": [
+        {
+          "ref": "MC_004",
+          "amount": "10.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_005",
+          "amount": "5.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_007",
+          "amount": "85.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "inputs": [
+        "MC_004",
+        "MC_005",
+        "MC_007"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "extractive fermentation of K. phaffii in BMMY for 13 days at 25 °C and 250 rpm with daily 1.00% (v/v) methanol induction",
+        "phase separation by centrifugation at 1,500 rpm for 10 min at 25 °C"
+      ],
+      "source_process_ref": null,
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "extractive fermentation in PEG 8000/K_2HPO_4/KH_2PO_4 polymer-salt ABS",
+      "material_type": "process_condition",
+      "components": [
+        {
+          "ref": "MC_004",
+          "amount": "15.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_006",
+          "amount": "7.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_007",
+          "amount": "75.0",
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "inputs": [
+        "MC_004",
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "extractive fermentation of K. phaffii in BMMY with daily methanol induction",
+        "phase separation by centrifugation at 1,500 rpm for 10 min at 25 °C"
+      ],
+      "source_process_ref": null,
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "ammonium sulphate recovery of laccase from dextran-rich bottom phase (90% saturation, room temperature, 2 h)",
+      "material_type": "process_condition",
+      "inputs": [
+        "MC_003"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "operations": [
+        "ammonium sulphate precipitation at 90% saturation for 2 h at room temperature under magnetic agitation"
+      ],
+      "source_process_ref": "PC_001",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "laccase-assisted dopamine polymerization for PDA coating of PMMA",
+      "material_type": "process_condition",
+      "inputs": [
+        "MC_008",
+        "MC_003",
+        "MC_001"
+      ],
+      "preparation_inputs": [
+        "MC_003"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "operations": [
+        "immersion of PMMA substrate in reaction mixture at room temperature with continuous magnetic agitation for 18 h",
+        "rinsing in water and drying at room temperature"
+      ],
+      "source_process_ref": "PC_003",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "laccase activity assay with ABTS at 420 nm",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "total protein concentration by UV-Vis at 280 nm with BSA standard",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "cell growth by OD_600 after centrifugation and resuspension",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "methanol quantification by HPLC-RID",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "ATR-FTIR spectroscopy of PMMA and PDA coatings",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "SEM surface morphology of PMMA coatings",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "AFM topography in tapping mode",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "3D optical profilometry surface roughness",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "optical contact angle by sessile drop",
+      "material_type": "test_protocol",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "property": "laccase enzymatic activity",
+      "value": 249.4,
+      "unit": "U/L",
+      "uncertainty": "± 25.2",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "property": "total enzymatic units",
+      "value": 3.6,
+      "unit": "U",
+      "uncertainty": "± 0.4",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "property": "specific enzymatic activity",
+      "value": 6.9,
+      "unit": "U/g",
+      "uncertainty": "± 0.7",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "property": "purification factor",
+      "value": 3.6,
+      "unit": "fold",
+      "uncertainty": "± 0.5",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "property": "volume ratio",
+      "value": 1.63,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.10",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "property": "laccase enzymatic activity",
+      "value": 110.6,
+      "unit": "U/L",
+      "uncertainty": "± 4.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "property": "total enzymatic units",
+      "value": 2.3,
+      "unit": "U",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "property": "specific enzymatic activity",
+      "value": 2.3,
+      "unit": "U/g",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "property": "purification factor",
+      "value": 1.2,
+      "unit": "fold",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "property": "volume ratio",
+      "value": 0.88,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.02",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "property": "laccase enzymatic activity",
+      "value": 36.5,
+      "unit": "U/L",
+      "uncertainty": "± 3.5",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "property": "total enzymatic units",
+      "value": 1.1,
+      "unit": "U",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "property": "specific enzymatic activity",
+      "value": 0.8,
+      "unit": "U/g",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "property": "purification factor",
+      "value": 0.4,
+      "unit": "fold",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "property": "volume ratio",
+      "value": 0.4,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.01",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "property": "laccase enzymatic activity",
+      "value": 78.2,
+      "unit": "U/L",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "property": "total enzymatic units",
+      "value": 3.3,
+      "unit": "U",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "property": "specific enzymatic activity",
+      "value": 1.9,
+      "unit": "U/g",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "property": "purification factor",
+      "value": 1.0,
+      "unit": "fold",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "property": "laccase enzymatic activity",
+      "value": 464.7,
+      "unit": "U/L",
+      "uncertainty": "± 9.3",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "property": "total enzymatic units",
+      "value": 4.3,
+      "unit": "U",
+      "uncertainty": "± 0.1",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "property": "specific enzymatic activity",
+      "value": 9.2,
+      "unit": "U/g",
+      "uncertainty": "± 0.2",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "property": "purification factor",
+      "value": 4.5,
+      "unit": "fold",
+      "uncertainty": "± 0.3",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "property": "volume ratio",
+      "value": 3.26,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.10",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "property": "laccase enzymatic activity",
+      "value": 314.3,
+      "unit": "U/L",
+      "uncertainty": "± 26.5",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "property": "total enzymatic units",
+      "value": 4.6,
+      "unit": "U",
+      "uncertainty": "± 0.4",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "property": "specific enzymatic activity",
+      "value": 6.5,
+      "unit": "U/g",
+      "uncertainty": "± 0.5",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "property": "purification factor",
+      "value": 3.2,
+      "unit": "fold",
+      "uncertainty": "± 0.4",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "property": "volume ratio",
+      "value": 1.67,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.03",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "property": "laccase enzymatic activity",
+      "value": 227.2,
+      "unit": "U/L",
+      "uncertainty": "± 25.8",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "property": "total enzymatic units",
+      "value": 5.0,
+      "unit": "U",
+      "uncertainty": "± 0.5",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "property": "specific enzymatic activity",
+      "value": 3.1,
+      "unit": "U/g",
+      "uncertainty": "± 0.3",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "property": "purification factor",
+      "value": 1.5,
+      "unit": "fold",
+      "uncertainty": "± 0.3",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "property": "volume ratio",
+      "value": 0.76,
+      "unit": "dimensionless",
+      "uncertainty": "± 0.03",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "property": "laccase enzymatic activity",
+      "value": 86.0,
+      "unit": "U/L",
+      "uncertainty": "± 0.2",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "property": "total enzymatic units",
+      "value": 3.5,
+      "unit": "U",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "property": "specific enzymatic activity",
+      "value": 2.0,
+      "unit": "U/g",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "property": "purification factor",
+      "value": 1.0,
+      "unit": "fold",
+      "uncertainty": "± 0.0",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "property": "relative microbial growth",
+      "value": 91,
+      "unit": "%",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "property": "relative microbial growth",
+      "value": 102,
+      "unit": "%",
+      "material": "MC_004",
+      "process": "PC_001",
+      "protocol": "TP_003",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "property": "relative laccase activity loss",
+      "value": 13,
+      "unit": "%",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "property": "relative laccase activity",
+      "value": 464.7,
+      "unit": "U/L",
+      "material": "MC_003",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "property": "relative polymerization efficiency",
+      "value": 1.2,
+      "unit": "fold",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "property": "surface roughness Sa",
+      "value": 69.8,
+      "unit": "nm",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "property": "surface roughness Sq",
+      "value": 82.7,
+      "unit": "nm",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "property": "surface roughness Sa",
+      "value": 108.3,
+      "unit": "nm",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "property": "surface roughness Sq",
+      "value": 135.5,
+      "unit": "nm",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "property": "surface roughness Sa",
+      "value": 78.1,
+      "unit": "nm",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "property": "surface roughness Sq",
+      "value": 95.8,
+      "unit": "nm",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_008",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "property": "water contact angle",
+      "value": 79,
+      "unit": "°",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "property": "water contact angle",
+      "value": 83,
+      "unit": "°",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "property": "water contact angle",
+      "value": 95,
+      "unit": "°",
+      "material": "MC_002",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "concentration-dependent effect of PEG 8000 on laccase stability",
+      "response_property": "laccase activity retention",
+      "direction": "decrease at higher PEG 8000 concentrations; low concentrations reported to enhance activity and stability",
+      "scope": "laccase incubated in the presence of 10.0 and 15.0 wt% PEG 8000, compared with control conditions over time; based on reported literature for low PEG 8000 concentrations",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "protective effect of dextran 40 on enzyme stability, possibly by creating a favourable microenvironment and mitigating aggregation or denaturation",
+      "response_property": "laccase activity retention",
+      "direction": "enhanced retention / reduced activity loss",
+      "scope": "laccase incubated with 10.0 wt% dextran 40; polysaccharides such as dextran 40 reported to stabilize enzymes",
+      "support_list": [
+        "PR_041"
+      ],
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "increased hydrophobicity of the PEG-rich phase excluding laccase",
+      "response_property": "laccase partitioning to the bottom phase",
+      "direction": "laccase partitions completely to the bottom salt-rich phase; increased hydrophobicity of PEG-rich top phase excludes laccase",
+      "scope": "polymer-salt ABS composed of PEG 8000 and K_2HPO_4/KH_2PO_4 (pH 6.0); based on reported similarity to literature systems",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "differences in phase polarity, salting-out effects and protein–phase interactions; PEG-rich top phase relatively more hydrophobic and less favourable, dextran-rich bottom phase more compatible hydrophilic aqueous environment",
+      "response_property": "laccase partitioning to the dextran-rich bottom phase",
+      "direction": "preferential partitioning of laccase to the more polar dextran-rich bottom phase",
+      "scope": "polymer–polymer ABS composed of PEG 8000 and dextran 40; based on reported similarity to previous laccase partitioning studies",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "high salt concentration in ABS increasing osmotic pressure and ionic strength",
+      "response_property": "microbial cell growth inhibition",
+      "direction": "decrease in cell growth with increasing salt concentration",
+      "scope": "K. phaffii growth in polymer-salt ABS with K_2HPO_4/KH_2PO_4 (pH 6.0); salt concentrations tested as ABS mixture points and in growth screening",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "higher molecular weight polymers having higher viscosity, creating more pronounced crowding effects hindering nutrient and oxygen diffusion and physically restricting cell movement and proliferation",
+      "response_property": "microbial cell growth",
+      "direction": "decrease with higher dextran molecular weight; increase with increasing PEG molecular weight from 400 to 8000",
+      "scope": "K. phaffii growth in the presence of 10.0 wt% polymers; dextran molecular-weight effects contrasted with PEG molecular-weight effects",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "milder pH and more controlled/gradual localized generation of reactive intermediates during laccase-catalyzed oxidation of dopamine",
+      "response_property": "uniformity and aggregate reduction of polydopamine coating",
+      "direction": "reduced bulk precipitation and more uniform PDA coatings with fewer aggregates",
+      "scope": "laccase-assisted dopamine polymerization for PDA coating of PMMA under mild pH conditions compared with alkaline auto-oxidation",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "morphological roughness and irregular aggregates formed during alkaline auto-oxidation versus a smooth, compact, homogeneous enzymatic layer",
+      "response_property": "water contact angle",
+      "direction": "increase in OCA relative to uncoated PMMA for both coatings; non-enzymatic shift associated with roughness/irregular aggregates, enzymatic shift associated with compact homogeneous architecture",
+      "scope": "pristine PMMA and PDA-coated PMMA prepared by non-enzymatic and enzymatic approaches",
+      "support_list": [
+        "PR_051",
+        "PR_052"
+      ],
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "PEG-rich phase more hydrophobic for hydrophilic cell surfaces while salt-rich bottom phase provides a more compatible, polar, and stabilising environment; phase density differences favour sedimentation into denser bottom phase",
+      "response_property": "partitioning of K. phaffii cells",
+      "direction": "preferential migration of K. phaffii cells to the bottom salt-rich phase",
+      "scope": "polymer-salt ABS composed of PEG 8000 and K_2HPO_4/KH_2PO_4; based on reported literature",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    }
+  ]
+}

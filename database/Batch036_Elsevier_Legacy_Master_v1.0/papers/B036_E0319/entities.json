@@ -1,0 +1,2077 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "methyl methacrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "n-butyl acrylate",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "DMAPS zwitterionic monomer",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "sodium dodecyl sulfate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "potassium persulfate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "tert-butyl hydroperoxide",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Bruggolite FF7",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "seed latex",
+      "material_type": "polymer_dispersion",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "surfactant"
+        },
+        {
+          "ref": "MC_005",
+          "role": "initiator"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "MMA/BA/DMAPS polymer in DMAPS-stabilised latex",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "monomer",
+          "amount": 29.8,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_002",
+          "role": "monomer",
+          "amount": 29.8,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "stabilizing comonomer",
+          "amount": 1.2,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "reference MMA/BA polymer stabilized with SDS",
+      "material_type": "copolymer",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_004",
+          "role": "surfactant"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "water-soluble oligomers containing DMAPS and MMA",
+      "material_type": "oligomer",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        },
+        {
+          "ref": "MC_001",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "deionised water",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Batch seed emulsion polymerisation",
+      "material_type": "synthesis",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_004",
+        "MC_005"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "charge reactor with water, SDS and MMA/BA under N2 at 200 rpm"
+        },
+        {
+          "step": 2,
+          "operation": "add KPS aqueous solution at 70 °C"
+        },
+        {
+          "step": 3,
+          "operation": "batch reaction for 3 h"
+        },
+        {
+          "step": 4,
+          "operation": "keep at 90 °C for 2 h to complete conversion"
+        }
+      ],
+      "output_form": "seed latex",
+      "solids_content": "10 %",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Seeded semi-continuous emulsion polymerisation with DMAPS",
+      "material_type": "synthesis",
+      "stage": "synthesis",
+      "material": "MC_008",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_006",
+        "MC_007"
+      ],
+      "products": [
+        "MC_009",
+        "MC_011"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "charge 40 g seed under N2 at 200 rpm"
+        },
+        {
+          "step": 2,
+          "operation": "feed pre-emulsion of MMA/BA (1:1 weight ratio) and DMAPS with FF7"
+        },
+        {
+          "step": 3,
+          "operation": "add TBHP as a shot at 50 °C"
+        },
+        {
+          "step": 4,
+          "operation": "feed for 3.5 h"
+        },
+        {
+          "step": 5,
+          "operation": "react batchwise for an additional 1.5 h"
+        }
+      ],
+      "temperature": "50 °C",
+      "feeding_time": "3.5 h",
+      "output_form": "latex",
+      "solids_content_target": "50 %",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Dialysis of latex",
+      "material_type": "post-treatment",
+      "stage": "post-treatment",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009",
+        "MC_012"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "dialyse latex against ultrapure water using Spectra-Por 4 membrane (Mw cut-off 12,000–14,000 Da) until constant conductivity"
+        }
+      ],
+      "output_form": "dialysed latex",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Film casting from latex",
+      "material_type": "processing",
+      "stage": "processing",
+      "material": "MC_009",
+      "inputs": [
+        "MC_009"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "operations": [
+        {
+          "step": 1,
+          "operation": "cast latex on glass or PDMS moulds"
+        },
+        {
+          "step": 2,
+          "operation": "dry at 23 °C and 55 % relative humidity until constant weight"
+        }
+      ],
+      "output_form": "film",
+      "approximate_thickness": "120 μm on glass; 300–600 μm in PDMS moulds",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Annealing of film at 80 °C",
+      "material_type": "post-treatment",
+      "stage": "post-treatment",
+      "source_process_ref": "PC_004",
+      "material": "MC_009",
+      "operations": [
+        {
+          "step": 1,
+          "operation": "anneal film at 80 °C for 3 days"
+        }
+      ],
+      "temperature": "80 °C",
+      "duration": "3 days",
+      "output_form": "annealed film",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Gravimetric conversion of volatile monomers",
+      "material_type": "measurement",
+      "technique": "gravimetry",
+      "sample_amount": "approximately 1 ml latex",
+      "environment": "fume hood 2–3 h, oven 60 °C overnight",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "1H NMR determination of DMAPS conversion",
+      "material_type": "measurement",
+      "technique": "1H NMR spectroscopy",
+      "instrument": "Bruker Avance-400",
+      "sample_preparation": "450 μL latex dissolved in 50 μL D2O",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Coagulum determination",
+      "material_type": "measurement",
+      "technique": "gravimetric filtration measurement",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "ATR-FTIR measurement of DMAPS incorporation",
+      "material_type": "measurement",
+      "technique": "ATR-FTIR",
+      "instrument": "Bruker Alpha FTIR spectrometer",
+      "mode": "ATR",
+      "sample": "non-dialysed and dialysed latex film",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Ultracentrifugation for water-soluble species",
+      "material_type": "measurement",
+      "technique": "ultracentrifugation",
+      "temperature": "4 °C",
+      "rotation_speed": "30,000 RPM",
+      "duration": "4 h",
+      "instrument": "TFT 70.38 fixed-angle rotor, Centrikon T-2190 centrifuge (Kontron Instruments)",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "Static water contact angle and rinsing protocol",
+      "material_type": "measurement",
+      "technique": "sessile drop contact angle",
+      "instrument": "Data Physics OCA 20 goniometer",
+      "drop_volume": "3 μL",
+      "replicates": "minimum 10 measurements from different locations",
+      "post_step": "rinsed with deionized water and dried for another 24 h",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Water uptake measurement",
+      "material_type": "measurement",
+      "technique": "water uptake gravimetry",
+      "replicates": "three films",
+      "environment": "closed flask containing 100 ml deionized water",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "AFM Tapping-mode cross-section imaging",
+      "material_type": "measurement",
+      "technique": "atomic force microscopy",
+      "instrument": "Bruker Dimension Icon with NanoScope V Controller",
+      "mode": "Tapping mode",
+      "cantilever": "TESP-V2, resonance frequency 320 kHz, nominal constant 37 N/m",
+      "sample_preparation": "cryoultramicrotome cut at −25 °C",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "DSC measurement",
+      "material_type": "measurement",
+      "technique": "differential scanning calorimetry",
+      "instrument": "TA Instruments Q2000",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Tensile testing of cast films",
+      "material_type": "measurement",
+      "technique": "tensile stress-strain testing",
+      "sample_preparation": "latexes diluted to 30 % solids content before casting; as-prepared and annealed films tested",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Moisture permeability measurement",
+      "material_type": "measurement",
+      "technique": "moisture permeability measurement",
+      "sample": "reference, DMAPS non-annealed and DMAPS annealed films",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 82,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 100,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 100,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 100,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 86,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "MMA/BA monomer conversion",
+      "value": 100,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water-soluble oligomers",
+      "value": 1.24,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water-soluble oligomers",
+      "value": 0.95,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water-soluble oligomers",
+      "value": 1.25,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water-soluble oligomers",
+      "value": 1.81,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water-soluble oligomers",
+      "value": 4.4,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 30,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 1.7,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 5.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 14.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_010",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "coagulum",
+      "value": 0.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "DMAPS incorporation",
+      "value": 31.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "DMAPS incorporation",
+      "value": 67.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "DMAPS incorporation",
+      "value": 50.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "DMAPS incorporation",
+      "value": 51.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "DMAPS incorporation",
+      "value": 44.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "quantity of incorporated DMAPS",
+      "value": 0.16,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "quantity of incorporated DMAPS",
+      "value": 0.67,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "quantity of incorporated DMAPS",
+      "value": 1.01,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "quantity of incorporated DMAPS",
+      "value": 1.54,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "quantity of incorporated DMAPS",
+      "value": 2.2,
+      "unit": "g",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_009",
+      "property": "glass transition temperature",
+      "value": 8,
+      "unit": "°C",
+      "value_range": "8–15 °C",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 69.9,
+      "unit": "°",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 71.3,
+      "unit": "°",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 69.5,
+      "unit": "°",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 70.7,
+      "unit": "°",
+      "uncertainty": "± 0.5",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 69.2,
+      "unit": "°",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 74.1,
+      "unit": "°",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 67.9,
+      "unit": "°",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 71.6,
+      "unit": "°",
+      "uncertainty": "± 0.9",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 73.9,
+      "unit": "°",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 76.8,
+      "unit": "°",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 72.9,
+      "unit": "°",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 73.5,
+      "unit": "°",
+      "uncertainty": "± 1.3",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 71.9,
+      "unit": "°",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 74.3,
+      "unit": "°",
+      "uncertainty": "± 1.0",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 70.6,
+      "unit": "°",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 74.2,
+      "unit": "°",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 70.2,
+      "unit": "°",
+      "uncertainty": "± 1.0",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 72.5,
+      "unit": "°",
+      "uncertainty": "± 1.0",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 78.3,
+      "unit": "°",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 79.6,
+      "unit": "°",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle before rinsing",
+      "value": 40,
+      "unit": "°",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "static water contact angle after rinsing",
+      "value": 81,
+      "unit": "°",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 1.8,
+      "unit": "MPa",
+      "uncertainty": "± 1.2",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.4,
+      "unit": "MPa",
+      "uncertainty": "± 0.42",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 5.8,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 1134.9,
+      "unit": "%",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 1.1,
+      "unit": "MPa",
+      "uncertainty": "± 5",
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 1.2,
+      "unit": "MPa",
+      "uncertainty": "± 0.84",
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "PR_057",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 6.6,
+      "unit": "MPa",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    },
+    {
+      "id": "PR_058",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 458.6,
+      "unit": "%",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000086"
+      ]
+    },
+    {
+      "id": "PR_059",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 4.6,
+      "unit": "MPa",
+      "uncertainty": "± 2",
+      "evidence_refs": [
+        "EV-000087"
+      ]
+    },
+    {
+      "id": "PR_060",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 1.4,
+      "unit": "MPa",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000088"
+      ]
+    },
+    {
+      "id": "PR_061",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 7.8,
+      "unit": "MPa",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000089"
+      ]
+    },
+    {
+      "id": "PR_062",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 701.2,
+      "unit": "%",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000090"
+      ]
+    },
+    {
+      "id": "PR_063",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 3.2,
+      "unit": "MPa",
+      "uncertainty": "± 7",
+      "evidence_refs": [
+        "EV-000091"
+      ]
+    },
+    {
+      "id": "PR_064",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 1.8,
+      "unit": "MPa",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000092"
+      ]
+    },
+    {
+      "id": "PR_065",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 9.2,
+      "unit": "MPa",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000093"
+      ]
+    },
+    {
+      "id": "PR_066",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 428.6,
+      "unit": "%",
+      "uncertainty": "± 0.8",
+      "evidence_refs": [
+        "EV-000094"
+      ]
+    },
+    {
+      "id": "PR_067",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 3.7,
+      "unit": "MPa",
+      "uncertainty": "± 2",
+      "evidence_refs": [
+        "EV-000095"
+      ]
+    },
+    {
+      "id": "PR_068",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 1.6,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000096"
+      ]
+    },
+    {
+      "id": "PR_069",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 7.2,
+      "unit": "MPa",
+      "uncertainty": "± 1",
+      "evidence_refs": [
+        "EV-000097"
+      ]
+    },
+    {
+      "id": "PR_070",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 454.6,
+      "unit": "%",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000098"
+      ]
+    },
+    {
+      "id": "PR_071",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 10.9,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000099"
+      ]
+    },
+    {
+      "id": "PR_072",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 1.5,
+      "unit": "MPa",
+      "uncertainty": "± 0.5",
+      "evidence_refs": [
+        "EV-000100"
+      ]
+    },
+    {
+      "id": "PR_073",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 6.2,
+      "unit": "MPa",
+      "uncertainty": "± 1",
+      "evidence_refs": [
+        "EV-000101"
+      ]
+    },
+    {
+      "id": "PR_074",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 445.9,
+      "unit": "%",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000102"
+      ]
+    },
+    {
+      "id": "PR_075",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 1.5,
+      "unit": "MPa",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000103"
+      ]
+    },
+    {
+      "id": "PR_076",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.3,
+      "unit": "MPa",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000104"
+      ]
+    },
+    {
+      "id": "PR_077",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 5.4,
+      "unit": "MPa",
+      "uncertainty": "± 0.1",
+      "evidence_refs": [
+        "EV-000105"
+      ]
+    },
+    {
+      "id": "PR_078",
+      "material": "MC_010",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 889,
+      "unit": "%",
+      "uncertainty": "± 1.2",
+      "evidence_refs": [
+        "EV-000106"
+      ]
+    },
+    {
+      "id": "PR_079",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 0.1,
+      "unit": "MPa",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000107"
+      ]
+    },
+    {
+      "id": "PR_080",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.9,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000108"
+      ]
+    },
+    {
+      "id": "PR_081",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 7.9,
+      "unit": "MPa",
+      "uncertainty": "± 0.8",
+      "evidence_refs": [
+        "EV-000109"
+      ]
+    },
+    {
+      "id": "PR_082",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 780.4,
+      "unit": "%",
+      "uncertainty": "± 12",
+      "evidence_refs": [
+        "EV-000110"
+      ]
+    },
+    {
+      "id": "PR_083",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 0.38,
+      "unit": "MPa",
+      "uncertainty": "± 0.2",
+      "evidence_refs": [
+        "EV-000111"
+      ]
+    },
+    {
+      "id": "PR_084",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.6,
+      "unit": "MPa",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000112"
+      ]
+    },
+    {
+      "id": "PR_085",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 5.2,
+      "unit": "MPa",
+      "uncertainty": "± 1.3",
+      "evidence_refs": [
+        "EV-000113"
+      ]
+    },
+    {
+      "id": "PR_086",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 986.8,
+      "unit": "%",
+      "uncertainty": "± 6",
+      "evidence_refs": [
+        "EV-000114"
+      ]
+    },
+    {
+      "id": "PR_087",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 0.34,
+      "unit": "MPa",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000115"
+      ]
+    },
+    {
+      "id": "PR_088",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.5,
+      "unit": "MPa",
+      "uncertainty": "± 0.5",
+      "evidence_refs": [
+        "EV-000116"
+      ]
+    },
+    {
+      "id": "PR_089",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 6.8,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000117"
+      ]
+    },
+    {
+      "id": "PR_090",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 831.3,
+      "unit": "%",
+      "uncertainty": "± 0.8",
+      "evidence_refs": [
+        "EV-000118"
+      ]
+    },
+    {
+      "id": "PR_091",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 0.62,
+      "unit": "MPa",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000119"
+      ]
+    },
+    {
+      "id": "PR_092",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.6,
+      "unit": "MPa",
+      "uncertainty": "± 0.3",
+      "evidence_refs": [
+        "EV-000120"
+      ]
+    },
+    {
+      "id": "PR_093",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 6.5,
+      "unit": "MPa",
+      "uncertainty": "± 0.7",
+      "evidence_refs": [
+        "EV-000121"
+      ]
+    },
+    {
+      "id": "PR_094",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 722.2,
+      "unit": "%",
+      "uncertainty": "± 2.3",
+      "evidence_refs": [
+        "EV-000122"
+      ]
+    },
+    {
+      "id": "PR_095",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 0.51,
+      "unit": "MPa",
+      "uncertainty": "± 0.6",
+      "evidence_refs": [
+        "EV-000123"
+      ]
+    },
+    {
+      "id": "PR_096",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 0.7,
+      "unit": "MPa",
+      "uncertainty": "± 0.4",
+      "evidence_refs": [
+        "EV-000124"
+      ]
+    },
+    {
+      "id": "PR_097",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 6.9,
+      "unit": "MPa",
+      "uncertainty": "± 3",
+      "evidence_refs": [
+        "EV-000125"
+      ]
+    },
+    {
+      "id": "PR_098",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 532.1,
+      "unit": "%",
+      "uncertainty": "± 4",
+      "evidence_refs": [
+        "EV-000126"
+      ]
+    },
+    {
+      "id": "PR_099",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 37.4,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000127"
+      ]
+    },
+    {
+      "id": "PR_100",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 3.8,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000128"
+      ]
+    },
+    {
+      "id": "PR_101",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 14.1,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000129"
+      ]
+    },
+    {
+      "id": "PR_102",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 619.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000130"
+      ]
+    },
+    {
+      "id": "PR_103",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "Young's modulus",
+      "value": 14.4,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000131"
+      ]
+    },
+    {
+      "id": "PR_104",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "yield stress",
+      "value": 6.6,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000132"
+      ]
+    },
+    {
+      "id": "PR_105",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "ultimate tensile strength",
+      "value": 10.4,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000133"
+      ]
+    },
+    {
+      "id": "PR_106",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "elongation at break",
+      "value": 296.4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000134"
+      ]
+    },
+    {
+      "id": "PR_107",
+      "material": "MC_010",
+      "process": "PC_004",
+      "protocol": "TP_011",
+      "property": "moisture permeability",
+      "value": 75.1,
+      "unit": "g·mm/m^2·day",
+      "uncertainty": "± 8",
+      "evidence_refs": [
+        "EV-000135"
+      ]
+    },
+    {
+      "id": "PR_108",
+      "material": "MC_009",
+      "process": "PC_004",
+      "protocol": "TP_011",
+      "property": "moisture permeability",
+      "value": 6.7,
+      "unit": "g·mm/m^2·day",
+      "uncertainty": "± 2.5",
+      "evidence_refs": [
+        "EV-000136"
+      ]
+    },
+    {
+      "id": "PR_109",
+      "material": "MC_009",
+      "process": "PC_005",
+      "protocol": "TP_011",
+      "property": "moisture permeability",
+      "value": 3.1,
+      "unit": "g·mm/m^2·day",
+      "uncertainty": "± 1.2",
+      "evidence_refs": [
+        "EV-000137"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "lack of sufficient stabilizing chains for 0.5 % DMAPS",
+      "response_property": "coagulum",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA latex",
+      "scope_features": "low DMAPS concentration; lacking enough in situ stabilizing chains",
+      "evidence_refs": [
+        "EV-000138"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "high ionic strength in the dispersion caused by water-soluble oligomers",
+      "response_property": "coagulum",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA latex",
+      "scope_features": "high DMAPS concentration (5 %); creation of soluble oligomers increases ionic strength",
+      "evidence_refs": [
+        "EV-000139"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "partial hydrolysis of the zwitterionic monomer resulting in creation of methacrylic acid (MAA), which is in its deprotonated form at neutral pH, disturbing the equilibrium between positive and negative charges in favour of the negative ones",
+      "response_property": "zeta potential",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA latex",
+      "scope_features": "neutral pH; explains negative zeta potential values in a range of −38 to −52 mV",
+      "evidence_refs": [
+        "EV-000140"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "higher DMAPS quantity incorporated onto the polymer particles",
+      "response_property": "average particle size",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA latex",
+      "scope_features": "DMAPS concentration varied 0.5–5 % wbm; relationship observed across concentrations",
+      "evidence_refs": [
+        "EV-000141"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "ionic groups arising from DMAPS inducing ionic interactions between polymer chains",
+      "response_property": "gel content",
+      "direction": "↑",
+      "material_family": "MMA/BA/DMAPS polymer",
+      "scope_features": "high DMAPS contents (3 % and 5 %); physical gel formed by ionic interactions; complete solubilisation in DMF containing LiBr indicated absence of physical gel",
+      "evidence_refs": [
+        "EV-000142"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "smaller particle size, in which the concentration of radicals is higher promoting bimolecular termination and shorter chain formation",
+      "response_property": "average molar mass",
+      "direction": "↓",
+      "material_family": "MMA/BA/DMAPS polymer",
+      "scope_features": "except for 0.5 % and 5 % DMAPS; inverse relation with DMAPS content via particle size",
+      "evidence_refs": [
+        "EV-000143"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "accumulation of hydrophilic SDS on film surface and orientation of zwitterionic groups away from the air-film surface due to surface energy minimization in dried state",
+      "response_property": "static water contact angle",
+      "direction": "↑",
+      "material_family": "MMA/BA/DMAPS polymer film vs SDS-stabilised reference film",
+      "scope_features": "films prepared from non-dialysed latexes; explains higher hydrophilicity of reference (40°) than DMAPS films (about 70°)",
+      "evidence_refs": [
+        "EV-000144"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "migration of SDS physically bonded to particle surface",
+      "response_property": "static water contact angle",
+      "direction": "↑",
+      "material_family": "SDS-stabilised MMA/BA reference film",
+      "scope_features": "reference film; CA increased significantly upon rinsing with water (from 40° to 80°)",
+      "evidence_refs": [
+        "EV-000145"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "chains containing DMAPS placed in majority on the particle surface forming a stiff network within the film during film formation that induces mechanical percolation",
+      "response_property": "mechanical properties (Young's modulus and stiffness)",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "as-prepared films from non-dialysed latexes; DMAPS chains provide colloidal stability and are located at particle surfaces",
+      "evidence_refs": [
+        "EV-000146"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "multiple ionic interactions established between the particles containing zwitterions on the surface, stronger than for NaSS",
+      "response_property": "mechanical properties (Young's modulus)",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "effect stronger than previously observed for NaSS-functionalised polymer colloids",
+      "evidence_refs": [
+        "EV-000147"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "annealing temperature higher than T_g of the MMA/BA/DMAPS films and DMAPS homopolymer, inducing high chain mobility and dilution of the reinforcing network made of DMAPS-rich chains, promoting interdiffusion of MMA/BA chains",
+      "response_property": "Young's modulus",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "films annealed at 80 °C for three days; opposite trend for reference film",
+      "evidence_refs": [
+        "EV-000148"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "removal of oligomeric species by dialysis, allowing much better particle packing and regular creation of multiple ionic interactions",
+      "response_property": "Young's modulus",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "films prepared from dialysed latexes (1 % and 2 % DMAPS); dialysis cut-off 12,000–14,000 Da",
+      "evidence_refs": [
+        "EV-000149"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "water-soluble oligomers acting as plasticizers and disturbing particle organization within the film",
+      "response_property": "mechanical performance (flexibility)",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "non-dialysed films; oligomers densely charged with both positive and negative charges form ionic complexed aggregates distributed within films conveying flexibility",
+      "evidence_refs": [
+        "EV-000150"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "strong ionic-ionic interactions between polymer chains rich in DMAPS",
+      "response_property": "water absorption",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "non-dialysed films; DMAPS-containing films absorbed less water than reference film; no clear trend with DMAPS content",
+      "evidence_refs": [
+        "EV-000151"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "small quantity of conventional surfactant (SDS) from seed synthesis creating hydrophilic pockets within the film, and presence of water-soluble oligomers distributed within the film",
+      "response_property": "water sensitivity",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "non-dialysed DMAPS-containing films; residual water sensitivity attributed to SDS and water-soluble oligomers",
+      "evidence_refs": [
+        "EV-000152"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "dialysis removing water-soluble oligomers that may be ionically complexed but still affect water absorption ability",
+      "response_property": "water absorption",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "dialysed films; film with 5 % DMAPS absorbed the largest quantity after dialysis, presumably due to small SDS amount introducing ionic group imbalance",
+      "evidence_refs": [
+        "EV-000153"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "high SDS concentration migrating during film formation, creating a more hydrophilic film surface and hydrophilic pockets within the film",
+      "response_property": "moisture permeability",
+      "direction": "↑",
+      "material_family": "SDS-stabilised MMA/BA reference film",
+      "scope_features": "reference film vs DMAPS films; reference film has significant moisture permeability",
+      "evidence_refs": [
+        "EV-000154"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "presence of the ionic complexation forming a rigid, charged network within the film matrix made of DMAPS-rich chains that introduces physical obstacles to humidity penetration",
+      "response_property": "moisture permeability",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "as-obtained DMAPS film at atmospheric conditions; humidity barrier dropped more than one order of magnitude relative to reference film",
+      "evidence_refs": [
+        "EV-000155"
+      ]
+    },
+    {
+      "id": "ME_019",
+      "driver": "dissolution of the ionic complexed network by annealing, interrupting a moisture conductive path made of free anions present due to small amount of SDS and ionic imbalance",
+      "response_property": "moisture permeability",
+      "direction": "↓",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "annealed film vs non-annealed film; annealing temperature higher than T_g dissolved the network, interrupting conductive path and improving barrier performance",
+      "evidence_refs": [
+        "EV-000156"
+      ]
+    },
+    {
+      "id": "ME_020",
+      "driver": "hydrophobic radicals formed by TBHP in aqueous phase entering rapidly onto polymer particles, decreasing aqueous phase polymerization probability",
+      "response_property": "incorporation of DMAPS onto hydrophobic MMA/BA polymer particles",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA emulsion polymerization",
+      "scope_features": "TBHP/FF7 redox initiator pair; strategy to minimize water-soluble oligomer formation and achieve high DMAPS incorporation",
+      "evidence_refs": [
+        "EV-000157"
+      ]
+    },
+    {
+      "id": "ME_021",
+      "driver": "high DMAPS hydrophilicity leading to hydrophilic copolymer oligomers that remain in the aqueous phase",
+      "response_property": "presence of water-soluble oligomers",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA emulsion polymerization",
+      "scope_features": "explains water-soluble species formation; MMA has higher water solubility than BA",
+      "evidence_refs": [
+        "EV-000158"
+      ]
+    },
+    {
+      "id": "ME_022",
+      "driver": "dialysis removing oligomers with molar mass lower than the membrane cut-off",
+      "response_property": "Young's modulus",
+      "direction": "↑",
+      "material_family": "DMAPS-stabilised MMA/BA polymer film",
+      "scope_features": "latexes with 1 % and 2 % DMAPS dialysed using membrane with cut-off 14,000 Da; elastic moduli two orders of magnitude higher, though films lost flexibility",
+      "evidence_refs": [
+        "EV-000159"
+      ]
+    }
+  ]
+}

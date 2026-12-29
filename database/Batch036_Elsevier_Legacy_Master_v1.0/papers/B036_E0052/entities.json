@@ -1,0 +1,1190 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "PSf substrate",
+      "material_type": "polysulfone ultrafiltration membrane",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "virgin PA-RO membrane",
+      "material_type": "composite membrane",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "substrate"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "PDA-BIBB membrane",
+      "material_type": "composite membrane",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "base membrane"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PDA-BIBB-AA membrane",
+      "material_type": "composite membrane",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "base membrane"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "acrylic acid",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "DA hydrochloride",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "BIBB",
+      "material_type": "initiator",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "MPD",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "TMC",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "BPY",
+      "material_type": "ligand",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "CuBr",
+      "material_type": "catalyst",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "MC_012",
+      "name": "ascorbic acid",
+      "material_type": "reducing agent",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "PA-RO membrane preparation by interfacial polymerization",
+      "stage": "synthesis",
+      "material": "MC_002",
+      "inputs": [
+        "MC_001",
+        "MC_008",
+        "MC_009"
+      ],
+      "ordered_operations": [
+        "PSf substrate exposed to aqueous MPD solution (2.0 % w/v MPD, 1.1 % w/v TEA, 0.1 % w/v SDS, 2.6 % w/v CSA) for 30 s",
+        "n-heptane solution containing 0.11 % w/v TMC introduced and reacted for 30 s",
+        "rinsed with n-hexane",
+        "heated at 80 °C for 5 min"
+      ],
+      "products": [
+        "MC_002"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PDA-BIBB coating on virgin membrane",
+      "stage": "synthesis",
+      "material": "MC_003",
+      "inputs": [
+        "MC_002",
+        "MC_006",
+        "MC_007"
+      ],
+      "ordered_operations": [
+        "equimolar TEA and BIBB added to 40 mL DMF containing DA hydrochloride, stirred 3 h",
+        "mixed with 200 mL deionized water, adjusted to pH 8.5–9.0 with 0.1 mol L−1 NaOH",
+        "virgin membrane soaked in solution for 1 h"
+      ],
+      "products": [
+        "MC_003"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PDA-assisted ATRP incorporation of PAA brushes",
+      "stage": "synthesis",
+      "material": "MC_004",
+      "inputs": [
+        "MC_003",
+        "MC_005",
+        "MC_010",
+        "MC_012",
+        "MC_011"
+      ],
+      "ordered_operations": [
+        "100 mL methanol/water (1:1 v/v) including 2.16 % w/v AA, 0.16 % w/v BPY, 0.18 % w/v ascorbic acid dumped on xPDAyBIBB membrane and bubbled with N2 for 20 min",
+        "4 mL deionized/methanol water (1:1 v/v) including 1.25 % w/v CuBr and 0.09 % w/v ascorbic acid added to start ATRP",
+        "ATRP reaction time (x min) varied"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "membrane storage and drying",
+      "stage": "post-treatment",
+      "material": "MC_004",
+      "ordered_operations": [
+        "membranes for permselectivity stored in deionized water",
+        "membranes for characterization dried to constant weight at 30 °C"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "ATR-FTIR characterization",
+      "technique": "ATR-FTIR",
+      "instrument": "FTIR-650, Tianjin Gangdong Sci.&Tech. Co., Ltd., China",
+      "parameters": {
+        "scanning_range": "900–1900 cm−1"
+      },
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "XPS surface composition analysis",
+      "technique": "X-ray photoelectron spectroscopy",
+      "instrument": "Thermo Escalab 250Xi, Thermo Fisher Scientific, USA",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "SEM morphology observation",
+      "technique": "scanning electron microscopy",
+      "instrument": "Hitachi S4800 and Regulus 8100, Hitachi, Japan",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "AFM surface roughness measurement",
+      "technique": "atomic force microscopy",
+      "instrument": "Dimension Icon, Bruker, German",
+      "parameters": {
+        "scan_area": "10 μm × 10 μm"
+      },
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "static water contact angle measurement",
+      "technique": "optical contact angle meter",
+      "instrument": "OCA15EC, Dataphysics, German",
+      "parameters": {
+        "replicates": "at least five locations per sample; average calculated"
+      },
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "zeta potential measurement",
+      "technique": "streaming potential (electro-kinetic analyzer)",
+      "instrument": "SurPass, Anton Paar, Austria",
+      "parameters": {
+        "pH_adjustment": "0.1 mol L−1 NaOH and 0.1 mol L−1 HCl",
+        "measurement": "streaming potential under different pressure differences"
+      },
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "cross-flow filtration permselectivity evaluation",
+      "technique": "cross-flow filtration",
+      "parameters": {
+        "transmembrane_pressure": "1.55 MPa",
+        "temperature": "25.0 ± 2.0 °C",
+        "feed": "2000 mg·L−1 NaCl solution",
+        "cross_flow_velocity": "1 L·min−1",
+        "preconditioning": "60 min operation prior to test",
+        "flux_measurement": "precision electronic balance BT2245, METTLER TOLEDO, USA",
+        "salt_measurement": "conductivity meter",
+        "stability_duration": "36 h"
+      },
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "antifouling performance evaluation",
+      "technique": "cross-flow filtration fouling and cleaning test",
+      "parameters": {
+        "foulant_concentration": "500 mg·L−1 foulant with 2000 mg·L−1 NaCl at pH 7.0 ± 0.2",
+        "fouling_time": "about 400 min",
+        "cleaning": "0.62 MPa, 4 L·min−1, 60 min",
+        "foulants": "lysozyme, bovine serum albumin, humic acid, sodium alginate"
+      },
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 55.08,
+      "unit": "L·m^−2·h^−1",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 47.37,
+      "unit": "L·m^−2·h^−1",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "NaCl_rejection",
+      "value": 98.51,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux_after_DMF_soak",
+      "value": 52.25,
+      "unit": "L·m^−2·h^−1",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 46.87,
+      "unit": "L·m^−2·h^−1",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 60.56,
+      "unit": "L·m^−2·h^−1",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "NaCl_rejection",
+      "value": 98.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_permeance",
+      "value": 4.39,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_permeance",
+      "value": 3.43,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "pure_water_permeance",
+      "value": 4.49,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "pure_water_permeance",
+      "value": 3.58,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 47.99,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_flux",
+      "value": 59.66,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux_after_36h",
+      "value": 45.46,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_flux_after_36h",
+      "value": 55.67,
+      "unit": "L·m^−2·h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_BSA",
+      "value": 25.01,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_lysozyme",
+      "value": 31.64,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_BSA",
+      "value": 41.39,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_lysozyme",
+      "value": 43.9,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_BSA",
+      "value": 87.37,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_lysozyme",
+      "value": 73.19,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_HA",
+      "value": 26.04,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_SA",
+      "value": 42.95,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_HA",
+      "value": 29.74,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_SA",
+      "value": 51.08,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_HA",
+      "value": 95.97,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_SA",
+      "value": 64.02,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_HA",
+      "value": 85.15,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_SA",
+      "value": 58.59,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "carboxyl_CO_stretching_band",
+      "value": 1720,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "amide_II_NH_bending_band",
+      "value": 1540,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "amide_I_hydrogen_bonded_CO_stretching_band",
+      "value": 1610,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "amide_I_CO_stretching_band",
+      "value": 1660,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_001",
+      "property": "Ar_O_Ar_band_PSf_substrate",
+      "value": 1246,
+      "unit": "cm^−1",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "O1s_amide_peak_binding_energy",
+      "value": 531.48,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_002",
+      "property": "O1s_carboxylic_acid_peak_binding_energy",
+      "value": 532.33,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "O1s_CO_peak_binding_energy",
+      "value": 533.3,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "O1s_C_O_peak_binding_energy",
+      "value": 534.11,
+      "unit": "eV",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "water_contact_angle",
+      "value": 77.85,
+      "unit": "°",
+      "uncertainty": "± 2.66",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "water_contact_angle",
+      "value": 68.46,
+      "unit": "°",
+      "uncertainty": "± 2.29",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "water_contact_angle",
+      "value": 47.45,
+      "unit": "°",
+      "uncertainty": "± 1.98",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_005",
+      "property": "interfacial_free_energy",
+      "value": 84.45,
+      "unit": "mJ m^−2",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "interfacial_free_energy",
+      "value": 93.05,
+      "unit": "mJ m^−2",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "interfacial_free_energy",
+      "value": 100.17,
+      "unit": "mJ m^−2",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_045",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "interfacial_free_energy",
+      "value": 110.38,
+      "unit": "mJ m^−2",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_046",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_005",
+      "property": "interfacial_free_energy",
+      "value": 120.26,
+      "unit": "mJ m^−2",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_047",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "zeta_potential_pH7",
+      "value": -38.43,
+      "unit": "mV",
+      "uncertainty": "± 1.43",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_048",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "zeta_potential_pH7",
+      "value": -25.43,
+      "unit": "mV",
+      "uncertainty": "± 1.83",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_049",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_004",
+      "property": "average_roughness_Ra",
+      "value": 34.6,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_050",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_004",
+      "property": "average_roughness_Ra",
+      "value": 52.1,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_051",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_003",
+      "property": "separation_layer_thickness",
+      "value": 230,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_052",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_003",
+      "property": "separation_layer_thickness",
+      "value": 194,
+      "unit": "nm",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_053",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_permeance",
+      "value": 4.39,
+      "unit": "L m^−2 h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_054",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "NaCl_rejection",
+      "value": 98.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    },
+    {
+      "id": "PR_055",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_decline_ratio_BSA",
+      "value": 25.01,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "PR_056",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_008",
+      "property": "flux_recovery_ratio_BSA",
+      "value": 87.37,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "PR_057",
+      "material": "MC_004",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "water_permeance_change_in_Table4",
+      "value_range": "3.43-4.39",
+      "unit": "L m^−2h^−1 bar^−1",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "PR_058",
+      "material": "MC_002",
+      "process": "PC_001",
+      "protocol": "TP_007",
+      "property": "water_flux_increase_percent",
+      "value": 27.8,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "incorporation of PDA and PAA enhancing surface hydrophilicity",
+      "response_property": "antifouling performance",
+      "direction": "improved antifouling (higher FRR, lower FDR)",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "opposes organic model foulants BSA, lysozyme, HA, SA; attributed to reduced hydrophobic interactions and a robust hydration layer",
+      "support_list": [
+        "PR_016",
+        "PR_020",
+        "PR_022",
+        "PR_026",
+        "PR_041",
+        "PR_045"
+      ],
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "PAA chains and hydration layer forming an effective energy barrier",
+      "response_property": "antifouling performance",
+      "direction": "improved antifouling (reduced flux decline)",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "PAA chains act as a buffer layer synergistically with the hydration layer to impede foulant adsorption",
+      "support_list": [
+        "PR_016",
+        "PR_020"
+      ],
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "reduced surface roughness by filling valley regions with PDA and PAA",
+      "response_property": "antifouling property",
+      "direction": "improved antifouling",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "smoother surface; valley regions tend to accumulate foulants, so reduced roughness is advantageous",
+      "support_list": [
+        "PR_049",
+        "PR_050"
+      ],
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "negatively charged PAA screening negatively charged foulants by electrostatic repulsion",
+      "response_property": "antifouling property",
+      "direction": "improved antifouling against negatively charged foulants",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "effective against negatively charged foulants such as BSA, HA, and SA; stronger antifouling against negatively charged BSA than positively charged lysozyme",
+      "support_list": [
+        "PR_016",
+        "PR_018",
+        "PR_022",
+        "PR_024",
+        "PR_047"
+      ],
+      "evidence_refs": [
+        "EV-000086"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "steric hindrance of PAA chains toward foulants",
+      "response_property": "fouling propensity",
+      "direction": "decreased fouling propensity",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "combined with hydrophilicity, reduced roughness, and electrostatic repulsion in synergistic antifouling effects",
+      "support_list": [
+        "PR_016",
+        "PR_020",
+        "PR_022",
+        "PR_026"
+      ],
+      "evidence_refs": [
+        "EV-000087"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "increased hydrophilicity derived from the hydrophilic PDA layer and swelling/dissolution of PA by DMF activation solvent",
+      "response_property": "water flux",
+      "direction": "increased",
+      "material_family": "PDA-BIBB coated PA-RO membranes",
+      "scope_features": "synergistic effect of PDA-BIBB layer and DMF solution; NaCl rejection retained when appropriate activation solvent solvency",
+      "support_list": [
+        "PR_001",
+        "PR_004",
+        "PR_043"
+      ],
+      "evidence_refs": [
+        "EV-000088"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "heightened hydrophilicity",
+      "response_property": "water flux",
+      "direction": "increased",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "primary attribution for flux enhancement with PAA incorporation",
+      "support_list": [
+        "PR_006",
+        "PR_008",
+        "PR_041",
+        "PR_045"
+      ],
+      "evidence_refs": [
+        "EV-000089"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "excessive formation of PAA brushes producing a denser and thicker layer at prolonged ATRP time",
+      "response_property": "water flux",
+      "direction": "decreased",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "increased water transport resistance through the membrane; associated with reduced permeable area due to reduced surface roughness",
+      "support_list": [
+        "PR_051",
+        "PR_049"
+      ],
+      "evidence_refs": [
+        "EV-000090"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "reduced permeable area due to reduction of surface roughness",
+      "response_property": "water flux",
+      "direction": "decreased",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "secondary attribution for lowered flux at longer ATRP time",
+      "support_list": [
+        "PR_049"
+      ],
+      "evidence_refs": [
+        "EV-000091"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "stronger antifouling ability against negatively charged BSA versus positively charged lysozyme attributed to attractive electrostatic interaction and smaller lysozyme molecular weight",
+      "response_property": "antifouling performance",
+      "direction": "weaker antifouling against lysozyme than against BSA",
+      "material_family": "PDA-BIBB-AA reverse osmosis membranes",
+      "scope_features": "attractive electrostatic interactions between positively charged lysozyme and negatively charged membrane surface; more lysozyme molecules contacting the surface at equal concentration",
+      "support_list": [
+        "PR_016",
+        "PR_017",
+        "PR_018",
+        "PR_019",
+        "PR_020",
+        "PR_021"
+      ],
+      "evidence_refs": [
+        "EV-000092"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "SA easily forming cake during fouling, enhancing concentration polarization on the membrane surface",
+      "response_property": "permeate flux of fouled membranes",
+      "direction": "decreased permeate flux",
+      "material_family": "reverse osmosis membranes fouled by sodium alginate",
+      "scope_features": "explains weaker antifouling against SA compared with HA",
+      "support_list": [
+        "PR_023",
+        "PR_025",
+        "PR_027",
+        "PR_029"
+      ],
+      "evidence_refs": [
+        "EV-000093"
+      ]
+    }
+  ]
+}

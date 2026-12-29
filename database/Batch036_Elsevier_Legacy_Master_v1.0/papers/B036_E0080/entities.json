@@ -1,0 +1,533 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "melamine foam (MF)",
+      "material_type": "porous foam scaffold",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "polyethyleneimine (PEI)",
+      "material_type": "polymer coating",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "graphene oxide (GO)",
+      "material_type": "nanomaterial",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "reduced graphene oxide (rGO) coating",
+      "material_type": "conductive nanomaterial coating",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "SEBS triblock polymer",
+      "material_type": "thermoplastic elastomer",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "MF@rGO",
+      "material_type": "composite foam scaffold",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "foam scaffold"
+        },
+        {
+          "ref": "MC_004",
+          "role": "conductive coating"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "MF@rGO-10SEBS",
+      "material_type": "composite foam",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "conductive foam scaffold"
+        },
+        {
+          "ref": "MC_005",
+          "role": "polymer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "MF@rGO-1SEBS",
+      "material_type": "composite foam",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "conductive foam scaffold"
+        },
+        {
+          "ref": "MC_005",
+          "role": "polymer matrix"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "LbL assembly of PEI/GO on MF",
+      "material": "MC_006",
+      "method": "layer-by-layer assembly",
+      "operations": [
+        "immersed MF in PEI aqueous solution (0.1 mg mL^−1) for 2 min",
+        "rinsed and removed excess water",
+        "immersed in GO aqueous solution (0.1 mg mL^−1) for 2 min",
+        "repeated above process for 10 cycles to obtain MF@GO"
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "chemical reduction of MF@GO with HI",
+      "material": "MC_006",
+      "inputs": [
+        "MC_003"
+      ],
+      "operations": [
+        "immersed MF@GO in HI solution (47 wt%) and held for 2 h",
+        "dialysis in deionized water for 24 h",
+        "dried naturally to obtain MF@rGO"
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "solution absorption of SEBS into MF@rGO for stretchable sensor",
+      "material": "MC_007",
+      "preparation_inputs": [
+        "MC_006",
+        "MC_005"
+      ],
+      "operations": [
+        "SEBS dissolved in cyclohexane at room temperature unless otherwise noted: 10 wt%",
+        "copper wires connected to dumbbell-shaped MF@rGO with silver paste",
+        "immersed scaffold in 10 wt% SEBS solution",
+        "solution absorption in vacuum oven for 30 min at room temperature",
+        "removed and air-dried"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "solution absorption of SEBS into MF@rGO for compressible sensor",
+      "material": "MC_008",
+      "preparation_inputs": [
+        "MC_006",
+        "MC_005"
+      ],
+      "operations": [
+        "conductive ITO-coated PET sheets stuck to top and bottom of cubic MF@rGO",
+        "copper wires connected to ITO-PET sheets",
+        "submerged in 1 wt% SEBS solution",
+        "solution absorption in vacuum oven for 30 min at room temperature",
+        "removed and air-dried"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "FESEM microstructure observation",
+      "technique": "field emission scanning electron microscopy (FESEM)",
+      "instrument": "Ultra 55 field emission scanning electronic microscopy (Ziess, Germany)",
+      "parameters": {
+        "operating_voltage": "5 kV"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Raman spectroscopy",
+      "technique": "Raman spectroscopy",
+      "instrument": "XploRA Raman spectrometer (HORIBA JobinYvon, France)",
+      "parameters": {
+        "excitation_laser_wavelength": "532 nm"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "FTIR spectroscopy",
+      "technique": "Fourier transform infrared (FTIR) spectroscopy",
+      "instrument": "Nicolet 6700 spectrometer (Thermofisher, America)",
+      "parameters": {
+        "wavenumber_range": "500 ~ 4000 cm^−1"
+      },
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "UV-vis spectroscopy",
+      "technique": "ultraviolet–visible (UV–vis) spectroscopy",
+      "instrument": "Lambda750 spectrometer (Perkin-Elmer, America)",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "water contact angle measurement",
+      "technique": "static water contact angle measurement",
+      "instrument": "JC2000DM static water contact angle measuring instrument (Zhongchen, China)",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "mechanical tensile and compression tests",
+      "technique": "mechanical testing on universal testing machine",
+      "instrument": "CMT-6503 universal testing machine (SANS, China) fitted with a 100 N load cell",
+      "parameters": {
+        "deformation_speed": "10 mm min^−1"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "resistance measurement",
+      "technique": "LCR meter resistance recording",
+      "instrument": "TH2830 LCR meter (Tonghui, China) controlled by a LabView program",
+      "parameters": {
+        "input_voltage": "1 V"
+      },
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Zeta potential measurement",
+      "technique": "Zeta potential measurement",
+      "instrument": "ZS90 Nano size-Zeta potential analyzer (Malvern Instruments, England)",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_006",
+      "process": "PC_002",
+      "protocol": "TP_007",
+      "property": "electrical conductivity",
+      "value": 0.22,
+      "unit": "S m^−1",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "mass fraction of SEBS",
+      "value": 88.9,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "mass fraction of SEBS",
+      "value": 48.6,
+      "unit": "wt%",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "Young's modulus",
+      "value": 4.54,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "irreversible tensile strain after first cycle",
+      "value": 4,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_006",
+      "property": "irreversible tensile strain after 50 cycles",
+      "value": 18,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "irreversible compressive strain after 50 cycles",
+      "value": 20,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "gauge factor",
+      "value": 1.39,
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "gauge factor",
+      "value": 0.7,
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "gauge factor",
+      "value": 2.43,
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "gauge factor",
+      "value": 1.74,
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "electrostatic attraction between cationic PEI and anionic GO",
+      "response_property": "layer-by-layer assembly of PEI/GO coating on MF",
+      "direction": "↑",
+      "material_family": "melamine foam coated with PEI/GO multilayers",
+      "scope_features": "in aqueous solution, where PEI and GO carry opposite charges",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydrogen bonding between the first PEI layer and MF skeleton",
+      "response_property": "adhesion of PEI to MF skeleton during initial coating",
+      "direction": "↑",
+      "material_family": "melamine foam with PEI coating",
+      "scope_features": "for the interaction between the first layer of PEI and MF skeletons",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "π-π stacking between rGO and SEBS",
+      "response_property": "adsorption of SEBS into rGO-coated MF scaffolds",
+      "direction": "↑",
+      "material_family": "MF@rGO/SEBS composites",
+      "scope_features": "for enabling SEBS solution absorption into the MF@rGO scaffold",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "intrinsic hydrophobicity of rGO",
+      "response_property": "water contact angle / surface hydrophobicity",
+      "direction": "↑",
+      "material_family": "melamine foam coated with rGO",
+      "scope_features": "after rGO coating of MF",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "capillary force from open-pore structures plus lipophilicity of MF@rGO",
+      "response_property": "SEBS solution absorption into the foam scaffold",
+      "direction": "↑",
+      "material_family": "MF@rGO scaffolds with SEBS/cyclohexane solutions",
+      "scope_features": "under vacuum during solution absorption",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "continuous SEBS monoliths within MF@rGO networks",
+      "response_property": "tensile elasticity / capability to bear large tensile strain",
+      "direction": "↑",
+      "material_family": "MF@rGO-10SEBS stretchable composites",
+      "scope_features": "when concentrated SEBS solution forms continuous monoliths; SEBS behaves like a Hookean spring in tension",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "thin SEBS films formed with diluted SEBS solution",
+      "response_property": "suitability as compressible strain sensors",
+      "direction": "↑",
+      "material_family": "MF@rGO-1SEBS compressible composites",
+      "scope_features": "when diluted SEBS solution is used, only bits of thin SEBS films form",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "deformation of glassy PS microdomains from spheres into prolate spheroids with major axis parallel to tensile direction",
+      "response_property": "irreversible deformation of SEBS during tensile process",
+      "direction": "↑",
+      "material_family": "SEBS-based stretchable composites",
+      "scope_features": "during tensile deformation",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "elastic bending of MF microfibers and SEBS thin films",
+      "response_property": "initial linear stress-strain response under small compressive strain",
+      "direction": "↑",
+      "material_family": "MF@rGO-1SEBS foam-structured composites",
+      "scope_features": "when ε_c is smaller than 5%",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "energy dissipation caused by structural failure of MF microfibers and rGO coating",
+      "response_property": "plateau region with decreasing slope in compression stress-strain curve",
+      "direction": "↓",
+      "material_family": "MF@rGO-1SEBS foam-structured composites",
+      "scope_features": "in the range of 5% < ε_c < 35%",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "MF cells being drastically squeezed together",
+      "response_property": "densification region with suddenly increasing slope in compression stress-strain curve",
+      "direction": "↑",
+      "material_family": "MF@rGO-1SEBS foam-structured composites",
+      "scope_features": "when ε_c is above 35%",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "fracture of MF@rGO fibers during stretching",
+      "response_property": "increase of electrical resistance / reduction of conductive paths under tensile strain",
+      "direction": "↑",
+      "material_family": "MF@rGO-10SEBS stretchable strain sensors",
+      "scope_features": "when being stretched; larger stretch ratios cause more fractures of conductive networks",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "densification of MF@rGO networks and increasing contact of conductive paths during compression",
+      "response_property": "decrease of electrical resistance under compressive strain",
+      "direction": "↓",
+      "material_family": "MF@rGO-1SEBS compressible strain sensors",
+      "scope_features": "when the sample is compressed",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    }
+  ]
+}

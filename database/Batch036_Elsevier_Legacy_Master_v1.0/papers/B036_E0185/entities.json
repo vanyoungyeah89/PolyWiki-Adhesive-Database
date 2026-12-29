@@ -1,0 +1,603 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "DSPDA",
+      "material_type": "monomer",
+      "description": "Disulfide-functionalized polyurethane diacrylate monomer; photocurable component used to form a crosslinked coating containing disulfide bonds.",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "TESPT",
+      "material_type": "silane",
+      "description": "Bis[3-(triethoxysilyl)propyl] tetrasulfide silane agent used to introduce disulfide functionalities at substrate interfaces through silanization.",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "Glass",
+      "material_type": "inorganic_substrate",
+      "description": "Microscope glass slides used as substrate.",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "PET",
+      "material_type": "polymer_substrate",
+      "description": "Polyethylene terephthalate film used as substrate.",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "PE",
+      "material_type": "polymer_substrate",
+      "description": "Polyethylene film used as substrate.",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "Glutathione",
+      "material_type": "small_molecule",
+      "description": "Reducing agent (GSH) used to cleave disulfide bonds at the coating–substrate interface.",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "DSPDA UV-cured coating",
+      "material_type": "crosslinked_polymer",
+      "description": "Photocured coating formed by UV-induced self-photopolymerization of DSPDA monomer on TESPT-silanized substrates, containing dynamic disulfide bonds.",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_002",
+          "role": "interfacial_silane"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "Photoinitiator blend Genocure LTM",
+      "material_type": "photoinitiator_blend",
+      "description": "Photoinitiator blend comprising methylbenzoylformate (MBF) and 2,4,6-trimethylbenzoyldiphenyl phosphine oxide (TPO).",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Plasma treatment of PET and PE substrates",
+      "stage": "processing",
+      "material": "MC_004",
+      "description": "Low-pressure air plasma treatment of PET and PE substrates to oxidize the surface and generate hydroxyl groups for silanization.",
+      "parameters": {
+        "power": "100 W",
+        "time": "10 min",
+        "pressure": "4 mbar"
+      },
+      "equipment": "Gambetti Tucano VSP48 Low-Pressure Tabletop Plasma System",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "TESPT silanization of substrates",
+      "stage": "processing",
+      "material": "MC_003",
+      "inputs": [
+        "MC_002"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "description": "Substrates immersed in TESPT solution (2 g in 100 mL 19:1 ethanol:water, pH adjusted to 4–5 with acetic acid) for 30 min, rinsed with ethanol, and dried at room temperature for 24 h to enable condensation and covalent bond formation.",
+      "parameters": {
+        "TESPT_amount": "2 g",
+        "solvent": "100 mL 19:1 ethanol:water",
+        "pH": "4–5",
+        "immersion_time": "30 min",
+        "drying_time": "24 h",
+        "temperature": "room temperature"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "UV-induced self-photopolymerization of DSPDA",
+      "stage": "synthesis",
+      "material": "MC_001",
+      "products": [
+        "MC_007"
+      ],
+      "description": "DSPDA monomer heated to 80 °C until melted, coated using a 50 μm bar, and irradiated with a high-pressure mercury-xenon lamp at 90 mW/cm² for 10–150 s under N2 flux, achieving approximately 95% acrylate conversion within 150 s without a photoinitiator.",
+      "parameters": {
+        "heating_temperature": "80 °C",
+        "heating_time": "15 to 25 min",
+        "coating_bar": "50 μm",
+        "UV_intensity": "90 mW/cm²",
+        "irradiation_time": "10–150 s",
+        "atmosphere": "N2 flux"
+      },
+      "equipment": "LIGHTNINGCURE™ Spotlight source LC8, Hamamatsu",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Post-curing thermal treatment for adhesion activation",
+      "stage": "post-treatment",
+      "material": "MC_007",
+      "description": "Thermal treatment applied post-coating to activate dynamic disulfide metathesis at the interface between DSPDA coating and TESPT-silanized substrate, enhancing adhesion. Conditions: 90 °C for 30 min for PET and PE; 150 °C for 60 min for glass.",
+      "parameters": {
+        "PET_PE_temperature": "90 °C",
+        "PET_PE_time": "30 min",
+        "glass_temperature": "150 °C",
+        "glass_time": "60 min"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Coating removal from glass under acidic thermal conditions",
+      "stage": "post-treatment",
+      "material": "MC_007",
+      "inputs": [
+        "MC_006"
+      ],
+      "description": "Coating removed from TESPT-glass by immersion in acetic acid solution at pH 2–3 and 140 °C for 60 min, achieving 100% removal.",
+      "parameters": {
+        "temperature": "140 °C",
+        "time": "60 min",
+        "pH": "2–3"
+      },
+      "source_process_ref": "PC_004",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Coating removal from PET and PE using GSH and ultrasound",
+      "stage": "post-treatment",
+      "material": "MC_007",
+      "inputs": [
+        "MC_006"
+      ],
+      "description": "Coating removed from TESPT-PET and TESPT-PE by immersion in 0.2 M GSH aqueous solution with DCM (GSH:DCM 1:1 weight ratio) under ultrasonication for 60 min, achieving 100% removal.",
+      "parameters": {
+        "time": "60 min",
+        "GSH_concentration": "0.2 M",
+        "solvent": "DCM (GSH:DCM 1:1 weight ratio)",
+        "agitation": "ultrasonication"
+      },
+      "source_process_ref": "PC_004",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "ATR-FTIR monitoring of DSPDA acrylate conversion",
+      "measurement_type": "ATR-FTIR spectroscopy",
+      "description": "Conversion of reactive acrylate groups monitored by ATR-FTIR using a Thermo Fisher Scientific Nicolet iS50 spectrometer in transmission mode, 4000–400 cm⁻¹, 32 scans, 4 cm⁻¹ resolution. A 10 μm DSPDA film on silicon wafer heated to 50 °C and irradiated up to 150 s under N2. Conversion calculated from C=C absorbance at 1635 cm⁻¹ referenced to carbonyl C=O at 1720 cm⁻¹.",
+      "parameters": {
+        "spectral_range": "4000–400 cm⁻¹",
+        "scans": "32",
+        "resolution": "4 cm⁻¹",
+        "film_thickness": "10 μm",
+        "temperature": "50 °C",
+        "atmosphere": "N2"
+      },
+      "equipment": "Thermo Fisher Scientific Nicolet™ iS50 spectrometer",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Static water contact angle measurement",
+      "measurement_type": "sessile drop contact angle",
+      "description": "Water contact angle measured using FTA 1000 Instrument by sessile drop technique with ~5 μL distilled water droplets; five individual samples per condition; evaluated on glass, PET, and PE at pristine, silanized, and post-removal stages.",
+      "parameters": {
+        "droplet_volume": "~5 μL",
+        "liquid": "distilled water",
+        "surface_tension": "72 mN/m",
+        "samples_per_condition": "5"
+      },
+      "equipment": "FTA 1000 Instrument",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "EDX elemental analysis",
+      "measurement_type": "energy-dispersive X-ray spectroscopy",
+      "description": "EDX analysis of sulfur and silicon relative content on silanized substrates before and after DSPDA coating removal, using Oxford Inca Energy 450 EDX connected to Supra 40 FE-SEM (ZEISS).",
+      "equipment": "Oxford Inca Energy 450 EDX connected to Supra 40 Field Emission Scanning Electron Microscope (FE-SEM), ZEISS",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Cross-cut tape adhesion test",
+      "measurement_type": "ASTM D3359–23 tape test",
+      "description": "X-shaped incision (~40 mm long, 30° angle) through coating; 3 M Scotch Tape 610 applied and pulled at 180°; adhesion rated 0 A (complete removal) to 5 A (no removal).",
+      "parameters": {
+        "incision_length": "~40 mm",
+        "incision_angle": "30°",
+        "tape": "3 M Scotch® Tape 610",
+        "peel_angle": "180°",
+        "rating_scale": "0 A–5 A"
+      },
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "Lap shear testing",
+      "measurement_type": "lap shear tensile test",
+      "description": "Lap shear testing using Instron 3360 Series Dual Column Tabletop Testing System with 40 × 15 mm² specimens, 50 μm coating bar, 25 × 5 mm² bonded area, and constant tensile load rate until failure.",
+      "parameters": {
+        "specimen_dimensions": "40 × 15 mm²",
+        "coating_bar": "50 μm",
+        "bonded_area": "25 × 5 mm²",
+        "applied_force_range": "1 N to 391 N"
+      },
+      "equipment": "Instron 3360 Series Dual Column Tabletop Testing System",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_003",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "water_contact_angle",
+      "value": 78,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "water_contact_angle",
+      "value_range": "70–71",
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_005",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "water_contact_angle",
+      "value_range": "70–71",
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "acrylate_group_conversion",
+      "value": 80,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "acrylate_group_conversion",
+      "value": 95,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_007",
+      "property": "glass_transition_temperature",
+      "value": 62,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_007",
+      "protocol": "TP_004",
+      "property": "adhesion_rating",
+      "value": "0 A",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "adhesion_rating",
+      "value": "0 A",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_004",
+      "property": "adhesion_rating",
+      "value": "1 A",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "adhesion_rating",
+      "value": "5 A",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "adhesion_rating",
+      "value": "4 A",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_007",
+      "protocol": "TP_005",
+      "property": "lap_shear_strength",
+      "value": 4.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_007",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "lap_shear_strength",
+      "value": 5.0,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 7.9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 3.6,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_007",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "tensile_strength",
+      "value": 0.3,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "Thermal activation of dynamic disulfide exchange (metathesis) at the coating–silanized substrate interface",
+      "response_property": "interfacial adhesion of the DSPDA coating",
+      "direction": "increase",
+      "material_family": "DSPDA UV-cured coating on TESPT-silanized substrates",
+      "scope_features": "Thermally induced disulfide exchange occurs within 80–160 °C depending on chemical environment; conditions optimized per substrate (90 °C/30 min for PET and PE; 150 °C/60 min for glass).",
+      "support_list": [
+        "PR_008",
+        "PR_009",
+        "PR_010",
+        "PR_011",
+        "PR_014",
+        "PR_015",
+        "PR_016"
+      ],
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "Interfacial silanization with TESPT introducing disulfide functionalities at the substrate interface",
+      "response_property": "interfacial adhesion of the DSPDA coating",
+      "direction": "increase",
+      "material_family": "DSPDA UV-cured coating on glass, PET, and PE substrates",
+      "scope_features": "Without chemical functionalization no interfacial bonding is established; TESPT silanization alone is insufficient for strong adhesion without subsequent thermal activation of disulfide rearrangement.",
+      "support_list": [
+        "PR_007",
+        "PR_008",
+        "PR_009"
+      ],
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "Thiyl radicals generated from photocleavage of DSPDA initiating polymerization",
+      "response_property": "photopolymerization conversion of DSPDA acrylate groups",
+      "direction": "increase",
+      "material_family": "DSPDA monomer",
+      "scope_features": "Monomer undergoes self-polymerization upon UV irradiation without a photoinitiator; thiyl radicals may also participate in side reactions with acrylate groups, potentially forming thioether linkages, though these contributions are expected to be limited.",
+      "support_list": [
+        "PR_004",
+        "PR_005"
+      ],
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "Substrate transparency affecting UV light transmission to the confined DSPDA layer",
+      "response_property": "lap shear joint strength",
+      "direction": "increase",
+      "material_family": "DSPDA coating as sandwich adhesive between glass, PET, and PE substrates",
+      "scope_features": "Applies to lap shear specimens where the DSPDA layer is confined between two substrates requiring UV light to pass through the substrate; higher transparency of glass relative to PET and PE likely enabled more efficient light transmission and higher photopolymerization/crosslinking degree.",
+      "support_list": [
+        "PR_012",
+        "PR_013"
+      ],
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "Glutathione (GSH) acting as a reducing agent donating electrons to cleave interfacial disulfide bonds",
+      "response_property": "coating removal from PET and PE substrates",
+      "direction": "increase",
+      "material_family": "DSPDA UV-cured coating on TESPT-functionalized PET and PE substrates",
+      "scope_features": "GSH alone was insufficient due to high crosslinking density limiting diffusion of the reducing agent to the interfacial region; DCM swelling increased network free volume to facilitate GSH penetration, while solvent-induced swelling alone was not sufficient to induce debonding.",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "Combination of heating and acidic pH cleaving disulfide bonds at the coating–substrate interface",
+      "response_property": "coating removal from glass substrates",
+      "direction": "increase",
+      "material_family": "DSPDA UV-cured coating on TESPT-functionalized glass substrates",
+      "scope_features": "Heating at 140 °C under acidic pH (pH 3) is within the range of industrial processes for cleaning, delamination, or recycling of thermally stable materials.",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "Lower surface reactivity of PE limiting formation of stable covalent bonds during silanization even after plasma activation",
+      "response_property": "interfacial silane layer stability after coating removal",
+      "direction": "decrease",
+      "material_family": "TESPT-silanized PE substrates",
+      "scope_features": "The interfacial layer is more susceptible to disruption under the combined action of solvent swelling, reducing conditions, and ultrasonication applied during the removal process.",
+      "support_list": [],
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "Air plasma treatment of PET and PE substrates to oxidize the surface and generate hydroxyl groups",
+      "response_property": "effectiveness of subsequent silanization with TESPT",
+      "direction": "increase",
+      "material_family": "PET and PE substrates",
+      "scope_features": "For PET and PE substrates, an initial air plasma treatment was necessary to oxidize the surface and generate hydroxyl groups required for effective silanization.",
+      "support_list": [
+        "PR_002",
+        "PR_003"
+      ],
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    }
+  ]
+}

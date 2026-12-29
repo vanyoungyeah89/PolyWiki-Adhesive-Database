@@ -1,0 +1,1148 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "VIMAC/HEMA 50:50 wt% formulation",
+      "material_type": "monomer formulation",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "UV-curable benzoxazine precursor",
+          "amount": 50,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        },
+        {
+          "ref": "MC_003",
+          "role": "comonomer",
+          "amount": 50,
+          "unit": "wt%",
+          "basis": "local_wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "VIMAC",
+      "material_type": "benzoxazine monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "HEMA",
+      "material_type": "methacrylate monomer",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "poly_UV(VIMAC/HEMA)",
+      "material_type": "crosslinked copolymer",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer component"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "poly_UV+ΔT(VIMAC/HEMA)",
+      "material_type": "crosslinked copolymer network",
+      "components": [
+        {
+          "ref": "MC_004",
+          "role": "UV-polymerized network"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "poly_plasma(VIMAC/HEMA)",
+      "material_type": "plasma-polymerized crosslinked coating",
+      "components": [
+        {
+          "ref": "MC_002",
+          "role": "monomer component"
+        },
+        {
+          "ref": "MC_003",
+          "role": "monomer component"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "poly_plasma+ΔT(VIMAC/HEMA)",
+      "material_type": "cured plasma polymer coating",
+      "components": [
+        {
+          "ref": "MC_006",
+          "role": "plasma-polymerized coating"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "VIMAC_2/HEMA",
+      "material_type": "monomer formulation",
+      "components": [
+        {
+          "ref": "MC_003",
+          "role": "comonomer"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "aluminum substrate",
+      "material_type": "metal substrate",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "silicon wafer",
+      "material_type": "inorganic substrate",
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Ultrasonic mixing of VIMAC/HEMA",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "ordered_operations": [
+        "degassing under reduced pressure (< 1 mbar) at room temperature",
+        "manual premixing with a spatula",
+        "ultrasonication for 30 min"
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "UV photopolymerization of VIMAC/HEMA",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_004"
+      ],
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "Thermal curing of poly_UV(VIMAC/HEMA)",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_004"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "LA-APP deposition of poly_plasma(VIMAC/HEMA)",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_006"
+      ],
+      "ordered_operations": [
+        "Ar/O2 (5%) plasma pre-treatment of substrate (10 passes)",
+        "ultrasonic spraying of VIMAC/HEMA (120 kHz, 4 W, 20 μL·min−1; N2 shaper 20 L·min−1)",
+        "repeated Ar DBD plasma exposure cycles (10 kHz, 8 kV, 100 W, 20 L·min−1 Ar; 800 cycles at 100 mm·s−1, ~0.7 s exposure per cycle)"
+      ],
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "Thermal curing of poly_plasma(VIMAC/HEMA) coating",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_006"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_006",
+      "name": "Lap joint assembly and curing (pristine configuration)",
+      "stage": "processing",
+      "inputs": [
+        "MC_007",
+        "MC_009"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "ordered_operations": [
+        "coat bonding areas (12.5 × 25 mm) on aluminum with LA-APP coating",
+        "bring coated ends into contact under slight pressure using clamps",
+        "cure 1 h at 150 °C followed by 1 h at 170 °C in a forced convection oven"
+      ],
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PC_007",
+      "name": "Hot-press re-assembly of fractured lap joints",
+      "stage": "processing",
+      "inputs": [
+        "MC_007"
+      ],
+      "ordered_operations": [
+        "hot-press at 170 °C and 25 MPa for 30 min"
+      ],
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PC_008",
+      "name": "Scratch self-healing thermal treatment of poly_plasma+ΔT(VIMAC/HEMA)",
+      "stage": "post-processing",
+      "inputs": [
+        "MC_007"
+      ],
+      "products": [
+        "MC_007"
+      ],
+      "ordered_operations": [
+        "create scratches 0.5 to 2 μm wide with a razor blade",
+        "heat 5 min at 100 °C and 30 min at 170 °C on a heating plate"
+      ],
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PC_009",
+      "name": "Solvent etching/degradation of poly_plasma+ΔT(VIMAC/HEMA) in ethylene glycol",
+      "stage": "post-processing",
+      "inputs": [
+        "MC_007"
+      ],
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PC_010",
+      "name": "Mechanical and chemical recycling of poly_UV+ΔT(VIMAC/HEMA)",
+      "stage": "processing",
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [
+        "MC_005"
+      ],
+      "ordered_operations": [
+        "mechanical grinding followed by hot pressing to reform 1 mm thick discs",
+        "chemical degradation by immersion in formic acid at 80 °C, solvent evaporation, and hot pressing of recovered powder"
+      ],
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "Oscillatory UV rheokinetic gel point measurement",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "Gel content measurement in DMF",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "Oscillatory rheology temperature ramp (torsion mode)",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "TGA under N2 to 5% weight loss",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "FTIR spectroscopy of monomers, UV-polymerized and cured samples",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "DSC of VIMAC/HEMA curing steps",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Stress relaxation measurements at various temperatures",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Single-lap shear (SLS) testing per ASTM D1002 and ISO 4587",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Bimodal AM-FM AFM elastic modulus measurement",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "AFM tapping-mode scratch-healing monitoring",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Water contact angle measurement",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Optical microscopy of coating surfaces",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "Immersion durability testing in solvents and NaCl solution",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "TP_014",
+      "name": "Profilometry and confocal microscopy thickness measurement",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "property": "viscosity",
+      "value": 130,
+      "unit": "mPa·s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_002",
+      "property": "viscosity",
+      "value": 50000,
+      "unit": "mPa·s",
+      "value_type": "numerical",
+      "qualifier": ">",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "gelation_time",
+      "value": 3,
+      "unit": "s",
+      "value_type": "numerical",
+      "qualifier": "<",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_004",
+      "process": "PC_002",
+      "protocol": "TP_002",
+      "property": "gel_content_insoluble_fraction",
+      "value": 77,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_004",
+      "property": "alpha_relaxation_temperature",
+      "value": 68,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_004",
+      "property": "alpha_relaxation_temperature",
+      "value": 19,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_004",
+      "protocol": "TP_006",
+      "property": "glass_transition_temperature",
+      "value": 17,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_005",
+      "protocol": "TP_006",
+      "property": "glass_transition_temperature",
+      "value": 82,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_005",
+      "property": "alpha_relaxation_temperature",
+      "value": 121,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_005",
+      "property": "alpha_relaxation_temperature",
+      "value": 121,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_005",
+      "protocol": "TP_004",
+      "property": "thermal_degradation_temperature_at_5pct_weight_loss",
+      "value": 274,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_005",
+      "protocol": "TP_004",
+      "property": "thermal_degradation_temperature_at_5pct_weight_loss",
+      "value": 274,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_005",
+      "property": "storage_modulus",
+      "value": 1.1,
+      "unit": "GPa",
+      "value_type": "numerical",
+      "qualifier": "measured in shear mode",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_005",
+      "property": "relaxation_time",
+      "value": 220,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_005",
+      "process": "PC_003",
+      "protocol": "TP_007",
+      "property": "apparent_activation_energy",
+      "value": 189,
+      "unit": "kJ·mol^−1",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_005",
+      "property": "reformed_disc_thickness",
+      "value": 1,
+      "unit": "mm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_006",
+      "protocol": "TP_014",
+      "property": "coating_thickness",
+      "value": 15,
+      "unit": "μm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_006",
+      "protocol": "TP_006",
+      "property": "glass_transition_temperature",
+      "value": 10,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_007",
+      "protocol": "TP_006",
+      "property": "glass_transition_temperature",
+      "value": 75,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_006",
+      "protocol": "TP_009",
+      "property": "elastic_modulus",
+      "value": 0.3,
+      "unit": "GPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_007",
+      "protocol": "TP_009",
+      "property": "elastic_modulus",
+      "value": 3.4,
+      "unit": "GPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_006",
+      "protocol": "TP_011",
+      "property": "water_contact_angle",
+      "value": 41,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_007",
+      "protocol": "TP_011",
+      "property": "water_contact_angle",
+      "value": 68,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_010",
+      "protocol": "TP_011",
+      "property": "water_contact_angle",
+      "value": 29,
+      "unit": "°",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_007",
+      "protocol": "TP_004",
+      "property": "thermal_degradation_temperature_at_5pct_weight_loss",
+      "value": 275,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_007",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_pristine",
+      "value": 6.0,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_007",
+      "process": "PC_003",
+      "property": "adhesive_layer_thickness",
+      "value": 20,
+      "unit": "μm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_at_170C",
+      "value": 0.4,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_break_break_paired",
+      "value": 1.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "PR_030",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_break_break_unpaired",
+      "value": 3.0,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "PR_031",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_intact_break",
+      "value": 3.8,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "PR_032",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_break_break_unpaired_recovery",
+      "value": 50,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "PR_033",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_intact_break_recovery",
+      "value": 63,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "PR_034",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_plasma_break",
+      "value": 3.9,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "PR_035",
+      "material": "MC_007",
+      "process": "PC_007",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_plasma_break_recovery",
+      "value": 65,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    },
+    {
+      "id": "PR_036",
+      "material": "MC_008",
+      "process": "PC_006",
+      "protocol": "TP_008",
+      "property": "lap_shear_strength_pristine",
+      "value": 5.1,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000070"
+      ]
+    },
+    {
+      "id": "PR_037",
+      "material": "MC_008",
+      "process": "PC_003",
+      "property": "alpha_relaxation_temperature",
+      "value": 126,
+      "unit": "°C",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000071"
+      ]
+    },
+    {
+      "id": "PR_038",
+      "material": "MC_008",
+      "process": "PC_003",
+      "property": "rubbery_plateau_modulus",
+      "value": 5.7,
+      "unit": "MPa",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000072"
+      ]
+    },
+    {
+      "id": "PR_039",
+      "material": "MC_008",
+      "process": "PC_003",
+      "property": "relaxation_time",
+      "value": 514,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000073"
+      ]
+    },
+    {
+      "id": "PR_040",
+      "material": "MC_007",
+      "process": "PC_008",
+      "protocol": "TP_010",
+      "property": "scratch_healing_residual_depth",
+      "value": 100,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000074"
+      ]
+    },
+    {
+      "id": "PR_041",
+      "material": "MC_007",
+      "process": "PC_008",
+      "protocol": "TP_010",
+      "property": "scratch_healing_residual_width",
+      "value": 250,
+      "unit": "nm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000075"
+      ]
+    },
+    {
+      "id": "PR_042",
+      "material": "MC_007",
+      "process": "PC_008",
+      "protocol": "TP_010",
+      "property": "scratch_healing_residual_depth_percentage",
+      "value": 3,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000076"
+      ]
+    },
+    {
+      "id": "PR_043",
+      "material": "MC_007",
+      "process": "PC_008",
+      "protocol": "TP_010",
+      "property": "scratch_healing_residual_width_percentage",
+      "value": 10,
+      "unit": "%",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000077"
+      ]
+    },
+    {
+      "id": "PR_044",
+      "material": "MC_004",
+      "process": "PC_002",
+      "property": "gelation_time",
+      "value": 87,
+      "unit": "s",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000078"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "higher reactivity of HEMA toward radical polymerization",
+      "response_property": "gelation_time",
+      "direction": "↓",
+      "material_family": "VIMAC/HEMA benzoxazine-methacrylate formulations",
+      "scope_features": "under UV-induced free radical polymerization",
+      "mechanism_category": "empirical_interpretation",
+      "evidence_refs": [
+        "EV-000079"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "incorporation of HEMA",
+      "response_property": "rubbery_plateau_modulus",
+      "direction": "↓",
+      "material_family": "UV-polymerized VIMAC/HEMA networks",
+      "scope_features": "compared with neat poly_UV(VIMAC); attributed to reduced crosslink density from HEMA dilution",
+      "mechanism_category": "empirical_interpretation",
+      "evidence_refs": [
+        "EV-000080"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "presence of poly(HEMA)-rich segments and possible hydrogen-bonding interactions involving hydroxyl groups",
+      "response_property": "alpha_relaxation_temperature",
+      "direction": "↑",
+      "material_family": "UV-polymerized VIMAC/HEMA networks",
+      "scope_features": "proposed explanation for relatively high T_alpha after UV polymerization",
+      "mechanism_category": "author_hypothesis",
+      "evidence_refs": [
+        "EV-000081"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "thermal ring-opening polymerization of benzoxazine moieties",
+      "response_property": "alpha_relaxation_temperature",
+      "direction": "↑",
+      "material_family": "poly_UV+ΔT(VIMAC/HEMA) networks",
+      "scope_features": "after UV polymerization followed by thermal treatment; attributed to additional crosslinks from benzoxazine ROP",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000082"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "HEMA content reducing crosslink density",
+      "response_property": "rubbery_modulus",
+      "direction": "↓",
+      "material_family": "poly_UV+ΔT(VIMAC/HEMA) versus poly_UV+ΔT(VIMAC)",
+      "scope_features": "after thermal curing; attributed to HEMA dilution",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000083"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "tertiary amines generated from benzoxazine ROP and β-amino alcohols involved in neighboring group participation (NGP)",
+      "response_property": "stress_relaxation_rate",
+      "direction": "↑",
+      "material_family": "benzoxazine-based dynamic covalent polymer networks",
+      "scope_features": "transesterification-mediated relaxation; HEMA mainly dilutes benzoxazine groups",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000084"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "HEMA dilution of benzoxazine groups",
+      "response_property": "relaxation_time",
+      "direction": "↑",
+      "material_family": "poly_UV+ΔT(VIMAC/HEMA) versus poly_UV+ΔT(VIMAC)",
+      "scope_features": "at elevated temperature; attributed to lower density of tertiary amines/β-amino alcohols involved in NGP",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000085"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "plasma-generated reactive species and non-selective plasma exposure",
+      "response_property": "benzoxazine_ROP_onset_temperature",
+      "direction": "↓",
+      "material_family": "plasma-polymerized VIMAC/HEMA coatings",
+      "scope_features": "attributed to shorter polymer chains, broad molecular weight distributions, and limited crosslinking affecting chain organization and mobility rather than direct chemical activation",
+      "mechanism_category": "author_hypothesis",
+      "evidence_refs": [
+        "EV-000086"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "energetic ion bombardment and periodic formation of dense crosslinked layers atop more compliant material",
+      "response_property": "surface_wrinkling",
+      "direction": "↑",
+      "material_family": "atmospheric-pressure plasma-deposited coatings",
+      "scope_features": "attributed to multidirectional local stresses and mechanical gradients/compressive stresses during plasma deposition",
+      "mechanism_category": "literature_supported_mechanism",
+      "evidence_refs": [
+        "EV-000087"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "increase in crosslinking density after thermal curing",
+      "response_property": "elastic_modulus",
+      "direction": "↑",
+      "material_family": "poly_plasma+ΔT(VIMAC/HEMA) coatings",
+      "scope_features": "compared with plasma-polymerized coating; proposed to increase internal stresses and surface roughness",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000088"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "strong swelling capacity of chlorinated solvents toward the polybenzoxazine network",
+      "response_property": "coating_durability",
+      "direction": "↓",
+      "material_family": "poly_plasma+ΔT(VIMAC/HEMA) coatings",
+      "scope_features": "in chloroform and dichloromethane; attributed to mechanical delamination and local fracture rather than chemical degradation",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000089"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "reduced density of critical defects commonly associated with thin adhesive layers",
+      "response_property": "lap_shear_strength",
+      "direction": "↑",
+      "material_family": "thin DCPP adhesive layers on aluminum",
+      "scope_features": "proposed to limit premature failure initiation; without adhesion promoter",
+      "mechanism_category": "author_hypothesis",
+      "evidence_refs": [
+        "EV-000090"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "high number of permanent crosslinks generated by benzoxazine polymerization",
+      "response_property": "lap_shear_strength_at_elevated_temperature",
+      "direction": "↓",
+      "material_family": "poly_plasma+ΔT(VIMAC/HEMA) joints",
+      "scope_features": "at 170 °C above T_g; attributed to rapid network rearrangements and enhanced chain mobility",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000091"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "adhesive failure where dynamic ester exchange cannot generate new bonds with the substrate",
+      "response_property": "re_adhesion_strength",
+      "direction": "↓",
+      "material_family": "DCPP-coated aluminum joints",
+      "scope_features": "after debonding and direct re-bonding; attributed to limited contact area and predominant adhesive failure",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000092"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "aliphatic OH-mediated transesterification",
+      "response_property": "re_adhesion_performance",
+      "direction": "↑",
+      "material_family": "VIMAC/HEMA and VIMAC_2/HEMA DCPP networks",
+      "scope_features": "aliphatic OH groups govern transesterification kinetics through NGP; reducing OH content weakens re-adhesion and slows stress relaxation",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000093"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "mobility of the network above its T_g",
+      "response_property": "scratch_healing",
+      "direction": "↑",
+      "material_family": "poly_plasma+ΔT(VIMAC/HEMA) coatings",
+      "scope_features": "allows internal stresses to relax; higher temperatures are required to activate dynamic exchanges and achieve true reconsolidation",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000094"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "increased chain mobility above T_g and mechanical swelling",
+      "response_property": "coating_peeling_or_degradation_in_ethylene_glycol",
+      "direction": "non_monotonic",
+      "material_family": "poly_plasma+ΔT(VIMAC/HEMA) coatings",
+      "scope_features": "at 100 °C swelling allows peeling without significant degradation; at 170 °C transesterification/glycolysis degrades coating into flakes",
+      "mechanism_category": "author_interpretation",
+      "evidence_refs": [
+        "EV-000095"
+      ]
+    }
+  ]
+}

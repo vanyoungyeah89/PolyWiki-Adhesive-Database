@@ -1,0 +1,840 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "choline chloride",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "acrylic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "phytic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "hollow polyaniline spheres",
+      "material_type": "polymer",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "graphene oxide",
+      "material_type": "nanomaterial",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "PEGDA crosslinker",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "photoinitiator 2959",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "polymerizable deep eutectic solvent (pDES)",
+      "material_type": "mixture",
+      "components": [
+        {
+          "ref": "MC_001",
+          "role": "hydrogen bond acceptor",
+          "amount": 1,
+          "unit": "mol",
+          "basis": "molar ratio"
+        },
+        {
+          "ref": "MC_002",
+          "role": "hydrogen bond donor",
+          "amount": 2,
+          "unit": "mol",
+          "basis": "molar ratio"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "PDES gel",
+      "material_type": "crosslinked_polymer",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "polymerizable solvent matrix"
+        },
+        {
+          "ref": "MC_007",
+          "role": "photoinitiator",
+          "amount": 1,
+          "unit": "wt%",
+          "basis": "relative of AA"
+        },
+        {
+          "ref": "MC_006",
+          "role": "crosslinking agent",
+          "amount": 0.2,
+          "unit": "wt%"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "PAA_15 gel",
+      "material_type": "crosslinked_polymer",
+      "components": [
+        {
+          "ref": "MC_008",
+          "role": "polymerizable matrix"
+        },
+        {
+          "ref": "MC_003",
+          "role": "plasticizer/hydrogen-bonding additive",
+          "amount": 15,
+          "unit": "wt%",
+          "basis": "relative of AA content"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "MC_011",
+      "name": "PAA_15G_1H_1 gel",
+      "material_type": "composite",
+      "components": [
+        {
+          "ref": "MC_010",
+          "role": "polymer matrix"
+        },
+        {
+          "ref": "MC_005",
+          "role": "conductive filler",
+          "amount": 1,
+          "unit": "wt%",
+          "basis": "relative of gel"
+        },
+        {
+          "ref": "MC_004",
+          "role": "conductive filler",
+          "amount": 1,
+          "unit": "wt%",
+          "basis": "relative of gel"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "pDES preparation",
+      "material": "MC_008",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_002"
+      ],
+      "products": [
+        "MC_008"
+      ],
+      "conditions": "molar ratio 1:2; sealed beaker; oil bath 80 °C; stirred continuously approximately 2 h",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "PDES gel photopolymerization",
+      "material": "MC_009",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_008",
+        "MC_007",
+        "MC_006"
+      ],
+      "products": [
+        "MC_009"
+      ],
+      "conditions": "injected into silicone/glass mold; UV irradiation at 365 nm",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PAA gel photopolymerization",
+      "material": "MC_010",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_008",
+        "MC_003",
+        "MC_007",
+        "MC_006"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "conditions": "PA solution 15 wt% of AA content; room temperature stirring; photoinitiated polymerization",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "PAAGH composite gel synthesis",
+      "material": "MC_011",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_010",
+        "MC_005",
+        "MC_004"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "conditions": "GO and HPS added to pre-prepared PAA_15 precursor solution; ultrasonic treatment and continuous stirring; photoinitiated polymerization",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PC_005",
+      "name": "self-healing treatment",
+      "material": "MC_011",
+      "stage": "post-treatment",
+      "inputs": [
+        "MC_011"
+      ],
+      "products": [
+        "MC_011"
+      ],
+      "conditions": "cut samples re-contacted and healed for up to 48 h",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "tensile testing",
+      "instrument": "servo-controlled high and low temperature tensile testing machine",
+      "specimen": "standard dumbbell-shaped specimens (35 mm × 2 mm × 1.5 mm)",
+      "parameters": "uniaxial tensile testing rate 100 mm/min",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "cyclic tensile testing",
+      "instrument": "servo-controlled high and low temperature tensile testing machine",
+      "parameters": "continuous speed; 200 % tensile strain; loading-unloading cycles",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "lap shear adhesion test",
+      "instrument": "servo-controlled high and low temperature tensile testing machine",
+      "specimen": "sheet-like hydrogel samples (20 mm × 20 mm × 2 mm) between two substrates (50 mm × 20 mm)",
+      "parameters": "compressed 10 min prior to testing; stretched at 10 mm/min until separation; adhesion strength calculated by maximum tensile force divided by contact area",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "four-probe electrical conductivity measurement",
+      "instrument": "four-probe resistivity measurement system",
+      "specimen": "thin discs with diameter 10 mm and thickness 2 mm",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "strain sensor resistance measurement",
+      "instrument": "digital source meter (Keithley 2450) paired with a programmable stepper motor",
+      "specimen": "rectangular specimens measuring 40 mm × 8 mm with copper tape and copper wires at both ends",
+      "parameters": "real-time resistance measurement under applied strain",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "pressure sensor resistance measurement",
+      "instrument": "digital source meter (Keithley 2450) paired with a programmable stepper motor",
+      "specimen": "rectangular specimens measuring 20 mm × 20 mm with copper tape and copper wires connecting both ends",
+      "parameters": "pressure sensitivity measured over 0–100 kPa",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "temperature sensing measurement",
+      "instrument": "heating plate; resistance recorded every 2 °C",
+      "specimen": "PAAGH gel sensor",
+      "parameters": "heated from 0 °C to 100 °C; resistance recorded every 2 °C to calculate TCR",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "SEM morphology observation",
+      "instrument": "scanning electron microscope (SEM)",
+      "specimen": "HPS, GO, and fracture surface of PAAGH gels prepared by brittle or tearing failure after rapid freezing in liquid nitrogen; gold sputter coating",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "super-depth microscope observation",
+      "instrument": "super-depth microscope",
+      "specimen": "PAAGH gel surfaces damaged by external forces",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 195,
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "strain_at_break",
+      "value": 1768,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "electrical_conductivity",
+      "value": 0.008,
+      "unit": "S/m",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_011",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "self_healing_efficiency",
+      "value": 94.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 0.88,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 0.195,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 1768,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 2357,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 0.35,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_001",
+      "property": "elongation_at_break",
+      "value": 506,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_010",
+      "process": "PC_003",
+      "protocol": "TP_001",
+      "property": "tensile_strength",
+      "value": 0.19,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_011",
+      "process": "PC_005",
+      "protocol": "TP_001",
+      "property": "self_healing_efficiency",
+      "value": 94.5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_003",
+      "property": "adhesion_strength",
+      "value": 0.29,
+      "unit": "MPa",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "gauge_factor",
+      "value": 1.25,
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "gauge_factor",
+      "value": 9.7,
+      "unit": "dimensionless",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "response_time_and_recovery_time",
+      "value": 107,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "pressure_sensitivity",
+      "value": -2.04,
+      "unit": "kPa^-1",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "pressure_detection_range",
+      "value_range": "0–100 kPa",
+      "unit": "kPa",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_coefficient_of_resistance",
+      "value": -24.16,
+      "unit": "% °C^−1",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_coefficient_of_resistance",
+      "value": -1.98,
+      "unit": "% °C^−1",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_sensor_response_time",
+      "value": 1.146,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_sensor_recovery_time",
+      "value": 1.228,
+      "unit": "s",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_monitoring_range",
+      "value_range": "0–100 °C",
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_011",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "pressure_sensor_response_time",
+      "value": 46,
+      "unit": "ms",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "multiple hydrogen bonding interactions and a dual conductive network",
+      "response_property": "mechanical properties and electrical conductivity",
+      "direction": "↑",
+      "material_family": "PAAGH eutectogel",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "extensive hydrogen bonding network",
+      "response_property": "adhesion to various substrates",
+      "direction": "↑",
+      "material_family": "PAAGH eutectogel",
+      "scope_features": "substrates including plastics, rubbers, and metals",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "integration of the dual conductive network (HPS/GO) into the gels",
+      "response_property": "strain sensitivity, pressure response time, temperature monitoring range, and long-term stability",
+      "direction": "↑",
+      "material_family": "PAAGH eutectogel",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "introduction of PA",
+      "response_property": "tensile properties of the elastomer",
+      "direction": "↑",
+      "material_family": "PAA gels",
+      "scope_features": "as PA content was gradually increased; at excessive PA concentration, Chcl is diluted and intermolecular distance increases, hindering effective hydrogen bond formation",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "introduction of PA causing expansion of polymer chains and unraveling of initially tight entanglements",
+      "response_property": "elongation at break",
+      "direction": "↑",
+      "material_family": "PAA gels",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "introduction of PA disrupting the densely packed hydrogen bonding network in the DES and forming new hydrogen bonds between AA and PA, and between Chcl and PA",
+      "response_property": "mechanical properties/hydrogen bonding network",
+      "direction": "↑",
+      "material_family": "PAA gels",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "excessively high PA concentration diluting Chcl and exacerbating expansion of AA chain segments",
+      "response_property": "modulus of the elastomer",
+      "direction": "↓",
+      "material_family": "PAA gels",
+      "scope_features": "when PA concentration became excessively high",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "increasing GO content establishing effective contact between GO sheets and conductive pathways",
+      "response_property": "electrical conductivity",
+      "direction": "↑",
+      "material_family": "PAAGH gels",
+      "scope_features": "as GO content increased from 0 to 3 wt%, conductivity initially rose before subsequently declined",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_009",
+      "driver": "GO nanosheets exceeding a threshold causing irregular dispersion, localized defects and cracks",
+      "response_property": "electrical conductivity",
+      "direction": "↓",
+      "material_family": "PAAGH gels",
+      "scope_features": "when GO nanosheets exceeded a certain threshold",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_010",
+      "driver": "synergistic construction of conductive networks by GO and HPS, with HPS providing more contact points for GO nanosheets",
+      "response_property": "electrical conductivity",
+      "direction": "↑",
+      "material_family": "PAAGH gels",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_011",
+      "driver": "modest incorporation of GO and HPS forming cross-linking between molecular chains through hydrogen bonding",
+      "response_property": "mechanical properties (Young's modulus and toughness)",
+      "direction": "↑",
+      "material_family": "PAAGH gels",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_012",
+      "driver": "dynamic hydrogen bonds facilitating diffusion of polymers across the fracture interface and reformation of cross-links",
+      "response_property": "self-healing capability",
+      "direction": "↑",
+      "material_family": "PAA_15G_1H_1 gels",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_013",
+      "driver": "hydrogen bonds between Chcl, polyacrylic acid, and PA being weakened/broken upon damage and spontaneous diffusion/re-establishment of the hydrogen bond network upon contact",
+      "response_property": "self-healing of the gel",
+      "direction": "↑",
+      "material_family": "PAA_15G_1H_1 gels",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_014",
+      "driver": "strong hydrogen bonding and enhanced friction from wood's rough surface",
+      "response_property": "adhesion strength on wood surfaces",
+      "direction": "↑",
+      "material_family": "PAA_15G_1H_1 gels",
+      "scope_features": "wood surfaces",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_015",
+      "driver": "formation of multiple hydrogen and ionic bonds with adhered materials",
+      "response_property": "adhesion strength on various substrates",
+      "direction": "↑",
+      "material_family": "PAA_15G_1H_1 gels",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    },
+    {
+      "id": "ME_016",
+      "driver": "HPS/GO conductive network design: low strain reduces contact between HPS layers while GO bridges layers; above 150 % strain GO nanosheets slide relative to each other reducing contact points",
+      "response_property": "strain sensing resistance change",
+      "direction": "non-monotonic",
+      "material_family": "PAAGH gels",
+      "scope_features": "gradual resistance change below 150 % strain; abrupt increase at higher strains",
+      "evidence_refs": [
+        "EV-000065"
+      ]
+    },
+    {
+      "id": "ME_017",
+      "driver": "incomplete recovery of eutectogel before next stretching cycle at higher strain rates",
+      "response_property": "baseline shift and ΔR/R_0 values",
+      "direction": "↓",
+      "material_family": "PAAGH gel strain sensor",
+      "scope_features": "at higher strain rates",
+      "evidence_refs": [
+        "EV-000066"
+      ]
+    },
+    {
+      "id": "ME_018",
+      "driver": "under pressure, GO and HPS aggregate and compress, increasing contact area and generating additional conductive pathways",
+      "response_property": "electrical resistance",
+      "direction": "↓",
+      "material_family": "PAAGH gel pressure sensor",
+      "evidence_refs": [
+        "EV-000067"
+      ]
+    },
+    {
+      "id": "ME_019",
+      "driver": "mobility of free ions within the gel increasing with temperature, yielding a negative temperature coefficient of resistance",
+      "response_property": "electrical resistance",
+      "direction": "↓",
+      "material_family": "PAAGH gel temperature sensor",
+      "scope_features": "as temperature increases",
+      "evidence_refs": [
+        "EV-000068"
+      ]
+    },
+    {
+      "id": "ME_020",
+      "driver": "minute variations in pressure or strain induced by different emotional expressions",
+      "response_property": "ΔR/R_0 signal sign (negative during anger or crying; positive during happiness)",
+      "direction": "non-monotonic",
+      "material_family": "PAAGH gel multimodal sensor",
+      "scope_features": "facial expressions of anger, crying, and happiness",
+      "evidence_refs": [
+        "EV-000069"
+      ]
+    }
+  ]
+}

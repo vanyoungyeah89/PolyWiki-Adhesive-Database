@@ -1,0 +1,746 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "Methyl methacrylate (MMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "Ethylene dimethacrylate (EDMA)",
+      "material_type": "monomer",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "1-decanol",
+      "material_type": "porogenic_agent",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "2,2′-Azobis(2-methylpropionitrile) (AIBN)",
+      "material_type": "thermal_initiator",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "3-(trimethoxysilyl) propyl methacrylate",
+      "material_type": "surface_modifier",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "1H,1H,2H,2H-perfluorooctyl trichlorosilane",
+      "material_type": "surface_modifier",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "Polydimethylsiloxane (PDMS)",
+      "material_type": "surface_modifier",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "SHPo-ME coating (MMA-EDMA porous coating)",
+      "material_type": "crosslinked_polymer_coating",
+      "components": [
+        {
+          "ref": "MC_001",
+          "amount": 30,
+          "unit": "wt%",
+          "basis": "local_wt%",
+          "role": "monomer"
+        },
+        {
+          "ref": "MC_002",
+          "amount": 20,
+          "unit": "wt%",
+          "basis": "local_wt%",
+          "role": "crosslinker"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "Commercial radiative cooling coating",
+      "material_type": "composite_coating",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    },
+    {
+      "id": "MC_010",
+      "name": "Functionalized glass substrate",
+      "material_type": "surface_functionalized_glass",
+      "components": [
+        {
+          "ref": "MC_005",
+          "amount": 20,
+          "unit": "vol%",
+          "basis": "solution_vol%",
+          "role": "surface modifier"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "Functionalization of glass substrates",
+      "stage": "synthesis",
+      "inputs": [
+        "MC_005"
+      ],
+      "products": [
+        "MC_010"
+      ],
+      "ordered_operations": [
+        "Immerse glass plates in aqueous NaOH (1 mol/L) for 1 h",
+        "Immerse glass plates in aqueous HCl (0.2 mol/L) for 1 h",
+        "Rinse with water and dry with nitrogen gun",
+        "Add 20 % vol. 3-(trimethoxysilyl) propyl methacrylate to ethanol and adjust pH to 5 with acetic acid",
+        "Place modified solution between glass plates and repeat after 30 min",
+        "Wash functionalized glass plates with acetone and dry with nitrogen gun"
+      ],
+      "form": "functionalized glass plate",
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "Thermal polymerization of MMA and EDMA to form SHPo-ME coating",
+      "stage": "synthesis",
+      "material": "MC_008",
+      "inputs": [
+        "MC_001",
+        "MC_002",
+        "MC_003",
+        "MC_004"
+      ],
+      "source_process_ref": "PC_001",
+      "products": [
+        "MC_008"
+      ],
+      "ordered_operations": [
+        "Mix 30 wt% MMA, 20 wt% EDMA, 50 wt% 1-decanol and 1 wt% AIBN (relative to MMA)",
+        "Assemble mold from two modified glass plates separated by 0.5 mm Teflon strips",
+        "Inject polymerization mixture and thermally polymerize at 70 °C for 6 h",
+        "Open mold with razor blade",
+        "Wash coating with methanol",
+        "Dry coating at 70 °C for 30 min"
+      ],
+      "temperature": "70 °C",
+      "time": "6 h",
+      "form": "porous polymer coating on glass plate",
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "PDMS hydrophobic modification of SHPo-ME coating",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "inputs": [
+        "MC_008",
+        "MC_007"
+      ],
+      "source_process_ref": "PC_002",
+      "products": [
+        "MC_008"
+      ],
+      "ordered_operations": [
+        "Prepare PDMS modification solution with 1 wt% PDMS and 99 wt% n-hexane and stir for 1 h",
+        "Immerse polymer coating in solution for 20 min",
+        "Dry at 80 °C for 6 h"
+      ],
+      "temperature": "80 °C",
+      "time": "20 min immersion; 6 h drying",
+      "form": "superhydrophobic porous polymer coating",
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "Fluorosilane hydrophobic modification of SHPo-ME coating",
+      "stage": "post-treatment",
+      "material": "MC_008",
+      "inputs": [
+        "MC_008",
+        "MC_006"
+      ],
+      "source_process_ref": "PC_002",
+      "products": [
+        "MC_008"
+      ],
+      "ordered_operations": [
+        "Immerse polymer coating in silane solution (10 μL 1H,1H,2H,2H-perfluorooctyl trichlorosilane in 20 mL n-hexane) for 30 min",
+        "Dry at 70 °C"
+      ],
+      "temperature": "70 °C",
+      "time": "30 min",
+      "form": "superhydrophobic porous polymer coating",
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "SEM surface morphology measurement",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "TP_002",
+      "name": "EDS elemental composition measurement",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "TP_003",
+      "name": "FTIR surface functional group analysis",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "TP_004",
+      "name": "Water contact angle and sliding angle measurement",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "TP_005",
+      "name": "UV-Vis-NIR solar reflectance measurement",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "TP_006",
+      "name": "FTIR spectral infrared emittance measurement",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "TP_007",
+      "name": "Outdoor radiative cooling performance test",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "TP_008",
+      "name": "Tape-peeling durability test",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "TP_009",
+      "name": "Cross-cut adhesion test (GB/T 9286–1998)",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "TP_010",
+      "name": "Sandpaper abrasion durability test",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "TP_011",
+      "name": "Water-impacting durability test",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "TP_012",
+      "name": "Chemical stability immersion test (pH 1 and pH 14)",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    },
+    {
+      "id": "TP_013",
+      "name": "UV exposure anti-aging test",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "average_solar_reflectance",
+      "value": 97.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "long_wave_infrared_emittance",
+      "value": 98.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "sub_ambient_cooling_temperature_drop",
+      "value": 8.4,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "sub_ambient_cooling_temperature_drop_night",
+      "value": 5.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "water_contact_angle",
+      "value": 165,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "sliding_angle",
+      "value": 2.4,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_005",
+      "property": "average_solar_reflectance",
+      "value": 97.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "average_solar_reflectance",
+      "value": 87.1,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000035"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_006",
+      "property": "average_atmospheric_window_infrared_emittance",
+      "value": 98.3,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000036"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_009",
+      "process": "PC_002",
+      "protocol": "TP_006",
+      "property": "average_atmospheric_window_infrared_emittance",
+      "value": 94.6,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000037"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "water_contact_angle",
+      "value": 165,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000038"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_004",
+      "property": "sliding_angle",
+      "value": 2.4,
+      "unit": "°",
+      "evidence_refs": [
+        "EV-000039"
+      ]
+    },
+    {
+      "id": "PR_013",
+      "material": "MC_008",
+      "process": "PC_002",
+      "protocol": "TP_005",
+      "property": "nano_globule_average_diameter",
+      "value_range": "0.2 µm to 2.5 µm",
+      "value_type": "numerical",
+      "evidence_refs": [
+        "EV-000040"
+      ]
+    },
+    {
+      "id": "PR_014",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "maximum_sub_ambient_cooling_temperature_drop",
+      "value": 10.6,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000041"
+      ]
+    },
+    {
+      "id": "PR_015",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "average_temperature_difference_vs_commercial_coating",
+      "value": 4.6,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000042"
+      ]
+    },
+    {
+      "id": "PR_016",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "average_sub_ambient_cooling_temperature_drop_night",
+      "value": 5.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000043"
+      ]
+    },
+    {
+      "id": "PR_017",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "maximum_sub_ambient_cooling_temperature_drop_night",
+      "value": 6.4,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000044"
+      ]
+    },
+    {
+      "id": "PR_018",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "average_temperature_difference_vs_commercial_coating_night",
+      "value": 3.2,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000045"
+      ]
+    },
+    {
+      "id": "PR_019",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "average_temperature_difference_vs_bare_iron_plate_daytime",
+      "value": 7.9,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000046"
+      ]
+    },
+    {
+      "id": "PR_020",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_007",
+      "property": "temperature_difference_vs_bare_iron_plate_night",
+      "value": 4.8,
+      "unit": "°C",
+      "evidence_refs": [
+        "EV-000047"
+      ]
+    },
+    {
+      "id": "PR_021",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "property": "cross_cut_adhesion_damage_area",
+      "value": 5,
+      "unit": "%",
+      "evidence_refs": [
+        "EV-000048"
+      ]
+    },
+    {
+      "id": "PR_022",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_009",
+      "property": "adhesion_level",
+      "value": "4B",
+      "value_type": "categorical",
+      "evidence_refs": [
+        "EV-000049"
+      ]
+    },
+    {
+      "id": "PR_023",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "thickness_reduction_per_abrasion_cycles",
+      "value": 0.08,
+      "unit": "mm",
+      "evidence_refs": [
+        "EV-000050"
+      ]
+    },
+    {
+      "id": "PR_024",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "cycles_to_substrate_exposure",
+      "value": 320,
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000051"
+      ]
+    },
+    {
+      "id": "PR_025",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_010",
+      "property": "friction_cycles_retaining_superhydrophobicity",
+      "value": 250,
+      "unit": "cycles",
+      "evidence_refs": [
+        "EV-000052"
+      ]
+    },
+    {
+      "id": "PR_026",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_013",
+      "property": "UV_exposure_duration_maintaining_superhydrophobicity",
+      "value": 72,
+      "unit": "h",
+      "evidence_refs": [
+        "EV-000053"
+      ]
+    },
+    {
+      "id": "PR_027",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_012",
+      "property": "immersion_duration_pH1_no_discernible_CA_SA_change",
+      "value": 5,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000054"
+      ]
+    },
+    {
+      "id": "PR_028",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_012",
+      "property": "immersion_duration_pH14_modest_superhydrophobicity_reduction",
+      "value": 5,
+      "unit": "days",
+      "evidence_refs": [
+        "EV-000055"
+      ]
+    },
+    {
+      "id": "PR_029",
+      "material": "MC_008",
+      "process": "PC_004",
+      "protocol": "TP_011",
+      "property": "water_impact_height",
+      "value": 0.3,
+      "unit": "m",
+      "evidence_refs": [
+        "EV-000056"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "refractive index mismatch between air and interconnected nano-globules",
+      "response_property": "solar reflectance",
+      "direction": "increase",
+      "material_family": "SHPo-ME porous MMA-EDMA coating",
+      "scope_features": "The mechanism is stated for the porous nanostructures formed by cross-linked nano-globules that are interconnected and filled with air.",
+      "evidence_refs": [
+        "EV-000057"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "interconnected nano-globule structure and porous structure",
+      "response_property": "infrared absorption/emission and radiative heat exchange",
+      "direction": "increase",
+      "material_family": "porous polymer radiative cooling coating",
+      "scope_features": "The authors attribute enhanced infrared absorption/emission to multiple diffuse reflection within the nano-globules and porous structure.",
+      "evidence_refs": [
+        "EV-000058"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "strong chemical bond stretching vibration of C-O-C",
+      "response_property": "infrared emittance in the atmospheric window",
+      "direction": "increase",
+      "material_family": "SHPo-ME porous MMA-EDMA coating",
+      "scope_features": "The mechanism is based on the coincidence of the C-O-C absorption bands with the atmospheric window.",
+      "evidence_refs": [
+        "EV-000059"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "interconnected nano-globules",
+      "response_property": "surface roughness and superhydrophobicity",
+      "direction": "increase",
+      "material_family": "SHPo-ME porous MMA-EDMA coating",
+      "scope_features": "The mechanism is attributed to the uniform nanoscale roughness provided by interconnected nano-globules.",
+      "evidence_refs": [
+        "EV-000060"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "porogenic agent in the polymerization mixture",
+      "response_property": "formation of interconnected nano-globules",
+      "direction": "increase",
+      "material_family": "porous polymer coating prepared with porogenic agent",
+      "scope_features": "The authors describe solid-liquid phase separation of growing polymer chains from the porogenic agent, followed by growth and agglomeration into interconnected nano-globules.",
+      "evidence_refs": [
+        "EV-000061"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "chemical connection by thermal polymerization rather than simple stacking",
+      "response_property": "adhesion of the coating to the substrate",
+      "direction": "increase",
+      "material_family": "thermally polymerized porous polymer coating",
+      "scope_features": "The comparison is between chemical connection by thermal polymerization and simple stacking methods such as spraying or deposition.",
+      "evidence_refs": [
+        "EV-000062"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "nano-globule size tuned by porogenic agent content",
+      "response_property": "solar reflectance",
+      "direction": "non-monotonic",
+      "material_family": "ME porous polymer coatings with different porogenic agent contents",
+      "scope_features": "The authors compare average diameters of 0.2 µm, 0.7 µm and 2.5 µm obtained at 30 wt%, 50 wt% and 70 wt% porogenic agent content, respectively, and attribute the highest reflectance to stronger visible-wavelength scattering.",
+      "evidence_refs": [
+        "EV-000063"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "porous structure allowing silane solution to penetrate the entire coating",
+      "response_property": "retention and recovery of superhydrophobicity",
+      "direction": "increase",
+      "material_family": "SHPo-ME porous MMA-EDMA coating and coating powder",
+      "scope_features": "The authors state that both the surficial and interior regions of the coating are superhydrophobic.",
+      "evidence_refs": [
+        "EV-000064"
+      ]
+    }
+  ]
+}
