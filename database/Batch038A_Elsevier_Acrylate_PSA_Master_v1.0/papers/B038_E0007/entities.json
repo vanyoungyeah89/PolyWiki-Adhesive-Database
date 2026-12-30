@@ -1,0 +1,453 @@
+{
+  "MaterialComposition": [
+    {
+      "id": "MC_001",
+      "name": "polyurethane pressure-sensitive adhesive dispersion",
+      "material_type": "crosslinked",
+      "description": "Aqueous polyurethane PSA synthesized from IPDI, PPG, HTPB and DMPA, catalyzed by DBTDL, neutralized with TEA, dispersed in water and chain-extended with EDA.",
+      "components": [
+        {
+          "ref": "MC_002"
+        },
+        {
+          "ref": "MC_003"
+        },
+        {
+          "ref": "MC_004"
+        },
+        {
+          "ref": "MC_005"
+        },
+        {
+          "ref": "MC_006"
+        },
+        {
+          "ref": "MC_007"
+        },
+        {
+          "ref": "MC_008"
+        },
+        {
+          "ref": "MC_009"
+        }
+      ],
+      "evidence_refs": [
+        "EV-000001"
+      ]
+    },
+    {
+      "id": "MC_002",
+      "name": "isophorone diisocyanate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000002"
+      ]
+    },
+    {
+      "id": "MC_003",
+      "name": "polypropylene glycol",
+      "material_type": "polyol",
+      "evidence_refs": [
+        "EV-000003"
+      ]
+    },
+    {
+      "id": "MC_004",
+      "name": "hydroxylated polybutadiene",
+      "material_type": "polyol",
+      "evidence_refs": [
+        "EV-000004"
+      ]
+    },
+    {
+      "id": "MC_005",
+      "name": "dimethylolpropionic acid",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000005"
+      ]
+    },
+    {
+      "id": "MC_006",
+      "name": "dibutyltin dilaurate",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000006"
+      ]
+    },
+    {
+      "id": "MC_007",
+      "name": "triethylamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000007"
+      ]
+    },
+    {
+      "id": "MC_008",
+      "name": "water",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000008"
+      ]
+    },
+    {
+      "id": "MC_009",
+      "name": "ethylenediamine",
+      "material_type": "small_molecule",
+      "evidence_refs": [
+        "EV-000009"
+      ]
+    }
+  ],
+  "ProcessCondition": [
+    {
+      "id": "PC_001",
+      "name": "synthesis of polyurethane PSA dispersion",
+      "process_type": "synthesis",
+      "inputs": [
+        "MC_002",
+        "MC_003",
+        "MC_004",
+        "MC_005",
+        "MC_006"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "conditions": {
+        "temperature": "about 85°C",
+        "time": "2h",
+        "atmosphere": "nitrogen atmosphere",
+        "solvent": "absence of a solvent"
+      },
+      "evidence_refs": [
+        "EV-000010"
+      ]
+    },
+    {
+      "id": "PC_002",
+      "name": "neutralization and aqueous dispersion",
+      "process_type": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_007",
+        "MC_008"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "conditions": {
+        "neutralization_temperature": "50°C",
+        "neutralization_time": "1h",
+        "dispersion_temperature": "25°C",
+        "dispersion_method": "high-speed stirring"
+      },
+      "evidence_refs": [
+        "EV-000011"
+      ]
+    },
+    {
+      "id": "PC_003",
+      "name": "chain extension with ethylenediamine",
+      "process_type": "synthesis",
+      "inputs": [
+        "MC_001",
+        "MC_009"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "source_process_ref": "PC_002",
+      "conditions": {
+        "temperature": "about 35°C",
+        "time": "1h"
+      },
+      "evidence_refs": [
+        "EV-000012"
+      ]
+    },
+    {
+      "id": "PC_004",
+      "name": "drying to polyurethane film",
+      "process_type": "post-treatment",
+      "inputs": [
+        "MC_001"
+      ],
+      "products": [
+        "MC_001"
+      ],
+      "source_process_ref": "PC_003",
+      "conditions": {
+        "temperature": "110°C",
+        "time": "10min",
+        "equipment": "drying canal"
+      },
+      "evidence_refs": [
+        "EV-000013"
+      ]
+    }
+  ],
+  "TestProtocol": [
+    {
+      "id": "TP_001",
+      "name": "pyrolysis-gas chromatography with mass spectrometry",
+      "technique": "pyrolysis-gas chromatography with mass spectrometry",
+      "sample": "dried polyurethane PSA film",
+      "conditions": {
+        "pyrolysis_temperature": "600°C",
+        "heating_time": "5s",
+        "carrier_gas": "helium",
+        "flow_rate": "30ml/min",
+        "column_packing": "poly(ethylene glycol) 1000 (15%) on Chromosorb P 60/80 mesh",
+        "column_length": "3m",
+        "column_temperature": "100°C",
+        "mass_spectrometry_ionization_energy": "70eV",
+        "ion_source_temperature": "200°C"
+      },
+      "evidence_refs": [
+        "EV-000014"
+      ]
+    }
+  ],
+  "PropertyRecord": [
+    {
+      "id": "PR_001",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Ethylene diamine (EDA)",
+      "value": 3.2,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000015"
+      ]
+    },
+    {
+      "id": "PR_002",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Product no. 2",
+      "value": 40.4,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000016"
+      ]
+    },
+    {
+      "id": "PR_003",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Product no. 3",
+      "value": 20.8,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000017"
+      ]
+    },
+    {
+      "id": "PR_004",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Carbon dioxide",
+      "value": 10.7,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000018"
+      ]
+    },
+    {
+      "id": "PR_005",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Triethyl amine (TEA)",
+      "value": 2.1,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000019"
+      ]
+    },
+    {
+      "id": "PR_006",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Water",
+      "value": 1.5,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000020"
+      ]
+    },
+    {
+      "id": "PR_007",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Product no. 7",
+      "value": 2.3,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000021"
+      ]
+    },
+    {
+      "id": "PR_008",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Product no. 8",
+      "value": 10.4,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000022"
+      ]
+    },
+    {
+      "id": "PR_009",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "C_1–C_4 hydrocarbons (Methane, ethane, propane, butane)",
+      "value": 1.2,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000023"
+      ]
+    },
+    {
+      "id": "PR_010",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Butene-1",
+      "value": 4.1,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000024"
+      ]
+    },
+    {
+      "id": "PR_011",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Butadiene",
+      "value": 1.6,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000025"
+      ]
+    },
+    {
+      "id": "PR_012",
+      "material": "MC_001",
+      "process": "PC_004",
+      "protocol": "TP_001",
+      "property": "pyrolysis_product_concentration",
+      "product": "Other",
+      "value": 4.9,
+      "unit": "wt.%",
+      "evidence_refs": [
+        "EV-000026"
+      ]
+    }
+  ],
+  "MechanismEvidence": [
+    {
+      "id": "ME_001",
+      "driver": "thermal degradation of polymers containing carboxylic groups",
+      "response_property": "water by-product formation during anhydride formation into polymer backbone",
+      "direction": "increased with carboxylic groups concentration incorporated into polymer backbone",
+      "scope_features": "pyrolysis of carboxylated polyurethane polymers containing carboxylic groups",
+      "evidence_refs": [
+        "EV-000027"
+      ]
+    },
+    {
+      "id": "ME_002",
+      "driver": "hydroxylated polybutadiene segments",
+      "response_property": "formation of unsaturated breakdown products butene-1 and butadiene",
+      "direction": "formation of butene-1 and butadiene",
+      "scope_features": "breakdown products of polyurethane PSAs containing hydroxylated polybutadiene segments",
+      "evidence_refs": [
+        "EV-000028"
+      ]
+    },
+    {
+      "id": "ME_003",
+      "driver": "decarboxylation of the polymer chain at higher temperatures",
+      "response_property": "carbon dioxide formation",
+      "direction": "formation of carbon dioxide as breakdown product",
+      "scope_features": "thermal degradation of cycloaliphatic polyurethane PSAs",
+      "evidence_refs": [
+        "EV-000029"
+      ]
+    },
+    {
+      "id": "ME_004",
+      "driver": "pyrolytic decomposition of typical polyurethane polymers",
+      "response_property": "formation of diisocyanates, polyalkyl glycols and carbon dioxide as major breakdown products",
+      "direction": "formation of diisocyanates, polyalkyl glycols and carbon dioxide",
+      "scope_features": "typical polyurethane polymers",
+      "evidence_refs": [
+        "EV-000030"
+      ]
+    },
+    {
+      "id": "ME_005",
+      "driver": "main chain scissions (1) and (2), (2) and (3), and (6) and (7)",
+      "response_property": "formation of isophorone diisocyanate (IPDI)",
+      "direction": "formation of IPDI",
+      "scope_features": "polyurethane PSA chain thermal destruction",
+      "evidence_refs": [
+        "EV-000031"
+      ]
+    },
+    {
+      "id": "ME_006",
+      "driver": "scission (2)",
+      "response_property": "formation of polypropylene glycol (PPG)",
+      "direction": "formation of PPG",
+      "scope_features": "polyurethane PSA chain thermal destruction",
+      "evidence_refs": [
+        "EV-000032"
+      ]
+    },
+    {
+      "id": "ME_007",
+      "driver": "decarboxylation process of the fragment between scissions (4) and (5)",
+      "response_property": "formation of carbon dioxide",
+      "direction": "formation of carbon dioxide",
+      "scope_features": "polyurethane PSA chain thermal destruction",
+      "evidence_refs": [
+        "EV-000033"
+      ]
+    },
+    {
+      "id": "ME_008",
+      "driver": "thermal fragmentation through scissions (7) and (8)",
+      "response_property": "formation of hydroxylated polybutadiene (HTPB) and breakdown products butene-1 and butadiene",
+      "direction": "formation of HTPB, butene-1 and butadiene",
+      "scope_features": "polyurethane PSA chain thermal destruction",
+      "evidence_refs": [
+        "EV-000034"
+      ]
+    }
+  ]
+}

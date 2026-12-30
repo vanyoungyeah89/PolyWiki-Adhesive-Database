@@ -1,0 +1,72 @@
+{
+  "status": "remediated_candidate_pending_scientific_review",
+  "scientifically_verified": false,
+  "knowledge_base_approved": false,
+  "model_reported_issues": [
+    {
+      "stage": "registry",
+      "issue": "PVP and PVA/PAA are mentioned in the text but not fully defined or independently identified as constituents of the primary PNIPAM–PEG or PVCL–PEG compositions; no MaterialComposition entities were created for them."
+    },
+    {
+      "stage": "registry",
+      "issue": "The exact composition of the PNIPAM-PEG hydrogels containing 10 wt % and 20 wt % water is not given with full component mass fractions in the supplied text; only the 30 wt % water hydrogel was registered as an explicit wet recipe."
+    },
+    {
+      "stage": "registry",
+      "issue": "Component roles such as 'polymer matrix' and 'telechelic oligomer crosslinker' are interpretive descriptors grounded in text stating PNIPAM/PVCL blend with PEG-400 and H-bond crosslinking, not mandatory source terminology."
+    }
+  ],
+  "separated_annotations": {},
+  "text_table_layout_findings": [],
+  "normalization_log_count": 0,
+  "repair_summary": {
+    "attempted": false,
+    "applied_count": 0,
+    "rejected_count": 0
+  },
+  "observation_review": {
+    "status": "blocked_by_validation",
+    "scientifically_verified": false
+  },
+  "remediation_history": [
+    {
+      "version": "Batch038A_Acrylate_PSA_v01",
+      "paper_id": "B038_E0002",
+      "method": "deterministic_verbatim_or_schema_fix_zero_cost",
+      "llm_api_called": false,
+      "scientifically_verified": false,
+      "knowledge_base_approved": false,
+      "actions": [
+        {
+          "target": "PropertyRecord[PR_001..PR_012]",
+          "error_code": "PROPERTY_NAME_REQUIRED",
+          "before_key": "test_property",
+          "after_key": "property",
+          "count": 12,
+          "renamed_items": [
+            "PR_001: glass_transition_temperature",
+            "PR_002: cloud_point",
+            "PR_003: glass_transition_temperature_deviation_from_Fox_equation",
+            "PR_004: crosslinked_monomer_unit_fraction",
+            "PR_005: crosslinked_monomer_unit_fraction",
+            "PR_006: peel_adhesion_strength",
+            "PR_007: peel_adhesion_strength",
+            "PR_008: peel_adhesion_strength",
+            "PR_009: hydrogen_bond_complexation_energy",
+            "PR_010: hydrogen_bond_complexation_energy_with_water",
+            "PR_011: hydrogen_bond_energy",
+            "PR_012: hydrogen_bond_energy"
+          ],
+          "basis": "Official schema requires 'property' key; raw candidate used alias 'test_property' with identical values."
+        },
+        {
+          "target": "PropertyRecord::PR_001.property",
+          "error_code": "VERBATIM_PROPERTY_LABEL_ALIGNMENT",
+          "before": "glass_transition_temperature",
+          "after": "LCST",
+          "basis": "EV-000030 verbatim text states 'Pure PNIPAM demonstrates LCST = 32.6 °C at 54 % concentration of water in blend.' (not Tg). Also flagged PR_002 ('cloud_point' vs excerpt 'LCST') and PR_003 (positive range '37 to 69 °C' vs excerpt 'negative T_g deviations') for human scientific review."
+        }
+      ]
+    }
+  ]
+}
